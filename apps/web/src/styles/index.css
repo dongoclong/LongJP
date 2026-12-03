@@ -1,54 +1,116 @@
 @import "tailwindcss";
+@import "./tokens.css";
 
-/*
- * M1: minimal neutral theme so shadcn/ui components render.
- * M4 replaces these values with the tokens in docs/design.md §10 (styles/tokens.css).
- */
-:root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --radius: 0.5rem;
-}
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-  }
-}
-
+/* Tailwind reads the tokens (docs/design.md §10); type scale §3.2, radius §4. */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-muted-foreground: var(--muted-foreground);
+  --color-card: var(--card);
+  --color-popover: var(--popover);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
-  --color-destructive: var(--destructive);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-hint: var(--gray-46);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-mark: var(--mark);
+  --color-growth: var(--growth);
+  --color-caution: var(--caution);
+
+  --font-sans: var(--font-ui);
+  --font-ja: var(--font-ja);
+  --font-study: var(--font-study);
+
+  --text-xs: 13px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 20px;
+  --text-xl: 25px;
+  --text-2xl: 31px;
+  --text-hero: 56px;
+  --text-study: clamp(72px, 14vw, 128px);
+  --text-study-word: clamp(40px, 8vw, 64px);
+
+  --radius-sm: 4px;
   --radius-md: var(--radius);
+  --radius-lg: 14px;
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
+  }
+  html {
+    font-family: var(--font-ui);
   }
   body {
     @apply bg-background text-foreground antialiased;
+    line-height: 1.6;
+  }
+  [lang="ja"] {
+    font-family: var(--font-ja);
+    line-height: 1.8;
+  }
+  /* visible keyboard focus: Ai 2px, 2px away (design.md §9) */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  rt {
+    font-size: 50%;
+    color: var(--gray-64);
+  }
+}
+
+/* near-miss shake: 2 × 4px, transform only (design.md §6) */
+@keyframes nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25%,
+  75% {
+    transform: translateX(-4px);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+}
+
+/* grade mark draws itself (stroke-dashoffset), §7.1 */
+@keyframes draw-mark {
+  from {
+    stroke-dashoffset: var(--mark-length, 300);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* question change: old fades up 8px, new fades in (§7.1) */
+@keyframes question-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    /* biome-ignore lint/complexity/noImportantStyles: reduced motion must beat every component style */
+    animation-duration: 0ms !important;
+    /* biome-ignore lint/complexity/noImportantStyles: reduced motion must beat every component style */
+    transition-duration: 0ms !important;
   }
 }

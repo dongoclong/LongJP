@@ -1,0 +1,94 @@
+/*
+ * Design tokens – docs/design.md §2 (color), §3 (type), §4 (radius), §7 (motion), §10 (mapping).
+ * Change a value in design.md first, then here. Components never hardcode colors.
+ * Theme: follows the OS; <html data-theme="light|dark"> forces one (Settings, design.md §8).
+ */
+:root {
+  /* palette (§2.1) */
+  --kami: #f5f7f7;
+  --shiro: #ffffff;
+  --sumi: #1e2328;
+  --ai: #24426b;
+  --shu: #d2412a;
+  --wakatake: #3e9a7c;
+  --yamabuki: #d99a26;
+  --grid-strength: 12%;
+
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --kami: #121519;
+  --shiro: #1a1e23;
+  --sumi: #e6e8ea;
+  --ai: #8eb0dc;
+  --shu: #f07a63;
+  --wakatake: #6cc3a4;
+  --yamabuki: #e9b75a;
+  --grid-strength: 16%;
+
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --kami: #121519;
+    --shiro: #1a1e23;
+    --sumi: #e6e8ea;
+    --ai: #8eb0dc;
+    --shu: #f07a63;
+    --wakatake: #6cc3a4;
+    --yamabuki: #e9b75a;
+    --grid-strength: 16%;
+
+    color-scheme: dark;
+  }
+}
+
+:root {
+  /* neutrals derived from Sumi (§2.1) */
+  --gray-64: color-mix(in srgb, var(--sumi) 64%, transparent);
+  --gray-46: color-mix(in srgb, var(--sumi) 46%, transparent);
+  --gray-12: color-mix(in srgb, var(--sumi) 12%, transparent);
+  --gray-6: color-mix(in srgb, var(--sumi) 6%, transparent);
+  --grid-line: color-mix(in srgb, var(--sumi) var(--grid-strength), transparent);
+
+  /* shadcn/ui mapping (§10) */
+  --background: var(--kami);
+  --card: var(--shiro);
+  --popover: var(--shiro);
+  --foreground: var(--sumi);
+  --primary: var(--ai);
+  --primary-foreground: var(--shiro);
+  --muted: var(--gray-6);
+  --muted-foreground: var(--gray-64);
+  --border: var(--gray-12);
+  --input: var(--gray-12);
+  --ring: var(--ai);
+  /* system errors use Ai + an icon, never Shu (§2.2) */
+  --destructive: var(--ai);
+  --radius: 8px;
+
+  /* app tokens (§10) */
+  --mark: var(--shu);
+  --growth: var(--wakatake);
+  --caution: var(--yamabuki);
+  --font-ui: "Be Vietnam Pro", system-ui, sans-serif;
+  --font-ja: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --font-study: "Klee One", "Noto Sans JP", serif;
+
+  /* motion (§7.1) */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-mark: cubic-bezier(0.3, 0, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-mark: 260ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-mark: 0ms;
+  }
+}

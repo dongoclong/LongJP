@@ -3,6 +3,27 @@ export const vi = {
   app: {
     name: 'nihongo',
   },
+  nav: {
+    label: 'Điều hướng chính',
+    today: 'Hôm nay',
+    review: 'Ôn',
+    lesson: 'Học',
+    settings: 'Cài đặt',
+  },
+  notFound: {
+    title: 'Không tìm thấy trang',
+    back: 'Về trang Hôm nay',
+  },
+  settings: {
+    title: 'Cài đặt',
+    theme: {
+      title: 'Giao diện',
+      system: 'Theo hệ thống',
+      light: 'Sáng',
+      dark: 'Tối',
+    },
+    system: 'Hệ thống',
+  },
   health: {
     title: 'Trạng thái',
     checking: 'Đang kiểm tra API…',

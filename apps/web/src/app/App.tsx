@@ -1,13 +1,17 @@
+import { useState } from 'react';
+import { RouterProvider } from 'react-router';
 import { PinScreen } from '@/features/auth/components/PinScreen';
 import { useAuthSessionQuery } from '@/features/auth/hooks/useAuth';
-import { HealthPage } from '@/features/health/pages/HealthPage';
+import { createAppRouter } from './router';
 
-/** M1 shell: PIN gate (only when the server requires it) → health page. Router arrives in M4. */
+/** PIN gate (only when the server requires it, architecture R2) → the routed app. */
 export function App() {
   const session = useAuthSessionQuery();
+  const [router] = useState(createAppRouter);
 
+  if (session.isPending) return null;
   if (session.data?.required && !session.data.authenticated) {
     return <PinScreen />;
   }
-  return <HealthPage />;
+  return <RouterProvider router={router} />;
 }

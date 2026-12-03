@@ -1,0 +1,35 @@
+import { Button } from '@/components/ui/button';
+import { vi } from '@/i18n/vi';
+import { ThemeSwitch } from '../components/ThemeSwitch';
+import { useHealthQuery } from '../hooks/useSettings';
+
+export function SettingsPage() {
+  const health = useHealthQuery();
+
+  return (
+    <div className="flex max-w-xl flex-col gap-8">
+      <h1 className="text-xl font-semibold">{vi.settings.title}</h1>
+      <ThemeSwitch />
+      <section className="flex flex-col gap-2 border-t pt-6">
+        <h2 className="text-sm text-muted-foreground">{vi.settings.system}</h2>
+        {/* fixed height: the status line never moves the page (design.md §7.2) */}
+        <div className="min-h-10 text-sm" aria-live="polite">
+          {health.isPending && <p className="text-muted-foreground">{vi.health.checking}</p>}
+          {health.isSuccess && (
+            <p>
+              {vi.health.ok} · {vi.health.studyDay}: {health.data.studyDay}
+            </p>
+          )}
+          {health.isError && (
+            <div className="flex items-center gap-3">
+              <p className="text-destructive">{vi.health.error}</p>
+              <Button variant="outline" size="sm" onClick={() => health.refetch()}>
+                {vi.health.retry}
+              </Button>
+            </div>
+          )}
+        </div>
+      </section>
+    </div>
+  );
+}

@@ -1,0 +1,48 @@
+/**
+ * Routes. Pages are split per route (design.md §7.2): Review loads only what it needs.
+ * Review and Lesson sit outside the app shell – one question on screen, no navigation (§5.1).
+ */
+import { lazy, type ReactNode, Suspense } from 'react';
+import { createBrowserRouter } from 'react-router';
+import { ROUTES } from '@/lib/routes';
+import { AppLayout } from './AppLayout';
+import { NotFoundPage } from './NotFoundPage';
+
+const DashboardPage = lazy(() =>
+  import('@/features/dashboard/pages/DashboardPage').then((m) => ({ default: m.DashboardPage })),
+);
+const ReviewPage = lazy(() =>
+  import('@/features/review/pages/ReviewPage').then((m) => ({ default: m.ReviewPage })),
+);
+const LessonPage = lazy(() =>
+  import('@/features/lesson/pages/LessonPage').then((m) => ({ default: m.LessonPage })),
+);
+const ItemPage = lazy(() =>
+  import('@/features/items/pages/ItemPage').then((m) => ({ default: m.ItemPage })),
+);
+const RulePage = lazy(() =>
+  import('@/features/rules/pages/RulePage').then((m) => ({ default: m.RulePage })),
+);
+const SettingsPage = lazy(() =>
+  import('@/features/settings/pages/SettingsPage').then((m) => ({ default: m.SettingsPage })),
+);
+
+// Pages show their own skeletons; nothing flashes while a chunk loads on localhost.
+const page = (node: ReactNode) => <Suspense fallback={null}>{node}</Suspense>;
+
+export function createAppRouter() {
+  return createBrowserRouter([
+    { path: ROUTES.review, element: page(<ReviewPage />) },
+    { path: ROUTES.lesson, element: page(<LessonPage />) },
+    {
+      element: <AppLayout />,
+      children: [
+        { index: true, element: page(<DashboardPage />) },
+        { path: '/items/:id', element: page(<ItemPage />) },
+        { path: '/rules/:id', element: page(<RulePage />) },
+        { path: ROUTES.settings, element: page(<SettingsPage />) },
+        { path: '*', element: <NotFoundPage /> },
+      ],
+    },
+  ]);
+}
