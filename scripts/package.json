@@ -1,0 +1,28 @@
+{
+  "name": "@nihongo/scripts",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "download": "tsx download-sources.ts",
+    "validate": "tsx validate-content.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests",
+    "import-lists": "tsx import-jlpt-lists.ts",
+    "generate-syllabus": "tsx generate-syllabus.ts",
+    "build-content": "tsx build-content.ts",
+    "backup": "tsx backup-user-db.ts"
+  },
+  "dependencies": {
+    "@nihongo/db": "workspace:*",
+    "@nihongo/shared": "workspace:*",
+    "better-sqlite3": "^13.2.0",
+    "fflate": "^0.8.3",
+    "wanakana": "^5.3.1",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0"
+  }
+}

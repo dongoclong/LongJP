@@ -1,0 +1,38 @@
+{
+  "$comment": "Pinned versions of imported data. Updated by `pnpm content:download --update`. sha256 is filled on first download and verified afterwards.",
+  "sources": [
+    {
+      "id": "jmdict",
+      "license": "CC BY-SA 4.0 – EDRDG (JMdict), via scriptin/jmdict-simplified",
+      "url": "https://github.com/scriptin/jmdict-simplified/releases/download/3.6.2%2B20261201004531/jmdict-eng-3.6.2%2B20261201004531.json.zip",
+      "file": "jmdict-eng.json.zip",
+      "sha256": "2fcb30973bd818c0202c445f8206901375a1f574a829a350a27c1d5c7688fc3f"
+    },
+    {
+      "id": "kanjidic2",
+      "license": "CC BY-SA 4.0 – EDRDG (KANJIDIC2), via scriptin/jmdict-simplified",
+      "url": "https://github.com/scriptin/jmdict-simplified/releases/download/3.6.2%2B20261201004531/kanjidic2-en-3.6.2%2B20261201004531.json.zip",
+      "file": "kanjidic2-en.json.zip",
+      "sha256": "f931e5bc830398607b886cc276ab7872cc6a88030ee039c09723a879ad3ff763"
+    },
+    {
+      "id": "kradfile",
+      "license": "CC BY-SA 4.0 – EDRDG (KRADFILE), via scriptin/jmdict-simplified",
+      "url": "https://github.com/scriptin/jmdict-simplified/releases/download/3.6.2%2B20261201004531/kradfile-3.6.2%2B20261201004531.json.zip",
+      "file": "kradfile.json.zip",
+      "sha256": "2bcad1ba6095c593fb61cd0a0b3f883104dbea6f9919a87a9082046fa08b48a7"
+    },
+    {
+      "id": "unihan",
+      "license": "Unicode License v3",
+      "url": "https://www.unicode.org/Public/18.0.0/ucd/Unihan.zip",
+      "file": "Unihan.zip",
+      "sha256": "4c93ea9c1f636451729a840978f1667a53886af37ba854fdcce109721c63d43e"
+    }
+  ],
+  "jlptLists": {
+    "license": "CC BY – Jonathan Waller (tanos.co.uk), via Bluskyo/JLPT_Vocabulary (MIT)",
+    "repo": "Bluskyo/JLPT_Vocabulary",
+    "commit": "4358f932937ad0232194a36e9f4f875094910c6b"
+  }
+}

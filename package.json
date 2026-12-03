@@ -14,12 +14,12 @@
     "lint:fix": "biome check --write .",
     "typecheck": "pnpm -r run typecheck",
     "test": "pnpm -r run test",
-    "content:download": "tsx scripts/not-yet.ts content:download M2",
-    "content:validate": "tsx scripts/not-yet.ts content:validate M2",
-    "content:build": "tsx scripts/not-yet.ts content:build M2",
-    "db:generate": "tsx scripts/not-yet.ts db:generate M2",
-    "db:migrate": "tsx scripts/not-yet.ts db:migrate M2",
-    "db:backup": "tsx scripts/not-yet.ts db:backup M2"
+    "content:download": "pnpm --filter @nihongo/scripts run download",
+    "content:validate": "pnpm --filter @nihongo/scripts run validate",
+    "content:build": "pnpm --filter @nihongo/scripts run build-content",
+    "db:generate": "pnpm --filter @nihongo/db run generate",
+    "db:migrate": "pnpm --filter @nihongo/db run migrate",
+    "db:backup": "pnpm --filter @nihongo/scripts run backup"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",

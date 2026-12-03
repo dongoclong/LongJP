@@ -1,0 +1,60 @@
+/** Writes a BuildState into an empty content.db created from content-sql/schema.sql. */
+import type Database from 'better-sqlite3';
+import type { BuildState } from './model';
+
+const toSql = (v: unknown) =>
+  v === null || v === undefined
+    ? null
+    : typeof v === 'boolean'
+      ? Number(v)
+      : typeof v === 'object'
+        ? JSON.stringify(v)
+        : v;
+
+const snake = (s: string) => s.replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`);
+
+function insertRows(
+  sqlite: Database.Database,
+  table: string,
+  rows: Record<string, unknown>[],
+): void {
+  const first = rows[0];
+  if (!first) return;
+  const columns = Object.keys(first);
+  const stmt = sqlite.prepare(
+    `insert into "${table}" (${columns.map((c) => `"${snake(c)}"`).join(', ')}) values (${columns.map(() => '?').join(', ')})`,
+  );
+  for (const row of rows) stmt.run(...columns.map((c) => toSql(row[c])));
+}
+
+/** Columns that exist only for building (not in the table). */
+const BUILD_ONLY = new Set(['file']);
+
+export function writeState(sqlite: Database.Database, state: BuildState): void {
+  sqlite.transaction(() => {
+    const items = [...state.items.values()].sort((a, b) => a.id.localeCompare(b.id));
+    insertRows(sqlite, 'items', items as unknown as Record<string, unknown>[]);
+    for (const [table, rows] of state.rows) {
+      const list = [...rows.entries()]
+        .sort(([a], [b]) => a.localeCompare(b))
+        .map(([itemId, row]) =>
+          Object.fromEntries([
+            ['itemId', itemId],
+            ...Object.entries(row).filter(([k]) => !BUILD_ONLY.has(k)),
+          ]),
+        );
+      insertRows(sqlite, table, list);
+    }
+    insertRows(
+      sqlite,
+      'item_links',
+      [...state.links.values()].sort((a, b) =>
+        `${a.fromId}|${a.toId}`.localeCompare(`${b.fromId}|${b.toId}`),
+      ),
+    );
+    insertRows(sqlite, 'rule_items', [...state.ruleItems.values()]);
+    insertRows(sqlite, 'grammar_questions', state.grammarQuestions);
+    insertRows(sqlite, 'syllabus', state.syllabus);
+    insertRows(sqlite, 'syllabus_levels', state.syllabusLevels);
+  })();
+}

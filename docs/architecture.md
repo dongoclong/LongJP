@@ -156,7 +156,7 @@ Không bao giờ dùng ID tự tăng của SQLite cho nội dung. Đổi slug = 
 - `kanji` – `item_id`, `char`, `on_readings`, `kun_readings`, `han_viet`, `meanings_vi`, `meanings_en`, `stroke_count`, `components`
 - `vocab` – `item_id`, `forms` (cách viết), `readings`, `meanings_vi`, `meanings_en`, `pos`, `frequency_rank`
 - `grammar` – `item_id`, `pattern`, `structure`, `explanation_vi`, `notes`, `syllabus_order`
-- `passages` – `item_id`, `kind` (`reading` | `dialogue`), `ja`, `vi`, `speakers` (JSON, cho hội thoại nhiều giọng), `questions` (JSON), `char_count`, `audio_key`
+- `passages` – `item_id`, `kind` (`reading` | `dialogue`), `ja`, `vi`, `speakers` (JSON, cho hội thoại nhiều giọng), `lines` (JSON `{speaker, ja}` từng câu của hội thoại), `questions` (JSON), `char_count`, `audio_key`
 - `templates` – `item_id`, `doc_type`, `structure` (JSON: các phần bắt buộc), `phrase_ids` (JSON), `example_ja`, `checklist` (JSON: tiêu chí AI chấm)
 - `syllabus` – `jlpt_level`, `item_id`, `order` – checklist bắt buộc từng cấp, dùng tính độ phủ
 - `sentences` – `item_id`, `ja`, `reading`, `vi`, `en`, `audio_key`
@@ -223,10 +223,12 @@ Không bao giờ dùng ID tự tăng của SQLite cho nội dung. Đổi slug = 
 - Build lưu cấp JLPT cho mọi từ có trong danh sách N5–N1 (không chỉ N5–N3), để từ thêm từ Mining (specs S8.3) hiển thị đúng cấp.
 - Đổi/xóa ID có lịch sử ôn: `content/migrations/*.yaml` hoặc `deprecated: true` (specs.md S6).
 - Nghĩa tiếng Việt: JMdict không có tiếng Việt → lấy từ `content/overrides/meanings-vi/*.yaml` (AI dịch nháp từ nghĩa tiếng Anh bằng `scripts/draft-vi-meanings.ts`, Long duyệt, đánh `reviewed: true`). Thiếu thì hiển thị nghĩa tiếng Anh và card "gõ nghĩa" chuyển sang dạng chọn đáp án.
-- Hán Việt: import từ Unihan `kVietnamese`. Kanji không có giá trị trực tiếp → tra biến thể phồn thể qua `kTraditionalVariant` / `kSemanticVariant` / `kZVariant` rồi lấy âm của chữ đó. Sửa tay trong `content/overrides/han-viet.yaml`. Build in báo cáo số kanji còn thiếu Hán Việt.
+- Hán Việt: import từ Unihan `kVietnamese`. Kanji không có giá trị trực tiếp → tra biến thể phồn thể qua `kTraditionalVariant` / `kSemanticVariant` / `kZVariant` rồi lấy âm của chữ đó (tra cả hai chiều). Vẫn thiếu → trường `vietnam` của KANJIDIC2, xếp **cuối** vì có lẫn âm Nôm. Nguồn của từng kanji ghi trong báo cáo build. Sửa tay trong `content/overrides/han-viet.yaml`. Build in báo cáo số kanji còn thiếu Hán Việt.
 - Tạo bảng cho `content.db`: dùng drizzle-kit **generate** từ `content-schema.ts` ra một file SQL (`packages/db/content-sql/schema.sql`, commit), script build chạy file đó trên DB trống. Không dùng migration tăng dần cho content.
 - JMdict thỉnh thoảng gộp/xóa entry → `ent_seq` cũ có thể biến mất. Build so với danh sách ID của lần build trước (`content/ids.snapshot.txt`, commit) và **báo lỗi** nếu có ID biến mất; card ở `user.db` trỏ tới ID không còn → tự `suspended`, không làm vỡ app.
 - Build kiểm tra đồ thị `requires`: không có vòng, không trỏ tới item ngoài bộ nội dung.
+- Từ vựng trong `content/lists/` tra JMdict theo `form` + `reading`; nhiều entry khớp → chọn entry common có `ent_seq` nhỏ nhất và ghi vào báo cáo (override thì phải khớp đúng một entry, không thì build lỗi). Báo cáo đầy đủ: `data/content-build-report.json`.
+- `content/syllabus/<cấp>.yaml` sinh lần đầu từ `content/lists/` bằng `pnpm --filter @nihongo/scripts run generate-syllabus <cấp>` (kanji + từ, ngữ pháp trống, `complete: false`), sau đó sửa tay.
 
 ---
 

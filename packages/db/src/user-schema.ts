@@ -1,0 +1,211 @@
+/**
+ * user.db – Long's progress. Precious: migrations only (drizzle-kit), never rebuilt (architecture.md §4.5).
+ * Change this file → `pnpm db:generate` → review the SQL → commit → `pnpm db:migrate`.
+ * Times are ISO 8601 UTC strings; `study_day` columns are getStudyDay() strings (YYYY-MM-DD).
+ */
+import type { CardType, ErrorType, JlptLevel } from '@nihongo/shared';
+import { sql } from 'drizzle-orm';
+import { index, integer, primaryKey, real, sqliteTable, text } from 'drizzle-orm/sqlite-core';
+
+const json = <T>(name: string) => text(name, { mode: 'json' }).$type<T>();
+const bool = (name: string) => integer(name, { mode: 'boolean' });
+const createdAt = () =>
+  text('created_at').notNull().default(sql`(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`);
+
+export type ItemStatus = 'locked' | 'available' | 'learning' | 'learned';
+
+/** "Learned or not" lives here (specs.md S1.4). Transitions are one-way. */
+export const itemProgress = sqliteTable(
+  'item_progress',
+  {
+    itemId: text('item_id').primaryKey(),
+    status: text('status').$type<ItemStatus>().notNull(),
+    unlockedAt: text('unlocked_at'),
+    unlockedReason: text('unlocked_reason').$type<'auto' | 'manual'>(),
+    learnedAt: text('learned_at'),
+  },
+  (t) => [index('item_progress_status').on(t.status)],
+);
+
+/** Personal items that only exist for Long (specs.md S8.3, S13). */
+export const userItems = sqliteTable('user_items', {
+  itemId: text('item_id').primaryKey(),
+  origin: text('origin')
+    .$type<'mining' | 'speaking' | 'read-aloud' | 'real-talk' | 'manual'>()
+    .notNull(),
+  data: json<Record<string, unknown>>('data').notNull(),
+  createdAt: createdAt(),
+});
+
+/** FSRS state per card; id = `<itemId>#<cardType>` (specs.md S5). state: 0 New, 1 Learning, 2 Review, 3 Relearning. */
+export const cards = sqliteTable(
+  'cards',
+  {
+    id: text('id').primaryKey(),
+    itemId: text('item_id').notNull(),
+    cardType: text('card_type').$type<CardType>().notNull(),
+    due: text('due').notNull(),
+    stability: real('stability').notNull(),
+    difficulty: real('difficulty').notNull(),
+    elapsedDays: integer('elapsed_days').notNull(),
+    scheduledDays: integer('scheduled_days').notNull(),
+    learningSteps: integer('learning_steps').notNull(),
+    reps: integer('reps').notNull(),
+    lapses: integer('lapses').notNull(),
+    state: integer('state').notNull(),
+    lastReview: text('last_review'),
+    suspended: bool('suspended').notNull().default(false),
+    createdAt: createdAt(),
+  },
+  (t) => [index('cards_due').on(t.suspended, t.due), index('cards_item').on(t.itemId)],
+);
+
+/** Append-only answer history – source of every statistic; never updated or deleted. */
+export const reviewLogs = sqliteTable(
+  'review_logs',
+  {
+    id: integer('id').primaryKey({ autoIncrement: true }),
+    cardId: text('card_id').notNull(),
+    mode: text('mode').$type<'lesson' | 'review' | 'practice'>().notNull(),
+    answerText: text('answer_text').notNull(),
+    /** `other` is never logged (specs.md S4.2). */
+    result: text('result').$type<'correct' | 'near' | 'wrong'>().notNull(),
+    errorType: text('error_type').$type<ErrorType>(),
+    /** Rules of the item at answer time only (specs.md S4.6). */
+    ruleIds: json<string[]>('rule_ids').notNull(),
+    rating: integer('rating'),
+    overridden: bool('overridden').notNull().default(false),
+    durationMs: integer('duration_ms'),
+    reviewedAt: text('reviewed_at').notNull(),
+    studyDay: text('study_day').notNull(),
+    /** FSRS card state before this answer – for "Tôi đúng" undo and later parameter tuning. */
+    cardBefore: json<Record<string, unknown>>('card_before'),
+  },
+  (t) => [
+    index('review_logs_card').on(t.cardId, t.reviewedAt),
+    index('review_logs_day').on(t.studyDay),
+  ],
+);
+
+export const tests = sqliteTable('tests', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+  kind: text('kind').$type<'session_quiz' | 'kanji' | 'mini_mock' | 'full_mock'>().notNull(),
+  jlptLevel: text('jlpt_level').$type<JlptLevel>(),
+  startedAt: text('started_at').notNull(),
+  finishedAt: text('finished_at'),
+  postponedTo: text('postponed_to'),
+  scoreJson: json<Record<string, unknown>>('score_json'),
+});
+
+export const testAnswers = sqliteTable(
+  'test_answers',
+  {
+    id: integer('id').primaryKey({ autoIncrement: true }),
+    testId: integer('test_id').notNull(),
+    itemId: text('item_id'),
+    questionType: text('question_type').notNull(),
+    choice: text('choice'),
+    isCorrect: bool('is_correct'),
+    flagged: bool('flagged').notNull().default(false),
+    ruleIds: json<string[]>('rule_ids').notNull(),
+    durationMs: integer('duration_ms'),
+  },
+  (t) => [index('test_answers_test').on(t.testId)],
+);
+
+/** One row per study day touched by the streak logic (specs.md S3); totals live in settings. */
+export const streak = sqliteTable('streak', {
+  studyDay: text('study_day').primaryKey(),
+  completed: bool('completed').notNull().default(false),
+  usedLeaveTicket: bool('used_leave_ticket').notNull().default(false),
+  vacation: bool('vacation').notNull().default(false),
+});
+
+export const speakingSessions = sqliteTable('speaking_sessions', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+  scenario: text('scenario').notNull(),
+  transcript: json<unknown[]>('transcript').notNull(),
+  reviewJson: json<Record<string, unknown>>('review_json'),
+  startedAt: text('started_at').notNull(),
+});
+
+export const readAloudAttempts = sqliteTable('read_aloud_attempts', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+  passageId: text('passage_id').notNull(),
+  level: integer('level').notNull(),
+  transcript: text('transcript'),
+  matchRatio: real('match_ratio'),
+  speedRatio: real('speed_ratio'),
+  aiReviewJson: json<Record<string, unknown>>('ai_review_json'),
+  recordingFile: text('recording_file'),
+  createdAt: createdAt(),
+});
+
+export const shadowingLogs = sqliteTable('shadowing_logs', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+  itemId: text('item_id').notNull(),
+  selfRating: text('self_rating').$type<'good' | 'ok' | 'not-yet'>().notNull(),
+  createdAt: createdAt(),
+});
+
+/** Sensitive: never sent to AI/Telegram/logs (specs.md S11). */
+export const realTalkLogs = sqliteTable('real_talk_logs', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+  date: text('date').notNull(),
+  context: text('context').notNull(),
+  missedPhrases: json<string[]>('missed_phrases').notNull(),
+  notes: text('notes'),
+});
+
+/** Sensitive: may contain customer documents – never leaves user.db (specs.md S11, R16). */
+export const miningEntries = sqliteTable('mining_entries', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+  sourceLabel: text('source_label'),
+  sourceText: text('source_text'),
+  surface: text('surface').notNull(),
+  lemma: text('lemma'),
+  sentence: text('sentence'),
+  status: text('status').notNull(),
+  createdAt: createdAt(),
+});
+
+/** Written before sending so a restart never sends twice (specs.md S15). */
+export const notifications = sqliteTable(
+  'notifications',
+  {
+    id: integer('id').primaryKey({ autoIncrement: true }),
+    kind: text('kind')
+      .$type<
+        'morning' | 'streak_warning' | 'streak_settled' | 'tip' | 'milestone' | 'test_result'
+      >()
+      .notNull(),
+    studyDay: text('study_day').notNull(),
+    sentAt: text('sent_at'),
+    channel: text('channel').$type<'telegram'>().notNull(),
+  },
+  (t) => [index('notifications_day').on(t.studyDay, t.kind)],
+);
+
+export const botSessions = sqliteTable('bot_sessions', {
+  chatId: text('chat_id').primaryKey(),
+  mode: text('mode').$type<'review' | 'quiz' | 'chat'>().notNull(),
+  queue: json<string[]>('queue').notNull(),
+  current: text('current'),
+  updatedAt: text('updated_at').notNull(),
+});
+
+export const settings = sqliteTable('settings', {
+  key: text('key').primaryKey(),
+  value: json<unknown>('value').notNull(),
+});
+
+export const aiUsage = sqliteTable(
+  'ai_usage',
+  {
+    date: text('date').notNull(),
+    requests: integer('requests').notNull().default(0),
+    inputTokens: integer('input_tokens').notNull().default(0),
+    outputTokens: integer('output_tokens').notNull().default(0),
+  },
+  (t) => [primaryKey({ columns: [t.date] })],
+);

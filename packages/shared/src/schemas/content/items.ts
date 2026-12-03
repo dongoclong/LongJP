@@ -1,0 +1,251 @@
+import { z } from 'zod';
+import { RULE_TYPES } from '../../constants';
+import {
+  answerInput,
+  authored,
+  cultureId,
+  grammarId,
+  itemId,
+  jaExample,
+  jlptLevel,
+  kanjiId,
+  nonEmpty,
+  nullableJlptLevel,
+  passageId,
+  phraseId,
+  questionIdFor,
+  radicalId,
+  register,
+  ruleId,
+  skills,
+  tags,
+  templateId,
+  tracks,
+} from './common';
+
+const optionalItemMeta = {
+  skills: skills.optional(),
+  tags: tags.optional(),
+};
+
+// --- rule (business.md §5) ---------------------------------------------------------------------
+
+const ruleExample = z.strictObject({ item: itemId, note: nonEmpty.optional() });
+
+export const ruleSchema = z.strictObject({
+  id: ruleId,
+  ruleType: z.enum(RULE_TYPES),
+  jlptLevel: nullableJlptLevel,
+  tracks,
+  register,
+  title: nonEmpty,
+  explanationVi: nonEmpty,
+  /** phonetic-component / semantic-radical rules point at the shared component. */
+  component: z.union([radicalId, kanjiId]).optional(),
+  examples: z.array(ruleExample).min(1),
+  exceptions: z.array(ruleExample),
+  question: z
+    .strictObject({
+      promptVi: nonEmpty,
+      input: answerInput,
+      accepted: z.array(nonEmpty).min(1),
+    })
+    .optional(),
+  ...optionalItemMeta,
+  ...authored,
+});
+export type RuleContent = z.infer<typeof ruleSchema>;
+
+// --- grammar (+ cloze questions) ---------------------------------------------------------------
+
+const nearMiss = z.strictObject({ answer: nonEmpty, hint: nonEmpty });
+
+export const grammarSchema = z
+  .strictObject({
+    id: grammarId,
+    jlptLevel,
+    syllabusOrder: z.number().int().positive(),
+    tracks,
+    register,
+    pattern: nonEmpty,
+    structure: nonEmpty,
+    explanationVi: nonEmpty,
+    confusableWith: z.array(grammarId).optional(),
+    requires: z.array(itemId).optional(),
+    rules: z.array(ruleId).optional(),
+    examples: z.array(jaExample).min(1),
+    questions: z.array(
+      z.strictObject({
+        id: z.string(),
+        sentence: nonEmpty,
+        vi: nonEmpty,
+        accepted: z.array(nonEmpty).min(1),
+        nearMiss: z.array(nearMiss).optional(),
+        /** Enables the grammar-contrast card (specs.md S5). */
+        contrastWith: grammarId.optional(),
+        register: register.optional(),
+        ...authored,
+      }),
+    ),
+    ...optionalItemMeta,
+    ...authored,
+  })
+  .superRefine((grammar, ctx) => {
+    const idSchema = questionIdFor(grammar.id);
+    grammar.questions.forEach((q, i) => {
+      if (!idSchema.safeParse(q.id).success) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['questions', i, 'id'],
+          message: `must be "${grammar.id}#q<n>"`,
+        });
+      }
+    });
+  });
+export type GrammarContent = z.infer<typeof grammarSchema>;
+
+// --- phrase ------------------------------------------------------------------------------------
+
+export const phraseSchema = z.strictObject({
+  id: phraseId,
+  tracks,
+  jlptLevel: nullableJlptLevel,
+  register,
+  situation: nonEmpty,
+  ja: nonEmpty,
+  vi: nonEmpty,
+  /** Natural variants in the same register, accepted by phrase-recall (specs.md S4.4). */
+  accepted: z.array(nonEmpty).optional(),
+  altRegisters: z.array(z.strictObject({ register, ja: nonEmpty })).optional(),
+  rules: z.array(ruleId).optional(),
+  requires: z.array(itemId).optional(),
+  ...optionalItemMeta,
+  ...authored,
+});
+export type PhraseContent = z.infer<typeof phraseSchema>;
+
+// --- culture (business.md §7.1) ----------------------------------------------------------------
+
+export const cultureSchema = z
+  .strictObject({
+    id: cultureId,
+    topic: nonEmpty,
+    tracks,
+    jlptLevel: nullableJlptLevel.optional(),
+    register: register.optional(),
+    title: nonEmpty,
+    titleJa: nonEmpty.optional(),
+    storyVi: nonEmpty,
+    outcomeVi: nonEmpty.optional(),
+    lessonVi: nonEmpty,
+    phrases: z.array(jaExample).min(1),
+    phraseIds: z.array(phraseId).optional(),
+    dos: z.array(nonEmpty),
+    donts: z.array(nonEmpty),
+    quiz: z.strictObject({
+      situationVi: nonEmpty,
+      choices: z.array(nonEmpty).min(2).max(4),
+      /** 1-based index into choices. */
+      answer: z.number().int().min(1),
+      explanationVi: nonEmpty,
+    }),
+    /** CLAUDE.md: stories from real experience must be fully anonymised before entering content/. */
+    anonymized: z.literal(true, 'culture stories must be anonymized: true'),
+    ...optionalItemMeta,
+    ...authored,
+  })
+  .superRefine((c, ctx) => {
+    if (c.quiz.answer > c.quiz.choices.length) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['quiz', 'answer'],
+        message: 'answer is past the last choice',
+      });
+    }
+  });
+export type CultureContent = z.infer<typeof cultureSchema>;
+
+// --- template ----------------------------------------------------------------------------------
+
+export const templateSchema = z.strictObject({
+  id: templateId,
+  docType: nonEmpty,
+  tracks,
+  jlptLevel: nullableJlptLevel.optional(),
+  register,
+  titleVi: nonEmpty,
+  structure: z.array(z.strictObject({ key: nonEmpty, ja: nonEmpty, required: z.boolean() })).min(1),
+  phrases: z.array(z.strictObject({ ja: nonEmpty, vi: nonEmpty })),
+  phraseIds: z.array(phraseId).optional(),
+  exampleJa: nonEmpty.optional(),
+  checklist: z.array(nonEmpty).min(1),
+  ...optionalItemMeta,
+  ...authored,
+});
+export type TemplateContent = z.infer<typeof templateSchema>;
+
+// --- passage (reading / multi-speaker dialogue) ------------------------------------------------
+
+const choiceQuestion = z.strictObject({
+  id: z.string(),
+  promptJa: nonEmpty,
+  choices: z.array(nonEmpty).min(2).max(4),
+  answer: z.number().int().min(1),
+});
+
+const passageBase = {
+  id: passageId,
+  jlptLevel: nullableJlptLevel,
+  tracks,
+  register,
+  questions: z.array(choiceQuestion).min(1),
+  ...optionalItemMeta,
+  ...authored,
+};
+
+export const passageSchema = z
+  .discriminatedUnion('kind', [
+    z.strictObject({ kind: z.literal('reading'), ja: nonEmpty, vi: nonEmpty, ...passageBase }),
+    z.strictObject({
+      kind: z.literal('dialogue'),
+      speakers: z
+        .array(z.strictObject({ id: nonEmpty, name: nonEmpty, voice: nonEmpty.optional() }))
+        .min(2),
+      lines: z.array(z.strictObject({ speaker: nonEmpty, ja: nonEmpty })).min(1),
+      /** Summary in Vietnamese (optional for dialogues). */
+      vi: nonEmpty.optional(),
+      ...passageBase,
+    }),
+  ])
+  .superRefine((p, ctx) => {
+    const idSchema = questionIdFor(p.id);
+    p.questions.forEach((q, i) => {
+      if (!idSchema.safeParse(q.id).success) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['questions', i, 'id'],
+          message: `must be "${p.id}#q<n>"`,
+        });
+      }
+      if (q.answer > q.choices.length) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['questions', i, 'answer'],
+          message: 'answer is past the last choice',
+        });
+      }
+    });
+    if (p.kind === 'dialogue') {
+      const speakerIds = new Set(p.speakers.map((s) => s.id));
+      p.lines.forEach((line, i) => {
+        if (!speakerIds.has(line.speaker)) {
+          ctx.addIssue({
+            code: 'custom',
+            path: ['lines', i, 'speaker'],
+            message: `unknown speaker "${line.speaker}"`,
+          });
+        }
+      });
+    }
+  });
+export type PassageContent = z.infer<typeof passageSchema>;

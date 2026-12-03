@@ -6,7 +6,17 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!**/dist", "!**/*.md", "!.claude", "!docs", "!content", "!design"]
+    "includes": [
+      "**",
+      "!**/dist",
+      "!**/*.md",
+      "!packages/db/migrations",
+      "!packages/db/content-sql",
+      "!.claude",
+      "!docs",
+      "!content",
+      "!design"
+    ]
   },
   "formatter": {
     "enabled": true,
