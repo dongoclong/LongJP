@@ -295,18 +295,31 @@ importers:
 
   scripts:
     dependencies:
+      '@nihongo/db':
+        specifier: workspace:*
+        version: link:../packages/db
       '@nihongo/shared':
         specifier: workspace:*
         version: link:../packages/shared
+      better-sqlite3:
+        specifier: ^13.2.0
+        version: 13.2.0
       fflate:
         specifier: ^0.8.3
         version: 0.8.3
+      wanakana:
+        specifier: ^5.3.1
+        version: 5.3.1
       yaml:
         specifier: ^2.9.1
         version: 2.9.1
       zod:
         specifier: ^4.6.7
         version: 4.6.7
+    devDependencies:
+      '@types/better-sqlite3':
+        specifier: ^9.6.0
+        version: 9.6.0
 
 packages:
 

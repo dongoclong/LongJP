@@ -8,8 +8,8 @@
 
 - **Milestone:** **M2 – DB + content pipeline (N5)** (Long yêu cầu 2026-12-03, sau khi merge M1)
 - **Branch:** `m2-content-pipeline`
-- **Bước đang làm:** B4 – `scripts/build-content.ts` phần từ điển (`dict_entries`, `dict_forms`, `dict_fts`, cấp JLPT) + tra từ
-- **Bước tiếp theo:** làm B4 theo Kế hoạch.
+- **Bước đang làm:** B5 – build item: kanji (`scripts/build/kanji.ts`), vocab (`scripts/build/vocab.ts`), YAML tự soạn + overrides (`scripts/build/authored.ts`), ghép trong `scripts/build-content.ts`
+- **Bước tiếp theo:** làm B5 theo Kế hoạch.
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -19,7 +19,7 @@ Quyết định: danh sách JLPT = tanos qua `Bluskyo/JLPT_Vocabulary` (`data/{v
 - [x] B1 `constants.ts` (JlptLevel, Track, Register, Skill, ItemType, RuleType, CardType, ErrorType) + zod schema cho mọi loại YAML trong `content/_examples/` + `scripts/validate-content.ts` + test
 - [x] B2 `packages/db`: Drizzle schema `content.db` (4.4) + `user.db` (4.5), drizzle-kit, migration đầu user.db, `content-sql/schema.sql`, `client.ts`, `db:generate`/`db:migrate`
 - [x] B3 ~~`scripts/download-sources.ts` + `content/sources.lock.json`~~ (đã xong sớm, sha256 đã ghi); `scripts/import-jlpt-lists.ts` → `content/lists/n{1..5}-kanji.txt`, `n{1..5}-vocab.tsv`
-- [ ] B4 `scripts/build-content.ts` phần từ điển: `dict_entries`, `dict_forms`, FTS5 trigram, cấp JLPT N5–N1; hàm tra từ + test (1 ký tự, 2 ký tự, romaji)
+- [x] B4 `scripts/build-content.ts` phần từ điển: `dict_entries`, `dict_forms`, FTS5 trigram, cấp JLPT N5–N1; hàm tra từ + test (1 ký tự, 2 ký tự, romaji)
 - [ ] B5 build item: kanji (KANJIDIC2 + KRADFILE + Hán Việt Unihan qua biến thể), vocab (form+reading → ent_seq), `requires` vocab → kanji; overrides + cổng `reviewed` (S8.2); YAML tự soạn (bỏ `_*`)
 - [ ] B6 Kiểm tra: đồ thị `requires`, `ids.snapshot.txt` (S6), `content/migrations/`; báo cáo thiếu Hán Việt / nghĩa Việt / từ không tra được; test build 2 lần ID không đổi
 - [ ] B7 `content/syllabus/n5.yaml` (sinh từ list, grammar trống, `complete: false`) + bảng `syllabus`
@@ -32,6 +32,7 @@ Quyết định: danh sách JLPT = tanos qua `Bluskyo/JLPT_Vocabulary` (`data/{v
 - **Thay đổi chưa commit:** không có.
 - `scripts/` giờ là package `@nihongo/scripts` trong workspace (có typecheck + vitest riêng); `@nihongo/shared/content` = zod schema YAML.
 - `packages/db`: migration user.db ở `packages/db/migrations/0000_user_db.sql` (**đã commit → không sửa**, đổi schema thì `pnpm db:generate` sinh file mới); `content-sql/schema.sql` sinh lại được. `better-sqlite3` được phép build trong `pnpm-workspace.yaml`.
+- `pnpm content:build` hiện ~1 phút (vacuum chiếm phần lớn), `content.db` ~145 MB. Tra tiếng Anh (FTS trên gloss) xếp hạng còn kém – để M6 (Mining).
 - **Kiểm tra lần cuối:** M1 – CI xanh trên PR #1.
 
 ## Đang chờ Long
