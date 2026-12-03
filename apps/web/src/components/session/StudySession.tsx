@@ -194,6 +194,27 @@ export function StudySession({
       onExit={leave}
       progress={shownTotal === 0 ? 0 : state.answered / shownTotal}
       label={t.progress(state.answered, shownTotal)}
+      // every key keeps its slot in both phases – keys never move (no layout shift)
+      footer={
+        <footer className="hidden flex-wrap justify-center gap-x-5 gap-y-2 px-4 pt-8 pb-6 text-xs text-muted-foreground sm:flex">
+          <Slot show keys="Esc" label={t.keys.exit} />
+          <Slot show={inResult} keys="R" label={t.keys.replay} />
+          <Slot show={inResult && q.rules.length > 0} keys="F" label={t.keys.rule} />
+          <Slot show={inResult && cur.sync === 'deferred'} keys="E" label={t.keys.easy} />
+          <Slot show={inResult} keys="H" label={t.keys.furigana} />
+          <Slot show={canOverride} keys="Z" label={t.keys.override} />
+          <Slot show={inResult} keys="?" label={t.keys.help} />
+          <span className="w-24">
+            {inResult ? (
+              <Shortcut keys="↵" label={t.keys.next} />
+            ) : q.inputMode === 'choice' ? (
+              <Shortcut keys="1–4" label={t.keys.choose} />
+            ) : (
+              <Shortcut keys="↵" label={t.keys.submit} />
+            )}
+          </span>
+        </footer>
+      }
     >
       <div
         key={cur.token}
@@ -240,30 +261,15 @@ export function StudySession({
 
       {panel === 'rule' && <RulePanel rules={q.rules} onClose={() => setPanel(null)} />}
       {panel === 'help' && <HelpPanel onClose={() => setPanel(null)} />}
-
-      <footer className="mt-auto hidden flex-wrap justify-center gap-x-5 gap-y-2 pt-8 pb-6 text-xs text-muted-foreground sm:flex">
-        {inResult ? (
-          <>
-            <Shortcut keys="R" label={t.keys.replay} />
-            {q.rules.length > 0 && <Shortcut keys="F" label={t.keys.rule} />}
-            {cur.sync === 'deferred' && <Shortcut keys="E" label={t.keys.easy} />}
-            <Shortcut keys="H" label={t.keys.furigana} />
-            {canOverride && <Shortcut keys="Z" label={t.keys.override} />}
-            <Shortcut keys="?" label={t.keys.help} />
-            <Shortcut keys="↵" label={t.keys.next} />
-          </>
-        ) : (
-          <>
-            {q.inputMode === 'choice' ? (
-              <Shortcut keys="1–4" label={t.keys.choose} />
-            ) : (
-              <Shortcut keys="↵" label={t.keys.submit} />
-            )}
-            <Shortcut keys="Esc" label={t.keys.exit} />
-          </>
-        )}
-      </footer>
     </SessionFrame>
+  );
+}
+
+function Slot({ show, keys, label }: { show: boolean; keys: string; label: string }) {
+  return (
+    <span className={show ? undefined : 'invisible'} aria-hidden={!show || undefined}>
+      <Shortcut keys={keys} label={label} />
+    </span>
   );
 }
 
@@ -271,11 +277,13 @@ function SessionFrame({
   onExit,
   progress,
   label,
+  footer,
   children,
 }: {
   onExit: () => void;
   progress: number;
   label: string;
+  footer?: React.ReactNode;
   children: React.ReactNode;
 }) {
   return (
@@ -301,6 +309,7 @@ function SessionFrame({
       <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col items-center px-4 pt-4 sm:pt-10">
         {children}
       </main>
+      {footer}
     </div>
   );
 }
