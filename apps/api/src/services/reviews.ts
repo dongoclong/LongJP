@@ -19,8 +19,7 @@ import { and, asc, desc, eq, inArray, lte } from 'drizzle-orm';
 import type { ServiceContext } from '../context';
 import { AppError } from '../errors';
 import { openExtraCards } from './cards';
-import { getRule } from './items';
-import { buildQuestion, type CardRef, checkContextFor, type Question } from './questions';
+import { buildQuestion, type CardRef, checkContextFor, type Question, rulesOf } from './questions';
 import { ratingValue, type SrsState, schedule } from './srs';
 import { solidItemIds, syncItemProgress } from './unlock';
 
@@ -147,12 +146,6 @@ function loadCard(ctx: ServiceContext, cardId: string): CardRow {
   if (card.suspended)
     throw new AppError(409, 'REVIEW_CARD_SUSPENDED', `Card ${cardId} is suspended`);
   return card;
-}
-
-function rulesOf(ctx: ServiceContext, itemId: string) {
-  return (ctx.index.rulesOfItem.get(itemId) ?? [])
-    .filter((r) => ctx.index.isLearnable(r))
-    .map((id) => ({ id, title: getRule(ctx, id)?.title ?? id }));
 }
 
 export function answerCard(ctx: ServiceContext, cardId: string, input: AnswerInput): AnswerOutcome {

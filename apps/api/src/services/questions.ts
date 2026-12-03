@@ -39,6 +39,8 @@ export interface Question {
   check: Omit<CheckInput, 'given'>;
   /** Grammar question ID when the card asks one (`g:…#q<n>`). */
   questionId?: string;
+  /** Rules of the item – the tip shown after answering (business 8.1, key F). */
+  rules: { id: string; title: string }[];
 }
 
 /** Card row fields a question depends on. */
@@ -105,7 +107,7 @@ function meaningQuestion(
   text: string,
   vi: string[] | null,
   en: string[],
-): Omit<Question, 'cardId' | 'itemId' | 'cardType'> {
+): Omit<Question, 'cardId' | 'itemId' | 'cardType' | 'rules'> {
   if (vi && vi.length > 0) {
     return {
       inputMode: 'vi',
@@ -134,8 +136,20 @@ function confusableGroups(ctx: ServiceContext, form: string): string[][] {
   return groups;
 }
 
+/** Learnable rules of an item with their titles. */
+export function rulesOf(ctx: ServiceContext, itemId: string): { id: string; title: string }[] {
+  return (ctx.index.rulesOfItem.get(itemId) ?? [])
+    .filter((r) => ctx.index.isLearnable(r))
+    .map((id) => ({ id, title: getRule(ctx, id)?.title ?? id }));
+}
+
 /** null = this card type cannot be asked with the content we have (it is skipped). */
 export function buildQuestion(ctx: ServiceContext, card: CardRef): Question | null {
+  const q = questionBody(ctx, card);
+  return q && { ...q, rules: rulesOf(ctx, card.itemId) };
+}
+
+function questionBody(ctx: ServiceContext, card: CardRef): Omit<Question, 'rules'> | null {
   const base = { cardId: card.id, itemId: card.itemId, cardType: card.cardType };
   const t = card.cardType;
 

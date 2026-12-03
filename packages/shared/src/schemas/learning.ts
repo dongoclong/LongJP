@@ -44,6 +44,8 @@ export const questionSchema = z.object({
   choices: z.array(z.string()).optional(),
   check: checkInputSchema,
   questionId: z.string().optional(),
+  /** Rules of the item, shown after answering (key F). */
+  rules: z.array(z.object({ id: z.string(), title: z.string() })),
 });
 export type QuestionDto = z.infer<typeof questionSchema>;
 
