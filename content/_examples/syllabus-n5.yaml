@@ -1,0 +1,10 @@
+# Checklist bắt buộc của một cấp = mẫu số để tính độ phủ (specs.md S9).
+# ID có trong checklist nhưng chưa có nội dung vẫn được đếm (là "chưa học").
+level: N5
+complete: false        # true khi đã nhập đủ checklist của cấp này
+source: "tanos (CC BY) cho kanji/từ; khung Minna cho thứ tự ngữ pháp"
+kanji: ["k:一", "k:二", "k:三", "k:日", "k:学", "k:生", "k:名"]
+vocab:
+  - { form: "学校", reading: "がっこう" }
+  - { form: "先生", reading: "せんせい" }
+grammar: ["g:te-iru", "g:te-kudasai", "g:tai"]

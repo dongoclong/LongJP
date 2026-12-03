@@ -1,0 +1,62 @@
+# Mẫu rule. Một file một nhóm rule. ID không đổi sau khi đã dùng.
+- id: r:han-viet-nh-to-ei
+  ruleType: han-viet-on
+  jlptLevel: N5
+  tracks: [jlpt]
+  register: neutral
+  title: "Hán Việt tận cùng -nh → âm On tận cùng イ"
+  explanationVi: >
+    Kanji có âm Hán Việt tận cùng bằng -nh thường có âm On tận cùng bằng イ
+    (エイ, セイ, メイ…). Nhiều chữ có thêm một âm On cũ (呉音) tận cùng ョウ.
+  examples:
+    - { item: "k:生", note: "sinh → セイ (thêm ショウ)" }
+    - { item: "k:名", note: "danh → メイ (thêm ミョウ)" }
+    - { item: "k:晴", note: "tình → セイ" }
+  exceptions:
+    - { item: "k:平", note: "bình → ヘイ, còn âm ビョウ (呉音)" }
+  question:
+    promptVi: "Hán Việt tận cùng -nh, âm On thường tận cùng bằng gì?"
+    input: kana
+    accepted: ["い"]
+  source: own
+  reviewed: true
+
+- id: r:phonetic-sei-ao
+  ruleType: phonetic-component
+  jlptLevel: N4
+  tracks: [jlpt]
+  register: neutral
+  title: "Chữ có thành phần 青 thường đọc セイ"
+  explanationVi: >
+    Phần 青 giữ âm, phần còn lại gợi nghĩa: 日 (mặt trời) → 晴 trời nắng,
+    氵 (nước) → 清 trong sạch.
+  component: "rad:青"
+  examples:
+    - { item: "k:晴", note: "セイ – trời nắng" }
+    - { item: "k:清", note: "セイ – trong sạch" }
+    - { item: "k:静", note: "セイ – yên tĩnh (còn ジョウ)" }
+    - { item: "k:精", note: "セイ – tinh (còn ショウ)" }
+  exceptions: []
+  source: own
+  reviewed: true
+
+- id: r:sound-change-sokuon
+  ruleType: sound-change
+  jlptLevel: N5
+  tracks: [jlpt]
+  register: neutral
+  title: "Âm On tận cùng ク/ツ/チ + âm hàng か・さ・た・は → っ"
+  explanationVi: >
+    Khi ghép từ, âm On kết thúc bằng ク, ツ, チ đứng trước âm bắt đầu bằng
+    k, s, t, h thường bị rút thành っ. Trước hàng は thì は còn đổi thành ぱ.
+  examples:
+    - { item: "k:学", note: "ガク + コウ → がっこう (学校)" }
+    - { item: "k:一", note: "イチ + カイ → いっかい (一回)" }
+    - { item: "k:出", note: "シュツ + ハツ → しゅっぱつ (出発)" }
+  exceptions: []
+  question:
+    promptVi: "学 (ガク) + 校 (コウ) đọc là?"
+    input: kana
+    accepted: ["がっこう"]
+  source: own
+  reviewed: true

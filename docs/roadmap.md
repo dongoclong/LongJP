@@ -1,0 +1,167 @@
+# Roadmap triển khai
+
+> Đây là chỗ ghi **đang làm tới đâu**. Session/account mới đọc file này để biết bước tiếp theo.
+> Quy tắc làm milestone: `CLAUDE.md` mục "Ranh giới milestone". Mỗi milestone có **Xong khi** (điều kiện kiểm tra được) và **Không làm** (để không lấn sang milestone sau).
+> Xong một mục: đánh dấu `[x]`, ghi ngày + ghi chú ngắn ở bảng trạng thái.
+
+## Trạng thái hiện tại
+
+| Milestone | Trạng thái | Phụ thuộc | Ghi chú |
+|---|---|---|---|
+| M0 – Tài liệu nền | ✅ Xong (2026-12-03) | – | |
+| M1 – Scaffold monorepo + CI | ⏳ Tiếp theo | M0 | |
+| M2 – DB + content pipeline (N5) | ⬜ | M1 | Cần chốt nguồn danh sách JLPT |
+| M3 – SRS core + chấm bài (API) | ⬜ | M2 | |
+| M4 – UI cốt lõi | ⬜ | M3 | |
+| M5 – Nghe, thống kê, kiểm tra định kỳ (quiz + test kanji) | ⬜ | M4 | |
+| M5b – Streak dễ thương | ⬜ | M4 | |
+| M5c – Telegram bot cấp 1–2 | ⬜ | M5, M5b | |
+| M6 – Mining + AI (+ bot cấp 3) | ⬜ | M5 | |
+| M6b – Lấp khoảng trống BrSE | ⬜ | M6 | G1–G3 ưu tiên cao |
+| M7 – Nội dung N4, N3, BrSE + thi thử | ⬜ | M5, M6 | |
+
+Test case chuẩn phải pass theo milestone:
+
+| File | Milestone |
+|---|---|
+| `docs/test-cases/study-day.yaml` | M1 |
+| `content/_examples/*.yaml` validate được bằng zod | M2 |
+| `docs/test-cases/answer-checker.yaml`, `unlock.yaml` | M3 |
+| `docs/test-cases/streak.yaml` | M5b |
+
+---
+
+## M0 – Tài liệu nền ✅
+- [x] `docs/business.md`, `docs/brse-competency.md`, `docs/architecture.md`, `docs/design.md` + mockup Claude Design
+- [x] `docs/specs.md`, `docs/test-cases/*.yaml`, `content/_examples/*.yaml`
+- [x] `docs/roadmap.md`, `CLAUDE.md`, `README.md`, `.gitignore`, `.env.example`
+- [x] `.claude/skills/frontend-dev/SKILL.md`, `.claude/skills/backend-dev/SKILL.md`
+
+## M1 – Scaffold monorepo + CI
+- [ ] `pnpm-workspace.yaml`, `package.json` gốc (scripts: dev, build, start, lint, typecheck, test, content:*, db:*), `.nvmrc`, `engines`
+- [ ] `biome.json`, `tsconfig.base.json`, `.editorconfig`
+- [ ] `packages/shared`: `getStudyDay()` + test từ `docs/test-cases/study-day.yaml` (R3)
+- [ ] `apps/api`: Hono, `GET /api/health`, `config.ts` đọc env theo `.env.example`, từ chối khởi động khi `HOST=0.0.0.0` mà thiếu `ACCESS_PIN` (R2)
+- [ ] Middleware PIN + màn hình nhập PIN tối giản (R2)
+- [ ] `apps/web`: Vite + React + Tailwind + shadcn/ui, trang gọi `/api/health`
+- [ ] `pnpm build && pnpm start` phục vụ cả web + api ở một port
+- [ ] `.github/workflows/ci.yml` (lint, typecheck, test, build) trên ubuntu
+- [ ] README: mục "Chạy lần đầu" cập nhật theo lệnh thật
+
+**Xong khi:** clone repo mới trên macOS → làm theo README → `pnpm dev` mở được trang hiện "API OK"; `pnpm test` xanh gồm 6 case study-day; CI xanh trên PR.
+**Không làm:** DB, Drizzle, content, bất kỳ màn hình nào ngoài trang health + PIN.
+
+## M2 – DB + content pipeline (N5)
+- [ ] **Chốt nguồn danh sách JLPT** với Long (mặc định tanos – business.md mục 13) → `content/lists/n5-kanji.txt`, `n5-vocab.tsv`
+- [ ] `packages/db`: schema Drizzle cho `content.db` và `user.db` (đủ bảng ở architecture.md 4.4–4.5), migration đầu tiên cho `user.db`
+- [ ] zod schema cho mọi loại YAML (gồm trường tùy chọn `contrastWith` của câu hỏi ngữ pháp, `accepted` của phrase); `scripts/validate-content.ts`; mọi file trong `content/_examples/` validate được
+- [ ] `scripts/download-sources.ts` + `content/sources.lock.json`
+- [ ] `scripts/build-content.ts`: KANJIDIC2 + JMdict + KRADFILE + Unihan (Hán Việt qua bảng biến thể – R5); áp `content/overrides/`; tra `form`+`reading` → `ent_seq`; bỏ qua thư mục `_*`; cổng `reviewed` theo specs.md S8.2; lưu cấp JLPT N5–N1 cho từ điển (S8.3)
+- [ ] `content/syllabus/n5.yaml` (checklist độ phủ – specs.md S9) + bảng `syllabus`
+- [ ] Bảng `dict_forms` + FTS5 trigram; test tra 1 ký tự, 2 ký tự, romaji (R4)
+- [ ] Kiểm tra đồ thị `requires` (không vòng, không trỏ ra ngoài); `content/ids.snapshot.txt` + build lỗi khi ID biến mất (specs.md S6); `content/migrations/` được đọc
+- [ ] Báo cáo build: số kanji thiếu Hán Việt, số từ thiếu nghĩa tiếng Việt
+- [ ] `pnpm db:backup`
+
+**Xong khi:** `pnpm content:build` sinh `content.db` có kanji + từ vựng N5 theo danh sách đã chốt; build 2 lần liên tiếp ID không đổi (có test); báo cáo thiếu dữ liệu in ra; `pnpm db:migrate` tạo `user.db` rỗng.
+**Không làm:** soạn rule/nghĩa tiếng Việt thật (chỉ pipeline + mẫu), FSRS, API học, UI, AI (script dịch nháp để M6).
+
+## M3 – SRS core + chấm bài (API)
+- [ ] `packages/shared/answer-checker` theo specs.md S4 (hợp đồng hàm S4.7, `ErrorType` S4.6); pass toàn bộ `docs/test-cases/answer-checker.yaml`
+- [ ] Sinh card theo specs.md S5 (core / không core, mở dần thẻ phụ); trạng thái item S1.4
+- [ ] `services/srs.ts` bọc ts-fsrs; ánh xạ correct/near-retry/wrong/other → rating (specs.md S4.2)
+- [ ] Mở khóa + quên theo specs.md S1–S2; pass `docs/test-cases/unlock.yaml`
+- [ ] Bộ xếp hàng phiên review: tách thẻ anh em; giới hạn thẻ mới theo **thẻ**/ngày học (S5.1); chia lô Lesson (S5.2)
+- [ ] API lessons, reviews (+ `/override`), item/rule detail, dashboard (số liệu), stats/coverage (S9)
+- [ ] Card trỏ tới item `deprecated`/mất → `suspended`
+
+**Xong khi:** bằng `curl`/test tích hợp: học 1 lô lesson N5 → ôn → `review_logs` đủ trường; golden cases M3 xanh; `/api/dashboard` trả đúng số đến hạn.
+**Không làm:** giao diện, test định kỳ, streak, AI, Telegram.
+
+## M4 – UI cốt lõi
+- [ ] `styles/tokens.css` + theme Tailwind/shadcn theo `docs/design.md` mục 10; font Be Vietnam Pro, Noto Sans JP, Klee One (tự host)
+- [ ] Component: `StudyCard`, `AnswerInput` (3 mode, 2 pha phím tắt), `GradeMark` ○△×, `Kbd`, `Furigana`, `RegisterTag`
+- [ ] Màn: Dashboard (phần đã có dữ liệu từ M3), Lesson, Review, Item detail, Rule detail, Settings
+- [ ] Đạt checklist design.md mục 12 và ngân sách hiệu năng mục 7.2
+- [ ] Playwright: 1 luồng review đủ ○ / △ / × / "âm khác" / Z
+
+**Xong khi:** Long học + ôn được trọn một buổi N5 chỉ bằng bàn phím trên trình duyệt; Lighthouse/Performance không có layout shift khi trả lời; e2e xanh.
+**Không làm:** Stats chi tiết, nghe, test, streak UI, Telegram.
+
+## M5 – Nghe, thống kê, kiểm tra định kỳ
+- [ ] `TtsProvider` (giọng hệ điều hành), chỉnh tốc độ; thẻ `listening-dictation` (CER – specs.md S4.4)
+- [ ] Màn Stats: theo rule / kỹ năng / cấp, độ phủ, lỗi lặp lại; Dashboard đủ "Mẹo hôm nay" + 3 mẹo yếu (specs.md S14)
+- [ ] Bảng `tests`, `test_answers`; sinh câu 漢字読み và 表記 theo specs.md S10; quiz cuối buổi; test kanji 2–3 ngày (nhắc trên Dashboard, "Để mai"); màn kết quả
+- [ ] Câu sai trong test → `due = now` cho thẻ tương ứng dạng câu (specs.md S10.1)
+
+**Xong khi:** làm được một test kanji 25 câu sinh tự động, kết quả có điểm từng phần và câu sai đến hạn ôn ngay; Stats hiện đúng tỉ lệ theo rule từ dữ liệu thật.
+**Không làm:** thi thử rút gọn/đầy đủ (M7), câu hỏi cần duyệt (文脈規定, ★…), AI.
+
+## M5b – Streak dễ thương (business.md 10.1, specs.md S3)
+- [ ] Bảng `streak` + `settleStreak()` + `recordCompletion()` (specs.md S3.4, S3.6); pass `docs/test-cases/streak.yaml`
+- [ ] Kỳ nghỉ dài trong Settings
+- [ ] Sticker: sao chép `design/stickers/` → `apps/web/public/stickers/`; `RyuChan` chọn ảnh theo bảng mốc trong README của thư mục; thẻ tem hanko tháng
+- [ ] Component `LeaveTicket`, `RankBadge` (8 cấp), `SecretTitle` vẽ bằng code theo style sticker
+- [ ] Màn chúc mừng cuối phiên (≤ 2 giây, bỏ qua bằng phím bất kỳ)
+
+**Xong khi:** golden streak xanh; tắt máy 3 ngày rồi mở lại → vé được dùng/đứt chuỗi đúng specs.
+**Không làm:** thông báo Telegram (M5c).
+
+## M5c – Telegram bot cấp 1–2 (business.md 8.1c)
+- [ ] `NotificationChannel` Telegram bằng grammY, long polling, khởi động cùng `apps/api` khi `TELEGRAM_ENABLED=true`
+- [ ] Middleware chặn mọi chat khác `TELEGRAM_ALLOWED_CHAT_ID` (R16); test kiểm tra `bot/` không import `mining`
+- [ ] Lịch thông báo theo ngày học, thứ tự ưu tiên + ≤ 3 tin chủ động/ngày theo specs.md S15; `notifications` chống trùng
+- [ ] `/review`, `/quiz`, `/tip`, `/streak`, `/today`, `/stop`; bảng `bot_sessions`; chống chấm trùng với web (R17)
+
+**Xong khi:** ôn được 20 thẻ qua Telegram và lịch ôn trên web cập nhật đúng; chat lạ nhắn bot không nhận được gì.
+**Không làm:** trò chuyện AI (M6), tin nhắn thoại.
+
+## M6 – Mining + AI
+- [ ] Tokenizer kuromoji, `/api/mining/*`, màn Mining (tách từ hoàn toàn trên máy); bảng `user_items`, thêm từ theo specs.md S8.3
+- [ ] `AiProvider` + `SafeText` + `redact()` + xem trước khi gửi (specs.md S11); test kiểm tra `providers/ai` không import `mining`
+- [ ] Giới hạn lượt/ngày, timeout, fallback tự chấm (specs.md S7.1)
+- [ ] Dịch Việt → Nhật, chuyển văn phong, viết email, nhập vai bằng gõ
+- [ ] `scripts/draft-vi-meanings.ts` (AI dịch nháp, `reviewed: false`) + màn/luồng duyệt
+- [ ] Telegram bot cấp 3: hỏi đáp tự do, nhập vai bằng chữ
+
+**Xong khi:** với `AI_ENABLED=false` mọi bài vẫn làm được ở chế độ tự chấm; với AI bật, prompt log chứng minh không có nội dung Mining nào bị gửi đi.
+**Không làm:** Speaking giọng nói, Read-aloud (M6b).
+
+## M6b – Lấp khoảng trống BrSE (brse-competency.md mục 6)
+- [ ] G1: checklist ngữ pháp N4 đầy đủ theo khung giáo trình; độ phủ N4
+- [ ] G2: module Reading (passage, đồng hồ, tốc độ đọc)
+- [ ] G3: bài dịch Nhật → Việt có AI chấm
+- [ ] G8a: Shadowing · G8b: Nói với AI (`SttProvider`, fallback S7.2) · G8c: Real-talk log · G8d: Read-aloud cấp 1 → 2–3; câu đề xuất → item cá nhân theo specs.md S13
+- [ ] G4/G5: hội thoại họp nhiều giọng + nghe họp → viết 議事録 · G6: `template` + bài viết theo template (khi Long vào N3)
+- [ ] (Tùy chọn) HTTPS cho LAN (R9)
+
+**Xong khi:** từng mục G có thể dùng hằng ngày; Speaking/Read-aloud có fallback hoạt động khi không có micro.
+**Không làm:** chấm phát âm Azure (tùy chọn, để sau), nội dung N3/N2 hàng loạt.
+
+## M7 – Nội dung N4, N3, BrSE + thi thử
+- [ ] Danh sách + rule + checklist N4, rồi N3 (`complete: true` khi đủ)
+- [ ] Track BrSE: từ IT theo giai đoạn, email mẫu, câu họp, 報連相, kính ngữ
+- [ ] Culture: màn Culture + 15–20 câu chuyện (vài câu chuyện thật đã ẩn danh)
+- [ ] Ngân hàng câu hỏi cần duyệt (文脈規定, 言い換え, 用法, 文法, ★, 読解, 聴解) theo specs.md S10
+- [ ] Thi thử rút gọn 2 tuần + thi thử đầy đủ theo mốc (S9), màn kết quả so điểm sàn/điểm đỗ
+
+**Xong khi:** làm được một đề thi thử N4 đầy đủ chỉ từ câu hỏi `reviewed: true`.
+**Không làm:** nội dung N2/N1 ngoài tag `spec`/`brse` (specs.md S8).
+
+---
+
+## Đề xuất (agent ghi vào đây thay vì tự làm)
+
+_(trống)_
+
+---
+
+## Nhật ký thay đổi lớn
+- 2026-12-03: Đồng bộ tài liệu sau khi đọc soát. Long chốt: giới hạn học mới theo **thẻ**/ngày; từ có nghĩa tiếng Việt chưa duyệt vẫn học được (dùng tiếng Anh); test sai → chỉ thẻ tương ứng dạng câu. specs thêm S1.4, S3.6, S4.7, S5.1–S5.3, S8.2–S8.3, S10.1, S13–S15; skill FE/BE, architecture, business, brse-competency sửa cho khớp. Thêm quy trình bàn giao giữa account (`HANDOFF.md`, CLAUDE.md, hook SessionStart).
+- 2026-12-03: Dùng bộ sticker Ryū-chan do Long thiết kế (`design/stickers/`), huy hiệu vẽ bằng code.
+- 2026-12-03: Theo review của Long: thêm `docs/specs.md` (S1–S12), `docs/test-cases/`, `content/_examples/`, luật agent trong CLAUDE.md (ranh giới milestone, chống bịa dữ liệu, file cấm); viết lại roadmap với "Xong khi"/"Không làm" cho mọi milestone, dời bảng `tests` sang M5 và checklist độ phủ sang M2.
+- 2026-12-02: Đổi máy dev chính sang macOS.
+- 2026-12-02: Thêm Telegram bot (business.md 8.1c), R15–R17, ADR 009.
+- 2026-12-02: Tự review trước M1: schema user.db cho test/streak/speaking/read-aloud/shadowing/real-talk, API, ID `rad:`, FSRS cho test và "Tôi đúng", 2 pha phím tắt.
+- 2026-12-02: Thêm `docs/design.md` + mockup; phần thưởng streak Ryū-chan.
+- 2026-12-01: Chốt business, kiến trúc, khung năng lực BrSE, khung giáo trình (Minna/Shinkanzen), luyện nói với AI, culture, kiểm tra định kỳ.

@@ -1,0 +1,32 @@
+- id: c:bad-news-early
+  topic: horenso
+  tracks: [brse]
+  title: "Tin xấu càng phải báo sớm"
+  titleJa: "悪い報告ほど早く"
+  storyVi: >
+    Thứ Tư, Minh (BrSE) phát hiện một bug khiến bản giao thứ Sáu có thể trễ.
+    Minh muốn tự sửa cho xong rồi mới báo. Chiều thứ Sáu vẫn chưa xong, Minh mới
+    gửi mail báo trễ.
+  outcomeVi: >
+    Khách hàng không giận vì trễ, mà vì biết quá muộn, không kịp điều chỉnh kế hoạch phía họ.
+  lessonVi: >
+    Ở Nhật, tin xấu càng phải báo sớm. Báo sớm kèm nguyên nhân, ảnh hưởng và phương án
+    được coi là có trách nhiệm.
+  phrases:
+    - { ja: "至急ご報告したいことがございます。", vi: "Tôi có việc cần báo gấp.", register: formal-written }
+    - { ja: "〇〇の不具合により、金曜日の納期に間に合わない可能性がございます。", vi: "Do lỗi ở 〇〇, có khả năng không kịp hạn giao thứ Sáu.", register: formal-written }
+    - { ja: "現在の状況と対応案について、ご説明させていただけますでしょうか。", vi: "Cho phép tôi giải thích tình hình hiện tại và phương án xử lý được không ạ?", register: business-spoken }
+  dos: ["Báo ngay khi thấy rủi ro, kể cả chưa chắc chắn", "Kèm nguyên nhân, ảnh hưởng, phương án"]
+  donts: ["Đợi sửa xong mới báo", "Chỉ báo cho team Việt Nam"]
+  quiz:
+    situationVi: "Thứ Ba bạn thấy có rủi ro trễ deadline thứ Năm. Bạn làm gì?"
+    choices:
+      - "Cố làm thêm giờ, thứ Năm không kịp thì báo"
+      - "Báo ngay hôm nay: nguyên nhân, ảnh hưởng, phương án"
+      - "Chỉ báo team Việt Nam"
+      - "Đợi họp tuần"
+    answer: 2
+    explanationVi: "Báo sớm cho khách hàng thời gian điều chỉnh. Các cách còn lại đều làm khách biết muộn."
+  anonymized: true
+  source: own
+  reviewed: true

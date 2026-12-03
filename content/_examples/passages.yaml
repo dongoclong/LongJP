@@ -1,0 +1,51 @@
+# Tên người/công ty trong passage là hư cấu.
+- id: rd:n4-login-change-mail
+  kind: reading
+  jlptLevel: N4
+  tracks: [jlpt, brse]
+  register: formal-written
+  ja: |
+    件名：ログイン画面の変更について
+
+    田中さん
+
+    いつもお世話になっております。山田です。
+    来週のリリースについて、一つお願いがあります。
+    ログイン画面に「パスワードを忘れた方」のボタンを追加してください。
+    ボタンの場所は、ログインボタンの下でお願いします。
+    リリースの日は変わりません。難しい場合は、水曜日までに教えてください。
+
+    よろしくお願いいたします。
+  vi: "Email nhờ thêm nút 'Quên mật khẩu' vào màn hình đăng nhập trước bản phát hành tuần sau."
+  questions:
+    - id: rd:n4-login-change-mail#q1
+      promptJa: "山田さんは何をお願いしていますか。"
+      choices: ["リリースの日を変えること", "ボタンを追加すること", "パスワードを変えること", "ログイン画面をなくすこと"]
+      answer: 2
+    - id: rd:n4-login-change-mail#q2
+      promptJa: "難しい場合、いつまでに連絡しますか。"
+      choices: ["月曜日", "火曜日", "水曜日", "リリースの日"]
+      answer: 3
+  source: own
+  reviewed: true
+
+- id: rd:n4-standup-dialogue
+  kind: dialogue
+  jlptLevel: N4
+  tracks: [jlpt, brse]
+  register: business-spoken
+  speakers:
+    - { id: A, name: "鈴木（PM）", voice: "ja-JP-female-1" }
+    - { id: B, name: "ロン（BrSE）", voice: "ja-JP-male-1" }
+  lines:
+    - { speaker: A, ja: "ロンさん、ログイン画面の作業はどうですか。" }
+    - { speaker: B, ja: "八割ぐらい終わりました。でも、テストがまだです。" }
+    - { speaker: A, ja: "そうですか。金曜日に間に合いますか。" }
+    - { speaker: B, ja: "はい、木曜日の夕方までにテストを終わらせます。" }
+  questions:
+    - id: rd:n4-standup-dialogue#q1
+      promptJa: "ロンさんはいつまでにテストを終わらせますか。"
+      choices: ["水曜日の朝", "木曜日の夕方", "金曜日の朝", "金曜日の夕方"]
+      answer: 2
+  source: own
+  reviewed: true

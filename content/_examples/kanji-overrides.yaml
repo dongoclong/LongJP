@@ -1,0 +1,22 @@
+# Bổ sung cho kanji import từ KANJIDIC2. Không khai báo lại âm đọc gốc (lấy từ KANJIDIC2);
+# chỉ khai báo những gì nguồn không có: Hán Việt đã duyệt, nghĩa tiếng Việt, âm sẽ dạy.
+- item: "k:晴"
+  hanViet: ["tình"]
+  meaningsVi: ["trời nắng", "quang đãng", "trong"]
+  taughtReadings:
+    on: ["セイ"]
+    kun: ["は.れる", "は.れ"]
+  rules: ["r:phonetic-sei-ao", "r:han-viet-nh-to-ei"]
+  requires: ["rad:青"]
+  source: own
+  reviewed: true
+
+- item: "k:学"
+  hanViet: ["học"]
+  meaningsVi: ["học", "học vấn"]
+  taughtReadings:
+    on: ["ガク"]
+    kun: ["まな.ぶ"]
+  rules: ["r:sound-change-sokuon"]
+  source: own
+  reviewed: true

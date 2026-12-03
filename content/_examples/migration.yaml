@@ -1,0 +1,7 @@
+# content/migrations/20270115-rename-phonetic-rule.yaml
+# Áp dụng một lần khi server khởi động; ghi vào settings.applied_content_migrations.
+id: 20270115-rename-phonetic-rule
+reason: "Đổi slug cho thống nhất cách đặt tên rule phần chỉ âm"
+renames:
+  - { from: "r:phonetic-sei", to: "r:phonetic-sei-ao" }
+merges: []

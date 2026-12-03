@@ -1,0 +1,27 @@
+- id: g:te-iru
+  jlptLevel: N5
+  syllabusOrder: 41
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "～ている"
+  structure: "Vて + いる"
+  explanationVi: >
+    Diễn tả hành động đang diễn ra (今、雨が降っている), hoặc trạng thái là kết quả
+    của một hành động (結婚している: đang có gia đình).
+  confusableWith: ["g:te-aru"]
+  requires: []
+  examples:
+    - { ja: "今、雨が降っています。", vi: "Bây giờ trời đang mưa.", register: neutral }
+    - { ja: "今、雨降ってる。", vi: "Giờ đang mưa đấy.", register: casual }
+  questions:
+    - id: g:te-iru#q1
+      sentence: "今、雨が＿＿＿。（降る）"
+      vi: "Bây giờ trời đang mưa."
+      accepted: ["降っている", "ふっている", "降っています", "ふっています"]
+      nearMiss:
+        - { answer: "降りている", hint: "降る (mưa rơi) chia thể て là 降って; 降りる là xuống xe" }
+        - { answer: "降ている", hint: "降る là động từ nhóm 1: る → って" }
+      source: own
+      reviewed: true
+  source: own
+  reviewed: true

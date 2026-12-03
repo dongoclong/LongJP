@@ -1,0 +1,24 @@
+- id: t:gijiroku
+  docType: 議事録
+  tracks: [brse]
+  register: formal-written
+  titleVi: "Biên bản họp"
+  structure:
+    - { key: subject, ja: "件名", required: true }
+    - { key: datetime, ja: "日時", required: true }
+    - { key: place, ja: "場所", required: false }
+    - { key: attendees, ja: "出席者", required: true }
+    - { key: agenda, ja: "議題", required: true }
+    - { key: decisions, ja: "決定事項", required: true }
+    - { key: actions, ja: "宿題（担当・期限）", required: true }
+    - { key: next, ja: "次回予定", required: false }
+  phrases:
+    - { ja: "本日の打ち合わせの議事録を共有いたします。", vi: "Tôi xin gửi biên bản cuộc họp hôm nay." }
+    - { ja: "修正点がございましたら、〇日までにご指摘いただけますと幸いです。", vi: "Nếu có điểm cần sửa, mong anh/chị góp ý trước ngày 〇." }
+  checklist:
+    - "Có đủ các mục required"
+    - "Mỗi việc trong 宿題 có người phụ trách và hạn"
+    - "Quyết định viết dạng khẳng định, không mơ hồ"
+    - "Văn phong formal-written, không dùng thể thường"
+  source: own
+  reviewed: true

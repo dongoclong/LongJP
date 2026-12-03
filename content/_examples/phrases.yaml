@@ -1,0 +1,13 @@
+- id: p:otesuu-desu-ga-kakunin
+  tracks: [brse]
+  jlptLevel: null
+  register: formal-written
+  situation: "Nhờ khách hàng xác nhận tài liệu qua email"
+  ja: "お手数ですが、ご確認のほどよろしくお願いいたします。"
+  vi: "Phiền anh/chị kiểm tra giúp, xin cảm ơn."
+  altRegisters:
+    - { register: business-chat, ja: "お手数ですが、ご確認お願いします。" }
+    - { register: casual, ja: "悪いけど、確認してもらえる？" }
+  rules: ["r:cushion-words"]
+  source: own
+  reviewed: true

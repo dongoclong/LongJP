@@ -1,0 +1,514 @@
+# Đặc tả hành vi (specs)
+
+> `business.md` nói **làm gì**. File này nói **chính xác hệ thống xử lý thế nào** ở những chỗ dễ hiểu sai.
+> Code phải khớp file này. Mỗi mục có test case chuẩn trong `docs/test-cases/`. Đổi hành vi → sửa file này + test case trước, rồi mới sửa code.
+
+Cập nhật lần cuối: 2026-12-03
+
+---
+
+## S1. Độ vững và mở khóa
+
+### S1.1 Thẻ "vững"
+
+Một card **vững** khi đồng thời:
+- `state = Review` (không phải New / Learning / Relearning), và
+- `stability ≥ UNLOCK_STABILITY_DAYS` (mặc định **7** ngày, chỉnh được 3–21 trong Settings).
+
+Lý do chọn 7: với FSRS, một thẻ thường cần khoảng 2 lần ôn đúng sau khi học mới đạt mức này, tương đương mức "Guru" của WaniKani tính theo thời gian.
+
+### S1.2 Item "vững"
+
+Mỗi loại item có **thẻ cốt lõi** (đánh dấu `core` ở S5). Item vững khi **mọi thẻ cốt lõi** của nó vững. Thẻ không cốt lõi (nghe chép, 表記, chuyển văn phong…) **không** chặn mở khóa.
+
+### S1.3 Mở khóa
+
+- Item chuyển `locked → available` khi **mọi** item trong `requires` của nó đã vững.
+- Item không có `requires` → `available` ngay khi build nội dung (theo thứ tự `syllabusOrder` / `sort_key`).
+- Kiểm tra mở khóa chạy: sau mỗi lần trả lời review, và một lần khi server khởi động (cho trường hợp đổi nội dung/cấu hình).
+- "Học vượt" thủ công: chuyển thẳng `locked → available`, ghi `unlocked_reason = 'manual'`.
+
+### S1.4 Trạng thái item (`item_progress.status`)
+
+| Trạng thái | Nghĩa | Chuyển sang khi |
+|---|---|---|
+| `locked` | Chưa đủ điều kiện | – |
+| `available` | Được đưa vào hàng đợi Lesson | S1.3 |
+| `learning` | Đã hoàn thành lesson, đã có thẻ | Hoàn thành lesson chứa item (thẻ tạo theo S5) |
+| `learned` | Item **đã vững ít nhất một lần** (S1.2), ghi `learned_at` | Lần đầu item vững |
+
+Mọi chuyển trạng thái là **một chiều** (không lùi, kể cả khi quên – S2). "Đang vững hay không" ở hiện tại luôn tính trực tiếp theo S1.2, không đọc từ `status`.
+
+---
+
+## S2. Quên sau khi đã mở khóa
+
+**Mở khóa là một chiều: đã mở thì không bao giờ khóa lại.**
+
+Khi item nền bị quên (thẻ cốt lõi vào `Relearning` hoặc stability tụt dưới ngưỡng):
+- Item con giữ nguyên trạng thái (`available` / `learning` / `learned`).
+- Item con **chưa học** (`available`): Lesson **tạm hoãn** đưa vào lô mới cho tới khi item nền vững lại, trừ khi hàng đợi lesson không còn item nào khác.
+- Item con **đang học**: vẫn ôn bình thường. Khi Long trả lời **sai** thẻ của item con, phần phản hồi hiện thêm item nền liên quan (ví dụ sai 晴れ → hiện kanji 晴 và mẹo của nó).
+- Dashboard "Mẹo đang yếu" tự phản ánh vì lỗi được ghi theo rule.
+
+Lý do: khóa lại gây rối (thẻ biến mất rồi hiện lại) và phạt hai lần cho một lần quên.
+
+---
+
+## S3. Streak và vé 有給休暇
+
+### S3.1 Định nghĩa
+
+- **Ngày học** theo `getStudyDay()` (giờ VN, bắt đầu 04:00).
+- Một ngày **hoàn thành** khi trong ngày đó có ít nhất **một phiên Review hoặc Lesson kết thúc** (đã trả lời ≥ 1 thẻ và phiên đóng bình thường hoặc hết thẻ). Mở app, chỉ đọc, chỉ làm Practice, chỉ làm test **không** tính.
+- Bot Telegram `/review` cũng tính (cùng service).
+
+### S3.2 Đếm streak
+
+- `currentStreak` = số **ngày hoàn thành** liên tiếp, không bị đứt chuỗi.
+- Ngày được che bằng vé: **không đứt chuỗi nhưng không cộng** vào `currentStreak` (giống "streak freeze").
+- Cấp bậc (新入社員 → 会長) tính theo `bestStreak`, **không bao giờ giáng chức**.
+- Giai đoạn Ryū-chan tính theo `currentStreak`; streak đứt → Ryū-chan ở trạng thái **ngủ** cùng giai đoạn cũ, học lại ngày đầu tiên thì thức dậy và đi tiếp từ giai đoạn tương ứng với streak mới (nhưng không thấp hơn "nở").
+
+### S3.3 Nhận vé
+
+- Mỗi khi `currentStreak` chạm bội số của 7 (7, 14, 21…) → +1 vé, tối đa **3** vé.
+- Ngày che bằng vé không tính vào chu kỳ 7.
+
+### S3.4 Dùng vé (xử lý "lười", không cần app mở)
+
+Hàm `settleStreak(today)` chạy khi server khởi động, mỗi lần sang ngày học mới (bộ hẹn giờ), và trước khi trả về `/api/streak`:
+
+1. Lấy `lastSettledDay` (lưu trong settings).
+2. Duyệt các ngày từ `lastSettledDay + 1` đến `today - 1`, gom thành các **đoạn ngày nghỉ liên tiếp** (ngày không hoàn thành, không nằm trong kỳ nghỉ dài):
+   - Ngày hoàn thành → bình thường (cộng streak, có thể nhận vé theo S3.3).
+   - Một đoạn nghỉ dài `n` ngày **và** `n ≤ số vé đang có` → trừ `n` vé, ghi `used_leave_ticket = true` cho từng ngày; chuỗi không đứt.
+   - Một đoạn nghỉ dài `n` ngày **và** `n > số vé` → **đứt chuỗi**: `currentStreak = 0`, **không trừ vé nào** (đằng nào cũng đứt, giữ vé cho chuỗi sau).
+   - Đoạn nghỉ **chạm tới hôm qua** và chưa kết thúc: xử lý như trên với `n` = số ngày đã qua; hôm nay chưa xét (Long còn thời gian học).
+3. Cập nhật `lastSettledDay = today - 1`.
+4. Nếu đã dùng vé hoặc đứt chuỗi → tạo thông báo (`notifications.kind = 'streak_settled'`): "Đã dùng 2 vé 有給 cho 03–04/12" / "Ryū-chan đã ngủ, streak cao nhất vẫn là 21 ngày".
+
+Máy tắt 5 ngày → lần mở tiếp theo xử lý đủ 5 ngày theo đúng quy tắc trên.
+
+### S3.5 Kỳ nghỉ dài (休暇モード)
+
+- Bật **trước** trong Settings, tối đa 14 ngày/lần.
+- Trong kỳ nghỉ: streak đóng băng (không đứt, không cộng, không trừ vé), không gửi nhắc streak.
+- Học trong kỳ nghỉ vẫn tính ngày hoàn thành và cộng streak bình thường.
+- Không bật lùi ngày được (không cứu streak sau khi đã đứt).
+
+### S3.6 Hôm nay hoàn thành → cập nhật ngay
+
+Màn chúc mừng hiện cuối phiên (business 10.1), nên streak phải tăng **ngay khi phiên đầu tiên trong ngày kết thúc**, không đợi sang ngày.
+
+`recordCompletion(today)` – gọi khi một phiên Review/Lesson kết thúc hợp lệ (S3.1):
+1. Gọi `settleStreak(today)` trước (xử lý các ngày nghỉ trước đó).
+2. Nếu hôm nay đã `completed` → không làm gì (idempotent: phiên thứ 2, thứ 3 trong ngày không cộng thêm).
+3. Ghi `completed = true` cho hôm nay; `currentStreak += 1`; cập nhật `bestStreak`; nhận vé theo S3.3; kiểm tra mốc (giai đoạn Ryū-chan, cấp bậc, danh hiệu) → nếu chạm mốc thì trả cờ `celebrate` cho màn cuối phiên + tạo `notifications.kind = 'milestone'`.
+
+`settleStreak` **không cộng lại** ngày đã `completed` (đã cộng lúc ghi nhận). Cả hai hàm phải cho cùng kết quả như khi phát lại tuần tự chuỗi ngày trong `docs/test-cases/streak.yaml`. Hôm nay chưa học là **chưa xét**, không phải ngày nghỉ.
+
+Danh hiệu ẩn イケメンBrSE tính theo `bestStreak` (giống cấp bậc, không mất).
+
+---
+
+## S4. Chấm bài tự động
+
+### S4.1 Chuẩn hóa (áp dụng trước mọi so sánh)
+
+1. Unicode NFKC (đưa chữ toàn độ rộng/nửa độ rộng về một dạng).
+2. Bỏ khoảng trắng đầu/cuối; khoảng trắng giữa: bỏ với tiếng Nhật, gộp thành 1 với tiếng Việt.
+3. Bỏ dấu câu: `。、．，！？!?.,「」『』()（）` và dấu ngoặc kép.
+4. Ô `kana`: romaji → hiragana bằng wanakana (`n` cuối → `ん`); katakana → hiragana; giữ `ー` nhưng so sánh thêm biến thể thay `ー` bằng nguyên âm tương ứng.
+5. Tiếng Việt: chữ thường, chuẩn hóa NFC, **bỏ mọi dấu** khi so sánh – cả dấu thanh lẫn dấu ă/â/ê/ô/ơ/ư (đ → d). Ví dụ `trời nắng` ≡ `troi nang`.
+
+### S4.2 Thứ tự kiểm tra (dừng ở bước đầu tiên khớp)
+
+1. Khớp một đáp án trong `accepted` → **correct**.
+2. Khớp một cách đọc/cách viết **hợp lệ khác** của item nhưng không phải cái đang hỏi (ví dụ hỏi âm On, gõ âm Kun; hoặc âm On chưa dạy) → **other** (không chấm, nhập lại; không ghi lỗi).
+3. Khớp một quy tắc "gần đúng" ở S4.3 → **near** (nhập lại 1 lần; ghi `error_type`).
+4. Còn lại → **wrong**.
+
+Lần nhập lại sau `near`: đúng → `correct` nhưng rating FSRS là **`Hard`** (đã cần gợi ý); sai lần nữa → `wrong` (`Again`). Lần nhập lại sau `other` chấm như lần đầu.
+
+### S4.3 Quy tắc "gần đúng" cho câu trả lời kana
+
+So `given` với từng đáp án `expected` (đã chuẩn hóa). Chỉ xét khi độ dài chênh ≤ 1. Thứ tự ưu tiên = thứ tự dòng trong bảng (khớp dòng trên thì không xét dòng dưới).
+
+| `error_type` | Phát hiện | Ví dụ (expected → given) |
+|---|---|---|
+| `missing-dakuten` | Bỏ hết dấu `゛` của cả hai chuỗi thì bằng nhau, và given thiếu dấu ở ≥ 1 vị trí | かいぎ → かいき |
+| `extra-dakuten` | Như trên nhưng given thừa dấu | せい → ぜい |
+| `missing-handakuten` | Bỏ hết `゜`/`゛` thì bằng nhau, khác ở cặp ぱ/は (pa↔ha) | いっぽん → いっほん |
+| `missing-sokuon` | Xóa `っ` khỏi expected thì bằng given | きって → きて · がっこう → がこう |
+| `extra-sokuon` | Xóa `っ` khỏi given thì bằng expected | きて → きって |
+| `long-vowel` | Hai chuỗi bằng nhau sau khi gộp/bỏ nguyên âm dài (う sau o/u, い sau e, あ/い/う/え/お lặp, ー) | せんせい → せんせ · おおきい → おうきい · おばあさん → おばさん |
+| `small-kana` | Đổi ゃゅょぁぃぅぇぉっ ↔ やゆよあいうえおつ thì bằng nhau | びょういん → びよういん |
+| `typo-kana` | Khác đúng 1 ký tự (thay/thêm/bớt), không thuộc các loại trên, và given **không** là một từ hợp lệ khác trong `dict_forms` | とけい → とけき |
+
+Nếu `given` là một từ có thật khác (ví dụ びよういん = 美容院) → vẫn **near** loại `small-kana` nhưng phản hồi ghi rõ "びよういん là từ khác (美容院)". Đây là bẫy kinh điển của đề thi.
+
+Khác đúng 1 ký tự mà `given` là một từ có thật khác và không thuộc các loại trên → **wrong** (đã gõ ra một từ khác), phản hồi ghi từ đó.
+
+### S4.4 Theo dạng bài
+
+| Dạng (card type) | `accepted` lấy từ | Gần đúng | Ghi chú |
+|---|---|---|---|
+| `kanji-reading` | Thẻ hỏi **một loại âm**: On nếu kanji có âm On đã dạy, ngược lại Kun (ghi rõ trên câu hỏi). `accepted` = các âm **đã dạy** thuộc loại đang hỏi (`taughtReadings` trong YAML) | S4.3 | Âm thuộc loại kia, hoặc âm hợp lệ chưa dạy (theo KANJIDIC2, kể cả dạng có okurigana như はれ của 晴) → `other` |
+| `radical-meaning` | `meaning_vi` của bộ thủ | S4.5 | |
+| `kanji-meaning` | `meanings_vi` (+ đồng nghĩa) | S4.5 | Chưa có nghĩa tiếng Việt đã duyệt → trắc nghiệm 4 lựa chọn tiếng Anh (S8.2) |
+| `vocab-reading` | Mọi cách đọc của từ | S4.3 | |
+| `vocab-meaning` | `meanings_vi` | S4.5 | Chưa có nghĩa tiếng Việt đã duyệt → chuyển sang trắc nghiệm 4 lựa chọn tiếng Anh |
+| `vocab-writing` (表記, gõ qua IME) | Mọi cách viết trong JMdict của từ | `confusable-kanji` nếu khác đúng 1 kanji và kanji đó nằm trong nhóm dễ nhầm; `wrong-okurigana` nếu phần kanji đúng, okurigana khác | Gõ toàn kana khi đáp án có kanji → `other` ("hãy chuyển sang kanji") |
+| `vocab-recall` (nghĩa → gõ từ) | Cách viết + cách đọc | S4.3 trên cách đọc | Chấp nhận gõ kana thuần |
+| `grammar-cloze` | `accepted` trong YAML câu hỏi | `nearMiss` khai báo trong YAML (kèm gợi ý) → `grammar-near` | Không tự suy luận chia thể |
+| `grammar-contrast` | Như `grammar-cloze`, dùng các câu hỏi có `contrastWith` | Như trên | Câu hỏi hiện 2 mẫu dễ nhầm làm gợi ý, Long **gõ** mẫu đã chia vào chỗ trống |
+| `listening-dictation` | Câu gốc | Đổi cả hai về cách đọc (kuromoji) rồi tính tỉ lệ lỗi ký tự (CER) | CER ≤ 5% correct · ≤ 15% near (`dictation-minor`) · còn lại wrong. Luôn hiện so sánh khác biệt |
+| `phrase-recall` | `ja` + `accepted` (biến thể tự nhiên cùng văn phong) trong YAML phrase | Xem dưới bảng | Luôn hiện câu mẫu + so sánh khác biệt sau khi chấm |
+| `rule-question` | `accepted` trong YAML rule | S4.3 / S4.5 tùy kiểu | |
+| Trắc nghiệm (test) | Một đáp án đúng | Không có | Chấm ở cuối bài |
+| Dịch, chuyển văn phong, email, nhập vai | AI (S7) | AI trả `near` → nhập lại 1 lần như S4.2 | Không có AI → tự chấm có đáp án mẫu |
+
+**`phrase-recall`** (gõ nguyên câu qua IME), theo thứ tự:
+1. Bằng một câu trong `accepted` sau chuẩn hóa S4.1 → correct.
+2. Cách đọc (kuromoji) bằng cách đọc của một câu `accepted` → correct (chỉ khác cách viết kanji/kana).
+3. Bằng một bản `altRegisters` (khác văn phong) → **near** `wrong-register`, phản hồi "Đúng ý nhưng đây là bản `<register>`; tình huống này cần `<register>`".
+4. CER trên cách đọc ≤ 10% so với câu `accepted` gần nhất → **near** `phrase-minor`.
+5. Còn lại → wrong. Có phím "Tôi đúng" (Z) như S4.5; câu được lưu để bổ sung vào `accepted`.
+
+### S4.5 Nghĩa tiếng Việt
+
+So sánh sau chuẩn hóa S4.1 bước 5:
+- Bằng một nghĩa/đồng nghĩa → correct.
+- Khoảng cách Levenshtein ≤ 1 (chuỗi 5–9 ký tự) hoặc ≤ 2 (≥ 10 ký tự) → correct (lỗi gõ nhẹ, không ghi lỗi).
+- Còn lại → wrong. Nút "Tôi đúng" (Z) ghi đè; câu trả lời được lưu vào `review_logs` để thêm đồng nghĩa sau.
+
+### S4.6 `error_type` → rule (cho thống kê)
+
+Đây là **danh sách đầy đủ** `ErrorType` (hằng số trong `packages/shared/constants.ts`; không nơi nào khác được tự đặt tên):
+
+| `error_type` | Sinh ra ở | Rule |
+|---|---|---|
+| `missing-dakuten`, `extra-dakuten`, `missing-handakuten` | S4.3 | `r:dakuten` (âm đục/bán đục) |
+| `missing-sokuon`, `extra-sokuon` | S4.3 | `r:sound-change-sokuon` |
+| `long-vowel` | S4.3 | `r:long-vowel` |
+| `small-kana` | S4.3 | `r:small-kana-youon` |
+| `typo-kana` | S4.3 | không gắn rule |
+| `confusable-kanji` | `vocab-writing` | rule `confusable` chứa cặp kanji đó |
+| `wrong-okurigana` | `vocab-writing` | `r:okurigana` |
+| `grammar-near` | `grammar-cloze`, `grammar-contrast` (`nearMiss`) | không gắn rule riêng |
+| `dictation-minor` | `listening-dictation` | không gắn rule |
+| `phrase-minor` | `phrase-recall` | không gắn rule |
+| `wrong-register` | `phrase-recall` | không gắn rule riêng |
+
+`r:dakuten`, `r:long-vowel`, `r:small-kana-youon`, `r:okurigana` là các **rule hệ thống** loại `kana-orthography` (business 5.1). Lỗi gõ nghĩa tiếng Việt không có `error_type` (S4.5).
+
+- `review_logs.rule_ids` chỉ lưu **các rule mà item thuộc về** (`rule_items`) tại thời điểm trả lời. Mọi lần sai đều cộng vào các rule này.
+- Rule theo `error_type` **suy ra lúc tính thống kê** từ bảng trên, không lưu cứng. Nhờ vậy rule hệ thống soạn sau vẫn nhận được lịch sử lỗi cũ.
+
+### S4.7 Hàm `checkAnswer` và nơi chấm
+
+Một hàm thuần trong `packages/shared/answer-checker`, không import DB, kuromoji hay mạng. Thứ cần tra cứu được **truyền vào**:
+
+```ts
+checkAnswer(input: CheckInput, ctx?: CheckContext): CheckResult
+
+CheckInput = {
+  cardType; inputMode: 'kana' | 'ime' | 'vi'
+  accepted: string[]                 // S4.4
+  otherValid?: string[]              // cách đọc/viết hợp lệ khác → 'other'
+  nearMiss?: { answer: string; hint: string }[]
+  confusableGroups?: string[][]      // nhóm kanji dễ nhầm
+  altRegisters?: { register: Register; ja: string }[]
+}
+CheckContext = {
+  toReading?: (text: string) => string                  // kuromoji – chỉ có ở server
+  lookupWord?: (kana: string) => { form: string } | null // dict_forms – chỉ có ở server
+}
+CheckResult = {
+  result: 'correct' | 'other' | 'near' | 'wrong'
+  errorType?: ErrorType   // chỉ khi near (S4.6)
+  hint?: string           // gợi ý near / lý do other
+  otherWord?: string      // "びよういん là từ khác (美容院)"
+  diff?: DiffSegment[]    // nghe chép, phrase
+}
+```
+
+- **FE chấm trước** (phản hồi < 50ms – design.md 7.2) cho mọi card type không cần `ctx`: `radical-meaning`, `kanji-*`, `vocab-*`, `grammar-*`, `rule-question`. Thiếu `lookupWord` nên FE có thể khác server ở `typo-kana` / "từ khác" → hiện kết quả FE ngay, server trả khác thì sửa lại kèm thông báo nhỏ.
+- **Chỉ server chấm**: `listening-dictation`, `phrase-recall` (cần `toReading`). FE hiện trạng thái "đang chấm" trong vùng kết quả đã chừa sẵn chỗ (không nhảy layout); mục tiêu < 300ms trên localhost.
+- Kết quả cuối cùng luôn là kết quả server.
+
+---
+
+## S5. Sinh thẻ từ item
+
+Thẻ được tạo khi item được học (hoàn thành lesson), không tạo trước.
+
+| Item | Card type | Core | Ô nhập |
+|---|---|---|---|
+| radical | `radical-meaning` | ✔ | vi |
+| kanji | `kanji-reading` | ✔ | kana |
+| kanji | `kanji-meaning` | ✔ | vi |
+| vocab | `vocab-reading` | ✔ | kana |
+| vocab | `vocab-meaning` | ✔ | vi |
+| vocab | `vocab-writing` (表記) | | ime |
+| vocab | `vocab-recall` | | ime/kana |
+| vocab | `listening-dictation` | | ime/kana |
+| grammar | `grammar-cloze` | ✔ | ime/kana |
+| grammar | `grammar-contrast` (gõ đúng mẫu trong cặp dễ nhầm) | | ime/kana |
+| phrase | `phrase-recall` (tình huống → gõ câu) | ✔ | ime |
+| phrase | `phrase-register` | | ime – cần AI hoặc đáp án mẫu |
+| rule | `rule-question` | ✔ | theo YAML |
+| culture | `culture-quiz` | ✔ | chọn |
+
+Thẻ không cốt lõi được mở dần, không dội nhiều thẻ cùng lúc:
+- vocab: `vocab-writing` khi item vững; `vocab-recall`, `listening-dictation` khi `vocab-writing` vững.
+- grammar: `grammar-contrast` khi item vững **và** YAML có ít nhất một câu hỏi `contrastWith`.
+
+Card ID: `<itemId>#<cardType>` (ví dụ `k:晴#kanji-reading`). ID câu hỏi trong YAML dạng `<itemId>#q<n>` – card type không bao giờ có dạng `q<n>` nên không trùng.
+
+### S5.1 Giới hạn thẻ mới mỗi ngày
+
+- Tính theo **thẻ**, không theo item (mặc định 30 thẻ ≈ 10–15 item), theo ngày học.
+- Thẻ tính vào giới hạn: thẻ core tạo khi hoàn thành lesson, thẻ phụ mở dần, thẻ sinh thêm do card type mới (S6), thẻ của nội dung cá nhân (S13).
+- Lesson chỉ lấy lô khi còn đủ quota cho **cả lô**. Hết quota → Dashboard ghi "Đã đủ thẻ mới hôm nay"; thẻ phụ mở dần chờ sang ngày sau. Long có thể nâng giới hạn trong Settings.
+
+### S5.2 Chia lô Lesson
+
+Hàng đợi = item `available` (trừ item hoãn theo S2), xếp theo `sort_key`:
+1. Cấp JLPT (N5 trước); item ngoài JLPT (`null`) xếp sau cấp hiện tại của Long.
+2. Trong cấp: grammar theo `syllabusOrder`; item khác theo thứ tự rule (rule `jlptLevel` thấp trước, rồi thứ tự trong file YAML), item không thuộc rule nào xếp sau; cuối cùng theo `frequency_rank`.
+
+Lấy item đầu hàng đợi:
+- **Item có rule:** chọn rule đầu tiên (theo thứ tự trên) của item mà rule đó `reviewed: true` → lô = thẻ rule (nếu rule chưa học thì học rule trước, tạo thẻ `rule-question`) + các item `available` khác thuộc rule đó, tối đa 10. Rule có ít item hơn → học hết, không độn item ngoài rule.
+- **Item thuộc nhiều rule:** học ở lô của rule đầu tiên. Ở các rule khác, item hiện trong danh sách của thẻ rule với nhãn "đã học".
+- **Item không thuộc rule nào:** lô "không mẹo" gồm tối đa 10 item cùng loại liên tiếp trong hàng đợi, không có thẻ rule.
+
+### S5.3 Dạng không gõ phím (ngoại lệ có chủ ý của business 2.2)
+
+| Dạng | Cách trả lời | Lý do |
+|---|---|---|
+| Bài kiểm tra định kỳ, Telegram `/quiz` | Chọn 1–4 | Mô phỏng phòng thi |
+| Câu hỏi đọc hiểu / nghe hiểu theo đoạn (`passage`), Listening "chọn ý chính" | Chọn | Đúng dạng đề 読解 / 聴解 |
+| `culture-quiz` | Chọn (có AI thì gõ câu trả lời được – business 7.1) | Chọn cách xử lý tình huống |
+| `kanji-meaning` / `vocab-meaning` khi chưa có nghĩa tiếng Việt đã duyệt | Chọn nghĩa tiếng Anh | Tạm thời, tới khi duyệt nghĩa (S8.2) |
+| Tự chấm khi không có AI (S7.1), Shadowing | Chọn Tốt / Tạm / Chưa | Không chấm tự động được |
+| Speaking, Read-aloud | Giọng nói (luôn sửa được bằng gõ) | Luyện nói |
+
+Mọi dạng khác là gõ phím. Thêm dạng không gõ mới → phải thêm vào bảng này.
+
+---
+
+## S6. Cập nhật nội dung khi đã có lịch sử ôn
+
+| Thay đổi trong `content/` | Hệ quả với `user.db` | Bắt buộc |
+|---|---|---|
+| Sửa chữ hiển thị (giải thích, nghĩa, ví dụ, câu chuyện) | Không đổi lịch | – |
+| Thêm đáp án vào `accepted` / đồng nghĩa | Áp dụng từ lần ôn sau | – |
+| Override nghĩa tiếng Việt chuyển `reviewed: false → true` | Thẻ nghĩa đổi từ trắc nghiệm tiếng Anh sang gõ tiếng Việt từ lần ôn sau; **giữ nguyên lịch FSRS** | – |
+| **Bớt** đáp án khỏi `accepted` | Áp dụng từ lần ôn sau; không chấm lại lịch sử | Ghi trong CHANGELOG nội dung |
+| Thêm card type mới cho loại item | Item đã học được tạo thẻ mới ở trạng thái New, đưa vào hàng **thẻ mới** (tính vào giới hạn/ngày) | – |
+| Thêm/bớt `requires` | Chạy lại kiểm tra mở khóa; **không khóa lại** item đã mở (S2) | Không tạo vòng |
+| Đổi `jlptLevel`, `tracks`, `register`, tag | Chỉ ảnh hưởng thống kê/lọc | – |
+| Thêm item mới | Thành `locked`/`available` theo S1 | ID mới theo quy ước |
+| **Đổi ID / slug** | Cấm sửa trực tiếp | Thêm file `content/migrations/YYYYMMDD-<tên>.yaml` (`from: id cũ`, `to: id mới`); server áp dụng một lần lúc khởi động, ghi vào `settings.applied_content_migrations` |
+| **Xóa item** | Cấm xóa | Đánh `deprecated: true` → thẻ `suspended`, ẩn khỏi lesson/test, lịch sử giữ nguyên |
+| Gộp 2 item | Migration `from` → `to`; lịch sử gộp, card trùng type giữ card có `last_review` mới hơn | |
+
+`pnpm content:build` so với `content/ids.snapshot.txt`: ID biến mất mà không có migration hoặc `deprecated` → **build lỗi**.
+
+---
+
+## S7. Khi AI tắt, chạm giới hạn, hoặc lỗi; khi micro/nhận dạng giọng nói lỗi
+
+### S7.1 AI
+
+| Tình huống | Hành vi |
+|---|---|
+| `AI_ENABLED=false` | Bài cần AI (dịch, chuyển văn phong, email, nhập vai, Speaking, Read-aloud cấp 2–3, bot cấp 3) **vẫn hiện** nhưng ở chế độ **tự chấm**: Long làm bài → app hiện đáp án mẫu (có trong YAML) → Long tự đánh giá Tốt/Tạm/Chưa → map sang `Good`/`Hard`/`Again`. Bài không có đáp án mẫu → ẩn khỏi hàng đợi, ghi chú "cần AI" |
+| Chạm `AI_DAILY_LIMIT` | Như trên (tự chấm) + thông báo "Hết lượt AI hôm nay, mở lại lúc 04:00". Không chặn phần còn lại của app |
+| Lỗi mạng / timeout (`AI_TIMEOUT_MS`, mặc định 20000) | Thử lại 1 lần; vẫn lỗi → tự chấm. **Bài làm của Long luôn được lưu trước khi gọi AI**, không bao giờ mất |
+| AI trả kết quả sai định dạng | Kiểm tra bằng zod; sai → coi như lỗi, tự chấm |
+| Lượt bị hủy giữa chừng (đóng tab) | Không tính vào giới hạn nếu chưa nhận phản hồi |
+
+AI trả về JSON cố định: `{ "verdict": "correct" | "near" | "wrong", "issues": [{ "type", "text_vi" }], "suggestion_ja": string, "register_ok": boolean }`.
+
+### S7.2 Micro và nhận dạng giọng nói
+
+| Tình huống | Hành vi |
+|---|---|
+| Trình duyệt không hỗ trợ nhận dạng giọng nói | Speaking chuyển sang **nhập vai bằng gõ**; Read-aloud chỉ ghi âm + nghe lại tự so (không chấm khớp chữ) |
+| Truy cập qua IP LAN (`http`) | Như trên, kèm hướng dẫn: dùng trên máy tính (`localhost`) hoặc bật HTTPS cho LAN |
+| Long từ chối quyền micro | Hiện hướng dẫn bật lại quyền (macOS: System Settings → Privacy & Security → Microphone; trình duyệt: biểu tượng ổ khóa) + nút "Dùng bằng gõ" |
+| Không nghe thấy gì 8 giây | Dừng ghi, nhắc "Chưa nghe thấy – nói lại hoặc gõ" |
+| Nhận dạng lỗi mạng | Thử lại 1 lần; lỗi tiếp → chuyển sang gõ cho lượt đó |
+| Chữ nhận dạng sai | Luôn cho sửa bằng gõ trước khi gửi (R13); thống kê tỉ lệ phải sửa |
+
+---
+
+## S8. Ranh giới cấp JLPT ở giai đoạn 1
+
+### S8.1 Phạm vi build
+
+- **Mô hình dữ liệu** hỗ trợ đủ N5–N1 (không hardcode).
+- **Nội dung build** giai đoạn 1 gồm:
+  1. Toàn bộ item trong danh sách N5, N4, N3 (`content/lists/`);
+  2. **Cộng thêm** item mang tag `spec` hoặc thuộc track `brse`, **bất kể cấp** (có thể là N2/N1/null).
+- Item nhóm 2 hiển thị đúng cấp thật (huy hiệu `N2`), **không** tính vào độ phủ giáo trình N5–N3, **không** xuất hiện trong bài test của cấp thấp hơn cấp của nó; chỉ xuất hiện trong Lesson/Review/Practice và bài test track BrSE.
+- Bài test cấp X chỉ lấy item có `jlptLevel ≤ X` (N5 là cấp thấp nhất).
+
+### S8.2 Cổng duyệt nội dung (`reviewed`)
+
+| Loại dữ liệu | `reviewed: false` thì |
+|---|---|
+| Nội dung tự soạn trong `content/` (rule, grammar, câu hỏi, phrase, culture, passage, template, câu ví dụ tự soạn) | **Không** vào Lesson / Review / Test |
+| Item import (kanji, từ vựng từ KANJIDIC2/JMdict theo `content/lists/`) | Item **vẫn học được** bằng dữ liệu import |
+| Override cho item import (`content/overrides/**`: nghĩa tiếng Việt, Hán Việt, `taughtReadings`…) | **Bỏ qua** override đó, dùng dữ liệu import. Thiếu nghĩa tiếng Việt đã duyệt → hiển thị nghĩa tiếng Anh, thẻ nghĩa chuyển sang trắc nghiệm tiếng Anh (S5.3) |
+
+Hán Việt lấy từ Unihan là dữ liệu import: hiển thị được, override đã duyệt thắng. Thiếu `taughtReadings` đã duyệt → `kanji-reading` dùng **mọi** âm đọc KANJIDIC2 của loại đang hỏi làm `accepted`.
+
+### S8.3 Từ thêm từ Mining
+
+- Từ chọn trong Mining được thêm thành **item cá nhân** trong `user.db` (`user_items`, `origin = 'mining'`), ID vẫn là `v:<ent_seq>`. Dữ liệu item lấy từ `dict_entries` (content.db) + override nghĩa tiếng Việt nếu có.
+- Bất kể cấp JLPT (kể cả N2/N1/null): không cần có trong `content/lists/`, không có `requires` → `available` ngay, vào đầu hàng đợi Lesson.
+- Giống item nhóm 2 ở S8: hiển thị đúng cấp thật, **không** tính vào độ phủ, **không** vào bài test của cấp thấp hơn.
+- Từ đã là item trong content.db → chỉ chuyển nó lên đầu hàng đợi, không tạo bản trùng.
+- **Không** lưu câu ngữ cảnh từ tài liệu khách hàng vào item; câu ví dụ của thẻ lấy từ nguồn thường (Tatoeba/tự soạn) hoặc không có (S11).
+
+---
+
+## S9. Độ phủ giáo trình và điều kiện mở "Thi thử đầy đủ"
+
+- **Mẫu số** là checklist trong `content/syllabus/<cấp>.yaml` (danh sách ID bắt buộc của cấp đó cho kanji, từ vựng, ngữ pháp), **không** phải số item đang có trong DB. Item có trong checklist nhưng chưa có nội dung → tính là **chưa học**. Vì vậy thiếu dữ liệu không làm độ phủ đẹp giả.
+- Checklist có cờ `complete: true|false`. `false` → Dashboard ghi "Giáo trình N4 chưa nhập đủ (đã có 180/300 kanji)" và **không tự mở** thi thử đầy đủ; Long vẫn có thể bấm làm thủ công.
+- **Đã học** = `status ∈ {learning, learned}` (S1.4). **Vững** = S1.2, tính tại thời điểm xem.
+- Mở thi thử đầy đủ cấp X khi **cả ba**: kanji, từ vựng, ngữ pháp đạt **≥ 80% đã học** và checklist `complete: true`.
+- 6 tuần trước ngày thi đã khai báo (Settings) → mở hằng tuần bất kể độ phủ.
+
+---
+
+## S10. Sinh câu hỏi dạng JLPT mà không chép đề
+
+Nguyên tắc: **dạng câu hỏi** (format) học theo đề thật; **nội dung** (câu, đáp án nhiễu) phải từ dữ liệu trong app hoặc tự soạn. Không chép câu từ đề chính thức, sách luyện thi, hay website luyện thi.
+
+| Dạng | Cách sinh | Cần duyệt? |
+|---|---|---|
+| 漢字読み | Câu ví dụ (Tatoeba đã lọc / tự soạn) chứa từ đích, gạch chân từ đó. Nhiễu sinh bằng **luật biến đổi** từ đáp án đúng: đổi âm đục, thêm/bớt っ, đổi trường âm, đổi âm On ↔ Kun của cùng kanji. Loại nhiễu trùng một cách đọc hợp lệ | Không (sinh tất định từ dữ liệu có cấu trúc) |
+| 表記 | Như trên; nhiễu là kanji **dễ nhầm hình** (`item_links.confusable`) và kanji **đồng âm** (cùng âm On trong KANJIDIC2) | Không |
+| 文脈規定 | Câu có chỗ trống; nhiễu là từ cùng loại từ, cùng cấp, khác nghĩa. **AI kiểm tra** chỉ có đúng một đáp án hợp lý | **Có** |
+| 言い換え類義 | Cặp từ/câu đồng nghĩa khai báo trong YAML | **Có** |
+| 用法 | 4 câu dùng từ đích, 3 câu dùng sai do AI nháp | **Có** |
+| 文法形式の判断 | Từ `grammar_questions` (YAML), nhiễu là mẫu trong nhóm dễ nhầm | **Có** |
+| 文の組み立て (★) | Lấy câu đã duyệt, tách cụm bằng kuromoji, chọn 4 cụm liên tiếp, xáo trộn, ★ ở vị trí 3. **AI kiểm tra** chỉ có một thứ tự đúng | **Có** |
+| 読解 | Đoạn văn tự soạn/AI nháp theo cấp (`passage`), câu hỏi trong YAML | **Có** |
+| 聴解 (nhiều người) | Kịch bản hội thoại YAML (`passage` kind `dialogue`, `speakers`), mỗi nhân vật một giọng (giọng hệ điều hành, sau này VOICEVOX), câu hỏi trong YAML | **Có** |
+
+"Cần duyệt" = câu hỏi có `reviewed: true` mới vào bài test. Câu AI nháp nằm trong `content/questions/` với `reviewed: false` cho tới khi Long duyệt.
+
+### S10.1 Kết quả bài test → lịch ôn
+
+Áp dụng cho mọi bài trong `tests` (quiz cuối buổi, test kanji, thi thử). Câu **đúng**: không đổi lịch. Câu **sai**: đặt `due = now` cho **thẻ tương ứng với dạng câu**, không chấm rating FSRS (FSRS chấm ở lần ôn tiếp theo):
+
+| Dạng câu | Thẻ bị đặt đến hạn |
+|---|---|
+| 漢字読み | `kanji-reading` (item là kanji) hoặc `vocab-reading` (item là từ) |
+| 表記 | `vocab-writing`; chưa có thẻ này → `vocab-reading` |
+| 文脈規定, 言い換え類義, 用法 | `vocab-meaning` |
+| 文法形式の判断, 文の組み立て, 文章の文法 | `grammar-cloze` (+ `grammar-contrast` nếu có) |
+| 読解, 聴解 | Không có thẻ (passage không sinh thẻ); chỉ ghi lỗi theo rule |
+
+- Item chưa học (chưa có thẻ) hoặc thẻ `suspended` → chỉ ghi `test_answers` + lỗi theo rule, không tạo thẻ.
+- Thẻ đã đến hạn sẵn → giữ `due` cũ (không đẩy lùi).
+
+---
+
+## S11. Dữ liệu nhạy cảm và AI
+
+**Mặc định từ chối.** Các nguồn sau **không bao giờ** được đưa vào lời gọi AI, bot Telegram, hay log:
+- `mining_entries.source_text` và `mining_entries.sentence` (email/ticket/spec khách hàng và câu trích từ đó);
+- `real_talk_logs` và item cá nhân sinh từ real-talk (`user_items.origin = 'real-talk'`, S13);
+- bản ghi âm (`data/recordings/`).
+
+Item từ vựng thêm từ Mining (S8.3) **được** gửi đi như item thường, vì chỉ mang dữ liệu từ điển, không mang câu ngữ cảnh.
+
+Cho phép có kiểm soát:
+- Mining chỉ tách từ **trên máy** (kuromoji). Muốn AI giải thích **một câu** từ Mining → Long bấm nút riêng, app **che** trước khi gửi: email, số điện thoại, URL, số liệu dài, và mọi từ trong danh sách **che từ** (`settings.redactTerms` – tên khách hàng, tên dự án, tên người do Long khai báo) → hiện **bản xem trước đúng nội dung sẽ gửi** → Long xác nhận mới gửi.
+- Bài Workplace (dịch spec, viết 議事録…) chỉ dùng nội dung **tự soạn hoặc đã ẩn danh** trong `content/`.
+- Speaking/Read-aloud: chỉ gửi chữ đã nhận dạng, không gửi file âm thanh lên AI.
+
+Kỹ thuật: `AiProvider` nhận dữ liệu qua kiểu `SafeText` (chỉ tạo được từ nội dung `content/`, câu trả lời của Long, hoặc qua hàm `redact()` có xác nhận). Module `mining` không được import vào `providers/ai` (có test kiểm tra import). Log chỉ ghi số lượt/token, không ghi nội dung prompt.
+
+---
+
+## S12. Tham số mặc định
+
+| Tham số | Mặc định | Chỉnh được |
+|---|---|---|
+| `UNLOCK_STABILITY_DAYS` | 7 | 3–21 |
+| Thẻ mới/ngày | 30 | 0–100 |
+| Lô lesson | tối đa 10 item (rule ít hơn thì học hết nhóm – S5.2) | – |
+| Thẻ/phiên bot Telegram | 20 | 5–50 |
+| Nhập lại sau "gần đúng" | 1 lần | – |
+| Vé 有給 tối đa | 3 | – |
+| Kỳ nghỉ dài tối đa | 14 ngày | – |
+| Test kanji | 2–3 ngày, 25 câu, 12 phút | có |
+| Quiz cuối buổi | 8–10 câu | có |
+| Ngưỡng mở thi thử | 80% đã học (cả 3 phần) | có |
+| `AI_DAILY_LIMIT` | 50 | có |
+| `AI_TIMEOUT_MS` | 20000 | có |
+| Im lặng khi ghi âm | 8 giây | – |
+| CER nghe chép | ≤ 5% đúng, ≤ 15% gần đúng | – |
+| CER `phrase-recall` (gần đúng) | ≤ 10% | – |
+| Số lần trả lời tối thiểu để tính "mẹo yếu" | 5 lần / 7 ngày | – |
+| Tin Telegram chủ động/ngày | 3 | 0–3 |
+
+---
+
+## S13. Nội dung cá nhân trong `user.db`
+
+Ngoài `content/`, có những item chỉ của Long, lưu trong `user.db` bảng `user_items` (`item_id`, `origin`, `data` JSON, `created_at`):
+
+| `origin` | ID | Từ đâu |
+|---|---|---|
+| `mining` | `v:<ent_seq>` | Từ chọn trong Mining (S8.3) |
+| `speaking` | `u:<uuid>` | Câu Long nói sai trong Speaking, kèm câu sửa của AI |
+| `read-aloud` | `u:<uuid>` | Câu đọc sai / nói lủng củng trong Read-aloud |
+| `real-talk` | `u:<uuid>` | Câu không nghe kịp / không nói được trong buổi nói thật |
+| `manual` | `u:<uuid>` | Long tự thêm |
+
+Quy tắc:
+- **Không có gì tự vào hàng ôn.** Cuối buổi Speaking/Read-aloud/Real-talk, app hiện danh sách câu đề xuất; Long xem, sửa nếu cần, rồi bấm thêm từng câu. **Lần bấm thêm này chính là bước duyệt** (thay cho `reviewed: true`), vì vậy không trái luật "AI soạn phải được duyệt".
+- Câu do AI sửa mang nhãn "AI gợi ý" trên thẻ suốt đời thẻ (Long vẫn biết nguồn).
+- Item `u:` sinh thẻ `phrase-recall` (gõ câu đúng khi xem tình huống/câu sai) và dùng được trong Shadowing. Thẻ tính vào giới hạn thẻ mới (S5.1).
+- Không tính vào độ phủ, không vào bài test.
+- `origin = 'real-talk'` là dữ liệu nhạy cảm (S11): không gửi AI/Telegram, không hiện trong Telegram `/review`.
+- Real-talk không dùng AI để tạo bài: câu đề xuất chính là câu Long ghi; Long tự gõ câu đúng (hoặc để trống, sau này tra rồi bổ sung).
+
+---
+
+## S14. Dashboard: "Mẹo hôm nay", mẹo yếu, câu chuyện văn hóa
+
+- **Cố định trong ngày:** tính ở lần đầu mở Dashboard của ngày học, lưu `settings.tipOfDay = { studyDay, ruleId }`.
+- **Tỉ lệ sai của rule** trong 7 ngày = số lần trả lời sai / tổng lần trả lời (Review, Lesson, Test) gắn với rule (theo `rule_ids` + suy ra từ `error_type` – S4.6). Rule có **< 5 lần** trả lời không được xếp hạng.
+- **Mẹo hôm nay:** rule xếp hạng có tỉ lệ sai cao nhất, ghi kèm tỉ lệ ("Bạn sai 4/10 tuần này"). Bằng nhau → rule lâu chưa làm mẹo hôm nay hơn. Không lặp lại rule của hôm qua nếu có lựa chọn khác.
+- **Chưa đủ dữ liệu** (ngày đầu, ít ôn): lấy rule của item học gần nhất mà chưa từng làm mẹo hôm nay, không ghi tỉ lệ; vẫn không có → rule đầu tiên theo thứ tự Lesson (S5.2); không có rule nào `reviewed: true` → ẩn ô.
+- **3 mẹo đang yếu:** 3 rule xếp hạng có tỉ lệ sai cao nhất, trừ mẹo hôm nay. Ít hơn 3 → hiện bấy nhiêu; không có → ẩn khối.
+- **Câu chuyện văn hóa:** chuyện chưa đọc (theo thứ tự trong file); đọc hết rồi → chuyện đọc lâu nhất (> 30 ngày); không có → ẩn dòng.
+
+---
+
+## S15. Thông báo Telegram chủ động
+
+Tối đa **3 tin chủ động / ngày học** (lệnh do Long gõ và câu trả lời của bot không tính).
+
+| Ưu tiên | `kind` | Khi nào | Ghi chú |
+|---|---|---|---|
+| 1 | `streak_warning` | 21:00 nếu hôm nay chưa học và không trong kỳ nghỉ | **Luôn giữ 1 chỗ** cho tin này tới 21:00 trong ngày chưa học |
+| 2 | `morning` | Giờ sáng trong Settings | Gộp: số thẻ đến hạn, test đến hạn, kết quả `streak_settled` (nếu có) – một tin |
+| 3 | `milestone` | Ngay khi chạm mốc (S3.6) | |
+| 4 | `test_result` | Ngay sau khi nộp bài test | |
+| 5 | `tip` | Sau tin sáng, nếu còn chỗ | Mẹo hôm nay (S14) hoặc câu chuyện văn hóa |
+
+- Hết chỗ → tin ưu tiên thấp hơn **bị bỏ**, không gửi bù hôm sau (thông tin vẫn có trên Dashboard).
+- Ghi `notifications` **trước** khi gửi (chống gửi trùng khi server khởi động lại).
+- Máy tắt lúc tới giờ → không gửi bù khi mở lại, trừ tin `morning` nếu vẫn còn trong buổi sáng (trước 12:00).

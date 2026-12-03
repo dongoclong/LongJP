@@ -1,0 +1,52 @@
+# Mở khóa (specs.md S1, S2). UNLOCK_STABILITY_DAYS = 7.
+# ID từ vựng trong file này (v:晴れ) là nhãn cho dễ đọc; code thật dùng v:<ent_seq> tra từ form + reading.
+# card: { state: New|Learning|Review|Relearning, stability: số ngày }
+
+- name: "thẻ Review đủ ngưỡng → vững"
+  card: { state: Review, stability: 7.0 }
+  solid: true
+
+- name: "thẻ Review dưới ngưỡng → chưa vững"
+  card: { state: Review, stability: 6.9 }
+  solid: false
+
+- name: "thẻ Relearning dù stability cao → chưa vững"
+  card: { state: Relearning, stability: 30 }
+  solid: false
+
+- name: "item vững khi mọi thẻ core vững; thẻ không core không chặn"
+  item: "k:晴"
+  cards:
+    - { type: kanji-reading, core: true,  state: Review, stability: 9 }
+    - { type: kanji-meaning, core: true,  state: Review, stability: 8 }
+  itemSolid: true
+
+- name: "một thẻ core chưa vững → item chưa vững"
+  item: "v:晴れ"
+  cards:
+    - { type: vocab-reading, core: true,  state: Review, stability: 9 }
+    - { type: vocab-meaning, core: true,  state: Review, stability: 3 }
+    - { type: vocab-writing, core: false, state: Review, stability: 40 }
+  itemSolid: false
+
+- name: "con mở khi MỌI item requires vững"
+  child: { id: "v:晴れ", requires: ["k:晴"], status: locked }
+  parentsSolid: { "k:晴": true }
+  expectChildStatus: available
+
+- name: "một cha chưa vững → con vẫn khóa"
+  child: { id: "k:晴", requires: ["rad:青", "rad:日"], status: locked }
+  parentsSolid: { "rad:青": true, "rad:日": false }
+  expectChildStatus: locked
+
+- name: "cha bị quên sau khi con đã mở → con KHÔNG khóa lại"
+  child: { id: "v:晴れ", requires: ["k:晴"], status: available }
+  parentsSolid: { "k:晴": false }
+  expectChildStatus: available
+  expectLessonDeferred: true   # chưa học → hoãn khỏi lô lesson mới (trừ khi hết item khác)
+
+- name: "con đang học, cha bị quên → vẫn ôn bình thường"
+  child: { id: "v:晴れ", requires: ["k:晴"], status: learning }
+  parentsSolid: { "k:晴": false }
+  expectChildStatus: learning
+  expectLessonDeferred: false

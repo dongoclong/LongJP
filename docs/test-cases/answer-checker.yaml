@@ -1,0 +1,57 @@
+# Golden cases cho checkAnswer (docs/specs.md S4). Chuyển thành test dạng bảng (Vitest it.each).
+# result: correct | other | near | wrong ; errorType chỉ có khi near.
+# Dữ liệu âm đọc ở đây lấy theo KANJIDIC2/JMdict; nếu nguồn thật khác, sửa case và ghi lý do.
+
+kanji-reading:
+  - { kanji: 晴, asking: on, taught: { on: [セイ], kun: [は.れる, は.れ] }, given: "sei",  result: correct }
+  - { kanji: 晴, asking: on, taught: { on: [セイ], kun: [は.れる, は.れ] }, given: "セイ", result: correct, note: katakana → hiragana }
+  - { kanji: 晴, asking: on, taught: { on: [セイ], kun: [は.れる, は.れ] }, given: "SEI",  result: correct, note: romaji hoa → katakana → hiragana }
+  - { kanji: 晴, asking: on, taught: { on: [セイ], kun: [は.れる, は.れ] }, given: "はれ", result: other, note: âm Kun hợp lệ, đang hỏi On }
+  - { kanji: 晴, asking: on, taught: { on: [セイ], kun: [は.れる, は.れ] }, given: "zei",  result: near, errorType: extra-dakuten }
+  - { kanji: 晴, asking: on, taught: { on: [セイ], kun: [は.れる, は.れ] }, given: "せ",   result: near, errorType: long-vowel }
+  - { kanji: 晴, asking: on, taught: { on: [セイ], kun: [は.れる, は.れ] }, given: "あめ", result: wrong }
+  - { kanji: 生, asking: on, taught: { on: [セイ], kun: [い.きる] }, given: "しょう", result: other, note: âm On hợp lệ nhưng chưa dạy }
+  - { kanji: 生, asking: on, taught: { on: [セイ], kun: [い.きる] }, given: "なま",   result: other, note: âm Kun hợp lệ chưa dạy }
+
+vocab-reading:
+  - { word: 学校, readings: [がっこう], given: "gakkou",     result: correct }
+  - { word: 学校, readings: [がっこう], given: " がっこう ", result: correct, note: khoảng trắng }
+  - { word: 学校, readings: [がっこう], given: "ガッコウ",   result: correct }
+  - { word: 学校, readings: [がっこう], given: "がこう",     result: near, errorType: missing-sokuon }
+  - { word: 会議, readings: [かいぎ],   given: "かいき",     result: near, errorType: missing-dakuten }
+  - { word: 一本, readings: [いっぽん], given: "いっほん",   result: near, errorType: missing-handakuten }
+  - { word: 先生, readings: [せんせい], given: "せんせ",     result: near, errorType: long-vowel }
+  - { word: 大きい, readings: [おおきい], given: "おうきい", result: near, errorType: long-vowel }
+  - { word: 病院, readings: [びょういん], given: "びよういん", result: near, errorType: small-kana, note: "phản hồi phải nhắc びよういん = 美容院" }
+  - { word: 切手, readings: [きって],   given: "きて",       result: near, errorType: missing-sokuon }
+  - { word: 時計, readings: [とけい],   given: "とけき",     result: near, errorType: typo-kana }
+  - { word: 時計, readings: [とけい],   given: "でんわ",     result: wrong }
+
+vocab-writing:
+  - { reading: もつ, forms: [持つ], given: "持つ", result: correct }
+  - { reading: もつ, forms: [持つ], given: "待つ", confusables: [[待, 持, 特]], result: near, errorType: confusable-kanji }
+  - { reading: もつ, forms: [持つ], given: "もつ", result: other, note: "gõ toàn kana → nhắc chuyển sang kanji" }
+  - { reading: すくない, forms: [少ない], given: "少い", result: near, errorType: wrong-okurigana }
+
+meaning-vi:
+  - { accepted: ["trời nắng", "nắng"], given: "troi nang",  result: correct, note: không dấu }
+  - { accepted: ["trời nắng", "nắng"], given: "Trời Nắng.", result: correct, note: hoa + dấu câu }
+  - { accepted: ["trời nắng", "nắng"], given: "trời nắg",   result: correct, note: Levenshtein 1 }
+  - { accepted: ["trời nắng", "nắng"], given: "mưa",        result: wrong }
+  - { accepted: ["cuộc họp", "họp"],   given: "hội nghị",   result: wrong, note: "đúng ý nhưng chưa khai báo → Long bấm Z, lưu để thêm đồng nghĩa" }
+
+grammar-cloze:
+  - { question: "g:te-iru#q1", given: "降っています", result: correct }
+  - { question: "g:te-iru#q1", given: "ふっている",   result: correct }
+  - { question: "g:te-iru#q1", given: "降りている",   result: near, errorType: grammar-near, hint: "降る (mưa rơi) chia thể て là 降って; 降りる là xuống xe" }
+  - { question: "g:te-iru#q1", given: "降る",         result: wrong }
+
+listening-dictation:
+  - { expectedReading: "きょうははれです", givenReading: "きょうははれです", result: correct, note: CER 0 }
+  - { expectedReading: "きょうははれです", givenReading: "きょうわはれです", result: near, errorType: dictation-minor, note: "CER 1/8 = 12.5%" }
+  - { expectedReading: "きょうははれです", givenReading: "あしたはあめです", result: wrong }
+
+retry-after-near:
+  - { first: near, second: correct, rating: Hard }
+  - { first: near, second: wrong,   rating: Again }
+  - { first: other, second: correct, rating: Good }

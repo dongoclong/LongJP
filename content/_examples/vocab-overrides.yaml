@@ -1,0 +1,22 @@
+# Nghĩa tiếng Việt cho từ JMdict. Tham chiếu bằng form + reading, build tự tra ent_seq.
+- form: "晴れ"
+  reading: "はれ"
+  meaningsVi: ["trời nắng", "nắng"]
+  synonymsVi: ["trời quang"]
+  source: ai-draft
+  reviewed: true
+
+- form: "学校"
+  reading: "がっこう"
+  meaningsVi: ["trường học", "trường"]
+  rules: ["r:sound-change-sokuon"]
+  source: ai-draft
+  reviewed: true
+
+- form: "会議"
+  reading: "かいぎ"
+  meaningsVi: ["cuộc họp", "họp"]
+  tracks: [jlpt, brse]
+  register: neutral
+  source: ai-draft
+  reviewed: false   # chưa duyệt → bỏ qua override; từ vẫn học được, thẻ nghĩa dùng trắc nghiệm tiếng Anh (specs.md S8.2)

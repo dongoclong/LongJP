@@ -1,0 +1,7 @@
+# getStudyDay(instant) với TZ_STUDY=Asia/Ho_Chi_Minh, DAY_START_HOUR=4 (specs.md S3.1)
+- { instant: "2026-12-03T03:59:59+07:00", studyDay: "2026-12-02" }
+- { instant: "2026-12-03T04:00:00+07:00", studyDay: "2026-12-03" }
+- { instant: "2026-12-02T20:59:59Z",      studyDay: "2026-12-02", note: "= 03:59:59 giờ VN" }
+- { instant: "2026-12-02T21:00:00Z",      studyDay: "2026-12-03", note: "= 04:00 giờ VN" }
+- { instant: "2026-12-31T23:30:00+07:00", studyDay: "2026-12-31" }
+- { instant: "2027-01-01T03:00:00+07:00", studyDay: "2026-12-31", note: qua năm }
