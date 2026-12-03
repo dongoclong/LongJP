@@ -9,7 +9,7 @@
 - **Milestone:** M0 xong · tiếp theo **M1 – Scaffold monorepo + CI** (chưa bắt đầu)
 - **Branch:** `main`
 - **Bước đang làm:** – (không có bước dở dang)
-- **Bước tiếp theo (làm được ngay):** push `main` lên GitHub (xem "Đang chờ Long"), rồi tạo branch `m1-scaffold`, làm mục đầu tiên của M1 trong roadmap.
+- **Bước tiếp theo (làm được ngay):** tạo branch `m1-scaffold`, làm mục đầu tiên của M1 trong roadmap.
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -17,14 +17,14 @@ _(chưa có – khi bắt đầu một task, chia thành các bước nhỏ ở 
 
 ## Trạng thái code
 
-- **Commit cuối:** xem `git log -1` (commit "docs: update handoff after git init").
-- **Remote:** `origin` = `https://github.com/dongoclong/nihongo-app.git` (repo **private**). Chưa push nếu repo chưa được tạo trên GitHub.
+- **Commit cuối:** xem `git log -1` (commit "docs: set GitHub remote to LongJP"), đã push.
+- **Remote:** `origin` = `https://github.com/dongoclong/LongJP.git`. Mỗi bước xong → commit + `git push`.
 - **Thay đổi chưa commit:** không có.
 - **Kiểm tra lần cuối:** – (chưa có code; `pnpm` có từ M1)
 
 ## Đang chờ Long
 
-1. Tạo repo trống **private** `nihongo-app` trên GitHub account `dongoclong` (không thêm README/.gitignore/license), rồi `git push -u origin main`. Máy Windows này chưa có `gh` CLI nên agent không tự tạo repo được.
+_(không có)_
 
 ## Ghi chú bàn giao (chưa có trong docs)
 
@@ -35,5 +35,6 @@ _(chưa có – khi bắt đầu một task, chia thành các bước nhỏ ở 
 
 ## Nhật ký phiên (mới nhất trên cùng, tối đa 10 dòng)
 
-- 2026-12-03 · Long đồng ý `git init` + xóa bản sao cũ ở thư mục cha (đã xóa 7 file .md + `nihongo-app-starter.zip`; nội dung trùng hoặc cũ hơn `docs/`). Remote: `dongoclong/nihongo-app`. Dừng ở: chờ tạo repo trên GitHub để push.
+- 2026-12-03 · Repo GitHub là `dongoclong/LongJP` (không phải `nihongo-app`); đã push `main`. Máy Windows này chưa có `gh` CLI.
+- 2026-12-03 · Long đồng ý `git init` + xóa bản sao cũ ở thư mục cha (đã xóa 7 file .md + `nihongo-app-starter.zip`; nội dung trùng hoặc cũ hơn `docs/`). 
 - 2026-12-03 · Đọc soát toàn bộ docs; Long chốt 4 quyết định; đồng bộ specs/skill/architecture/business/roadmap; tạo HANDOFF.md + hook SessionStart.
