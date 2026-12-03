@@ -3,6 +3,7 @@ import { Hono } from 'hono';
 import type { ServiceContext } from '../context';
 import { AppError } from '../errors';
 import { getItemDetail } from '../services/items';
+import { itemCards, itemHistory, ruleAccuracy } from '../services/progress';
 
 /** GET /api/items/:id and GET /api/rules/:id (a rule is an item of type "rule"). */
 export function itemRoutes(ctx: ServiceContext, type?: 'rule') {
@@ -16,6 +17,11 @@ export function itemRoutes(ctx: ServiceContext, type?: 'rule') {
         `No ${type ?? 'item'} ${id}`,
       );
     }
-    return c.json(detail satisfies ItemDetailDto);
+    return c.json({
+      ...detail,
+      cards: itemCards(ctx, id),
+      history: itemHistory(ctx, id),
+      ...(detail.type === 'rule' && { accuracy: ruleAccuracy(ctx, id) }),
+    } satisfies ItemDetailDto);
   });
 }

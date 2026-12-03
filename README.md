@@ -6,7 +6,7 @@ Chạy local trên macOS (Windows cũng chạy được), CI trên GitHub Action
 
 ## Trạng thái
 
-Xong **M3 – SRS core + chấm bài (API)**: API học đủ vòng lesson → ôn (FSRS) → mở khóa, chấm bài theo specs S4; chưa có giao diện học (M4). Chi tiết: [`docs/roadmap.md`](docs/roadmap.md).
+Xong **M4 – UI cốt lõi**: học lesson → quiz → ôn (FSRS) hoàn toàn bằng bàn phím trên trình duyệt; Dashboard, trang item/rule, Cài đặt. Chưa có nghe, thống kê, kiểm tra định kỳ (M5). Chi tiết: [`docs/roadmap.md`](docs/roadmap.md).
 
 ## Tài liệu
 
@@ -46,7 +46,7 @@ pnpm install
 pnpm dev               # web http://localhost:5173 (gọi API qua proxy) + API :3000
 ```
 
-Mở http://localhost:5173 → thấy **"API OK"** và ngày học hiện tại là chạy đúng.
+Mở http://localhost:5173 → thấy Dashboard. Chưa có `data/content.db` thì Dashboard báo thiếu dữ liệu – chạy các lệnh ở mục Dữ liệu.
 
 Không cần file `.env` để chạy thử: mọi biến có mặc định như `.env.example`. Muốn đổi thì `cp .env.example .env` rồi sửa.
 
@@ -73,7 +73,16 @@ pnpm db:backup          # sao lưu user.db vào BACKUP_DIR (đặt trong .env, v
 
 Build in báo cáo: kanji thiếu Hán Việt, từ chưa có nghĩa tiếng Việt, dòng danh sách không tra được trong JMdict. ID item mới so với `content/ids.snapshot.txt`: ID biến mất → build lỗi (specs.md S6).
 
-**Thử API học (từ M3, chưa có giao diện):** sau `pnpm content:build`, chạy `pnpm dev` rồi:
+**Học trên giao diện (từ M4):** sau `pnpm content:build`, `pnpm dev`, mở http://localhost:5173. Mọi thao tác có phím tắt: `Enter` bắt đầu/nộp/câu tiếp, `Esc` thoát, `?` xem toàn bộ phím trong phiên ôn, `g d` / `g r` / `g l` / `g s` chuyển màn.
+
+**E2E (Playwright):**
+
+```bash
+pnpm --filter @nihongo/web exec playwright install chromium   # lần đầu
+pnpm --filter @nihongo/web test:e2e                           # build web + chạy luồng ôn ○ / △ / × / âm khác / Z
+```
+
+**Thử API bằng curl (từ M3):** sau `pnpm content:build`, chạy `pnpm dev` rồi:
 
 ```bash
 curl -s localhost:3000/api/dashboard                      # số thẻ đến hạn, lesson còn, quota thẻ mới

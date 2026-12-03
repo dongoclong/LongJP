@@ -277,6 +277,11 @@ Chi tiết đã làm ở M3 (schema request/response: `packages/shared/src/schem
 - `POST /api/reviews/:logId/override`: chỉ log mới nhất của card, kết quả chưa đúng; card xếp lịch lại từ `card_before` bằng Good, log được đánh `overridden = true` (cột duy nhất của `review_logs` được sửa).
 - `GET /api/stats/coverage`: độ phủ theo checklist `syllabus` (S9).
 
+Bổ sung ở M4 (cho giao diện):
+- `POST /api/lessons/complete` trả thêm `questions` – quiz xác nhận, mỗi thẻ mới một câu, thẻ anh em không liền nhau; FE trả lời bằng `mode: 'lesson'` (cập nhật FSRS như review).
+- `GET /api/items/:id`, `/api/rules/:id` trả thêm `status`, `confusable`, `labels` (chữ hiển thị của mọi ID được nhắc tới), `cards` (trạng thái FSRS), `history` (30 lần trả lời gần nhất); rule có `rule.members` (item + trạng thái) và `accuracy` (lần trả lời tính vào rule, "Tôi đúng" tính là đúng).
+- `GET/PUT /api/settings`: `newCardsPerDay`, `unlockStabilityDays` trong giới hạn S12 (sai giới hạn → 400). Lưu xong chạy lại mở khóa + mở thẻ phụ. Theme sáng/tối là tùy chọn của trình duyệt (localStorage), không lưu server.
+
 `/api/mining/add` tạo `user_items` (`origin = 'mining'`) hoặc đưa item đã có lên đầu hàng đợi (specs S8.3).
 
 ---

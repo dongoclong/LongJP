@@ -15,12 +15,11 @@ import {
   finalRating,
   type RatingName,
 } from '@nihongo/shared';
-import { and, asc, desc, eq, lte } from 'drizzle-orm';
+import { and, asc, desc, eq, inArray, lte } from 'drizzle-orm';
 import type { ServiceContext } from '../context';
 import { AppError } from '../errors';
 import { openExtraCards } from './cards';
-import { getRule } from './items';
-import { buildQuestion, type CardRef, checkContextFor, type Question } from './questions';
+import { buildQuestion, type CardRef, checkContextFor, type Question, rulesOf } from './questions';
 import { ratingValue, type SrsState, schedule } from './srs';
 import { solidItemIds, syncItemProgress } from './unlock';
 
@@ -53,7 +52,12 @@ export function separateSiblings<T extends { itemId: string }>(cards: T[]): T[] 
   const out: T[] = [];
   while (rest.length > 0) {
     const last = out.at(-1)?.itemId;
-    const i = rest.findIndex((c) => c.itemId !== last);
+    // An item holding more than half of the rest must go now, or two of its cards meet later.
+    const counts = new Map<string, number>();
+    for (const c of rest) counts.set(c.itemId, (counts.get(c.itemId) ?? 0) + 1);
+    const [top, topCount] = [...counts].reduce((a, b) => (b[1] > a[1] ? b : a));
+    const forced = top !== last && topCount > rest.length - topCount;
+    const i = rest.findIndex((c) => (forced ? c.itemId === top : c.itemId !== last));
     out.push(...rest.splice(i === -1 ? 0 : i, 1));
   }
   return out;
@@ -81,6 +85,19 @@ export function dueReviews(ctx: ServiceContext, limit = 50): DueReviews {
     if (q) questions.push(q);
   }
   return { total: due.length, questions };
+}
+
+/** Questions for given cards (lesson quiz), in the given order with siblings apart. */
+export function questionsForCards(ctx: ServiceContext, cardIds: string[]): Question[] {
+  if (cardIds.length === 0) return [];
+  const rows = ctx.user
+    .select()
+    .from(userSchema.cards)
+    .where(inArray(userSchema.cards.id, cardIds))
+    .all();
+  const byId = new Map(rows.map((r) => [r.id, r]));
+  const ordered = cardIds.flatMap((id) => byId.get(id) ?? []).filter((c) => !c.suspended);
+  return separateSiblings(ordered).flatMap((c) => buildQuestion(ctx, refOf(c)) ?? []);
 }
 
 export function countDue(ctx: ServiceContext, at: Date = ctx.now()): number {
@@ -129,12 +146,6 @@ function loadCard(ctx: ServiceContext, cardId: string): CardRow {
   if (card.suspended)
     throw new AppError(409, 'REVIEW_CARD_SUSPENDED', `Card ${cardId} is suspended`);
   return card;
-}
-
-function rulesOf(ctx: ServiceContext, itemId: string) {
-  return (ctx.index.rulesOfItem.get(itemId) ?? [])
-    .filter((r) => ctx.index.isLearnable(r))
-    .map((id) => ({ id, title: getRule(ctx, id)?.title ?? id }));
 }
 
 export function answerCard(ctx: ServiceContext, cardId: string, input: AnswerInput): AnswerOutcome {

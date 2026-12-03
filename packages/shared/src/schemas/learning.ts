@@ -3,7 +3,15 @@
  * dashboard, coverage. The web app reuses the inferred types.
  */
 import { z } from 'zod';
-import { CARD_TYPES, ERROR_TYPES, ITEM_TYPES, JLPT_LEVELS, REGISTERS } from '../constants';
+import {
+  CARD_TYPES,
+  ERROR_TYPES,
+  ITEM_STATUSES,
+  ITEM_TYPES,
+  JLPT_LEVELS,
+  LEARNING_LIMITS,
+  REGISTERS,
+} from '../constants';
 
 const cardType = z.enum(Object.keys(CARD_TYPES) as [keyof typeof CARD_TYPES]);
 const inputMode = z.enum(['kana', 'ime', 'vi', 'choice']);
@@ -36,10 +44,41 @@ export const questionSchema = z.object({
   choices: z.array(z.string()).optional(),
   check: checkInputSchema,
   questionId: z.string().optional(),
+  /** Rules of the item, shown after answering (key F). */
+  rules: z.array(z.object({ id: z.string(), title: z.string() })),
 });
 export type QuestionDto = z.infer<typeof questionSchema>;
 
 const strings = z.array(z.string());
+const itemStatus = z.enum(ITEM_STATUSES);
+const ratingName = z.enum(['Again', 'Hard', 'Good', 'Easy']);
+
+/** FSRS state of one card, for the item page. */
+export const cardProgressSchema = z.object({
+  id: z.string(),
+  cardType,
+  due: z.string(),
+  stability: z.number(),
+  reps: z.number(),
+  lapses: z.number(),
+  /** 0 New, 1 Learning, 2 Review, 3 Relearning */
+  state: z.number(),
+  suspended: z.boolean(),
+});
+
+export const reviewHistoryEntrySchema = z.object({
+  id: z.number(),
+  cardId: z.string(),
+  cardType,
+  mode: z.enum(['lesson', 'review', 'practice']),
+  answerText: z.string(),
+  result: z.enum(['correct', 'near', 'wrong']),
+  errorType: z.enum(ERROR_TYPES).nullable(),
+  rating: ratingName.nullable(),
+  overridden: z.boolean(),
+  reviewedAt: z.string(),
+});
+
 export const itemDetailSchema = z.object({
   id: z.string(),
   type: z.enum(ITEM_TYPES),
@@ -50,6 +89,12 @@ export const itemDetailSchema = z.object({
     z.object({ id: z.string(), title: z.string().nullable(), note: z.string().nullable() }),
   ),
   requires: strings,
+  /** Easily confused items (item_links.confusable). */
+  confusable: strings,
+  /** Display text of every item ID this detail refers to (requires, confusable, rule members…). */
+  labels: z.record(z.string(), z.string()),
+  /** Learning status of the item; null = no progress row yet. */
+  status: itemStatus.nullable(),
   kanji: z
     .object({
       char: z.string(),
@@ -104,8 +149,22 @@ export const itemDetailSchema = z.object({
       examples: z.array(z.object({ item: z.string(), note: z.string().optional() })),
       exceptions: z.array(z.object({ item: z.string(), note: z.string().optional() })),
       question: z.object({ promptVi: z.string(), input: z.string(), accepted: strings }).nullable(),
+      /** Items of the rule (rule_items) with their learning status. */
+      members: z.array(
+        z.object({
+          id: z.string(),
+          role: z.string(),
+          note: z.string().nullable(),
+          status: itemStatus.nullable(),
+        }),
+      ),
     })
     .optional(),
+  /** Only on GET /api/items/:id and /api/rules/:id (not in lesson batches). */
+  cards: z.array(cardProgressSchema).optional(),
+  history: z.array(reviewHistoryEntrySchema).optional(),
+  /** Rule page: answers of items in this rule (overridden answers count as correct). */
+  accuracy: z.object({ correct: z.number(), total: z.number() }).optional(),
 });
 export type ItemDetailDto = z.infer<typeof itemDetailSchema>;
 
@@ -132,6 +191,8 @@ export const completeLessonResponseSchema = z.object({
   itemIds: strings,
   cardIds: strings,
   quota: quotaSchema,
+  /** Confirmation quiz: one question per new card, siblings apart (business 8.1). */
+  questions: z.array(questionSchema),
 });
 export type CompleteLessonResponse = z.infer<typeof completeLessonResponseSchema>;
 
@@ -167,7 +228,7 @@ export const answerResponseSchema = z.object({
     .optional(),
   graded: z.boolean(),
   retry: z.boolean(),
-  rating: z.enum(['Again', 'Hard', 'Good', 'Easy']).optional(),
+  rating: ratingName.optional(),
   logId: z.number().optional(),
   nextDue: z.string().optional(),
   accepted: strings.optional(),
@@ -183,6 +244,27 @@ export const overrideResponseSchema = z.object({
   nextDue: z.string(),
 });
 export type OverrideResponse = z.infer<typeof overrideResponseSchema>;
+
+// --- settings ------------------------------------------------------------------------------------
+
+const range = z.object({ min: z.number(), max: z.number() });
+export const settingsResponseSchema = z.object({
+  newCardsPerDay: z.number(),
+  unlockStabilityDays: z.number(),
+  limits: z.object({ newCardsPerDay: range, unlockStabilityDays: range }),
+});
+export type SettingsResponse = z.infer<typeof settingsResponseSchema>;
+
+const limited = (key: keyof typeof LEARNING_LIMITS) =>
+  z.number().int().min(LEARNING_LIMITS[key].min).max(LEARNING_LIMITS[key].max);
+export const updateSettingsRequestSchema = z
+  .object({
+    newCardsPerDay: limited('newCardsPerDay'),
+    unlockStabilityDays: limited('unlockStabilityDays'),
+  })
+  .partial()
+  .strict();
+export type UpdateSettingsRequest = z.infer<typeof updateSettingsRequestSchema>;
 
 // --- dashboard and coverage ---------------------------------------------------------------------
 

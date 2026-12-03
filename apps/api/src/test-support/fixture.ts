@@ -140,8 +140,9 @@ export const EXAMPLE_CONTENT: ContentFixture = {
   ],
 };
 
-export function createContentDb(fixture: ContentFixture) {
-  const sqlite = new Database(':memory:');
+/** content.db from a fixture – in memory, or in a file (e2e server). */
+export function createContentDb(fixture: ContentFixture, file = ':memory:') {
+  const sqlite = new Database(file);
   sqlite.exec(readFileSync(contentSchemaSqlFile, 'utf8'));
   for (const [key, rows] of Object.entries(fixture) as [keyof ContentFixture, Row[]][]) {
     for (const row of rows) {
@@ -185,3 +186,31 @@ export function createTestContext(
   );
   return Object.assign(ctx, { clock });
 }
+
+/** EXAMPLE_CONTENT + the rule r:han-viet-nh-to-ei of content/_examples/rules.yaml (晴 as its example). */
+export const RULE_CONTENT: ContentFixture = {
+  ...EXAMPLE_CONTENT,
+  items: [
+    ...(EXAMPLE_CONTENT.items ?? []),
+    item('r:han-viet-nh-to-ei', 'rule', '0-0-000001', { source: 'own' }),
+  ],
+  rules: [
+    {
+      itemId: 'r:han-viet-nh-to-ei',
+      ruleType: 'han-viet-on',
+      title: 'Hán Việt tận cùng -nh → âm On tận cùng イ',
+      explanationVi: 'Kanji có âm Hán Việt tận cùng bằng -nh thường có âm On tận cùng bằng イ',
+      examples: [{ item: 'k:晴', note: 'tình → セイ' }],
+      exceptions: [],
+      question: {
+        promptVi: 'Hán Việt tận cùng -nh, âm On thường tận cùng bằng gì?',
+        input: 'kana',
+        accepted: ['い'],
+      },
+      fileOrder: 0,
+    },
+  ],
+  ruleItems: [
+    { ruleId: 'r:han-viet-nh-to-ei', itemId: 'k:晴', note: 'tình → セイ', role: 'example' },
+  ],
+};

@@ -1,0 +1,59 @@
+/**
+ * Multiple choice (specs.md S5.3 – meaning cards without a reviewed Vietnamese meaning):
+ * rows numbered 1–4, keys 1–4 choose (there is no text box, so digits are free).
+ * After grading the right row gets ○ and a wrong pick gets ×.
+ */
+import { useHotkeys } from '@/lib/hotkeys';
+import { cn } from '@/lib/utils';
+import { GradeMark } from './GradeMark';
+import { Kbd } from './Kbd';
+
+export function ChoiceList({
+  choices,
+  chosen,
+  correct,
+  onChoose,
+  disabled = false,
+  label,
+}: {
+  choices: string[];
+  chosen: number | null;
+  /** Index of the right answer, known after grading. */
+  correct: number | null;
+  onChoose: (index: number) => void;
+  disabled?: boolean;
+  label: string;
+}) {
+  useHotkeys(Object.fromEntries(choices.map((_, i) => [String(i + 1), () => onChoose(i)])), {
+    enabled: !disabled,
+  });
+
+  return (
+    <ol aria-label={label} className="mx-auto flex w-full max-w-[480px] flex-col gap-2">
+      {choices.map((choice, i) => {
+        const mark =
+          correct === null ? null : i === correct ? 'correct' : i === chosen ? 'wrong' : null;
+        return (
+          <li key={choice}>
+            <button
+              type="button"
+              disabled={disabled}
+              aria-pressed={chosen === i}
+              onClick={() => onChoose(i)}
+              className={cn(
+                'flex min-h-12 w-full items-center gap-3 rounded-md border bg-card px-3 text-left transition-colors duration-[var(--dur-fast)] hover:border-ring disabled:cursor-default disabled:hover:border-border',
+                chosen === i && 'border-ring',
+              )}
+            >
+              <Kbd>{i + 1}</Kbd>
+              <span className="flex-1">{choice}</span>
+              <span className="size-8 shrink-0">
+                {mark && <GradeMark grade={mark} className="size-8" />}
+              </span>
+            </button>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
