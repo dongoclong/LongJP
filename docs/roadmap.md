@@ -10,8 +10,8 @@
 |---|---|---|---|
 | M0 – Tài liệu nền | ✅ Xong (2026-12-03) | – | |
 | M1 – Scaffold monorepo + CI | ✅ Xong (2026-12-03) | M0 | PR #1, CI xanh |
-| M2 – DB + content pipeline (N5) | ✅ Code xong (2026-12-03), chờ Long review PR | M1 | Danh sách JLPT: tanos qua Bluskyo/JLPT_Vocabulary (mặc định business §14) |
-| M3 – SRS core + chấm bài (API) | ⬜ | M2 | |
+| M2 – DB + content pipeline (N5) | ✅ Xong (2026-12-03) | M1 | Danh sách JLPT: tanos qua Bluskyo/JLPT_Vocabulary (mặc định business §14) |
+| M3 – SRS core + chấm bài (API) | ✅ Code xong (2026-12-03), chờ Long review PR | M2 | |
 | M4 – UI cốt lõi | ⬜ | M3 | |
 | M5 – Nghe, thống kê, kiểm tra định kỳ (quiz + test kanji) | ⬜ | M4 | |
 | M5b – Streak dễ thương | ⬜ | M4 | |
@@ -70,17 +70,19 @@ Ghi chú 2026-12-03: kiểm tra trên Windows – lint/typecheck/test xanh (33 t
 
 Ghi chú 2026-12-03: danh sách JLPT dùng mặc định tanos (bản CSV của Bluskyo/JLPT_Vocabulary, ghim commit) vì Long bảo "làm M2" mà chưa chọn nguồn khác. `content.db` N5: 741 item (79 kanji, 662 từ), ~145 MB vì chứa cả từ điển JMdict + FTS5; build ~1 phút. Hán Việt: 65 Unihan, 3 qua biến thể, 11 từ KANJIDIC2 `vietnam` (fallback cuối, có thể lẫn âm Nôm – nên duyệt), 0 thiếu. 662 từ chưa có nghĩa tiếng Việt (hiển thị tiếng Anh, S8.2). Dòng list không tra được: 5 không có trong JMdict, 11 là cặp form/reading chéo của nguồn (bỏ qua), 25 từ kana nhiều entry (chọn entry common `ent_seq` nhỏ nhất – xem `data/content-build-report.json`). `content/ids.snapshot.txt` (741 ID) và `content/syllabus/n5.yaml` (sinh từ list, ngữ pháp trống, `complete: false`) tạo lần đầu. Test build 2 lần ID không đổi chạy với nguồn thật nên chỉ chạy local (CI không tải nguồn, test tự bỏ qua). `pnpm db:backup` cần `BACKUP_DIR`.
 
-## M3 – SRS core + chấm bài (API)
-- [ ] `packages/shared/answer-checker` theo specs.md S4 (hợp đồng hàm S4.7, `ErrorType` S4.6); pass toàn bộ `docs/test-cases/answer-checker.yaml`
-- [ ] Sinh card theo specs.md S5 (core / không core, mở dần thẻ phụ); trạng thái item S1.4
-- [ ] `services/srs.ts` bọc ts-fsrs; ánh xạ correct/near-retry/wrong/other → rating (specs.md S4.2)
-- [ ] Mở khóa + quên theo specs.md S1–S2; pass `docs/test-cases/unlock.yaml`
-- [ ] Bộ xếp hàng phiên review: tách thẻ anh em; giới hạn thẻ mới theo **thẻ**/ngày học (S5.1); chia lô Lesson (S5.2)
-- [ ] API lessons, reviews (+ `/override`), item/rule detail, dashboard (số liệu), stats/coverage (S9)
-- [ ] Card trỏ tới item `deprecated`/mất → `suspended`
+## M3 – SRS core + chấm bài (API) ✅
+- [x] `packages/shared/answer-checker` theo specs.md S4 (hợp đồng hàm S4.7, `ErrorType` S4.6); pass toàn bộ `docs/test-cases/answer-checker.yaml`
+- [x] Sinh card theo specs.md S5 (core / không core, mở dần thẻ phụ); trạng thái item S1.4
+- [x] `services/srs.ts` bọc ts-fsrs; ánh xạ correct/near-retry/wrong/other → rating (specs.md S4.2)
+- [x] Mở khóa + quên theo specs.md S1–S2; pass `docs/test-cases/unlock.yaml`
+- [x] Bộ xếp hàng phiên review: tách thẻ anh em; giới hạn thẻ mới theo **thẻ**/ngày học (S5.1); chia lô Lesson (S5.2)
+- [x] API lessons, reviews (+ `/override`), item/rule detail, dashboard (số liệu), stats/coverage (S9)
+- [x] Card trỏ tới item `deprecated`/mất → `suspended`
 
 **Xong khi:** bằng `curl`/test tích hợp: học 1 lô lesson N5 → ôn → `review_logs` đủ trường; golden cases M3 xanh; `/api/dashboard` trả đúng số đến hạn.
 **Không làm:** giao diện, test định kỳ, streak, AI, Telegram.
+
+Ghi chú 2026-12-03: `checkAnswer` qua toàn bộ golden `answer-checker.yaml` (test đọc thẳng file), `unlock.yaml` xanh; test tích hợp HTTP: học lô kanji → ôn qua nhiều ngày → kanji vững mở từ vựng, `review_logs` đủ trường, `/api/dashboard` khớp số thẻ đến hạn. Thử bằng curl với `content.db` N5 thật (lô đầu: 10 kanji, 20 thẻ). ts-fsrs 6 (API `fsrs().next()`), chỉ dùng trong `services/srs.ts`. Thêm vào hợp đồng S4.7: `inputMode: 'choice'`, `acceptedReadings`. Giới hạn thẻ mới nhỏ hơn một lô → lô đầu ngày bị cắt cho vừa. Câu hỏi grammar xoay vòng theo `reps`. Card type chưa có nội dung (phrase, culture, radical) chưa hỏi được – bỏ qua khỏi hàng ôn. "Học vượt" (S1.3) có ở service (`unlockManually`), chưa có route (làm cùng UI).
 
 ## M4 – UI cốt lõi
 - [ ] `styles/tokens.css` + theme Tailwind/shadcn theo `docs/design.md` mục 10; font Be Vietnam Pro, Noto Sans JP, Klee One (tự host)
@@ -159,12 +161,18 @@ Ghi chú 2026-12-03: danh sách JLPT dùng mặc định tanos (bản CSV của 
 - (M2) **25 từ kana có nhiều entry JMdict** (ví dụ はし) đang được chọn tự động (entry common, `ent_seq` nhỏ nhất). Cần Long xem `data/content-build-report.json` → `listAmbiguous`, từ nào sai thì thêm override `form` + `reading` (có kanji) để chỉ đúng entry. Có thể cần thêm trường chọn entry khi form chỉ có kana.
 - (M2) **16 dòng list N5 không vào checklist** (ghi ở đầu `content/syllabus/n5.yaml`, ví dụ 伯父【おじさん】, ゆっくりと): lỗi ghép cột của nguồn. Long quyết từng từ: thêm tay vào syllabus/overrides hay bỏ.
 - (M2) **11 kanji lấy Hán Việt từ KANJIDIC2** (vd 雨, 何, 電 – Unihan 18 không có `kVietnamese`): nên duyệt qua `content/overrides/han-viet.yaml`.
+- (M3) **Quota 30 thẻ/ngày + lô 10 kanji (20 thẻ)** → mỗi ngày chỉ học được 1 lô kanji, 10 thẻ còn lại bỏ phí (S5.1 yêu cầu đủ quota cho cả lô). Long chọn: giữ như vậy, đổi mặc định thẻ/ngày (40), hay cho phép lô nhỏ hơn khi quota còn ít.
+- (M3) Hán Việt từ KANJIDIC2 thấy rõ trong lô đầu: 年 → "nên", 二 → "nhì" (âm Nôm). Nằm trong 11 kanji ở mục M2 bên dưới – nên duyệt trước khi học.
+- (M4) Route "Học vượt" (S1.3) + màn hình; service `unlockManually` đã có.
+- (M6/M7) `phrase-recall` và nghe chép câu cần cách đọc câu (kuromoji). Hiện `toReading` chỉ biết cách viết của chính từ đó (đủ cho nghe chép từ vựng); gắn Tokenizer kuromoji khi làm Mining/phrase.
+- (Sau) `cards.suspended` hiện chỉ do nội dung (item deprecated/mất) và tự bỏ khi item quay lại; nếu thêm "tạm ẩn thẻ" thủ công thì cần cột riêng.
 - (M6) Tra tiếng Anh trong từ điển (FTS trên gloss) xếp hạng còn kém – cải thiện khi làm Mining.
 - (M7) `content.db` ~145 MB chủ yếu do từ điển đầy đủ; nếu chậm/khó đóng gói release thì xem lại (chỉ giữ entry common, hoặc tách `dict.db`).
 
 ---
 
 ## Nhật ký thay đổi lớn
+- 2026-12-03: M3 code xong trên branch `m3-srs-core` (answer-checker, FSRS, mở khóa, sinh thẻ, chia lô lesson, API học + dashboard + độ phủ). M2 merge (PR #2).
 - 2026-12-03: M2 code xong trên branch `m2-content-pipeline` (schema DB, validate YAML, tải nguồn, build `content.db` N5, từ điển + FTS5, syllabus N5, ID snapshot, `db:backup`).
 - 2026-12-03: M1 xong (PR #1 merge). Bắt đầu M2; Long bảo "làm M2" → dùng mặc định danh sách JLPT tanos (bản CSV/JSON của Bluskyo/JLPT_Vocabulary).
 - 2026-12-03: M1 code xong trên branch `m1-scaffold` (monorepo pnpm, `@nihongo/shared` getStudyDay, API Hono + PIN, web Vite/React/Tailwind/shadcn, CI).
