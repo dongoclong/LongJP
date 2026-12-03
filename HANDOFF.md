@@ -8,8 +8,8 @@
 
 - **Milestone:** **M2 – DB + content pipeline (N5)** (Long yêu cầu 2026-12-03, sau khi merge M1)
 - **Branch:** `m2-content-pipeline`
-- **Bước đang làm:** B5 – build item: kanji (`scripts/build/kanji.ts`), vocab (`scripts/build/vocab.ts`), YAML tự soạn + overrides (`scripts/build/authored.ts`), ghép trong `scripts/build-content.ts`
-- **Bước tiếp theo:** làm B5 theo Kế hoạch.
+- **Bước đang làm:** B7 – `scripts/generate-syllabus.ts` → `content/syllabus/n5.yaml`; build vào bảng `syllabus`/`syllabus_levels` (`scripts/build/syllabus.ts`)
+- **Bước tiếp theo:** B7 rồi B8.
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -20,8 +20,8 @@ Quyết định: danh sách JLPT = tanos qua `Bluskyo/JLPT_Vocabulary` (`data/{v
 - [x] B2 `packages/db`: Drizzle schema `content.db` (4.4) + `user.db` (4.5), drizzle-kit, migration đầu user.db, `content-sql/schema.sql`, `client.ts`, `db:generate`/`db:migrate`
 - [x] B3 ~~`scripts/download-sources.ts` + `content/sources.lock.json`~~ (đã xong sớm, sha256 đã ghi); `scripts/import-jlpt-lists.ts` → `content/lists/n{1..5}-kanji.txt`, `n{1..5}-vocab.tsv`
 - [x] B4 `scripts/build-content.ts` phần từ điển: `dict_entries`, `dict_forms`, FTS5 trigram, cấp JLPT N5–N1; hàm tra từ + test (1 ký tự, 2 ký tự, romaji)
-- [ ] B5 build item: kanji (KANJIDIC2 + KRADFILE + Hán Việt Unihan qua biến thể), vocab (form+reading → ent_seq), `requires` vocab → kanji; overrides + cổng `reviewed` (S8.2); YAML tự soạn (bỏ `_*`)
-- [ ] B6 Kiểm tra: đồ thị `requires`, `ids.snapshot.txt` (S6), `content/migrations/`; báo cáo thiếu Hán Việt / nghĩa Việt / từ không tra được; test build 2 lần ID không đổi
+- [x] B5 build item: kanji (KANJIDIC2 + KRADFILE + Hán Việt Unihan qua biến thể), vocab (form+reading → ent_seq), `requires` vocab → kanji; overrides + cổng `reviewed` (S8.2); YAML tự soạn (bỏ `_*`)
+- [x] B6 Kiểm tra: đồ thị `requires`, `ids.snapshot.txt` (S6), `content/migrations/`; báo cáo thiếu Hán Việt / nghĩa Việt / từ không tra được; test build 2 lần ID không đổi
 - [ ] B7 `content/syllabus/n5.yaml` (sinh từ list, grammar trống, `complete: false`) + bảng `syllabus`
 - [ ] B8 `pnpm db:backup`; CI thêm `content:validate`; README + roadmap; mở PR
 
@@ -41,6 +41,8 @@ _(không có)_
 
 ## Ghi chú bàn giao (chưa có trong docs)
 
+- `.gitignore` có `build/` → đã thêm `!scripts/build/` (code build nội dung nằm ở đó; trước đó Biome cũng bỏ qua thư mục này).
+- `content/ids.snapshot.txt` tạo lần đầu ở M2 (741 ID N5) bằng `--accept-ids` – mốc gốc; từ nay chỉ cập nhật khi Long đồng ý.
 - Thư mục gốc dự án là `nihongo-app-starter/nihongo-app/`. Mở Claude Code **tại thư mục này** để `CLAUDE.md`, skill và hook SessionStart được nạp.
 - Máy hiện tại đang dùng là Windows (`D:\LongDN\...`); CLAUDE.md ghi máy chính là macOS – lệnh/script phải chạy được cả hai.
 - Line ending: `.gitattributes` ép LF cho mọi file text (máy chính macOS; máy Windows này bật `core.autocrlf`).

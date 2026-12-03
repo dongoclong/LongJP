@@ -1,0 +1,203 @@
+import { cpSync, existsSync, mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { contentDir, sourcesDir } from '../lib/paths';
+import { assembleContent, type LoadedSources } from './assemble';
+import { loadAuthoredContent } from './authored';
+import { checkIdSnapshot, findRequireCycles, formatSnapshot, parseSnapshot } from './checks';
+import { resolveHanViet } from './kanji';
+import { loadJlptLists } from './lists';
+import { BuildState } from './model';
+import { type JmdictWord, loadJmdict, loadKanjidic, loadKradfile, loadUnihan } from './sources';
+import { WordIndex } from './word-index';
+
+// Japanese values below come from content/_examples (reviewed by Long); entry numbers are synthetic.
+const word = (entSeq: number, kanji: string[], kana: string[], common = true): JmdictWord => ({
+  entSeq,
+  kanji: kanji.map((text) => ({ text, common })),
+  kana: kana.map((text) => ({ text, common, appliesToKanji: ['*'] })),
+  senses: [],
+  common,
+});
+
+describe('WordIndex.resolve', () => {
+  const index = new WordIndex([
+    word(1, ['学校'], ['がっこう']),
+    word(2, ['晴れ'], ['はれ']),
+    word(3, ['晴'], ['はれ'], false),
+  ]);
+
+  it('resolves form + reading to one entry', () => {
+    expect(index.resolve('学校', 'がっこう', { strict: true })).toMatchObject({
+      entSeq: 1,
+      status: 'unique',
+    });
+  });
+
+  it('matches readings across hiragana/katakana', () => {
+    expect(index.resolve('学校', 'ガッコウ', { strict: true }).entSeq).toBe(1);
+  });
+
+  it('reports not-found instead of guessing', () => {
+    expect(index.resolve('学校', 'はれ', { strict: false })).toMatchObject({
+      entSeq: null,
+      status: 'not-found',
+    });
+  });
+
+  it('strict mode refuses ambiguous kana-only lookups; non-strict narrows by commonness', () => {
+    expect(index.resolve('はれ', 'はれ', { strict: true })).toMatchObject({
+      entSeq: null,
+      status: 'ambiguous',
+      candidates: [2, 3],
+    });
+    expect(index.resolve('はれ', 'はれ', { strict: false })).toMatchObject({
+      entSeq: 2,
+      status: 'narrowed',
+    });
+  });
+});
+
+describe('resolveHanViet priority', () => {
+  const unihan = { vietnamese: new Map([['學', ['học']]]), variants: new Map([['学', ['學']]]) };
+
+  it('reviewed override wins', () => {
+    expect(resolveHanViet('学', { override: ['học'], unihan })).toEqual({
+      values: ['học'],
+      source: 'override',
+    });
+  });
+
+  it('falls back to the Unihan reading of a variant (学 → 學)', () => {
+    expect(resolveHanViet('学', { unihan })).toEqual({
+      values: ['học'],
+      source: 'unihan-variant:學',
+    });
+  });
+
+  it('reports missing when no source has it', () => {
+    expect(resolveHanViet('晴', { unihan })).toEqual({ values: [], source: null });
+  });
+});
+
+describe('requires graph', () => {
+  it('finds cycles', () => {
+    expect(
+      findRequireCycles([
+        { fromId: 'k:晴', toId: 'rad:青' },
+        { fromId: 'rad:青', toId: 'k:晴' },
+      ]),
+    ).toEqual([['k:晴', 'rad:青', 'k:晴']]);
+  });
+
+  it('accepts a DAG', () => {
+    expect(
+      findRequireCycles([
+        { fromId: 'v:1', toId: 'k:晴' },
+        { fromId: 'k:晴', toId: 'rad:青' },
+        { fromId: 'v:1', toId: 'rad:青' },
+      ]),
+    ).toEqual([]);
+  });
+});
+
+describe('ID snapshot (specs.md S6)', () => {
+  const stateWith = (ids: string[]) => {
+    const s = new BuildState();
+    for (const id of ids) s.items.set(id, { id } as never);
+    return s;
+  };
+
+  it('fails when an ID disappears without a migration', () => {
+    const s = stateWith(['k:晴']);
+    expect(checkIdSnapshot(s, ['k:晴', 'r:phonetic-sei'], []).missing).toEqual(['r:phonetic-sei']);
+    expect(s.report.errors[0]).toMatch(/r:phonetic-sei disappeared/);
+  });
+
+  it('accepts a rename recorded in content/migrations', () => {
+    const s = stateWith(['r:phonetic-sei-ao']);
+    const migration = {
+      id: '20270115-rename',
+      reason: 'x',
+      renames: [{ from: 'r:phonetic-sei', to: 'r:phonetic-sei-ao' }],
+      merges: [],
+    };
+    expect(checkIdSnapshot(s, ['r:phonetic-sei'], [migration]).missing).toEqual([]);
+    expect(s.report.errors).toEqual([]);
+  });
+
+  it('round-trips the snapshot file format', () => {
+    expect(parseSnapshot(formatSnapshot(['k:晴', 'k:学']))).toEqual(['k:学', 'k:晴']);
+  });
+});
+
+// Needs the real sources (pnpm content:download); skipped in CI where .cache is absent.
+const haveSources = existsSync(path.join(sourcesDir, 'jmdict-eng.json.zip'));
+
+describe.skipIf(!haveSources)('assembleContent with real sources', () => {
+  const jmdict = haveSources ? loadJmdict() : null;
+  const load = (): LoadedSources => {
+    if (!jmdict) throw new Error('no sources');
+    const index = new WordIndex(jmdict.words);
+    return {
+      index,
+      words: index.bySeq,
+      lists: loadJlptLists(contentDir, index),
+      kanjidic: loadKanjidic().chars,
+      kradfile: loadKradfile(),
+      unihan: loadUnihan(),
+    };
+  };
+
+  it('builds the same item IDs twice in a row (ID stability)', () => {
+    const authored = loadAuthoredContent(contentDir);
+    const a = assembleContent(authored, load());
+    const b = assembleContent(authored, load());
+    expect(a.report.errors).toEqual([]);
+    expect([...a.items.keys()].sort()).toEqual([...b.items.keys()].sort());
+    expect(a.items.size).toBeGreaterThan(700);
+  });
+
+  it('applies the example content: reviewed overrides, rules, links, reviewed gate', () => {
+    const dir = mkdtempSync(path.join(tmpdir(), 'content-'));
+    try {
+      cpSync(path.join(contentDir, 'lists'), path.join(dir, 'lists'), { recursive: true });
+      const ex = (f: string) => path.join(contentDir, '_examples', f);
+      cpSync(ex('rules.yaml'), path.join(dir, 'rules', 'examples.yaml'));
+      cpSync(ex('kanji-overrides.yaml'), path.join(dir, 'overrides', 'kanji', 'examples.yaml'));
+      cpSync(
+        ex('vocab-overrides.yaml'),
+        path.join(dir, 'overrides', 'meanings-vi', 'examples.yaml'),
+      );
+      cpSync(ex('grammar.yaml'), path.join(dir, 'grammar', 'n5.yaml'));
+
+      const state = assembleContent(loadAuthoredContent(dir), load());
+      // 学 is N5: its reviewed override applies.
+      expect(state.rows.get('kanji')?.get('k:学')).toMatchObject({
+        meaningsVi: ['học', 'học vấn'],
+        taughtOn: ['ガク'],
+      });
+      // The reviewed rule is an item and lists 学 as an example.
+      expect(state.items.get('r:sound-change-sokuon')?.reviewed).toBe(true);
+      expect([...state.ruleItems.values()]).toContainEqual(
+        expect.objectContaining({
+          ruleId: 'r:sound-change-sokuon',
+          itemId: 'k:学',
+          role: 'example',
+        }),
+      );
+      // 学校 gets its reviewed Vietnamese meaning; 会議 (reviewed: false) is skipped.
+      const school = [...(state.rows.get('vocab')?.values() ?? [])].find((v) => v.form === '学校');
+      expect(school?.meaningsVi).toEqual(['trường học', 'trường']);
+      expect(state.report.skippedUnreviewedOverrides.some((s) => s.includes('会議'))).toBe(true);
+      // Grammar requires/links to items outside the build are dropped with a warning, not an error.
+      expect(state.items.get('g:te-iru')?.type).toBe('grammar');
+      expect(state.grammarQuestions).toHaveLength(1);
+      // 晴 is not N5 → its override is reported, and requires toward missing items are errors only for built items.
+      expect(state.report.warnings.some((w) => w.includes('k:晴'))).toBe(true);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});

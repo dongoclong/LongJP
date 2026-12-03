@@ -112,6 +112,7 @@ CREATE TABLE `passages` (
 	`ja` text NOT NULL,
 	`vi` text,
 	`speakers` text,
+	`lines` text,
 	`questions` text NOT NULL,
 	`char_count` integer NOT NULL,
 	`audio_key` text

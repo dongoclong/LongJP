@@ -1,17 +1,22 @@
 /**
- * pnpm content:build – rebuilds data/content.db from scratch (architecture.md §5).
+ * pnpm content:build [--accept-ids] – rebuilds data/content.db from scratch (architecture.md §5).
  * Sources: .cache/sources (pnpm content:download) + content/ (YAML, lists). Writes to a temp file
  * and renames at the end, so a failed build never leaves a half-written content.db behind.
  */
-import { existsSync, mkdirSync, readFileSync, renameSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { contentDbPath, contentSchemaSqlFile, loadRootEnv } from '@nihongo/db';
 import Database from 'better-sqlite3';
+import { assembleContent, BUILD_ITEM_LEVELS } from './build/assemble';
+import { loadAuthoredContent } from './build/authored';
+import { checkIdSnapshot, formatSnapshot, parseSnapshot } from './build/checks';
 import { insertDictionary } from './build/dictionary';
+import { writeState } from './build/insert';
 import { loadJlptLists } from './build/lists';
-import { loadJmdict } from './build/sources';
+import { loadJmdict, loadKanjidic, loadKradfile, loadUnihan } from './build/sources';
 import { WordIndex } from './build/word-index';
 import { contentDir } from './lib/paths';
+import { readLock } from './lib/sources-lock';
 
 function time<T>(label: string, fn: () => T): T {
   const start = performance.now();
@@ -20,27 +25,106 @@ function time<T>(label: string, fn: () => T): T {
   return result;
 }
 
+const acceptIds = process.argv.includes('--accept-ids');
+const snapshotFile = path.join(contentDir, 'ids.snapshot.txt');
+
 loadRootEnv();
+console.log('Building content.db');
+const authored = time('load content/ YAML', () => loadAuthoredContent(contentDir));
+const jmdict = time('load JMdict', () => loadJmdict());
+const index = time('index words', () => new WordIndex(jmdict.words));
+const lists = time('resolve JLPT lists', () => loadJlptLists(contentDir, index));
+const kanjidic = time('load KANJIDIC2', () => loadKanjidic());
+const kradfile = time('load KRADFILE', () => loadKradfile());
+const unihan = time('load Unihan', () => loadUnihan());
+
+const state = time('assemble items', () =>
+  assembleContent(authored, {
+    index,
+    words: index.bySeq,
+    lists,
+    kanjidic: kanjidic.chars,
+    kradfile,
+    unihan,
+  }),
+);
+const previousIds = existsSync(snapshotFile)
+  ? parseSnapshot(readFileSync(snapshotFile, 'utf8'))
+  : null;
+const idDiff = checkIdSnapshot(state, acceptIds ? null : previousIds, authored.migrations);
+
+const r = state.report;
+for (const w of r.warnings) console.warn(`  ! ${w}`);
+if (r.errors.length > 0) {
+  for (const e of r.errors) console.error(`  ✗ ${e}`);
+  console.error(`\nBuild failed with ${r.errors.length} error(s); content.db was not changed.`);
+  process.exit(1);
+}
+
+// --- write content.db ---------------------------------------------------------------------------
 const target = contentDbPath();
 const temp = `${target}.building`;
 mkdirSync(path.dirname(target), { recursive: true });
 if (existsSync(temp)) rmSync(temp);
-
 const sqlite = new Database(temp);
 sqlite.pragma('journal_mode = OFF');
 sqlite.pragma('synchronous = OFF');
 sqlite.exec(readFileSync(contentSchemaSqlFile, 'utf8'));
-
-console.log('Building content.db');
-const jmdict = time('load JMdict', () => loadJmdict());
-const index = time('index words', () => new WordIndex(jmdict.words));
-const lists = time('resolve JLPT lists', () => loadJlptLists(contentDir, index));
 time('dictionary tables', () => insertDictionary(sqlite, jmdict.words, lists.levelBySeq));
+time('item tables', () => writeState(sqlite, state));
 
+const lock = readLock();
 const info = sqlite.prepare('insert into build_info (key, value) values (?, ?)');
 info.run('jmdict', `${jmdict.version} (${jmdict.dictDate})`);
-
-sqlite.exec('vacuum');
+info.run('kanjidic2', `${kanjidic.version} (${kanjidic.dictDate})`);
+info.run('unihan', lock.sources.find((s) => s.id === 'unihan')?.url ?? '');
+info.run('jlpt_lists', `${lock.jlptLists.repo}@${lock.jlptLists.commit}`);
+info.run('item_levels', BUILD_ITEM_LEVELS.join(','));
+time('vacuum', () => sqlite.exec('vacuum'));
 sqlite.close();
 renameSync(temp, target);
-console.log(`✓ ${target}`);
+
+// --- report -------------------------------------------------------------------------------------
+const countBy = (type: string) => [...state.items.values()].filter((i) => i.type === type).length;
+const reportFile = path.join(path.dirname(target), 'content-build-report.json');
+writeFileSync(reportFile, `${JSON.stringify({ ...r, idsAdded: idDiff.added }, null, 2)}\n`);
+
+console.log(`\n✓ ${target}`);
+console.log(
+  `  items: ${state.items.size} (kanji ${countBy('kanji')}, vocab ${countBy('vocab')}, rule ${countBy('rule')}, grammar ${countBy('grammar')}, other ${state.items.size - countBy('kanji') - countBy('vocab') - countBy('rule') - countBy('grammar')})`,
+);
+console.log(`  Hán Việt sources: ${JSON.stringify(r.hanVietSources)}`);
+console.log(
+  `  kanji missing Hán Việt: ${r.kanjiMissingHanViet.length}${r.kanjiMissingHanViet.length ? ` (${r.kanjiMissingHanViet.join(' ')})` : ''}`,
+);
+console.log(
+  `  vocab without reviewed Vietnamese meaning: ${r.vocabWithoutVi} (English is shown – specs.md S8.2)`,
+);
+console.log(
+  `  list rows not found in JMdict: ${r.listNotFound.length}${r.listNotFound.length ? ` (${r.listNotFound.join(', ')})` : ''}`,
+);
+console.log(
+  `  list rows skipped as cross-paired source variants (same form resolved on another row): ${r.listCrossPaired.length}`,
+);
+console.log(
+  `  list rows matched to several entries (lowest common ent_seq taken): ${r.listAmbiguous.length}`,
+);
+console.log(`  unreviewed overrides skipped: ${r.skippedUnreviewedOverrides.length}`);
+console.log(`  full report: ${reportFile}`);
+
+if (acceptIds || previousIds === null) {
+  if (acceptIds) {
+    writeFileSync(snapshotFile, formatSnapshot(state.items.keys()));
+    console.log(
+      `  ✓ wrote ${path.relative(process.cwd(), snapshotFile)} (${state.items.size} IDs)`,
+    );
+  } else {
+    console.warn(
+      '  ! content/ids.snapshot.txt does not exist – run with --accept-ids once to create it.',
+    );
+  }
+} else if (idDiff.added.length > 0) {
+  console.log(
+    `  ${idDiff.added.length} new ID(s) since the snapshot – run with --accept-ids to record them.`,
+  );
+}

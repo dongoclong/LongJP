@@ -107,6 +107,8 @@ export const passages = sqliteTable('passages', {
   ja: text('ja').notNull(),
   vi: text('vi'),
   speakers: json<{ id: string; name: string; voice?: string }[]>('speakers'),
+  /** Dialogue lines with their speaker (null for reading passages). */
+  lines: json<{ speaker: string; ja: string }[]>('lines'),
   questions: json<unknown[]>('questions').notNull(),
   charCount: integer('char_count').notNull(),
   audioKey: text('audio_key'),
