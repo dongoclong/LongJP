@@ -1,6 +1,8 @@
 import { Button } from '@/components/ui/button';
 import { vi } from '@/i18n/vi';
+import { LearningSettings } from '../components/LearningSettings';
 import { ThemeSwitch } from '../components/ThemeSwitch';
+import { VoiceCheck } from '../components/VoiceCheck';
 import { useHealthQuery } from '../hooks/useSettings';
 
 export function SettingsPage() {
@@ -9,7 +11,9 @@ export function SettingsPage() {
   return (
     <div className="flex max-w-xl flex-col gap-8">
       <h1 className="text-xl font-semibold">{vi.settings.title}</h1>
+      <LearningSettings />
       <ThemeSwitch />
+      <VoiceCheck />
       <section className="flex flex-col gap-2 border-t pt-6">
         <h2 className="text-sm text-muted-foreground">{vi.settings.system}</h2>
         {/* fixed height: the status line never moves the page (design.md §7.2) */}

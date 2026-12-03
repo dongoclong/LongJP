@@ -3,9 +3,9 @@
  * toggling with H never moves the layout (design.md §7.2).
  */
 import { cn } from '@/lib/utils';
-import { rubySegments } from './furigana';
 import { useFuriganaStore } from './furigana-store';
 import { JapaneseText } from './JapaneseText';
+import { rubySegments } from './ruby';
 
 export function Furigana({
   form,

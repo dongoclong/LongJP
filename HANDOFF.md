@@ -8,8 +8,8 @@
 
 - **Milestone:** **M4 – UI cốt lõi** (Long yêu cầu 2026-12-03, sau khi merge M3 – PR #3)
 - **Branch:** `m4-core-ui`
-- **Bước đang làm:** D5 – màn Lesson (+ quiz), Dashboard, Item detail, Rule detail, Settings (`apps/web/src/features/*`)
-- **Bước tiếp theo:** D5 theo Kế hoạch; chạy thử giao diện bằng content.db thật trong thư mục tạm (không đụng `data/user.db`).
+- **Bước đang làm:** D6 – Playwright e2e (`apps/web/e2e/`, `apps/web/playwright.config.ts`, script tạo content.db fixture, job CI)
+- **Bước tiếp theo:** D6 theo Kế hoạch.
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -19,7 +19,7 @@ M4 theo `docs/roadmap.md` + `docs/design.md`. Mỗi bước xong → test → co
 - [x] D2 API bổ sung cho UI: `GET/PUT /api/settings` (thẻ mới/ngày, ngưỡng mở khóa), `POST /lessons/complete` trả câu hỏi quiz, item detail kèm tiến độ + lịch sử ôn, rule detail kèm item thuộc rule
 - [x] D3 Component chung: `Kbd`, `GradeMark` ○△×, `JapaneseText`/`Furigana`, `RegisterTag`, `JlptBadge`, `StudyCard`, `AnswerInput` (kana/ime/vi + choice, IME composition), `useHotkeys`, `lib/tts.ts`; test
 - [x] D4 Phiên Review: store Zustand, chấm sơ bộ FE + server xác nhận, near/other/Z/E, 2 pha phím tắt, tải trước; test
-- [ ] D5 Màn Lesson (+ quiz), Dashboard, Item detail, Rule detail, Settings
+- [x] D5 Màn Lesson (+ quiz), Dashboard, Item detail, Rule detail, Settings
 - [ ] D6 Playwright e2e (○ / △ / × / "âm khác" / Z) với content.db fixture + job CI
 - [ ] D7 Checklist design §12, ngân sách §7.2, README/roadmap; mở PR
 
@@ -54,6 +54,7 @@ M4 theo `docs/roadmap.md` + `docs/design.md`. Mỗi bước xong → test → co
 - Máy Windows này: nvm mặc định đang chọn **Node v8.9.4** (có thể Long dùng cho việc khác – agent **không** `nvm use` đổi toàn máy). Node 24.16.0 đã cài sẵn ở `C:\Users\dongoclong\AppData\Local\nvm\v24.16.0`; agent dùng bằng cách thêm vào PATH trong từng lệnh Git Bash: `export PATH="/c/Users/dongoclong/AppData/Local/nvm/v24.16.0:$PATH"`. pnpm: script gốc gọi `pnpm` nên cần lệnh `pnpm` trong PATH – agent tạo shim trong thư mục tạm bằng `corepack enable --install-directory <dir> pnpm` rồi thêm `<dir>` vào PATH (không `corepack enable` toàn máy). Mạng/npm trên máy này rất chậm (tải pnpm mất vài phút) – lệnh cài đặt nên chạy nền.
 - Biome 2.6 **format cả Markdown** → `biome.json` loại `**/*.md` (nếu bỏ, `biome check --write` sẽ sửa CLAUDE.md và docs).
 - Phiên ôn dùng chung cho Review và quiz Lesson: `apps/web/src/components/session/` (`session-store.ts` = luồng chấm S4.2 phía web, có test). Câu đúng lần đầu gửi server khi rời câu (để phím E nâng Easy); câu khác gửi ngay (Z cần `logId`). Câu hỏi có thêm `rules` (API) để phím F/dòng kết quả có mẹo.
+- Chạy thử UI không đụng dữ liệu thật: copy `data/content.db` vào thư mục tạm, chạy `DATA_DIR=<tạm> PORT=3123 node --import tsx src/index.ts --serve-web` trong `apps/api` (sau `pnpm --filter @nihongo/web build`); user.db mới được tạo trong thư mục tạm.
 - Web M4: router ở `app/router.tsx` (trang lazy theo route), đường dẫn ở `lib/routes.ts`, phím tắt `lib/hotkeys.ts` (chuỗi `g d`…; khi đang gõ chỉ Esc chạy), theme `lib/theme.ts` (localStorage `theme`, `index.html` áp trước khi vẽ). `features/health` gộp vào `features/settings`. Python trên Windows ghi CRLF khi `open(...,'w')` → dùng `newline='
 '` hoặc chạy `biome check --write`.
 - Bundle web hiện ~370 KB (gzip 113 KB) vì React + TanStack Query + zod; xem lại khi làm ngân sách hiệu năng M4. Hook `.claude/hooks/session-start.cjs` cố ý viết CommonJS kiểu cũ để vẫn chạy được trên Node 8.

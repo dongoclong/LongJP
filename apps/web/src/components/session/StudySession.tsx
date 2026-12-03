@@ -65,7 +65,8 @@ export function StudySession({
   const cur = state.current;
   const inResult = cur.phase === 'result';
   const remaining = state.queue.length - state.index;
-  const shownTotal = Math.max(total ?? 0, state.answered + remaining);
+  // the current question counts once: as answered once graded, as waiting before that
+  const shownTotal = Math.max(total ?? 0, state.answered + remaining - (inResult ? 1 : 0));
 
   // prefetch the next questions while the session runs
   useEffect(() => {

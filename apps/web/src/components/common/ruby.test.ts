@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { rubySegments } from './furigana';
+import { rubySegments } from './ruby';
 
 // Words from content/_examples; the last case uses made-up strings to test the splitting only.
 describe('rubySegments', () => {
