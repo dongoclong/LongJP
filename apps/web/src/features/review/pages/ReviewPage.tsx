@@ -1,6 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router';
 import { StudySession } from '@/components/session/StudySession';
+import { SessionQuizOffer } from '@/components/tests/SessionQuizOffer';
 import { Button } from '@/components/ui/button';
 import { vi } from '@/i18n/vi';
 import { ROUTES } from '@/lib/routes';
@@ -36,6 +37,7 @@ export function ReviewPage() {
       total={due.data.total}
       loadMore={loadMore}
       onExit={exit}
+      afterSession={<SessionQuizOffer />}
     />
   );
 }

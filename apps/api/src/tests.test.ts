@@ -78,7 +78,7 @@ function rightAnswer(ctx: ServiceContext, testId: number, position: number): num
       and(eq(userSchema.testAnswers.testId, testId), eq(userSchema.testAnswers.position, position)),
     )
     .get();
-  return (row?.question as { answer: number }).answer;
+  return (row?.question as { answer: number } | undefined)?.answer ?? -1;
 }
 
 const cardDue = (ctx: ServiceContext, id: string) =>
@@ -86,7 +86,7 @@ const cardDue = (ctx: ServiceContext, id: string) =>
 
 describe('session quiz', () => {
   it('needs 3 recent words; the paper has 4 options and no answers', async () => {
-    const { ctx, call, learn, due } = setup();
+    const { call, learn, due } = setup();
     learn(HARE, GAKKOU);
     expect((await due()).sessionQuiz).toEqual({
       available: false,

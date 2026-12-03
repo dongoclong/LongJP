@@ -223,7 +223,7 @@ function kanjiPaper(ctx: ServiceContext): PaperQuestion[] {
       }
     }
     if (!q) {
-      const alone = kanjiQuestion(ctx, kanjiId);
+      const alone = kanjiQuestion(ctx, kanjiId, lookalikes);
       if (alone) q = { itemId: kanjiId, question: alone };
     }
     if (q) paper.push(q);
@@ -557,7 +557,11 @@ function readingAndMeaning(ctx: ServiceContext, itemId: string) {
   const k = getKanji(ctx, itemId);
   if (k) {
     return {
-      reading: [...k.onReadings, ...k.kunReadings].join('、'),
+      // the first few readings, not KANJIDIC2's whole list (上 has 18)
+      reading: [
+        ...k.onReadings.slice(0, 2),
+        ...k.kunReadings.filter((r) => !r.startsWith('-') && !r.endsWith('-')).slice(0, 2),
+      ].join('、'),
       meaning: (k.meaningsVi ?? k.meaningsEn).slice(0, 2).join('; '),
     };
   }

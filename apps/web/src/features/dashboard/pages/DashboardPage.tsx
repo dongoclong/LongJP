@@ -9,6 +9,7 @@ import { AccuracyRow } from '@/components/common/AccuracyRow';
 import { Kbd } from '@/components/common/Kbd';
 import { ProgressRule } from '@/components/common/ProgressRule';
 import { formatStudyDay } from '@/components/item/format';
+import { KanjiTestDue } from '@/components/tests/KanjiTestDue';
 import { Button } from '@/components/ui/button';
 import { vi } from '@/i18n/vi';
 import { ApiError } from '@/lib/api-client';
@@ -128,6 +129,7 @@ export function DashboardPage() {
           </Button>
         </div>
         <p className="min-h-5 text-sm text-muted-foreground">{lessonNote}</p>
+        <KanjiTestDue />
       </section>
 
       {d?.tipOfDay && (

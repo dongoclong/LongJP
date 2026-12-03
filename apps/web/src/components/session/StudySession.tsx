@@ -44,6 +44,8 @@ export interface StudySessionProps {
   loadMore?: () => Promise<QuestionDto[]>;
   onExit: () => void;
   api?: SessionApi;
+  /** Shown under the summary when the session ends with at least one answer (quiz offer). */
+  afterSession?: React.ReactNode;
 }
 
 export function StudySession({
@@ -53,6 +55,7 @@ export function StudySession({
   loadMore,
   onExit,
   api = sessionApi,
+  afterSession,
 }: StudySessionProps) {
   const [store] = useState(() => createSessionStore(mode, questions, api));
   const state = useStore(store);
@@ -174,6 +177,7 @@ export function StudySession({
               ↵
             </Kbd>
           </Button>
+          {state.answered > 0 && afterSession}
         </section>
       </SessionFrame>
     );

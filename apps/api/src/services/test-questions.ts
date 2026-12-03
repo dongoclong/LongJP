@@ -7,6 +7,7 @@
 import { contentSchema } from '@nihongo/db';
 import {
   type CardType,
+  kanjidicReadingText,
   kanjiReadingQuestion,
   katakanaToHiragana,
   normalizeKana,
@@ -249,8 +250,15 @@ export function vocabQuestion(
   );
 }
 
-/** 漢字読み on a kanji alone: the reading its kanji-reading card asks (S4.4), shown in hiragana. */
-export function kanjiQuestion(ctx: ServiceContext, itemId: string): StoredQuestion | null {
+/**
+ * 漢字読み on a kanji alone: the reading its kanji-reading card asks (S4.4), shown in hiragana.
+ * Besides the kana rules, wrong options can be a reading of a look-alike kanji (日 → 目, 白).
+ */
+export function kanjiQuestion(
+  ctx: ServiceContext,
+  itemId: string,
+  lookalikes: Lookalikes,
+): StoredQuestion | null {
   const k = getKanji(ctx, itemId);
   if (!k) return null;
   const taught =
@@ -259,7 +267,12 @@ export function kanjiQuestion(ctx: ServiceContext, itemId: string): StoredQuesti
   const valid = new Set([...q.accepted, ...q.otherValid].map((r) => katakanaToHiragana(r)));
   const right = katakanaToHiragana(q.accepted[0] ?? '');
   if (!right) return null;
-  const wrong = readingDistractors(right, [], (o) => valid.has(o), ctx.random);
+  const neighbours = lookalikes.shape(k.char).flatMap((c) => {
+    const r = kanjiReadings(ctx, c);
+    const list = q.asking === 'on' ? (r?.on ?? []) : (r?.kun ?? []);
+    return list.map((x) => katakanaToHiragana(kanjidicReadingText(x)));
+  });
+  const wrong = readingDistractors(right, [neighbours], (o) => valid.has(o), ctx.random);
   if (!wrong) return null;
   return withChoices(
     ctx,

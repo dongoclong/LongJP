@@ -1,6 +1,6 @@
 /**
  * Routes. Pages are split per route (design.md §7.2): Review loads only what it needs.
- * Review and Lesson sit outside the app shell – one question on screen, no navigation (§5.1).
+ * Review, Lesson and Test sit outside the app shell – one question on screen, no navigation (§5.1).
  */
 import { lazy, type ReactNode, Suspense } from 'react';
 import { createBrowserRouter } from 'react-router';
@@ -16,6 +16,9 @@ const ReviewPage = lazy(() =>
 );
 const LessonPage = lazy(() =>
   import('@/features/lesson/pages/LessonPage').then((m) => ({ default: m.LessonPage })),
+);
+const TestPage = lazy(() =>
+  import('@/features/tests/pages/TestPage').then((m) => ({ default: m.TestPage })),
 );
 const ItemPage = lazy(() =>
   import('@/features/items/pages/ItemPage').then((m) => ({ default: m.ItemPage })),
@@ -37,6 +40,7 @@ export function createAppRouter() {
   return createBrowserRouter([
     { path: ROUTES.review, element: page(<ReviewPage />) },
     { path: ROUTES.lesson, element: page(<LessonPage />) },
+    { path: '/tests/:id', element: page(<TestPage />) },
     {
       element: <AppLayout />,
       children: [

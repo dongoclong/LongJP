@@ -441,7 +441,7 @@ Long chốt 2026-12-03: câu ví dụ lấy từ **Tatoeba**; câu test kanji h�
 **Test kanji.**
 - **Đến hạn** (mặc định): đã qua **3 ngày học** kể từ lần test kanji gần nhất (hoặc từ lúc có kanji đầu tiên ở trạng thái `learning`), **và** có ít nhất **5 kanji** chọn được. "Để mai" dời sang ngày học kế tiếp (`postponed_to`), dời bao nhiêu lần cũng được nhưng mỗi lần chỉ 1 ngày.
 - **Chọn kanji:** tối đa 25 câu. 60% từ **kanji mới** (lesson hoàn thành sau lần test kanji trước), 40% từ **kanji yếu** (kanji đã học còn lại, xếp theo tỉ lệ sai thẻ của kanji trong 14 ngày rồi stability thấp nhất). Một nhóm thiếu thì lấy bù từ nhóm kia.
-- **Mỗi kanji một câu**, hỏi trên một **từ đã học** (`status ∈ {learning, learned}`) có chứa kanji đó, ưu tiên từ có câu Tatoeba; xen kẽ 漢字読み / 表記. Kanji chưa có từ đã học → 漢字読み trên **kanji lẻ** (không có câu): đáp án = các âm `accepted` của thẻ `kanji-reading`, nhiễu như trên.
+- **Mỗi kanji một câu**, hỏi trên một **từ đã học** (`status ∈ {learning, learned}`) có chứa kanji đó, ưu tiên từ có câu Tatoeba; xen kẽ 漢字読み / 表記. Kanji chưa có từ đã học → 漢字読み trên **kanji lẻ** (không có câu): đáp án = âm `accepted` đầu tiên của thẻ `kanji-reading` (hiện bằng hiragana), nhiễu như trên + cách đọc (cùng loại On/Kun) của kanji **giống hình**; loại mọi cách đọc hợp lệ của kanji đó.
 - Thời gian: 12 phút (S12). Hết giờ → tự nộp, câu chưa trả lời tính **sai** (giờ nộp ghi là đúng hạn chót). Đang có bài dở → mở lại bài đó, không tạo bài mới. Long bấm làm test trước hạn được, miễn đủ 5 kanji.
 - Câu sai → S10.1 (kanji lẻ → `kanji-reading`; từ: 漢字読み → `vocab-reading`, 表記 → `vocab-writing` hoặc `vocab-reading`).
 - Kết quả: số đúng theo từng dạng (漢字読み, 表記) + tổng; không có điểm JLPT ước tính (chỉ thi thử ở M7).
