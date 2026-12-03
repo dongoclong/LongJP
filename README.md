@@ -28,6 +28,18 @@ Xong **M4 – UI cốt lõi**: học lesson → quiz → ôn (FSRS) hoàn toàn 
 
 ## Chạy lần đầu (macOS)
 
+**Nhanh nhất – một lệnh:** cần sẵn Git (và `curl`). Clone repo rồi:
+
+```bash
+./dev.sh          # cài Node 24 (qua fnm/nvm nếu thiếu), pnpm, thư viện, tạo data/content.db lần đầu, migrate user.db → chạy dev (:5173)
+./dev.sh start    # như trên nhưng build bản chạy thật ở http://localhost:3000
+./dev.sh setup    # chỉ cài, không chạy
+```
+
+Chạy lại bao nhiêu lần cũng được (bước đã xong sẽ bỏ qua nhanh). Không cần `requirements.txt`: phiên bản Node nằm ở `.nvmrc`, pnpm ở `package.json` (`packageManager`), thư viện ở `pnpm-lock.yaml`. Windows: chạy trong Git Bash, cần cài Node 24 trước (`winget install OpenJS.NodeJS.LTS` hoặc nvm-windows) – script tự dùng bản v24 của nvm-windows mà không đổi Node toàn máy.
+
+**Làm tay từng bước:**
+
 Yêu cầu: Git, Node.js 24 (bản ghim trong `.nvmrc`), pnpm qua corepack. Thêm GitHub CLI (`gh`) và Claude Code nếu cần.
 
 ```bash
