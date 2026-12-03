@@ -8,8 +8,8 @@
 
 - **Milestone:** **M3 – SRS core + chấm bài (API)** (Long yêu cầu 2026-12-03, sau khi merge M2 – PR #2)
 - **Branch:** `m3-srs-core`
-- **Bước đang làm:** C3 – `services/cards.ts` (sinh thẻ S5), `services/lessons.ts` (hàng đợi + chia lô S5.2, quota S5.1)
-- **Bước tiếp theo:** C3 theo Kế hoạch.
+- **Bước đang làm:** C4 – `services/questions.ts` (dựng câu hỏi theo card type), `services/reviews.ts` (due queue, answer, override), `services/maintenance.ts` (suspend card mồ côi lúc khởi động)
+- **Bước tiếp theo:** C4 theo Kế hoạch.
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -17,7 +17,7 @@ M3 theo `docs/roadmap.md`. Mỗi bước xong → test → commit + push. Không
 
 - [x] C1 `packages/shared/answer-checker`: chuẩn hóa S4.1, thứ tự S4.2, gần đúng S4.3, theo card type S4.4, nghĩa Việt S4.5, `finalRating` (retry sau near); golden test
 - [x] C2 `apps/api/src/services/srs.ts` (ts-fsrs, chỗ duy nhất import) + `services/unlock.ts` (S1–S2); golden `unlock.yaml`
-- [ ] C3 Sinh card S5 (core, mở dần thẻ phụ) + hàng đợi/chia lô Lesson S5.2 + quota thẻ mới/ngày học S5.1 + `services/lessons.ts`
+- [x] C3 Sinh card S5 (core, mở dần thẻ phụ) + hàng đợi/chia lô Lesson S5.2 + quota thẻ mới/ngày học S5.1 + `services/lessons.ts`
 - [ ] C4 `services/reviews.ts`: thẻ đến hạn (tách thẻ anh em), dựng câu hỏi (accepted/otherValid; trắc nghiệm tiếng Anh khi thiếu nghĩa Việt – S5.3), trả lời (near → nhập lại, other), `review_logs` đủ trường + ảnh chụp card, override "Tôi đúng", chạy mở khóa; card trỏ item `deprecated`/mất → `suspended` (lúc khởi động)
 - [ ] C5 Route + zod schema trong `packages/shared/schemas`: lessons, reviews (+override), items/rules detail, dashboard, stats/coverage (S9); test tích hợp lesson → review → `review_logs`
 - [ ] C6 README, roadmap, architecture nếu đổi; mở PR
@@ -43,6 +43,7 @@ M3 theo `docs/roadmap.md`. Mỗi bước xong → test → commit + push. Không
 - `content/ids.snapshot.txt` tạo lần đầu ở M2 (741 ID N5) bằng `--accept-ids` – mốc gốc; từ nay chỉ cập nhật khi Long đồng ý.
 - `checkAnswer` thêm `inputMode: 'choice'` (trắc nghiệm S5.3) và `acceptedReadings` (vocab-recall) – đã ghi vào specs S4.7. Golden test đọc thẳng `docs/test-cases/answer-checker.yaml`.
 - API M3: `apps/api/src/context.ts` (`ServiceContext`: content.db readonly + user.db + clock + studyDay), `services/content-index.ts` (cache item/requires/rule của content.db). Test dùng `src/test-support/fixture.ts` (content.db/user.db in-memory, dữ liệu từ `content/_examples`, nghĩa tiếng Anh là placeholder `en:…`). ts-fsrs 6: dùng API `fsrs().next()` (đã deprecated nhưng chạy tốt) – chỉ trong `services/srs.ts`.
+- Quota thẻ mới: giới hạn/ngày nhỏ hơn một lô → lô **đầu tiên** của ngày học bị cắt cho vừa (giữ ≥ 1 item); giới hạn 0 = không học mới. Item không có cấp JLPT xếp cuối hàng đợi (sort_key `9-…`), chưa có khái niệm "cấp hiện tại của Long".
 - Thư mục gốc dự án là `nihongo-app-starter/nihongo-app/`. Mở Claude Code **tại thư mục này** để `CLAUDE.md`, skill và hook SessionStart được nạp.
 - Máy hiện tại đang dùng là Windows (`D:\LongDN\...`); CLAUDE.md ghi máy chính là macOS – lệnh/script phải chạy được cả hai.
 - Line ending: `.gitattributes` ép LF cho mọi file text (máy chính macOS; máy Windows này bật `core.autocrlf`).
