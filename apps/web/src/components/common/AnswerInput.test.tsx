@@ -40,6 +40,15 @@ describe('AnswerInput', () => {
     expect(onSubmit).toHaveBeenCalledWith('セん');
   });
 
+  it('Enter on an empty box calls onEmptySubmit (listening: play again), never onSubmit', async () => {
+    const onSubmit = vi.fn();
+    const onEmptySubmit = vi.fn();
+    render(<Controlled mode="ime" onSubmit={onSubmit} onEmptySubmit={onEmptySubmit} />);
+    await userEvent.type(screen.getByLabelText('answer'), '  {Enter}');
+    expect(onEmptySubmit).toHaveBeenCalledOnce();
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
   it('kana: kanji from an IME is not graded – asks to switch the IME off', () => {
     const onSubmit = vi.fn();
     const onInvalid = vi.fn();

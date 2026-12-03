@@ -8,8 +8,8 @@
 
 - **Milestone:** **M5 – Nghe, thống kê, kiểm tra định kỳ** (Long bảo "bắt đầu làm tiếp" 2026-12-03, sau khi merge M4 – PR #4 và `deploy` – PR #5)
 - **Branch:** `m5-listening-stats-tests`
-- **Bước đang làm:** E2 – tốc độ đọc + nghe chép trên UI. File: `packages/shared` (settings schema), `apps/api/src/services/settings.ts`, `apps/web/src/lib/tts.ts`, `features/settings`, `components/session/StudySession.tsx`, `i18n/vi.ts`.
-- **Bước tiếp theo:** E3 – Stats + Dashboard mẹo.
+- **Bước đang làm:** E3 – Stats + Dashboard mẹo (S14). File: `apps/api/src/services/stats.ts`, `services/dashboard.ts`, `routes/` (stats), `packages/shared/src/schemas/learning.ts`, `apps/web/src/features/stats/` (mới), `features/dashboard`, `lib/routes.ts`, `app/router.tsx`, `i18n/vi.ts`.
+- **Bước tiếp theo:** E4 – sinh đề + API test.
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -17,7 +17,7 @@ M5 theo `docs/roadmap.md`. Quyết định của Long (2026-12-03, đã ghi spec
 
 - [x] E0 Docs: HANDOFF, roadmap (M4 đã merge), specs S10.2 (test kanji, quiz cuối buổi, nguồn câu), architecture (Tatoeba, ADR 010)
 - [x] E1 Tatoeba: `content:download` thêm `jpn_indices` + `jpn_sentences_detailed` (nguồn "rolling", giải nén bz2 bằng `seek-bzip`); `content:build` sinh `sentences` + `sentence_words` (câu ↔ từ vựng trong bộ học, lọc câu ngắn, ưu tiên câu đã kiểm `~`); báo cáo số từ có/không có câu; test
-- [ ] E2 Tốc độ đọc (0.75/1.0/1.25) trong Settings + phím đổi nhanh trong phiên; thẻ `listening-dictation` chạy đủ trên UI
+- [x] E2 Tốc độ đọc (0.75/1.0/1.25) trong Settings + phím đổi nhanh trong phiên; thẻ `listening-dictation` chạy đủ trên UI
 - [ ] E3 Stats API + màn Stats (theo rule/kỹ năng/cấp, độ phủ, lỗi lặp lại 7 ngày); Dashboard "Mẹo hôm nay" + 3 mẹo yếu (S14)
 - [ ] E4 Sinh câu 漢字読み/表記 (S10, nhiễu theo luật) + chọn đề test kanji (60/40) + quiz cuối buổi; API `/api/tests/*`; câu sai → `due = now` (S10.1); test
 - [ ] E5 Web: màn Test (1–4, đồng hồ, đánh dấu), màn kết quả, Dashboard "Test kanji đến hạn · Để mai", quiz cuối buổi sau Review/Lesson
@@ -39,6 +39,7 @@ M5 theo `docs/roadmap.md`. Quyết định của Long (2026-12-03, đã ghi spec
 
 ## Ghi chú bàn giao (chưa có trong docs)
 
+- Tốc độ TTS (E2): lưu localStorage `ttsRate` (như theme), `lib/tts-rate.ts`; thẻ nghe: Enter khi ô trống = nghe lại, S đổi tốc độ ở pha kết quả.
 - Tatoeba (E1): 2907 câu cho 630/662 từ N5; 32 từ không có câu chủ yếu vì list tanos dùng cách viết hiếm (御飯, 明い…) – test hiện từ đứng một mình. `jpn_indices` có nhiều dòng cho cùng một câu (mỗi bản dịch một dòng) → đã gộp. `seek-bzip` dùng `new Buffer` (cảnh báo deprecated, vô hại).
 - `.gitignore` có `build/` → đã thêm `!scripts/build/` (code build nội dung nằm ở đó; trước đó Biome cũng bỏ qua thư mục này).
 - `content/syllabus/n5.yaml` sinh lần đầu bằng `pnpm --filter @nihongo/scripts run generate-syllabus N5` (79 kanji, 662 từ = một dòng mỗi mục JMdict; 16 dòng list không tra được ghi trong comment đầu file). Từ nay sửa tay; generator không ghi đè nếu thiếu `--force`.

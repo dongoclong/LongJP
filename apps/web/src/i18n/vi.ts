@@ -94,6 +94,8 @@ export const vi = {
       override: 'tôi đúng',
       help: 'phím tắt',
       choose: 'chọn',
+      speed: 'tốc độ',
+      replayEmpty: 'nghe lại (ô trống)',
     },
     help: {
       title: 'Phím tắt',
@@ -224,6 +226,9 @@ export const vi = {
       missing:
         'Không tìm thấy giọng tiếng Nhật. macOS: Cài đặt hệ thống → Trợ năng → Nội dung được đọc → Giọng hệ thống → thêm Kyoko. Windows: Cài đặt → Thời gian & ngôn ngữ → Giọng nói → thêm tiếng Nhật.',
       test: 'Nghe thử',
+      speed: 'Tốc độ đọc',
+      speedHint:
+        'Dùng cho bài nghe. Trong phiên ôn: phím S đổi tốc độ, Enter khi ô trống để nghe lại.',
     },
   },
   health: {

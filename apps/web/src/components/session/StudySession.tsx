@@ -5,7 +5,8 @@
  * Keys (frontend-dev skill, two phases):
  * - answering: only Enter (submit, handled by the box) and Esc (leave) – letters are for typing;
  *   choice questions take 1–4.
- * - result: Enter next · R listen · F tip · E easy · Z "Tôi đúng" · H furigana · ? keys · Esc.
+ * - result: Enter next · R listen · S speed · F tip · E easy · Z "Tôi đúng" · H furigana · ? keys · Esc.
+ * - listening cards: Enter on the empty box plays the sentence again (answering phase).
  */
 import type { QuestionDto } from '@nihongo/shared';
 import { useQuery } from '@tanstack/react-query';
@@ -23,6 +24,7 @@ import { vi } from '@/i18n/vi';
 import { useHotkeys } from '@/lib/hotkeys';
 import { ROUTES } from '@/lib/routes';
 import { tts } from '@/lib/tts';
+import { formatRate, TTS_RATES, useTtsRate } from '@/lib/tts-rate';
 import { cn } from '@/lib/utils';
 import { getRuleDetail, type SessionApi, sessionApi } from './api';
 import { cardTypeLabel, correctChoice, isJapanese, speechText } from './question-text';
@@ -139,6 +141,12 @@ export function StudySession({
       ...(inResult && {
         [ENTER]: next,
         r: speak,
+        ...(q?.prompt.audioText && {
+          s: () => {
+            useTtsRate.getState().cycle();
+            speak();
+          },
+        }),
         f: () => setPanel((p) => (p === 'rule' ? null : 'rule')),
         e: () => store.getState().toggleEasy(),
         z: () => void store.getState().override(),
@@ -199,6 +207,7 @@ export function StudySession({
         <footer className="hidden flex-wrap justify-center gap-x-5 gap-y-2 px-4 pt-8 pb-6 text-xs text-muted-foreground sm:flex">
           <Slot show keys="Esc" label={t.keys.exit} />
           <Slot show={inResult} keys="R" label={t.keys.replay} />
+          <Slot show={inResult && !!q.prompt.audioText} keys="S" label={t.keys.speed} />
           <Slot show={inResult && q.rules.length > 0} keys="F" label={t.keys.rule} />
           <Slot show={inResult && cur.sync === 'deferred'} keys="E" label={t.keys.easy} />
           <Slot show={inResult} keys="H" label={t.keys.furigana} />
@@ -249,6 +258,7 @@ export function StudySession({
             onChange={(v) => store.getState().setInput(v)}
             onSubmit={(v) => store.getState().submit(v)}
             onInvalid={(r) => store.getState().invalid(r)}
+            onEmptySubmit={q.prompt.audioText ? speak : undefined}
             state={inputState}
             readOnly={inResult}
             nudgeKey={cur.nudge}
@@ -314,15 +324,38 @@ function SessionFrame({
   );
 }
 
+/** Listening prompt: play button + speed (fixed size, so changing the speed never moves anything). */
 function PlayButton({ onPlay }: { onPlay: () => void }) {
+  const { rate, setRate } = useTtsRate();
   return (
-    <button
-      type="button"
-      onClick={onPlay}
-      className="flex min-h-11 items-center gap-2 rounded-md border px-4 text-base text-primary"
-    >
-      ▶ {t.play} <Kbd>R</Kbd>
-    </button>
+    <div className="flex flex-col items-center gap-3">
+      <button
+        type="button"
+        onClick={onPlay}
+        className="flex min-h-11 items-center gap-2 rounded-md border px-4 text-base text-primary"
+      >
+        ▶ {t.play} <Kbd>R</Kbd>
+      </button>
+      <fieldset className="flex items-center gap-1 text-sm" aria-label={t.keys.speed}>
+        {TTS_RATES.map((r) => (
+          <button
+            key={r}
+            type="button"
+            aria-pressed={r === rate}
+            onClick={() => {
+              setRate(r);
+              onPlay();
+            }}
+            className={cn(
+              'min-h-11 w-14 rounded-md tabular-nums',
+              r === rate ? 'bg-muted font-semibold text-foreground' : 'text-muted-foreground',
+            )}
+          >
+            {formatRate(r)}
+          </button>
+        ))}
+      </fieldset>
+    </div>
   );
 }
 
@@ -448,6 +481,7 @@ function RulePanel({ rules, onClose }: { rules: QuestionDto['rules']; onClose: (
 const HELP_KEYS: [string, string][] = [
   ['↵', `${t.keys.submit} / ${t.keys.next}`],
   ['R', t.keys.replay],
+  ['S', t.keys.speed],
   ['F', t.keys.rule],
   ['E', t.keys.easy],
   ['Z', t.keys.override],
