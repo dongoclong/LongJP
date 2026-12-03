@@ -1,0 +1,32 @@
+{
+  "name": "nihongo-app",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.25.1",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter \"./apps/*\" run dev",
+    "build": "pnpm --filter \"./apps/*\" run build",
+    "start": "pnpm --filter @nihongo/api run start",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "typecheck": "pnpm -r run typecheck",
+    "test": "pnpm -r run test",
+    "content:download": "tsx scripts/not-yet.ts content:download M2",
+    "content:validate": "tsx scripts/not-yet.ts content:validate M2",
+    "content:build": "tsx scripts/not-yet.ts content:build M2",
+    "db:generate": "tsx scripts/not-yet.ts db:generate M2",
+    "db:migrate": "tsx scripts/not-yet.ts db:migrate M2",
+    "db:backup": "tsx scripts/not-yet.ts db:backup M2"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.9",
+    "@types/node": "^24.19.4",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1"
+  }
+}
