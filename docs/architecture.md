@@ -270,6 +270,13 @@ REST + JSON, prefix `/api`. Server là nguồn chấm điểm cuối cùng (FE c
 - `near` (thiếu âm đục, thiếu っ, gõ nhầm kana…) → chưa chấm, cho nhập lại một lần, hiện gợi ý loại lỗi. Nhập lại đúng → `Hard`; vẫn sai → `Again`.
 - `other` (âm/cách viết hợp lệ nhưng không phải cái đang hỏi) → chưa chấm, không ghi lỗi, nhập lại chấm như lần đầu.
 
+Chi tiết đã làm ở M3 (schema request/response: `packages/shared/src/schemas/learning.ts`):
+- Thiếu `data/content.db` → server vẫn chạy (health, auth), các route học trả **503** `CONTENT_DB_MISSING`. Khởi động có content.db: card của item `deprecated`/mất → `suspended`, cập nhật `item_progress`, mở thẻ phụ.
+- `GET /api/reviews/due` trả câu hỏi kèm `check` (đầu vào của `checkAnswer`, trừ `given`) để FE chấm trước (S4.7). Thẻ nghĩa chưa có nghĩa tiếng Việt đã duyệt → `inputMode: 'choice'` với 4 lựa chọn tiếng Anh (S5.3).
+- `POST /api/reviews/:cardId/answer` (`cardId` phải `encodeURIComponent`): body `{ answer, mode, firstAttempt?, easy?, durationMs? }`. Server không giữ trạng thái giữa hai lần nhập: lần nhập lại sau `near` gửi kèm `firstAttempt`, server chấm lại để xác nhận. Một lần chấm xong = **một** dòng `review_logs` (near rồi nhập lại → `result: near` + `error_type`, rating Hard/Again).
+- `POST /api/reviews/:logId/override`: chỉ log mới nhất của card, kết quả chưa đúng; card xếp lịch lại từ `card_before` bằng Good, log được đánh `overridden = true` (cột duy nhất của `review_logs` được sửa).
+- `GET /api/stats/coverage`: độ phủ theo checklist `syllabus` (S9).
+
 `/api/mining/add` tạo `user_items` (`origin = 'mining'`) hoặc đưa item đã có lên đầu hàng đợi (specs S8.3).
 
 ---

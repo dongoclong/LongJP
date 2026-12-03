@@ -1,0 +1,78 @@
+/**
+ * In-memory index of the read-only content.db: item list, requires graph, rule membership.
+ * content.db only changes on rebuild (server restart), so this is loaded once and reused.
+ */
+import { type ContentDb, contentSchema } from '@nihongo/db';
+import { CARD_TYPES, type ItemType, type JlptLevel } from '@nihongo/shared';
+
+export interface IndexedItem {
+  id: string;
+  type: ItemType;
+  jlptLevel: JlptLevel | null;
+  sortKey: string;
+  reviewed: boolean;
+  deprecated: boolean;
+}
+
+/** Item types that have cards (specs.md S5) – the only ones with a learning status. */
+export const LEARNABLE_TYPES: ReadonlySet<ItemType> = new Set(
+  Object.values(CARD_TYPES).map((c) => c.item),
+);
+
+export class ContentIndex {
+  readonly items = new Map<string, IndexedItem>();
+  /** child → items it requires */
+  readonly requires = new Map<string, string[]>();
+  /** item → rules it belongs to (any role) */
+  readonly rulesOfItem = new Map<string, string[]>();
+  /** rule → its items with role and note */
+  readonly ruleMembers = new Map<string, { itemId: string; role: string; note: string | null }[]>();
+  readonly confusable = new Map<string, string[]>();
+
+  constructor(db: ContentDb) {
+    for (const row of db.select().from(contentSchema.items).all()) {
+      this.items.set(row.id, {
+        id: row.id,
+        type: row.type as ItemType,
+        jlptLevel: row.jlptLevel,
+        sortKey: row.sortKey,
+        reviewed: row.reviewed,
+        deprecated: row.deprecated,
+      });
+    }
+    const push = <K, V>(map: Map<K, V[]>, key: K, value: V) => {
+      const list = map.get(key);
+      if (list) list.push(value);
+      else map.set(key, [value]);
+    };
+    for (const link of db.select().from(contentSchema.itemLinks).all()) {
+      if (link.kind === 'requires') push(this.requires, link.fromId, link.toId);
+      if (link.kind === 'confusable') push(this.confusable, link.fromId, link.toId);
+    }
+    for (const ri of db.select().from(contentSchema.ruleItems).all()) {
+      push(this.rulesOfItem, ri.itemId, ri.ruleId);
+      push(this.ruleMembers, ri.ruleId, { itemId: ri.itemId, role: ri.role, note: ri.note });
+    }
+  }
+
+  /**
+   * Items that can be learned: a type with cards, not deprecated, and reviewed (authored content
+   * with reviewed=false never enters Lesson/Review – specs.md S8.2; imported items are reviewed).
+   */
+  isLearnable(id: string): boolean {
+    const item = this.items.get(id);
+    return !!item && LEARNABLE_TYPES.has(item.type) && item.reviewed && !item.deprecated;
+  }
+
+  learnableItems(): IndexedItem[] {
+    return [...this.items.values()].filter((i) => this.isLearnable(i.id));
+  }
+
+  /**
+   * Prerequisites that gate unlocking. A required item that can never be learned (unreviewed or
+   * deprecated) is skipped, otherwise its children would stay locked forever.
+   */
+  gatingRequires(id: string): string[] {
+    return (this.requires.get(id) ?? []).filter((p) => this.isLearnable(p));
+  }
+}

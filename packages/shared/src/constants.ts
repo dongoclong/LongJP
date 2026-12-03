@@ -101,6 +101,10 @@ export const CARD_TYPES = {
 } as const satisfies Record<string, { item: ItemType; core: boolean }>;
 export type CardType = keyof typeof CARD_TYPES;
 
+/** specs.md S1.4 – one-way: locked → available → learning → learned. */
+export const ITEM_STATUSES = ['locked', 'available', 'learning', 'learned'] as const;
+export type ItemStatus = (typeof ITEM_STATUSES)[number];
+
 /** specs.md S4.6 – the complete list; add a name here only after updating the spec. */
 export const ERROR_TYPES = [
   'missing-dakuten',
@@ -122,3 +126,18 @@ export type ErrorType = (typeof ERROR_TYPES)[number];
 
 /** Where a piece of content came from (content/_examples/README.md). `tatoeba:<id>` is also allowed. */
 export const CONTENT_SOURCES = ['own', 'ai-draft', 'import'] as const;
+
+/** Learning defaults – specs.md S12. Long can change them in Settings (`settings` table, same keys). */
+export const LEARNING_DEFAULTS = {
+  /** S1.1 – a card is solid at state Review with stability ≥ this many days (3–21). */
+  unlockStabilityDays: 7,
+  /** S5.1 – new cards per study day (0–100). */
+  newCardsPerDay: 30,
+  /** S5.2 – most items in one lesson batch. */
+  lessonBatchSize: 10,
+} as const;
+export const LEARNING_LIMITS = {
+  unlockStabilityDays: { min: 3, max: 21 },
+  newCardsPerDay: { min: 0, max: 100 },
+} as const;
+export type LearningSettings = { -readonly [K in keyof typeof LEARNING_DEFAULTS]: number };

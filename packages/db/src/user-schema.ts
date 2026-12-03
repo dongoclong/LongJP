@@ -3,7 +3,7 @@
  * Change this file → `pnpm db:generate` → review the SQL → commit → `pnpm db:migrate`.
  * Times are ISO 8601 UTC strings; `study_day` columns are getStudyDay() strings (YYYY-MM-DD).
  */
-import type { CardType, ErrorType, JlptLevel } from '@nihongo/shared';
+import type { CardType, ErrorType, ItemStatus, JlptLevel } from '@nihongo/shared';
 import { sql } from 'drizzle-orm';
 import { index, integer, primaryKey, real, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 
@@ -11,8 +11,6 @@ const json = <T>(name: string) => text(name, { mode: 'json' }).$type<T>();
 const bool = (name: string) => integer(name, { mode: 'boolean' });
 const createdAt = () =>
   text('created_at').notNull().default(sql`(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`);
-
-export type ItemStatus = 'locked' | 'available' | 'learning' | 'learned';
 
 /** "Learned or not" lives here (specs.md S1.4). Transitions are one-way. */
 export const itemProgress = sqliteTable(

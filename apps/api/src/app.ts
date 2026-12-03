@@ -1,11 +1,30 @@
 import { Hono } from 'hono';
 import { createPinAuth, type PinAuthOptions } from './auth/pin';
 import type { Config } from './config';
+import type { ServiceContext } from './context';
 import { AppError, handleError } from './errors';
+import { dashboardRoutes, statsRoutes } from './routes/dashboard';
 import { healthRoutes } from './routes/health';
+import { itemRoutes } from './routes/items';
+import { lessonRoutes } from './routes/lessons';
+import { reviewRoutes } from './routes/reviews';
 
 export interface AppOptions {
   pinAuth?: PinAuthOptions;
+  /** Databases for the learning API; without them those routes answer 503 (no content.db yet). */
+  services?: ServiceContext;
+}
+
+const LEARNING_PATHS = ['/dashboard', '/lessons', '/reviews', '/items', '/rules', '/stats'];
+
+function learningRoutes(ctx: ServiceContext) {
+  return new Hono()
+    .route('/dashboard', dashboardRoutes(ctx))
+    .route('/lessons', lessonRoutes(ctx))
+    .route('/reviews', reviewRoutes(ctx))
+    .route('/items', itemRoutes(ctx))
+    .route('/rules', itemRoutes(ctx, 'rule'))
+    .route('/stats', statsRoutes(ctx));
 }
 
 /** Builds the API app without opening a port, so tests can call app.request(). */
@@ -15,10 +34,24 @@ export function createApp(config: Config, options: AppOptions = {}) {
   const api = new Hono()
     .use(pinAuth.middleware)
     .route('/health', healthRoutes(config))
-    .route('/auth', pinAuth.routes)
-    .all('*', (c) => {
-      throw new AppError(404, 'NOT_FOUND', `No API route for ${c.req.method} ${c.req.path}`);
-    });
+    .route('/auth', pinAuth.routes);
+
+  if (options.services) {
+    api.route('/', learningRoutes(options.services));
+  } else {
+    const missing = () => {
+      throw new AppError(
+        503,
+        'CONTENT_DB_MISSING',
+        'data/content.db not found – run pnpm content:build',
+      );
+    };
+    for (const p of LEARNING_PATHS) api.all(p, missing).all(`${p}/*`, missing);
+  }
+
+  api.all('*', (c) => {
+    throw new AppError(404, 'NOT_FOUND', `No API route for ${c.req.method} ${c.req.path}`);
+  });
 
   const app = new Hono().route('/api', api);
   app.onError(handleError);

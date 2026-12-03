@@ -6,7 +6,7 @@ Chạy local trên macOS (Windows cũng chạy được), CI trên GitHub Action
 
 ## Trạng thái
 
-Xong **M2 – DB + content pipeline (N5)**: sinh được `content.db` (kanji + từ vựng N5, từ điển JMdict) và `user.db` rỗng; chưa có tính năng học. Chi tiết: [`docs/roadmap.md`](docs/roadmap.md).
+Xong **M3 – SRS core + chấm bài (API)**: API học đủ vòng lesson → ôn (FSRS) → mở khóa, chấm bài theo specs S4; chưa có giao diện học (M4). Chi tiết: [`docs/roadmap.md`](docs/roadmap.md).
 
 ## Tài liệu
 
@@ -72,6 +72,16 @@ pnpm db:backup          # sao lưu user.db vào BACKUP_DIR (đặt trong .env, v
 ```
 
 Build in báo cáo: kanji thiếu Hán Việt, từ chưa có nghĩa tiếng Việt, dòng danh sách không tra được trong JMdict. ID item mới so với `content/ids.snapshot.txt`: ID biến mất → build lỗi (specs.md S6).
+
+**Thử API học (từ M3, chưa có giao diện):** sau `pnpm content:build`, chạy `pnpm dev` rồi:
+
+```bash
+curl -s localhost:3000/api/dashboard                      # số thẻ đến hạn, lesson còn, quota thẻ mới
+curl -s localhost:3000/api/lessons/next                   # lô lesson tiếp theo (kèm nội dung item)
+curl -s -X POST localhost:3000/api/lessons/complete   -H 'Content-Type: application/json' -d '{"itemIds":["k:日"]}'
+curl -s localhost:3000/api/reviews/due                    # câu hỏi đến hạn
+curl -s -X POST "localhost:3000/api/reviews/$(node -p 'encodeURIComponent("k:日#kanji-reading")')/answer"   -H 'Content-Type: application/json' -d '{"answer":"nichi","mode":"lesson"}'
+```
 
 Lệnh đầy đủ ở `CLAUDE.md`.
 

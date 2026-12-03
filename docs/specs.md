@@ -214,8 +214,10 @@ Một hàm thuần trong `packages/shared/answer-checker`, không import DB, kur
 checkAnswer(input: CheckInput, ctx?: CheckContext): CheckResult
 
 CheckInput = {
-  cardType; inputMode: 'kana' | 'ime' | 'vi'
+  cardType; inputMode: 'kana' | 'ime' | 'vi' | 'choice'   // choice = trắc nghiệm S5.3
+  given: string
   accepted: string[]                 // S4.4
+  acceptedReadings?: string[]        // vocab-recall: cách đọc để xét gần đúng S4.3
   otherValid?: string[]              // cách đọc/viết hợp lệ khác → 'other'
   nearMiss?: { answer: string; hint: string }[]
   confusableGroups?: string[][]      // nhóm kanji dễ nhầm
