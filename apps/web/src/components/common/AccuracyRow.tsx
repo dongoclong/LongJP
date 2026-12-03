@@ -24,7 +24,7 @@ export function AccuracyRow({
   return (
     <div
       className={cn(
-        'grid grid-cols-[minmax(0,1fr)_5rem_auto] items-center gap-4 border-b py-2 last:border-b-0 sm:grid-cols-[minmax(0,1fr)_10rem_6rem]',
+        'grid grid-cols-[minmax(0,1fr)_4.5rem_6.5rem] items-center gap-4 border-b py-2 last:border-b-0 sm:grid-cols-[minmax(0,1fr)_10rem_6rem]',
         muted && 'text-muted-foreground',
       )}
     >

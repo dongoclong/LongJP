@@ -8,8 +8,8 @@
 
 - **Milestone:** **M5 – Nghe, thống kê, kiểm tra định kỳ** (Long bảo "bắt đầu làm tiếp" 2026-12-03, sau khi merge M4 – PR #4 và `deploy` – PR #5)
 - **Branch:** `m5-listening-stats-tests`
-- **Bước đang làm:** E6 – e2e test kanji + quiz (Playwright), checklist design §12, README/roadmap, mở PR. File: `apps/web/e2e/`, `apps/api/src/test-support/e2e-server.ts`, `README.md`, `docs/roadmap.md`.
-- **Bước tiếp theo:** chờ Long review PR M5.
+- **Bước đang làm:** không có. **M5 code xong** (E0–E6), mọi kiểm tra xanh.
+- **Bước tiếp theo:** chờ Long mở PR `m5-listening-stats-tests` → `main` (máy Mac chưa có `gh`), review + merge. M5b chỉ làm khi Long bảo.
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -21,7 +21,7 @@ M5 theo `docs/roadmap.md`. Quyết định của Long (2026-12-03, đã ghi spec
 - [x] E3 Stats API + màn Stats (theo rule/kỹ năng/cấp, độ phủ, lỗi lặp lại 7 ngày); Dashboard "Mẹo hôm nay" + 3 mẹo yếu (S14)
 - [x] E4 Sinh câu 漢字読み/表記 (S10, nhiễu theo luật) + chọn đề test kanji (60/40) + quiz cuối buổi; API `/api/tests/*`; câu sai → `due = now` (S10.1); test
 - [x] E5 Web: màn Test (1–4, đồng hồ, đánh dấu), màn kết quả, Dashboard "Test kanji đến hạn · Để mai", quiz cuối buổi sau Review/Lesson
-- [ ] E6 e2e test kanji, checklist design §12, README/roadmap; mở PR
+- [x] E6 e2e test kanji, checklist design §12, README/roadmap; mở PR
 
 ## Trạng thái code
 
@@ -31,14 +31,17 @@ M5 theo `docs/roadmap.md`. Quyết định của Long (2026-12-03, đã ghi spec
 - `scripts/` giờ là package `@nihongo/scripts` trong workspace (có typecheck + vitest riêng); `@nihongo/shared/content` = zod schema YAML.
 - `packages/db`: migration user.db ở `packages/db/migrations/0000_user_db.sql` (**đã commit → không sửa**, đổi schema thì `pnpm db:generate` sinh file mới); `content-sql/schema.sql` sinh lại được. `better-sqlite3` được phép build trong `pnpm-workspace.yaml`.
 - `pnpm content:build` hiện ~1 phút (vacuum chiếm phần lớn), `content.db` ~145 MB. Tra tiếng Anh (FTS trên gloss) xếp hạng còn kém – để M6 (Mining).
-- **Kiểm tra lần cuối:** 2026-12-03 trên macOS (`main` = 8e469e2): `./dev.sh setup` OK, lint/typecheck/test xanh (205 test).
+- **Kiểm tra lần cuối:** 2026-12-04 trên macOS, branch M5: lint/typecheck xanh, 240 test (unit + tích hợp), `content:validate`, e2e 2/2 xanh.
 
 ## Đang chờ Long
 
+- Mở PR + merge M5: https://github.com/dongoclong/LongJP/pull/new/m5-listening-stats-tests
+- Mục "Đề xuất" mới của M5 trong `docs/roadmap.md` (UI cho tham số test kanji, nút "Thêm vào hàng ôn" của Mẹo hôm nay, biểu đồ xu hướng). Không chặn.
 - Mục "Đề xuất" trong `docs/roadmap.md` (quota 30 vs lô 20 thẻ, Hán Việt Nôm 年/二, các mục M2/M4). Không chặn.
 
 ## Ghi chú bàn giao (chưa có trong docs)
 
+- E2E chạy lần đầu trên máy Mac cần `pnpm --filter @nihongo/web exec playwright install chromium` (Playwright cần chromium_headless_shell bản mới; tải ~100 MB, mạng chậm). Server e2e đặt `settings.kanjiTest.minKanji = 1`.
 - Web test (E5): API dùng chung ở `components/tests/` (Dashboard + cuối phiên + trang test); trang `/tests/:id` ngoài khung app; phím 1–4, ←/→/Enter, M đánh dấu, N nộp, Esc thoát (bài vẫn mở). Đã xem trên trình duyệt với content.db thật (bản sao tạm): Dashboard, test, kết quả, Stats – không lỗi console.
 - Test (E4): `services/test-distractors.ts` (luật nhiễu, hàm thuần), `test-questions.ts` (dựng câu, `kanji_ref`), `tests.ts` (vòng đời). Trên content.db N5 thật: 漢字読み sinh được 489/500 từ có kanji, 表記 395/500, kanji lẻ 74/79 (thêm nhiễu = cách đọc của kanji giống hình). Fixture test chỉ có 2 kanji → test đặt `settings.kanjiTest = { minKanji: 2 }`. `ServiceContext.random` (test dùng `seededRandom`).
 - Stats (E3): `services/answer-facts.ts` = nguồn chung cho Stats + mẹo hôm nay (review_logs lesson/review + test_answers của bài đã nộp). Nav thêm "Thống kê" (`g t`). `ProgressRule` chuyển sang `components/common`.
@@ -67,6 +70,7 @@ M5 theo `docs/roadmap.md`. Quyết định của Long (2026-12-03, đã ghi spec
 
 ## Nhật ký phiên (mới nhất trên cùng, tối đa 10 dòng)
 
+- 2026-12-04 · M5 code xong trên `m5-listening-stats-tests` (E0–E6). Dừng ở: chờ Long mở PR + merge.
 - 2026-12-03 · Máy Mac: `./dev.sh setup` + kiểm tra xanh. `deploy` đã merge (PR #5). Bắt đầu M5 trên `m5-listening-stats-tests`.
 - 2026-12-03 · M4 merge (PR #4). Long cần chạy app từ máy khác bằng một lệnh → `dev.sh` trên branch `deploy`.
 - 2026-12-03 · M4 code xong trên `m4-core-ui` (D1–D7). Dừng ở: chờ Long mở PR + merge.
@@ -76,4 +80,3 @@ M5 theo `docs/roadmap.md`. Quyết định của Long (2026-12-03, đã ghi spec
 - 2026-12-03 · M2 code xong trên `m2-content-pipeline` (B1–B8). Dừng ở: chờ Long mở PR + merge.
 - 2026-12-03 · Long yêu cầu dựng base: làm M1 trên `m1-scaffold`, mọi kiểm tra local xanh. Dừng ở: chờ Long mở PR để CI chạy.
 - 2026-12-03 · Repo GitHub là `dongoclong/LongJP` (không phải `nihongo-app`); đã push `main`. Máy Windows này chưa có `gh` CLI.
-- 2026-12-03 · Long đồng ý `git init` + xóa bản sao cũ ở thư mục cha (đã xóa 7 file .md + `nihongo-app-starter.zip`; nội dung trùng hoặc cũ hơn `docs/`).
