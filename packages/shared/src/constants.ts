@@ -101,6 +101,29 @@ export const CARD_TYPES = {
 } as const satisfies Record<string, { item: ItemType; core: boolean }>;
 export type CardType = keyof typeof CARD_TYPES;
 
+/**
+ * Skill of each card type for Stats "theo kỹ năng" (business.md §9: reading/meaning → Đọc,
+ * 表記 and typing words/phrases → Viết, dictation → Nghe, grammar on its own).
+ */
+export const STAT_SKILLS = ['reading', 'writing', 'listening', 'grammar'] as const;
+export type StatSkill = (typeof STAT_SKILLS)[number];
+export const CARD_SKILL: Record<CardType, StatSkill> = {
+  'radical-meaning': 'reading',
+  'kanji-reading': 'reading',
+  'kanji-meaning': 'reading',
+  'vocab-reading': 'reading',
+  'vocab-meaning': 'reading',
+  'vocab-writing': 'writing',
+  'vocab-recall': 'writing',
+  'listening-dictation': 'listening',
+  'grammar-cloze': 'grammar',
+  'grammar-contrast': 'grammar',
+  'phrase-recall': 'writing',
+  'phrase-register': 'writing',
+  'rule-question': 'reading',
+  'culture-quiz': 'reading',
+};
+
 /** specs.md S1.4 – one-way: locked → available → learning → learned. */
 export const ITEM_STATUSES = ['locked', 'available', 'learning', 'learned'] as const;
 export type ItemStatus = (typeof ITEM_STATUSES)[number];
@@ -123,6 +146,22 @@ export const ERROR_TYPES = [
   'wrong-register',
 ] as const;
 export type ErrorType = (typeof ERROR_TYPES)[number];
+
+/** specs.md S4.6 – rule of an error type, derived when computing statistics (never stored). */
+export const ERROR_TYPE_RULE: Partial<Record<ErrorType, string>> = {
+  'missing-dakuten': 'r:dakuten',
+  'extra-dakuten': 'r:dakuten',
+  'missing-handakuten': 'r:dakuten',
+  'missing-sokuon': 'r:sound-change-sokuon',
+  'extra-sokuon': 'r:sound-change-sokuon',
+  'long-vowel': 'r:long-vowel',
+  'small-kana': 'r:small-kana-youon',
+  'wrong-okurigana': 'r:okurigana',
+};
+
+/** specs.md S12/S14 – a rule needs this many answers in the window to be ranked as weak. */
+export const WEAK_RULE_MIN_ANSWERS = 5;
+export const WEAK_RULE_WINDOW_DAYS = 7;
 
 /** Where a piece of content came from (content/_examples/README.md). `tatoeba:<id>` is also allowed. */
 export const CONTENT_SOURCES = ['own', 'ai-draft', 'import'] as const;

@@ -3,6 +3,7 @@ export const ROUTES = {
   dashboard: '/',
   review: '/review',
   lesson: '/lesson',
+  stats: '/stats',
   settings: '/settings',
   item: (id: string) => `/items/${encodeURIComponent(id)}`,
   rule: (id: string) => `/rules/${encodeURIComponent(id)}`,

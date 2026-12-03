@@ -18,7 +18,7 @@ const stroke = {
 } as const;
 
 const ICONS: Record<string, ReactNode> = {
-  // ◎ today · ◇ review · ▢ lesson · ≡ settings – the marks of the design sketch (§5.2)
+  // ◎ today · ◇ review · ▢ lesson · ⫶ stats · ≡ settings – the marks of the design sketch (§5.2)
   today: (
     <>
       <circle cx="12" cy="12" r="8" {...stroke} />
@@ -27,6 +27,8 @@ const ICONS: Record<string, ReactNode> = {
   ),
   review: <path d="M12 3.5 20.5 12 12 20.5 3.5 12Z" {...stroke} />,
   lesson: <rect x="4.5" y="4.5" width="15" height="15" rx="1.5" {...stroke} />,
+  // horizontal bars, like the Stats screen itself (design.md §5.5)
+  stats: <path d="M5 4v16M5 7.5h10M5 12h14M5 16.5h7" {...stroke} />,
   settings: <path d="M5 7h14M5 12h14M5 17h14" {...stroke} />,
 };
 
@@ -34,6 +36,7 @@ const NAV = [
   { key: 'today', to: ROUTES.dashboard, label: vi.nav.today, hotkey: 'g d' },
   { key: 'review', to: ROUTES.review, label: vi.nav.review, hotkey: 'g r' },
   { key: 'lesson', to: ROUTES.lesson, label: vi.nav.lesson, hotkey: 'g l' },
+  { key: 'stats', to: ROUTES.stats, label: vi.nav.stats, hotkey: 'g t' },
   { key: 'settings', to: ROUTES.settings, label: vi.nav.settings, hotkey: 'g s' },
 ] as const;
 

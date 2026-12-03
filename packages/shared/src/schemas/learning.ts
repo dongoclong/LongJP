@@ -279,8 +279,53 @@ export const dashboardResponseSchema = z.object({
     quota: quotaSchema,
   }),
   items: z.object({ learning: z.number(), learned: z.number() }),
+  /** S14 – fixed for the study day; null hides the block (no reviewed rule). */
+  tipOfDay: z
+    .object({
+      ruleId: z.string(),
+      title: z.string(),
+      explanationVi: z.string(),
+      /** null when chosen without enough data (no "Bạn sai x/y" line). */
+      stats: z.object({ answers: z.number(), wrong: z.number() }).nullable(),
+    })
+    .nullable(),
+  /** S14 – up to 3 ranked rules with the highest wrong rate, tip of the day excluded. */
+  weakRules: z.array(
+    z.object({ ruleId: z.string(), title: z.string(), answers: z.number(), wrong: z.number() }),
+  ),
 });
 export type DashboardResponse = z.infer<typeof dashboardResponseSchema>;
+
+// --- stats (business.md §10, brse-competency.md §8) ----------------------------------------------
+
+const tally = { answers: z.number(), correct: z.number() };
+export const statsResponseSchema = z.object({
+  /** Window: study days from..to (inclusive); review_logs of lesson/review + test answers. */
+  from: z.string(),
+  to: z.string(),
+  days: z.number(),
+  /** Every rule answered in the window, weakest first; `ranked` = enough answers to compare (S14). */
+  rules: z.array(
+    z.object({
+      ruleId: z.string(),
+      title: z.string().nullable(),
+      answers: z.number(),
+      wrong: z.number(),
+      ranked: z.boolean(),
+    }),
+  ),
+  errorTypes: z.array(z.object({ errorType: z.enum(ERROR_TYPES), count: z.number() })),
+  cardTypes: z.array(z.object({ cardType, ...tally })),
+  levels: z.array(z.object({ level: jlptLevel.nullable(), ...tally })),
+  /** Items answered wrong at least twice in the window, most wrong first (max 10). */
+  repeated: z.array(
+    z.object({ itemId: z.string(), label: z.string(), answers: z.number(), wrong: z.number() }),
+  ),
+});
+export type StatsResponse = z.infer<typeof statsResponseSchema>;
+export const statsQuerySchema = z.object({
+  days: z.coerce.number().int().min(1).max(365).default(7),
+});
 
 const coveragePart = z.object({ total: z.number(), learned: z.number(), solid: z.number() });
 export const coverageResponseSchema = z.object({

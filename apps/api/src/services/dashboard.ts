@@ -1,10 +1,11 @@
-/** Dashboard numbers (architecture.md §6). Tip of the day and weak rules come with the UI (S14). */
+/** Dashboard (architecture.md §6): due reviews, lessons, items, tip of the day + weak rules (S14). */
 import { userSchema } from '@nihongo/db';
 import type { DashboardResponse } from '@nihongo/shared';
 import { and, eq, gt, lte } from 'drizzle-orm';
 import type { ServiceContext } from '../context';
 import { nextLesson } from './lessons';
 import { countDue } from './reviews';
+import { getTips } from './tips';
 
 export function getDashboard(ctx: ServiceContext): DashboardResponse {
   const now = ctx.now();
@@ -45,5 +46,6 @@ export function getDashboard(ctx: ServiceContext): DashboardResponse {
       learning: statuses.filter((s) => s.status === 'learning').length,
       learned: statuses.filter((s) => s.status === 'learned').length,
     },
+    ...getTips(ctx),
   };
 }

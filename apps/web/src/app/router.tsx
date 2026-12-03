@@ -23,6 +23,9 @@ const ItemPage = lazy(() =>
 const RulePage = lazy(() =>
   import('@/features/rules/pages/RulePage').then((m) => ({ default: m.RulePage })),
 );
+const StatsPage = lazy(() =>
+  import('@/features/stats/pages/StatsPage').then((m) => ({ default: m.StatsPage })),
+);
 const SettingsPage = lazy(() =>
   import('@/features/settings/pages/SettingsPage').then((m) => ({ default: m.SettingsPage })),
 );
@@ -40,6 +43,7 @@ export function createAppRouter() {
         { index: true, element: page(<DashboardPage />) },
         { path: '/items/:id', element: page(<ItemPage />) },
         { path: '/rules/:id', element: page(<RulePage />) },
+        { path: ROUTES.stats, element: page(<StatsPage />) },
         { path: ROUTES.settings, element: page(<SettingsPage />) },
         { path: '*', element: <NotFoundPage /> },
       ],

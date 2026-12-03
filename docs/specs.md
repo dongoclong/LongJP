@@ -523,6 +523,7 @@ Quy tắc:
 
 - **Cố định trong ngày:** tính ở lần đầu mở Dashboard của ngày học, lưu `settings.tipOfDay = { studyDay, ruleId }`.
 - **Tỉ lệ sai của rule** trong 7 ngày = số lần trả lời sai / tổng lần trả lời (Review, Lesson, Test) gắn với rule (theo `rule_ids` + suy ra từ `error_type` – S4.6). Rule có **< 5 lần** trả lời không được xếp hạng.
+  - 7 ngày = 7 **ngày học** tính cả hôm nay. "Sai" = kết quả không phải `correct` (`near` tính là sai); "Tôi đúng" (`overridden`) tính là **đúng**. Practice không tính. Màn Stats dùng cùng cách đếm (cửa sổ 7 hoặc 30 ngày).
 - **Mẹo hôm nay:** rule xếp hạng có tỉ lệ sai cao nhất, ghi kèm tỉ lệ ("Bạn sai 4/10 tuần này"). Bằng nhau → rule lâu chưa làm mẹo hôm nay hơn. Không lặp lại rule của hôm qua nếu có lựa chọn khác.
 - **Chưa đủ dữ liệu** (ngày đầu, ít ôn): lấy rule của item học gần nhất mà chưa từng làm mẹo hôm nay, không ghi tỉ lệ; vẫn không có → rule đầu tiên theo thứ tự Lesson (S5.2); không có rule nào `reviewed: true` → ẩn ô.
 - **3 mẹo đang yếu:** 3 rule xếp hạng có tỉ lệ sai cao nhất, trừ mẹo hôm nay. Ít hơn 3 → hiện bấy nhiêu; không có → ẩn khối.

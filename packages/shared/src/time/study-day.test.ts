@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
-import { getStudyDay } from './study-day';
+import { addStudyDays, getStudyDay, studyDaysBetween } from './study-day';
 
 interface StudyDayCase {
   instant: string;
@@ -39,5 +39,14 @@ describe('getStudyDay – options', () => {
   it('rejects an invalid instant or start hour', () => {
     expect(() => getStudyDay('not a date')).toThrow(RangeError);
     expect(() => getStudyDay('2026-12-03T00:00:00Z', { dayStartHour: 24 })).toThrow(RangeError);
+  });
+});
+
+describe('addStudyDays / studyDaysBetween', () => {
+  it('crosses month and year ends', () => {
+    expect(addStudyDays('2026-12-31', 1)).toBe('2027-01-01');
+    expect(addStudyDays('2027-03-01', -1)).toBe('2027-02-28');
+    expect(studyDaysBetween('2026-12-29', '2027-01-02')).toBe(4);
+    expect(studyDaysBetween('2027-01-02', '2026-12-29')).toBe(-4);
   });
 });

@@ -177,6 +177,7 @@ Ghi chú 2026-12-03: đo bằng Playwright trên bản build với `content.db` 
 - (M6/M7) `phrase-recall` và nghe chép câu cần cách đọc câu (kuromoji). Hiện `toReading` chỉ biết cách viết của chính từ đó (đủ cho nghe chép từ vựng); gắn Tokenizer kuromoji khi làm Mining/phrase.
 - (Sau) `cards.suspended` hiện chỉ do nội dung (item deprecated/mất) và tự bỏ khi item quay lại; nếu thêm "tạm ẩn thẻ" thủ công thì cần cột riêng.
 - (M6) Tra tiếng Anh trong từ điển (FTS trên gloss) xếp hạng còn kém – cải thiện khi làm Mining.
+- (M5) Nút "Thêm vào hàng ôn" của Mẹo hôm nay (business 7.2) chưa làm: chưa rõ nghĩa (đặt `due = now` cho thẻ của các item thuộc rule? hay thẻ `rule-question`?). Dòng "câu chuyện văn hóa" trên Dashboard đợi màn Culture (M7).
 - (M7) `content.db` ~145 MB chủ yếu do từ điển đầy đủ; nếu chậm/khó đóng gói release thì xem lại (chỉ giữ entry common, hoặc tách `dict.db`).
 
 ---

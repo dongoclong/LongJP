@@ -277,6 +277,7 @@ Chi tiết đã làm ở M3 (schema request/response: `packages/shared/src/schem
 - `POST /api/reviews/:cardId/answer` (`cardId` phải `encodeURIComponent`): body `{ answer, mode, firstAttempt?, easy?, durationMs? }`. Server không giữ trạng thái giữa hai lần nhập: lần nhập lại sau `near` gửi kèm `firstAttempt`, server chấm lại để xác nhận. Một lần chấm xong = **một** dòng `review_logs` (near rồi nhập lại → `result: near` + `error_type`, rating Hard/Again).
 - `POST /api/reviews/:logId/override`: chỉ log mới nhất của card, kết quả chưa đúng; card xếp lịch lại từ `card_before` bằng Good, log được đánh `overridden = true` (cột duy nhất của `review_logs` được sửa).
 - `GET /api/stats/coverage`: độ phủ theo checklist `syllabus` (S9).
+- `GET /api/stats?days=7` (M5): tỉ lệ đúng theo rule (kèm rule suy ra từ `error_type`), loại lỗi gần đúng, dạng câu, cấp JLPT, lỗi lặp lại (item sai ≥ 2 lần). `GET /api/dashboard` thêm `tipOfDay`, `weakRules` (S14; mẹo hôm nay lưu ở `settings.tipOfDay`, lịch sử ở `settings.tipHistory`).
 
 Bổ sung ở M4 (cho giao diện):
 - `POST /api/lessons/complete` trả thêm `questions` – quiz xác nhận, mỗi thẻ mới một câu, thẻ anh em không liền nhau; FE trả lời bằng `mode: 'lesson'` (cập nhật FSRS như review).
