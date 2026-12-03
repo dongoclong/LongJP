@@ -3,7 +3,7 @@
 > Tài liệu nghiệp vụ gốc. Mọi thiết kế UI, DB, API đều phải bám theo file này.
 > Khi business thay đổi, sửa file này trước rồi mới sửa code.
 
-Cập nhật lần cuối: 2026-12-03
+Cập nhật lần cuối: 2026-12-03 (thêm học theo bài – mục 12)
 
 ---
 
@@ -230,7 +230,7 @@ Trên Dashboard có một ô "Mẹo hôm nay", đổi mỗi ngày học:
 
 | Chế độ | Mục đích | Quy tắc |
 |---|---|---|
-| **Lesson** | Học mới | Theo mẹo: hiện rule → 5–10 item áp dụng rule (rule có ít item hơn thì học hết nhóm, không độn thêm item ngoài rule) → quiz ngắn xác nhận. Giới hạn số **thẻ** mới/ngày (cấu hình được – specs S5.1) |
+| **Lesson** | Học mới | Đi theo **bài** của lộ trình (mục 12). Trong bài, theo mẹo: hiện rule → 5–10 item áp dụng rule (rule có ít item hơn thì học hết nhóm, không độn thêm item ngoài rule) → quiz ngắn xác nhận. Giới hạn số **thẻ** mới/ngày (cấu hình được – specs S5.1) |
 | **Review** | Ôn theo lịch | Lấy các thẻ đến hạn theo FSRS. Xong một thẻ thì hiện rule liên quan |
 | **Practice** | Ôn thêm ngoài lịch | Chọn theo rule, track, cấp, dạng câu hỏi. Không ảnh hưởng lịch FSRS |
 | **Listening** | Luyện nghe | Chép chính tả, nghe chọn ý chính, chỉnh tốc độ 0.75x–1.25x |
@@ -453,7 +453,20 @@ UX bắt buộc:
 | 1c – N3 | Kanji dễ nhầm, đồng âm, từ ghép; bắt đầu email mẫu, 報連相, kính ngữ cơ bản, từ IT; câu chuyện văn hóa công sở (đọc bằng tiếng Việt được ngay từ N5, câu nói mẫu khó dần theo cấp) | jlpt + brse + life |
 | 2 – N2 | Đọc spec, họp, tình huống khó với khách hàng, nghe tốc độ thật | brse + jlpt |
 
-Lịch thi JLPT: tháng 7 và tháng 12 hằng năm. Chia lộ trình theo tuần sau khi chốt thời gian học mỗi ngày và đợt thi mục tiêu.
+**Học theo bài (chốt 2026-12-03).** Mỗi cấp chia thành các **bài** theo thứ tự ngữ pháp – tham khảo thứ tự bài của Minna no Nihongo (N5–N4) và Shinkanzen (N3–N2), **nội dung tự soạn** (không chép giáo trình – mục 13). Một bài gồm: 2–4 mẫu ngữ pháp + từ vựng và kanji dùng trong bài + các mẹo liên quan (mẹo dạy trước, item áp dụng sau). Từ/câu BrSE và câu chuyện văn hóa được xếp xen vào bài phù hợp với cấp. Dashboard luôn cho biết đang ở bài nào / tổng số bài và nhịp học so với kế hoạch tuần.
+
+Lịch thi JLPT: tháng 7 và tháng 12 hằng năm.
+
+**Mục tiêu đã chốt (2026-12-03): thi N3 tháng 12/2027**, học 1–2 tiếng/ngày; kế hoạch tính theo **60 phút/ngày** để ngày bận vẫn theo kịp, ngày có 2 tiếng thì đi trước. Mốc dự kiến (app tự so tiến độ thật với các mốc này và chỉnh lịch tuần):
+
+| Đến hết | Xong | Ghi chú |
+|---|---|---|
+| 02/2027 | N5 (ôn lại có hệ thống – Long đã ở mức N5–N4) | |
+| 06/2027 | N4 | Tùy chọn: thi N4 tháng 7/2027 làm mốc kiểm tra |
+| 10/2027 | N3 + từ/câu BrSE cơ bản | |
+| 11–12/2027 | Thi thử N3 đầy đủ mỗi tuần (mục 8.1b), ôn chỗ yếu | |
+
+Ước lượng tải: N5 → N3 cộng dồn khoảng 600+ kanji và 3.000+ từ → trung bình ~10 item mới/ngày (~20–25 thẻ mới) – vừa với giới hạn thẻ mới/ngày mặc định và 60 phút/ngày. Con số chính xác tính lại khi có danh sách bài của từng cấp.
 
 ---
 
@@ -491,10 +504,12 @@ Repo GitHub nên để **private**.
 - [x] Shadowing: có · Khung giáo trình: Minna (N5–N4), Shinkanzen (N3–N2) · Luyện nói: AI chính + người thật định kỳ (2026-12-01)
 - [x] Nghĩa tiếng Việt: AI dịch nháp rồi duyệt dần; chưa duyệt thì từ **vẫn học được**, hiển thị nghĩa tiếng Anh, thẻ nghĩa chọn đáp án tiếng Anh (2026-12-03, specs S8.2)
 - [x] Giới hạn học mới tính theo **thẻ**/ngày (2026-12-03, specs S5.1) · Test sai → chỉ thẻ tương ứng dạng câu đến hạn (2026-12-03, specs S10.1)
+- [x] Mục tiêu thi: **N3 tháng 12/2027**. Thời gian học: **1–2 tiếng/ngày**; lộ trình tính theo **60 phút/ngày** (ngày học được 2 tiếng thì đi trước kế hoạch) – mục 12 (2026-12-03)
+- [x] Lộ trình **theo bài** (ngữ pháp là xương sống, mẹo là lớp phủ) – mục 12 (2026-12-03)
+- [x] **Giữ nguyên toàn bộ phạm vi** của file này, gồm mọi tính năng BrSE (議事録, template, Mining, văn hóa công sở), AI, Telegram và streak đầy đủ. App chưa đủ thì sắp lại **thứ tự** làm, không cắt tính năng (2026-12-03)
 
 Còn mở – không câu nào chặn M1 (scaffold). Câu có **mặc định** thì cứ làm theo mặc định cho tới khi Long đổi.
 
-- [ ] Thời gian học mỗi ngày (phút) và đợt thi mục tiêu (N4, N3, N2 – tháng 7 hay 12)? → cần để chia lộ trình theo tuần.
 - [ ] Ngân sách AI hằng tháng? **Mặc định:** `AI_ENABLED=false` khi dev, bật khi cần; `AI_DAILY_LIMIT=50`.
 - [ ] Đồng bộ dữ liệu khi ra ngoài (không cùng Wi-Fi)? **Mặc định:** chưa làm.
 - [ ] Danh sách JLPT. **Mặc định:** tanos (bản JSON Bluskyo/JLPT_Vocabulary, CC BY) – xem mục 13. Cần trước M2.

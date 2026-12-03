@@ -12,9 +12,10 @@
 | M1 – Scaffold monorepo + CI | ✅ Xong (2026-12-03) | M0 | PR #1, CI xanh |
 | M2 – DB + content pipeline (N5) | ✅ Xong (2026-12-03) | M1 | Danh sách JLPT: tanos qua Bluskyo/JLPT_Vocabulary (mặc định business §14) |
 | M3 – SRS core + chấm bài (API) | ✅ Merge (PR #3, 2026-12-03) | M2 | |
-| M4 – UI cốt lõi | ✅ Code xong (2026-12-03), chờ Long review PR | M3 | |
-| M5 – Nghe, thống kê, kiểm tra định kỳ (quiz + test kanji) | ⬜ | M4 | |
-| M5b – Streak dễ thương | ⬜ | M4 | |
+| M4 – UI cốt lõi | ✅ Merge (PR #4, 2026-12-03) | M3 | |
+| M4b – Lộ trình + nội dung N5 | ⬜ | M4 | Thêm 2026-12-03: học theo bài (business mục 12) |
+| M5 – Nghe, thống kê, kiểm tra định kỳ (quiz + test kanji) | ⬜ | M4b | |
+| M5b – Streak dễ thương | ⬜ | M4b | |
 | M5c – Telegram bot cấp 1–2 | ⬜ | M5, M5b | |
 | M6 – Mining + AI (+ bot cấp 3) | ⬜ | M5 | |
 | M6b – Lấp khoảng trống BrSE | ⬜ | M6 | G1–G3 ưu tiên cao |
@@ -96,11 +97,27 @@ Ghi chú 2026-12-03: `checkAnswer` qua toàn bộ golden `answer-checker.yaml` (
 
 Ghi chú 2026-12-03: đo bằng Playwright trên bản build với `content.db` N5 thật: Enter → hiện dấu chấm 1–11 ms; mở `/review` tới câu đầu ≈ 1 s (gồm tải trang); layout shift khi trả lời ≈ 0 (CLS 0.00007, không tính lúc vừa gõ) – ô nhập, vùng kết quả (`min-h`) và dòng phím tắt (ô cố định, ẩn bằng `invisible`) giữ chỗ trước. JS 511 KB (gzip 160 KB); CSS 337 KB do khai báo `@font-face` theo `unicode-range` (trình duyệt chỉ tải phần font cần). Phiên ôn: FE chấm trước bằng `checkAnswer`, server chấm lại và thắng khi khác (dòng "đã chấm lại"); đúng lần đầu gửi khi rời câu để phím E nâng Easy; Z chờ `logId` nếu server chưa trả lời. Thêm API cho UI: `GET/PUT /api/settings`, `POST /lessons/complete` trả câu hỏi quiz, item detail kèm thẻ + lịch sử ôn + từ dễ nhầm, rule detail kèm item thuộc rule + tỉ lệ đúng; câu hỏi kèm `rules`. E2E (`pnpm --filter @nihongo/web test:e2e`) chạy với `content.db` sinh từ fixture `content/_examples`, có job CI riêng.
 
+## M4b – Lộ trình + nội dung N5
+Vì sao có mốc này: M1–M4 làm xong phần máy nhưng chưa có **bài** để học (ngữ pháp N5 trống, chưa có rule, từ vựng chưa có nghĩa tiếng Việt). Business mục 12 (chốt 2026-12-03): học theo bài.
+
+- [x] Chốt với Long: **N3 tháng 12/2027**, 1–2 tiếng/ngày, lộ trình tính theo 60 phút/ngày; mốc dự kiến ở business mục 12 (2026-12-03)
+- [ ] Sửa `docs/specs.md` S5 (chia lô lesson theo bài) **trước** khi code; schema YAML cho bài (ngữ pháp, item, rule) + validate + build vào `content.db`
+- [ ] Soạn nháp (`source: ai-draft`, `reviewed: false`) cho toàn N5: danh sách bài, ngữ pháp N5 (checklist `content/syllabus/n5.yaml`), rule kanji (Hán Việt → On, phần chỉ âm, bộ thủ chỉ nghĩa, biến âm, đọc đặc biệt), nghĩa tiếng Việt từ vựng N5 → Long duyệt dần. Âm đọc, Hán Việt, cấp JLPT vẫn chỉ lấy từ nguồn đã import
+- [ ] Lesson lấy item theo bài hiện tại; Dashboard: "Bài X/Y" + nhịp so với kế hoạch tuần và mốc N3 12/2027 (business mục 12)
+- [ ] Màn Practice (business 8.1): lọc theo bài, rule, cấp, dạng câu; không đổi lịch FSRS
+- [ ] "Học vượt" (specs S1.3): route + nút trên trang item (service `unlockManually` đã có)
+- [ ] Trang "Nguồn dữ liệu" (business mục 13 – bắt buộc theo license CC BY-SA của EDRDG)
+
+**Xong khi:** toàn bộ N5 đã chia bài và có nháp nội dung trong `content/`; Long duyệt xong ít nhất 5 bài đầu và học được chúng đúng thứ tự trên app chỉ bằng bàn phím; Dashboard hiện bài hiện tại + nhịp tuần; trang Nguồn dữ liệu có đủ nguồn ở business mục 13.
+**Không làm:** nội dung N4 trở lên, nghe, test định kỳ, thống kê, streak, AI trong app (nháp nội dung do agent soạn trong repo).
+
 ## M5 – Nghe, thống kê, kiểm tra định kỳ
 - [ ] `TtsProvider` (giọng hệ điều hành), chỉnh tốc độ; thẻ `listening-dictation` (CER – specs.md S4.4)
 - [ ] Màn Stats: theo rule / kỹ năng / cấp, độ phủ, lỗi lặp lại; Dashboard đủ "Mẹo hôm nay" + 3 mẹo yếu (specs.md S14)
 - [ ] Bảng `tests`, `test_answers`; sinh câu 漢字読み và 表記 theo specs.md S10; quiz cuối buổi; test kanji 2–3 ngày (nhắc trên Dashboard, "Để mai"); màn kết quả
 - [ ] Câu sai trong test → `due = now` cho thẻ tương ứng dạng câu (specs.md S10.1)
+- [ ] Settings: nút "Sao lưu ngay" / "Khôi phục" (`/api/backup`, architecture R11)
+- [ ] Import câu ví dụ Tatoeba (lọc, CC BY 2.0 FR) vào `content.db`; hiện trên trang item và trong lesson
 
 **Xong khi:** làm được một test kanji 25 câu sinh tự động, kết quả có điểm từng phần và câu sai đến hạn ôn ngay; Stats hiện đúng tỉ lệ theo rule từ dữ liệu thật.
 **Không làm:** thi thử rút gọn/đầy đủ (M7), câu hỏi cần duyệt (文脈規定, ★…), AI.
@@ -165,9 +182,7 @@ Ghi chú 2026-12-03: đo bằng Playwright trên bản build với `content.db` 
 - (M2) **11 kanji lấy Hán Việt từ KANJIDIC2** (vd 雨, 何, 電 – Unihan 18 không có `kVietnamese`): nên duyệt qua `content/overrides/han-viet.yaml`.
 - (M3) **Quota 30 thẻ/ngày + lô 10 kanji (20 thẻ)** → mỗi ngày chỉ học được 1 lô kanji, 10 thẻ còn lại bỏ phí (S5.1 yêu cầu đủ quota cho cả lô). Long chọn: giữ như vậy, đổi mặc định thẻ/ngày (40), hay cho phép lô nhỏ hơn khi quota còn ít.
 - (M3) Hán Việt từ KANJIDIC2 thấy rõ trong lô đầu: 年 → "nên", 二 → "nhì" (âm Nôm). Nằm trong 11 kanji ở mục M2 bên dưới – nên duyệt trước khi học.
-- (M4) Route "Học vượt" (S1.3) + màn hình; service `unlockManually` đã có. Chưa làm ở M4.
 - (M4) Thanh điều hướng mobile chỉ có 4 mục (Hôm nay / Ôn / Học / Cài đặt); "Nói" và "Thêm" (design.md) đợi M6 khi có màn tương ứng.
-- (M4) Thẻ kanji/từ vựng chưa có câu ví dụ (Tatoeba chưa import vào `content.db`) – chỉ grammar có ví dụ từ YAML.
 - (M4) `GradeMark` vẽ nét đều; nét bút lông thon đầu/đuôi (design.md) cần path riêng – làm sau nếu Long thấy cần.
 - (M4) Dashboard chưa có "Mẹo hôm nay", 3 mẹo yếu, văn hóa – thuộc S14/M5.
 - (M4) Phím E chỉ có tác dụng khi đúng ngay lần đầu (đúng sau `near` luôn là Hard theo S4.2).
@@ -181,6 +196,7 @@ Ghi chú 2026-12-03: đo bằng Playwright trên bản build với `content.db` 
 ---
 
 ## Nhật ký thay đổi lớn
+- 2026-12-03: M4 merge (PR #4). Long: chưa thấy học N5 bài bản → thêm **M4b – Lộ trình + nội dung N5** (học theo bài, business mục 12); giữ nguyên toàn bộ phạm vi business (không cắt tính năng BrSE). Practice, Học vượt, trang Nguồn dữ liệu vào M4b; sao lưu/khôi phục trong Settings và câu ví dụ Tatoeba vào M5.
 - 2026-12-03: M4 code xong trên branch `m4-core-ui` (design tokens + font tự host, component học, phiên Review/quiz Lesson bằng bàn phím, Dashboard, Lesson, Item/Rule detail, Settings, e2e Playwright). M3 merge (PR #3).
 - 2026-12-03: M3 code xong trên branch `m3-srs-core` (answer-checker, FSRS, mở khóa, sinh thẻ, chia lô lesson, API học + dashboard + độ phủ). M2 merge (PR #2).
 - 2026-12-03: M2 code xong trên branch `m2-content-pipeline` (schema DB, validate YAML, tải nguồn, build `content.db` N5, từ điển + FTS5, syllabus N5, ID snapshot, `db:backup`).

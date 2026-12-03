@@ -10,7 +10,7 @@
 - **Branch:** `m4-core-ui`
 - **M4 đã merge (PR #4).** Branch `deploy` (Long yêu cầu 2026-12-03): thêm `dev.sh` – một lệnh cài Node/pnpm/thư viện/data rồi chạy (`./dev.sh`, `./dev.sh start`, `./dev.sh setup`).
 - **Bước đang làm:** không có.
-- **Bước tiếp theo:** chờ Long review/merge branch `deploy`. M5 chỉ làm khi Long bảo.
+- **Bước tiếp theo:** chờ Long merge branch `deploy`. Mốc tiếp theo là **M4b – Lộ trình + nội dung N5** (thêm 2026-12-03, trước M5) – chỉ làm khi Long bảo.
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -36,7 +36,7 @@ M4 theo `docs/roadmap.md` + `docs/design.md`. Mỗi bước xong → test → co
 
 ## Đang chờ Long
 
-- Review/merge branch `deploy` (`dev.sh`).
+- Merge branch `deploy` (`dev.sh` + cập nhật business/roadmap: học theo bài, M4b).
 - Mục "Đề xuất" trong `docs/roadmap.md` (quota 30 vs lô 20 thẻ, Hán Việt Nôm 年/二, các mục M2/M4). Không chặn.
 
 ## Ghi chú bàn giao (chưa có trong docs)
@@ -64,6 +64,7 @@ M4 theo `docs/roadmap.md` + `docs/design.md`. Mỗi bước xong → test → co
 
 ## Nhật ký phiên (mới nhất trên cùng, tối đa 10 dòng)
 
+- 2026-12-03 · Long: chưa thấy học N5 bài bản, không được cắt tính năng BrSE → business mục 12/14 (học theo bài, giữ nguyên phạm vi, mục tiêu N3 12/2027, 60 phút/ngày), roadmap thêm M4b.
 - 2026-12-03 · M4 merge (PR #4). Long cần chạy app từ máy khác bằng một lệnh → `dev.sh` trên branch `deploy`.
 - 2026-12-03 · M4 code xong trên `m4-core-ui` (D1–D7). Dừng ở: chờ Long mở PR + merge.
 - 2026-12-03 · M3 merge (PR #3). Bắt đầu M4 trên `m4-core-ui`.
