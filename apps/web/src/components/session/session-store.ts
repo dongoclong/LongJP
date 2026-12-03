@@ -86,6 +86,8 @@ export interface SessionActions {
   append: (questions: QuestionDto[]) => void;
   /** Send a pending right answer now (leaving the session). */
   flush: () => void;
+  /** Resolves when every answer sent so far has its reply (before fetching more cards). */
+  settled: () => Promise<void>;
 }
 
 export type SessionStore = ReturnType<typeof createSessionStore>;
@@ -117,6 +119,13 @@ const isRight = (s: Shown | null) => s?.kind === 'correct';
 
 export function createSessionStore(mode: Mode, questions: QuestionDto[], api: SessionApi) {
   let token = 1;
+  const inflight = new Set<Promise<unknown>>();
+  const track = <T>(p: Promise<T>) => {
+    inflight.add(p);
+    p.finally(() => inflight.delete(p)).catch(() => {});
+    return p;
+  };
+  const settled = () => Promise.allSettled([...inflight]).then(() => undefined);
   return createStore<SessionState & SessionActions>()((set, get) => {
     const question = () => get().queue[get().index];
 
@@ -187,14 +196,15 @@ export function createSessionStore(mode: Mode, questions: QuestionDto[], api: Se
       const forToken = cur.token;
       const given = cur.given;
       set({ current: { ...cur, sync: 'sending' } });
-      api
-        .answer(q.cardId, {
+      track(
+        api.answer(q.cardId, {
           answer: given,
           mode: get().mode,
           ...(cur.firstAttempt !== null && { firstAttempt: cur.firstAttempt }),
           ...(extra.easy && { easy: true }),
           ...(cur.durationMs !== null && { durationMs: cur.durationMs }),
-        })
+        }),
+      )
         .then((reply) => applyReply(forToken, given, reply))
         .catch(() => {
           set({ saveError: true });
@@ -234,8 +244,7 @@ export function createSessionStore(mode: Mode, questions: QuestionDto[], api: Se
         });
         // the server may know better (a real other word → wrong): ask now
         const forToken = get().current.token;
-        api
-          .answer(q.cardId, { answer: text, mode: get().mode })
+        track(api.answer(q.cardId, { answer: text, mode: get().mode }))
           .then((reply) => applyReply(forToken, text, reply))
           .catch(() => set({ saveError: true }));
         return;
@@ -295,9 +304,10 @@ export function createSessionStore(mode: Mode, questions: QuestionDto[], api: Se
         if (cur.phase !== 'result' || cur.overridden) return;
         if (cur.shown?.kind === 'correct' && !cur.shown.secondTry) return;
         if (cur.shown?.kind === 'checking') return;
-        const logId = cur.outcome?.logId;
-        if (logId === undefined) return; // reply not here yet – press Z again in a moment
         const forToken = cur.token;
+        if (cur.outcome?.logId === undefined) await settled(); // the reply carries the log ID
+        const logId = get().current.outcome?.logId;
+        if (logId === undefined || get().current.token !== forToken) return;
         try {
           await api.override(logId);
         } catch {
@@ -326,6 +336,8 @@ export function createSessionStore(mode: Mode, questions: QuestionDto[], api: Se
         set({ index, current: freshCurrent(token), lateCorrection: false });
         return index < get().queue.length;
       },
+
+      settled,
 
       append: (more) => {
         const { queue, index } = get();

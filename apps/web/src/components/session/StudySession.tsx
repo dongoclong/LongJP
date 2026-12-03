@@ -72,7 +72,11 @@ export function StudySession({
   useEffect(() => {
     if (exhausted.current || loading.current || !loadMore || remaining > PREFETCH_WHEN_LEFT) return;
     loading.current = true;
-    loadMore()
+    // answers still on their way would make their cards look due again
+    store
+      .getState()
+      .settled()
+      .then(loadMore)
       .then((more) => {
         const before = store.getState().queue.length;
         store.getState().append(more);
@@ -111,7 +115,10 @@ export function StudySession({
     if (!more && exhausted.current) setFinished(true);
     else if (!more) {
       // waiting for the prefetch: finish if nothing arrives
-      loadMore?.()
+      store
+        .getState()
+        .settled()
+        .then(() => loadMore?.() ?? [])
         .then((list) => {
           store.getState().append(list);
           if (store.getState().index >= store.getState().queue.length) setFinished(true);

@@ -140,8 +140,9 @@ export const EXAMPLE_CONTENT: ContentFixture = {
   ],
 };
 
-export function createContentDb(fixture: ContentFixture) {
-  const sqlite = new Database(':memory:');
+/** content.db from a fixture – in memory, or in a file (e2e server). */
+export function createContentDb(fixture: ContentFixture, file = ':memory:') {
+  const sqlite = new Database(file);
   sqlite.exec(readFileSync(contentSchemaSqlFile, 'utf8'));
   for (const [key, rows] of Object.entries(fixture) as [keyof ContentFixture, Row[]][]) {
     for (const row of rows) {
