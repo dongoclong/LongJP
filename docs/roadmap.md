@@ -12,8 +12,8 @@
 | M1 – Scaffold monorepo + CI | ✅ Xong (2026-12-03) | M0 | PR #1, CI xanh |
 | M2 – DB + content pipeline (N5) | ✅ Xong (2026-12-03) | M1 | Danh sách JLPT: tanos qua Bluskyo/JLPT_Vocabulary (mặc định business §14) |
 | M3 – SRS core + chấm bài (API) | ✅ Merge (PR #3, 2026-12-03) | M2 | |
-| M4 – UI cốt lõi | ✅ Code xong (2026-12-03), chờ Long review PR | M3 | |
-| M5 – Nghe, thống kê, kiểm tra định kỳ (quiz + test kanji) | ⬜ | M4 | |
+| M4 – UI cốt lõi | ✅ Merge (PR #4, 2026-12-03) | M3 | `dev.sh` merge (PR #5) |
+| M5 – Nghe, thống kê, kiểm tra định kỳ (quiz + test kanji) | 🔨 Đang làm (`m5-listening-stats-tests`) | M4 | Câu ví dụ Tatoeba, test kanji theo specs S10.2 |
 | M5b – Streak dễ thương | ⬜ | M4 | |
 | M5c – Telegram bot cấp 1–2 | ⬜ | M5, M5b | |
 | M6 – Mining + AI (+ bot cấp 3) | ⬜ | M5 | |
@@ -99,7 +99,8 @@ Ghi chú 2026-12-03: đo bằng Playwright trên bản build với `content.db` 
 ## M5 – Nghe, thống kê, kiểm tra định kỳ
 - [ ] `TtsProvider` (giọng hệ điều hành), chỉnh tốc độ; thẻ `listening-dictation` (CER – specs.md S4.4)
 - [ ] Màn Stats: theo rule / kỹ năng / cấp, độ phủ, lỗi lặp lại; Dashboard đủ "Mẹo hôm nay" + 3 mẹo yếu (specs.md S14)
-- [ ] Bảng `tests`, `test_answers`; sinh câu 漢字読み và 表記 theo specs.md S10; quiz cuối buổi; test kanji 2–3 ngày (nhắc trên Dashboard, "Để mai"); màn kết quả
+- [ ] Import câu ví dụ Tatoeba (specs.md S10.2, ADR 010)
+- [ ] Bảng `tests`, `test_answers`; sinh câu 漢字読み và 表記 theo specs.md S10, S10.2; quiz cuối buổi; test kanji 3 ngày (nhắc trên Dashboard, "Để mai"); màn kết quả
 - [ ] Câu sai trong test → `due = now` cho thẻ tương ứng dạng câu (specs.md S10.1)
 
 **Xong khi:** làm được một test kanji 25 câu sinh tự động, kết quả có điểm từng phần và câu sai đến hạn ôn ngay; Stats hiện đúng tỉ lệ theo rule từ dữ liệu thật.
@@ -181,6 +182,7 @@ Ghi chú 2026-12-03: đo bằng Playwright trên bản build với `content.db` 
 ---
 
 ## Nhật ký thay đổi lớn
+- 2026-12-03: M4 merge (PR #4), `dev.sh` merge (PR #5). Bắt đầu M5. Long chốt: câu ví dụ lấy từ Tatoeba; test kanji hỏi trên từ đã học chứa kanji (specs S10.2).
 - 2026-12-03: M4 code xong trên branch `m4-core-ui` (design tokens + font tự host, component học, phiên Review/quiz Lesson bằng bàn phím, Dashboard, Lesson, Item/Rule detail, Settings, e2e Playwright). M3 merge (PR #3).
 - 2026-12-03: M3 code xong trên branch `m3-srs-core` (answer-checker, FSRS, mở khóa, sinh thẻ, chia lô lesson, API học + dashboard + độ phủ). M2 merge (PR #2).
 - 2026-12-03: M2 code xong trên branch `m2-content-pipeline` (schema DB, validate YAML, tải nguồn, build `content.db` N5, từ điển + FTS5, syllabus N5, ID snapshot, `db:backup`).

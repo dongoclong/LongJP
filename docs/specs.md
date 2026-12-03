@@ -422,6 +422,36 @@ Nguyên tắc: **dạng câu hỏi** (format) học theo đề thật; **nội d
 - Item chưa học (chưa có thẻ) hoặc thẻ `suspended` → chỉ ghi `test_answers` + lỗi theo rule, không tạo thẻ.
 - Thẻ đã đến hạn sẵn → giữ `due` cũ (không đẩy lùi).
 
+### S10.2 Test kanji và quiz cuối buổi (M5)
+
+Long chốt 2026-12-03: câu ví dụ lấy từ **Tatoeba**; câu test kanji hỏi trên **từ đã học có chứa kanji**. Các mục ghi "mặc định" là agent tự chọn, Long đổi được.
+
+**Câu ví dụ (Tatoeba).**
+- Nguồn: `jpn_indices` (bảng chỉ mục của Tanaka corpus: mỗi câu tiếng Nhật kèm danh sách từ gốc JMdict, cách đọc khi cần phân biệt, dạng xuất hiện trong câu, dấu `~` = ví dụ đã được kiểm tra) + `jpn_sentences_detailed` (chữ của câu).
+- Một câu được gắn với từ vựng `v:<ent_seq>` khi chỉ mục ghi đúng từ gốc = `form` của item (và cách đọc, nếu chỉ mục có ghi, = `reading`) **và** dạng xuất hiện trong câu giống hệt `form` (không chia thể – để đáp án là đúng cách đọc của item).
+- Lọc (mặc định): câu 6–40 ký tự, từ đích xuất hiện đúng 1 lần. Mỗi từ giữ tối đa 5 câu, ưu tiên câu có `~`, rồi câu ngắn hơn, rồi ID nhỏ hơn.
+- Câu ví dụ **không phải item học** (không có thẻ, không nằm trong `ids.snapshot.txt`); ID `s:tatoeba:<id>`. Tatoeba xuất bản lại hằng tuần → tập câu có thể đổi giữa các lần build, không ảnh hưởng lịch ôn. Giao diện ghi nguồn "Tatoeba #<id>" (CC BY 2.0 FR).
+
+**Dạng câu (cả test kanji và quiz cuối buổi).** Chỉ 2 dạng không cần duyệt ở S10:
+- **漢字読み:** câu Tatoeba, gạch chân từ đích, chọn cách đọc. Nhiễu theo luật S10 (đổi âm đục, thêm/bớt っ, đổi trường âm, thay cách đọc một kanji bằng âm On/Kun khác của chính kanji đó). Loại nhiễu trùng một cách đọc hợp lệ của từ.
+- **表記:** câu Tatoeba, từ đích hiện bằng kana (gạch chân), chọn cách viết. Nhiễu: thay **một** kanji của từ bằng kanji dễ nhầm (`item_links.confusable`) hoặc kanji đồng âm (cùng một âm On trong KANJIDIC2), ưu tiên kanji trong bộ học. Loại nhiễu là một cách viết có thật trong JMdict của cùng cách đọc.
+- Từ không có câu Tatoeba → hiện **từ đứng một mình** (vẫn gạch chân). Không đủ 3 nhiễu → bỏ dạng đó cho từ này; cả hai dạng đều không được → bỏ từ.
+- 4 lựa chọn xáo trộn, chọn bằng phím 1–4; không hiện đúng/sai từng câu (design.md 5.5); chấm khi nộp bài.
+
+**Test kanji.**
+- **Đến hạn** (mặc định): đã qua **3 ngày học** kể từ lần test kanji gần nhất (hoặc từ lúc có kanji đầu tiên ở trạng thái `learning`), **và** có ít nhất **5 kanji** chọn được. "Để mai" dời sang ngày học kế tiếp (`postponed_to`), dời bao nhiêu lần cũng được nhưng mỗi lần chỉ 1 ngày.
+- **Chọn kanji:** tối đa 25 câu. 60% từ **kanji mới** (lesson hoàn thành sau lần test kanji trước), 40% từ **kanji yếu** (kanji đã học còn lại, xếp theo tỉ lệ sai thẻ của kanji trong 14 ngày rồi stability thấp nhất). Một nhóm thiếu thì lấy bù từ nhóm kia.
+- **Mỗi kanji một câu**, hỏi trên một **từ đã học** (`status ∈ {learning, learned}`) có chứa kanji đó, ưu tiên từ có câu Tatoeba; xen kẽ 漢字読み / 表記. Kanji chưa có từ đã học → 漢字読み trên **kanji lẻ** (không có câu): đáp án = các âm `accepted` của thẻ `kanji-reading`, nhiễu như trên.
+- Thời gian: 12 phút (S12). Hết giờ → tự nộp, câu chưa trả lời tính **sai**.
+- Câu sai → S10.1 (kanji lẻ → `kanji-reading`; từ: 漢字読み → `vocab-reading`, 表記 → `vocab-writing` hoặc `vocab-reading`).
+- Kết quả: số đúng theo từng dạng (漢字読み, 表記) + tổng; không có điểm JLPT ước tính (chỉ thi thử ở M7).
+
+**Quiz cuối buổi.**
+- Sau khi kết thúc phiên Review hoặc Lesson (đã trả lời ≥ 1 thẻ), app đề nghị quiz; bỏ qua được (Esc).
+- Lấy **từ vựng** có thẻ tạo trong **3 ngày học gần nhất**, tối đa 10 câu (ưu tiên từ học gần nhất), mỗi từ một câu, xen kẽ 漢字読み / 表記. Dưới **3 câu** sinh được → không đề nghị quiz. Mỗi ngày học tối đa một quiz đã nộp.
+- Ngữ pháp (文法形式の判断) chỉ thêm khi có câu hỏi `reviewed: true` – M7.
+- Không giới hạn thời gian. Câu sai → S10.1.
+
 ---
 
 ## S11. Dữ liệu nhạy cảm và AI
@@ -453,7 +483,8 @@ Kỹ thuật: `AiProvider` nhận dữ liệu qua kiểu `SafeText` (chỉ tạo
 | Nhập lại sau "gần đúng" | 1 lần | – |
 | Vé 有給 tối đa | 3 | – |
 | Kỳ nghỉ dài tối đa | 14 ngày | – |
-| Test kanji | 2–3 ngày, 25 câu, 12 phút | có |
+| Test kanji | 3 ngày học, 25 câu, 12 phút, ≥ 5 kanji (S10.2) | có |
+| Tốc độ đọc (TTS) | 1.0 | 0.75 / 1.0 / 1.25 |
 | Quiz cuối buổi | 8–10 câu | có |
 | Ngưỡng mở thi thử | 80% đã học (cả 3 phần) | có |
 | `AI_DAILY_LIMIT` | 50 | có |

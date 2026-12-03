@@ -159,7 +159,8 @@ Không bao giờ dùng ID tự tăng của SQLite cho nội dung. Đổi slug = 
 - `passages` – `item_id`, `kind` (`reading` | `dialogue`), `ja`, `vi`, `speakers` (JSON, cho hội thoại nhiều giọng), `lines` (JSON `{speaker, ja}` từng câu của hội thoại), `questions` (JSON), `char_count`, `audio_key`
 - `templates` – `item_id`, `doc_type`, `structure` (JSON: các phần bắt buộc), `phrase_ids` (JSON), `example_ja`, `checklist` (JSON: tiêu chí AI chấm)
 - `syllabus` – `jlpt_level`, `item_id`, `order` – checklist bắt buộc từng cấp, dùng tính độ phủ
-- `sentences` – `item_id`, `ja`, `reading`, `vi`, `en`, `audio_key`
+- `sentences` – `item_id`, `ja`, `reading`, `vi`, `en`, `audio_key`. Câu Tatoeba (`s:tatoeba:<id>`) không phải item học, không có dòng trong `items` (specs S10.2)
+- `sentence_words` – `sentence_id`, `item_id` (từ vựng), `start`, `length` (vị trí từ đích trong câu để gạch chân), `checked` (dấu `~` của chỉ mục Tatoeba), `rank` (thứ tự ưu tiên trong các câu của từ)
 - `phrases` – `item_id`, `ja`, `vi`, `situation`, `alt_registers` (JSON: các bản ở văn phong khác)
 - `rules` – `item_id`, `rule_type`, `title`, `explanation_vi`, `examples` (JSON), `exceptions` (JSON)
 - `culture_stories` – `item_id`, `topic`, `title`, `story_vi`, `dialogue` (JSON: câu thoại ja + vi), `lesson_vi`, `dos` (JSON), `donts` (JSON), `phrase_ids` (JSON), `quiz` (JSON: tình huống, lựa chọn, đáp án, giải thích)
@@ -217,7 +218,7 @@ Không bao giờ dùng ID tự tăng của SQLite cho nội dung. Đổi slug = 
                                   data/content.db
 ```
 
-- `pnpm content:download` – tải nguồn về `.cache/sources` (gitignore). Ghi version nguồn vào `content/sources.lock.json`.
+- `pnpm content:download` – tải nguồn về `.cache/sources` (gitignore). Ghi version nguồn vào `content/sources.lock.json`. Nguồn Tatoeba (`jpn_indices`, `jpn_sentences_detailed`) là **rolling** (xuất bản lại hằng tuần, URL không đổi): có file trong cache thì dùng file đó; `--update` tải lại; sha256 + ngày tải ghi vào lock chỉ để biết đang build từ bản nào (ADR 010).
 - `pnpm content:validate` – kiểm tra toàn bộ YAML; lỗi thì CI đỏ.
 - `pnpm content:build` – sinh `data/content.db` từ đầu. Bỏ qua mọi thư mục bắt đầu bằng `_` (ví dụ `content/_examples/`). Cổng `reviewed` theo specs S8.2: nội dung tự soạn chưa duyệt không vào hàng học; item import vẫn học được, override chưa duyệt bị bỏ qua.
 - Build lưu cấp JLPT cho mọi từ có trong danh sách N5–N1 (không chỉ N5–N3), để từ thêm từ Mining (specs S8.3) hiển thị đúng cấp.
@@ -402,3 +403,4 @@ Không có bước deploy: app chạy trên máy của Long.
 | 007 | AI tùy chọn, sau interface | Kiểm soát chi phí, app vẫn chạy khi không có key | Bài tự do không chấm được khi tắt AI |
 | 008 | Nội dung tự soạn là YAML trong repo | Có version, review được, CI validate được | Phải chạy build để thấy thay đổi |
 | 009 | Telegram bot chạy trong cùng tiến trình API, long polling | Dùng chung service SRS/chấm bài, không cần URL công khai, không tốn tiền | Máy tắt thì bot tắt (R15) |
+| 010 | Câu ví dụ từ Tatoeba qua `jpn_indices` (liên kết câu ↔ từ JMdict có sẵn), nguồn rolling; giải nén bz2 bằng `seek-bzip` (MIT, JS thuần), tar đọc bằng code tự viết | Không cần tách từ (kuromoji) lúc build; Node không có bz2 sẵn, lệnh `bunzip2` không có trên Windows | Không ghim được phiên bản Tatoeba → tập câu có thể đổi giữa các lần build (câu không phải item học nên không ảnh hưởng lịch ôn) |
