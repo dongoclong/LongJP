@@ -6,28 +6,35 @@
 
 ## Đang làm
 
-- **Milestone:** **M1 – Scaffold monorepo + CI** – code xong, chờ PR + CI xanh
-- **Branch:** `m1-scaffold` (đã push)
-- **Bước đang làm:** – (không có bước dở dang)
-- **Bước tiếp theo:** Long mở PR `m1-scaffold` → `main` (xem "Đang chờ Long"). CI xanh → Long merge → đánh dấu M1 ✅ trong roadmap. CI đỏ → sửa trên branch. **Không** tự sang M2.
+- **Milestone:** **M2 – DB + content pipeline (N5)** (Long yêu cầu 2026-12-03, sau khi merge M1)
+- **Branch:** `m2-content-pipeline`
+- **Bước đang làm:** B1 – constants + zod schema nội dung + `validate-content` (`packages/shared/src/constants.ts`, `packages/shared/src/schemas/content/*`, `scripts/validate-content.ts`)
+- **Bước tiếp theo:** làm B1 theo Kế hoạch.
 
 ## Kế hoạch của bước/task hiện tại
 
-M1 theo `docs/roadmap.md`.
+M2 theo `docs/roadmap.md`. Mỗi bước xong → test → commit + push.
+Quyết định: danh sách JLPT = tanos qua `Bluskyo/JLPT_Vocabulary` (`data/{vocab,kanji}/parsedData/n<k>_*.csv`, ghim theo commit SHA). Nguồn từ điển = `scriptin/jmdict-simplified` bản `.json.zip` (jmdict-eng, kanjidic2-en, kradfile) + `Unihan.zip` (unicode.org). Giai đoạn M2 chỉ **build item** cho N5; `content/lists/` có đủ N5–N1 để gắn cấp cho từ điển (S8.3).
 
-- [x] B1 Gốc monorepo · [x] B2 `packages/shared` getStudyDay · [x] B3 `apps/api` · [x] B4 PIN · [x] B5 `apps/web` · [x] B6 build + start một port · [x] B7 CI + README + roadmap
-- [ ] B8 PR vào `main`, CI xanh (chờ Long – máy này không có `gh`)
+- [ ] B1 `constants.ts` (JlptLevel, Track, Register, Skill, ItemType, RuleType, CardType, ErrorType) + zod schema cho mọi loại YAML trong `content/_examples/` + `scripts/validate-content.ts` + test
+- [ ] B2 `packages/db`: Drizzle schema `content.db` (4.4) + `user.db` (4.5), drizzle-kit, migration đầu user.db, `content-sql/schema.sql`, `client.ts`, `db:generate`/`db:migrate`
+- [ ] B3 `scripts/download-sources.ts` + `content/sources.lock.json`; `scripts/import-jlpt-lists.ts` → `content/lists/n{1..5}-kanji.txt`, `n{1..5}-vocab.tsv`
+- [ ] B4 `scripts/build-content.ts` phần từ điển: `dict_entries`, `dict_forms`, FTS5 trigram, cấp JLPT N5–N1; hàm tra từ + test (1 ký tự, 2 ký tự, romaji)
+- [ ] B5 build item: kanji (KANJIDIC2 + KRADFILE + Hán Việt Unihan qua biến thể), vocab (form+reading → ent_seq), `requires` vocab → kanji; overrides + cổng `reviewed` (S8.2); YAML tự soạn (bỏ `_*`)
+- [ ] B6 Kiểm tra: đồ thị `requires`, `ids.snapshot.txt` (S6), `content/migrations/`; báo cáo thiếu Hán Việt / nghĩa Việt / từ không tra được; test build 2 lần ID không đổi
+- [ ] B7 `content/syllabus/n5.yaml` (sinh từ list, grammar trống, `complete: false`) + bảng `syllabus`
+- [ ] B8 `pnpm db:backup`; CI thêm `content:validate`; README + roadmap; mở PR
 
 ## Trạng thái code
 
-- **Commit cuối:** xem `git log -1` ("docs: update roadmap and handoff after M1 code"), đã push `m1-scaffold`.
+- **Commit cuối:** xem `git log -1`. `main` = merge PR #1 (M1).
 - **Remote:** `origin` = `https://github.com/dongoclong/LongJP.git`. Mỗi bước xong → commit + `git push`.
-- **Thay đổi chưa commit:** không có.
-- **Kiểm tra lần cuối (2026-12-03, Windows, Node 24.16):** `pnpm lint` ✓ · `pnpm typecheck` ✓ · `pnpm test` ✓ (shared 10, api 17, web 6) · `pnpm build` ✓ · `pnpm start` phục vụ web + API một port ✓ · `pnpm dev` (5173 → proxy 3000) ✓. Chưa thử trên macOS, chưa có kết quả CI.
+- **Thay đổi chưa commit:** roadmap (M1 ✅) + HANDOFF (kế hoạch M2) – commit ngay.
+- **Kiểm tra lần cuối:** M1 – CI xanh trên PR #1.
 
 ## Đang chờ Long
 
-1. Mở PR: https://github.com/dongoclong/LongJP/compare/main...m1-scaffold → xem tab Checks có xanh không.
+_(không có)_
 
 ## Ghi chú bàn giao (chưa có trong docs)
 
