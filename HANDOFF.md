@@ -8,8 +8,8 @@
 
 - **Milestone:** **M2 – DB + content pipeline (N5)** (Long yêu cầu 2026-12-03, sau khi merge M1)
 - **Branch:** `m2-content-pipeline`
-- **Bước đang làm:** B8 – `packages/db/src/backup.ts` + `pnpm db:backup`; CI thêm `content:validate`; README, roadmap, architecture §5
-- **Bước tiếp theo:** B8 xong → mở PR, dừng báo Long.
+- **Bước đang làm:** không – M2 code xong, mọi kiểm tra local xanh.
+- **Bước tiếp theo:** chờ Long mở PR `m2-content-pipeline` → `main`, xem CI, merge. **Không tự sang M3.**
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -23,7 +23,7 @@ Quyết định: danh sách JLPT = tanos qua `Bluskyo/JLPT_Vocabulary` (`data/{v
 - [x] B5 build item: kanji (KANJIDIC2 + KRADFILE + Hán Việt Unihan qua biến thể), vocab (form+reading → ent_seq), `requires` vocab → kanji; overrides + cổng `reviewed` (S8.2); YAML tự soạn (bỏ `_*`)
 - [x] B6 Kiểm tra: đồ thị `requires`, `ids.snapshot.txt` (S6), `content/migrations/`; báo cáo thiếu Hán Việt / nghĩa Việt / từ không tra được; test build 2 lần ID không đổi
 - [x] B7 `content/syllabus/n5.yaml` (sinh từ list, grammar trống, `complete: false`) + bảng `syllabus`
-- [ ] B8 `pnpm db:backup`; CI thêm `content:validate`; README + roadmap; mở PR
+- [x] B8 `pnpm db:backup`; CI thêm `content:validate`; README + roadmap; mở PR
 
 ## Trạng thái code
 
@@ -33,11 +33,12 @@ Quyết định: danh sách JLPT = tanos qua `Bluskyo/JLPT_Vocabulary` (`data/{v
 - `scripts/` giờ là package `@nihongo/scripts` trong workspace (có typecheck + vitest riêng); `@nihongo/shared/content` = zod schema YAML.
 - `packages/db`: migration user.db ở `packages/db/migrations/0000_user_db.sql` (**đã commit → không sửa**, đổi schema thì `pnpm db:generate` sinh file mới); `content-sql/schema.sql` sinh lại được. `better-sqlite3` được phép build trong `pnpm-workspace.yaml`.
 - `pnpm content:build` hiện ~1 phút (vacuum chiếm phần lớn), `content.db` ~145 MB. Tra tiếng Anh (FTS trên gloss) xếp hạng còn kém – để M6 (Mining).
-- **Kiểm tra lần cuối:** M1 – CI xanh trên PR #1.
+- **Kiểm tra lần cuối:** M2 local – lint, typecheck, 77 test, build, `content:validate`, `content:build` đều xanh (2026-12-03).
 
 ## Đang chờ Long
 
-_(không có)_
+- Mở PR: https://github.com/dongoclong/LongJP/compare/main...m2-content-pipeline (máy Windows này không có `gh`), chờ CI xanh rồi merge.
+- Các mục M2 trong `docs/roadmap.md` → "Đề xuất": 25 từ kana nhiều entry, 16 dòng list không vào syllabus, 11 kanji Hán Việt từ KANJIDIC2. Không chặn M3.
 
 ## Ghi chú bàn giao (chưa có trong docs)
 
@@ -53,6 +54,7 @@ _(không có)_
 
 ## Nhật ký phiên (mới nhất trên cùng, tối đa 10 dòng)
 
+- 2026-12-03 · M2 code xong trên `m2-content-pipeline` (B1–B8). Dừng ở: chờ Long mở PR + merge.
 - 2026-12-03 · Long yêu cầu dựng base: làm M1 trên `m1-scaffold`, mọi kiểm tra local xanh. Dừng ở: chờ Long mở PR để CI chạy.
 - 2026-12-03 · Repo GitHub là `dongoclong/LongJP` (không phải `nihongo-app`); đã push `main`. Máy Windows này chưa có `gh` CLI.
 - 2026-12-03 · Long đồng ý `git init` + xóa bản sao cũ ở thư mục cha (đã xóa 7 file .md + `nihongo-app-starter.zip`; nội dung trùng hoặc cũ hơn `docs/`).

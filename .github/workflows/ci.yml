@@ -35,4 +35,4 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build
-      # pnpm content:validate is added in M2 together with the content pipeline.
+      - run: pnpm content:validate

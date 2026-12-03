@@ -10,7 +10,7 @@
 |---|---|---|---|
 | M0 – Tài liệu nền | ✅ Xong (2026-12-03) | – | |
 | M1 – Scaffold monorepo + CI | ✅ Xong (2026-12-03) | M0 | PR #1, CI xanh |
-| M2 – DB + content pipeline (N5) | ⏳ Đang làm | M1 | Danh sách JLPT: tanos qua Bluskyo/JLPT_Vocabulary (mặc định business §14) |
+| M2 – DB + content pipeline (N5) | ✅ Code xong (2026-12-03), chờ Long review PR | M1 | Danh sách JLPT: tanos qua Bluskyo/JLPT_Vocabulary (mặc định business §14) |
 | M3 – SRS core + chấm bài (API) | ⬜ | M2 | |
 | M4 – UI cốt lõi | ⬜ | M3 | |
 | M5 – Nghe, thống kê, kiểm tra định kỳ (quiz + test kanji) | ⬜ | M4 | |
@@ -53,20 +53,22 @@ Test case chuẩn phải pass theo milestone:
 Ghi chú 2026-12-03: kiểm tra trên Windows – lint/typecheck/test xanh (33 test), `pnpm dev` và `pnpm build && pnpm start` chạy đúng, `HOST=0.0.0.0` thiếu PIN bị từ chối. CI xanh trên PR #1, Long đã merge. Chưa thử clone mới trên macOS. Node ghim 24, pnpm 12 (`packageManager`), esbuild được phép chạy build script (`allowBuilds` trong `pnpm-workspace.yaml`). `pnpm start` chạy API bằng `tsx` (không bước biên dịch riêng). Thêm `GET /api/auth/session` (architecture §6). PIN sai 5 lần → khóa 1 phút.
 **Không làm:** DB, Drizzle, content, bất kỳ màn hình nào ngoài trang health + PIN.
 
-## M2 – DB + content pipeline (N5)
-- [ ] **Chốt nguồn danh sách JLPT** với Long (mặc định tanos – business.md mục 13) → `content/lists/n5-kanji.txt`, `n5-vocab.tsv`
-- [ ] `packages/db`: schema Drizzle cho `content.db` và `user.db` (đủ bảng ở architecture.md 4.4–4.5), migration đầu tiên cho `user.db`
-- [ ] zod schema cho mọi loại YAML (gồm trường tùy chọn `contrastWith` của câu hỏi ngữ pháp, `accepted` của phrase); `scripts/validate-content.ts`; mọi file trong `content/_examples/` validate được
-- [ ] `scripts/download-sources.ts` + `content/sources.lock.json`
-- [ ] `scripts/build-content.ts`: KANJIDIC2 + JMdict + KRADFILE + Unihan (Hán Việt qua bảng biến thể – R5); áp `content/overrides/`; tra `form`+`reading` → `ent_seq`; bỏ qua thư mục `_*`; cổng `reviewed` theo specs.md S8.2; lưu cấp JLPT N5–N1 cho từ điển (S8.3)
-- [ ] `content/syllabus/n5.yaml` (checklist độ phủ – specs.md S9) + bảng `syllabus`
-- [ ] Bảng `dict_forms` + FTS5 trigram; test tra 1 ký tự, 2 ký tự, romaji (R4)
-- [ ] Kiểm tra đồ thị `requires` (không vòng, không trỏ ra ngoài); `content/ids.snapshot.txt` + build lỗi khi ID biến mất (specs.md S6); `content/migrations/` được đọc
-- [ ] Báo cáo build: số kanji thiếu Hán Việt, số từ thiếu nghĩa tiếng Việt
-- [ ] `pnpm db:backup`
+## M2 – DB + content pipeline (N5) ✅
+- [x] **Chốt nguồn danh sách JLPT** với Long (mặc định tanos – business.md mục 13) → `content/lists/n5-kanji.txt`, `n5-vocab.tsv`
+- [x] `packages/db`: schema Drizzle cho `content.db` và `user.db` (đủ bảng ở architecture.md 4.4–4.5), migration đầu tiên cho `user.db`
+- [x] zod schema cho mọi loại YAML (gồm trường tùy chọn `contrastWith` của câu hỏi ngữ pháp, `accepted` của phrase); `scripts/validate-content.ts`; mọi file trong `content/_examples/` validate được
+- [x] `scripts/download-sources.ts` + `content/sources.lock.json`
+- [x] `scripts/build-content.ts`: KANJIDIC2 + JMdict + KRADFILE + Unihan (Hán Việt qua bảng biến thể – R5); áp `content/overrides/`; tra `form`+`reading` → `ent_seq`; bỏ qua thư mục `_*`; cổng `reviewed` theo specs.md S8.2; lưu cấp JLPT N5–N1 cho từ điển (S8.3)
+- [x] `content/syllabus/n5.yaml` (checklist độ phủ – specs.md S9) + bảng `syllabus`
+- [x] Bảng `dict_forms` + FTS5 trigram; test tra 1 ký tự, 2 ký tự, romaji (R4)
+- [x] Kiểm tra đồ thị `requires` (không vòng, không trỏ ra ngoài); `content/ids.snapshot.txt` + build lỗi khi ID biến mất (specs.md S6); `content/migrations/` được đọc
+- [x] Báo cáo build: số kanji thiếu Hán Việt, số từ thiếu nghĩa tiếng Việt
+- [x] `pnpm db:backup`
 
 **Xong khi:** `pnpm content:build` sinh `content.db` có kanji + từ vựng N5 theo danh sách đã chốt; build 2 lần liên tiếp ID không đổi (có test); báo cáo thiếu dữ liệu in ra; `pnpm db:migrate` tạo `user.db` rỗng.
 **Không làm:** soạn rule/nghĩa tiếng Việt thật (chỉ pipeline + mẫu), FSRS, API học, UI, AI (script dịch nháp để M6).
+
+Ghi chú 2026-12-03: danh sách JLPT dùng mặc định tanos (bản CSV của Bluskyo/JLPT_Vocabulary, ghim commit) vì Long bảo "làm M2" mà chưa chọn nguồn khác. `content.db` N5: 741 item (79 kanji, 662 từ), ~145 MB vì chứa cả từ điển JMdict + FTS5; build ~1 phút. Hán Việt: 65 Unihan, 3 qua biến thể, 11 từ KANJIDIC2 `vietnam` (fallback cuối, có thể lẫn âm Nôm – nên duyệt), 0 thiếu. 662 từ chưa có nghĩa tiếng Việt (hiển thị tiếng Anh, S8.2). Dòng list không tra được: 5 không có trong JMdict, 11 là cặp form/reading chéo của nguồn (bỏ qua), 25 từ kana nhiều entry (chọn entry common `ent_seq` nhỏ nhất – xem `data/content-build-report.json`). `content/ids.snapshot.txt` (741 ID) và `content/syllabus/n5.yaml` (sinh từ list, ngữ pháp trống, `complete: false`) tạo lần đầu. Test build 2 lần ID không đổi chạy với nguồn thật nên chỉ chạy local (CI không tải nguồn, test tự bỏ qua). `pnpm db:backup` cần `BACKUP_DIR`.
 
 ## M3 – SRS core + chấm bài (API)
 - [ ] `packages/shared/answer-checker` theo specs.md S4 (hợp đồng hàm S4.7, `ErrorType` S4.6); pass toàn bộ `docs/test-cases/answer-checker.yaml`
@@ -154,11 +156,16 @@ Ghi chú 2026-12-03: kiểm tra trên Windows – lint/typecheck/test xanh (33 t
 
 ## Đề xuất (agent ghi vào đây thay vì tự làm)
 
-_(trống)_
+- (M2) **25 từ kana có nhiều entry JMdict** (ví dụ はし) đang được chọn tự động (entry common, `ent_seq` nhỏ nhất). Cần Long xem `data/content-build-report.json` → `listAmbiguous`, từ nào sai thì thêm override `form` + `reading` (có kanji) để chỉ đúng entry. Có thể cần thêm trường chọn entry khi form chỉ có kana.
+- (M2) **16 dòng list N5 không vào checklist** (ghi ở đầu `content/syllabus/n5.yaml`, ví dụ 伯父【おじさん】, ゆっくりと): lỗi ghép cột của nguồn. Long quyết từng từ: thêm tay vào syllabus/overrides hay bỏ.
+- (M2) **11 kanji lấy Hán Việt từ KANJIDIC2** (vd 雨, 何, 電 – Unihan 18 không có `kVietnamese`): nên duyệt qua `content/overrides/han-viet.yaml`.
+- (M6) Tra tiếng Anh trong từ điển (FTS trên gloss) xếp hạng còn kém – cải thiện khi làm Mining.
+- (M7) `content.db` ~145 MB chủ yếu do từ điển đầy đủ; nếu chậm/khó đóng gói release thì xem lại (chỉ giữ entry common, hoặc tách `dict.db`).
 
 ---
 
 ## Nhật ký thay đổi lớn
+- 2026-12-03: M2 code xong trên branch `m2-content-pipeline` (schema DB, validate YAML, tải nguồn, build `content.db` N5, từ điển + FTS5, syllabus N5, ID snapshot, `db:backup`).
 - 2026-12-03: M1 xong (PR #1 merge). Bắt đầu M2; Long bảo "làm M2" → dùng mặc định danh sách JLPT tanos (bản CSV/JSON của Bluskyo/JLPT_Vocabulary).
 - 2026-12-03: M1 code xong trên branch `m1-scaffold` (monorepo pnpm, `@nihongo/shared` getStudyDay, API Hono + PIN, web Vite/React/Tailwind/shadcn, CI).
 - 2026-12-03: Đồng bộ tài liệu sau khi đọc soát. Long chốt: giới hạn học mới theo **thẻ**/ngày; từ có nghĩa tiếng Việt chưa duyệt vẫn học được (dùng tiếng Anh); test sai → chỉ thẻ tương ứng dạng câu. specs thêm S1.4, S3.6, S4.7, S5.1–S5.3, S8.2–S8.3, S10.1, S13–S15; skill FE/BE, architecture, business, brse-competency sửa cho khớp. Thêm quy trình bàn giao giữa account (`HANDOFF.md`, CLAUDE.md, hook SessionStart).

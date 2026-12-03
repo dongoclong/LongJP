@@ -6,7 +6,7 @@ Chạy local trên macOS (Windows cũng chạy được), CI trên GitHub Action
 
 ## Trạng thái
 
-Đang làm **M1 – scaffold monorepo + CI** (khung code: web + API + CI, chưa có tính năng học). Chi tiết: [`docs/roadmap.md`](docs/roadmap.md).
+Xong **M2 – DB + content pipeline (N5)**: sinh được `content.db` (kanji + từ vựng N5, từ điển JMdict) và `user.db` rỗng; chưa có tính năng học. Chi tiết: [`docs/roadmap.md`](docs/roadmap.md).
 
 ## Tài liệu
 
@@ -61,7 +61,19 @@ pnpm build && pnpm start   # một tiến trình ở http://localhost:3000 (web 
 
 **Windows:** `winget install Git.Git OpenJS.NodeJS.LTS GitHub.cli` (hoặc nvm-windows: `nvm install 24`), `corepack enable`; các lệnh `pnpm` giữ nguyên.
 
-Các lệnh `content:*`, `db:*` có từ M2. Lệnh đầy đủ ở `CLAUDE.md`.
+## Dữ liệu (từ M2)
+
+```bash
+pnpm content:download   # tải JMdict, KANJIDIC2, KRADFILE, Unihan về .cache/sources (~21 MB, kiểm sha256 theo content/sources.lock.json)
+pnpm content:validate   # kiểm tra YAML trong content/
+pnpm content:build      # sinh data/content.db (~1 phút, ~145 MB) + data/content-build-report.json
+pnpm db:migrate         # tạo/cập nhật data/user.db
+pnpm db:backup          # sao lưu user.db vào BACKUP_DIR (đặt trong .env, ví dụ thư mục iCloud Drive)
+```
+
+Build in báo cáo: kanji thiếu Hán Việt, từ chưa có nghĩa tiếng Việt, dòng danh sách không tra được trong JMdict. ID item mới so với `content/ids.snapshot.txt`: ID biến mất → build lỗi (specs.md S6).
+
+Lệnh đầy đủ ở `CLAUDE.md`.
 
 ## Nguồn dữ liệu
 
