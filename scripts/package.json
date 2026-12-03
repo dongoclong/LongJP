@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run --passWithNoTests",
     "import-lists": "tsx import-jlpt-lists.ts",
+    "generate-syllabus": "tsx generate-syllabus.ts",
     "build-content": "tsx build-content.ts"
   },
   "dependencies": {

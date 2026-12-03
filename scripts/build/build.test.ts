@@ -1,7 +1,9 @@
 import { cpSync, existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import { syllabusSchema } from '@nihongo/shared/content';
 import { describe, expect, it } from 'vitest';
+import { parse as parseYaml } from 'yaml';
 import { contentDir, sourcesDir } from '../lib/paths';
 import { assembleContent, type LoadedSources } from './assemble';
 import { loadAuthoredContent } from './authored';
@@ -10,6 +12,7 @@ import { resolveHanViet } from './kanji';
 import { loadJlptLists } from './lists';
 import { BuildState } from './model';
 import { type JmdictWord, loadJmdict, loadKanjidic, loadKradfile, loadUnihan } from './sources';
+import { formatSyllabusYaml, syllabusFromLists } from './syllabus';
 import { WordIndex } from './word-index';
 
 // Japanese values below come from content/_examples (reviewed by Long); entry numbers are synthetic.
@@ -78,6 +81,53 @@ describe('resolveHanViet priority', () => {
 
   it('reports missing when no source has it', () => {
     expect(resolveHanViet('晴', { unihan })).toEqual({ values: [], source: null });
+  });
+});
+
+describe('syllabus generated from the lists (specs.md S9)', () => {
+  const row = (form: string, reading: string, entSeq: number | null) => ({
+    form,
+    reading,
+    note: '',
+    level: 'N5' as const,
+    resolution: {
+      entSeq,
+      status: entSeq === null ? ('not-found' as const) : ('unique' as const),
+      candidates: entSeq === null ? [] : [entSeq],
+    },
+  });
+  const lists = {
+    kanjiByLevel: new Map([['N5' as const, ['学', '生']]]),
+    vocabByLevel: new Map([
+      [
+        'N5' as const,
+        [
+          row('学校', 'がっこう', 1),
+          row('学校', 'ガッコウ', 1),
+          row('先生', 'がっこう', null),
+          row('先生', 'せんせい', 2),
+        ],
+      ],
+    ]),
+    levelBySeq: new Map(),
+    levelByKanji: new Map(),
+  };
+  const generated = syllabusFromLists('N5', lists, 'test');
+
+  it('keeps one row per dictionary entry and leaves out rows with no entry', () => {
+    expect(generated.content.kanji).toEqual(['k:学', 'k:生']);
+    expect(generated.content.vocab).toEqual([
+      { form: '学校', reading: 'がっこう' },
+      { form: '先生', reading: 'せんせい' },
+    ]);
+    expect(generated.excluded).toEqual(['先生【がっこう】']);
+    expect(generated.content).toMatchObject({ complete: false, grammar: [] });
+  });
+
+  it('writes YAML that passes the content schema', () => {
+    const yaml = formatSyllabusYaml(generated, ['header']);
+    expect(syllabusSchema.parse(parseYaml(yaml))).toEqual(generated.content);
+    expect(yaml).toContain('#   先生【がっこう】');
   });
 });
 

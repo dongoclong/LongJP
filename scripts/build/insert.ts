@@ -22,7 +22,7 @@ function insertRows(
   if (!first) return;
   const columns = Object.keys(first);
   const stmt = sqlite.prepare(
-    `insert into ${table} (${columns.map(snake).join(', ')}) values (${columns.map(() => '?').join(', ')})`,
+    `insert into "${table}" (${columns.map((c) => `"${snake(c)}"`).join(', ')}) values (${columns.map(() => '?').join(', ')})`,
   );
   for (const row of rows) stmt.run(...columns.map((c) => toSql(row[c])));
 }

@@ -8,8 +8,8 @@
 
 - **Milestone:** **M2 – DB + content pipeline (N5)** (Long yêu cầu 2026-12-03, sau khi merge M1)
 - **Branch:** `m2-content-pipeline`
-- **Bước đang làm:** B7 – `scripts/generate-syllabus.ts` → `content/syllabus/n5.yaml`; build vào bảng `syllabus`/`syllabus_levels` (`scripts/build/syllabus.ts`)
-- **Bước tiếp theo:** B7 rồi B8.
+- **Bước đang làm:** B8 – `packages/db/src/backup.ts` + `pnpm db:backup`; CI thêm `content:validate`; README, roadmap, architecture §5
+- **Bước tiếp theo:** B8 xong → mở PR, dừng báo Long.
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -22,7 +22,7 @@ Quyết định: danh sách JLPT = tanos qua `Bluskyo/JLPT_Vocabulary` (`data/{v
 - [x] B4 `scripts/build-content.ts` phần từ điển: `dict_entries`, `dict_forms`, FTS5 trigram, cấp JLPT N5–N1; hàm tra từ + test (1 ký tự, 2 ký tự, romaji)
 - [x] B5 build item: kanji (KANJIDIC2 + KRADFILE + Hán Việt Unihan qua biến thể), vocab (form+reading → ent_seq), `requires` vocab → kanji; overrides + cổng `reviewed` (S8.2); YAML tự soạn (bỏ `_*`)
 - [x] B6 Kiểm tra: đồ thị `requires`, `ids.snapshot.txt` (S6), `content/migrations/`; báo cáo thiếu Hán Việt / nghĩa Việt / từ không tra được; test build 2 lần ID không đổi
-- [ ] B7 `content/syllabus/n5.yaml` (sinh từ list, grammar trống, `complete: false`) + bảng `syllabus`
+- [x] B7 `content/syllabus/n5.yaml` (sinh từ list, grammar trống, `complete: false`) + bảng `syllabus`
 - [ ] B8 `pnpm db:backup`; CI thêm `content:validate`; README + roadmap; mở PR
 
 ## Trạng thái code
@@ -42,6 +42,7 @@ _(không có)_
 ## Ghi chú bàn giao (chưa có trong docs)
 
 - `.gitignore` có `build/` → đã thêm `!scripts/build/` (code build nội dung nằm ở đó; trước đó Biome cũng bỏ qua thư mục này).
+- `content/syllabus/n5.yaml` sinh lần đầu bằng `pnpm --filter @nihongo/scripts run generate-syllabus N5` (79 kanji, 662 từ = một dòng mỗi mục JMdict; 16 dòng list không tra được ghi trong comment đầu file). Từ nay sửa tay; generator không ghi đè nếu thiếu `--force`.
 - `content/ids.snapshot.txt` tạo lần đầu ở M2 (741 ID N5) bằng `--accept-ids` – mốc gốc; từ nay chỉ cập nhật khi Long đồng ý.
 - Thư mục gốc dự án là `nihongo-app-starter/nihongo-app/`. Mở Claude Code **tại thư mục này** để `CLAUDE.md`, skill và hook SessionStart được nạp.
 - Máy hiện tại đang dùng là Windows (`D:\LongDN\...`); CLAUDE.md ghi máy chính là macOS – lệnh/script phải chạy được cả hai.
