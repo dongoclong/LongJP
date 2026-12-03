@@ -14,6 +14,18 @@ export const vi = {
     title: 'Không tìm thấy trang',
     back: 'Về trang Hôm nay',
   },
+  grade: {
+    correct: 'Đúng',
+    near: 'Gần đúng',
+    wrong: 'Sai',
+  },
+  register: {
+    'formal-written': 'Văn viết',
+    'business-spoken': 'Văn nói công việc',
+    'business-chat': 'Chat công việc',
+    casual: 'Đời thường',
+    neutral: 'Trung tính',
+  },
   settings: {
     title: 'Cài đặt',
     theme: {

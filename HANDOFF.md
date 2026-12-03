@@ -8,8 +8,8 @@
 
 - **Milestone:** **M4 – UI cốt lõi** (Long yêu cầu 2026-12-03, sau khi merge M3 – PR #3)
 - **Branch:** `m4-core-ui`
-- **Bước đang làm:** D3 – component chung (`apps/web/src/components/common/*`, `lib/tts.ts`, cấu hình vitest jsdom)
-- **Bước tiếp theo:** D3 theo Kế hoạch.
+- **Bước đang làm:** D4 – phiên Review (`apps/web/src/features/review/*`: store Zustand, api, hooks, ReviewPage)
+- **Bước tiếp theo:** D4 theo Kế hoạch.
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -17,7 +17,7 @@ M4 theo `docs/roadmap.md` + `docs/design.md`. Mỗi bước xong → test → co
 
 - [x] D1 Thư viện + `styles/tokens.css` (design §10) + font tự host + router + khung app (nav trái desktop / dưới mobile) + dark mode
 - [x] D2 API bổ sung cho UI: `GET/PUT /api/settings` (thẻ mới/ngày, ngưỡng mở khóa), `POST /lessons/complete` trả câu hỏi quiz, item detail kèm tiến độ + lịch sử ôn, rule detail kèm item thuộc rule
-- [ ] D3 Component chung: `Kbd`, `GradeMark` ○△×, `JapaneseText`/`Furigana`, `RegisterTag`, `JlptBadge`, `StudyCard`, `AnswerInput` (kana/ime/vi + choice, IME composition), `useHotkeys`, `lib/tts.ts`; test
+- [x] D3 Component chung: `Kbd`, `GradeMark` ○△×, `JapaneseText`/`Furigana`, `RegisterTag`, `JlptBadge`, `StudyCard`, `AnswerInput` (kana/ime/vi + choice, IME composition), `useHotkeys`, `lib/tts.ts`; test
 - [ ] D4 Phiên Review: store Zustand, chấm sơ bộ FE + server xác nhận, near/other/Z/E, 2 pha phím tắt, tải trước; test
 - [ ] D5 Màn Lesson (+ quiz), Dashboard, Item detail, Rule detail, Settings
 - [ ] D6 Playwright e2e (○ / △ / × / "âm khác" / Z) với content.db fixture + job CI
