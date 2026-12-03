@@ -3,8 +3,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { serve } from '@hono/node-server';
 import { serveStatic } from '@hono/node-server/serve-static';
+import { contentDbPath } from '@nihongo/db';
 import { createApp } from './app';
 import { ConfigError, loadConfig } from './config';
+import { openServiceContext, type ServiceContext } from './context';
+import { onServerStart } from './services/startup';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const envFile = path.join(repoRoot, '.env');
@@ -21,7 +24,22 @@ try {
   throw err;
 }
 
-const app = createApp(config);
+// Learning API needs data/content.db (pnpm content:build); without it only health/auth work.
+let services: ServiceContext | undefined;
+if (existsSync(contentDbPath({ DATA_DIR: config.DATA_DIR }))) {
+  services = openServiceContext(config);
+  const start = onServerStart(services);
+  console.log(
+    `Content ready: ${services.index.items.size} items; unlocked ${start.unlocked.length}, ` +
+      `learned ${start.learned.length}, suspended ${start.suspended.length} card(s)`,
+  );
+} else {
+  console.warn(
+    'data/content.db not found – run "pnpm content:build" to enable lessons and reviews.',
+  );
+}
+
+const app = createApp(config, { services });
 
 // `pnpm start` (production): the API also serves the built web app on the same port.
 if (process.argv.includes('--serve-web')) {

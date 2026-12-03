@@ -142,6 +142,7 @@ export interface CompletedLesson {
  * with mode "lesson") and the items move to `learning` (S1.4). Items already learned are skipped.
  */
 export function completeLesson(ctx: ServiceContext, itemIds: string[]): CompletedLesson {
+  syncItemProgress(ctx);
   const status = progressMap(ctx);
   const todo = [...new Set(itemIds)].filter(
     (id) => status.get(id) !== 'learning' && status.get(id) !== 'learned',

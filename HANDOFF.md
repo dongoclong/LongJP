@@ -8,8 +8,8 @@
 
 - **Milestone:** **M3 – SRS core + chấm bài (API)** (Long yêu cầu 2026-12-03, sau khi merge M2 – PR #2)
 - **Branch:** `m3-srs-core`
-- **Bước đang làm:** C5 – zod schema API (`packages/shared/src/schemas/learning.ts`), routes (`apps/api/src/routes/{lessons,reviews,items,dashboard,stats}.ts`), `services/{dashboard,stats}.ts`, nối vào `app.ts`/`index.ts` (startup: sync progress + suspend), test tích hợp
-- **Bước tiếp theo:** C5 theo Kế hoạch.
+- **Bước đang làm:** C6 – README, roadmap, architecture §6 (API M3), mở PR
+- **Bước tiếp theo:** C6 xong → dừng báo Long, không sang M4.
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -19,7 +19,7 @@ M3 theo `docs/roadmap.md`. Mỗi bước xong → test → commit + push. Không
 - [x] C2 `apps/api/src/services/srs.ts` (ts-fsrs, chỗ duy nhất import) + `services/unlock.ts` (S1–S2); golden `unlock.yaml`
 - [x] C3 Sinh card S5 (core, mở dần thẻ phụ) + hàng đợi/chia lô Lesson S5.2 + quota thẻ mới/ngày học S5.1 + `services/lessons.ts`
 - [x] C4 `services/reviews.ts`: thẻ đến hạn (tách thẻ anh em), dựng câu hỏi (accepted/otherValid; trắc nghiệm tiếng Anh khi thiếu nghĩa Việt – S5.3), trả lời (near → nhập lại, other), `review_logs` đủ trường + ảnh chụp card, override "Tôi đúng", chạy mở khóa; card trỏ item `deprecated`/mất → `suspended` (lúc khởi động)
-- [ ] C5 Route + zod schema trong `packages/shared/schemas`: lessons, reviews (+override), items/rules detail, dashboard, stats/coverage (S9); test tích hợp lesson → review → `review_logs`
+- [x] C5 Route + zod schema trong `packages/shared/schemas`: lessons, reviews (+override), items/rules detail, dashboard, stats/coverage (S9); test tích hợp lesson → review → `review_logs`
 - [ ] C6 README, roadmap, architecture nếu đổi; mở PR
 
 ## Trạng thái code
@@ -45,6 +45,8 @@ M3 theo `docs/roadmap.md`. Mỗi bước xong → test → commit + push. Không
 - API M3: `apps/api/src/context.ts` (`ServiceContext`: content.db readonly + user.db + clock + studyDay), `services/content-index.ts` (cache item/requires/rule của content.db). Test dùng `src/test-support/fixture.ts` (content.db/user.db in-memory, dữ liệu từ `content/_examples`, nghĩa tiếng Anh là placeholder `en:…`). ts-fsrs 6: dùng API `fsrs().next()` (đã deprecated nhưng chạy tốt) – chỉ trong `services/srs.ts`.
 - Quota thẻ mới: giới hạn/ngày nhỏ hơn một lô → lô **đầu tiên** của ngày học bị cắt cho vừa (giữ ≥ 1 item); giới hạn 0 = không học mới. Item không có cấp JLPT xếp cuối hàng đợi (sort_key `9-…`), chưa có khái niệm "cấp hiện tại của Long".
 - Trả lời review không lưu trạng thái giữa 2 lần nhập: lần nhập lại sau `near` gửi kèm `firstAttempt`, server chấm lại để xác nhận. Một lần chấm = 1 dòng `review_logs` (near rồi đúng → `result: near`, rating Hard). "Tôi đúng" đặt `overridden = true` trên log (cột duy nhất được sửa) và xếp lịch lại từ `card_before` bằng Good. Câu hỏi grammar xoay vòng theo `reps`. Card type chưa có nội dung (phrase, culture, radical) bị bỏ qua khỏi hàng ôn.
+- Không có `data/content.db` → API vẫn chạy (health/auth), các route học trả 503 `CONTENT_DB_MISSING`. Khởi động có content: suspend card mồ côi + sync `item_progress` + mở thẻ phụ (`services/startup.ts`).
+- Thử bằng curl trên Windows: body có kanji phải gửi từ file (`--data-binary @file.json`), `-d '…'` làm hỏng UTF-8; card ID trong URL phải `encodeURIComponent`.
 - Thư mục gốc dự án là `nihongo-app-starter/nihongo-app/`. Mở Claude Code **tại thư mục này** để `CLAUDE.md`, skill và hook SessionStart được nạp.
 - Máy hiện tại đang dùng là Windows (`D:\LongDN\...`); CLAUDE.md ghi máy chính là macOS – lệnh/script phải chạy được cả hai.
 - Line ending: `.gitattributes` ép LF cho mọi file text (máy chính macOS; máy Windows này bật `core.autocrlf`).
