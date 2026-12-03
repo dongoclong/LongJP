@@ -8,8 +8,8 @@
 
 - **Milestone:** **M2 – DB + content pipeline (N5)** (Long yêu cầu 2026-12-03, sau khi merge M1)
 - **Branch:** `m2-content-pipeline`
-- **Bước đang làm:** B3 – `scripts/import-jlpt-lists.ts` → `content/lists/`
-- **Bước tiếp theo:** làm B3 rồi B4 theo Kế hoạch.
+- **Bước đang làm:** B4 – `scripts/build-content.ts` phần từ điển (`dict_entries`, `dict_forms`, `dict_fts`, cấp JLPT) + tra từ
+- **Bước tiếp theo:** làm B4 theo Kế hoạch.
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -18,7 +18,7 @@ Quyết định: danh sách JLPT = tanos qua `Bluskyo/JLPT_Vocabulary` (`data/{v
 
 - [x] B1 `constants.ts` (JlptLevel, Track, Register, Skill, ItemType, RuleType, CardType, ErrorType) + zod schema cho mọi loại YAML trong `content/_examples/` + `scripts/validate-content.ts` + test
 - [x] B2 `packages/db`: Drizzle schema `content.db` (4.4) + `user.db` (4.5), drizzle-kit, migration đầu user.db, `content-sql/schema.sql`, `client.ts`, `db:generate`/`db:migrate`
-- [ ] B3 ~~`scripts/download-sources.ts` + `content/sources.lock.json`~~ (đã xong sớm, sha256 đã ghi); `scripts/import-jlpt-lists.ts` → `content/lists/n{1..5}-kanji.txt`, `n{1..5}-vocab.tsv`
+- [x] B3 ~~`scripts/download-sources.ts` + `content/sources.lock.json`~~ (đã xong sớm, sha256 đã ghi); `scripts/import-jlpt-lists.ts` → `content/lists/n{1..5}-kanji.txt`, `n{1..5}-vocab.tsv`
 - [ ] B4 `scripts/build-content.ts` phần từ điển: `dict_entries`, `dict_forms`, FTS5 trigram, cấp JLPT N5–N1; hàm tra từ + test (1 ký tự, 2 ký tự, romaji)
 - [ ] B5 build item: kanji (KANJIDIC2 + KRADFILE + Hán Việt Unihan qua biến thể), vocab (form+reading → ent_seq), `requires` vocab → kanji; overrides + cổng `reviewed` (S8.2); YAML tự soạn (bỏ `_*`)
 - [ ] B6 Kiểm tra: đồ thị `requires`, `ids.snapshot.txt` (S6), `content/migrations/`; báo cáo thiếu Hán Việt / nghĩa Việt / từ không tra được; test build 2 lần ID không đổi

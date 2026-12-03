@@ -7,7 +7,8 @@
     "download": "tsx download-sources.ts",
     "validate": "tsx validate-content.ts",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run --passWithNoTests"
+    "test": "vitest run --passWithNoTests",
+    "import-lists": "tsx import-jlpt-lists.ts"
   },
   "dependencies": {
     "@nihongo/shared": "workspace:*",
