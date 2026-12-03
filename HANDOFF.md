@@ -6,14 +6,22 @@
 
 ## Đang làm
 
-- **Milestone:** M0 xong · tiếp theo **M1 – Scaffold monorepo + CI** (chưa bắt đầu)
-- **Branch:** `main`
-- **Bước đang làm:** – (không có bước dở dang)
-- **Bước tiếp theo (làm được ngay):** tạo branch `m1-scaffold`, làm mục đầu tiên của M1 trong roadmap.
+- **Milestone:** **M1 – Scaffold monorepo + CI** (đang làm, Long yêu cầu 2026-12-03)
+- **Branch:** `m1-scaffold`
+- **Bước đang làm:** B1 – gốc monorepo (`package.json`, `pnpm-workspace.yaml`, `.nvmrc`, `biome.json`, `tsconfig.base.json`, `.editorconfig`)
+- **Bước tiếp theo (làm được ngay):** làm B1 theo Kế hoạch bên dưới.
 
 ## Kế hoạch của bước/task hiện tại
 
-_(chưa có – khi bắt đầu một task, chia thành các bước nhỏ ở đây, mỗi bước ≤ ~20 phút / một nhóm file, đánh dấu `[x]` khi xong)_
+M1 theo `docs/roadmap.md`. Mỗi bước xong → commit + push `m1-scaffold`.
+
+- [ ] B1 Gốc monorepo: `package.json` (scripts, `engines`, `packageManager`), `pnpm-workspace.yaml`, `.nvmrc`, `biome.json`, `tsconfig.base.json`, `.editorconfig`
+- [ ] B2 `packages/shared`: `getStudyDay()` + test đọc `docs/test-cases/study-day.yaml` (6 case)
+- [ ] B3 `apps/api`: Hono, `config.ts` (zod, chặn `HOST=0.0.0.0` thiếu `ACCESS_PIN`), `errors.ts`, `GET /api/health`, test qua `app.request()`
+- [ ] B4 PIN: middleware + `POST /api/auth/pin` (cookie httpOnly), test
+- [ ] B5 `apps/web`: Vite + React + Tailwind + shadcn/ui, trang health "API OK", màn PIN tối giản, `i18n/vi.ts`
+- [ ] B6 `pnpm build && pnpm start` một port (API serve `apps/web/dist`)
+- [ ] B7 `.github/workflows/ci.yml`, README "Chạy lần đầu", roadmap tick, mở PR
 
 ## Trạng thái code
 
@@ -31,7 +39,7 @@ _(không có)_
 - Thư mục gốc dự án là `nihongo-app-starter/nihongo-app/`. Mở Claude Code **tại thư mục này** để `CLAUDE.md`, skill và hook SessionStart được nạp.
 - Máy hiện tại đang dùng là Windows (`D:\LongDN\...`); CLAUDE.md ghi máy chính là macOS – lệnh/script phải chạy được cả hai.
 - Line ending: `.gitattributes` ép LF cho mọi file text (máy chính macOS; máy Windows này bật `core.autocrlf`).
-- Máy Windows này đang dùng **Node v8.9.4** (qua nvm4w) – quá cũ cho M1 (cần Node LTS hiện hành, `.nvmrc`). Trước M1 trên máy này: `nvm install lts` rồi `nvm use lts`. Hook `.claude/hooks/session-start.cjs` cố ý viết CommonJS kiểu cũ để vẫn chạy được trên Node 8.
+- Máy Windows này: nvm mặc định đang chọn **Node v8.9.4** (có thể Long dùng cho việc khác – agent **không** `nvm use` đổi toàn máy). Node 24.16.0 đã cài sẵn ở `C:\Users\dongoclong\AppData\Local\nvm\v24.16.0`; agent dùng bằng cách thêm vào PATH trong từng lệnh Git Bash: `export PATH="/c/Users/dongoclong/AppData/Local/nvm/v24.16.0:$PATH"`. pnpm chạy qua `corepack pnpm`. `npm view` trên máy này rất chậm. Hook `.claude/hooks/session-start.cjs` cố ý viết CommonJS kiểu cũ để vẫn chạy được trên Node 8.
 
 ## Nhật ký phiên (mới nhất trên cùng, tối đa 10 dòng)
 
