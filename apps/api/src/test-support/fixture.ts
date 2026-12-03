@@ -1,0 +1,187 @@
+/**
+ * In-memory content.db + user.db for service and route tests.
+ * Japanese values come from content/_examples (reviewed by Long) and docs/test-cases; ent_seq
+ * numbers are synthetic, and English glosses are placeholders ("en:…") because the examples
+ * have none – never real dictionary data written by hand (CLAUDE.md).
+ */
+import { readFileSync } from 'node:fs';
+import { contentSchema, contentSchemaSqlFile, migrateUserDb, openUserDb } from '@nihongo/db';
+import Database from 'better-sqlite3';
+import { drizzle } from 'drizzle-orm/better-sqlite3';
+import { createServiceContext, type ServiceContext } from '../context';
+
+type Row = Record<string, unknown>;
+export interface ContentFixture {
+  items?: Row[];
+  kanji?: Row[];
+  vocab?: Row[];
+  grammar?: Row[];
+  grammarQuestions?: Row[];
+  rules?: Row[];
+  itemLinks?: Row[];
+  ruleItems?: Row[];
+  syllabus?: Row[];
+  syllabusLevels?: Row[];
+  dictForms?: Row[];
+  dictEntries?: Row[];
+}
+
+const TABLES: Record<keyof ContentFixture, string> = {
+  items: 'items',
+  kanji: 'kanji',
+  vocab: 'vocab',
+  grammar: 'grammar',
+  grammarQuestions: 'grammar_questions',
+  rules: 'rules',
+  itemLinks: 'item_links',
+  ruleItems: 'rule_items',
+  syllabus: 'syllabus',
+  syllabusLevels: 'syllabus_levels',
+  dictForms: 'dict_forms',
+  dictEntries: 'dict_entries',
+};
+
+const snake = (s: string) => s.replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`);
+const toSql = (v: unknown) =>
+  v === undefined || v === null
+    ? null
+    : typeof v === 'boolean'
+      ? Number(v)
+      : typeof v === 'object'
+        ? JSON.stringify(v)
+        : v;
+
+export function item(id: string, type: string, sortKey: string, extra: Row = {}): Row {
+  return {
+    id,
+    type,
+    jlptLevel: 'N5',
+    tracks: ['jlpt'],
+    register: 'neutral',
+    skills: ['reading'],
+    tags: [],
+    sortKey,
+    reviewed: true,
+    deprecated: false,
+    source: 'import',
+    ...extra,
+  };
+}
+
+export function kanjiRow(char: string, on: string[], kun: string[], extra: Row = {}): Row {
+  return {
+    itemId: `k:${char}`,
+    char,
+    onReadings: on,
+    kunReadings: kun,
+    hanViet: [],
+    meaningsEn: [`en:${char}`],
+    components: [],
+    ...extra,
+  };
+}
+
+export function vocabRow(itemId: string, form: string, reading: string, extra: Row = {}): Row {
+  return {
+    itemId,
+    entSeq: Number(itemId.slice(2)),
+    form,
+    reading,
+    forms: [form],
+    readings: [reading],
+    meaningsEn: [`en:${form}`],
+    pos: [],
+    ...extra,
+  };
+}
+
+/** Example N5 content: kanji 晴, 学; words 晴れ, 学校 (require their kanji), 会議 (no Vietnamese). */
+export const EXAMPLE_CONTENT: ContentFixture = {
+  items: [
+    item('k:晴', 'kanji', '1-1-0001'),
+    item('k:学', 'kanji', '1-1-0002'),
+    item('v:9000001', 'vocab', '1-2-0001'),
+    item('v:9000002', 'vocab', '1-2-0002'),
+    item('v:9000003', 'vocab', '1-2-0003'),
+  ],
+  kanji: [
+    kanjiRow('晴', ['セイ'], ['は.れる', 'は.れ'], {
+      hanViet: ['tình'],
+      meaningsVi: ['trời nắng', 'quang đãng', 'trong'],
+      taughtOn: ['セイ'],
+      taughtKun: ['は.れる', 'は.れ'],
+    }),
+    kanjiRow('学', ['ガク'], ['まな.ぶ'], {
+      hanViet: ['học'],
+      meaningsVi: ['học', 'học vấn'],
+      taughtOn: ['ガク'],
+      taughtKun: ['まな.ぶ'],
+    }),
+  ],
+  vocab: [
+    vocabRow('v:9000001', '晴れ', 'はれ', {
+      meaningsVi: ['trời nắng', 'nắng'],
+      synonymsVi: ['trời quang'],
+    }),
+    vocabRow('v:9000002', '学校', 'がっこう', { meaningsVi: ['trường học', 'trường'] }),
+    vocabRow('v:9000003', '会議', 'かいぎ'),
+  ],
+  itemLinks: [
+    { fromId: 'v:9000001', toId: 'k:晴', kind: 'requires' },
+    { fromId: 'v:9000002', toId: 'k:学', kind: 'requires' },
+  ],
+  syllabusLevels: [{ jlptLevel: 'N5', complete: false, source: 'test' }],
+  syllabus: [
+    { jlptLevel: 'N5', kind: 'kanji', itemId: 'k:晴', entry: 'k:晴', order: 0 },
+    { jlptLevel: 'N5', kind: 'kanji', itemId: 'k:学', entry: 'k:学', order: 1 },
+    { jlptLevel: 'N5', kind: 'vocab', itemId: 'v:9000001', entry: '晴れ|はれ', order: 0 },
+    { jlptLevel: 'N5', kind: 'vocab', itemId: 'v:9000002', entry: '学校|がっこう', order: 1 },
+    { jlptLevel: 'N5', kind: 'vocab', itemId: null, entry: '会議|かいぎ', order: 2 },
+  ],
+};
+
+export function createContentDb(fixture: ContentFixture) {
+  const sqlite = new Database(':memory:');
+  sqlite.exec(readFileSync(contentSchemaSqlFile, 'utf8'));
+  for (const [key, rows] of Object.entries(fixture) as [keyof ContentFixture, Row[]][]) {
+    for (const row of rows) {
+      const cols = Object.keys(row);
+      sqlite
+        .prepare(
+          `insert into "${TABLES[key]}" (${cols.map((c) => `"${snake(c)}"`).join(', ')}) values (${cols.map(() => '?').join(', ')})`,
+        )
+        .run(...cols.map((c) => toSql(row[c])));
+    }
+  }
+  return { sqlite, db: drizzle({ client: sqlite, schema: contentSchema }) };
+}
+
+/** A controllable clock: tests move time forward with `advance`. */
+export class TestClock {
+  current: Date;
+  constructor(start = '2026-12-01T03:00:00.000Z') {
+    this.current = new Date(start);
+  }
+  now = () => new Date(this.current);
+  advance(ms: number) {
+    this.current = new Date(this.current.getTime() + ms);
+  }
+  set(iso: string) {
+    this.current = new Date(iso);
+  }
+}
+
+export function createTestContext(
+  fixture: ContentFixture = EXAMPLE_CONTENT,
+  clock = new TestClock(),
+): ServiceContext & { clock: TestClock } {
+  const content = createContentDb(fixture);
+  const user = openUserDb(':memory:');
+  migrateUserDb(user.db);
+  const ctx = createServiceContext(
+    { content, user },
+    { TZ_STUDY: 'Asia/Ho_Chi_Minh', DAY_START_HOUR: 4 },
+    clock.now,
+  );
+  return Object.assign(ctx, { clock });
+}
