@@ -2,7 +2,7 @@
  * The only module that imports ts-fsrs (backend-dev skill). Cards are stored as plain rows
  * (ISO strings, numeric state) and converted here.
  */
-import type { RatingName } from '@nihongo/shared';
+import { RATINGS, type RatingName } from '@nihongo/shared';
 import { type Card, createEmptyCard, fsrs, Rating, State } from 'ts-fsrs';
 
 export const CARD_STATE = State;
@@ -65,3 +65,8 @@ export function schedule(state: SrsState, rating: RatingName, now: Date): SrsSta
 }
 
 export const ratingValue = (rating: RatingName): number => Rating[rating];
+
+/** Stored rating → name; null for anything else (e.g. no rating). */
+export function ratingFromValue(value: number | null): RatingName | null {
+  return RATINGS.find((r) => Rating[r] === value) ?? null;
+}

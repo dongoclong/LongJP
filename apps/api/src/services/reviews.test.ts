@@ -58,6 +58,11 @@ describe('due queue', () => {
     expect(separateSiblings(list).map((x) => x.i)).toEqual([0, 2, 1, 3]);
   });
 
+  it('separateSiblings takes an item first when it holds more than half of the cards', () => {
+    const list = ['r', 'k', 'k'].map((itemId, i) => ({ itemId, i }));
+    expect(separateSiblings(list).map((x) => x.itemId)).toEqual(['k', 'r', 'k']);
+  });
+
   it('a word without a reviewed Vietnamese meaning is asked as English multiple choice (S5.3)', () => {
     const ctx = createTestContext();
     learned(ctx, ['v:9000003']);

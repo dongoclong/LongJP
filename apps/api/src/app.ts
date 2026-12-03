@@ -8,6 +8,7 @@ import { healthRoutes } from './routes/health';
 import { itemRoutes } from './routes/items';
 import { lessonRoutes } from './routes/lessons';
 import { reviewRoutes } from './routes/reviews';
+import { settingsRoutes } from './routes/settings';
 
 export interface AppOptions {
   pinAuth?: PinAuthOptions;
@@ -15,7 +16,15 @@ export interface AppOptions {
   services?: ServiceContext;
 }
 
-const LEARNING_PATHS = ['/dashboard', '/lessons', '/reviews', '/items', '/rules', '/stats'];
+const LEARNING_PATHS = [
+  '/dashboard',
+  '/lessons',
+  '/reviews',
+  '/items',
+  '/rules',
+  '/stats',
+  '/settings',
+];
 
 function learningRoutes(ctx: ServiceContext) {
   return new Hono()
@@ -24,7 +33,8 @@ function learningRoutes(ctx: ServiceContext) {
     .route('/reviews', reviewRoutes(ctx))
     .route('/items', itemRoutes(ctx))
     .route('/rules', itemRoutes(ctx, 'rule'))
-    .route('/stats', statsRoutes(ctx));
+    .route('/stats', statsRoutes(ctx))
+    .route('/settings', settingsRoutes(ctx));
 }
 
 /** Builds the API app without opening a port, so tests can call app.request(). */

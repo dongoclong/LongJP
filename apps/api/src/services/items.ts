@@ -2,9 +2,9 @@
  * Content of one item from content.db, shaped for lessons, review questions and GET /api/items/:id.
  * Missing Vietnamese meanings stay null – the UI shows English (specs.md S8.2).
  */
-import { contentSchema } from '@nihongo/db';
-import type { ItemType, JlptLevel } from '@nihongo/shared';
-import { eq } from 'drizzle-orm';
+import { contentSchema, userSchema } from '@nihongo/db';
+import type { ItemStatus, ItemType, JlptLevel } from '@nihongo/shared';
+import { eq, inArray } from 'drizzle-orm';
 import type { ServiceContext } from '../context';
 
 const s = contentSchema;
@@ -59,6 +59,10 @@ export interface RuleData {
   question: { promptVi: string; input: string; accepted: string[] } | null;
 }
 
+export interface RuleDetail extends RuleData {
+  members: { id: string; role: string; note: string | null; status: ItemStatus | null }[];
+}
+
 export interface ItemDetail {
   id: string;
   type: ItemType;
@@ -68,10 +72,14 @@ export interface ItemDetail {
   kanji?: KanjiData;
   vocab?: VocabData;
   grammar?: GrammarData;
-  rule?: RuleData;
+  rule?: RuleDetail;
   /** Rules this item belongs to, with the note for this item. */
   rules: { id: string; title: string | null; note: string | null }[];
   requires: string[];
+  confusable: string[];
+  /** Display text of every referenced item ID. */
+  labels: Record<string, string>;
+  status: ItemStatus | null;
 }
 
 export function getKanji(ctx: ServiceContext, itemId: string): KanjiData | undefined {
@@ -122,6 +130,104 @@ export function getRule(ctx: ServiceContext, itemId: string): RuleData | undefin
   };
 }
 
+/** A rule with its items and their learning status (rule page, lesson rule card). */
+export function getRuleDetail(ctx: ServiceContext, itemId: string): RuleDetail | undefined {
+  const rule = getRule(ctx, itemId);
+  if (!rule) return undefined;
+  const members = ctx.index.ruleMembers.get(itemId) ?? [];
+  const statuses = itemStatuses(
+    ctx,
+    members.map((m) => m.itemId),
+  );
+  return {
+    ...rule,
+    members: members.map((m) => ({
+      id: m.itemId,
+      role: m.role,
+      note: m.note,
+      status: statuses.get(m.itemId) ?? null,
+    })),
+  };
+}
+
+/** Learning status of items (item_progress); items without a row are left out. */
+export function itemStatuses(ctx: ServiceContext, ids: string[]): Map<string, ItemStatus> {
+  if (ids.length === 0) return new Map();
+  return new Map(
+    ctx.user
+      .select({ itemId: userSchema.itemProgress.itemId, status: userSchema.itemProgress.status })
+      .from(userSchema.itemProgress)
+      .where(inArray(userSchema.itemProgress.itemId, ids))
+      .all()
+      .map((r) => [r.itemId, r.status]),
+  );
+}
+
+/** Short display text of items: kanji/radical → the character, word → its form, grammar → pattern, rule → title. */
+export function itemLabels(ctx: ServiceContext, ids: Iterable<string>): Record<string, string> {
+  const byType = new Map<ItemType, string[]>();
+  const labels: Record<string, string> = {};
+  for (const id of new Set(ids)) {
+    const type = ctx.index.items.get(id)?.type;
+    if (!type) continue;
+    byType.set(type, [...(byType.get(type) ?? []), id]);
+  }
+  const put = (rows: { id: string; label: string }[]) => {
+    for (const r of rows) labels[r.id] = r.label;
+  };
+  const kanji = byType.get('kanji');
+  if (kanji) {
+    put(
+      ctx.content
+        .select({ id: s.kanji.itemId, label: s.kanji.char })
+        .from(s.kanji)
+        .where(inArray(s.kanji.itemId, kanji))
+        .all(),
+    );
+  }
+  const radicals = byType.get('radical');
+  if (radicals) {
+    put(
+      ctx.content
+        .select({ id: s.radicals.itemId, label: s.radicals.char })
+        .from(s.radicals)
+        .where(inArray(s.radicals.itemId, radicals))
+        .all(),
+    );
+  }
+  const vocab = byType.get('vocab');
+  if (vocab) {
+    put(
+      ctx.content
+        .select({ id: s.vocab.itemId, label: s.vocab.form })
+        .from(s.vocab)
+        .where(inArray(s.vocab.itemId, vocab))
+        .all(),
+    );
+  }
+  const grammar = byType.get('grammar');
+  if (grammar) {
+    put(
+      ctx.content
+        .select({ id: s.grammar.itemId, label: s.grammar.pattern })
+        .from(s.grammar)
+        .where(inArray(s.grammar.itemId, grammar))
+        .all(),
+    );
+  }
+  const rules = byType.get('rule');
+  if (rules) {
+    put(
+      ctx.content
+        .select({ id: s.rules.itemId, label: s.rules.title })
+        .from(s.rules)
+        .where(inArray(s.rules.itemId, rules))
+        .all(),
+    );
+  }
+  return labels;
+}
+
 export function getItemDetail(ctx: ServiceContext, id: string): ItemDetail | undefined {
   const indexed = ctx.index.items.get(id);
   if (!indexed) return undefined;
@@ -135,23 +241,37 @@ export function getItemDetail(ctx: ServiceContext, id: string): ItemDetail | und
       .all()
       .map((r) => [r.ruleId, r.note]),
   );
+  const kanji = indexed.type === 'kanji' ? getKanji(ctx, id) : undefined;
+  const vocab = indexed.type === 'vocab' ? getVocab(ctx, id) : undefined;
+  const grammar = indexed.type === 'grammar' ? getGrammar(ctx, id) : undefined;
+  const rule = indexed.type === 'rule' ? getRuleDetail(ctx, id) : undefined;
+  const requires = ctx.index.requires.get(id) ?? [];
+  const confusable = ctx.index.confusable.get(id) ?? [];
+  const rules = [...ruleNotes.keys()];
   const detail: ItemDetail = {
     id,
     type: indexed.type,
     jlptLevel: indexed.jlptLevel,
     register: row.register,
     tracks: row.tracks,
-    rules: [...ruleNotes].map(([ruleId, note]) => ({
+    rules: rules.map((ruleId) => ({
       id: ruleId,
       title: getRule(ctx, ruleId)?.title ?? null,
-      note,
+      note: ruleNotes.get(ruleId) ?? null,
     })),
-    requires: ctx.index.requires.get(id) ?? [],
+    requires,
+    confusable,
+    labels: itemLabels(ctx, [
+      ...requires,
+      ...confusable,
+      ...rules,
+      ...(rule?.members.map((m) => m.id) ?? []),
+      ...(rule?.examples.map((e) => e.item) ?? []),
+      ...(rule?.exceptions.map((e) => e.item) ?? []),
+      ...(grammar?.questions.flatMap((q) => (q.contrastWith ? [q.contrastWith] : [])) ?? []),
+    ]),
+    status: itemStatuses(ctx, [id]).get(id) ?? null,
   };
-  const kanji = indexed.type === 'kanji' ? getKanji(ctx, id) : undefined;
-  const vocab = indexed.type === 'vocab' ? getVocab(ctx, id) : undefined;
-  const grammar = indexed.type === 'grammar' ? getGrammar(ctx, id) : undefined;
-  const rule = indexed.type === 'rule' ? getRule(ctx, id) : undefined;
   return {
     ...detail,
     ...(kanji && { kanji }),
