@@ -9,7 +9,7 @@
 | Milestone | Trạng thái | Phụ thuộc | Ghi chú |
 |---|---|---|---|
 | M0 – Tài liệu nền | ✅ Xong (2026-12-03) | – | |
-| M1 – Scaffold monorepo + CI | ⏳ Tiếp theo | M0 | |
+| M1 – Scaffold monorepo + CI | ⏳ Code xong (2026-12-03), chờ CI xanh trên PR | M0 | Branch `m1-scaffold` |
 | M2 – DB + content pipeline (N5) | ⬜ | M1 | Cần chốt nguồn danh sách JLPT |
 | M3 – SRS core + chấm bài (API) | ⬜ | M2 | |
 | M4 – UI cốt lõi | ⬜ | M3 | |
@@ -38,17 +38,19 @@ Test case chuẩn phải pass theo milestone:
 - [x] `.claude/skills/frontend-dev/SKILL.md`, `.claude/skills/backend-dev/SKILL.md`
 
 ## M1 – Scaffold monorepo + CI
-- [ ] `pnpm-workspace.yaml`, `package.json` gốc (scripts: dev, build, start, lint, typecheck, test, content:*, db:*), `.nvmrc`, `engines`
-- [ ] `biome.json`, `tsconfig.base.json`, `.editorconfig`
-- [ ] `packages/shared`: `getStudyDay()` + test từ `docs/test-cases/study-day.yaml` (R3)
-- [ ] `apps/api`: Hono, `GET /api/health`, `config.ts` đọc env theo `.env.example`, từ chối khởi động khi `HOST=0.0.0.0` mà thiếu `ACCESS_PIN` (R2)
-- [ ] Middleware PIN + màn hình nhập PIN tối giản (R2)
-- [ ] `apps/web`: Vite + React + Tailwind + shadcn/ui, trang gọi `/api/health`
-- [ ] `pnpm build && pnpm start` phục vụ cả web + api ở một port
-- [ ] `.github/workflows/ci.yml` (lint, typecheck, test, build) trên ubuntu
-- [ ] README: mục "Chạy lần đầu" cập nhật theo lệnh thật
+- [x] `pnpm-workspace.yaml`, `package.json` gốc (scripts: dev, build, start, lint, typecheck, test, content:*, db:*), `.nvmrc`, `engines`
+- [x] `biome.json`, `tsconfig.base.json`, `.editorconfig`
+- [x] `packages/shared`: `getStudyDay()` + test từ `docs/test-cases/study-day.yaml` (R3)
+- [x] `apps/api`: Hono, `GET /api/health`, `config.ts` đọc env theo `.env.example`, từ chối khởi động khi `HOST=0.0.0.0` mà thiếu `ACCESS_PIN` (R2)
+- [x] Middleware PIN + màn hình nhập PIN tối giản (R2)
+- [x] `apps/web`: Vite + React + Tailwind + shadcn/ui, trang gọi `/api/health`
+- [x] `pnpm build && pnpm start` phục vụ cả web + api ở một port
+- [x] `.github/workflows/ci.yml` (lint, typecheck, test, build) trên ubuntu
+- [x] README: mục "Chạy lần đầu" cập nhật theo lệnh thật
 
 **Xong khi:** clone repo mới trên macOS → làm theo README → `pnpm dev` mở được trang hiện "API OK"; `pnpm test` xanh gồm 6 case study-day; CI xanh trên PR.
+
+Ghi chú 2026-12-03: kiểm tra trên Windows – lint/typecheck/test xanh (33 test), `pnpm dev` và `pnpm build && pnpm start` chạy đúng, `HOST=0.0.0.0` thiếu PIN bị từ chối. Còn: CI trên PR, thử clone mới trên macOS. Node ghim 24, pnpm 12 (`packageManager`), esbuild được phép chạy build script (`allowBuilds` trong `pnpm-workspace.yaml`). `pnpm start` chạy API bằng `tsx` (không bước biên dịch riêng). Thêm `GET /api/auth/session` (architecture §6). PIN sai 5 lần → khóa 1 phút.
 **Không làm:** DB, Drizzle, content, bất kỳ màn hình nào ngoài trang health + PIN.
 
 ## M2 – DB + content pipeline (N5)
@@ -157,6 +159,7 @@ _(trống)_
 ---
 
 ## Nhật ký thay đổi lớn
+- 2026-12-03: M1 code xong trên branch `m1-scaffold` (monorepo pnpm, `@nihongo/shared` getStudyDay, API Hono + PIN, web Vite/React/Tailwind/shadcn, CI).
 - 2026-12-03: Đồng bộ tài liệu sau khi đọc soát. Long chốt: giới hạn học mới theo **thẻ**/ngày; từ có nghĩa tiếng Việt chưa duyệt vẫn học được (dùng tiếng Anh); test sai → chỉ thẻ tương ứng dạng câu. specs thêm S1.4, S3.6, S4.7, S5.1–S5.3, S8.2–S8.3, S10.1, S13–S15; skill FE/BE, architecture, business, brse-competency sửa cho khớp. Thêm quy trình bàn giao giữa account (`HANDOFF.md`, CLAUDE.md, hook SessionStart).
 - 2026-12-03: Dùng bộ sticker Ryū-chan do Long thiết kế (`design/stickers/`), huy hiệu vẽ bằng code.
 - 2026-12-03: Theo review của Long: thêm `docs/specs.md` (S1–S12), `docs/test-cases/`, `content/_examples/`, luật agent trong CLAUDE.md (ranh giới milestone, chống bịa dữ liệu, file cấm); viết lại roadmap với "Xong khi"/"Không làm" cho mọi milestone, dời bảng `tests` sang M5 và checklist độ phủ sang M2.

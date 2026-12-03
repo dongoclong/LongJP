@@ -241,7 +241,9 @@ REST + JSON, prefix `/api`. Server là nguồn chấm điểm cuối cùng (FE c
 | GET | `/api/lessons/next?limit=` | Lô lesson tiếp theo (nhóm theo rule) |
 | POST | `/api/lessons/complete` | Đánh dấu item đã học, tạo card |
 | GET | `/api/reviews/due?limit=` | Card đến hạn |
-| POST | `/api/auth/pin` | Nhập PIN khi mở qua LAN → cookie phiên |
+| GET | `/api/health` | Kiểm tra server sống + ngày học hiện tại (công khai) |
+| POST | `/api/auth/pin` | Nhập PIN khi mở qua LAN → cookie phiên (httpOnly, ký bằng khóa suy ra từ PIN – đổi PIN là mọi phiên hết hạn). Sai 5 lần liên tiếp → khóa 1 phút |
+| GET | `/api/auth/session` | `{ required, authenticated }` – web dùng để biết có cần hiện màn PIN (công khai) |
 | POST | `/api/reviews/:cardId/answer` | Nhận câu trả lời → chấm → cập nhật FSRS → trả kết quả + rule liên quan |
 | POST | `/api/reviews/:logId/override` | "Tôi đúng": hoàn tác lần chấm sai, chấm lại thành đúng, lưu đáp án để bổ sung đồng nghĩa |
 | GET | `/api/items/:id`, `/api/rules/:id` | Chi tiết |

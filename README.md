@@ -6,7 +6,7 @@ Chạy local trên macOS (Windows cũng chạy được), CI trên GitHub Action
 
 ## Trạng thái
 
-Đang ở **M0 – tài liệu nền (xong)**. Bước tiếp theo: **M1 – scaffold monorepo + CI**. Chi tiết: [`docs/roadmap.md`](docs/roadmap.md).
+Đang làm **M1 – scaffold monorepo + CI** (khung code: web + API + CI, chưa có tính năng học). Chi tiết: [`docs/roadmap.md`](docs/roadmap.md).
 
 ## Tài liệu
 
@@ -26,27 +26,42 @@ Chạy local trên macOS (Windows cũng chạy được), CI trên GitHub Action
 | [`docs/research/`](docs/research) | Khảo sát app khác (learn4aim). Chỉ để tham khảo, chưa phải yêu cầu |
 | `.claude/skills/frontend-dev`, `.claude/skills/backend-dev` | Quy ước code FE / BE |
 
-## Bắt đầu (macOS)
+## Chạy lần đầu (macOS)
 
-Yêu cầu: Git, Node.js LTS, GitHub CLI (`gh`), Claude Code.
+Yêu cầu: Git, Node.js 24 (bản ghim trong `.nvmrc`), pnpm qua corepack. Thêm GitHub CLI (`gh`) và Claude Code nếu cần.
 
 ```bash
+# 1. Công cụ (một lần)
 brew install git gh fnm
-fnm install --lts && fnm default lts-latest
 echo 'eval "$(fnm env --use-on-cd)"' >> ~/.zshrc && source ~/.zshrc
 corepack enable
+
+# 2. Lấy code
+git clone https://github.com/dongoclong/LongJP.git nihongo-app
+cd nihongo-app
+fnm install            # cài đúng Node theo .nvmrc (fnm tự chuyển khi cd vào thư mục)
+
+# 3. Cài và chạy
+pnpm install
+pnpm dev               # web http://localhost:5173 (gọi API qua proxy) + API :3000
 ```
 
-Từ M1 trở đi:
+Mở http://localhost:5173 → thấy **"API OK"** và ngày học hiện tại là chạy đúng.
+
+Không cần file `.env` để chạy thử: mọi biến có mặc định như `.env.example`. Muốn đổi thì `cp .env.example .env` rồi sửa.
+
+**Kiểm tra và chạy bản build:**
 
 ```bash
-pnpm install
-pnpm dev
+pnpm lint && pnpm typecheck && pnpm test
+pnpm build && pnpm start   # một tiến trình ở http://localhost:3000 (web + API)
 ```
 
-Windows: cài bằng `winget install Git.Git OpenJS.NodeJS.LTS GitHub.cli`, `corepack enable`, các lệnh `pnpm` giữ nguyên.
+**Mở từ điện thoại cùng Wi-Fi:** đặt trong `.env` `HOST=0.0.0.0` và `ACCESS_PIN=<ít nhất 4 ký tự>` (thiếu PIN thì server từ chối khởi động), `pnpm build && pnpm start`, mở `http://<IP-máy>:3000` (macOS: `ipconfig getifaddr en0`), nhập PIN.
 
-Lệnh đầy đủ ở `CLAUDE.md`.
+**Windows:** `winget install Git.Git OpenJS.NodeJS.LTS GitHub.cli` (hoặc nvm-windows: `nvm install 24`), `corepack enable`; các lệnh `pnpm` giữ nguyên.
+
+Các lệnh `content:*`, `db:*` có từ M2. Lệnh đầy đủ ở `CLAUDE.md`.
 
 ## Nguồn dữ liệu
 
