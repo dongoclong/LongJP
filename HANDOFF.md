@@ -7,9 +7,9 @@
 ## Đang làm
 
 - **Milestone:** M0 xong · tiếp theo **M1 – Scaffold monorepo + CI** (chưa bắt đầu)
-- **Branch:** – (thư mục chưa là git repo)
+- **Branch:** `main`
 - **Bước đang làm:** – (không có bước dở dang)
-- **Bước tiếp theo (làm được ngay):** chờ Long trả lời 2 câu ở mục "Đang chờ Long", rồi `git init` + commit đầu trên `main`, tạo branch `m1-scaffold`, làm mục đầu tiên của M1 trong roadmap.
+- **Bước tiếp theo (làm được ngay):** push `main` lên GitHub (xem "Đang chờ Long"), rồi tạo branch `m1-scaffold`, làm mục đầu tiên của M1 trong roadmap.
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -17,21 +17,23 @@ _(chưa có – khi bắt đầu một task, chia thành các bước nhỏ ở 
 
 ## Trạng thái code
 
-- **Commit cuối:** – (chưa có git)
-- **Thay đổi chưa commit:** toàn bộ thư mục (chưa có git). Lần sửa gần nhất: đồng bộ docs 2026-12-03 (xem roadmap "Nhật ký thay đổi lớn").
+- **Commit cuối:** xem `git log -1` (commit "docs: update handoff after git init").
+- **Remote:** `origin` = `https://github.com/dongoclong/nihongo-app.git` (repo **private**). Chưa push nếu repo chưa được tạo trên GitHub.
+- **Thay đổi chưa commit:** không có.
 - **Kiểm tra lần cuối:** – (chưa có code; `pnpm` có từ M1)
 
 ## Đang chờ Long
 
-1. Cho phép `git init` + commit đầu tiên ở `nihongo-app/`? (quy trình bàn giao dựa vào commit)
-2. Xóa bản sao cũ ở thư mục cha `d:\LongDN\Nihongo-LongDN\*.md` và `nihongo-app-starter.zip`? Các bản đó **đã lỗi thời** so với `nihongo-app/docs/` – account khác mở nhầm sẽ đọc tài liệu cũ.
+1. Tạo repo trống **private** `nihongo-app` trên GitHub account `dongoclong` (không thêm README/.gitignore/license), rồi `git push -u origin main`. Máy Windows này chưa có `gh` CLI nên agent không tự tạo repo được.
 
 ## Ghi chú bàn giao (chưa có trong docs)
 
 - Thư mục gốc dự án là `nihongo-app-starter/nihongo-app/`. Mở Claude Code **tại thư mục này** để `CLAUDE.md`, skill và hook SessionStart được nạp.
 - Máy hiện tại đang dùng là Windows (`D:\LongDN\...`); CLAUDE.md ghi máy chính là macOS – lệnh/script phải chạy được cả hai.
+- Line ending: `.gitattributes` ép LF cho mọi file text (máy chính macOS; máy Windows này bật `core.autocrlf`).
 - Máy Windows này đang dùng **Node v8.9.4** (qua nvm4w) – quá cũ cho M1 (cần Node LTS hiện hành, `.nvmrc`). Trước M1 trên máy này: `nvm install lts` rồi `nvm use lts`. Hook `.claude/hooks/session-start.cjs` cố ý viết CommonJS kiểu cũ để vẫn chạy được trên Node 8.
 
 ## Nhật ký phiên (mới nhất trên cùng, tối đa 10 dòng)
 
-- 2026-12-03 · Đọc soát toàn bộ docs; Long chốt 4 quyết định; đồng bộ specs/skill/architecture/business/roadmap; tạo HANDOFF.md + hook SessionStart. Dừng ở: chờ Long trả lời mục "Đang chờ Long".
+- 2026-12-03 · Long đồng ý `git init` + xóa bản sao cũ ở thư mục cha (đã xóa 7 file .md + `nihongo-app-starter.zip`; nội dung trùng hoặc cũ hơn `docs/`). Remote: `dongoclong/nihongo-app`. Dừng ở: chờ tạo repo trên GitHub để push.
+- 2026-12-03 · Đọc soát toàn bộ docs; Long chốt 4 quyết định; đồng bộ specs/skill/architecture/business/roadmap; tạo HANDOFF.md + hook SessionStart.
