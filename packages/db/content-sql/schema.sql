@@ -106,6 +106,15 @@ CREATE TABLE `kanji` (
 
 CREATE UNIQUE INDEX `kanji_char_unique` ON `kanji` (`char`);
 
+CREATE TABLE `kanji_ref` (
+	`char` text PRIMARY KEY NOT NULL,
+	`on_readings` text NOT NULL,
+	`kun_readings` text NOT NULL,
+	`components` text NOT NULL,
+	`stroke_count` integer,
+	`frequency` integer
+);
+
 CREATE TABLE `passages` (
 	`item_id` text PRIMARY KEY NOT NULL,
 	`kind` text NOT NULL,

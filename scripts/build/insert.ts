@@ -60,6 +60,21 @@ export function writeState(sqlite: Database.Database, state: BuildState): void {
   })();
 }
 
+/** Common kanji for 表記 wrong options (content-schema kanjiRef). */
+export function writeKanjiRef(
+  sqlite: Database.Database,
+  rows: {
+    char: string;
+    onReadings: string[];
+    kunReadings: string[];
+    components: string[];
+    strokeCount: number | null;
+    frequency: number | null;
+  }[],
+): void {
+  sqlite.transaction(() => insertRows(sqlite, 'kanji_ref', rows))();
+}
+
 /** Tatoeba sentences + where they show each vocab item (specs.md S10.2). */
 export function writeSentences(sqlite: Database.Database, build: SentenceBuild): void {
   sqlite.transaction(() => {

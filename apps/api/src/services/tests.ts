@@ -1,0 +1,565 @@
+/**
+ * Kanji test and end-of-session quiz – specs.md S10.1, S10.2.
+ * - Kanji test: due 3 study days after the last one (or after the first kanji was learned), needs
+ *   ≥ 5 kanji; 25 questions max, 60% new kanji / 40% weak kanji; one question per kanji on a learned
+ *   word containing it (alternating 漢字読み / 表記), else on the kanji alone; 12 minutes.
+ * - Session quiz: words whose cards were made in the last 3 study days, ≤ 10 questions, ≥ 3 needed,
+ *   one handed-in quiz per study day; no time limit.
+ * - Hand-in: right answers change nothing; a wrong (or unanswered) answer makes the matching card
+ *   due now unless it is already due (S10.1); no FSRS rating.
+ */
+import { userSchema } from '@nihongo/db';
+import {
+  type AnswerTestRequest,
+  addStudyDays,
+  KANJI_TEST,
+  SESSION_QUIZ,
+  type StudyDay,
+  TEST_QUESTION_TYPES,
+  type TestKind,
+  type TestPaper,
+  type TestQuestionType,
+  type TestResponse,
+  type TestResult,
+  type TestScore,
+  type TestsDueResponse,
+} from '@nihongo/shared';
+import { and, asc, desc, eq, gte, inArray, isNotNull, isNull } from 'drizzle-orm';
+import type { ServiceContext } from '../context';
+import { AppError } from '../errors';
+import { getKanji, getVocab, itemLabels } from './items';
+import { deleteSetting, getSetting, setSetting } from './settings';
+import { shuffle } from './test-distractors';
+import {
+  hasKanji,
+  itemsWithSentence,
+  kanjiLookalikes,
+  kanjiQuestion,
+  type StoredQuestion,
+  vocabQuestion,
+} from './test-questions';
+
+const POSTPONE_KEY = 'kanjiTestPostponedTo';
+/** S12: the kanji test parameters can be changed (settings key `kanjiTest`, no UI yet). */
+const PARAMS_KEY = 'kanjiTest';
+
+function kanjiTest(ctx: ServiceContext): typeof KANJI_TEST {
+  const saved =
+    getSetting<Partial<Record<keyof typeof KANJI_TEST, unknown>>>(ctx, PARAMS_KEY) ?? {};
+  const out: Record<string, number> = { ...KANJI_TEST };
+  for (const key of Object.keys(KANJI_TEST) as (keyof typeof KANJI_TEST)[]) {
+    const value = saved[key];
+    if (typeof value === 'number' && Number.isFinite(value) && value > 0) out[key] = value;
+  }
+  return out as unknown as typeof KANJI_TEST;
+}
+/** Answers a little after the deadline still count (network, a click at the last second). */
+const DEADLINE_GRACE_MS = 10_000;
+
+const t = userSchema.tests;
+const a = userSchema.testAnswers;
+
+// --- what can be tested ------------------------------------------------------------------------
+
+interface LearnedItem {
+  id: string;
+  /** Earliest card of the item – "learned at" for selection. */
+  firstCardAt: string;
+}
+
+/** Learned items of a type (status learning/learned) that still have an active card. */
+function learnedItems(ctx: ServiceContext, type: 'kanji' | 'vocab'): LearnedItem[] {
+  const ids = ctx.user
+    .select({ id: userSchema.itemProgress.itemId })
+    .from(userSchema.itemProgress)
+    .where(inArray(userSchema.itemProgress.status, ['learning', 'learned']))
+    .all()
+    .map((r) => r.id)
+    .filter((id) => ctx.index.items.get(id)?.type === type && ctx.index.isLearnable(id));
+  if (ids.length === 0) return [];
+  const first = new Map<string, string>();
+  for (const c of ctx.user
+    .select({
+      itemId: userSchema.cards.itemId,
+      createdAt: userSchema.cards.createdAt,
+      suspended: userSchema.cards.suspended,
+    })
+    .from(userSchema.cards)
+    .where(inArray(userSchema.cards.itemId, ids))
+    .all()) {
+    if (c.suspended) continue;
+    const prev = first.get(c.itemId);
+    if (!prev || c.createdAt < prev) first.set(c.itemId, c.createdAt);
+  }
+  return [...first.entries()].map(([id, firstCardAt]) => ({ id, firstCardAt }));
+}
+
+const charOf = (kanjiId: string) => kanjiId.slice(2);
+
+function lastFinished(ctx: ServiceContext, kind: TestKind) {
+  return ctx.user
+    .select()
+    .from(t)
+    .where(and(eq(t.kind, kind), isNotNull(t.finishedAt)))
+    .orderBy(desc(t.finishedAt))
+    .limit(1)
+    .get();
+}
+
+function openTest(ctx: ServiceContext, kind: TestKind) {
+  return ctx.user
+    .select()
+    .from(t)
+    .where(and(eq(t.kind, kind), isNull(t.finishedAt)))
+    .orderBy(desc(t.id))
+    .limit(1)
+    .get();
+}
+
+/** Kanji for the next test: new since the last one first (60%), then the weakest (40%). */
+function pickKanji(ctx: ServiceContext): string[] {
+  const kanji = learnedItems(ctx, 'kanji');
+  const since = lastFinished(ctx, 'kanji')?.finishedAt ?? '';
+  const fresh = shuffle(
+    kanji.filter((k) => k.firstCardAt > since).map((k) => k.id),
+    ctx.random,
+  );
+  const freshSet = new Set(fresh);
+  const weak = weakOrder(
+    ctx,
+    kanji.map((k) => k.id).filter((id) => !freshSet.has(id)),
+  );
+
+  const n = Math.min(kanjiTest(ctx).maxQuestions, kanji.length);
+  let newTake = Math.min(fresh.length, Math.round(n * kanjiTest(ctx).newShare));
+  const weakTake = Math.min(weak.length, n - newTake);
+  newTake = Math.min(fresh.length, n - weakTake);
+  return [...fresh.slice(0, newTake), ...weak.slice(0, weakTake)];
+}
+
+/** Wrong rate of the kanji's cards over 14 study days, then lowest stability first. */
+function weakOrder(ctx: ServiceContext, ids: string[]): string[] {
+  if (ids.length === 0) return [];
+  const today = ctx.studyDay(ctx.now());
+  const cards = ctx.user
+    .select({
+      id: userSchema.cards.id,
+      itemId: userSchema.cards.itemId,
+      stability: userSchema.cards.stability,
+    })
+    .from(userSchema.cards)
+    .where(inArray(userSchema.cards.itemId, ids))
+    .all();
+  const itemOfCard = new Map(cards.map((c) => [c.id, c.itemId]));
+  const stats = new Map(ids.map((id) => [id, { answers: 0, wrong: 0, stability: Infinity }]));
+  for (const c of cards) {
+    const s = stats.get(c.itemId);
+    if (s) s.stability = Math.min(s.stability, c.stability);
+  }
+  const logs = userSchema.reviewLogs;
+  for (const l of ctx.user
+    .select({ cardId: logs.cardId, result: logs.result, overridden: logs.overridden })
+    .from(logs)
+    .where(
+      and(
+        inArray(logs.cardId, [...itemOfCard.keys()]),
+        gte(logs.studyDay, addStudyDays(today, -(kanjiTest(ctx).weakWindowDays - 1))),
+        inArray(logs.mode, ['lesson', 'review']),
+      ),
+    )
+    .all()) {
+    const s = stats.get(itemOfCard.get(l.cardId) ?? '');
+    if (!s) continue;
+    s.answers += 1;
+    if (l.result !== 'correct' && !l.overridden) s.wrong += 1;
+  }
+  const rate = (id: string) => {
+    const s = stats.get(id);
+    return s && s.answers > 0 ? s.wrong / s.answers : 0;
+  };
+  return [...ids].sort(
+    (x, y) => rate(y) - rate(x) || (stats.get(x)?.stability ?? 0) - (stats.get(y)?.stability ?? 0),
+  );
+}
+
+const typeFor = (i: number): TestQuestionType => TEST_QUESTION_TYPES[i % 2] as TestQuestionType;
+const other = (type: TestQuestionType): TestQuestionType =>
+  type === '漢字読み' ? '表記' : '漢字読み';
+
+interface PaperQuestion {
+  itemId: string;
+  question: StoredQuestion;
+}
+
+function kanjiPaper(ctx: ServiceContext): PaperQuestion[] {
+  const chosen = pickKanji(ctx);
+  const words = learnedItems(ctx, 'vocab')
+    .map((w) => ({ id: w.id, form: getVocab(ctx, w.id)?.form ?? '' }))
+    .filter((w) => hasKanji(w.form));
+  const withSentence = itemsWithSentence(
+    ctx,
+    words.map((w) => w.id),
+  );
+  const lookalikes = kanjiLookalikes(ctx);
+  const used = new Set<string>();
+  const paper: PaperQuestion[] = [];
+
+  for (const kanjiId of chosen) {
+    const type = typeFor(paper.length);
+    const char = charOf(kanjiId);
+    const candidates = shuffle(
+      words.filter((w) => w.form.includes(char) && !used.has(w.id)),
+      ctx.random,
+    ).sort((x, y) => Number(withSentence.has(y.id)) - Number(withSentence.has(x.id)));
+    let q: PaperQuestion | null = null;
+    for (const w of candidates) {
+      const built =
+        vocabQuestion(ctx, w.id, type, lookalikes) ??
+        vocabQuestion(ctx, w.id, other(type), lookalikes);
+      if (built) {
+        q = { itemId: w.id, question: built };
+        used.add(w.id);
+        break;
+      }
+    }
+    if (!q) {
+      const alone = kanjiQuestion(ctx, kanjiId);
+      if (alone) q = { itemId: kanjiId, question: alone };
+    }
+    if (q) paper.push(q);
+  }
+  return paper;
+}
+
+/** Words whose cards were made in the last 3 study days, newest first. */
+function recentWords(ctx: ServiceContext): string[] {
+  const today = ctx.studyDay(ctx.now());
+  const from = addStudyDays(today, -(SESSION_QUIZ.recentDays - 1));
+  return learnedItems(ctx, 'vocab')
+    .filter((w) => ctx.studyDay(new Date(w.firstCardAt)) >= from)
+    .filter((w) => hasKanji(getVocab(ctx, w.id)?.form ?? ''))
+    .sort((x, y) => (x.firstCardAt < y.firstCardAt ? 1 : x.firstCardAt > y.firstCardAt ? -1 : 0))
+    .map((w) => w.id);
+}
+
+function sessionQuizPaper(ctx: ServiceContext): PaperQuestion[] {
+  const lookalikes = kanjiLookalikes(ctx);
+  const paper: PaperQuestion[] = [];
+  for (const id of recentWords(ctx)) {
+    if (paper.length >= SESSION_QUIZ.maxQuestions) break;
+    const type = typeFor(paper.length);
+    const q =
+      vocabQuestion(ctx, id, type, lookalikes) ?? vocabQuestion(ctx, id, other(type), lookalikes);
+    if (q) paper.push({ itemId: id, question: q });
+  }
+  return paper;
+}
+
+// --- due ---------------------------------------------------------------------------------------
+
+function kanjiDueDay(ctx: ServiceContext): StudyDay | null {
+  const last = lastFinished(ctx, 'kanji');
+  let base: StudyDay | null = last?.finishedAt ? ctx.studyDay(new Date(last.finishedAt)) : null;
+  if (!base) {
+    const first = learnedItems(ctx, 'kanji')
+      .map((k) => k.firstCardAt)
+      .sort()[0];
+    if (!first) return null;
+    base = ctx.studyDay(new Date(first));
+  }
+  const due = addStudyDays(base, kanjiTest(ctx).intervalDays);
+  const postponed = getSetting<string>(ctx, POSTPONE_KEY);
+  return postponed && postponed > due ? postponed : due;
+}
+
+function quizHandedInToday(ctx: ServiceContext): boolean {
+  const last = lastFinished(ctx, 'session_quiz');
+  return !!last?.finishedAt && ctx.studyDay(new Date(last.finishedAt)) === ctx.studyDay(ctx.now());
+}
+
+export function testsDue(ctx: ServiceContext): TestsDueResponse {
+  finishExpired(ctx);
+  const today = ctx.studyDay(ctx.now());
+  const kanjiCount = learnedItems(ctx, 'kanji').length;
+  const dueDay = kanjiDueDay(ctx);
+  const openKanji = openTest(ctx, 'kanji');
+
+  const openQuiz = openTest(ctx, 'session_quiz');
+  const quizToday =
+    openQuiz && ctx.studyDay(new Date(openQuiz.startedAt)) === today ? openQuiz : undefined;
+  const quizDoneToday = quizHandedInToday(ctx);
+  const questionCount = Math.min(SESSION_QUIZ.maxQuestions, recentWords(ctx).length);
+
+  return {
+    kanji: {
+      due:
+        !!openKanji ||
+        (dueDay !== null && today >= dueDay && kanjiCount >= kanjiTest(ctx).minKanji),
+      kanjiCount,
+      dueDay,
+      openTestId: openKanji?.id ?? null,
+    },
+    sessionQuiz: {
+      available: !!quizToday || (!quizDoneToday && questionCount >= SESSION_QUIZ.minQuestions),
+      questionCount,
+      openTestId: quizToday?.id ?? null,
+    },
+  };
+}
+
+/** "Để mai": the kanji test moves to the next study day (any number of times, one day each). */
+export function postponeKanjiTest(ctx: ServiceContext): TestsDueResponse {
+  const tomorrow = addStudyDays(ctx.studyDay(ctx.now()), 1);
+  setSetting(ctx, POSTPONE_KEY, tomorrow);
+  return testsDue(ctx);
+}
+
+// --- paper lifecycle ---------------------------------------------------------------------------
+
+export function createTest(ctx: ServiceContext, kind: TestKind): TestResponse {
+  finishExpired(ctx);
+  const open = openTest(ctx, kind);
+  if (
+    open &&
+    (kind === 'kanji' || ctx.studyDay(new Date(open.startedAt)) === ctx.studyDay(ctx.now()))
+  ) {
+    return getTest(ctx, open.id);
+  }
+  if (kind === 'kanji' && learnedItems(ctx, 'kanji').length < kanjiTest(ctx).minKanji) {
+    throw new AppError(
+      409,
+      'TEST_NOT_ENOUGH_ITEMS',
+      `A kanji test needs ${kanjiTest(ctx).minKanji} learned kanji`,
+    );
+  }
+  if (kind === 'session_quiz' && quizHandedInToday(ctx)) {
+    throw new AppError(
+      409,
+      'TEST_ALREADY_DONE',
+      'The quiz of this study day was already handed in',
+    );
+  }
+  const paper = kind === 'kanji' ? kanjiPaper(ctx) : sessionQuizPaper(ctx);
+  const min = kind === 'kanji' ? 1 : SESSION_QUIZ.minQuestions;
+  if (paper.length < min) {
+    throw new AppError(409, 'TEST_NOT_ENOUGH_ITEMS', 'Not enough questions could be made');
+  }
+
+  const now = ctx.now();
+  const id = ctx.userSqlite.transaction(() => {
+    const row = ctx.user
+      .insert(t)
+      .values({
+        kind,
+        jlptLevel: null,
+        startedAt: now.toISOString(),
+        deadline:
+          kind === 'kanji'
+            ? new Date(now.getTime() + kanjiTest(ctx).timeLimitMinutes * 60_000).toISOString()
+            : null,
+      })
+      .returning({ id: t.id })
+      .get();
+    paper.forEach((p, position) => {
+      ctx.user
+        .insert(a)
+        .values({
+          testId: row.id,
+          position,
+          itemId: p.itemId,
+          questionType: p.question.questionType,
+          ruleIds: ctx.index.rulesOfItem.get(p.itemId) ?? [],
+          question: p.question as unknown as Record<string, unknown>,
+        })
+        .run();
+    });
+    if (kind === 'kanji') deleteSetting(ctx, POSTPONE_KEY);
+    return row.id;
+  })();
+  return getTest(ctx, id);
+}
+
+function loadTest(ctx: ServiceContext, id: number) {
+  const test = ctx.user.select().from(t).where(eq(t.id, id)).get();
+  if (!test) throw new AppError(404, 'TEST_NOT_FOUND', `Test ${id} not found`);
+  const answers = ctx.user.select().from(a).where(eq(a.testId, id)).orderBy(asc(a.position)).all();
+  return { test, answers };
+}
+
+const chosenIndex = (row: { choice: string | null }) =>
+  row.choice === null ? null : Number(row.choice);
+
+export function getTest(ctx: ServiceContext, id: number): TestResponse {
+  const expired = finishExpired(ctx, id);
+  const { test, answers } = loadTest(ctx, id);
+  if (test.finishedAt || expired)
+    return { status: 'finished', result: buildResult(ctx, test, answers) };
+  const paper: TestPaper = {
+    id: test.id,
+    kind: test.kind as TestKind,
+    startedAt: test.startedAt,
+    deadline: test.deadline,
+    questions: answers.map((row) => {
+      const q = row.question as unknown as StoredQuestion;
+      return {
+        position: row.position,
+        questionType: q.questionType,
+        prompt: q.prompt,
+        choices: q.choices,
+        choice: chosenIndex(row),
+        flagged: row.flagged,
+      };
+    }),
+  };
+  return { status: 'open', paper };
+}
+
+export function answerTest(ctx: ServiceContext, id: number, body: AnswerTestRequest): void {
+  const { test } = loadTest(ctx, id);
+  if (test.finishedAt) throw new AppError(409, 'TEST_FINISHED', 'This test was already handed in');
+  if (test.deadline && ctx.now().getTime() > Date.parse(test.deadline) + DEADLINE_GRACE_MS) {
+    finishTest(ctx, id);
+    throw new AppError(409, 'TEST_TIME_UP', 'Time is up – the test was handed in');
+  }
+  const row = ctx.user
+    .select()
+    .from(a)
+    .where(and(eq(a.testId, id), eq(a.position, body.position)))
+    .get();
+  if (!row) throw new AppError(404, 'TEST_QUESTION_NOT_FOUND', `No question ${body.position}`);
+  ctx.user
+    .update(a)
+    .set({
+      ...(body.choice !== undefined && {
+        choice: body.choice === null ? null : String(body.choice),
+      }),
+      ...(body.flagged !== undefined && { flagged: body.flagged }),
+      ...(body.durationMs !== undefined && { durationMs: (row.durationMs ?? 0) + body.durationMs }),
+    })
+    .where(eq(a.id, row.id))
+    .run();
+}
+
+/** Hands in: grade, make wrong ones due now (S10.1), store the score. Idempotent. */
+export function finishTest(ctx: ServiceContext, id: number): TestResponse {
+  const { test, answers } = loadTest(ctx, id);
+  if (test.finishedAt) return { status: 'finished', result: buildResult(ctx, test, answers) };
+  const now = ctx.now();
+  const finishedAt =
+    test.deadline && now.toISOString() > test.deadline ? test.deadline : now.toISOString();
+
+  ctx.userSqlite.transaction(() => {
+    let madeDue = 0;
+    for (const row of answers) {
+      const q = row.question as unknown as StoredQuestion;
+      const correct = chosenIndex(row) === q.answer;
+      ctx.user.update(a).set({ isCorrect: correct }).where(eq(a.id, row.id)).run();
+      if (!correct && row.itemId && makeDue(ctx, row.itemId, q.dueCardTypes, now)) madeDue += 1;
+    }
+    const graded = answers.map((row) => ({
+      type: (row.question as unknown as StoredQuestion).questionType,
+      correct: chosenIndex(row) === (row.question as unknown as StoredQuestion).answer,
+    }));
+    const score: TestScore = {
+      parts: TEST_QUESTION_TYPES.map((questionType) => ({
+        questionType,
+        correct: graded.filter((g) => g.type === questionType && g.correct).length,
+        total: graded.filter((g) => g.type === questionType).length,
+      })).filter((p) => p.total > 0),
+      correct: graded.filter((g) => g.correct).length,
+      total: graded.length,
+    };
+    ctx.user
+      .update(t)
+      .set({ finishedAt, scoreJson: { ...score, madeDue } })
+      .where(eq(t.id, id))
+      .run();
+  })();
+  const after = loadTest(ctx, id);
+  return { status: 'finished', result: buildResult(ctx, after.test, after.answers) };
+}
+
+/** First existing, active card of the list; due now unless already due (S10.1). */
+function makeDue(ctx: ServiceContext, itemId: string, cardTypes: string[], now: Date): boolean {
+  for (const cardType of cardTypes) {
+    const card = ctx.user
+      .select()
+      .from(userSchema.cards)
+      .where(eq(userSchema.cards.id, `${itemId}#${cardType}`))
+      .get();
+    if (!card) continue;
+    if (card.suspended) return false;
+    if (card.due > now.toISOString()) {
+      ctx.user
+        .update(userSchema.cards)
+        .set({ due: now.toISOString() })
+        .where(eq(userSchema.cards.id, card.id))
+        .run();
+      return true;
+    }
+    return false;
+  }
+  return false;
+}
+
+/** Open tests past their deadline are handed in as they are (S10.2). Returns true if `id` was. */
+function finishExpired(ctx: ServiceContext, id?: number): boolean {
+  const limit = new Date(ctx.now().getTime() - DEADLINE_GRACE_MS).toISOString();
+  let hit = false;
+  for (const test of ctx.user.select().from(t).where(isNull(t.finishedAt)).all()) {
+    if (test.deadline && test.deadline < limit) {
+      finishTest(ctx, test.id);
+      if (test.id === id) hit = true;
+    }
+  }
+  return hit;
+}
+
+function buildResult(
+  ctx: ServiceContext,
+  test: typeof t.$inferSelect,
+  answers: (typeof a.$inferSelect)[],
+): TestResult {
+  const labels = itemLabels(
+    ctx,
+    answers.flatMap((r) => (r.itemId ? [r.itemId] : [])),
+  );
+  const stored = (test.scoreJson ?? {}) as TestScore & { madeDue?: number };
+  return {
+    id: test.id,
+    kind: test.kind as TestKind,
+    startedAt: test.startedAt,
+    finishedAt: test.finishedAt as string,
+    score: { parts: stored.parts ?? [], correct: stored.correct ?? 0, total: stored.total ?? 0 },
+    madeDue: stored.madeDue ?? 0,
+    questions: answers.map((row) => {
+      const q = row.question as unknown as StoredQuestion;
+      const itemId = row.itemId ?? '';
+      return {
+        position: row.position,
+        questionType: q.questionType,
+        prompt: q.prompt,
+        choices: q.choices,
+        choice: chosenIndex(row),
+        flagged: row.flagged,
+        answer: q.answer,
+        correct: row.isCorrect === true,
+        item: { id: itemId, label: labels[itemId] ?? itemId, ...readingAndMeaning(ctx, itemId) },
+      };
+    }),
+  };
+}
+
+function readingAndMeaning(ctx: ServiceContext, itemId: string) {
+  const v = getVocab(ctx, itemId);
+  if (v)
+    return { reading: v.reading, meaning: (v.meaningsVi ?? v.meaningsEn).slice(0, 2).join('; ') };
+  const k = getKanji(ctx, itemId);
+  if (k) {
+    return {
+      reading: [...k.onReadings, ...k.kunReadings].join('、'),
+      meaning: (k.meaningsVi ?? k.meaningsEn).slice(0, 2).join('; '),
+    };
+  }
+  return { reading: null, meaning: null };
+}

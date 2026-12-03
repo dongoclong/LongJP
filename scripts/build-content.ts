@@ -11,7 +11,7 @@ import { assembleContent, BUILD_ITEM_LEVELS } from './build/assemble';
 import { loadAuthoredContent } from './build/authored';
 import { checkIdSnapshot, formatSnapshot, parseSnapshot } from './build/checks';
 import { insertDictionary } from './build/dictionary';
-import { writeSentences, writeState } from './build/insert';
+import { writeKanjiRef, writeSentences, writeState } from './build/insert';
 import { loadJlptLists } from './build/lists';
 import { linkSentences, loadTatoeba, type VocabForSentences } from './build/sentences';
 import { loadJmdict, loadKanjidic, loadKradfile, loadUnihan } from './build/sources';
@@ -92,6 +92,24 @@ sqlite.exec(readFileSync(contentSchemaSqlFile, 'utf8'));
 time('dictionary tables', () => insertDictionary(sqlite, jmdict.words, lists.levelBySeq));
 time('item tables', () => writeState(sqlite, state));
 if (sentenceBuild) time('sentence tables', () => writeSentences(sqlite, sentenceBuild));
+time('kanji reference', () => {
+  const learnable = new Set(
+    [...state.items.values()].filter((i) => i.type === 'kanji').map((i) => i.id.slice(2)),
+  );
+  writeKanjiRef(
+    sqlite,
+    [...kanjidic.chars.values()]
+      .filter((k) => (k.frequency !== null && k.frequency <= 2500) || learnable.has(k.char))
+      .map((k) => ({
+        char: k.char,
+        onReadings: k.on,
+        kunReadings: k.kun,
+        components: kradfile.get(k.char) ?? [],
+        strokeCount: k.strokeCount,
+        frequency: k.frequency,
+      })),
+  );
+});
 
 const lock = readLock();
 const info = sqlite.prepare('insert into build_info (key, value) values (?, ?)');

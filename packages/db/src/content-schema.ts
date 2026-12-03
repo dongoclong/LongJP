@@ -146,6 +146,19 @@ export const syllabusLevels = sqliteTable('syllabus_levels', {
   source: text('source').notNull(),
 });
 
+/**
+ * Common kanji beyond the learning set (KANJIDIC2 frequency rank ≤ 2500 + every learnable kanji)
+ * with KRADFILE components – source of 表記 wrong options: look-alike or same-On kanji (S10).
+ */
+export const kanjiRef = sqliteTable('kanji_ref', {
+  char: text('char').primaryKey(),
+  onReadings: json<string[]>('on_readings').notNull(),
+  kunReadings: json<string[]>('kun_readings').notNull(),
+  components: json<string[]>('components').notNull(),
+  strokeCount: integer('stroke_count'),
+  frequency: integer('frequency'),
+});
+
 /** Example sentences. Tatoeba sentences (s:tatoeba:<id>) are not learnable items (specs.md S10.2). */
 export const sentences = sqliteTable('sentences', {
   itemId: text('item_id').primaryKey(),

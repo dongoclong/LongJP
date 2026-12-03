@@ -433,8 +433,8 @@ Long chốt 2026-12-03: câu ví dụ lấy từ **Tatoeba**; câu test kanji h�
 - Câu ví dụ **không phải item học** (không có thẻ, không nằm trong `ids.snapshot.txt`); ID `s:tatoeba:<id>`. Tatoeba xuất bản lại hằng tuần → tập câu có thể đổi giữa các lần build, không ảnh hưởng lịch ôn. Giao diện ghi nguồn "Tatoeba #<id>" (CC BY 2.0 FR).
 
 **Dạng câu (cả test kanji và quiz cuối buổi).** Chỉ 2 dạng không cần duyệt ở S10:
-- **漢字読み:** câu Tatoeba, gạch chân từ đích, chọn cách đọc. Nhiễu theo luật S10 (đổi âm đục, thêm/bớt っ, đổi trường âm, thay cách đọc một kanji bằng âm On/Kun khác của chính kanji đó). Loại nhiễu trùng một cách đọc hợp lệ của từ.
-- **表記:** câu Tatoeba, từ đích hiện bằng kana (gạch chân), chọn cách viết. Nhiễu: thay **một** kanji của từ bằng kanji dễ nhầm (`item_links.confusable`) hoặc kanji đồng âm (cùng một âm On trong KANJIDIC2), ưu tiên kanji trong bộ học. Loại nhiễu là một cách viết có thật trong JMdict của cùng cách đọc.
+- **漢字読み:** câu Tatoeba, gạch chân từ đích, chọn cách đọc. Nhiễu theo luật S10 (đổi âm đục, thêm/bớt っ, đổi trường âm, kana nhỏ, thay cách đọc **kanji đầu** bằng âm On/Kun khác của chính kanji đó – từ nhiều kanji chỉ khi cách đọc của từ bắt đầu bằng một cách đọc của kanji đó). Mỗi nhiễu lấy từ một luật khác nhau trước; luật đơn không đủ 3 nhiễu → thêm nhiễu đổi **hai lần** theo cùng các luật. Loại nhiễu trùng một cách đọc hợp lệ của từ, và dạng kana không từ nào có (っ/ん/kana nhỏ đứng đầu; っ trước âm đục, nguyên âm, ん hoặc ở cuối; っ ngay sau ん/trường âm; ち→ぢ, つ→づ).
+- **表記:** câu Tatoeba, từ đích hiện bằng kana (gạch chân), chọn cách viết. Nhiễu: thay **một** kanji của từ bằng (a) kanji dễ nhầm (`item_links.confusable`) hoặc **giống hình** (chung ≥ 50% thành phần KRADFILE, số nét chênh ≤ 3), (b) kanji **đồng âm** (cùng một âm On trong KANJIDIC2, kanji thông dụng hơn trước). Kanji thay thế lấy trong khoảng 2500 kanji thông dụng (KANJIDIC2 frequency ≤ 2500, bảng `kanji_ref`). Loại nhiễu là một cách viết có thật trong JMdict (bất kỳ từ nào).
 - Từ không có câu Tatoeba → hiện **từ đứng một mình** (vẫn gạch chân). Không đủ 3 nhiễu → bỏ dạng đó cho từ này; cả hai dạng đều không được → bỏ từ.
 - 4 lựa chọn xáo trộn, chọn bằng phím 1–4; không hiện đúng/sai từng câu (design.md 5.5); chấm khi nộp bài.
 
@@ -442,7 +442,7 @@ Long chốt 2026-12-03: câu ví dụ lấy từ **Tatoeba**; câu test kanji h�
 - **Đến hạn** (mặc định): đã qua **3 ngày học** kể từ lần test kanji gần nhất (hoặc từ lúc có kanji đầu tiên ở trạng thái `learning`), **và** có ít nhất **5 kanji** chọn được. "Để mai" dời sang ngày học kế tiếp (`postponed_to`), dời bao nhiêu lần cũng được nhưng mỗi lần chỉ 1 ngày.
 - **Chọn kanji:** tối đa 25 câu. 60% từ **kanji mới** (lesson hoàn thành sau lần test kanji trước), 40% từ **kanji yếu** (kanji đã học còn lại, xếp theo tỉ lệ sai thẻ của kanji trong 14 ngày rồi stability thấp nhất). Một nhóm thiếu thì lấy bù từ nhóm kia.
 - **Mỗi kanji một câu**, hỏi trên một **từ đã học** (`status ∈ {learning, learned}`) có chứa kanji đó, ưu tiên từ có câu Tatoeba; xen kẽ 漢字読み / 表記. Kanji chưa có từ đã học → 漢字読み trên **kanji lẻ** (không có câu): đáp án = các âm `accepted` của thẻ `kanji-reading`, nhiễu như trên.
-- Thời gian: 12 phút (S12). Hết giờ → tự nộp, câu chưa trả lời tính **sai**.
+- Thời gian: 12 phút (S12). Hết giờ → tự nộp, câu chưa trả lời tính **sai** (giờ nộp ghi là đúng hạn chót). Đang có bài dở → mở lại bài đó, không tạo bài mới. Long bấm làm test trước hạn được, miễn đủ 5 kanji.
 - Câu sai → S10.1 (kanji lẻ → `kanji-reading`; từ: 漢字読み → `vocab-reading`, 表記 → `vocab-writing` hoặc `vocab-reading`).
 - Kết quả: số đúng theo từng dạng (漢字読み, 表記) + tổng; không có điểm JLPT ước tính (chỉ thi thử ở M7).
 
