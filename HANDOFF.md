@@ -25,7 +25,7 @@ git checkout deploy        # bỏ bước này nếu deploy đã merge vào main
 
 ## Trạng thái code
 
-- **Commit cuối:** xem `git log -1`. `main` = merge PR #4 (M4); `deploy` đi trước `main` 3 commit.
+- **Commit cuối:** xem `git log -1`. `main` = merge PR #4 (M4); `deploy` có thêm các commit chưa merge (xem `git log main..deploy`).
 - **Remote:** `origin` = `https://github.com/dongoclong/LongJP.git`. Mỗi bước xong → commit + `git push`.
 - **Thay đổi chưa commit:** không có.
 - `scripts/` giờ là package `@nihongo/scripts` trong workspace (có typecheck + vitest riêng); `@nihongo/shared/content` = zod schema YAML.
