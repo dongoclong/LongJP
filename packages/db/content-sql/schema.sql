@@ -157,6 +157,18 @@ CREATE TABLE `rules` (
 	`file_order` integer NOT NULL
 );
 
+CREATE TABLE `sentence_words` (
+	`sentence_id` text NOT NULL,
+	`item_id` text NOT NULL,
+	`start` integer NOT NULL,
+	`length` integer NOT NULL,
+	`checked` integer NOT NULL,
+	`rank` integer NOT NULL,
+	PRIMARY KEY(`item_id`, `sentence_id`)
+);
+
+CREATE INDEX `sentence_words_sentence` ON `sentence_words` (`sentence_id`);
+
 CREATE TABLE `sentences` (
 	`item_id` text PRIMARY KEY NOT NULL,
 	`ja` text NOT NULL,

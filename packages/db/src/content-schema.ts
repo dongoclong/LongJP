@@ -146,6 +146,7 @@ export const syllabusLevels = sqliteTable('syllabus_levels', {
   source: text('source').notNull(),
 });
 
+/** Example sentences. Tatoeba sentences (s:tatoeba:<id>) are not learnable items (specs.md S10.2). */
 export const sentences = sqliteTable('sentences', {
   itemId: text('item_id').primaryKey(),
   ja: text('ja').notNull(),
@@ -154,6 +155,25 @@ export const sentences = sqliteTable('sentences', {
   en: text('en'),
   audioKey: text('audio_key'),
 });
+
+/** Which vocab item a sentence shows, and where (code-unit offsets into `ja`) to underline it. */
+export const sentenceWords = sqliteTable(
+  'sentence_words',
+  {
+    sentenceId: text('sentence_id').notNull(),
+    itemId: text('item_id').notNull(),
+    start: integer('start').notNull(),
+    length: integer('length').notNull(),
+    /** Marked "~" (checked good example) in the Tatoeba index. */
+    checked: bool('checked').notNull(),
+    /** 0 = preferred sentence for this item. */
+    rank: integer('rank').notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.itemId, t.sentenceId] }),
+    index('sentence_words_sentence').on(t.sentenceId),
+  ],
+);
 
 export const phrases = sqliteTable('phrases', {
   itemId: text('item_id').primaryKey(),

@@ -28,6 +28,24 @@
       "url": "https://www.unicode.org/Public/18.0.0/ucd/Unihan.zip",
       "file": "Unihan.zip",
       "sha256": "4c93ea9c1f636451729a840978f1667a53886af37ba854fdcce109721c63d43e"
+    },
+    {
+      "id": "tatoeba-indices",
+      "license": "CC BY 2.0 FR – Tatoeba (tatoeba.org), jpn_indices from the Tanaka Corpus",
+      "url": "https://downloads.tatoeba.org/exports/jpn_indices.tar.bz2",
+      "file": "tatoeba/jpn_indices.tar.bz2",
+      "sha256": "301f93ad48285ca1fdb566e322b29980ee0c2ccf9a2c2c0e73d0f5aab52d1765",
+      "rolling": true,
+      "downloadedAt": "2026-12-03"
+    },
+    {
+      "id": "tatoeba-sentences",
+      "license": "CC BY 2.0 FR – Tatoeba (tatoeba.org)",
+      "url": "https://downloads.tatoeba.org/exports/per_language/jpn/jpn_sentences.tsv.bz2",
+      "file": "tatoeba/jpn_sentences.tsv.bz2",
+      "sha256": "ef6fb586c43ff35fdae75cbb43a07ecd49b1795a1ba547d080df50189a8a9cee",
+      "rolling": true,
+      "downloadedAt": "2026-12-03"
     }
   ],
   "jlptLists": {

@@ -76,14 +76,15 @@ pnpm build && pnpm start   # một tiến trình ở http://localhost:3000 (web 
 ## Dữ liệu (từ M2)
 
 ```bash
-pnpm content:download   # tải JMdict, KANJIDIC2, KRADFILE, Unihan về .cache/sources (~21 MB, kiểm sha256 theo content/sources.lock.json)
+pnpm content:download   # tải JMdict, KANJIDIC2, KRADFILE, Unihan, câu Tatoeba về .cache/sources (~27 MB, kiểm sha256 theo content/sources.lock.json)
+                        # Tatoeba xuất bản lại hằng tuần: có file rồi thì dùng file đó, --refresh-rolling để tải bản mới
 pnpm content:validate   # kiểm tra YAML trong content/
 pnpm content:build      # sinh data/content.db (~1 phút, ~145 MB) + data/content-build-report.json
 pnpm db:migrate         # tạo/cập nhật data/user.db
 pnpm db:backup          # sao lưu user.db vào BACKUP_DIR (đặt trong .env, ví dụ thư mục iCloud Drive)
 ```
 
-Build in báo cáo: kanji thiếu Hán Việt, từ chưa có nghĩa tiếng Việt, dòng danh sách không tra được trong JMdict. ID item mới so với `content/ids.snapshot.txt`: ID biến mất → build lỗi (specs.md S6).
+Build in báo cáo: kanji thiếu Hán Việt, từ chưa có nghĩa tiếng Việt, dòng danh sách không tra được trong JMdict, số từ có/không có câu ví dụ Tatoeba (danh sách ở `vocabWithoutSentence` của báo cáo). ID item mới so với `content/ids.snapshot.txt`: ID biến mất → build lỗi (specs.md S6).
 
 **Học trên giao diện (từ M4):** sau `pnpm content:build`, `pnpm dev`, mở http://localhost:5173. Mọi thao tác có phím tắt: `Enter` bắt đầu/nộp/câu tiếp, `Esc` thoát, `?` xem toàn bộ phím trong phiên ôn, `g d` / `g r` / `g l` / `g s` chuyển màn.
 
@@ -108,6 +109,6 @@ Lệnh đầy đủ ở `CLAUDE.md`.
 
 ## Nguồn dữ liệu
 
-JMdict, KANJIDIC2, KRADFILE/RADKFILE (EDRDG, CC BY-SA), danh sách JLPT của Jonathan Waller (tanos.co.uk, CC BY), Tatoeba (CC BY 2.0 FR), Unihan (Unicode License). Chi tiết và những nguồn **không** được import: `docs/business.md` mục 13.
+JMdict, KANJIDIC2, KRADFILE/RADKFILE (EDRDG, CC BY-SA), danh sách JLPT của Jonathan Waller (tanos.co.uk, CC BY), Tatoeba – câu ví dụ và chỉ mục `jpn_indices` (CC BY 2.0 FR), Unihan (Unicode License). Chi tiết và những nguồn **không** được import: `docs/business.md` mục 13.
 
 Repo nên để **private**.

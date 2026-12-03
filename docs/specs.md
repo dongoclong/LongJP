@@ -427,7 +427,7 @@ Nguyên tắc: **dạng câu hỏi** (format) học theo đề thật; **nội d
 Long chốt 2026-12-03: câu ví dụ lấy từ **Tatoeba**; câu test kanji hỏi trên **từ đã học có chứa kanji**. Các mục ghi "mặc định" là agent tự chọn, Long đổi được.
 
 **Câu ví dụ (Tatoeba).**
-- Nguồn: `jpn_indices` (bảng chỉ mục của Tanaka corpus: mỗi câu tiếng Nhật kèm danh sách từ gốc JMdict, cách đọc khi cần phân biệt, dạng xuất hiện trong câu, dấu `~` = ví dụ đã được kiểm tra) + `jpn_sentences_detailed` (chữ của câu).
+- Nguồn: `jpn_indices` (bảng chỉ mục của Tanaka corpus: mỗi câu tiếng Nhật kèm danh sách từ gốc JMdict, cách đọc khi cần phân biệt, dạng xuất hiện trong câu, dấu `~` = ví dụ đã được kiểm tra) + `jpn_sentences` (chữ của câu).
 - Một câu được gắn với từ vựng `v:<ent_seq>` khi chỉ mục ghi đúng từ gốc = `form` của item (và cách đọc, nếu chỉ mục có ghi, = `reading`) **và** dạng xuất hiện trong câu giống hệt `form` (không chia thể – để đáp án là đúng cách đọc của item).
 - Lọc (mặc định): câu 6–40 ký tự, từ đích xuất hiện đúng 1 lần. Mỗi từ giữ tối đa 5 câu, ưu tiên câu có `~`, rồi câu ngắn hơn, rồi ID nhỏ hơn.
 - Câu ví dụ **không phải item học** (không có thẻ, không nằm trong `ids.snapshot.txt`); ID `s:tatoeba:<id>`. Tatoeba xuất bản lại hằng tuần → tập câu có thể đổi giữa các lần build, không ảnh hưởng lịch ôn. Giao diện ghi nguồn "Tatoeba #<id>" (CC BY 2.0 FR).

@@ -5,11 +5,17 @@ import { lockFile } from './paths';
 export const JLPT_LEVEL_NUMBERS = [1, 2, 3, 4, 5] as const;
 
 const sourceSchema = z.object({
-  id: z.enum(['jmdict', 'kanjidic2', 'kradfile', 'unihan']),
+  id: z.enum(['jmdict', 'kanjidic2', 'kradfile', 'unihan', 'tatoeba-indices', 'tatoeba-sentences']),
   license: z.string(),
   url: z.url(),
   file: z.string(),
   sha256: z.string().nullable(),
+  /**
+   * Re-published under the same URL (Tatoeba, weekly): a cached file is used as is, `--update`
+   * downloads it again; sha256 + downloadedAt only record which version was last downloaded (ADR 010).
+   */
+  rolling: z.boolean().optional(),
+  downloadedAt: z.string().nullable().optional(),
 });
 
 const lockSchema = z.object({

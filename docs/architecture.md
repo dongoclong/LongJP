@@ -218,7 +218,7 @@ Không bao giờ dùng ID tự tăng của SQLite cho nội dung. Đổi slug = 
                                   data/content.db
 ```
 
-- `pnpm content:download` – tải nguồn về `.cache/sources` (gitignore). Ghi version nguồn vào `content/sources.lock.json`. Nguồn Tatoeba (`jpn_indices`, `jpn_sentences_detailed`) là **rolling** (xuất bản lại hằng tuần, URL không đổi): có file trong cache thì dùng file đó; `--update` tải lại; sha256 + ngày tải ghi vào lock chỉ để biết đang build từ bản nào (ADR 010).
+- `pnpm content:download` – tải nguồn về `.cache/sources` (gitignore). Ghi version nguồn vào `content/sources.lock.json`. Nguồn Tatoeba (`jpn_indices`, `jpn_sentences`) là **rolling** (xuất bản lại hằng tuần, URL không đổi): có file trong cache thì dùng file đó; `--refresh-rolling` (hoặc `--update`) tải lại; sha256 + ngày tải ghi vào lock chỉ để biết đang build từ bản nào (ADR 010).
 - `pnpm content:validate` – kiểm tra toàn bộ YAML; lỗi thì CI đỏ.
 - `pnpm content:build` – sinh `data/content.db` từ đầu. Bỏ qua mọi thư mục bắt đầu bằng `_` (ví dụ `content/_examples/`). Cổng `reviewed` theo specs S8.2: nội dung tự soạn chưa duyệt không vào hàng học; item import vẫn học được, override chưa duyệt bị bỏ qua.
 - Build lưu cấp JLPT cho mọi từ có trong danh sách N5–N1 (không chỉ N5–N3), để từ thêm từ Mining (specs S8.3) hiển thị đúng cấp.
