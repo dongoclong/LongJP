@@ -6,27 +6,26 @@
 
 ## Đang làm
 
-- **Milestone:** **M4 – UI cốt lõi** (Long yêu cầu 2026-12-03, sau khi merge M3 – PR #3)
-- **Branch:** `m4-core-ui`
-- **M4 đã merge (PR #4).** Branch `deploy` (Long yêu cầu 2026-12-03): thêm `dev.sh` – một lệnh cài Node/pnpm/thư viện/data rồi chạy (`./dev.sh`, `./dev.sh start`, `./dev.sh setup`).
+- **Milestone:** không có milestone đang làm. M4 đã merge (PR #4). Mốc tiếp theo: **M4b – Lộ trình + nội dung N5** (`docs/roadmap.md`) – chỉ bắt đầu khi Long bảo "làm M4b".
+- **Branch:** `deploy` (đã push, chưa merge) gồm: `dev.sh` (một lệnh cài Node/pnpm/thư viện/data rồi chạy) + business mục 12/14 (học theo bài, mục tiêu N3 12/2027, 60 phút/ngày, giữ nguyên phạm vi) + roadmap thêm M4b.
 - **Bước đang làm:** không có.
-- **Bước tiếp theo:** chờ Long merge branch `deploy`. Mốc tiếp theo là **M4b – Lộ trình + nội dung N5** (thêm 2026-12-03, trước M5) – chỉ làm khi Long bảo.
+- **Bước tiếp theo:** Long merge `deploy` vào `main` → Long bảo "làm M4b" → tạo branch `m4b-n5-curriculum` từ `main`, bước đầu tiên là sửa specs S5 (lesson theo bài) rồi mới code.
 
-## Kế hoạch của bước/task hiện tại
+## Chuyển sang máy khác (Long hoặc account khác)
 
-M4 theo `docs/roadmap.md` + `docs/design.md`. Mỗi bước xong → test → commit + push. Không làm: Stats chi tiết, nghe, test định kỳ, streak UI, Telegram.
+```bash
+git clone https://github.com/dongoclong/LongJP.git nihongo-app && cd nihongo-app
+git checkout deploy        # bỏ bước này nếu deploy đã merge vào main
+./dev.sh start             # cài đủ thứ, tạo data/content.db lần đầu (~1 phút), mở http://localhost:3000
+```
 
-- [x] D1 Thư viện + `styles/tokens.css` (design §10) + font tự host + router + khung app (nav trái desktop / dưới mobile) + dark mode
-- [x] D2 API bổ sung cho UI: `GET/PUT /api/settings` (thẻ mới/ngày, ngưỡng mở khóa), `POST /lessons/complete` trả câu hỏi quiz, item detail kèm tiến độ + lịch sử ôn, rule detail kèm item thuộc rule
-- [x] D3 Component chung: `Kbd`, `GradeMark` ○△×, `JapaneseText`/`Furigana`, `RegisterTag`, `JlptBadge`, `StudyCard`, `AnswerInput` (kana/ime/vi + choice, IME composition), `useHotkeys`, `lib/tts.ts`; test
-- [x] D4 Phiên Review: store Zustand, chấm sơ bộ FE + server xác nhận, near/other/Z/E, 2 pha phím tắt, tải trước; test
-- [x] D5 Màn Lesson (+ quiz), Dashboard, Item detail, Rule detail, Settings
-- [x] D6 Playwright e2e (○ / △ / × / "âm khác" / Z) với content.db fixture + job CI
-- [x] D7 Checklist design §12, ngân sách §7.2, README/roadmap; mở PR
+- Windows: chạy trong Git Bash, cài Node 24 trước (README mục "Chạy lần đầu").
+- **Tiến độ học (`data/user.db`) không nằm trong git** → máy mới bắt đầu từ đầu. Muốn mang theo: `pnpm db:backup` (cần `BACKUP_DIR` trong `.env`, ví dụ thư mục iCloud/Google Drive) hoặc copy `data/user.db` khi app đang tắt, rồi đặt vào `data/` của máy mới.
+- Máy Windows hiện tại có `user.db` với 1 lô kanji đã học thử (10 kanji, 20 thẻ).
 
 ## Trạng thái code
 
-- **Commit cuối:** xem `git log -1`. `main` = merge PR #1 (M1).
+- **Commit cuối:** xem `git log -1`. `main` = merge PR #4 (M4); `deploy` đi trước `main` 3 commit.
 - **Remote:** `origin` = `https://github.com/dongoclong/LongJP.git`. Mỗi bước xong → commit + `git push`.
 - **Thay đổi chưa commit:** không có.
 - `scripts/` giờ là package `@nihongo/scripts` trong workspace (có typecheck + vitest riêng); `@nihongo/shared/content` = zod schema YAML.
