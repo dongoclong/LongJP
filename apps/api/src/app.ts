@@ -9,6 +9,7 @@ import { itemRoutes } from './routes/items';
 import { lessonRoutes } from './routes/lessons';
 import { reviewRoutes } from './routes/reviews';
 import { settingsRoutes } from './routes/settings';
+import { streakRoutes } from './routes/streak';
 import { testRoutes } from './routes/tests';
 
 export interface AppOptions {
@@ -25,6 +26,7 @@ const LEARNING_PATHS = [
   '/rules',
   '/stats',
   '/tests',
+  '/streak',
   '/settings',
 ];
 
@@ -37,6 +39,7 @@ function learningRoutes(ctx: ServiceContext) {
     .route('/rules', itemRoutes(ctx, 'rule'))
     .route('/stats', statsRoutes(ctx))
     .route('/tests', testRoutes(ctx))
+    .route('/streak', streakRoutes(ctx))
     .route('/settings', settingsRoutes(ctx));
 }
 

@@ -295,7 +295,8 @@ function Prompt({ question, small = false }: { question: TestQuestion; small?: b
 function TestResultView({ result }: { result: TestResult }) {
   const navigate = useNavigate();
   const r = t.result;
-  const toReview = result.madeDue > 0;
+  // any wrong answer means something to review – its card may already have been due (S10.1)
+  const toReview = result.score.correct < result.score.total;
   const shown = result.questions.filter((q) => !q.correct || q.flagged);
 
   useHotkeys({
@@ -327,7 +328,7 @@ function TestResultView({ result }: { result: TestResult }) {
 
       <div className="flex flex-col gap-3">
         <p className="text-sm text-muted-foreground">
-          {toReview ? r.madeDue(result.madeDue) : r.allRight}
+          {!toReview ? r.allRight : result.madeDue > 0 ? r.madeDue(result.madeDue) : r.alreadyDue}
         </p>
         <div className="flex flex-wrap gap-3">
           {toReview && (

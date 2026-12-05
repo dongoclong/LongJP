@@ -6,7 +6,7 @@ Chạy local trên macOS (Windows cũng chạy được), CI trên GitHub Action
 
 ## Trạng thái
 
-Xong **M5 – Nghe, thống kê, kiểm tra định kỳ** (chờ review): ngoài học/ôn bằng bàn phím (M4) có tốc độ đọc cho bài nghe, màn Thống kê, Mẹo hôm nay, test kanji 3 ngày/lần và quiz cuối buổi dạng đề JLPT (漢字読み, 表記) dùng câu ví dụ Tatoeba. Chưa có streak (M5b), Telegram (M5c). Chi tiết: [`docs/roadmap.md`](docs/roadmap.md).
+Xong **M5b – Streak dễ thương** (chờ review): ngoài học/ôn bằng bàn phím (M4), nghe, thống kê, test kanji và quiz cuối buổi (M5), giờ có chuỗi ngày học với Ryū-chan lớn dần, vé 有給休暇, cấp bậc 新入社員 → 会長, thẻ tem hanko tháng, kỳ nghỉ dài và màn chúc mừng cuối phiên. Chưa có Telegram (M5c). Chi tiết: [`docs/roadmap.md`](docs/roadmap.md).
 
 ## Tài liệu
 
@@ -87,6 +87,8 @@ pnpm db:backup          # sao lưu user.db vào BACKUP_DIR (đặt trong .env, v
 Build in báo cáo: kanji thiếu Hán Việt, từ chưa có nghĩa tiếng Việt, dòng danh sách không tra được trong JMdict, số từ có/không có câu ví dụ Tatoeba (danh sách ở `vocabWithoutSentence` của báo cáo). ID item mới so với `content/ids.snapshot.txt`: ID biến mất → build lỗi (specs.md S6).
 
 **Học trên giao diện (từ M4):** sau `pnpm content:build`, `pnpm dev`, mở http://localhost:5173. Mọi thao tác có phím tắt: `Enter` bắt đầu/nộp/câu tiếp, `Esc` thoát, `?` xem toàn bộ phím trong phiên ôn, `g d` / `g r` / `g l` / `g t` (thống kê) / `g s` chuyển màn.
+
+**Streak (từ M5b):** học xong một phiên Review/Lesson là ngày đó được tính (đóng dấu hanko). Bấm Ryū-chan ở góc Dashboard để xem chuỗi, vé, cấp bậc và thẻ tem tháng; kỳ nghỉ dài bật trong Cài đặt.
 
 **Kiểm tra định kỳ (từ M5):** Dashboard hiện "Test kanji đến hạn" sau 3 ngày học (phím `T`, hoặc "Để mai"); cuối phiên ôn/học có quiz (phím `Q`). Trong bài: `1–4` chọn, `←/→` chuyển câu, `M` đánh dấu, `N` nộp bài, `Esc` thoát (bài vẫn giữ, làm tiếp sau).
 

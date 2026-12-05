@@ -114,3 +114,37 @@
     transition-duration: 0ms !important;
   }
 }
+
+/* streak celebration (design.md §7.1: transform/opacity only, ≤ 2 s, none when motion is reduced) */
+@keyframes celebrate-stamp {
+  from {
+    opacity: 0;
+    transform: scale(1.8) rotate(8deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+@keyframes celebrate-pop {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.celebrate-stamp {
+  animation: celebrate-stamp var(--dur-mark) var(--ease-mark) both;
+}
+.celebrate-pop {
+  animation: celebrate-pop 400ms var(--ease-standard) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .celebrate-stamp,
+  .celebrate-pop {
+    animation: none;
+  }
+}

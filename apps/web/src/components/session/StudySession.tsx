@@ -9,7 +9,7 @@
  * - listening cards: Enter on the empty box plays the sentence again (answering phase).
  */
 import type { QuestionDto } from '@nihongo/shared';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { useStore } from 'zustand';
@@ -19,6 +19,8 @@ import { useFuriganaStore } from '@/components/common/furigana-store';
 import { JapaneseText } from '@/components/common/JapaneseText';
 import { Kbd, Shortcut } from '@/components/common/Kbd';
 import { StudyCard } from '@/components/common/StudyCard';
+import { CelebrationHost } from '@/components/streak/CelebrationHost';
+import { recordSessionEnd } from '@/components/streak/celebration';
 import { Button } from '@/components/ui/button';
 import { vi } from '@/i18n/vi';
 import { useHotkeys } from '@/lib/hotkeys';
@@ -46,6 +48,8 @@ export interface StudySessionProps {
   api?: SessionApi;
   /** Shown under the summary when the session ends with at least one answer (quiz offer). */
   afterSession?: React.ReactNode;
+  /** Count the study day for the streak when the session ends (specs.md S3.7). Default on. */
+  recordStreak?: boolean;
 }
 
 export function StudySession({
@@ -56,7 +60,10 @@ export function StudySession({
   onExit,
   api = sessionApi,
   afterSession,
+  recordStreak = true,
 }: StudySessionProps) {
+  const queryClient = useQueryClient();
+  const recorded = useRef(false);
   const [store] = useState(() => createSessionStore(mode, questions, api));
   const state = useStore(store);
   const [finished, setFinished] = useState(questions.length === 0);
@@ -108,7 +115,23 @@ export function StudySession({
   // leaving the page sends a pending right answer
   useEffect(() => () => store.getState().flush(), [store]);
 
+  /** Once per session, after the answers reached the server (S3.1: ≥ 1 answer). */
+  function recordEnd() {
+    if (!recordStreak || recorded.current || store.getState().answered === 0) return;
+    recorded.current = true;
+    store.getState().flush();
+    void store
+      .getState()
+      .settled()
+      .then(() => recordSessionEnd(queryClient));
+  }
+
+  useEffect(() => {
+    if (finished) recordEnd();
+  });
+
   function leave() {
+    recordEnd();
     store.getState().flush();
     tts.stop();
     onExit();
@@ -178,6 +201,7 @@ export function StudySession({
             </Kbd>
           </Button>
           {state.answered > 0 && afterSession}
+          <CelebrationHost />
         </section>
       </SessionFrame>
     );

@@ -74,11 +74,18 @@ test('review session: × then Z, ○, other, △ then ○ – keyboard only, no 
   expect(await settledBox(page, KANA_BOX)).toEqual(cardBefore);
   await page.keyboard.press('Enter');
 
-  // end of session → back to Hôm nay
+  // end of session → the day is counted: the hanko is stamped (M5b, specs.md S3.7);
+  // any key skips it without also acting on the page below
   await expect(page.getByText('Xong phiên')).toBeVisible();
   await expect(page.getByText('3 / 3 câu đúng')).toBeVisible();
+  const stamp = page.getByRole('dialog', { name: 'Hôm nay đã học xong!' });
+  await expect(stamp).toBeVisible();
+  await page.keyboard.press('Space');
+  await expect(stamp).toBeHidden();
+  await expect(page).toHaveURL(/\/review$/);
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/$/);
+  await expect(page.getByRole('link', { name: /1日/ })).toBeVisible();
 
   // the server kept every answer
   const item = await (await request.get(`/api/items/${encodeURIComponent('k:晴')}`)).json();

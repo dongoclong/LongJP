@@ -2,13 +2,16 @@
  * "Hôm nay" (design.md §5.2): a day sheet read top to bottom, not a grid of stat cards.
  * One primary action: start reviewing, or learn new when nothing is due.
  * Order (§5.2): today's work → tip of the day → weak rules → progress (specs.md S14).
- * Culture story and streak come in later milestones.
+ * Ryū-chan + streak sit small in the top-right corner (§5.2). Culture story comes in M7.
  */
 import { Link, useNavigate } from 'react-router';
 import { AccuracyRow } from '@/components/common/AccuracyRow';
 import { Kbd } from '@/components/common/Kbd';
 import { ProgressRule } from '@/components/common/ProgressRule';
 import { formatStudyDay } from '@/components/item/format';
+import { useStreakQuery } from '@/components/streak/api';
+import { StreakCorner } from '@/components/streak/StreakCorner';
+import { StreakNotice } from '@/components/streak/StreakNotice';
 import { KanjiTestDue } from '@/components/tests/KanjiTestDue';
 import { Button } from '@/components/ui/button';
 import { vi } from '@/i18n/vi';
@@ -36,6 +39,7 @@ export function DashboardPage() {
   const dashboard = useDashboardQuery();
   const coverage = useCoverageQuery();
   const d = dashboard.data;
+  const streak = useStreakQuery();
 
   const dueNow = d?.reviews.dueNow ?? 0;
   const canLearn = (d?.lessons.nextBatchSize ?? 0) > 0;
@@ -79,13 +83,17 @@ export function DashboardPage() {
 
   return (
     <div className="flex flex-col gap-8">
-      <h1 className="text-xl font-semibold">
-        {t.title}
-        <span className="font-normal text-muted-foreground">
-          {' · '}
-          {d ? formatStudyDay(d.studyDay) : ''}
-        </span>
-      </h1>
+      <div className="flex items-start justify-between gap-4">
+        <h1 className="pt-3 text-xl font-semibold">
+          {t.title}
+          <span className="font-normal text-muted-foreground">
+            {' · '}
+            {d ? formatStudyDay(d.studyDay) : ''}
+          </span>
+        </h1>
+        <StreakCorner />
+      </div>
+      <StreakNotice notice={streak.data?.notice ?? null} />
 
       <section className="flex flex-col gap-4">
         <div className="flex flex-wrap gap-x-16 gap-y-4">

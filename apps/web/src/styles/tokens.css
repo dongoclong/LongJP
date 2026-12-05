@@ -73,6 +73,17 @@
   --mark: var(--shu);
   --growth: var(--wakatake);
   --caution: var(--yamabuki);
+  /* streak badges drawn in the style of Long's sticker sheet (design/stickers/README.md);
+     illustrations keep their own colors in dark mode, like the stickers themselves */
+  --ticket-bg: #fef3d7;
+  --ticket-line: #e9a15a;
+  --ticket-ink: #8a4f05;
+  --rank-bg: #e6f6ef;
+  --rank-line: #7ccfae;
+  --rank-ink: #1f7a58;
+  --secret-bg: #fdeef3;
+  --secret-line: #e58aa8;
+  --secret-ink: #c2416f;
   --font-ui: "Be Vietnam Pro", system-ui, sans-serif;
   --font-ja: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
   --font-study: "Klee One", "Noto Sans JP", serif;

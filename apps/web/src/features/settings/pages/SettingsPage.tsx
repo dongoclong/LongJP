@@ -2,6 +2,7 @@ import { Button } from '@/components/ui/button';
 import { vi } from '@/i18n/vi';
 import { LearningSettings } from '../components/LearningSettings';
 import { ThemeSwitch } from '../components/ThemeSwitch';
+import { VacationSettings } from '../components/VacationSettings';
 import { VoiceCheck } from '../components/VoiceCheck';
 import { useHealthQuery } from '../hooks/useSettings';
 
@@ -12,6 +13,7 @@ export function SettingsPage() {
     <div className="flex max-w-xl flex-col gap-8">
       <h1 className="text-xl font-semibold">{vi.settings.title}</h1>
       <LearningSettings />
+      <VacationSettings />
       <ThemeSwitch />
       <VoiceCheck />
       <section className="flex flex-col gap-2 border-t pt-6">

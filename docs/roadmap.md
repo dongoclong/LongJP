@@ -13,8 +13,8 @@
 | M2 – DB + content pipeline (N5) | ✅ Xong (2026-12-03) | M1 | Danh sách JLPT: tanos qua Bluskyo/JLPT_Vocabulary (mặc định business §14) |
 | M3 – SRS core + chấm bài (API) | ✅ Merge (PR #3, 2026-12-03) | M2 | |
 | M4 – UI cốt lõi | ✅ Merge (PR #4, 2026-12-03) | M3 | `dev.sh` merge (PR #5) |
-| M5 – Nghe, thống kê, kiểm tra định kỳ (quiz + test kanji) | ✅ Code xong (2026-12-04), chờ Long review PR | M4 | Câu ví dụ Tatoeba, test kanji theo specs S10.2 |
-| M5b – Streak dễ thương | ⬜ | M4 | |
+| M5 – Nghe, thống kê, kiểm tra định kỳ (quiz + test kanji) | ✅ Merge (PR #6, 2026-12-05) | M4 | Câu ví dụ Tatoeba, test kanji theo specs S10.2 |
+| M5b – Streak dễ thương | ✅ Code xong (2026-12-05), chờ Long review PR | M4 | Mặc định ở specs S3.7 |
 | M5c – Telegram bot cấp 1–2 | ⬜ | M5, M5b | |
 | M6 – Mining + AI (+ bot cấp 3) | ⬜ | M5 | |
 | M6b – Lấp khoảng trống BrSE | ⬜ | M6 | G1–G3 ưu tiên cao |
@@ -108,15 +108,17 @@ Ghi chú 2026-12-03: đo bằng Playwright trên bản build với `content.db` 
 
 Ghi chú 2026-12-04: Long chốt câu ví dụ lấy từ Tatoeba (`jpn_indices` – liên kết câu ↔ từ JMdict, nguồn rolling, ADR 010) và câu test kanji hỏi trên từ đã học chứa kanji (specs S10.2). N5: 2907 câu cho 630/662 từ. Nhiễu sinh theo luật từ dữ liệu import: 漢字読み 489/500 từ có kanji, 表記 395/500 (kanji giống hình theo KRADFILE + đồng âm, bảng `kanji_ref` ~2500 kanji), kanji lẻ 74/79. Đề không gửi đáp án tới trình duyệt; hết giờ tự nộp, câu bỏ trống tính sai. "Xong khi" kiểm bằng: test tích hợp `apps/api/src/tests.test.ts` (đến hạn, Để mai, hết giờ, S10.1), `stats.test.ts` (tỉ lệ theo rule từ dữ liệu ghi thật qua API), e2e `apps/web/e2e/tests.spec.ts`, và chạy thử trên content.db N5 thật (test 30 kanji: Dashboard → T → làm bài → kết quả → Stats, không lỗi console; 375px + dark). Tốc độ TTS lưu ở trình duyệt; thẻ nghe: Enter khi ô trống = nghe lại, S đổi tốc độ.
 
-## M5b – Streak dễ thương (business.md 10.1, specs.md S3)
-- [ ] Bảng `streak` + `settleStreak()` + `recordCompletion()` (specs.md S3.4, S3.6); pass `docs/test-cases/streak.yaml`
-- [ ] Kỳ nghỉ dài trong Settings
-- [ ] Sticker: sao chép `design/stickers/` → `apps/web/public/stickers/`; `RyuChan` chọn ảnh theo bảng mốc trong README của thư mục; thẻ tem hanko tháng
-- [ ] Component `LeaveTicket`, `RankBadge` (8 cấp), `SecretTitle` vẽ bằng code theo style sticker
-- [ ] Màn chúc mừng cuối phiên (≤ 2 giây, bỏ qua bằng phím bất kỳ)
+## M5b – Streak dễ thương (business.md 10.1, specs.md S3) ✅
+- [x] Bảng `streak` + `settleStreak()` + `recordCompletion()` (specs.md S3.4, S3.6); pass `docs/test-cases/streak.yaml`
+- [x] Kỳ nghỉ dài trong Settings
+- [x] Sticker: sao chép `design/stickers/` → `apps/web/public/stickers/`; `RyuChan` chọn ảnh theo bảng mốc trong README của thư mục; thẻ tem hanko tháng
+- [x] Component `LeaveTicket`, `RankBadge` (8 cấp), `SecretTitle` vẽ bằng code theo style sticker
+- [x] Màn chúc mừng cuối phiên (≤ 2 giây, bỏ qua bằng phím bất kỳ)
 
 **Xong khi:** golden streak xanh; tắt máy 3 ngày rồi mở lại → vé được dùng/đứt chuỗi đúng specs.
 **Không làm:** thông báo Telegram (M5c).
+
+Ghi chú 2026-12-05: golden `streak.yaml` (9 case) phát lại từng ngày qua `recordCompletion`/`settleStreak` – xanh; "tắt máy rồi mở lại" kiểm bằng test API (`apps/api/src/streak.test.ts`: nghỉ 2 ngày không vé → đứt, Ryū-chan ngủ, học lại → thức dậy ở giai đoạn "nở"; kỳ nghỉ 3 ngày → chuỗi giữ nguyên) và settle lúc khởi động + mỗi khi sang ngày học (`startStreakTimer`). Mặc định agent chọn ghi ở specs S3.7 (đóng dấu hanko mỗi ngày đầu tiên, chúc mừng khi chạm mốc; ghi nhận qua `POST /api/streak/complete` khi phiên kết thúc hoặc thoát bằng Esc sau ≥ 1 câu). Đã xem trên trình duyệt với content.db N5 thật: mốc 7 ngày (Ryū-chan mọc sừng + 主任 + vé), trang Streak, thẻ tem tháng, kỳ nghỉ – 1280px/375px, sáng/tối, không lỗi console. Sửa kèm bug M5: màn kết quả test báo "Đúng hết" khi thẻ của câu sai đã đến hạn sẵn.
 
 ## M5c – Telegram bot cấp 1–2 (business.md 8.1c)
 - [ ] `NotificationChannel` Telegram bằng grammY, long polling, khởi động cùng `apps/api` khi `TELEGRAM_ENABLED=true`
@@ -183,11 +185,16 @@ Ghi chú 2026-12-04: Long chốt câu ví dụ lấy từ Tatoeba (`jpn_indices`
 - (M5) Tham số test kanji (khoảng cách, số câu, thời gian, tối thiểu kanji) đã đọc từ `settings.kanjiTest` nhưng chưa có ô trong Settings (S12 ghi "chỉnh được"). Thêm UI khi Long cần.
 - (M5) Test kanji khi Long mới học kanji (chưa học từ chứa nó) hỏi kanji lẻ – ít giống đề thật; sẽ tự tốt lên khi học từ vựng. Có thể ưu tiên kanji đã có từ đã học.
 - (M5) Màn kết quả test chưa có biểu đồ xu hướng qua các lần (business 8.1b) – làm cùng thi thử M7.
+- (M5b) **Lời chúc theo văn phong của Ryū-chan** (business 10.1: câu tiếng Nhật có furigana + nghĩa + nhãn văn phong ở mỗi mốc, kính ngữ "quá đà" ở mốc cao) chưa làm: là nội dung tự soạn → cần loại YAML mới (vd `content/streak/messages.yaml`) + Long duyệt (`reviewed: true`) trước khi hiện.
+- (M5b) **Cần Long xác nhận:** design.md §6 tả `HankoStamp` vẽ bằng code (vòng viền Shu 2.5px, chữ 龍); `design/stickers/README.md` nói dùng ảnh `hanko-ryu`. Đang dùng ảnh của Long (xoay -12°). Nếu chọn bản vẽ code thì sửa design.md hoặc README cho khớp.
+- (M5b) Đoạn nghỉ có ngày kỳ nghỉ chen giữa đang tính là hai đoạn riêng; S3.4 nói "liên tiếp" nên hiểu theo nghĩa đen.
 - (M7) `content.db` ~145 MB chủ yếu do từ điển đầy đủ; nếu chậm/khó đóng gói release thì xem lại (chỉ giữ entry common, hoặc tách `dict.db`).
 
 ---
 
 ## Nhật ký thay đổi lớn
+- 2026-12-05: M5b code xong trên `m5b-streak` (streak + vé 有給 + kỳ nghỉ, Ryū-chan, cấp bậc, danh hiệu ẩn, thẻ tem tháng, màn chúc mừng cuối phiên).
+- 2026-12-05: M5 merge (PR #6). Bắt đầu M5b.
 - 2026-12-04: M5 code xong trên `m5-listening-stats-tests` (Tatoeba, tốc độ TTS, Stats + Mẹo hôm nay, test kanji + quiz cuối buổi với nhiễu sinh theo luật, màn test/kết quả, e2e).
 - 2026-12-03: M4 merge (PR #4), `dev.sh` merge (PR #5). Bắt đầu M5. Long chốt: câu ví dụ lấy từ Tatoeba; test kanji hỏi trên từ đã học chứa kanji (specs S10.2).
 - 2026-12-03: M4 code xong trên branch `m4-core-ui` (design tokens + font tự host, component học, phiên Review/quiz Lesson bằng bàn phím, Dashboard, Lesson, Item/Rule detail, Settings, e2e Playwright). M3 merge (PR #3).
