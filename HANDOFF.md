@@ -6,36 +6,34 @@
 
 ## Đang làm
 
-- **Milestone:** **M5 – Nghe, thống kê, kiểm tra định kỳ** (Long bảo "bắt đầu làm tiếp" 2026-12-03, sau khi merge M4 – PR #4 và `deploy` – PR #5)
-- **Branch:** `m5-listening-stats-tests`
-- **Bước đang làm:** không có. **M5 code xong** (E0–E6), mọi kiểm tra xanh.
-- **Bước tiếp theo:** chờ Long merge PR #6. Sau khi merge: `git checkout main && git pull`, chạy lại kiểm tra. M5b chỉ làm khi Long bảo.
+- **Milestone:** **M5b – Streak dễ thương** (Long bảo "bắt đầu làm đi" 2026-12-05, sau khi merge M5 – PR #6)
+- **Branch:** `m5b-streak`
+- **Bước đang làm:** F0 – docs (HANDOFF, roadmap, specs S3.7). File: `HANDOFF.md`, `docs/roadmap.md`, `docs/specs.md`.
+- **Bước tiếp theo:** F1 – service streak + golden test.
 
 ## Kế hoạch của bước/task hiện tại
 
-M5 theo `docs/roadmap.md`. Quyết định của Long (2026-12-03, đã ghi specs S10.2): **import Tatoeba** làm câu ví dụ; câu test kanji hỏi trên **từ đã học chứa kanji** (kanji chưa có từ đã học → hỏi kanji lẻ). Không làm: thi thử (M7), câu hỏi cần duyệt (文脈規定, 文法形式…), AI.
+M5b theo `docs/roadmap.md`, business 10.1, specs S3, `design/stickers/README.md`. Không làm: thông báo Telegram (M5c). Mặc định agent chọn (ghi specs S3.7, Long đổi được): phiên đầu tiên hoàn thành trong ngày → đóng dấu hanko ngắn; chạm mốc → màn chúc mừng; lời chúc tiếng Nhật của Ryū-chan để Đề xuất (cần nội dung đã duyệt).
 
-- [x] E0 Docs: HANDOFF, roadmap (M4 đã merge), specs S10.2 (test kanji, quiz cuối buổi, nguồn câu), architecture (Tatoeba, ADR 010)
-- [x] E1 Tatoeba: `content:download` thêm `jpn_indices` + `jpn_sentences_detailed` (nguồn "rolling", giải nén bz2 bằng `seek-bzip`); `content:build` sinh `sentences` + `sentence_words` (câu ↔ từ vựng trong bộ học, lọc câu ngắn, ưu tiên câu đã kiểm `~`); báo cáo số từ có/không có câu; test
-- [x] E2 Tốc độ đọc (0.75/1.0/1.25) trong Settings + phím đổi nhanh trong phiên; thẻ `listening-dictation` chạy đủ trên UI
-- [x] E3 Stats API + màn Stats (theo rule/kỹ năng/cấp, độ phủ, lỗi lặp lại 7 ngày); Dashboard "Mẹo hôm nay" + 3 mẹo yếu (S14)
-- [x] E4 Sinh câu 漢字読み/表記 (S10, nhiễu theo luật) + chọn đề test kanji (60/40) + quiz cuối buổi; API `/api/tests/*`; câu sai → `due = now` (S10.1); test
-- [x] E5 Web: màn Test (1–4, đồng hồ, đánh dấu), màn kết quả, Dashboard "Test kanji đến hạn · Để mai", quiz cuối buổi sau Review/Lesson
-- [x] E6 e2e test kanji, checklist design §12, README/roadmap; mở PR
+- [ ] F0 Docs: HANDOFF, roadmap (M5 merge), specs S3.7 (API, màn chúc mừng, giai đoạn Ryū-chan, vé, kỳ nghỉ)
+- [ ] F1 `services/streak.ts`: `settleStreak()` + `recordCompletion()` + cấp bậc/giai đoạn/danh hiệu; golden `docs/test-cases/streak.yaml`; `GET /api/streak`, `POST /api/streak/complete`; settle lúc khởi động + mỗi lần sang ngày học
+- [ ] F2 Kỳ nghỉ dài: API + ô trong Settings
+- [ ] F3 Sticker → `apps/web/public/stickers/`; `RyuChan`, `HankoStamp`, `LeaveTicket`, `RankBadge`, `SecretTitle`; góc Dashboard; trang Streak (thẻ tem tháng)
+- [ ] F4 Cuối phiên Review/Lesson: ghi nhận hoàn thành + màn chúc mừng (≤ 2 s, phím bất kỳ bỏ qua)
+- [ ] F5 e2e, checklist design §12, README/roadmap; mở PR
 
 ## Trạng thái code
 
-- **Commit cuối:** xem `git log -1`. `main` = merge PR #5 (`deploy`).
+- **Commit cuối:** xem `git log -1`. `main` = merge PR #6 (M5).
 - **Remote:** `origin` = `https://github.com/dongoclong/LongJP.git`. Mỗi bước xong → commit + `git push`.
 - **Thay đổi chưa commit:** không có.
 - `scripts/` giờ là package `@nihongo/scripts` trong workspace (có typecheck + vitest riêng); `@nihongo/shared/content` = zod schema YAML.
 - `packages/db`: migration user.db ở `packages/db/migrations/0000_user_db.sql` (**đã commit → không sửa**, đổi schema thì `pnpm db:generate` sinh file mới); `content-sql/schema.sql` sinh lại được. `better-sqlite3` được phép build trong `pnpm-workspace.yaml`.
 - `pnpm content:build` hiện ~1 phút (vacuum chiếm phần lớn), `content.db` ~145 MB. Tra tiếng Anh (FTS trên gloss) xếp hạng còn kém – để M6 (Mining).
-- **Kiểm tra lần cuối:** 2026-12-04 trên macOS, branch M5: lint/typecheck xanh, 240 test (unit + tích hợp), `content:validate`, e2e 2/2 xanh.
+- **Kiểm tra lần cuối:** 2026-12-05 trên macOS, `main` = afa1b84 (merge PR #6): lint/typecheck xanh, 240 test, `content:validate`, e2e 2/2; CI `check` + `e2e` xanh.
 
 ## Đang chờ Long
 
-- Merge PR #6 (M5): https://github.com/dongoclong/LongJP/pull/6 – đã mở, CI `check` + `e2e` xanh trên `5d862d2`, merge được (2026-12-05: chưa merge).
 - Mục "Đề xuất" mới của M5 trong `docs/roadmap.md` (UI cho tham số test kanji, nút "Thêm vào hàng ôn" của Mẹo hôm nay, biểu đồ xu hướng). Không chặn.
 - Mục "Đề xuất" trong `docs/roadmap.md` (quota 30 vs lô 20 thẻ, Hán Việt Nôm 年/二, các mục M2/M4). Không chặn.
 
@@ -70,6 +68,7 @@ M5 theo `docs/roadmap.md`. Quyết định của Long (2026-12-03, đã ghi spec
 
 ## Nhật ký phiên (mới nhất trên cùng, tối đa 10 dòng)
 
+- 2026-12-05 · M5 merge (PR #6), kiểm tra trên main xanh. Bắt đầu M5b trên `m5b-streak`.
 - 2026-12-04 · M5 code xong trên `m5-listening-stats-tests` (E0–E6). Dừng ở: chờ Long mở PR + merge.
 - 2026-12-03 · Máy Mac: `./dev.sh setup` + kiểm tra xanh. `deploy` đã merge (PR #5). Bắt đầu M5 trên `m5-listening-stats-tests`.
 - 2026-12-03 · M4 merge (PR #4). Long cần chạy app từ máy khác bằng một lệnh → `dev.sh` trên branch `deploy`.
@@ -79,4 +78,3 @@ M5 theo `docs/roadmap.md`. Quyết định của Long (2026-12-03, đã ghi spec
 - 2026-12-03 · M2 merge (PR #2). Bắt đầu M3 trên `m3-srs-core`.
 - 2026-12-03 · M2 code xong trên `m2-content-pipeline` (B1–B8). Dừng ở: chờ Long mở PR + merge.
 - 2026-12-03 · Long yêu cầu dựng base: làm M1 trên `m1-scaffold`, mọi kiểm tra local xanh. Dừng ở: chờ Long mở PR để CI chạy.
-- 2026-12-03 · Repo GitHub là `dongoclong/LongJP` (không phải `nihongo-app`); đã push `main`. Máy Windows này chưa có `gh` CLI.

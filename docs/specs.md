@@ -110,6 +110,24 @@ Màn chúc mừng hiện cuối phiên (business 10.1), nên streak phải tăng
 
 Danh hiệu ẩn イケメンBrSE tính theo `bestStreak` (giống cấp bậc, không mất).
 
+### S3.7 Mốc, màn chúc mừng và API (M5b)
+
+Các mục dưới là **mặc định agent chọn** khi làm M5b (2026-12-05); Long đổi được.
+
+| Mốc | Theo | Giá trị |
+|---|---|---|
+| Giai đoạn Ryū-chan | `currentStreak` | trứng 0–2 · nở 3–6 · mọc sừng 7–13 · mọc cánh 14–29 · biết bay 30–99 · trưởng thành ≥ 100 (`design/stickers/README.md`). Streak đứt → **ngủ** (sticker `ryu-sleeping`) cho tới ngày học tiếp theo; thức dậy thì giai đoạn = theo streak mới nhưng **không thấp hơn "nở"** nếu `bestStreak` ≥ 3 |
+| Cấp bậc | `bestStreak` | chưa có (< 3) · 新入社員 3 · 主任 7 · 係長 14 · 課長 30 · 部長 60 · 本部長 80 · 社長 100 · 会長 365 |
+| Danh hiệu ẩn | `bestStreak` | イケメンBrSE khi ≥ 100 |
+
+- **Ghi nhận hoàn thành:** web gọi `POST /api/streak/complete` khi một phiên Review/Lesson kết thúc (hết thẻ hoặc thoát bằng Esc) mà phiên đó đã trả lời ≥ 1 thẻ. Server chỉ ghi khi hôm nay có ít nhất một dòng `review_logs` mode `lesson`/`review` (S3.1), rồi chạy `recordCompletion(today)`. Gọi lại trong ngày không cộng thêm.
+- **Kết quả trả về:** trạng thái streak + `celebrate`: `stamp` (lần hoàn thành đầu tiên trong ngày – đóng dấu hanko vào thẻ tem tháng), cộng thêm các mốc vừa chạm: giai đoạn Ryū-chan mới, cấp bậc mới, danh hiệu ẩn, vé mới.
+- **Màn chúc mừng:** chỉ ở cuối phiên (không chen giữa lúc ôn). Có mốc → Ryū-chan + mốc (huy hiệu cấp bậc / vé / danh hiệu); không có mốc mà là lần đầu trong ngày → con dấu hanko đóng xuống. Tổng ≤ 2 giây, phím bất kỳ hoặc bấm để bỏ qua; `prefers-reduced-motion` → hiện tĩnh.
+- **Lời chúc tiếng Nhật của Ryū-chan** (business 10.1) cần nội dung tự soạn đã duyệt (`reviewed: true`) → chưa làm ở M5b, ghi ở mục Đề xuất của roadmap.
+- **Settle:** khi server khởi động, mỗi phút kiểm tra nếu đã sang ngày học mới, và trước `GET /api/streak`. Kết quả settle có dùng vé hoặc đứt chuỗi → ghi `settings.streakNotice` (Dashboard hiện 1 dòng trong ngày đó) + một dòng `notifications` kind `streak_settled` chưa gửi (để M5c gửi Telegram).
+- **Kỳ nghỉ dài:** một kỳ tại một thời điểm, `from` ≥ hôm nay, `to` ≥ `from`, tối đa 14 ngày. Hủy được bất cứ lúc nào: ngày đã qua vẫn tính là nghỉ, từ hôm nay trở đi thì không. Ngày đã settle không đổi.
+- **Thẻ tem tháng:** lưới các ngày học của tháng: hanko ở ngày hoàn thành, vé ở ngày che bằng vé, ký hiệu nghỉ ở ngày kỳ nghỉ.
+
 ---
 
 ## S4. Chấm bài tự động

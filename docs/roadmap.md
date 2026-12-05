@@ -13,8 +13,8 @@
 | M2 – DB + content pipeline (N5) | ✅ Xong (2026-12-03) | M1 | Danh sách JLPT: tanos qua Bluskyo/JLPT_Vocabulary (mặc định business §14) |
 | M3 – SRS core + chấm bài (API) | ✅ Merge (PR #3, 2026-12-03) | M2 | |
 | M4 – UI cốt lõi | ✅ Merge (PR #4, 2026-12-03) | M3 | `dev.sh` merge (PR #5) |
-| M5 – Nghe, thống kê, kiểm tra định kỳ (quiz + test kanji) | ✅ Code xong (2026-12-04), chờ Long review PR | M4 | Câu ví dụ Tatoeba, test kanji theo specs S10.2 |
-| M5b – Streak dễ thương | ⬜ | M4 | |
+| M5 – Nghe, thống kê, kiểm tra định kỳ (quiz + test kanji) | ✅ Merge (PR #6, 2026-12-05) | M4 | Câu ví dụ Tatoeba, test kanji theo specs S10.2 |
+| M5b – Streak dễ thương | 🔨 Đang làm (`m5b-streak`) | M4 | |
 | M5c – Telegram bot cấp 1–2 | ⬜ | M5, M5b | |
 | M6 – Mining + AI (+ bot cấp 3) | ⬜ | M5 | |
 | M6b – Lấp khoảng trống BrSE | ⬜ | M6 | G1–G3 ưu tiên cao |
@@ -188,6 +188,7 @@ Ghi chú 2026-12-04: Long chốt câu ví dụ lấy từ Tatoeba (`jpn_indices`
 ---
 
 ## Nhật ký thay đổi lớn
+- 2026-12-05: M5 merge (PR #6). Bắt đầu M5b.
 - 2026-12-04: M5 code xong trên `m5-listening-stats-tests` (Tatoeba, tốc độ TTS, Stats + Mẹo hôm nay, test kanji + quiz cuối buổi với nhiễu sinh theo luật, màn test/kết quả, e2e).
 - 2026-12-03: M4 merge (PR #4), `dev.sh` merge (PR #5). Bắt đầu M5. Long chốt: câu ví dụ lấy từ Tatoeba; test kanji hỏi trên từ đã học chứa kanji (specs S10.2).
 - 2026-12-03: M4 code xong trên branch `m4-core-ui` (design tokens + font tự host, component học, phiên Review/quiz Lesson bằng bàn phím, Dashboard, Lesson, Item/Rule detail, Settings, e2e Playwright). M3 merge (PR #3).
