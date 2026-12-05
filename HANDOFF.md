@@ -8,8 +8,8 @@
 
 - **Milestone:** **M5b – Streak dễ thương** (Long bảo "bắt đầu làm đi" 2026-12-05, sau khi merge M5 – PR #6)
 - **Branch:** `m5b-streak`
-- **Bước đang làm:** F4 – cuối phiên Review/Lesson gọi `POST /api/streak/complete` + màn chúc mừng. File: `apps/web/src/components/session/StudySession.tsx`, `components/streak/Celebration.tsx` (mới), `features/dashboard` (chúc mừng khi thoát bằng Esc).
-- **Bước tiếp theo:** F5 – xem trên trình duyệt, e2e, PR.
+- **Bước đang làm:** F5 – xem trên trình duyệt (Dashboard, trang Streak, màn chúc mừng, kỳ nghỉ; 375px + dark), README/roadmap, PR. File: `README.md`, `docs/roadmap.md`, `HANDOFF.md`.
+- **Bước tiếp theo:** chờ Long review PR M5b.
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -19,7 +19,7 @@ M5b theo `docs/roadmap.md`, business 10.1, specs S3, `design/stickers/README.md`
 - [x] F1 `services/streak.ts`: `settleStreak()` + `recordCompletion()` + cấp bậc/giai đoạn/danh hiệu; golden `docs/test-cases/streak.yaml`; `GET /api/streak`, `POST /api/streak/complete`; settle lúc khởi động + mỗi lần sang ngày học
 - [x] F2 Kỳ nghỉ dài: API + ô trong Settings
 - [x] F3 Sticker → `apps/web/public/stickers/`; `RyuChan`, `HankoStamp`, `LeaveTicket`, `RankBadge`, `SecretTitle`; góc Dashboard; trang Streak (thẻ tem tháng)
-- [ ] F4 Cuối phiên Review/Lesson: ghi nhận hoàn thành + màn chúc mừng (≤ 2 s, phím bất kỳ bỏ qua)
+- [x] F4 Cuối phiên Review/Lesson: ghi nhận hoàn thành + màn chúc mừng (≤ 2 s, phím bất kỳ bỏ qua)
 - [ ] F5 e2e, checklist design §12, README/roadmap; mở PR
 
 ## Trạng thái code
@@ -39,6 +39,7 @@ M5b theo `docs/roadmap.md`, business 10.1, specs S3, `design/stickers/README.md`
 
 ## Ghi chú bàn giao (chưa có trong docs)
 
+- Cuối phiên (F4): `StudySession` gọi `recordSessionEnd` một lần (hết thẻ hoặc Esc, khi đã trả lời ≥ 1 câu, sau khi các câu trả lời tới server); `CelebrationHost` ở màn kết thúc phiên và trong `AppLayout` (thoát bằng Esc → hiện trên Dashboard). Phím bỏ qua bị nuốt cả keydown lẫn keyup. Sửa kèm bug M5: màn kết quả test báo "Đúng hết" khi thẻ câu sai đã đến hạn sẵn.
 - Streak web (F2–F3): `components/streak/` (api, `Stickers.tsx` = RyuChan/HankoStamp/LeaveTicket/RankBadge/SecretTitle, góc Dashboard, dòng thông báo), trang `/streak` (thẻ tem tháng), kỳ nghỉ trong Cài đặt. Sticker chép sang `apps/web/public/stickers/` (bỏ `_sheet-original.png`). **Lệch tài liệu:** design.md §6 tả `HankoStamp` vẽ bằng code, README sticker nói dùng ảnh `hanko-ryu` → đang dùng ảnh (xoay -12°) – cần Long xác nhận.
 - Streak (F1): `services/streak.ts` (trạng thái ở `settings.streakState`, kỳ nghỉ `settings.vacation`, thông báo `settings.streakNotice`), route `/api/streak` (GET, POST `/complete`, PUT/DELETE `/vacation`), golden đọc thẳng `docs/test-cases/streak.yaml` (`apps/api/src/streak.test.ts`). `startStreakTimer` trong `index.ts` settle mỗi khi sang ngày học. Đoạn nghỉ có ngày kỳ nghỉ chen giữa = hai đoạn riêng ("liên tiếp" hiểu theo nghĩa đen).
 - E2E chạy lần đầu trên máy Mac cần `pnpm --filter @nihongo/web exec playwright install chromium` (Playwright cần chromium_headless_shell bản mới; tải ~100 MB, mạng chậm). Server e2e đặt `settings.kanjiTest.minKanji = 1`.

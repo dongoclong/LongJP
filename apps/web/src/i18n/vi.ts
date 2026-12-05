@@ -298,6 +298,7 @@ export const vi = {
       review: 'Ôn ngay các câu sai',
       back: 'Về Hôm nay',
       allRight: 'Đúng hết – không có câu nào phải ôn lại.',
+      alreadyDue: 'Thẻ của các câu sai đã đến hạn ôn sẵn.',
     },
     loadError: 'Không tải được bài test.',
     startError: 'Chưa tạo được đề: chưa đủ mục đã học.',

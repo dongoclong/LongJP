@@ -4,6 +4,7 @@
  */
 import type { ReactNode } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router';
+import { CelebrationHost } from '@/components/streak/CelebrationHost';
 import { vi } from '@/i18n/vi';
 import { useHotkeys } from '@/lib/hotkeys';
 import { ROUTES } from '@/lib/routes';
@@ -73,6 +74,8 @@ export function AppLayout() {
       <main className="mx-auto max-w-[960px] px-4 pt-6 pb-24 sm:px-6 lg:pb-12">
         <Outlet />
       </main>
+      {/* a session left with Esc celebrates here (specs.md S3.7) */}
+      <CelebrationHost />
     </div>
   );
 }
