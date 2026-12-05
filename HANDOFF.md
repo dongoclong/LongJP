@@ -6,27 +6,27 @@
 
 ## Đang làm
 
-- **Milestone:** **M6 – Mining + AI, phần 1/2** (Long bảo "làm tiếp đi" 2026-12-05, sau khi merge M5c – PR #8)
-- **Branch:** `m6-1-mining-ai-core`
-- **Bước đang làm:** không có. **M6 phần 1 code xong** (H0–H6), mọi kiểm tra xanh. Chưa thử API Claude thật.
-- **Bước tiếp theo:** chờ Long mở PR `m6-1-mining-ai-core` → `main` + merge. Sau đó M6 phần 2 (bài luyện viết/nhập vai, `draft-vi-meanings`, bot cấp 3) – chỉ khi Long bảo.
+- **Milestone:** **M6.5 – Giáo trình theo bài + dữ liệu N5–N3** (Long yêu cầu 2026-12-05 sau khi xem UI; làm trước M6 phần 2)
+- **Branch:** `m65-curriculum`
+- **Bước đang làm:** K1 – build kanji/từ N4 + N3, syllabus N4/N3. File: `scripts/build/assemble.ts`, `content/syllabus/n4.yaml`, `n3.yaml`, `content/ids.snapshot.txt`.
+- **Bước tiếp theo:** K2 – định dạng curriculum + generate + build.
 
 ## Kế hoạch của bước/task hiện tại
 
-Long chốt 2026-12-05 (ghi specs S16): M6 chia **2 PR** – phần 1 = Mining + nền AI an toàn; phần 2 = bài luyện viết/nhập vai, dịch nghĩa nháp, bot cấp 3. Đề bài: dịch Việt→Nhật lấy cặp câu Tatoeba jpn–vie (import); kịch bản nhập vai / email / chuyển văn phong do agent soạn nháp (`ai-draft`, `reviewed: false`) – chỉ hiện khi Long duyệt. Model mặc định `claude-haiku-5-5`. Không làm (M6): Speaking giọng nói, Read-aloud (M6b).
+Long chốt 2026-12-05 (specs S17): business không đổi; mỗi cấp tách thành bài theo giáo trình – N5 Bài 1–25, N4 Bài 26–50 (khung Minna), N3 30 bài; mỗi bài có mẹo, kanji, từ, ngữ pháp; "Học bài này" vẫn chia lô theo mẹo. **Ưu tiên dữ liệu N5, N4, N3.** Long đồng ý thêm ID N4/N3 vào `content/ids.snapshot.txt` (yêu cầu "tạo data N4, N3").
 
-Phần 1:
-- [x] H0 Docs: HANDOFF, roadmap (M5c merge, chia M6), specs S16, architecture (AI_MODEL mặc định)
-- [x] H1 `Tokenizer` kuromoji (server, khởi tạo một lần, sau interface); test tách từ
-- [x] H2 Item cá nhân từ Mining (S8.3): `user_items` origin `mining` → học/ôn như từ vựng thường (lesson đầu hàng đợi, thẻ, câu hỏi, item detail); từ đã có trong content.db → chỉ đưa lên đầu hàng đợi
-- [x] H3 `/api/mining/parse` (tách từ, biết/chưa biết, cấp JLPT) + `/api/mining/add`; `mining_entries` (chỉ trong user.db)
-- [x] H4 Màn Mining (dán văn bản → danh sách từ → chọn từ chưa biết → thêm)
-- [x] H5 `AiProvider` (Anthropic) + `SafeText` + `redact()` (che email/điện thoại/URL/số dài/`settings.redactTerms`) + xem trước + xác nhận; giới hạn lượt/ngày (`ai_usage`), timeout, thử lại 1 lần, JSON kiểm bằng zod, log chỉ số lượt/token; test `providers/ai` không import `mining`; nút "Giải thích câu này" trong Mining
-- [x] H6 README/roadmap, e2e Mining, PR
+- [x] K0 Docs: specs S17, roadmap M6.5, HANDOFF
+- [ ] K1 Build kanji + từ N4, N3 (import), syllabus N4/N3, `--accept-ids`
+- [ ] K2 `content/curriculum/<cấp>.yaml` + zod + `generate-curriculum` + build (bảng bài) + hàng đợi Lesson theo bài
+- [ ] K3 Khung bài N5/N4/N3: tên bài + điểm ngữ pháp (nháp)
+- [ ] K4 Ngữ pháp N5 đầy đủ (nháp chờ duyệt)
+- [ ] K5 Mẹo N5 (thành viên lọc từ dữ liệu, lời giải thích nháp)
+- [ ] K6 API + màn Giáo trình + "Học bài này"
+- [ ] K7 e2e, README/roadmap, PR
 
 ## Trạng thái code
 
-- **Commit cuối:** xem `git log -1`. `main` = merge PR #8 (M5c).
+- **Commit cuối:** xem `git log -1`. `main` = merge PR #9 (M6 phần 1).
 - **Remote:** `origin` = `https://github.com/dongoclong/LongJP.git`. Mỗi bước xong → commit + `git push`.
 - **Thay đổi chưa commit:** không có.
 - `scripts/` giờ là package `@nihongo/scripts` trong workspace (có typecheck + vitest riêng); `@nihongo/shared/content` = zod schema YAML.
@@ -36,7 +36,6 @@ Phần 1:
 
 ## Đang chờ Long
 
-- Mở PR + merge M6 phần 1: https://github.com/dongoclong/LongJP/pull/new/m6-1-mining-ai-core
 - (Tuỳ chọn) đặt `ANTHROPIC_API_KEY` + `AI_ENABLED=true` để thử "Giải thích câu" thật.
 - Tạo bot Telegram + điền `TELEGRAM_*` trong `.env` để thử thật (README).
 - Xác nhận `HankoStamp` dùng ảnh sticker hay vẽ code (roadmap "Đề xuất" M5b). Không chặn.
@@ -84,6 +83,7 @@ Phần 1:
 
 ## Nhật ký phiên (mới nhất trên cùng, tối đa 10 dòng)
 
+- 2026-12-05 · M6 phần 1 merge (PR #9). Long xem UI, chốt giáo trình theo bài + dữ liệu N5–N3 (specs S17) → M6.5 trên `m65-curriculum`.
 - 2026-12-05 · M6 phần 1 code xong trên `m6-1-mining-ai-core` (H0–H6). Dừng ở: chờ Long mở PR + merge.
 - 2026-12-05 · M5c merge (PR #8). Long chốt 3 câu M6 (nguồn đề, model, chia 2 PR). Bắt đầu M6 phần 1 trên `m6-1-mining-ai-core`.
 - 2026-12-05 · M5c code xong trên `m5c-telegram` (G0–G6). Dừng ở: chờ Long mở PR + merge, tạo bot thật.
@@ -93,4 +93,3 @@ Phần 1:
 - 2026-12-04 · M5 code xong trên `m5-listening-stats-tests` (E0–E6). Dừng ở: chờ Long mở PR + merge.
 - 2026-12-03 · Máy Mac: `./dev.sh setup` + kiểm tra xanh. `deploy` đã merge (PR #5). Bắt đầu M5 trên `m5-listening-stats-tests`.
 - 2026-12-03 · M4 merge (PR #4). Long cần chạy app từ máy khác bằng một lệnh → `dev.sh` trên branch `deploy`.
-- 2026-12-03 · M4 code xong trên `m4-core-ui` (D1–D7). Dừng ở: chờ Long mở PR + merge.

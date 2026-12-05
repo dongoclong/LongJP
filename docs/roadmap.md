@@ -16,7 +16,8 @@
 | M5 – Nghe, thống kê, kiểm tra định kỳ (quiz + test kanji) | ✅ Merge (PR #6, 2026-12-05) | M4 | Câu ví dụ Tatoeba, test kanji theo specs S10.2 |
 | M5b – Streak dễ thương | ✅ Merge (PR #7, 2026-12-05) | M4 | Mặc định ở specs S3.7 |
 | M5c – Telegram bot cấp 1–2 | ✅ Merge (PR #8, 2026-12-05) | M5, M5b | Mặc định ở specs S15.1; chưa thử với bot thật |
-| M6 – Mining + AI (+ bot cấp 3) | 🔨 Phần 1/2 code xong (2026-12-05), chờ Long review PR | M5 | 2 PR – specs S16 |
+| M6 – Mining + AI (+ bot cấp 3) | 🔨 Phần 1 merge (PR #9, 2026-12-05); phần 2 chưa làm | M5 | 2 PR – specs S16 |
+| M6.5 – Giáo trình theo bài + dữ liệu N5–N3 | 🔨 Đang làm (`m65-curriculum`) | M6 phần 1 | specs S17 – Long ưu tiên trước M6 phần 2 |
 | M6b – Lấp khoảng trống BrSE | ⬜ | M6 | G1–G3 ưu tiên cao |
 | M7 – Nội dung N4, N3, BrSE + thi thử | ⬜ | M5, M6 | |
 
@@ -147,6 +148,21 @@ Long chốt 2026-12-05: làm thành **2 PR**. **Phần 1:** Mining (tokenizer, `
 Ghi chú 2026-12-05 (phần 1): từ Mining thành item cá nhân (`user_items` + dữ liệu `dict_entries`), học/ôn như từ thường, giữ qua khởi động lại; từ đã có trong content.db chỉ lên đầu hàng đợi (mở thủ công nếu còn khóa). Thử với email mẫu `content/_examples/passages.yaml` trên content.db N5 thật: 27 từ, thêm 13 từ cá nhân, đứng đầu Lesson. "Không có nội dung Mining nào bị gửi đi" kiểm bằng `apps/api/src/ai.test.ts`: provider giả chỉ nhận đúng bản xem trước đã che (không còn email/URL/điện thoại/số/từ trong danh sách che), bản xem trước dùng 1 lần, `providers/ai` không import `mining`. Chưa thử với API Claude thật (cần key của Long). Phụ thuộc mới: `kuromoji`, `@anthropic-ai/sdk` (`@opentelemetry/api` đặt ở root để pnpm không tạo 2 bản drizzle/vitest).
 **Không làm:** Speaking giọng nói, Read-aloud (M6b).
 
+## M6.5 – Giáo trình theo bài + dữ liệu N5–N3 (specs.md S17)
+
+Long yêu cầu 2026-12-05 sau khi xem UI: nội dung mỗi cấp tách thành bài theo giáo trình (N5 Bài 1–25, N4 Bài 26–50, N3 30 bài), mỗi bài có mẹo, kanji, từ vựng, ngữ pháp; business không đổi (Lesson vẫn chia lô theo mẹo). Việc quan trọng nhất: **dữ liệu N5, N4, N3**.
+
+- [ ] Build kanji + từ vựng N4, N3 (dữ liệu import); syllabus N4, N3; `ids.snapshot.txt` thêm ID mới (Long đồng ý 2026-12-05)
+- [ ] `content/curriculum/<cấp>.yaml` + zod + `generate-curriculum` (chia kanji/từ vào bài); build bảng bài vào content.db; hàng đợi Lesson theo số bài
+- [ ] Khung bài N5 (1–25), N4 (26–50), N3 (30 bài): tên bài + điểm ngữ pháp (nháp chờ duyệt)
+- [ ] Nội dung ngữ pháp N5 (giải thích, ví dụ, câu hỏi điền chỗ trống) – nháp chờ duyệt; N4/N3 làm tiếp theo đợt
+- [ ] Mẹo N5 (Hán Việt → On…): thành viên lọc tự động từ dữ liệu import, lời giải thích nháp chờ duyệt
+- [ ] API + màn **Giáo trình** (cấp → bài → nội dung bài → "Học bài này")
+- [ ] e2e, README, PR
+
+**Xong khi:** chọn N5/N4/N3 thấy đủ bài với kanji/từ thật; vào một bài, "Học bài này" học đúng mục của bài (chia lô theo mẹo); ngữ pháp N5 có đủ nháp để Long duyệt.
+**Không làm:** bài luyện viết/AI (M6 phần 2), đề thi thử (M7), nội dung N2/N1.
+
 ## M6b – Lấp khoảng trống BrSE (brse-competency.md mục 6)
 - [ ] G1: checklist ngữ pháp N4 đầy đủ theo khung giáo trình; độ phủ N4
 - [ ] G2: module Reading (passage, đồng hồ, tốc độ đọc)
@@ -204,6 +220,7 @@ Ghi chú 2026-12-05 (phần 1): từ Mining thành item cá nhân (`user_items` 
 ---
 
 ## Nhật ký thay đổi lớn
+- 2026-12-05: M6 phần 1 merge (PR #9). Long xem UI, yêu cầu giáo trình theo bài + dữ liệu N5–N3 → milestone M6.5 (specs S17), làm trước M6 phần 2.
 - 2026-12-05: M6 phần 1 code xong trên `m6-1-mining-ai-core` (kuromoji, Mining → item cá nhân, AI tuỳ chọn với che dữ liệu + xem trước + giới hạn).
 - 2026-12-05: M5c merge (PR #8). Bắt đầu M6 phần 1. Long chốt: 2 PR; dịch Việt→Nhật dùng Tatoeba jpn–vie, kịch bản khác = nháp chờ duyệt; model mặc định `claude-haiku-5-5`.
 - 2026-12-05: M5c code xong trên `m5c-telegram` (bot grammY: `/review`, `/quiz`, `/today`, `/tip`, `/streak`, `/stop`, `/z`; lịch thông báo S15; Cài đặt Telegram).

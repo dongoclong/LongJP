@@ -593,3 +593,21 @@ Mặc định agent chọn khi làm phần 1 (Long đổi được):
 - **Học vượt và Mining không bị hoãn:** item Long tự mở (`unlocked_reason = 'manual'` – "học vượt" S1.3, hoặc từ chọn trong Mining) không bị quy tắc hoãn của S2 đẩy xuống cuối hàng đợi Lesson; S2 chỉ áp cho item tự mở khóa rồi item nền bị quên. Từ Mining đã có trong content.db mà còn khóa → mở thủ công + lên đầu hàng đợi.
 - **Item cá nhân từ Mining:** dữ liệu lấy từ `dict_entries` (JMdict), nghĩa tiếng Anh tới khi có nghĩa tiếng Việt đã duyệt; track `brse` (từ tài liệu công việc); không vào bài test (S8.3).
 - **"Giải thích câu này" (AI):** chỉ khi Long bấm; app chạy `redact()` (email, số điện thoại, URL, chuỗi số ≥ 4 chữ số, mọi từ trong `settings.redactTerms`) → hiện bản sẽ gửi → Long bấm xác nhận mới gửi (S11). Log chỉ ghi số lượt/token.
+
+---
+
+## S17. Giáo trình theo bài (M6.5)
+
+Long chốt 2026-12-05: **business không đổi** – Lesson vẫn chia lô theo mẹo (S5.2), mở khóa/SRS/quota giữ nguyên – nhưng nội dung mỗi cấp được **tách thành bài theo giáo trình** (khung brse-competency §4.2) để chọn bài mà học. Ưu tiên: **dữ liệu N5, N4, N3**.
+
+**Khung bài**
+- N5 = **Bài 1–25**, N4 = **Bài 26–50** (thứ tự điểm ngữ pháp theo Minna no Nihongo I/II), N3 = **30 bài** (điểm ngữ pháp N3, tham chiếu Shinkanzen). App chỉ lấy **thứ tự và tên điểm ngữ pháp**; không chép giải thích, ví dụ, bài tập hay danh sách từ của sách (business §13).
+- File `content/curriculum/<cấp>.yaml`: mỗi bài có `number`, `title` (tiếng Việt), `grammar` (ID điểm ngữ pháp + tên mẫu), `rules` (mẹo của bài), `kanji`, `vocab`. Bản đầu do agent soạn (`source: ai-draft`, `reviewed: false`); Long đối chiếu sách rồi sửa/duyệt.
+- **Kanji và từ vựng chia vào bài bằng thuật toán** (lệnh `generate-curriculum`), từ dữ liệu đã nhập (danh sách tanos + JMdict): kanji của cấp chia đều theo thứ tự danh sách; một từ vào bài sớm nhất mà mọi kanji của nó (thuộc cấp đó hoặc cấp dưới) đã xuất hiện; từ chỉ có kana chia đều. Không chép danh sách từ theo bài của sách. Sau đó Long sửa tay được.
+- **Cổng duyệt:** cách chia bài (thứ tự) **không** cần duyệt để dùng – nó chỉ sắp thứ tự item import. Điểm ngữ pháp, mẹo trong bài vẫn theo S8.2 (`reviewed: false` → hiện "nháp – chờ duyệt", không vào Lesson). Điểm ngữ pháp chưa có nội dung vẫn hiện tên trong bài và đếm là "chưa học" trong độ phủ (S9).
+
+**Học theo bài**
+- Thứ tự hàng đợi Lesson trong một cấp (thay bước 2 của S5.2): **số bài trước**, trong bài: mẹo → kanji → từ → ngữ pháp, rồi các tiêu chí cũ của S5.2. Item không thuộc bài nào xếp sau bài cuối của cấp.
+- Màn **Giáo trình**: chọn cấp N5/N4/N3 → danh sách bài (số bài, tên, tiến độ: đã học / tổng mục, đang học) → vào bài: mẹo, kanji, từ, ngữ pháp với trạng thái từng mục → **"Học bài này"** mở Lesson với lô lấy từ chính bài đó (vẫn chia lô theo mẹo, vẫn tính quota thẻ mới). Mục còn khóa vì item nền chưa vững hiện 🔒; học được khi mở khóa hoặc "học vượt" (S1.3).
+- Chọn bài bất kỳ, không bắt học tuần tự; "Học mới" trên Dashboard vẫn lấy đầu hàng đợi (= bài đang dở sớm nhất).
+- Từ Mining (S8.3) không thuộc bài nào, vẫn ở đầu hàng đợi.
