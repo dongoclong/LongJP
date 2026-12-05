@@ -9,6 +9,7 @@ export const vi = {
     review: 'Ôn',
     lesson: 'Học',
     stats: 'Thống kê',
+    mining: 'Đào từ',
     settings: 'Cài đặt',
     streak: 'Chuỗi ngày học',
   },
@@ -302,6 +303,29 @@ export const vi = {
     },
     loadError: 'Không tải được bài test.',
     startError: 'Chưa tạo được đề: chưa đủ mục đã học.',
+  },
+  mining: {
+    title: 'Đào từ (Mining)',
+    privacy:
+      'Văn bản chỉ được tách từ trên máy này và lưu trong user.db – không gửi tới AI, Telegram hay log.',
+    sourceLabel: 'Nguồn (tuỳ chọn, ví dụ: ticket #123)',
+    textLabel: 'Dán email / ticket / spec tiếng Nhật',
+    parse: 'Tách từ',
+    parsing: 'Đang tách từ…',
+    onlyNew: 'Chỉ hiện từ chưa biết',
+    count: (n: number) => `×${n}`,
+    status: {
+      known: 'đã học',
+      queued: 'đang chờ học',
+      new: 'mới',
+      'not-in-dictionary': 'không có trong từ điển',
+    } as Record<string, string>,
+    add: (n: number) => `Thêm ${n} từ vào hàng học`,
+    added: (added: number, moved: number) =>
+      `Đã thêm ${added} từ mới${moved ? `, đưa ${moved} từ lên đầu hàng đợi` : ''}. Học ở mục Học mới.`,
+    empty: 'Không tìm thấy từ nào để học trong đoạn này.',
+    error: 'Không tách được văn bản.',
+    summary: (total: number, fresh: number) => `${total} từ · ${fresh} từ chưa biết`,
   },
   stats: {
     title: 'Thống kê',

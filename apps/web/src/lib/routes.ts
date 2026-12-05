@@ -4,6 +4,7 @@ export const ROUTES = {
   review: '/review',
   lesson: '/lesson',
   stats: '/stats',
+  mining: '/mining',
   streak: '/streak',
   test: (id: number) => `/tests/${id}`,
   settings: '/settings',

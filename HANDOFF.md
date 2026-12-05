@@ -8,8 +8,8 @@
 
 - **Milestone:** **M6 – Mining + AI, phần 1/2** (Long bảo "làm tiếp đi" 2026-12-05, sau khi merge M5c – PR #8)
 - **Branch:** `m6-1-mining-ai-core`
-- **Bước đang làm:** H4 – màn Mining (web). File: `apps/web/src/features/mining/` (mới), `lib/routes.ts`, `app/router.tsx`, `app/AppLayout.tsx` (nav), `i18n/vi.ts`.
-- **Bước tiếp theo:** H5 – AiProvider an toàn + "Giải thích câu này".
+- **Bước đang làm:** H5 – `AiProvider` (Anthropic) + `SafeText`/`redact()` + giới hạn/timeout + "Giải thích câu này". File: `apps/api/src/providers/ai/` (mới), `config.ts`, `routes/ai.ts` (mới), `packages/shared/src/schemas/ai.ts` (mới), web Mining.
+- **Bước tiếp theo:** H6 – xem trên trình duyệt, README/roadmap, PR.
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -20,7 +20,7 @@ Phần 1:
 - [x] H1 `Tokenizer` kuromoji (server, khởi tạo một lần, sau interface); test tách từ
 - [x] H2 Item cá nhân từ Mining (S8.3): `user_items` origin `mining` → học/ôn như từ vựng thường (lesson đầu hàng đợi, thẻ, câu hỏi, item detail); từ đã có trong content.db → chỉ đưa lên đầu hàng đợi
 - [x] H3 `/api/mining/parse` (tách từ, biết/chưa biết, cấp JLPT) + `/api/mining/add`; `mining_entries` (chỉ trong user.db)
-- [ ] H4 Màn Mining (dán văn bản → danh sách từ → chọn từ chưa biết → thêm)
+- [x] H4 Màn Mining (dán văn bản → danh sách từ → chọn từ chưa biết → thêm)
 - [ ] H5 `AiProvider` (Anthropic) + `SafeText` + `redact()` (che email/điện thoại/URL/số dài/`settings.redactTerms`) + xem trước + xác nhận; giới hạn lượt/ngày (`ai_usage`), timeout, thử lại 1 lần, JSON kiểm bằng zod, log chỉ số lượt/token; test `providers/ai` không import `mining`; nút "Giải thích câu này" trong Mining
 - [ ] H6 README/roadmap, e2e Mining, PR
 
