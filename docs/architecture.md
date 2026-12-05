@@ -286,6 +286,8 @@ Bổ sung ở M4 (cho giao diện):
 - `GET /api/items/:id`, `/api/rules/:id` trả thêm `status`, `confusable`, `labels` (chữ hiển thị của mọi ID được nhắc tới), `cards` (trạng thái FSRS), `history` (30 lần trả lời gần nhất); rule có `rule.members` (item + trạng thái) và `accuracy` (lần trả lời tính vào rule, "Tôi đúng" tính là đúng).
 - `GET/PUT /api/settings`: `newCardsPerDay`, `unlockStabilityDays` trong giới hạn S12 (sai giới hạn → 400). Lưu xong chạy lại mở khóa + mở thẻ phụ. Theme sáng/tối là tùy chọn của trình duyệt (localStorage), không lưu server.
 
+Bổ sung ở M5c (Telegram, specs S15.1): bot ở `apps/api/src/bot/` (`createBot`/`startBot`; polling tự thử lại mỗi phút khi mất mạng, dừng hẳn khi token sai), phiên ở `bot_sessions` (migration `0002` thêm cột `data`), lịch thông báo `bot/scheduler.ts` (`tick()` mỗi phút). `GET/PUT /api/settings/telegram`: giờ tin sáng, số tin/ngày, bật/tắt từng loại, số thẻ/phiên `/review`; `enabled` chỉ đọc (từ `.env`). `GET/PUT/DELETE /api/streak…` có từ M5b.
+
 `/api/mining/add` tạo `user_items` (`origin = 'mining'`) hoặc đưa item đã có lên đầu hàng đợi (specs S8.3).
 
 ---

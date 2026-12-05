@@ -8,8 +8,8 @@
 
 - **Milestone:** **M5c – Telegram bot cấp 1–2** (Long bảo "làm tiếp đi" 2026-12-05, sau khi merge M5b – PR #7)
 - **Branch:** `m5c-telegram`
-- **Bước đang làm:** G6 – README (tạo bot, lấy chat id), roadmap, xem Cài đặt trên trình duyệt, PR. File: `README.md`, `docs/roadmap.md`, `docs/architecture.md`.
-- **Bước tiếp theo:** chờ Long review PR M5c + tạo bot thật để thử.
+- **Bước đang làm:** không có. **M5c code xong** (G0–G6), mọi kiểm tra xanh. Chưa thử với bot Telegram thật.
+- **Bước tiếp theo:** chờ Long mở PR `m5c-telegram` → `main`, review + merge; Long tạo bot (README mục Telegram) để thử thật. M6 chỉ làm khi Long bảo.
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -21,7 +21,7 @@ M5c theo `docs/roadmap.md`, business 8.1c, specs S15, architecture R15–R17, AD
 - [x] G3 `/review`: ≤ 20 thẻ (S12, chỉnh 5–50), `bot_sessions`, chấm qua `answerCard`, nghĩa chưa duyệt → nút chọn, R17, hết phiên → tính streak (S3.1)
 - [x] G4 `/quiz`: quiz cuối buổi bằng nút 1–4
 - [x] G5 Lịch thông báo S15 (≤ 3 tin/ngày, giữ chỗ streak_warning, ghi `notifications` trước khi gửi, không gửi bù) + Cài đặt (giờ sáng, bật/tắt từng loại)
-- [ ] G6 README (tạo bot, lấy chat id), roadmap, PR
+- [x] G6 README (tạo bot, lấy chat id), roadmap, PR
 
 ## Trạng thái code
 
@@ -35,6 +35,8 @@ M5c theo `docs/roadmap.md`, business 8.1c, specs S15, architecture R15–R17, AD
 
 ## Đang chờ Long
 
+- Mở PR + merge M5c: https://github.com/dongoclong/LongJP/pull/new/m5c-telegram
+- Tạo bot Telegram + điền `TELEGRAM_*` trong `.env` để thử thật (README).
 - Xác nhận `HankoStamp` dùng ảnh sticker hay vẽ code (roadmap "Đề xuất" M5b). Không chặn.
 - Mục "Đề xuất" mới của M5 trong `docs/roadmap.md` (UI cho tham số test kanji, nút "Thêm vào hàng ôn" của Mẹo hôm nay, biểu đồ xu hướng). Không chặn.
 - Mục "Đề xuất" trong `docs/roadmap.md` (quota 30 vs lô 20 thẻ, Hán Việt Nôm 年/二, các mục M2/M4). Không chặn.
@@ -76,6 +78,7 @@ M5c theo `docs/roadmap.md`, business 8.1c, specs S15, architecture R15–R17, AD
 
 ## Nhật ký phiên (mới nhất trên cùng, tối đa 10 dòng)
 
+- 2026-12-05 · M5c code xong trên `m5c-telegram` (G0–G6). Dừng ở: chờ Long mở PR + merge, tạo bot thật.
 - 2026-12-05 · M5b merge (PR #7), kiểm tra trên main xanh. Bắt đầu M5c trên `m5c-telegram`.
 - 2026-12-05 · M5b code xong trên `m5b-streak` (F0–F5). Dừng ở: chờ Long mở PR + merge.
 - 2026-12-05 · M5 merge (PR #6), kiểm tra trên main xanh. Bắt đầu M5b trên `m5b-streak`.
@@ -85,4 +88,3 @@ M5c theo `docs/roadmap.md`, business 8.1c, specs S15, architecture R15–R17, AD
 - 2026-12-03 · M4 code xong trên `m4-core-ui` (D1–D7). Dừng ở: chờ Long mở PR + merge.
 - 2026-12-03 · M3 merge (PR #3). Bắt đầu M4 trên `m4-core-ui`.
 - 2026-12-03 · M3 code xong trên `m3-srs-core` (C1–C6). Dừng ở: chờ Long mở PR + merge.
-- 2026-12-03 · M2 merge (PR #2). Bắt đầu M3 trên `m3-srs-core`.

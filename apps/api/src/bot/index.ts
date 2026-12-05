@@ -15,6 +15,8 @@ import { startScheduler } from './scheduler';
 import { deleteSession, loadSession } from './sessions';
 import { T } from './texts';
 
+const RETRY_MS = 60_000;
+
 export interface BotOptions {
   /** Tests: skip getMe and capture the Telegram API calls. */
   botInfo?: BotConfig<Context>['botInfo'];
@@ -72,11 +74,18 @@ export function startBot(ctx: ServiceContext, config: Config): Bot {
       { command: 'stop', description: 'Dừng phiên' },
     ])
     .catch((err: Error) => console.error('telegram setMyCommands failed:', err.message));
-  bot
-    .start({
-      drop_pending_updates: false,
-      onStart: (me) => console.log(`Telegram bot @${me.username} polling`),
-    })
-    .catch((err: Error) => console.error('telegram polling stopped:', err.message));
+  // no network at boot (R15: the app starts with the machine) → try again every minute;
+  // a wrong token (401/404) is a config error and stops for good
+  const run = () =>
+    bot
+      .start({ onStart: (me) => console.log(`Telegram bot @${me.username} polling`) })
+      .catch((err: Error & { error_code?: number }) => {
+        const fatal = err.error_code === 401 || err.error_code === 404;
+        console.error(
+          `telegram polling stopped: ${err.message}${fatal ? '' : ' – retrying in 60 s'}`,
+        );
+        if (!fatal) setTimeout(run, RETRY_MS).unref();
+      });
+  run();
   return bot;
 }
