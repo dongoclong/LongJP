@@ -220,3 +220,30 @@ export const RULE_CONTENT: ContentFixture = {
     { ruleId: 'r:han-viet-nh-to-ei', itemId: 'k:晴', note: 'tình → セイ', role: 'example' },
   ],
 };
+
+/**
+ * Dictionary rows for Mining tests: 学校/会議 mirror the fixture words; テストゴ (9100001) is a
+ * synthetic word – not JMdict data – so a "new" word exists.
+ */
+const dictRow = (entSeq: number, kanji: string[], kana: string) => ({
+  entSeq,
+  kanji: kanji.map((text) => ({ text, common: true })),
+  kana: [{ text: kana, common: true }],
+  senses: [{ pos: ['n'], glosses: [`en:${kanji[0] ?? kana}`] }],
+  common: true,
+  jlptLevel: 'N5',
+});
+export const MINING_DICT: ContentFixture = {
+  dictEntries: [
+    dictRow(9000002, ['学校'], 'がっこう'),
+    dictRow(9000003, ['会議'], 'かいぎ'),
+    dictRow(9100001, [], 'テストゴ'),
+  ],
+  dictForms: [
+    { entSeq: 9000002, text: '学校', kind: 'kanji', common: true },
+    { entSeq: 9000002, text: 'がっこう', kind: 'kana', common: true },
+    { entSeq: 9000003, text: '会議', kind: 'kanji', common: true },
+    { entSeq: 9000003, text: 'かいぎ', kind: 'kana', common: true },
+    { entSeq: 9100001, text: 'テストゴ', kind: 'kana', common: true },
+  ],
+};

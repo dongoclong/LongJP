@@ -3,7 +3,7 @@
  * machine → tick the unknown ones → they go to the head of the lesson queue. One reading column,
  * ruled rows (design.md §4–5.5); one primary button.
  */
-import type { MiningParseResponse, MiningWord } from '@nihongo/shared';
+import { katakanaToHiragana, type MiningParseResponse, type MiningWord } from '@nihongo/shared';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
 import { useAiStatusQuery } from '@/components/ai/api';
@@ -34,7 +34,6 @@ export function MiningPage() {
   const parse = useMutation({
     mutationFn: miningApi.parse,
     onSuccess: (data: MiningParseResponse) => {
-      setResult(null);
       setPicked(new Set(data.words.filter((w) => w.status === 'new').map(key)));
     },
   });
@@ -65,7 +64,7 @@ export function MiningPage() {
       setResult(t.added(added, moved));
       void queryClient.invalidateQueries({ queryKey: ['dashboard'] });
       void queryClient.invalidateQueries({ queryKey: ['lessons'] });
-      parse.mutate(text); // refresh statuses
+      parse.mutate(text); // refresh statuses; the result line stays
     },
   });
 
@@ -88,7 +87,9 @@ export function MiningPage() {
         className="flex flex-col gap-3"
         onSubmit={(e) => {
           e.preventDefault();
-          if (text.trim()) parse.mutate(text);
+          if (!text.trim()) return;
+          setResult(null);
+          parse.mutate(text);
         }}
       >
         <label htmlFor="mining-source" className="flex flex-col gap-1 text-sm">
@@ -112,6 +113,7 @@ export function MiningPage() {
             onKeyDown={(e) => {
               if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && text.trim()) {
                 e.preventDefault();
+                setResult(null);
                 parse.mutate(text);
               }
             }}
@@ -165,7 +167,7 @@ export function MiningPage() {
                   <span className="flex min-w-0 flex-1 flex-col">
                     <span className="flex items-baseline gap-2">
                       <JapaneseText className="text-lg">{w.form ?? w.lemma}</JapaneseText>
-                      {w.reading && (
+                      {w.reading && katakanaToHiragana(w.form ?? w.lemma) !== w.reading && (
                         <JapaneseText className="text-sm text-muted-foreground">
                           {w.reading}
                         </JapaneseText>

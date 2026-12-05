@@ -8,12 +8,15 @@ import { mkdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { migrateUserDb, openUserDb, userDbPath, userSchema } from '@nihongo/db';
-import { createContentDb, RULE_CONTENT } from './fixture';
+import { createContentDb, MINING_DICT, RULE_CONTENT } from './fixture';
 
 const dataDir = path.join(tmpdir(), 'nihongo-app-e2e');
 rmSync(dataDir, { recursive: true, force: true });
 mkdirSync(dataDir, { recursive: true });
-const content = createContentDb(RULE_CONTENT, path.join(dataDir, 'content.db'));
+const content = createContentDb(
+  { ...RULE_CONTENT, ...MINING_DICT },
+  path.join(dataDir, 'content.db'),
+);
 content.sqlite.close();
 const user = openUserDb(userDbPath({ DATA_DIR: dataDir }));
 migrateUserDb(user.db);

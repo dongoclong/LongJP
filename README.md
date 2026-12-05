@@ -6,7 +6,7 @@ Chạy local trên macOS (Windows cũng chạy được), CI trên GitHub Action
 
 ## Trạng thái
 
-Xong **M5c – Telegram bot** (chờ review): ôn `/review`, quiz `/quiz`, nhắc buổi sáng / giữ streak 21:00 / lên chức / kết quả test qua Telegram. Trước đó: **M5b – Streak dễ thương**: ngoài học/ôn bằng bàn phím (M4), nghe, thống kê, test kanji và quiz cuối buổi (M5), giờ có chuỗi ngày học với Ryū-chan lớn dần, vé 有給休暇, cấp bậc 新入社員 → 会長, thẻ tem hanko tháng, kỳ nghỉ dài và màn chúc mừng cuối phiên. Chưa có Mining + AI (M6). Chi tiết: [`docs/roadmap.md`](docs/roadmap.md).
+Xong **M6 phần 1 – Mining + nền AI** (chờ review): đào từ từ tài liệu thật, AI tuỳ chọn có che dữ liệu. Trước đó **M5c – Telegram bot**: ôn `/review`, quiz `/quiz`, nhắc buổi sáng / giữ streak 21:00 / lên chức / kết quả test qua Telegram. Trước đó: **M5b – Streak dễ thương**: ngoài học/ôn bằng bàn phím (M4), nghe, thống kê, test kanji và quiz cuối buổi (M5), giờ có chuỗi ngày học với Ryū-chan lớn dần, vé 有給休暇, cấp bậc 新入社員 → 会長, thẻ tem hanko tháng, kỳ nghỉ dài và màn chúc mừng cuối phiên. Chưa có Mining + AI (M6). Chi tiết: [`docs/roadmap.md`](docs/roadmap.md).
 
 ## Tài liệu
 
@@ -88,6 +88,9 @@ Build in báo cáo: kanji thiếu Hán Việt, từ chưa có nghĩa tiếng Vi�
 
 **Học trên giao diện (từ M4):** sau `pnpm content:build`, `pnpm dev`, mở http://localhost:5173. Mọi thao tác có phím tắt: `Enter` bắt đầu/nộp/câu tiếp, `Esc` thoát, `?` xem toàn bộ phím trong phiên ôn, `g d` / `g r` / `g l` / `g t` (thống kê) / `g s` chuyển màn.
 
+**Mining + AI (từ M6 phần 1):** mục **Đào từ** (`g m`): dán email/ticket/spec tiếng Nhật → tách từ ngay trên máy (kuromoji, lần đầu mất vài giây để nạp từ điển) → tích từ chưa biết → **Thêm vào hàng học** (lên đầu hàng đợi Học mới). Văn bản chỉ nằm trong `data/user.db`, không gửi đi đâu.
+AI là tuỳ chọn: đặt `AI_ENABLED=true`, `ANTHROPIC_API_KEY=…` trong `.env` (model mặc định `claude-haiku-5-5`, giới hạn `AI_DAILY_LIMIT` lượt/ngày). Khi bật, mỗi từ trong Mining có nút **Giải thích câu (AI)**: app che email/số điện thoại/URL/dãy số/từ trong danh sách che (Cài đặt → AI) → hiện đúng nội dung sẽ gửi → bạn bấm **Gửi** mới gửi.
+
 **Telegram bot (từ M5c):** ôn và nhận nhắc qua Telegram khi máy tính ở nhà đang bật (bot chạy cùng server, không cần mở port).
 
 1. Trong Telegram, nhắn `@BotFather` → `/newbot` → đặt tên → nhận **token** dạng `123456:ABC…`.
@@ -105,7 +108,7 @@ Bot chỉ trả lời đúng chat id trên (người khác nhắn không nhận 
 
 ```bash
 pnpm --filter @nihongo/web exec playwright install chromium   # lần đầu
-pnpm --filter @nihongo/web test:e2e                           # build web + luồng ôn ○ / △ / × / âm khác / Z + làm và nộp test kanji
+pnpm --filter @nihongo/web test:e2e                           # build web + luồng ôn ○ / △ / × / âm khác / Z, test kanji, Mining
 ```
 
 **Thử API bằng curl (từ M3):** sau `pnpm content:build`, chạy `pnpm dev` rồi:

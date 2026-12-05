@@ -36,7 +36,7 @@ interface DictHit {
 }
 
 /** JMdict entry of a dictionary form: lemma + reading first; the lemma alone only if unique. */
-function lookup(ctx: ServiceContext, lemma: string, reading: string): DictHit | null {
+export function lookup(ctx: ServiceContext, lemma: string, reading: string): DictHit | null {
   const s = contentSchema;
   const seqs = ctx.content
     .select({ entSeq: s.dictForms.entSeq })
@@ -58,9 +58,10 @@ function lookup(ctx: ServiceContext, lemma: string, reading: string): DictHit | 
     (a, b) => Number(b.common) - Number(a.common) || a.entSeq - b.entSeq,
   )[0];
   if (!best) return null;
-  const form = best.kanji.some((k) => k.text === lemma)
-    ? lemma
-    : (best.kanji[0]?.text ?? best.kana[0]?.text ?? lemma);
+  // keep the spelling of the document when it is one of the entry's own spellings – a word
+  // written in kana (いつも, ボタン) must not turn into a rare kanji spelling (何時も, 釦)
+  const own = best.kanji.some((k) => k.text === lemma) || best.kana.some((k) => k.text === lemma);
+  const form = own ? lemma : (best.kanji[0]?.text ?? best.kana[0]?.text ?? lemma);
   return {
     entSeq: best.entSeq,
     form,

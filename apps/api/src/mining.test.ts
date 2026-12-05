@@ -1,34 +1,17 @@
 /**
- * Mining API (specs.md S8.3, S11, S16). Words 学校/会議 and their readings come from the fixture
- * (content/_examples, docs/test-cases); the dictionary rows below only mirror them (synthetic ent_seq).
+ * Mining API (specs.md S8.3, S11, S16). Dictionary rows: MINING_DICT of the test fixture.
  */
 import { userSchema } from '@nihongo/db';
 import { miningAddResponseSchema, miningParseResponseSchema } from '@nihongo/shared';
 import { describe, expect, it } from 'vitest';
 import { createApp } from './app';
 import { loadConfig } from './config';
+import { lookup } from './mining/service';
 import { completeLesson, unlockManually } from './services/lessons';
 import { onServerStart } from './services/startup';
-import { createTestContext, EXAMPLE_CONTENT } from './test-support/fixture';
+import { createTestContext, EXAMPLE_CONTENT, MINING_DICT } from './test-support/fixture';
 
-const entry = (entSeq: number, kanji: string, kana: string) => ({
-  entSeq,
-  kanji: [{ text: kanji, common: true }],
-  kana: [{ text: kana, common: true }],
-  senses: [{ pos: ['n'], glosses: [`en:${kanji}`] }],
-  common: true,
-  jlptLevel: 'N5',
-});
-const FIXTURE = {
-  ...EXAMPLE_CONTENT,
-  dictEntries: [entry(9000002, '学校', 'がっこう'), entry(9000003, '会議', 'かいぎ')],
-  dictForms: [
-    { entSeq: 9000002, text: '学校', kind: 'kanji', common: true },
-    { entSeq: 9000002, text: 'がっこう', kind: 'kana', common: true },
-    { entSeq: 9000003, text: '会議', kind: 'kanji', common: true },
-    { entSeq: 9000003, text: 'かいぎ', kind: 'kana', common: true },
-  ],
-};
+const FIXTURE = { ...EXAMPLE_CONTENT, ...MINING_DICT };
 
 function setup() {
   const ctx = createTestContext(FIXTURE);
@@ -75,6 +58,13 @@ describe('POST /api/mining/parse', () => {
     // particles are not words to learn
     expect(res.words.map((w) => w.lemma)).not.toContain('の');
   }, 30_000);
+
+  it('keeps the spelling of the document when it is one of the entry spellings', () => {
+    const { ctx } = setup();
+    // written in kana in the document → stays kana (not turned into the kanji spelling)
+    expect(lookup(ctx, 'かいぎ', 'かいぎ')?.form).toBe('かいぎ');
+    expect(lookup(ctx, '会議', 'かいぎ')?.form).toBe('会議');
+  });
 
   it('rejects empty and too long texts', async () => {
     const { post } = setup();

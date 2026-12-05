@@ -8,8 +8,8 @@
 
 - **Milestone:** **M6 – Mining + AI, phần 1/2** (Long bảo "làm tiếp đi" 2026-12-05, sau khi merge M5c – PR #8)
 - **Branch:** `m6-1-mining-ai-core`
-- **Bước đang làm:** H6 – xem Mining trên trình duyệt (content.db thật), e2e Mining, README/roadmap, PR. File: `apps/web/e2e/mining.spec.ts` (mới), `README.md`, `docs/roadmap.md`.
-- **Bước tiếp theo:** chờ Long review PR M6 phần 1.
+- **Bước đang làm:** không có. **M6 phần 1 code xong** (H0–H6), mọi kiểm tra xanh. Chưa thử API Claude thật.
+- **Bước tiếp theo:** chờ Long mở PR `m6-1-mining-ai-core` → `main` + merge. Sau đó M6 phần 2 (bài luyện viết/nhập vai, `draft-vi-meanings`, bot cấp 3) – chỉ khi Long bảo.
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -22,7 +22,7 @@ Phần 1:
 - [x] H3 `/api/mining/parse` (tách từ, biết/chưa biết, cấp JLPT) + `/api/mining/add`; `mining_entries` (chỉ trong user.db)
 - [x] H4 Màn Mining (dán văn bản → danh sách từ → chọn từ chưa biết → thêm)
 - [x] H5 `AiProvider` (Anthropic) + `SafeText` + `redact()` (che email/điện thoại/URL/số dài/`settings.redactTerms`) + xem trước + xác nhận; giới hạn lượt/ngày (`ai_usage`), timeout, thử lại 1 lần, JSON kiểm bằng zod, log chỉ số lượt/token; test `providers/ai` không import `mining`; nút "Giải thích câu này" trong Mining
-- [ ] H6 README/roadmap, e2e Mining, PR
+- [x] H6 README/roadmap, e2e Mining, PR
 
 ## Trạng thái code
 
@@ -36,6 +36,8 @@ Phần 1:
 
 ## Đang chờ Long
 
+- Mở PR + merge M6 phần 1: https://github.com/dongoclong/LongJP/pull/new/m6-1-mining-ai-core
+- (Tuỳ chọn) đặt `ANTHROPIC_API_KEY` + `AI_ENABLED=true` để thử "Giải thích câu" thật.
 - Tạo bot Telegram + điền `TELEGRAM_*` trong `.env` để thử thật (README).
 - Xác nhận `HankoStamp` dùng ảnh sticker hay vẽ code (roadmap "Đề xuất" M5b). Không chặn.
 - Mục "Đề xuất" mới của M5 trong `docs/roadmap.md` (UI cho tham số test kanji, nút "Thêm vào hàng ôn" của Mẹo hôm nay, biểu đồ xu hướng). Không chặn.
@@ -81,6 +83,7 @@ Phần 1:
 
 ## Nhật ký phiên (mới nhất trên cùng, tối đa 10 dòng)
 
+- 2026-12-05 · M6 phần 1 code xong trên `m6-1-mining-ai-core` (H0–H6). Dừng ở: chờ Long mở PR + merge.
 - 2026-12-05 · M5c merge (PR #8). Long chốt 3 câu M6 (nguồn đề, model, chia 2 PR). Bắt đầu M6 phần 1 trên `m6-1-mining-ai-core`.
 - 2026-12-05 · M5c code xong trên `m5c-telegram` (G0–G6). Dừng ở: chờ Long mở PR + merge, tạo bot thật.
 - 2026-12-05 · M5b merge (PR #7), kiểm tra trên main xanh. Bắt đầu M5c trên `m5c-telegram`.
@@ -90,4 +93,3 @@ Phần 1:
 - 2026-12-03 · Máy Mac: `./dev.sh setup` + kiểm tra xanh. `deploy` đã merge (PR #5). Bắt đầu M5 trên `m5-listening-stats-tests`.
 - 2026-12-03 · M4 merge (PR #4). Long cần chạy app từ máy khác bằng một lệnh → `dev.sh` trên branch `deploy`.
 - 2026-12-03 · M4 code xong trên `m4-core-ui` (D1–D7). Dừng ở: chờ Long mở PR + merge.
-- 2026-12-03 · M3 merge (PR #3). Bắt đầu M4 trên `m4-core-ui`.
