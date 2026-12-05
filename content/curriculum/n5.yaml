@@ -7,8 +7,14 @@ source: "ai-draft"
 reviewed: false
 lessons:
   - number: 1
-    title: "Bài 1"
-    grammar: []
+    title: "Tự giới thiệu ở công ty"
+    grammar:
+      - { id: "g:n-wa-n-desu", pattern: "N1 は N2 です" }
+      - { id: "g:ja-arimasen", pattern: "N1 は N2 じゃ（では）ありません" }
+      - { id: "g:ka-question", pattern: "S か（câu hỏi）" }
+      - { id: "g:mo-also", pattern: "N も" }
+      - { id: "g:no-belonging", pattern: "N1 の N2（thuộc về）" }
+      - { id: "g:san-suffix", pattern: "～さん" }
     rules: []
     kanji: ["k:日", "k:一", "k:国", "k:人"]
     vocab:
@@ -45,8 +51,13 @@ lessons:
       - { form: "新しい", reading: "あたらしい" }
       - { form: "あちら", reading: "あちら" }
   - number: 2
-    title: "Bài 2"
-    grammar: []
+    title: "Đồ vật trên bàn làm việc"
+    grammar:
+      - { id: "g:kore-sore-are", pattern: "これ／それ／あれ" }
+      - { id: "g:kono-sono-ano", pattern: "この／その／あの N" }
+      - { id: "g:sou-desu", pattern: "そうです／そうじゃありません" }
+      - { id: "g:ka-choice", pattern: "S1 か、S2 か" }
+      - { id: "g:no-content", pattern: "N1 の N2（nội dung, loại）" }
     rules: []
     kanji: ["k:年", "k:大", "k:十"]
     vocab:
@@ -83,8 +94,13 @@ lessons:
       - { form: "いい", reading: "いい" }
       - { form: "よい", reading: "よい" }
   - number: 3
-    title: "Bài 3"
-    grammar: []
+    title: "Phòng ban ở đâu"
+    grammar:
+      - { id: "g:koko-soko-asoko", pattern: "ここ／そこ／あそこ／こちら" }
+      - { id: "g:place-desu", pattern: "N は 場所 です" }
+      - { id: "g:doko-dochira", pattern: "どこ／どちら" }
+      - { id: "g:no-origin", pattern: "N1 の N2（xuất xứ）" }
+      - { id: "g:ikura", pattern: "いくら" }
     rules: []
     kanji: ["k:二", "k:本", "k:中"]
     vocab:
@@ -117,8 +133,14 @@ lessons:
       - { form: "嫌", reading: "いや" }
       - { form: "居る", reading: "いる" }
   - number: 4
-    title: "Bài 4"
-    grammar: []
+    title: "Giờ làm việc"
+    grammar:
+      - { id: "g:ji-fun", pattern: "～時～分" }
+      - { id: "g:masu-tenses", pattern: "V ます／ません／ました／ませんでした" }
+      - { id: "g:ni-time", pattern: "N（thời điểm）に V" }
+      - { id: "g:kara-made", pattern: "N1 から N2 まで" }
+      - { id: "g:to-and", pattern: "N1 と N2" }
+      - { id: "g:ne-particle", pattern: "S ね" }
     rules: []
     kanji: ["k:長", "k:出", "k:三"]
     vocab:
@@ -150,8 +172,14 @@ lessons:
       - { form: "多い", reading: "おおい" }
       - { form: "起きる", reading: "おきる" }
   - number: 5
-    title: "Bài 5"
-    grammar: []
+    title: "Đi công tác"
+    grammar:
+      - { id: "g:e-iku", pattern: "N（nơi）へ 行きます／来ます／帰ります" }
+      - { id: "g:mo-negative", pattern: "どこ［へ］も 行きません" }
+      - { id: "g:de-means", pattern: "N（phương tiện）で" }
+      - { id: "g:to-with", pattern: "N（người）と V" }
+      - { id: "g:itsu", pattern: "いつ" }
+      - { id: "g:yo-particle", pattern: "S よ" }
     rules: []
     kanji: ["k:時", "k:行", "k:見"]
     vocab:
@@ -183,8 +211,14 @@ lessons:
       - { form: "覚える", reading: "おぼえる" }
       - { form: "おまわりさん", reading: "おまわりさん" }
   - number: 6
-    title: "Bài 6"
-    grammar: []
+    title: "Rủ đồng nghiệp"
+    grammar:
+      - { id: "g:wo-object", pattern: "N を V" }
+      - { id: "g:wo-shimasu", pattern: "N を します" }
+      - { id: "g:nani-wo", pattern: "何を しますか" }
+      - { id: "g:de-place", pattern: "N（nơi）で V" }
+      - { id: "g:masenka", pattern: "V ませんか" }
+      - { id: "g:mashou", pattern: "V ましょう" }
     rules: []
     kanji: ["k:月", "k:後", "k:前"]
     vocab:
@@ -213,8 +247,13 @@ lessons:
       - { form: "風", reading: "かぜ" }
       - { form: "風邪", reading: "かぜ" }
   - number: 7
-    title: "Bài 7"
-    grammar: []
+    title: "Tặng quà, cho mượn"
+    grammar:
+      - { id: "g:de-tool", pattern: "N（dụng cụ）で V" }
+      - { id: "g:go-de", pattern: "「từ」は ～語で 何ですか" }
+      - { id: "g:ni-agemasu", pattern: "N（người）に あげます／貸します／教えます" }
+      - { id: "g:ni-moraimasu", pattern: "N（người）に もらいます／借ります／習います" }
+      - { id: "g:mou-mashita", pattern: "もう V ました" }
     rules: []
     kanji: ["k:生", "k:五", "k:間", "k:上"]
     vocab:
@@ -249,8 +288,16 @@ lessons:
       - { form: "黄色", reading: "きいろ" }
       - { form: "黄色い", reading: "きいろい" }
   - number: 8
-    title: "Bài 8"
-    grammar: []
+    title: "Miêu tả công ty, đồng nghiệp"
+    grammar:
+      - { id: "g:adjectives", pattern: "Tính từ い／な" }
+      - { id: "g:adj-desu", pattern: "N は なA［な］です／いA です" }
+      - { id: "g:adj-noun", pattern: "なA な N／いA N" }
+      - { id: "g:totemo-amari", pattern: "とても／あまり" }
+      - { id: "g:dou-desuka", pattern: "N は どうですか" }
+      - { id: "g:donna", pattern: "N1 は どんな N2 ですか" }
+      - { id: "g:ga-but", pattern: "S1 が、S2（nhưng）" }
+      - { id: "g:dore", pattern: "どれ" }
     rules: []
     kanji: ["k:東", "k:四", "k:今"]
     vocab:
@@ -285,8 +332,14 @@ lessons:
       - { form: "薬", reading: "くすり" }
       - { form: "ください", reading: "ください" }
   - number: 9
-    title: "Bài 9"
-    grammar: []
+    title: "Sở thích và khả năng"
+    grammar:
+      - { id: "g:ga-suki", pattern: "N が 好きです／嫌いです／上手です／下手です" }
+      - { id: "g:ga-arimasu-have", pattern: "N が あります（có, sở hữu）" }
+      - { id: "g:ga-wakarimasu", pattern: "N が わかります" }
+      - { id: "g:degree-adverbs", pattern: "よく／だいたい／たくさん／少し／あまり／全然" }
+      - { id: "g:kara-reason", pattern: "S1 から、S2（lý do）" }
+      - { id: "g:doushite", pattern: "どうして" }
     rules: []
     kanji: ["k:金", "k:九", "k:入"]
     vocab:
@@ -317,8 +370,13 @@ lessons:
       - { form: "交差点", reading: "こうさてん" }
       - { form: "紅茶", reading: "こうちゃ" }
   - number: 10
-    title: "Bài 10"
-    grammar: []
+    title: "Ở đâu, có gì"
+    grammar:
+      - { id: "g:arimasu-imasu", pattern: "N が あります／います" }
+      - { id: "g:place-ni-ga", pattern: "場所 に N が あります／います" }
+      - { id: "g:n-wa-place-ni", pattern: "N は 場所 に あります／います" }
+      - { id: "g:position", pattern: "N1 の N2（vị trí: 上・下・前・後ろ…）" }
+      - { id: "g:ya-nado", pattern: "N1 や N2［など］" }
     rules: []
     kanji: ["k:学", "k:高", "k:円"]
     vocab:
@@ -346,8 +404,12 @@ lessons:
       - { form: "魚", reading: "さかな" }
       - { form: "咲く", reading: "さく" }
   - number: 11
-    title: "Bài 11"
-    grammar: []
+    title: "Đếm số lượng"
+    grammar:
+      - { id: "g:counters", pattern: "Số đếm ～つ／～人／～台／～枚／～回" }
+      - { id: "g:quantity-verb", pattern: "Số lượng + V" }
+      - { id: "g:period-ni-times", pattern: "Khoảng thời gian に ～回 V" }
+      - { id: "g:dake", pattern: "Số lượng／N だけ" }
     rules: []
     kanji: ["k:子", "k:外", "k:八"]
     vocab:
@@ -380,8 +442,12 @@ lessons:
       - { form: "じゃ", reading: "じゃ" }
       - { form: "写真", reading: "しゃしん" }
   - number: 12
-    title: "Bài 12"
-    grammar: []
+    title: "So sánh phương án"
+    grammar:
+      - { id: "g:past-noun-adj", pattern: "Quá khứ của danh từ／tính từ（でした／かったです）" }
+      - { id: "g:yori", pattern: "N1 は N2 より Adj です" }
+      - { id: "g:dochira-ga", pattern: "N1 と N2 と どちらが Adj ですか" }
+      - { id: "g:ichiban", pattern: "N［の 中］で 何／どこ／だれ／いつ が いちばん Adj ですか" }
     rules: []
     kanji: ["k:六", "k:下", "k:来"]
     vocab:
@@ -418,8 +484,13 @@ lessons:
       - { form: "ズボン", reading: "ズボン" }
       - { form: "住む", reading: "すむ" }
   - number: 13
-    title: "Bài 13"
-    grammar: []
+    title: "Mong muốn"
+    grammar:
+      - { id: "g:ga-hoshii", pattern: "N が 欲しいです" }
+      - { id: "g:tai", pattern: "V ます-stem たいです" }
+      - { id: "g:ni-iku-purpose", pattern: "N（nơi）へ V ます-stem／N に 行きます（mục đích）" }
+      - { id: "g:dokoka-nanika", pattern: "どこか／何か" }
+      - { id: "g:go-o-prefix", pattern: "ご～／お～" }
     rules: []
     kanji: ["k:気", "k:小", "k:七", "k:山"]
     vocab:
@@ -451,8 +522,14 @@ lessons:
       - { form: "そば", reading: "そば" }
       - { form: "空", reading: "そら" }
   - number: 14
-    title: "Bài 14"
-    grammar: []
+    title: "Nhờ vả lịch sự"
+    grammar:
+      - { id: "g:te-form", pattern: "Thể て" }
+      - { id: "g:te-kudasai", pattern: "V て ください" }
+      - { id: "g:te-iru-progress", pattern: "V て います（đang làm）" }
+      - { id: "g:mashouka", pattern: "V ましょうか" }
+      - { id: "g:ga-observe", pattern: "N が V（hiện tượng quan sát được）" }
+      - { id: "g:ga-intro", pattern: "S1 が、S2（mở đầu câu）" }
     rules: []
     kanji: ["k:話", "k:女", "k:北"]
     vocab:
@@ -481,8 +558,12 @@ lessons:
       - { form: "近い", reading: "ちかい" }
       - { form: "違う", reading: "ちがう" }
   - number: 15
-    title: "Bài 15"
-    grammar: []
+    title: "Được phép và bị cấm"
+    grammar:
+      - { id: "g:te-mo-ii", pattern: "V て も いいですか" }
+      - { id: "g:te-wa-ikenai", pattern: "V て は いけません" }
+      - { id: "g:te-iru-state", pattern: "V て います（trạng thái, nghề nghiệp）" }
+      - { id: "g:shitte-imasu", pattern: "知って います／住んで います" }
     rules: []
     kanji: ["k:午", "k:百", "k:書"]
     vocab:
@@ -514,8 +595,14 @@ lessons:
       - { form: "手", reading: "て" }
       - { form: "テープ", reading: "テープ" }
   - number: 16
-    title: "Bài 16"
-    grammar: []
+    title: "Trình tự công việc"
+    grammar:
+      - { id: "g:te-te", pattern: "V1 て、V2 て、V3（liệt kê hành động）" }
+      - { id: "g:kute-de", pattern: "いA → くて／N・なA → で" }
+      - { id: "g:te-kara", pattern: "V1 て から V2" }
+      - { id: "g:n-wa-n-ga-adj", pattern: "N1 は N2 が Adj" }
+      - { id: "g:douyatte", pattern: "どうやって" }
+      - { id: "g:dono", pattern: "どれ／どの N" }
     rules: []
     kanji: ["k:先", "k:名", "k:川"]
     vocab:
@@ -546,8 +633,14 @@ lessons:
       - { form: "遠い", reading: "とおい" }
       - { form: "どこ", reading: "どこ" }
   - number: 17
-    title: "Bài 17"
-    grammar: []
+    title: "Quy định ở công ty"
+    grammar:
+      - { id: "g:nai-form", pattern: "Thể ない" }
+      - { id: "g:naide-kudasai", pattern: "V ないで ください" }
+      - { id: "g:nakereba", pattern: "V なければ なりません" }
+      - { id: "g:nakutemo", pattern: "V なくても いいです" }
+      - { id: "g:topic-object", pattern: "N（tân ngữ）は（chủ đề hóa）" }
+      - { id: "g:made-ni", pattern: "N（thời hạn）までに V" }
     rules: []
     kanji: ["k:千", "k:水", "k:半"]
     vocab:
@@ -575,8 +668,14 @@ lessons:
       - { form: "なぜ", reading: "なぜ" }
       - { form: "夏", reading: "なつ" }
   - number: 18
-    title: "Bài 18"
-    grammar: []
+    title: "Kỹ năng của tôi"
+    grammar:
+      - { id: "g:dictionary-form", pattern: "Thể từ điển" }
+      - { id: "g:koto-ga-dekiru", pattern: "N／V る こと が できます" }
+      - { id: "g:shumi-koto", pattern: "趣味は N／V る こと です" }
+      - { id: "g:mae-ni", pattern: "V る／N の／Số lượng まえに" }
+      - { id: "g:nakanaka", pattern: "なかなか" }
+      - { id: "g:zehi", pattern: "ぜひ" }
     rules: []
     kanji: ["k:男", "k:西", "k:電"]
     vocab:
@@ -605,8 +704,12 @@ lessons:
       - { form: "飲み物", reading: "のみもの" }
       - { form: "飲む", reading: "のむ" }
   - number: 19
-    title: "Bài 19"
-    grammar: []
+    title: "Kinh nghiệm làm việc"
+    grammar:
+      - { id: "g:ta-form", pattern: "Thể た" }
+      - { id: "g:ta-koto-ga-aru", pattern: "V た こと が あります" }
+      - { id: "g:tari-tari", pattern: "V1 たり、V2 たり します" }
+      - { id: "g:naru", pattern: "いA → く なります／N・なA に なります" }
     rules: []
     kanji: ["k:校", "k:語", "k:土", "k:木"]
     vocab:
@@ -635,8 +738,10 @@ lessons:
       - { form: "早い", reading: "はやい" }
       - { form: "春", reading: "はる" }
   - number: 20
-    title: "Bài 20"
-    grammar: []
+    title: "Nói chuyện thân mật"
+    grammar:
+      - { id: "g:plain-form", pattern: "Thể thông thường（普通形）" }
+      - { id: "g:plain-speech", pattern: "Câu văn nói thân mật（dùng 普通形）" }
     rules: []
     kanji: ["k:聞", "k:食", "k:車"]
     vocab:
@@ -669,8 +774,14 @@ lessons:
       - { form: "封筒", reading: "ふうとう" }
       - { form: "プール", reading: "プール" }
   - number: 21
-    title: "Bài 21"
-    grammar: []
+    title: "Nêu ý kiến trong cuộc họp"
+    grammar:
+      - { id: "g:to-omou", pattern: "普通形 と 思います" }
+      - { id: "g:to-iu", pattern: "「S」／普通形 と 言います" }
+      - { id: "g:deshou-confirm", pattern: "普通形 でしょう？（xác nhận）" }
+      - { id: "g:de-event", pattern: "N1（nơi）で N2 が あります（sự kiện）" }
+      - { id: "g:n-de-situation", pattern: "N（tình huống）で" }
+      - { id: "g:demo-suggest", pattern: "N でも V" }
     rules: []
     kanji: ["k:何", "k:南", "k:万"]
     vocab:
@@ -699,8 +810,10 @@ lessons:
       - { form: "便利", reading: "べんり" }
       - { form: "ボールペン", reading: "ボールペン" }
   - number: 22
-    title: "Bài 22"
-    grammar: []
+    title: "Mệnh đề bổ nghĩa"
+    grammar:
+      - { id: "g:noun-modifier", pattern: "Mệnh đề bổ nghĩa danh từ（V／A／N 普通形 + N）" }
+      - { id: "g:jikan-yakusoku", pattern: "V る 時間／約束／用事" }
     rules: []
     kanji: ["k:毎", "k:白", "k:天"]
     vocab:
@@ -733,8 +846,11 @@ lessons:
       - { form: "丸い", reading: "まるい" }
       - { form: "磨く", reading: "みがく" }
   - number: 23
-    title: "Bài 23"
-    grammar: []
+    title: "Hỏi đường, khi nào"
+    grammar:
+      - { id: "g:toki", pattern: "V る／V た／Adj／N の とき、～" }
+      - { id: "g:to-conditional", pattern: "V る と、～（điều kiện tất yếu）" }
+      - { id: "g:wo-movement", pattern: "N（nơi）を V（di chuyển: 渡る・曲がる）" }
     rules: []
     kanji: ["k:母", "k:火", "k:右"]
     vocab:
@@ -762,8 +878,12 @@ lessons:
       - { form: "門", reading: "もん" }
       - { form: "問題", reading: "もんだい" }
   - number: 24
-    title: "Bài 24"
-    grammar: []
+    title: "Giúp đỡ lẫn nhau"
+    grammar:
+      - { id: "g:kuremasu", pattern: "くれます" }
+      - { id: "g:te-ageru", pattern: "V て あげます" }
+      - { id: "g:te-morau", pattern: "V て もらいます" }
+      - { id: "g:te-kureru", pattern: "V て くれます" }
     rules: []
     kanji: ["k:読", "k:友", "k:左"]
     vocab:
@@ -790,8 +910,12 @@ lessons:
       - { form: "ラジオカセット", reading: "ラジオカセット" }
       - { form: "りっぱ", reading: "りっぱ" }
   - number: 25
-    title: "Bài 25"
-    grammar: []
+    title: "Giả định"
+    grammar:
+      - { id: "g:tara", pattern: "普通形 quá khứ ら（～たら）" }
+      - { id: "g:tara-when", pattern: "V たら、～（khi đã…）" }
+      - { id: "g:temo", pattern: "V て も／A くても／N でも" }
+      - { id: "g:moshi-ikura", pattern: "もし／いくら" }
     rules: []
     kanji: ["k:休", "k:父", "k:雨"]
     vocab:

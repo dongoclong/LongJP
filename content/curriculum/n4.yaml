@@ -7,8 +7,12 @@ source: "ai-draft"
 reviewed: false
 lessons:
   - number: 26
-    title: "Bài 26"
-    grammar: []
+    title: "Giải thích hoàn cảnh"
+    grammar:
+      - { id: "g:n-desu", pattern: "～んです" }
+      - { id: "g:te-itadakemasenka", pattern: "V て いただけませんか" }
+      - { id: "g:tara-ii-desuka", pattern: "疑問詞 V たら いいですか" }
+      - { id: "g:wa-object-topic", pattern: "N（tân ngữ）は 好きです／上手です…" }
     rules: []
     kanji: ["k:会", "k:同", "k:事", "k:自", "k:社", "k:発", "k:者"]
     vocab:
@@ -47,8 +51,13 @@ lessons:
       - { form: "アルバイト", reading: "アルバイト" }
       - { form: "あんな", reading: "あんな" }
   - number: 27
-    title: "Bài 27"
-    grammar: []
+    title: "Khả năng"
+    grammar:
+      - { id: "g:potential", pattern: "Thể khả năng" }
+      - { id: "g:mieru-kikoeru", pattern: "見えます／聞こえます" }
+      - { id: "g:dekimasu-done", pattern: "できます（hoàn thành, được làm ra）" }
+      - { id: "g:shika-nai", pattern: "しか ～ない" }
+      - { id: "g:wa-contrast", pattern: "N は（đối chiếu）" }
     rules: []
     kanji: ["k:地", "k:業", "k:方", "k:新", "k:場", "k:員", "k:立"]
     vocab:
@@ -84,8 +93,12 @@ lessons:
       - { form: "うち", reading: "うち" }
       - { form: "打つ", reading: "うつ" }
   - number: 28
-    title: "Bài 28"
-    grammar: []
+    title: "Vừa làm vừa…"
+    grammar:
+      - { id: "g:nagara", pattern: "V1 ます-stem ながら V2" }
+      - { id: "g:te-iru-habit", pattern: "V て います（thói quen）" }
+      - { id: "g:shi-reasons", pattern: "普通形 し、～（liệt kê lý do）" }
+      - { id: "g:sorede", pattern: "それで" }
     rules: []
     kanji: ["k:開", "k:手", "k:力", "k:問", "k:代", "k:明"]
     vocab:
@@ -116,8 +129,11 @@ lessons:
       - { form: "億", reading: "おく" }
       - { form: "遅れる", reading: "おくれる" }
   - number: 29
-    title: "Bài 29"
-    grammar: []
+    title: "Trạng thái đồ vật"
+    grammar:
+      - { id: "g:te-iru-result", pattern: "V て います（trạng thái kết quả, tự động từ）" }
+      - { id: "g:te-shimau", pattern: "V て しまいました／しまいます" }
+      - { id: "g:arimashita-found", pattern: "ありました（phát hiện）" }
     rules: []
     kanji: ["k:動", "k:京", "k:目", "k:通", "k:言", "k:理", "k:体"]
     vocab:
@@ -149,8 +165,12 @@ lessons:
       - { form: "おもちゃ", reading: "おもちゃ" }
       - { form: "表", reading: "おもて" }
   - number: 30
-    title: "Bài 30"
-    grammar: []
+    title: "Chuẩn bị trước"
+    grammar:
+      - { id: "g:te-aru", pattern: "V て あります" }
+      - { id: "g:te-oku", pattern: "V て おきます" }
+      - { id: "g:mada-te-imasen", pattern: "まだ V て いません" }
+      - { id: "g:toka", pattern: "N とか N" }
     rules: []
     kanji: ["k:田", "k:主", "k:題", "k:意", "k:不", "k:作", "k:用"]
     vocab:
@@ -182,8 +202,12 @@ lessons:
       - { form: "勝つ", reading: "かつ" }
       - { form: "かっこう", reading: "かっこう" }
   - number: 31
-    title: "Bài 31"
-    grammar: []
+    title: "Dự định"
+    grammar:
+      - { id: "g:volitional", pattern: "Thể ý chí（意向形）" }
+      - { id: "g:you-to-omotte-iru", pattern: "意向形 と 思って います" }
+      - { id: "g:tsumori", pattern: "V る／V ない つもりです" }
+      - { id: "g:yotei", pattern: "V る／N の 予定です" }
     rules: []
     kanji: ["k:度", "k:強", "k:公", "k:持", "k:野", "k:以"]
     vocab:
@@ -215,8 +239,12 @@ lessons:
       - { form: "危険", reading: "きけん" }
       - { form: "聞こえる", reading: "きこえる" }
   - number: 32
-    title: "Bài 32"
-    grammar: []
+    title: "Lời khuyên và phỏng đoán"
+    grammar:
+      - { id: "g:hou-ga-ii", pattern: "V た／V ない ほうが いいです" }
+      - { id: "g:deshou-guess", pattern: "～でしょう（phỏng đoán）" }
+      - { id: "g:kamoshirenai", pattern: "～かもしれません" }
+      - { id: "g:kitto-tabun", pattern: "きっと／たぶん／もしかしたら" }
     rules: []
     kanji: ["k:思", "k:家", "k:世", "k:多", "k:正", "k:安", "k:院"]
     vocab:
@@ -247,8 +275,12 @@ lessons:
       - { form: "首", reading: "くび" }
       - { form: "雲", reading: "くも" }
   - number: 33
-    title: "Bài 33"
-    grammar: []
+    title: "Biển báo, truyền lời"
+    grammar:
+      - { id: "g:imperative", pattern: "Thể mệnh lệnh／cấm chỉ" }
+      - { id: "g:to-kaite-aru", pattern: "～と 書いて あります／～と 読みます" }
+      - { id: "g:to-iu-imi", pattern: "X は Y という 意味です" }
+      - { id: "g:to-tsutaete", pattern: "「S」／普通形 と 伝えて いただけませんか" }
     rules: []
     kanji: ["k:心", "k:界", "k:教", "k:文", "k:元", "k:重", "k:近"]
     vocab:
@@ -282,8 +314,11 @@ lessons:
       - { form: "こう", reading: "こう" }
       - { form: "郊外", reading: "こうがい" }
   - number: 34
-    title: "Bài 34"
-    grammar: []
+    title: "Làm theo hướng dẫn"
+    grammar:
+      - { id: "g:toori-ni", pattern: "V た／N の とおりに" }
+      - { id: "g:ato-de", pattern: "V た／N の あとで" }
+      - { id: "g:te-naide", pattern: "V1 て／V1 ないで V2" }
     rules: []
     kanji: ["k:考", "k:画", "k:海", "k:売", "k:知", "k:道"]
     vocab:
@@ -316,8 +351,12 @@ lessons:
       - { form: "これから", reading: "これから" }
       - { form: "怖い", reading: "こわい" }
   - number: 35
-    title: "Bài 35"
-    grammar: []
+    title: "Điều kiện"
+    grammar:
+      - { id: "g:ba-form", pattern: "Thể điều kiện（～ば）" }
+      - { id: "g:nara", pattern: "N なら、～" }
+      - { id: "g:ba-ii-desuka", pattern: "疑問詞 V ば いいですか" }
+      - { id: "g:ba-hodo", pattern: "～ば ～ほど" }
     rules: []
     kanji: ["k:集", "k:別", "k:物", "k:使", "k:品", "k:計", "k:死"]
     vocab:
@@ -351,8 +390,12 @@ lessons:
       - { form: "騒ぐ", reading: "さわぐ" }
       - { form: "触る", reading: "さわる" }
   - number: 36
-    title: "Bài 36"
-    grammar: []
+    title: "Cố gắng thay đổi thói quen"
+    grammar:
+      - { id: "g:you-ni-purpose", pattern: "V る／V ない ように、～" }
+      - { id: "g:you-ni-naru", pattern: "V る ように なります" }
+      - { id: "g:you-ni-suru", pattern: "V る／V ない ように します" }
+      - { id: "g:adverb-form", pattern: "いA → く／なA → に（trạng từ）" }
     rules: []
     kanji: ["k:特", "k:私", "k:始", "k:朝", "k:運", "k:終", "k:台"]
     vocab:
@@ -381,8 +424,12 @@ lessons:
       - { form: "紹介", reading: "しょうかい" }
       - { form: "小学校", reading: "しょうがっこう" }
   - number: 37
-    title: "Bài 37"
-    grammar: []
+    title: "Bị động"
+    grammar:
+      - { id: "g:passive", pattern: "Thể bị động（受身）" }
+      - { id: "g:passive-ni", pattern: "N1 は N2 に V 受身" }
+      - { id: "g:passive-object", pattern: "N1 は N2 に N3 を V 受身" }
+      - { id: "g:kara-de-tsukuru", pattern: "N から／で つくります" }
     rules: []
     kanji: ["k:広", "k:住", "k:真", "k:有", "k:口", "k:少"]
     vocab:
@@ -407,8 +454,12 @@ lessons:
       - { form: "ステーキ", reading: "ステーキ" }
       - { form: "捨てる", reading: "すてる" }
   - number: 38
-    title: "Bài 38"
-    grammar: []
+    title: "Danh từ hóa với の"
+    grammar:
+      - { id: "g:no-wa-adj", pattern: "V る の は Adj です" }
+      - { id: "g:no-ga-adj", pattern: "V る の が Adj です" }
+      - { id: "g:no-wo", pattern: "V る の を 忘れました／知って いますか" }
+      - { id: "g:ta-no-wa", pattern: "V た の は N です" }
     rules: []
     kanji: ["k:町", "k:料", "k:工", "k:建", "k:空", "k:急", "k:止"]
     vocab:
@@ -447,8 +498,12 @@ lessons:
       - { form: "先輩", reading: "せんぱい" }
       - { form: "そう", reading: "そう" }
   - number: 39
-    title: "Bài 39"
-    grammar: []
+    title: "Nguyên nhân"
+    grammar:
+      - { id: "g:te-cause", pattern: "V て／V なくて／A くて（nguyên nhân cảm xúc）" }
+      - { id: "g:de-cause", pattern: "N で（nguyên nhân）" }
+      - { id: "g:node", pattern: "普通形 ので" }
+      - { id: "g:tochuu-de", pattern: "途中で" }
     rules: []
     kanji: ["k:送", "k:切", "k:転", "k:研", "k:足", "k:究"]
     vocab:
@@ -478,8 +533,12 @@ lessons:
       - { form: "だから", reading: "だから" }
       - { form: "確か", reading: "たしか" }
   - number: 40
-    title: "Bài 40"
-    grammar: []
+    title: "Kiểm tra, xác nhận"
+    grammar:
+      - { id: "g:ka-embedded", pattern: "疑問詞 普通形 か、～" }
+      - { id: "g:ka-douka", pattern: "普通形 か どうか、～" }
+      - { id: "g:te-miru", pattern: "V て みます" }
+      - { id: "g:sa-noun", pattern: "いA → ～さ（danh từ hóa）" }
     rules: []
     kanji: ["k:楽", "k:起", "k:着", "k:店", "k:病", "k:質", "k:待"]
     vocab:
@@ -509,8 +568,10 @@ lessons:
       - { form: "つき", reading: "つき" }
       - { form: "付く", reading: "つく" }
   - number: 41
-    title: "Bài 41"
-    grammar: []
+    title: "Cho–nhận lịch sự"
+    grammar:
+      - { id: "g:itadaku", pattern: "いただきます／くださいます／やります" }
+      - { id: "g:te-itadaku", pattern: "V て いただきます／くださいます／やります" }
     rules: []
     kanji: ["k:試", "k:族", "k:銀", "k:早", "k:映", "k:親", "k:験"]
     vocab:
@@ -538,8 +599,11 @@ lessons:
       - { form: "点", reading: "てん" }
       - { form: "天気予報", reading: "てんきよほう" }
   - number: 42
-    title: "Bài 42"
-    grammar: []
+    title: "Mục đích"
+    grammar:
+      - { id: "g:tame-ni", pattern: "V る／N の ために、～" }
+      - { id: "g:no-ni-use", pattern: "V る の に／N に（dùng cho）" }
+      - { id: "g:quantity-wa-mo", pattern: "Số lượng は／も" }
     rules: []
     kanji: ["k:英", "k:医", "k:仕", "k:去", "k:味", "k:写"]
     vocab:
@@ -571,8 +635,10 @@ lessons:
       - { form: "無くなる", reading: "なくなる" }
       - { form: "亡くなる", reading: "なくなる" }
   - number: 43
-    title: "Bài 43"
-    grammar: []
+    title: "Dáng vẻ"
+    grammar:
+      - { id: "g:sou-looks", pattern: "V ます-stem／Adj そうです（có vẻ）" }
+      - { id: "g:te-kuru", pattern: "V て 来ます" }
     rules: []
     kanji: ["k:字", "k:答", "k:夜", "k:音", "k:注", "k:帰", "k:古"]
     vocab:
@@ -603,8 +669,12 @@ lessons:
       - { form: "ねだん", reading: "ねだん" }
       - { form: "熱", reading: "ねつ" }
   - number: 44
-    title: "Bài 44"
-    grammar: []
+    title: "Quá mức, dễ và khó"
+    grammar:
+      - { id: "g:sugiru", pattern: "V ます-stem／A すぎます" }
+      - { id: "g:yasui-nikui", pattern: "V ます-stem やすい／にくい" }
+      - { id: "g:ku-suru", pattern: "いA → く／なA・N → に します" }
+      - { id: "g:ni-suru-decide", pattern: "N に します（quyết định）" }
     rules: []
     kanji: ["k:歌", "k:買", "k:悪", "k:図", "k:週", "k:室", "k:歩"]
     vocab:
@@ -630,8 +700,10 @@ lessons:
       - { form: "払う", reading: "はらう" }
       - { form: "番組", reading: "ばんぐみ" }
   - number: 45
-    title: "Bài 45"
-    grammar: []
+    title: "Trường hợp"
+    grammar:
+      - { id: "g:baai", pattern: "V る／V ない／V た／A／N の 場合は、～" }
+      - { id: "g:noni-contrast", pattern: "普通形 のに、～" }
     rules: []
     kanji: ["k:風", "k:紙", "k:黒", "k:花", "k:春", "k:赤"]
     vocab:
@@ -657,8 +729,11 @@ lessons:
       - { form: "ひどい", reading: "ひどい" }
       - { form: "ビル", reading: "ビル" }
   - number: 46
-    title: "Bài 46"
-    grammar: []
+    title: "Thời điểm của hành động"
+    grammar:
+      - { id: "g:tokoro", pattern: "V る／V て いる／V た ところです" }
+      - { id: "g:ta-bakari", pattern: "V た ばかりです" }
+      - { id: "g:hazu", pattern: "～はずです" }
     rules: []
     kanji: ["k:青", "k:館", "k:屋", "k:色", "k:走", "k:秋", "k:夏"]
     vocab:
@@ -685,8 +760,11 @@ lessons:
       - { form: "僕", reading: "ぼく" }
       - { form: "星", reading: "ほし" }
   - number: 47
-    title: "Bài 47"
-    grammar: []
+    title: "Nghe nói và hình như"
+    grammar:
+      - { id: "g:sou-hearsay", pattern: "普通形 そうです（nghe nói）" }
+      - { id: "g:you-desu", pattern: "～ようです" }
+      - { id: "g:ga-suru-sense", pattern: "声／音／におい／味 が します" }
     rules: []
     kanji: ["k:習", "k:駅", "k:洋", "k:旅", "k:服", "k:夕", "k:借"]
     vocab:
@@ -714,8 +792,10 @@ lessons:
       - { form: "見つける", reading: "みつける" }
       - { form: "皆", reading: "みな" }
   - number: 48
-    title: "Bài 48"
-    grammar: []
+    title: "Sai khiến"
+    grammar:
+      - { id: "g:causative", pattern: "Thể sai khiến（使役）" }
+      - { id: "g:causative-itadaku", pattern: "V 使役 て いただけませんか" }
     rules: []
     kanji: ["k:曜", "k:飲", "k:肉", "k:貸", "k:堂", "k:鳥"]
     vocab:
@@ -740,8 +820,11 @@ lessons:
       - { form: "木綿", reading: "もめん" }
       - { form: "もらう", reading: "もらう" }
   - number: 49
-    title: "Bài 49"
-    grammar: []
+    title: "Tôn kính ngữ"
+    grammar:
+      - { id: "g:sonkeigo", pattern: "Tôn kính ngữ（尊敬語）" }
+      - { id: "g:o-ni-naru", pattern: "お V ます-stem に なります" }
+      - { id: "g:special-sonkeigo", pattern: "Động từ tôn kính đặc biệt（いらっしゃる・召し上がる…）" }
     rules: []
     kanji: ["k:飯", "k:勉", "k:冬", "k:昼", "k:茶", "k:弟", "k:牛"]
     vocab:
@@ -766,8 +849,11 @@ lessons:
       - { form: "揺れる", reading: "ゆれる" }
       - { form: "汚れる", reading: "よごれる" }
   - number: 50
-    title: "Bài 50"
-    grammar: []
+    title: "Khiêm nhường ngữ"
+    grammar:
+      - { id: "g:kenjougo", pattern: "Khiêm nhường ngữ（謙譲語）" }
+      - { id: "g:o-shimasu", pattern: "お／ご V ます-stem します" }
+      - { id: "g:special-kenjougo", pattern: "Động từ khiêm nhường đặc biệt（参る・申す・いたす…）" }
     rules: []
     kanji: ["k:魚", "k:兄", "k:犬", "k:妹", "k:姉", "k:漢"]
     vocab:

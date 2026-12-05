@@ -7,8 +7,12 @@ source: "ai-draft"
 reviewed: false
 lessons:
   - number: 1
-    title: "Bài 1"
-    grammar: []
+    title: "Quyết định và quy định"
+    grammar:
+      - { id: "g:koto-ni-suru", pattern: "～ことにする" }
+      - { id: "g:koto-ni-naru", pattern: "～ことになる" }
+      - { id: "g:koto-ni-shite-iru", pattern: "～ことにしている" }
+      - { id: "g:koto-ni-natte-iru", pattern: "～ことになっている" }
     rules: []
     kanji: ["k:政", "k:議", "k:民", "k:連", "k:対", "k:部", "k:合", "k:市", "k:内", "k:相", "k:定", "k:回", "k:選"]
     vocab:
@@ -81,8 +85,12 @@ lessons:
       - { form: "アルバム", reading: "アルバム" }
       - { form: "泡", reading: "あわ" }
   - number: 2
-    title: "Bài 2"
-    grammar: []
+    title: "Giải thích lý lẽ"
+    grammar:
+      - { id: "g:wake-da", pattern: "～わけだ" }
+      - { id: "g:wake-dewa-nai", pattern: "～わけではない" }
+      - { id: "g:wake-ga-nai", pattern: "～わけがない" }
+      - { id: "g:wake-ni-wa-ikanai", pattern: "～わけにはいかない" }
     rules: []
     kanji: ["k:米", "k:実", "k:関", "k:決", "k:全", "k:表", "k:戦", "k:経", "k:最", "k:現", "k:調", "k:化"]
     vocab:
@@ -172,8 +180,12 @@ lessons:
       - { form: "一致", reading: "いっち" }
       - { form: "いつでも", reading: "いつでも" }
   - number: 3
-    title: "Bài 3"
-    grammar: []
+    title: "Nghĩa vụ và lẽ đương nhiên"
+    grammar:
+      - { id: "g:beki-da", pattern: "～べきだ" }
+      - { id: "g:beki-dewa-nai", pattern: "～べきではない" }
+      - { id: "g:hazu-ga-nai", pattern: "～はずがない" }
+      - { id: "g:mono-da", pattern: "～ものだ" }
     rules: []
     kanji: ["k:当", "k:約", "k:首", "k:法", "k:性", "k:要", "k:制", "k:治", "k:務", "k:成", "k:期", "k:取"]
     vocab:
@@ -251,8 +263,12 @@ lessons:
       - { form: "移す", reading: "うつす" }
       - { form: "訴える", reading: "うったえる" }
   - number: 4
-    title: "Bài 4"
-    grammar: []
+    title: "Chỉ toàn là"
+    grammar:
+      - { id: "g:bakari", pattern: "～ばかり" }
+      - { id: "g:te-bakari-iru", pattern: "～てばかりいる" }
+      - { id: "g:bakari-de-naku", pattern: "～ばかりでなく" }
+      - { id: "g:dake-de-naku", pattern: "～だけでなく" }
     rules: []
     kanji: ["k:都", "k:和", "k:機", "k:平", "k:加", "k:受", "k:続", "k:進", "k:数", "k:記", "k:初", "k:指"]
     vocab:
@@ -328,8 +344,12 @@ lessons:
       - { form: "贈る", reading: "おくる" }
       - { form: "起こる", reading: "おこる" }
   - number: 5
-    title: "Bài 5"
-    grammar: []
+    title: "Trong khoảng thời gian"
+    grammar:
+      - { id: "g:uchi-ni", pattern: "～うちに" }
+      - { id: "g:nai-uchi-ni", pattern: "～ないうちに" }
+      - { id: "g:aida", pattern: "～間" }
+      - { id: "g:aida-ni", pattern: "～間に" }
     rules: []
     kanji: ["k:権", "k:支", "k:産", "k:点", "k:報", "k:済", "k:活", "k:原", "k:共", "k:得", "k:解", "k:交", "k:資"]
     vocab:
@@ -398,8 +418,12 @@ lessons:
       - { form: "海外", reading: "かいがい" }
       - { form: "会計", reading: "かいけい" }
   - number: 6
-    title: "Bài 6"
-    grammar: []
+    title: "Đúng lúc"
+    grammar:
+      - { id: "g:tokoro-ni", pattern: "～ところに／ところへ" }
+      - { id: "g:tokoro-wo", pattern: "～ところを" }
+      - { id: "g:saichuu-ni", pattern: "～最中に" }
+      - { id: "g:totan-ni", pattern: "～たとたん（に）" }
     rules: []
     kanji: ["k:予", "k:向", "k:際", "k:勝", "k:面", "k:告", "k:反", "k:判", "k:認", "k:参", "k:利", "k:組"]
     vocab:
@@ -478,8 +502,12 @@ lessons:
       - { form: "語る", reading: "かたる" }
       - { form: "がっかり", reading: "がっかり" }
   - number: 7
-    title: "Bài 7"
-    grammar: []
+    title: "Mỗi khi, vừa mới"
+    grammar:
+      - { id: "g:tabi-ni", pattern: "～たびに" }
+      - { id: "g:ka-to-omou-to", pattern: "～かと思うと" }
+      - { id: "g:tara-ta-discovery", pattern: "～たら～た（phát hiện）" }
+      - { id: "g:shidai", pattern: "～次第" }
     rules: []
     kanji: ["k:信", "k:在", "k:件", "k:側", "k:任", "k:引", "k:求", "k:所", "k:次", "k:昨", "k:論", "k:官"]
     vocab:
@@ -544,8 +572,12 @@ lessons:
       - { form: "気に入る", reading: "きにいる" }
       - { form: "気の毒", reading: "きのどく" }
   - number: 8
-    title: "Bài 8"
-    grammar: []
+    title: "Theo, tùy theo"
+    grammar:
+      - { id: "g:ni-yotte", pattern: "～によって" }
+      - { id: "g:ni-yoru", pattern: "～による" }
+      - { id: "g:ni-yoru-to", pattern: "～によると" }
+      - { id: "g:ni-yoreba", pattern: "～によれば" }
     rules: []
     kanji: ["k:増", "k:係", "k:感", "k:情", "k:投", "k:示", "k:変", "k:打", "k:直", "k:両", "k:式", "k:確"]
     vocab:
@@ -619,8 +651,12 @@ lessons:
       - { form: "筋肉", reading: "きんにく" }
       - { form: "金融", reading: "きんゆう" }
   - number: 9
-    title: "Bài 9"
-    grammar: []
+    title: "Về, đối với"
+    grammar:
+      - { id: "g:ni-tsuite", pattern: "～について" }
+      - { id: "g:ni-taishite", pattern: "～に対して" }
+      - { id: "g:ni-kanshite", pattern: "～に関して" }
+      - { id: "g:wo-megutte", pattern: "～をめぐって" }
     rules: []
     kanji: ["k:果", "k:容", "k:必", "k:演", "k:歳", "k:争", "k:談", "k:能", "k:位", "k:置", "k:流", "k:格", "k:疑"]
     vocab:
@@ -690,8 +726,12 @@ lessons:
       - { form: "怪我", reading: "けが" }
       - { form: "劇", reading: "げき" }
   - number: 10
-    title: "Bài 10"
-    grammar: []
+    title: "Với tư cách, so với"
+    grammar:
+      - { id: "g:to-shite", pattern: "～として" }
+      - { id: "g:ni-totte", pattern: "～にとって" }
+      - { id: "g:ni-shite-wa", pattern: "～にしては" }
+      - { id: "g:wari-ni", pattern: "～わりに" }
     rules: []
     kanji: ["k:過", "k:局", "k:放", "k:常", "k:状", "k:球", "k:職", "k:与", "k:供", "k:役", "k:構", "k:割"]
     vocab:
@@ -757,8 +797,12 @@ lessons:
       - { form: "故郷", reading: "こきょう" }
       - { form: "極", reading: "ごく" }
   - number: 11
-    title: "Bài 11"
-    grammar: []
+    title: "Giữ nguyên trạng thái"
+    grammar:
+      - { id: "g:mama", pattern: "～まま" }
+      - { id: "g:ppanashi", pattern: "～っぱなし" }
+      - { id: "g:doori", pattern: "～通り／～どおり" }
+      - { id: "g:you-ni-as", pattern: "～ように（như là）" }
     rules: []
     kanji: ["k:費", "k:付", "k:由", "k:説", "k:難", "k:優", "k:夫", "k:収", "k:断", "k:石", "k:違", "k:消"]
     vocab:
@@ -828,8 +872,12 @@ lessons:
       - { form: "境", reading: "さかい" }
       - { form: "逆らう", reading: "さからう" }
   - number: 12
-    title: "Bài 12"
-    grammar: []
+    title: "Có vẻ giống"
+    grammar:
+      - { id: "g:ppoi", pattern: "～っぽい" }
+      - { id: "g:rashii-typical", pattern: "～らしい（đúng chất）" }
+      - { id: "g:mitai-like", pattern: "～みたいだ（giống như）" }
+      - { id: "g:you-ni-mieru", pattern: "～ように見える" }
     rules: []
     kanji: ["k:神", "k:番", "k:規", "k:術", "k:備", "k:宅", "k:害", "k:配", "k:警", "k:育", "k:席", "k:訪"]
     vocab:
@@ -894,8 +942,12 @@ lessons:
       - { form: "親しい", reading: "したしい" }
       - { form: "七", reading: "しち" }
   - number: 13
-    title: "Bài 13"
-    grammar: []
+    title: "Nhân tiện, thay vì"
+    grammar:
+      - { id: "g:tsuide-ni", pattern: "～ついでに" }
+      - { id: "g:kawari-ni", pattern: "～かわりに" }
+      - { id: "g:ippou-de", pattern: "～一方で" }
+      - { id: "g:hanmen", pattern: "～反面" }
     rules: []
     kanji: ["k:乗", "k:残", "k:想", "k:声", "k:念", "k:助", "k:労", "k:例", "k:然", "k:限", "k:追", "k:商", "k:葉"]
     vocab:
@@ -959,8 +1011,12 @@ lessons:
       - { form: "主張", reading: "しゅちょう" }
       - { form: "出身", reading: "しゅっしん" }
   - number: 14
-    title: "Bài 14"
-    grammar: []
+    title: "Ngay cả"
+    grammar:
+      - { id: "g:sae", pattern: "～さえ" }
+      - { id: "g:sae-ba", pattern: "～さえ～ば" }
+      - { id: "g:koso", pattern: "～こそ" }
+      - { id: "g:de-sae", pattern: "～でさえ" }
     rules: []
     kanji: ["k:伝", "k:働", "k:形", "k:景", "k:落", "k:好", "k:退", "k:頭", "k:負", "k:渡", "k:失", "k:差"]
     vocab:
@@ -1017,8 +1073,12 @@ lessons:
       - { form: "真剣", reading: "しんけん" }
       - { form: "人工", reading: "じんこう" }
   - number: 15
-    title: "Bài 15"
-    grammar: []
+    title: "Mức độ"
+    grammar:
+      - { id: "g:hodo", pattern: "～ほど" }
+      - { id: "g:hodo-nai", pattern: "～ほど～ない" }
+      - { id: "g:kurai", pattern: "～くらい／ぐらい" }
+      - { id: "g:hodo-wa-nai", pattern: "～ほど～はない" }
     rules: []
     kanji: ["k:末", "k:守", "k:若", "k:種", "k:美", "k:命", "k:福", "k:望", "k:非", "k:観", "k:察", "k:段"]
     vocab:
@@ -1081,8 +1141,12 @@ lessons:
       - { form: "角", reading: "すみ" }
       - { form: "為る", reading: "する" }
   - number: 16
-    title: "Bài 16"
-    grammar: []
+    title: "Ý định và giả vờ"
+    grammar:
+      - { id: "g:you-to-suru", pattern: "～ようとする" }
+      - { id: "g:you-to-shinai", pattern: "～ようとしない" }
+      - { id: "g:furi-wo-suru", pattern: "～ふりをする" }
+      - { id: "g:tsumori-de", pattern: "～つもりで" }
     rules: []
     kanji: ["k:横", "k:深", "k:申", "k:様", "k:財", "k:港", "k:識", "k:呼", "k:達", "k:良", "k:候", "k:程"]
     vocab:
@@ -1144,8 +1208,12 @@ lessons:
       - { form: "そっと", reading: "そっと" }
       - { form: "袖", reading: "そで" }
   - number: 17
-    title: "Bài 17"
-    grammar: []
+    title: "Sai khiến và xin phép"
+    grammar:
+      - { id: "g:saserareru", pattern: "～させられる（sai khiến bị động）" }
+      - { id: "g:sasete-morau", pattern: "～させてもらう" }
+      - { id: "g:sasete-kudasai", pattern: "～させてください" }
+      - { id: "g:sasete-oku", pattern: "～させておく" }
     rules: []
     kanji: ["k:満", "k:敗", "k:値", "k:突", "k:光", "k:路", "k:科", "k:積", "k:他", "k:処", "k:太", "k:客"]
     vocab:
@@ -1208,8 +1276,12 @@ lessons:
       - { form: "だから", reading: "だから" }
       - { form: "だけど", reading: "だけど" }
   - number: 18
-    title: "Bài 18"
-    grammar: []
+    title: "Chỉ còn cách"
+    grammar:
+      - { id: "g:shika-nai-only", pattern: "～しかない" }
+      - { id: "g:hoka-nai", pattern: "～ほかない" }
+      - { id: "g:nai-koto-wa-nai", pattern: "～ないことはない" }
+      - { id: "g:te-mo-kamawanai", pattern: "～てもかまわない" }
     rules: []
     kanji: ["k:否", "k:師", "k:登", "k:易", "k:速", "k:存", "k:飛", "k:殺", "k:号", "k:単", "k:座", "k:破", "k:除"]
     vocab:
@@ -1277,8 +1349,12 @@ lessons:
       - { form: "父親", reading: "ちちおや" }
       - { form: "地方", reading: "ちほう" }
   - number: 19
-    title: "Bài 19"
-    grammar: []
+    title: "Truyền đạt thông tin"
+    grammar:
+      - { id: "g:to-iu-koto-da", pattern: "～ということだ" }
+      - { id: "g:to-no-koto-da", pattern: "～とのことだ" }
+      - { id: "g:tte", pattern: "～って" }
+      - { id: "g:to-iu-naming", pattern: "～という（N という N）" }
     rules: []
     kanji: ["k:完", "k:降", "k:責", "k:捕", "k:危", "k:給", "k:苦", "k:迎", "k:園", "k:具", "k:辞", "k:因"]
     vocab:
@@ -1338,8 +1414,12 @@ lessons:
       - { form: "で", reading: "で" }
       - { form: "出会い", reading: "であい" }
   - number: 20
-    title: "Bài 20"
-    grammar: []
+    title: "Suy đoán"
+    grammar:
+      - { id: "g:rashii-hearsay", pattern: "～らしい（nghe nói, có vẻ）" }
+      - { id: "g:you-da-guess", pattern: "～ようだ／みたいだ（suy đoán）" }
+      - { id: "g:ni-chigainai", pattern: "～に違いない" }
+      - { id: "g:to-wa-kagiranai", pattern: "～とは限らない" }
     rules: []
     kanji: ["k:馬", "k:愛", "k:富", "k:彼", "k:未", "k:舞", "k:亡", "k:冷", "k:適", "k:婦", "k:寄", "k:込"]
     vocab:
@@ -1403,8 +1483,12 @@ lessons:
       - { form: "道徳", reading: "どうとく" }
       - { form: "同僚", reading: "どうりょう" }
   - number: 21
-    title: "Bài 21"
-    grammar: []
+    title: "Giả định"
+    grammar:
+      - { id: "g:to-shitara", pattern: "～としたら" }
+      - { id: "g:to-sureba", pattern: "～とすれば" }
+      - { id: "g:ba-noni", pattern: "～ば～のに" }
+      - { id: "g:nai-to", pattern: "～ないと（phải）" }
     rules: []
     kanji: ["k:顔", "k:類", "k:余", "k:王", "k:返", "k:妻", "k:背", "k:熱", "k:宿", "k:薬", "k:険", "k:頼"]
     vocab:
@@ -1466,8 +1550,12 @@ lessons:
       - { form: "なお", reading: "なお" }
       - { form: "仲", reading: "なか" }
   - number: 22
-    title: "Bài 22"
-    grammar: []
+    title: "Nhượng bộ"
+    grammar:
+      - { id: "g:tatoe-temo", pattern: "たとえ～ても" }
+      - { id: "g:nagara-mo", pattern: "～ながら（も）" }
+      - { id: "g:kuse-ni", pattern: "～くせに" }
+      - { id: "g:ni-shite-mo", pattern: "～にしても" }
     rules: []
     kanji: ["k:覚", "k:船", "k:途", "k:許", "k:抜", "k:便", "k:留", "k:罪", "k:努", "k:精", "k:散", "k:静", "k:婚"]
     vocab:
@@ -1532,8 +1620,12 @@ lessons:
       - { form: "人気", reading: "にんき" }
       - { form: "人間", reading: "にんげん" }
   - number: 23
-    title: "Bài 23"
-    grammar: []
+    title: "Liệt kê, ví dụ"
+    grammar:
+      - { id: "g:toka-toka", pattern: "～とか～とか" }
+      - { id: "g:yara-yara", pattern: "～やら～やら" }
+      - { id: "g:nado-nanka", pattern: "～など／～なんか" }
+      - { id: "g:to-iu-ka", pattern: "～というか" }
     rules: []
     kanji: ["k:喜", "k:浮", "k:絶", "k:幸", "k:押", "k:倒", "k:等", "k:老", "k:曲", "k:払", "k:庭", "k:徒"]
     vocab:
@@ -1594,8 +1686,12 @@ lessons:
       - { form: "吐く", reading: "はく" }
       - { form: "拍手", reading: "はくしゅ" }
   - number: 24
-    title: "Bài 24"
-    grammar: []
+    title: "Biến đổi dần"
+    grammar:
+      - { id: "g:te-iku", pattern: "～ていく" }
+      - { id: "g:te-kuru-change", pattern: "～てくる" }
+      - { id: "g:tsutsu-aru", pattern: "～つつある" }
+      - { id: "g:ippou-da", pattern: "～一方だ" }
     rules: []
     kanji: ["k:勤", "k:遅", "k:居", "k:雑", "k:招", "k:困", "k:欠", "k:更", "k:刻", "k:賛", "k:抱", "k:犯"]
     vocab:
@@ -1658,8 +1754,12 @@ lessons:
       - { form: "販売", reading: "はんばい" }
       - { form: "灯", reading: "ひ" }
   - number: 25
-    title: "Bài 25"
-    grammar: []
+    title: "Hoàn thành và bắt đầu"
+    grammar:
+      - { id: "g:te-shimau-regret", pattern: "～てしまう（tiếc nuối）" }
+      - { id: "g:kiru", pattern: "～きる" }
+      - { id: "g:kakeru", pattern: "～かける" }
+      - { id: "g:dasu", pattern: "～出す" }
     rules: []
     kanji: ["k:恐", "k:息", "k:遠", "k:戻", "k:願", "k:絵", "k:越", "k:欲", "k:痛", "k:笑", "k:互", "k:束"]
     vocab:
@@ -1721,8 +1821,12 @@ lessons:
       - { form: "不正", reading: "ふせい" }
       - { form: "防ぐ", reading: "ふせぐ" }
   - number: 26
-    title: "Bài 26"
-    grammar: []
+    title: "Kính ngữ trong công việc"
+    grammar:
+      - { id: "g:sasete-itadaku", pattern: "～させていただく" }
+      - { id: "g:o-kudasai", pattern: "お～ください" }
+      - { id: "g:go-itashimasu", pattern: "ご～いたします" }
+      - { id: "g:de-gozaimasu", pattern: "～でございます" }
     rules: []
     kanji: ["k:似", "k:列", "k:探", "k:逃", "k:遊", "k:迷", "k:夢", "k:君", "k:閉", "k:緒", "k:折", "k:草", "k:暮"]
     vocab:
@@ -1774,8 +1878,12 @@ lessons:
       - { form: "方々", reading: "ほうぼう" }
       - { form: "吠える", reading: "ほえる" }
   - number: 27
-    title: "Bài 27"
-    grammar: []
+    title: "Văn viết trang trọng"
+    grammar:
+      - { id: "g:de-aru", pattern: "～である" }
+      - { id: "g:zu-ni", pattern: "～ずに" }
+      - { id: "g:ni-tsuki", pattern: "～につき" }
+      - { id: "g:tame-reason", pattern: "～ため（nguyên nhân, văn viết）" }
     rules: []
     kanji: ["k:酒", "k:悲", "k:晴", "k:掛", "k:到", "k:寝", "k:暗", "k:盗", "k:吸", "k:陽", "k:御", "k:歯"]
     vocab:
@@ -1829,8 +1937,12 @@ lessons:
       - { form: "学ぶ", reading: "まなぶ" }
       - { form: "ママ", reading: "ママ" }
   - number: 28
-    title: "Bài 28"
-    grammar: []
+    title: "Từ nối trong văn bản"
+    grammar:
+      - { id: "g:sono-tame", pattern: "そのため" }
+      - { id: "g:sore-nanoni", pattern: "それなのに" }
+      - { id: "g:tokoroga", pattern: "ところが" }
+      - { id: "g:soretomo", pattern: "それとも" }
     rules: []
     kanji: ["k:忘", "k:雪", "k:吹", "k:娘", "k:誤", "k:洗", "k:慣", "k:礼", "k:窓", "k:昔", "k:貧", "k:怒"]
     vocab:
@@ -1876,8 +1988,12 @@ lessons:
       - { form: "木曜", reading: "もくよう" }
       - { form: "文字", reading: "もじ" }
   - number: 29
-    title: "Bài 29"
-    grammar: []
+    title: "Văn nói tự nhiên"
+    grammar:
+      - { id: "g:kana", pattern: "～かな" }
+      - { id: "g:ja-nai-ka", pattern: "～じゃないか" }
+      - { id: "g:kke", pattern: "～っけ" }
+      - { id: "g:n-ja-nai", pattern: "～んじゃない" }
     rules: []
     kanji: ["k:泳", "k:祖", "k:杯", "k:疲", "k:皆", "k:鳴", "k:腹", "k:煙", "k:眠", "k:怖", "k:耳", "k:頂"]
     vocab:
@@ -1930,8 +2046,12 @@ lessons:
       - { form: "用心", reading: "ようじん" }
       - { form: "曜日", reading: "ようび" }
   - number: 30
-    title: "Bài 30"
-    grammar: []
+    title: "Ngữ pháp văn bản spec (BrSE)"
+    grammar:
+      - { id: "g:ni-motozuite", pattern: "～に基づいて" }
+      - { id: "g:ni-tomonai", pattern: "～に伴い" }
+      - { id: "g:ni-oite", pattern: "～において" }
+      - { id: "g:mono-to-suru", pattern: "～ものとする" }
     rules: []
     kanji: ["k:箱", "k:晩", "k:寒", "k:髪", "k:忙", "k:才", "k:靴", "k:恥", "k:偶", "k:偉", "k:猫", "k:幾"]
     vocab:

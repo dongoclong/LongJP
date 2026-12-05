@@ -8,8 +8,8 @@
 
 - **Milestone:** **M6.5 – Giáo trình theo bài + dữ liệu N5–N3** (Long yêu cầu 2026-12-05 sau khi xem UI; làm trước M6 phần 2)
 - **Branch:** `m65-curriculum`
-- **Bước đang làm:** K3 – tên bài + điểm ngữ pháp từng bài N5 (1–25), N4 (26–50), N3 (1–30) trong `content/curriculum/*.yaml` (nháp). File: `content/curriculum/n5.yaml`, `n4.yaml`, `n3.yaml`.
-- **Bước tiếp theo:** K4 – nội dung ngữ pháp N5.
+- **Bước đang làm:** K6 – API đã có; màn Giáo trình (web) + "Học bài này" (làm trước K4/K5 để Long xem được bài sớm). File: `apps/web/src/features/curriculum/` (mới), `features/lesson` (`?lesson=`), `lib/routes.ts`, `app/router.tsx`, `app/AppLayout.tsx`, `i18n/vi.ts`.
+- **Bước tiếp theo:** K4 – nội dung ngữ pháp N5 (nháp), K5 – mẹo N5.
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -18,7 +18,7 @@ Long chốt 2026-12-05 (specs S17): business không đổi; mỗi cấp tách th
 - [x] K0 Docs: specs S17, roadmap M6.5, HANDOFF
 - [x] K1 Build kanji + từ N4, N3 (import), syllabus N4/N3, `--accept-ids`
 - [x] K2 `content/curriculum/<cấp>.yaml` + zod + `generate-curriculum` + build (bảng bài) + hàng đợi Lesson theo bài
-- [ ] K3 Khung bài N5/N4/N3: tên bài + điểm ngữ pháp (nháp)
+- [x] K3 Khung bài N5/N4/N3: tên bài + điểm ngữ pháp (nháp)
 - [ ] K4 Ngữ pháp N5 đầy đủ (nháp chờ duyệt)
 - [ ] K5 Mẹo N5 (thành viên lọc từ dữ liệu, lời giải thích nháp)
 - [ ] K6 API + màn Giáo trình + "Học bài này"
@@ -44,6 +44,7 @@ Long chốt 2026-12-05 (specs S17): business không đổi; mỗi cấp tách th
 
 ## Ghi chú bàn giao (chưa có trong docs)
 
+- K3: 330 điểm ngữ pháp (N5 124, N4 86, N3 120) – tên + thứ tự trong `content/curriculum/*.yaml`, cũng ghi vào `content/syllabus/*.yaml` (`grammar:`) để tính độ phủ; chưa có nội dung → "chờ" trong bài.
 - K2: `content/curriculum/<cấp>.yaml` (zod `curriculumSchema`), `pnpm --filter @nihongo/scripts run generate-curriculum <N5|N4|N3>` chỉ thay kanji/vocab (giữ title/grammar/rules). Build: bảng `lessons`, `lesson_items` (không phải item, không vào snapshot); sort_key item trong bài = `<cấp>-L<bài>-<loại>-…`, item cùng cấp ngoài bài = `<cấp>-Z-…`. API `GET /api/curriculum?level=`, `/api/curriculum/lessons/:id`, `GET /api/lessons/next?lesson=l:n5-03`; lô Lesson không vượt qua ranh giới bài.
 - K1: content.db N5+N4+N3 = 612 kanji, 2934 từ, 12 290 câu Tatoeba (~150 MB). `generate-syllabus` lấy cách đọc từ JMdict khi dòng danh sách thiếu (vd 賛成). 22 dòng list không tra được (nguồn cắt chữ: お目に掛, 素晴らし…) – roadmap Đề xuất.
 - Test `scripts/build/build.test.ts` nhóm "real sources" (chỉ chạy khi có `.cache/sources`) từng vượt timeout 5 s khi mọi package chạy test song song (cùng lúc test kuromoji nạp từ điển) → đặt timeout 60 s.
