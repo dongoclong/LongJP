@@ -39,7 +39,7 @@ const srsOf = (c: CardRow): SrsState => ({
   lastReview: c.lastReview,
 });
 
-const refOf = (c: CardRow): CardRef => ({
+export const refOf = (c: CardRow): CardRef => ({
   id: c.id,
   itemId: c.itemId,
   cardType: c.cardType as CardType,

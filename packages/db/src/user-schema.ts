@@ -196,6 +196,8 @@ export const botSessions = sqliteTable('bot_sessions', {
   queue: json<string[]>('queue').notNull(),
   current: text('current'),
   updatedAt: text('updated_at').notNull(),
+  /** Per-mode state: answered/right counts, retry after near, last_review snapshot (R17), test id. */
+  data: json<Record<string, unknown>>('data'),
 });
 
 export const settings = sqliteTable('settings', {

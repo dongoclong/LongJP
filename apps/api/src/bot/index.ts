@@ -9,6 +9,9 @@ import type { Config } from '../config';
 import type { ServiceContext } from '../context';
 import { registerInfoCommands } from './commands';
 import { allowOnly } from './guard';
+import { registerReview, reviewAnswer, stopReview } from './review';
+import { deleteSession, loadSession } from './sessions';
+import { T } from './texts';
 
 export interface BotOptions {
   /** Tests: skip getMe and capture the Telegram API calls. */
@@ -23,6 +26,25 @@ export function createBot(
   const bot = new Bot(config.TELEGRAM_BOT_TOKEN ?? '', { botInfo: options.botInfo });
   bot.use(allowOnly(config.TELEGRAM_ALLOWED_CHAT_ID ?? ''));
   registerInfoCommands(bot, ctx);
+  registerReview(bot, ctx);
+
+  bot.command('stop', async (c) => {
+    if (await stopReview(c, ctx)) return;
+    const chatId = String(c.chat?.id ?? '');
+    if (loadSession(ctx, chatId)) {
+      deleteSession(ctx, chatId);
+      await c.reply(T.stopped);
+      return;
+    }
+    await c.reply(T.nothingToStop);
+  });
+
+  // plain text: the answer to the running session, else a hint
+  bot.on('message:text', async (c) => {
+    if (c.message.text.startsWith('/')) return;
+    if (await reviewAnswer(c, ctx, c.message.text)) return;
+    await c.reply(T.review.noSession);
+  });
   bot.catch((err) => console.error('telegram bot error:', err.message));
   return bot;
 }

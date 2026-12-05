@@ -2,9 +2,14 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { userSchema } from '@nihongo/db';
+import { eq } from 'drizzle-orm';
 import { describe, expect, it } from 'vitest';
+import type { ServiceContext } from './context';
+import { completeLesson } from './services/lessons';
+import { answerCard } from './services/reviews';
 import { createTestContext, RULE_CONTENT } from './test-support/fixture';
-import { fakeBot, STRANGER_CHAT } from './test-support/telegram';
+import { fakeBot, LONG_CHAT, STRANGER_CHAT } from './test-support/telegram';
 
 describe('R16 – only Long', () => {
   it('a stranger gets nothing back, not even for /start', async () => {
@@ -35,5 +40,108 @@ describe('info commands', () => {
     const tip = (await t.say('/tip'))[0];
     expect(tip).toContain('Hán Việt tận cùng -nh');
     expect((await t.say('/streak'))[0]).toContain('Chuỗi: 0日');
+  });
+});
+
+// --- /review (S15.1) ---------------------------------------------------------------------------
+
+/** Right answers of the fixture cards (content/_examples + docs/test-cases). */
+const RIGHT: Record<string, string> = {
+  'k:晴#kanji-reading': 'sei',
+  'k:晴#kanji-meaning': 'trời nắng',
+  'r:han-viet-nh-to-ei#rule-question': 'i',
+};
+
+function currentCard(ctx: ServiceContext): string {
+  const row = ctx.user
+    .select()
+    .from(userSchema.botSessions)
+    .where(eq(userSchema.botSessions.chatId, String(LONG_CHAT)))
+    .get();
+  return row?.current ?? '';
+}
+
+function learned() {
+  const ctx = createTestContext(RULE_CONTENT);
+  completeLesson(ctx, ['r:han-viet-nh-to-ei', 'k:晴']);
+  return ctx;
+}
+
+describe('/review', () => {
+  it('×, /z, △ then ○ – and the finished session stamps the day', async () => {
+    const ctx = learned();
+    const t = fakeBot(ctx);
+    const start = await t.say('/review');
+    expect(start[0]).toContain('Ôn 3 thẻ');
+    expect(start[1]).toMatch(/^1\/3 · /);
+
+    // 1st card: wrong, then "Tôi đúng"
+    const wrong = await t.say('zzzz');
+    expect(wrong[0]).toContain('× Sai');
+    expect(wrong[0]).toContain('Đáp án');
+    expect(wrong[1]).toMatch(/^2\/3 · /);
+    expect((await t.say('/z'))[0]).toBe('Đã chấm lại là đúng.');
+
+    // the remaining cards: the On reading goes near (せ – long vowel) then right; others right
+    for (let i = 0; i < 2; i++) {
+      const card = currentCard(ctx);
+      if (card === 'k:晴#kanji-reading') {
+        expect((await t.say('se'))[0]).toContain('△ Gần đúng – sai trường âm');
+        const again = await t.say('sei');
+        expect(again[0]).toContain('○ Đúng ở lần gõ lại');
+        if (i === 1) expect(again.at(-1)).toContain('Xong phiên: 3/3 câu đúng');
+      } else {
+        const reply = await t.say(RIGHT[card] ?? '');
+        expect(reply[0]).toContain('○ Đúng');
+        if (i === 1) expect(reply.at(-1)).toContain('Xong phiên: 3/3 câu đúng');
+      }
+    }
+    const end = t.calls.at(-1)?.payload.text as string;
+    expect(end).toContain('Đã đóng dấu hanko');
+    expect(end).toContain('Chuỗi: 1日');
+    expect(currentCard(ctx)).toBe('');
+  });
+
+  it('R17: a card answered on the web meanwhile is dropped', async () => {
+    const ctx = learned();
+    const t = fakeBot(ctx);
+    await t.say('/review');
+    const card = currentCard(ctx);
+    answerCard(ctx, card, { answer: RIGHT[card] ?? '', mode: 'review' }); // the web app
+    const reply = await t.say(RIGHT[card] ?? '');
+    expect(reply[0]).toBe('Thẻ này vừa được ôn trên web – bỏ qua.');
+    expect(reply[1]).toMatch(/^1\/2 · /);
+    const logs = ctx.user
+      .select()
+      .from(userSchema.reviewLogs)
+      .where(eq(userSchema.reviewLogs.cardId, card))
+      .all();
+    expect(logs).toHaveLength(1); // graded once, by the web
+  });
+
+  it('/stop ends the session and counts the day; no session → hint; /review with nothing due', async () => {
+    const ctx = learned();
+    const t = fakeBot(ctx);
+    expect((await t.say('hello'))[0]).toContain('/review');
+    await t.say('/review');
+    await t.say(RIGHT[currentCard(ctx)] ?? '');
+    const stop = await t.say('/stop');
+    expect(stop[0]).toContain('Đã dừng.');
+    expect(stop[0]).toContain('Xong phiên: 1/1 câu đúng');
+    expect(stop[0]).toContain('Chuỗi: 1日');
+    expect((await t.say('/stop'))[0]).toBe('Không có phiên nào đang chạy.');
+
+    const empty = fakeBot(createTestContext(RULE_CONTENT));
+    expect((await empty.say('/review'))[0]).toContain('Không có thẻ nào đến hạn');
+  });
+
+  it('a session left for more than 2 hours ends at the next message', async () => {
+    const ctx = learned();
+    const t = fakeBot(ctx);
+    await t.say('/review');
+    ctx.clock.advance(3 * 60 * 60 * 1000);
+    const reply = await t.say('sei');
+    expect(reply[0]).toContain('quá 2 giờ');
+    expect(reply[1]).toContain('/review');
   });
 });
