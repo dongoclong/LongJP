@@ -8,8 +8,8 @@
 
 - **Milestone:** **M5c – Telegram bot cấp 1–2** (Long bảo "làm tiếp đi" 2026-12-05, sau khi merge M5b – PR #7)
 - **Branch:** `m5c-telegram`
-- **Bước đang làm:** G4 – `/quiz` (quiz cuối buổi bằng nút 1–4). File: `apps/api/src/bot/quiz.ts` (mới), `bot/index.ts`, `bot/texts.ts`, `bot.test.ts`.
-- **Bước tiếp theo:** G5 – lịch thông báo + Cài đặt.
+- **Bước đang làm:** G5 – lịch thông báo S15 + Cài đặt (giờ sáng, bật/tắt từng loại, số thẻ/phiên bot). File: `apps/api/src/bot/notify.ts`, `bot/scheduler.ts` (mới), `services/tests.ts` (ghi `test_result`), `routes/settings.ts`, `packages/shared` (schema settings), `apps/web/src/features/settings/`.
+- **Bước tiếp theo:** G6 – README, roadmap, PR.
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -19,7 +19,7 @@ M5c theo `docs/roadmap.md`, business 8.1c, specs S15, architecture R15–R17, AD
 - [x] G1 grammY; `apps/api/src/bot/` khởi động cùng server khi `TELEGRAM_ENABLED=true` (long polling); middleware chặn chat lạ (R16); `NotificationChannel`; test: chat lạ không nhận gì, `bot/` không import `mining`
 - [x] G2 Lệnh (`/stop` làm ở G3) `/start` `/help` `/today` `/tip` `/streak` `/stop`
 - [x] G3 `/review`: ≤ 20 thẻ (S12, chỉnh 5–50), `bot_sessions`, chấm qua `answerCard`, nghĩa chưa duyệt → nút chọn, R17, hết phiên → tính streak (S3.1)
-- [ ] G4 `/quiz`: quiz cuối buổi bằng nút 1–4
+- [x] G4 `/quiz`: quiz cuối buổi bằng nút 1–4
 - [ ] G5 Lịch thông báo S15 (≤ 3 tin/ngày, giữ chỗ streak_warning, ghi `notifications` trước khi gửi, không gửi bù) + Cài đặt (giờ sáng, bật/tắt từng loại)
 - [ ] G6 README (tạo bot, lấy chat id), roadmap, PR
 

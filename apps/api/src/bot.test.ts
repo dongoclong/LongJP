@@ -6,9 +6,11 @@ import { userSchema } from '@nihongo/db';
 import { eq } from 'drizzle-orm';
 import { describe, expect, it } from 'vitest';
 import type { ServiceContext } from './context';
-import { completeLesson } from './services/lessons';
+import { completeLesson, unlockManually } from './services/lessons';
 import { answerCard } from './services/reviews';
-import { createTestContext, RULE_CONTENT } from './test-support/fixture';
+import { setSetting } from './services/settings';
+import { seededRandom } from './services/test-distractors';
+import { createTestContext, EXAMPLE_CONTENT, RULE_CONTENT } from './test-support/fixture';
 import { fakeBot, LONG_CHAT, STRANGER_CHAT } from './test-support/telegram';
 
 describe('R16 – only Long', () => {
@@ -143,5 +145,59 @@ describe('/review', () => {
     const reply = await t.say('sei');
     expect(reply[0]).toContain('quá 2 giờ');
     expect(reply[1]).toContain('/review');
+  });
+});
+
+// --- /quiz (S10.2 via Telegram) ---------------------------------------------------------------
+
+describe('/quiz', () => {
+  function quizReady() {
+    const ctx = createTestContext(EXAMPLE_CONTENT);
+    ctx.random = seededRandom(7);
+    setSetting(ctx, 'newCardsPerDay', 100);
+    const words = ['v:9000001', 'v:9000002', 'v:9000003'];
+    for (const id of words) unlockManually(ctx, id);
+    completeLesson(ctx, words);
+    return ctx;
+  }
+
+  it('buttons 1–4, one question at a time, handed in after the last; old buttons do nothing', async () => {
+    const ctx = quizReady();
+    const t = fakeBot(ctx);
+    const start = await t.say('/quiz');
+    expect(start[0]).toContain('Quiz cuối buổi · 3 câu');
+    expect(start[1]).toMatch(/^Câu 1\/3 · /);
+    expect(t.lastButtons().map((b) => b.callback_data)).toEqual([
+      'qz:0:0',
+      'qz:0:1',
+      'qz:0:2',
+      'qz:0:3',
+    ]);
+
+    const testId = ctx.user.select().from(userSchema.tests).get()?.id as number;
+    const right = (position: number) => {
+      const row = ctx.user
+        .select()
+        .from(userSchema.testAnswers)
+        .all()
+        .find((r) => r.testId === testId && r.position === position);
+      return (row?.question as { answer: number } | undefined)?.answer ?? -1;
+    };
+
+    // q1 right, q2 wrong, q3 right
+    expect((await t.press(`qz:0:${right(0)}`))[0]).toMatch(/^Câu 2\/3/);
+    expect(await t.press(`qz:0:${right(0)}`)).toEqual([]); // an earlier question's button
+    expect((await t.press(`qz:1:${(right(1) + 1) % 4}`))[0]).toMatch(/^Câu 3\/3/);
+    const result = await t.press(`qz:2:${right(2)}`);
+    expect(result[0]).toContain('Kết quả: 2/3 câu đúng.');
+    expect(result[0]).toContain('bạn chọn');
+
+    // one quiz per study day
+    expect((await t.say('/quiz'))[0]).toContain('Hôm nay chưa có quiz');
+  });
+
+  it('no recent words → no quiz', async () => {
+    const t = fakeBot(createTestContext(RULE_CONTENT));
+    expect((await t.say('/quiz'))[0]).toContain('Hôm nay chưa có quiz');
   });
 });

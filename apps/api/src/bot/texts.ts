@@ -105,6 +105,18 @@ export const T = {
     woke: 'Ryū-chan đã thức dậy!',
     streak: (n: number) => `Chuỗi: ${n}日`,
   },
+  quiz: {
+    none: 'Hôm nay chưa có quiz cuối buổi (cần ≥ 3 từ mới học trong 3 ngày, mỗi ngày 1 quiz).',
+    start: (n: number) => `Quiz cuối buổi · ${n} câu dạng đề JLPT. Chọn bằng nút 1–4.`,
+    progress: (i: number, n: number) => `Câu ${i}/${n}`,
+    type: { 漢字読み: 'Chọn cách đọc', 表記: 'Chọn cách viết' } as Record<string, string>,
+    source: (id: string) => `Tatoeba #${id.replace('s:tatoeba:', '')}`,
+    result: (c: number, n: number) => `Kết quả: ${c}/${n} câu đúng.`,
+    wrongLine: (target: string, right: string, chosen: string | null) =>
+      `• ${target}: ${right}${chosen ? ` (bạn chọn ${chosen})` : ''}`,
+    madeDue: (n: number) => `${n} thẻ được đưa vào hàng ôn ngay – /review`,
+    allRight: 'Đúng hết! 🎉',
+  },
   stages: {
     egg: 'Trứng',
     hatched: 'Nở',

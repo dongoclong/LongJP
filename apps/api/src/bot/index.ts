@@ -9,6 +9,7 @@ import type { Config } from '../config';
 import type { ServiceContext } from '../context';
 import { registerInfoCommands } from './commands';
 import { allowOnly } from './guard';
+import { registerQuiz } from './quiz';
 import { registerReview, reviewAnswer, stopReview } from './review';
 import { deleteSession, loadSession } from './sessions';
 import { T } from './texts';
@@ -27,6 +28,7 @@ export function createBot(
   bot.use(allowOnly(config.TELEGRAM_ALLOWED_CHAT_ID ?? ''));
   registerInfoCommands(bot, ctx);
   registerReview(bot, ctx);
+  registerQuiz(bot, ctx);
 
   bot.command('stop', async (c) => {
     if (await stopReview(c, ctx)) return;
