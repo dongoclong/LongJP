@@ -8,16 +8,16 @@
 
 - **Milestone:** **M6 – Mining + AI, phần 1/2** (Long bảo "làm tiếp đi" 2026-12-05, sau khi merge M5c – PR #8)
 - **Branch:** `m6-1-mining-ai-core`
-- **Bước đang làm:** H0 – docs (HANDOFF, roadmap, specs S16). File: `HANDOFF.md`, `docs/roadmap.md`, `docs/specs.md`, `docs/architecture.md`.
-- **Bước tiếp theo:** H1 – Tokenizer kuromoji.
+- **Bước đang làm:** H2 – item cá nhân từ Mining học được như từ thường. File: `apps/api/src/services/content-index.ts`, `services/items.ts`, `services/personal.ts` (mới), `services/startup.ts`, `services/tests.ts`, test.
+- **Bước tiếp theo:** H3 – API Mining.
 
 ## Kế hoạch của bước/task hiện tại
 
 Long chốt 2026-12-05 (ghi specs S16): M6 chia **2 PR** – phần 1 = Mining + nền AI an toàn; phần 2 = bài luyện viết/nhập vai, dịch nghĩa nháp, bot cấp 3. Đề bài: dịch Việt→Nhật lấy cặp câu Tatoeba jpn–vie (import); kịch bản nhập vai / email / chuyển văn phong do agent soạn nháp (`ai-draft`, `reviewed: false`) – chỉ hiện khi Long duyệt. Model mặc định `claude-haiku-5-5`. Không làm (M6): Speaking giọng nói, Read-aloud (M6b).
 
 Phần 1:
-- [ ] H0 Docs: HANDOFF, roadmap (M5c merge, chia M6), specs S16, architecture (AI_MODEL mặc định)
-- [ ] H1 `Tokenizer` kuromoji (server, khởi tạo một lần, sau interface); test tách từ
+- [x] H0 Docs: HANDOFF, roadmap (M5c merge, chia M6), specs S16, architecture (AI_MODEL mặc định)
+- [x] H1 `Tokenizer` kuromoji (server, khởi tạo một lần, sau interface); test tách từ
 - [ ] H2 Item cá nhân từ Mining (S8.3): `user_items` origin `mining` → học/ôn như từ vựng thường (lesson đầu hàng đợi, thẻ, câu hỏi, item detail); từ đã có trong content.db → chỉ đưa lên đầu hàng đợi
 - [ ] H3 `/api/mining/parse` (tách từ, biết/chưa biết, cấp JLPT) + `/api/mining/add`; `mining_entries` (chỉ trong user.db)
 - [ ] H4 Màn Mining (dán văn bản → danh sách từ → chọn từ chưa biết → thêm)
