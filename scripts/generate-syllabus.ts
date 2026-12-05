@@ -34,6 +34,7 @@ const generated = syllabusFromLists(
   level,
   lists,
   `tanos.co.uk (Jonathan Waller, CC BY) via ${lock.jlptLists.repo}@${lock.jlptLists.commit.slice(0, 7)} – kanji, vocab; grammar not entered yet`,
+  (seq) => index.bySeq.get(seq)?.kana[0]?.text,
 );
 
 mkdirSync(path.dirname(target), { recursive: true });

@@ -17,7 +17,7 @@ import { addSyllabus } from './syllabus';
 import { addVocabItems, resolveVocabOverrides, type VocabCandidate } from './vocab';
 import type { WordIndex } from './word-index';
 
-export const BUILD_ITEM_LEVELS: readonly JlptLevel[] = ['N5'];
+export const BUILD_ITEM_LEVELS: readonly JlptLevel[] = ['N5', 'N4', 'N3'];
 
 export interface LoadedSources {
   index: WordIndex;

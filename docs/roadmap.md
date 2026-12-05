@@ -152,7 +152,7 @@ Ghi chú 2026-12-05 (phần 1): từ Mining thành item cá nhân (`user_items` 
 
 Long yêu cầu 2026-12-05 sau khi xem UI: nội dung mỗi cấp tách thành bài theo giáo trình (N5 Bài 1–25, N4 Bài 26–50, N3 30 bài), mỗi bài có mẹo, kanji, từ vựng, ngữ pháp; business không đổi (Lesson vẫn chia lô theo mẹo). Việc quan trọng nhất: **dữ liệu N5, N4, N3**.
 
-- [ ] Build kanji + từ vựng N4, N3 (dữ liệu import); syllabus N4, N3; `ids.snapshot.txt` thêm ID mới (Long đồng ý 2026-12-05)
+- [x] Build kanji + từ vựng N4, N3 (dữ liệu import); syllabus N4, N3; `ids.snapshot.txt` thêm ID mới (Long đồng ý 2026-12-05) – 612 kanji, 2934 từ
 - [ ] `content/curriculum/<cấp>.yaml` + zod + `generate-curriculum` (chia kanji/từ vào bài); build bảng bài vào content.db; hàng đợi Lesson theo số bài
 - [ ] Khung bài N5 (1–25), N4 (26–50), N3 (30 bài): tên bài + điểm ngữ pháp (nháp chờ duyệt)
 - [ ] Nội dung ngữ pháp N5 (giải thích, ví dụ, câu hỏi điền chỗ trống) – nháp chờ duyệt; N4/N3 làm tiếp theo đợt
@@ -215,6 +215,7 @@ Long yêu cầu 2026-12-05 sau khi xem UI: nội dung mỗi cấp tách thành b
 - (M5c) Bot chưa hỏi được thẻ nghe chép (`listening-dictation` – cần âm thanh; có thể gửi file giọng đọc khi có TTS phía server/VOICEVOX).
 - (M6) kuromoji tách từ viết hoàn toàn bằng kana không có trong từ điển IPADIC theo cách khác JMdict (vd かいぎ → かい + ぎ); câu bình thường (kanji + kana) không sao. Nếu Long hay dán văn bản toàn kana thì xem xét tra thêm theo cụm.
 - (M6) `toReading` của nghe chép / `phrase-recall` (đề xuất M4) giờ có thể dùng `providers/tokenizer` – làm cùng bài luyện phần 2.
+- (M6.5) **22 dòng danh sách tanos N4/N3 không tra được JMdict** vì nguồn CSV cắt chữ (お目に掛【おめにかかる】, 素晴らし【すばらしい】, 立ち上が【たちあがる】, 発生）…) – xem `data/content-build-report.json` → `listNotFound`; sửa bằng override form + reading hoặc thêm tay vào syllabus. 65 dòng khớp nhiều mục JMdict (`listAmbiguous`) cũng nên duyệt.
 - (M7) `content.db` ~145 MB chủ yếu do từ điển đầy đủ; nếu chậm/khó đóng gói release thì xem lại (chỉ giữ entry common, hoặc tách `dict.db`).
 
 ---

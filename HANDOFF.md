@@ -8,15 +8,15 @@
 
 - **Milestone:** **M6.5 – Giáo trình theo bài + dữ liệu N5–N3** (Long yêu cầu 2026-12-05 sau khi xem UI; làm trước M6 phần 2)
 - **Branch:** `m65-curriculum`
-- **Bước đang làm:** K1 – build kanji/từ N4 + N3, syllabus N4/N3. File: `scripts/build/assemble.ts`, `content/syllabus/n4.yaml`, `n3.yaml`, `content/ids.snapshot.txt`.
-- **Bước tiếp theo:** K2 – định dạng curriculum + generate + build.
+- **Bước đang làm:** K2 – `content/curriculum/<cấp>.yaml` + zod + `generate-curriculum` + build bảng bài + hàng đợi Lesson theo bài. File: `packages/shared/src/schemas/content/`, `scripts/generate-curriculum.ts` (mới), `scripts/build/curriculum.ts` (mới), `packages/db/src/content-schema.ts`, `apps/api/src/services/lessons.ts`.
+- **Bước tiếp theo:** K3 – khung bài N5/N4/N3.
 
 ## Kế hoạch của bước/task hiện tại
 
 Long chốt 2026-12-05 (specs S17): business không đổi; mỗi cấp tách thành bài theo giáo trình – N5 Bài 1–25, N4 Bài 26–50 (khung Minna), N3 30 bài; mỗi bài có mẹo, kanji, từ, ngữ pháp; "Học bài này" vẫn chia lô theo mẹo. **Ưu tiên dữ liệu N5, N4, N3.** Long đồng ý thêm ID N4/N3 vào `content/ids.snapshot.txt` (yêu cầu "tạo data N4, N3").
 
 - [x] K0 Docs: specs S17, roadmap M6.5, HANDOFF
-- [ ] K1 Build kanji + từ N4, N3 (import), syllabus N4/N3, `--accept-ids`
+- [x] K1 Build kanji + từ N4, N3 (import), syllabus N4/N3, `--accept-ids`
 - [ ] K2 `content/curriculum/<cấp>.yaml` + zod + `generate-curriculum` + build (bảng bài) + hàng đợi Lesson theo bài
 - [ ] K3 Khung bài N5/N4/N3: tên bài + điểm ngữ pháp (nháp)
 - [ ] K4 Ngữ pháp N5 đầy đủ (nháp chờ duyệt)
@@ -44,6 +44,7 @@ Long chốt 2026-12-05 (specs S17): business không đổi; mỗi cấp tách th
 
 ## Ghi chú bàn giao (chưa có trong docs)
 
+- K1: content.db N5+N4+N3 = 612 kanji, 2934 từ, 12 290 câu Tatoeba (~150 MB). `generate-syllabus` lấy cách đọc từ JMdict khi dòng danh sách thiếu (vd 賛成). 22 dòng list không tra được (nguồn cắt chữ: お目に掛, 素晴らし…) – roadmap Đề xuất.
 - Test `scripts/build/build.test.ts` nhóm "real sources" (chỉ chạy khi có `.cache/sources`) từng vượt timeout 5 s khi mọi package chạy test song song (cùng lúc test kuromoji nạp từ điển) → đặt timeout 60 s.
 - AI (H5): `providers/ai/` (`safe-text.ts` = `SafeText` + `redact()` + bản xem trước dùng 1 lần, `anthropic.ts` = `messages.parse` + `zodOutputFormat`, `usage.ts` = `ai_usage`), route `/api/ai` (status, redact, explain, redact-terms); `createApp(config, { services, ai })` – test truyền provider giả. **Bẫy dependency:** `@anthropic-ai/sdk` kéo `@opentelemetry/api` (peer tùy chọn của drizzle-orm, vitest) → nếu chỉ vài package có nó thì pnpm tạo 2 bản drizzle/vitest, typecheck vỡ. Đã đặt `@opentelemetry/api` ở devDependencies **root** – đừng gỡ.
 - Mining API (H3): code Mining ở thư mục riêng `apps/api/src/mining/` (service + routes) để test chặn import nhắm đúng; `mining_entries` giữ câu/văn bản, `user_items` không mang câu.
