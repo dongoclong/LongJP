@@ -15,8 +15,8 @@
 | M4 – UI cốt lõi | ✅ Merge (PR #4, 2026-12-03) | M3 | `dev.sh` merge (PR #5) |
 | M5 – Nghe, thống kê, kiểm tra định kỳ (quiz + test kanji) | ✅ Merge (PR #6, 2026-12-05) | M4 | Câu ví dụ Tatoeba, test kanji theo specs S10.2 |
 | M5b – Streak dễ thương | ✅ Merge (PR #7, 2026-12-05) | M4 | Mặc định ở specs S3.7 |
-| M5c – Telegram bot cấp 1–2 | ✅ Code xong (2026-12-05), chờ Long review PR | M5, M5b | Mặc định ở specs S15.1; chưa thử với bot thật |
-| M6 – Mining + AI (+ bot cấp 3) | ⬜ | M5 | |
+| M5c – Telegram bot cấp 1–2 | ✅ Merge (PR #8, 2026-12-05) | M5, M5b | Mặc định ở specs S15.1; chưa thử với bot thật |
+| M6 – Mining + AI (+ bot cấp 3) | 🔨 Phần 1/2 code xong (2026-12-05), chờ Long review PR | M5 | 2 PR – specs S16 |
 | M6b – Lấp khoảng trống BrSE | ⬜ | M6 | G1–G3 ưu tiên cao |
 | M7 – Nội dung N4, N3, BrSE + thi thử | ⬜ | M5, M6 | |
 
@@ -132,14 +132,19 @@ Ghi chú 2026-12-05: golden `streak.yaml` (9 case) phát lại từng ngày qua 
 Ghi chú 2026-12-05: kiểm bằng API Telegram giả (`apps/api/src/test-support/telegram.ts`): người lạ nhắn không nhận được gì (kể cả `/start`); một phiên `/review` đủ × → `/z`, △ → gõ lại ○, hết phiên đóng dấu hanko; R17 (thẻ vừa ôn trên web → bot bỏ qua, chỉ 1 dòng `review_logs`); `/quiz` bằng nút; lịch S15 (`apps/api/src/scheduler.test.ts`: giữ chỗ 21:00, bỏ tin thấp khi đầy, không gửi bù, ghi trước khi gửi). Server chạy với token sai: chỉ ghi log, API vẫn chạy; mất mạng lúc khởi động → thử lại mỗi phút. **Chưa thử với bot Telegram thật** (cần Long tạo bot – README mục Telegram). "Xong khi" ôn 20 thẻ qua Telegram: test tự động dùng 3 thẻ fixture; lần đầu Long thử thật nên ghi lại kết quả ở đây. Mặc định agent chọn: specs S15.1.
 
 ## M6 – Mining + AI
-- [ ] Tokenizer kuromoji, `/api/mining/*`, màn Mining (tách từ hoàn toàn trên máy); bảng `user_items`, thêm từ theo specs.md S8.3
-- [ ] `AiProvider` + `SafeText` + `redact()` + xem trước khi gửi (specs.md S11); test kiểm tra `providers/ai` không import `mining`
-- [ ] Giới hạn lượt/ngày, timeout, fallback tự chấm (specs.md S7.1)
+
+Long chốt 2026-12-05: làm thành **2 PR**. **Phần 1:** Mining (tokenizer, `user_items`, màn Mining) + nền AI an toàn (`AiProvider`, `SafeText`, `redact()`, giới hạn, fallback). **Phần 2:** bài luyện viết/nhập vai, `draft-vi-meanings`, bot cấp 3. Nguồn đề và model: specs S16.
+
+- [x] Tokenizer kuromoji, `/api/mining/*`, màn Mining (tách từ hoàn toàn trên máy); bảng `user_items`, thêm từ theo specs.md S8.3 *(phần 1)*
+- [x] `AiProvider` + `SafeText` + `redact()` + xem trước khi gửi (specs.md S11); test kiểm tra `providers/ai` không import `mining` *(phần 1)*
+- [ ] Giới hạn lượt/ngày, timeout, fallback tự chấm (specs.md S7.1) *(phần 1: giới hạn + timeout + thử lại 1 lần + JSON kiểm bằng zod; tự chấm khi tắt AI làm cùng bài luyện ở phần 2)*
 - [ ] Dịch Việt → Nhật, chuyển văn phong, viết email, nhập vai bằng gõ
 - [ ] `scripts/draft-vi-meanings.ts` (AI dịch nháp, `reviewed: false`) + màn/luồng duyệt
 - [ ] Telegram bot cấp 3: hỏi đáp tự do, nhập vai bằng chữ
 
 **Xong khi:** với `AI_ENABLED=false` mọi bài vẫn làm được ở chế độ tự chấm; với AI bật, prompt log chứng minh không có nội dung Mining nào bị gửi đi.
+
+Ghi chú 2026-12-05 (phần 1): từ Mining thành item cá nhân (`user_items` + dữ liệu `dict_entries`), học/ôn như từ thường, giữ qua khởi động lại; từ đã có trong content.db chỉ lên đầu hàng đợi (mở thủ công nếu còn khóa). Thử với email mẫu `content/_examples/passages.yaml` trên content.db N5 thật: 27 từ, thêm 13 từ cá nhân, đứng đầu Lesson. "Không có nội dung Mining nào bị gửi đi" kiểm bằng `apps/api/src/ai.test.ts`: provider giả chỉ nhận đúng bản xem trước đã che (không còn email/URL/điện thoại/số/từ trong danh sách che), bản xem trước dùng 1 lần, `providers/ai` không import `mining`. Chưa thử với API Claude thật (cần key của Long). Phụ thuộc mới: `kuromoji`, `@anthropic-ai/sdk` (`@opentelemetry/api` đặt ở root để pnpm không tạo 2 bản drizzle/vitest).
 **Không làm:** Speaking giọng nói, Read-aloud (M6b).
 
 ## M6b – Lấp khoảng trống BrSE (brse-competency.md mục 6)
@@ -192,11 +197,15 @@ Ghi chú 2026-12-05: kiểm bằng API Telegram giả (`apps/api/src/test-suppor
 - (M5b) Đoạn nghỉ có ngày kỳ nghỉ chen giữa đang tính là hai đoạn riêng; S3.4 nói "liên tiếp" nên hiểu theo nghĩa đen.
 - (M5c) Web chưa dùng kiểm tra R17 phía mình: web chấm sau bot thì vẫn chấm (bot mới là bên bỏ câu). Nếu cần chặt hai chiều: câu hỏi web gửi kèm `last_review`, server từ chối khi đã đổi.
 - (M5c) Bot chưa hỏi được thẻ nghe chép (`listening-dictation` – cần âm thanh; có thể gửi file giọng đọc khi có TTS phía server/VOICEVOX).
+- (M6) kuromoji tách từ viết hoàn toàn bằng kana không có trong từ điển IPADIC theo cách khác JMdict (vd かいぎ → かい + ぎ); câu bình thường (kanji + kana) không sao. Nếu Long hay dán văn bản toàn kana thì xem xét tra thêm theo cụm.
+- (M6) `toReading` của nghe chép / `phrase-recall` (đề xuất M4) giờ có thể dùng `providers/tokenizer` – làm cùng bài luyện phần 2.
 - (M7) `content.db` ~145 MB chủ yếu do từ điển đầy đủ; nếu chậm/khó đóng gói release thì xem lại (chỉ giữ entry common, hoặc tách `dict.db`).
 
 ---
 
 ## Nhật ký thay đổi lớn
+- 2026-12-05: M6 phần 1 code xong trên `m6-1-mining-ai-core` (kuromoji, Mining → item cá nhân, AI tuỳ chọn với che dữ liệu + xem trước + giới hạn).
+- 2026-12-05: M5c merge (PR #8). Bắt đầu M6 phần 1. Long chốt: 2 PR; dịch Việt→Nhật dùng Tatoeba jpn–vie, kịch bản khác = nháp chờ duyệt; model mặc định `claude-haiku-5-5`.
 - 2026-12-05: M5c code xong trên `m5c-telegram` (bot grammY: `/review`, `/quiz`, `/today`, `/tip`, `/streak`, `/stop`, `/z`; lịch thông báo S15; Cài đặt Telegram).
 - 2026-12-05: M5b merge (PR #7). Bắt đầu M5c.
 - 2026-12-05: M5b code xong trên `m5b-streak` (streak + vé 有給 + kỳ nghỉ, Ryū-chan, cấp bậc, danh hiệu ẩn, thẻ tem tháng, màn chúc mừng cuối phiên).

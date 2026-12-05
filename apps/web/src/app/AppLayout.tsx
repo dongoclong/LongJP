@@ -30,6 +30,8 @@ const ICONS: Record<string, ReactNode> = {
   lesson: <rect x="4.5" y="4.5" width="15" height="15" rx="1.5" {...stroke} />,
   // horizontal bars, like the Stats screen itself (design.md §5.5)
   stats: <path d="M5 4v16M5 7.5h10M5 12h14M5 16.5h7" {...stroke} />,
+  // a pickaxe-like mark: "đào từ"
+  mining: <path d="M5 19 13 11M9 5c4-1 8 1 10 5M13 11l3-3" {...stroke} />,
   settings: <path d="M5 7h14M5 12h14M5 17h14" {...stroke} />,
 };
 
@@ -38,6 +40,7 @@ const NAV = [
   { key: 'review', to: ROUTES.review, label: vi.nav.review, hotkey: 'g r' },
   { key: 'lesson', to: ROUTES.lesson, label: vi.nav.lesson, hotkey: 'g l' },
   { key: 'stats', to: ROUTES.stats, label: vi.nav.stats, hotkey: 'g t' },
+  { key: 'mining', to: ROUTES.mining, label: vi.nav.mining, hotkey: 'g m' },
   { key: 'settings', to: ROUTES.settings, label: vi.nav.settings, hotkey: 'g s' },
 ] as const;
 

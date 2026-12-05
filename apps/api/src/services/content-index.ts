@@ -28,6 +28,10 @@ export class ContentIndex {
   /** rule → its items with role and note */
   readonly ruleMembers = new Map<string, { itemId: string; role: string; note: string | null }[]>();
   readonly confusable = new Map<string, string[]>();
+  /** Personal items of user.db (specs.md S8.3, S13) – not in content.db; see services/personal.ts. */
+  readonly personal = new Set<string>();
+  /** Word data of personal items, built from dict_entries (services/personal.ts). */
+  readonly personalVocab = new Map<string, unknown>();
 
   constructor(db: ContentDb) {
     for (const row of db.select().from(contentSchema.items).all()) {
@@ -53,6 +57,16 @@ export class ContentIndex {
       push(this.rulesOfItem, ri.itemId, ri.ruleId);
       push(this.ruleMembers, ri.ruleId, { itemId: ri.itemId, role: ri.role, note: ri.note });
     }
+  }
+
+  /** Adds or re-sorts an item at runtime (personal items, Mining "learn this next"). */
+  putItem(item: IndexedItem, personal: boolean): void {
+    this.items.set(item.id, item);
+    if (personal) this.personal.add(item.id);
+  }
+
+  isPersonal(id: string): boolean {
+    return this.personal.has(id);
   }
 
   /**

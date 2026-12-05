@@ -1,5 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { vi } from '@/i18n/vi';
+import { AiSettings } from '../components/AiSettings';
 import { LearningSettings } from '../components/LearningSettings';
 import { TelegramSettingsForm } from '../components/TelegramSettingsForm';
 import { ThemeSwitch } from '../components/ThemeSwitch';
@@ -16,6 +17,7 @@ export function SettingsPage() {
       <LearningSettings />
       <VacationSettings />
       <TelegramSettingsForm />
+      <AiSettings />
       <ThemeSwitch />
       <VoiceCheck />
       <section className="flex flex-col gap-2 border-t pt-6">

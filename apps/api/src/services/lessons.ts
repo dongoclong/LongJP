@@ -49,9 +49,20 @@ function progressMap(ctx: ServiceContext) {
   );
 }
 
-/** Available items in lesson order, deferred ones (S2) last-resort only. */
+/**
+ * Available items in lesson order, deferred ones (S2) last-resort only. An item Long unlocked
+ * himself ("học vượt" S1.3, or picked in Mining S8.3) is never deferred – he asked for it.
+ */
 export function lessonQueue(ctx: ServiceContext): string[] {
   const status = progressMap(ctx);
+  const manual = new Set(
+    ctx.user
+      .select({ id: userSchema.itemProgress.itemId })
+      .from(userSchema.itemProgress)
+      .where(eq(userSchema.itemProgress.unlockedReason, 'manual'))
+      .all()
+      .map((r) => r.id),
+  );
   const solid = solidItemIds(ctx);
   const isSolid = (id: string) => solid.has(id);
   const available = ctx.index
@@ -59,7 +70,8 @@ export function lessonQueue(ctx: ServiceContext): string[] {
     .filter((i) => status.get(i.id) === 'available')
     .sort((a, b) => (a.sortKey < b.sortKey ? -1 : a.sortKey > b.sortKey ? 1 : 0));
   const ready = available.filter(
-    (i) => !isLessonDeferred('available', ctx.index.gatingRequires(i.id), isSolid),
+    (i) =>
+      manual.has(i.id) || !isLessonDeferred('available', ctx.index.gatingRequires(i.id), isSolid),
   );
   return (ready.length > 0 ? ready : available).map((i) => i.id);
 }

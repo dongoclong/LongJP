@@ -577,3 +577,19 @@ Agent chọn (2026-12-05); Long đổi được.
 - Phiên `/review` kết thúc (hết thẻ hoặc `/stop`) sau ≥ 1 câu → tính ngày hoàn thành như web (S3.1, S3.7). Phiên bỏ dở > 2 giờ → coi như kết thúc ở lần nhắn tiếp theo.
 - **`/quiz`:** chính là quiz cuối buổi của ngày (S10.2), trả lời bằng nút 1–4, nộp ở câu cuối; không có quiz → báo lý do. `/tip` = Mẹo hôm nay (S14). `/today` = số thẻ đến hạn, mục mới, test kanji đến hạn, streak. `/streak` = chuỗi, vé, cấp bậc.
 - Mọi tin của bot bằng tiếng Việt; tiếng Nhật giữ nguyên. Không bao giờ gửi `user_items` có `origin = 'real-talk'` hay nội dung Mining (S11).
+
+---
+
+## S16. Mining và bài luyện cần AI (M6)
+
+Long chốt 2026-12-05:
+- **M6 làm thành 2 PR**: phần 1 = Mining + nền AI an toàn; phần 2 = bài luyện viết/nhập vai, AI dịch nháp nghĩa tiếng Việt, bot Telegram cấp 3.
+- **Nguồn đề bài:** dịch Việt → Nhật lấy cặp câu **Tatoeba jpn–vie** (dữ liệu import, câu tiếng Nhật làm đáp án mẫu – dùng được khi tắt AI, S7.1). Kịch bản nhập vai, tình huống email, câu chuyển văn phong do agent **soạn nháp** (`source: ai-draft`, `reviewed: false`) – chỉ hiện sau khi Long duyệt (S8.2).
+- **Model mặc định:** `claude-haiku-5-5` (đặt `AI_MODEL` trong `.env` để đổi).
+
+Mặc định agent chọn khi làm phần 1 (Long đổi được):
+- **Tách từ:** kuromoji (IPADIC) trên server; mỗi từ nội dung (danh từ, động từ, tính từ, trạng từ…; bỏ trợ từ, trợ động từ, dấu câu, số) lấy **dạng gốc** + cách đọc, tra `dict_forms` (gốc + cách đọc trước, chỉ gốc nếu duy nhất). "Đã biết" = item có `status ∈ {learning, learned}`; "đang chờ học" = có trong hàng đợi (available/locked hoặc item cá nhân chưa học).
+- **Văn bản dán vào** lưu ở `mining_entries` (chỉ `user.db`), giữ nguyên trên máy, không gửi đi đâu (S11). Mỗi từ được thêm lưu `surface`, `lemma`, câu chứa nó (`sentence`) – cũng chỉ trong `user.db`; **item cá nhân không mang câu đó** (S8.3).
+- **Học vượt và Mining không bị hoãn:** item Long tự mở (`unlocked_reason = 'manual'` – "học vượt" S1.3, hoặc từ chọn trong Mining) không bị quy tắc hoãn của S2 đẩy xuống cuối hàng đợi Lesson; S2 chỉ áp cho item tự mở khóa rồi item nền bị quên. Từ Mining đã có trong content.db mà còn khóa → mở thủ công + lên đầu hàng đợi.
+- **Item cá nhân từ Mining:** dữ liệu lấy từ `dict_entries` (JMdict), nghĩa tiếng Anh tới khi có nghĩa tiếng Việt đã duyệt; track `brse` (từ tài liệu công việc); không vào bài test (S8.3).
+- **"Giải thích câu này" (AI):** chỉ khi Long bấm; app chạy `redact()` (email, số điện thoại, URL, chuỗi số ≥ 4 chữ số, mọi từ trong `settings.redactTerms`) → hiện bản sẽ gửi → Long bấm xác nhận mới gửi (S11). Log chỉ ghi số lượt/token.

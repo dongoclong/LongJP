@@ -75,7 +75,13 @@ function learnedItems(ctx: ServiceContext, type: 'kanji' | 'vocab'): LearnedItem
     .where(inArray(userSchema.itemProgress.status, ['learning', 'learned']))
     .all()
     .map((r) => r.id)
-    .filter((id) => ctx.index.items.get(id)?.type === type && ctx.index.isLearnable(id));
+    // personal Mining words stay out of tests (specs.md S8.3: not in a lower level's test)
+    .filter(
+      (id) =>
+        ctx.index.items.get(id)?.type === type &&
+        ctx.index.isLearnable(id) &&
+        !ctx.index.isPersonal(id),
+    );
   if (ids.length === 0) return [];
   const first = new Map<string, string>();
   for (const c of ctx.user

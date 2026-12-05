@@ -3,6 +3,9 @@ import { createPinAuth, type PinAuthOptions } from './auth/pin';
 import type { Config } from './config';
 import type { ServiceContext } from './context';
 import { AppError, handleError } from './errors';
+import { miningRoutes } from './mining/routes';
+import type { AiProvider } from './providers/ai/provider';
+import { aiRoutes } from './routes/ai';
 import { dashboardRoutes, statsRoutes } from './routes/dashboard';
 import { healthRoutes } from './routes/health';
 import { itemRoutes } from './routes/items';
@@ -16,6 +19,8 @@ export interface AppOptions {
   pinAuth?: PinAuthOptions;
   /** Databases for the learning API; without them those routes answer 503 (no content.db yet). */
   services?: ServiceContext;
+  /** AI provider when AI_ENABLED=true (index.ts); tests pass a fake. null/undefined = AI off. */
+  ai?: AiProvider | null;
 }
 
 const LEARNING_PATHS = [
@@ -27,10 +32,12 @@ const LEARNING_PATHS = [
   '/stats',
   '/tests',
   '/streak',
+  '/mining',
+  '/ai',
   '/settings',
 ];
 
-function learningRoutes(ctx: ServiceContext, config: Config) {
+function learningRoutes(ctx: ServiceContext, config: Config, ai: AiProvider | null) {
   return new Hono()
     .route('/dashboard', dashboardRoutes(ctx))
     .route('/lessons', lessonRoutes(ctx))
@@ -40,6 +47,8 @@ function learningRoutes(ctx: ServiceContext, config: Config) {
     .route('/stats', statsRoutes(ctx))
     .route('/tests', testRoutes(ctx))
     .route('/streak', streakRoutes(ctx))
+    .route('/mining', miningRoutes(ctx))
+    .route('/ai', aiRoutes(ctx, config, ai))
     .route('/settings', settingsRoutes(ctx, config.TELEGRAM_ENABLED));
 }
 
@@ -53,7 +62,7 @@ export function createApp(config: Config, options: AppOptions = {}) {
     .route('/auth', pinAuth.routes);
 
   if (options.services) {
-    api.route('/', learningRoutes(options.services, config));
+    api.route('/', learningRoutes(options.services, config, options.ai ?? null));
   } else {
     const missing = () => {
       throw new AppError(
