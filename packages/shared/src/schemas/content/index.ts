@@ -7,7 +7,7 @@ import {
   ruleSchema,
   templateSchema,
 } from './items';
-import { migrationSchema, syllabusSchema } from './meta';
+import { curriculumSchema, migrationSchema, syllabusSchema } from './meta';
 import { hanVietOverrideSchema, kanjiOverrideSchema, vocabOverrideSchema } from './overrides';
 
 export * from './common';
@@ -27,6 +27,7 @@ export const CONTENT_FILE_KINDS = {
   'vocab-overrides': z.array(vocabOverrideSchema),
   'han-viet': z.array(hanVietOverrideSchema),
   syllabus: syllabusSchema,
+  curriculum: curriculumSchema,
   migration: migrationSchema,
 } as const;
 export type ContentFileKind = keyof typeof CONTENT_FILE_KINDS;
@@ -64,6 +65,7 @@ export function contentKindForPath(relativePath: string): ContentFileKind | null
     ['overrides/kanji/', 'kanji-overrides'],
     ['overrides/meanings-vi/', 'vocab-overrides'],
     ['syllabus/', 'syllabus'],
+    ['curriculum/', 'curriculum'],
     ['migrations/', 'migration'],
   ];
   return byDir.find(([dir]) => p.startsWith(dir))?.[1] ?? null;

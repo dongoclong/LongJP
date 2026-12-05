@@ -2,6 +2,7 @@ export * from './answer-checker';
 export * from './constants';
 export * from './schemas/ai';
 export * from './schemas/auth';
+export * from './schemas/curriculum';
 export * from './schemas/health';
 export * from './schemas/learning';
 export * from './schemas/mining';

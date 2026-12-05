@@ -6,6 +6,7 @@ import { AppError, handleError } from './errors';
 import { miningRoutes } from './mining/routes';
 import type { AiProvider } from './providers/ai/provider';
 import { aiRoutes } from './routes/ai';
+import { curriculumRoutes } from './routes/curriculum';
 import { dashboardRoutes, statsRoutes } from './routes/dashboard';
 import { healthRoutes } from './routes/health';
 import { itemRoutes } from './routes/items';
@@ -33,6 +34,7 @@ const LEARNING_PATHS = [
   '/tests',
   '/streak',
   '/mining',
+  '/curriculum',
   '/ai',
   '/settings',
 ];
@@ -48,6 +50,7 @@ function learningRoutes(ctx: ServiceContext, config: Config, ai: AiProvider | nu
     .route('/tests', testRoutes(ctx))
     .route('/streak', streakRoutes(ctx))
     .route('/mining', miningRoutes(ctx))
+    .route('/curriculum', curriculumRoutes(ctx))
     .route('/ai', aiRoutes(ctx, config, ai))
     .route('/settings', settingsRoutes(ctx, config.TELEGRAM_ENABLED));
 }

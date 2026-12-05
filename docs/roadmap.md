@@ -153,7 +153,7 @@ Ghi chú 2026-12-05 (phần 1): từ Mining thành item cá nhân (`user_items` 
 Long yêu cầu 2026-12-05 sau khi xem UI: nội dung mỗi cấp tách thành bài theo giáo trình (N5 Bài 1–25, N4 Bài 26–50, N3 30 bài), mỗi bài có mẹo, kanji, từ vựng, ngữ pháp; business không đổi (Lesson vẫn chia lô theo mẹo). Việc quan trọng nhất: **dữ liệu N5, N4, N3**.
 
 - [x] Build kanji + từ vựng N4, N3 (dữ liệu import); syllabus N4, N3; `ids.snapshot.txt` thêm ID mới (Long đồng ý 2026-12-05) – 612 kanji, 2934 từ
-- [ ] `content/curriculum/<cấp>.yaml` + zod + `generate-curriculum` (chia kanji/từ vào bài); build bảng bài vào content.db; hàng đợi Lesson theo số bài
+- [x] `content/curriculum/<cấp>.yaml` + zod + `generate-curriculum` (chia kanji/từ vào bài); build bảng bài vào content.db; hàng đợi Lesson theo số bài – 80 bài, 3699 mục
 - [ ] Khung bài N5 (1–25), N4 (26–50), N3 (30 bài): tên bài + điểm ngữ pháp (nháp chờ duyệt)
 - [ ] Nội dung ngữ pháp N5 (giải thích, ví dụ, câu hỏi điền chỗ trống) – nháp chờ duyệt; N4/N3 làm tiếp theo đợt
 - [ ] Mẹo N5 (Hán Việt → On…): thành viên lọc tự động từ dữ liệu import, lời giải thích nháp chờ duyệt

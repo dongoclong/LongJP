@@ -9,6 +9,7 @@ import type { JlptLevel } from '@nihongo/shared';
 import type { HanVietOverride, KanjiOverride } from '@nihongo/shared/content';
 import { type AuthoredContent, addAuthoredItems, ruleOrder } from './authored';
 import { checkLinks, checkRequireCycles } from './checks';
+import { addCurriculum } from './curriculum';
 import { addKanjiItems } from './kanji';
 import type { JlptLists } from './lists';
 import { BuildState } from './model';
@@ -121,6 +122,7 @@ export function assembleContent(authored: AuthoredContent, src: LoadedSources): 
   // --- authored items, syllabus, checks ---------------------------------------------------------
   addAuthoredItems(state, authored, rank);
   addSyllabus(state, authored.syllabus, src.index);
+  addCurriculum(state, authored.curriculum, src.index);
   checkLinks(state);
   checkRequireCycles(state);
   return state;

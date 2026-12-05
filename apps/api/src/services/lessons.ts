@@ -53,7 +53,7 @@ function progressMap(ctx: ServiceContext) {
  * Available items in lesson order, deferred ones (S2) last-resort only. An item Long unlocked
  * himself ("học vượt" S1.3, or picked in Mining S8.3) is never deferred – he asked for it.
  */
-export function lessonQueue(ctx: ServiceContext): string[] {
+export function lessonQueue(ctx: ServiceContext, lessonId?: string): string[] {
   const status = progressMap(ctx);
   const manual = new Set(
     ctx.user
@@ -68,6 +68,8 @@ export function lessonQueue(ctx: ServiceContext): string[] {
   const available = ctx.index
     .learnableItems()
     .filter((i) => status.get(i.id) === 'available')
+    // "Học bài này" (S17): only the items of that lesson
+    .filter((i) => !lessonId || ctx.index.lessonOf.get(i.id) === lessonId)
     .sort((a, b) => (a.sortKey < b.sortKey ? -1 : a.sortKey > b.sortKey ? 1 : 0));
   const ready = available.filter(
     (i) =>
@@ -99,6 +101,9 @@ export function headBatch(ctx: ServiceContext, queue = lessonQueue(ctx)): Lesson
   const status = progressMap(ctx);
   const headType = ctx.index.items.get(head)?.type;
   const ruleId = headType === 'rule' ? head : firstRule(ctx, head);
+  // a batch never spans two lessons of the curriculum (S17)
+  const lesson = ctx.index.lessonOf.get(head);
+  const sameLesson = (id: string) => ctx.index.lessonOf.get(id) === lesson;
 
   let itemIds: string[];
   let teachRule: string | null = null;
@@ -106,22 +111,26 @@ export function headBatch(ctx: ServiceContext, queue = lessonQueue(ctx)): Lesson
     const learned = ['learning', 'learned'].includes(status.get(ruleId) ?? '');
     if (!learned && queue.includes(ruleId)) teachRule = ruleId;
     const members = new Set((ctx.index.ruleMembers.get(ruleId) ?? []).map((m) => m.itemId));
-    const inRule = queue.filter((id) => id !== ruleId && members.has(id)).slice(0, size);
+    const inRule = queue
+      .filter((id) => id !== ruleId && members.has(id) && sameLesson(id))
+      .slice(0, size);
     itemIds = teachRule ? [teachRule, ...inRule] : inRule;
   } else {
     itemIds = [];
     for (const id of queue) {
       if (itemIds.length >= size) break;
-      if (ctx.index.items.get(id)?.type !== headType || firstRule(ctx, id)) break;
+      if (ctx.index.items.get(id)?.type !== headType || firstRule(ctx, id) || !sameLesson(id)) {
+        break;
+      }
       itemIds.push(id);
     }
   }
   return { ruleId: teachRule, itemIds, newCards: cardCount(ctx, itemIds) };
 }
 
-export function nextLesson(ctx: ServiceContext): NextLesson {
+export function nextLesson(ctx: ServiceContext, lessonId?: string): NextLesson {
   syncItemProgress(ctx);
-  const queue = lessonQueue(ctx);
+  const queue = lessonQueue(ctx, lessonId);
   const quota = newCardQuota(ctx);
   const batch = headBatch(ctx, queue);
   const base = { quota, available: queue.length };

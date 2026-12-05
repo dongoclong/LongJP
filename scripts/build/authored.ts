@@ -5,6 +5,7 @@
  */
 import type {
   CultureContent,
+  CurriculumContent,
   GrammarContent,
   HanVietOverride,
   KanjiOverride,
@@ -30,6 +31,7 @@ export interface AuthoredContent {
   vocabOverrides: VocabOverride[];
   hanViet: HanVietOverride[];
   syllabus: SyllabusContent[];
+  curriculum: CurriculumContent[];
   migrations: MigrationContent[];
 }
 
@@ -46,6 +48,7 @@ export function loadAuthoredContent(contentDir: string): AuthoredContent {
     vocabOverrides: [],
     hanViet: [],
     syllabus: [],
+    curriculum: [],
     migrations: [],
   };
   const problems: string[] = [];
@@ -85,6 +88,9 @@ export function loadAuthoredContent(contentDir: string): AuthoredContent {
         break;
       case 'syllabus':
         out.syllabus.push(parsed.data);
+        break;
+      case 'curriculum':
+        out.curriculum.push(parsed.data);
         break;
       case 'migration':
         out.migrations.push(parsed.data);

@@ -96,6 +96,8 @@ export function declaredIds(file: ParsedContentFile): string[] {
       return [`migration:${file.data.id}`];
     case 'syllabus':
       return [`syllabus:${file.data.level}`];
+    case 'curriculum':
+      return [`curriculum:${file.data.level}`];
     case 'kanji-overrides':
     case 'han-viet':
       return file.data.map((x) => `${file.kind}:${x.item}`);
