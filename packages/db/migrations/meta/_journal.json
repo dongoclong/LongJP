@@ -15,6 +15,13 @@
       "when": 1796316542228,
       "tag": "0001_user_db",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1796437955442,
+      "tag": "0002_user_db",
+      "breakpoints": true
     }
   ]
 }

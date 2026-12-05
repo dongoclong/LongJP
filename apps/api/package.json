@@ -16,6 +16,7 @@
     "@nihongo/shared": "workspace:*",
     "better-sqlite3": "^13.2.0",
     "drizzle-orm": "^0.45.4",
+    "grammy": "^1.48.0",
     "hono": "^4.13.23",
     "ts-fsrs": "^6.0.1",
     "zod": "^4.6.7"

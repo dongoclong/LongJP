@@ -1,5 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { getHealth, getSettings, putSettings } from '../api';
+import {
+  getHealth,
+  getSettings,
+  getTelegramSettings,
+  putSettings,
+  putTelegramSettings,
+} from '../api';
 
 export function useHealthQuery() {
   return useQuery({ queryKey: ['settings', 'health'], queryFn: getHealth, retry: false });
@@ -18,5 +24,21 @@ export function useSaveSettingsMutation() {
       // quota and unlocking depend on these values
       void queryClient.invalidateQueries({ queryKey: ['dashboard'] });
     },
+  });
+}
+
+export function useTelegramSettingsQuery() {
+  return useQuery({
+    queryKey: ['settings', 'telegram'],
+    queryFn: getTelegramSettings,
+    retry: false,
+  });
+}
+
+export function useSaveTelegramSettingsMutation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: putTelegramSettings,
+    onSuccess: (data) => queryClient.setQueryData(['settings', 'telegram'], data),
   });
 }

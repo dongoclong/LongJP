@@ -14,8 +14,8 @@
 | M3 – SRS core + chấm bài (API) | ✅ Merge (PR #3, 2026-12-03) | M2 | |
 | M4 – UI cốt lõi | ✅ Merge (PR #4, 2026-12-03) | M3 | `dev.sh` merge (PR #5) |
 | M5 – Nghe, thống kê, kiểm tra định kỳ (quiz + test kanji) | ✅ Merge (PR #6, 2026-12-05) | M4 | Câu ví dụ Tatoeba, test kanji theo specs S10.2 |
-| M5b – Streak dễ thương | ✅ Code xong (2026-12-05), chờ Long review PR | M4 | Mặc định ở specs S3.7 |
-| M5c – Telegram bot cấp 1–2 | ⬜ | M5, M5b | |
+| M5b – Streak dễ thương | ✅ Merge (PR #7, 2026-12-05) | M4 | Mặc định ở specs S3.7 |
+| M5c – Telegram bot cấp 1–2 | ✅ Code xong (2026-12-05), chờ Long review PR | M5, M5b | Mặc định ở specs S15.1; chưa thử với bot thật |
 | M6 – Mining + AI (+ bot cấp 3) | ⬜ | M5 | |
 | M6b – Lấp khoảng trống BrSE | ⬜ | M6 | G1–G3 ưu tiên cao |
 | M7 – Nội dung N4, N3, BrSE + thi thử | ⬜ | M5, M6 | |
@@ -120,14 +120,16 @@ Ghi chú 2026-12-04: Long chốt câu ví dụ lấy từ Tatoeba (`jpn_indices`
 
 Ghi chú 2026-12-05: golden `streak.yaml` (9 case) phát lại từng ngày qua `recordCompletion`/`settleStreak` – xanh; "tắt máy rồi mở lại" kiểm bằng test API (`apps/api/src/streak.test.ts`: nghỉ 2 ngày không vé → đứt, Ryū-chan ngủ, học lại → thức dậy ở giai đoạn "nở"; kỳ nghỉ 3 ngày → chuỗi giữ nguyên) và settle lúc khởi động + mỗi khi sang ngày học (`startStreakTimer`). Mặc định agent chọn ghi ở specs S3.7 (đóng dấu hanko mỗi ngày đầu tiên, chúc mừng khi chạm mốc; ghi nhận qua `POST /api/streak/complete` khi phiên kết thúc hoặc thoát bằng Esc sau ≥ 1 câu). Đã xem trên trình duyệt với content.db N5 thật: mốc 7 ngày (Ryū-chan mọc sừng + 主任 + vé), trang Streak, thẻ tem tháng, kỳ nghỉ – 1280px/375px, sáng/tối, không lỗi console. Sửa kèm bug M5: màn kết quả test báo "Đúng hết" khi thẻ của câu sai đã đến hạn sẵn.
 
-## M5c – Telegram bot cấp 1–2 (business.md 8.1c)
-- [ ] `NotificationChannel` Telegram bằng grammY, long polling, khởi động cùng `apps/api` khi `TELEGRAM_ENABLED=true`
-- [ ] Middleware chặn mọi chat khác `TELEGRAM_ALLOWED_CHAT_ID` (R16); test kiểm tra `bot/` không import `mining`
-- [ ] Lịch thông báo theo ngày học, thứ tự ưu tiên + ≤ 3 tin chủ động/ngày theo specs.md S15; `notifications` chống trùng
-- [ ] `/review`, `/quiz`, `/tip`, `/streak`, `/today`, `/stop`; bảng `bot_sessions`; chống chấm trùng với web (R17)
+## M5c – Telegram bot cấp 1–2 (business.md 8.1c) ✅
+- [x] `NotificationChannel` Telegram bằng grammY, long polling, khởi động cùng `apps/api` khi `TELEGRAM_ENABLED=true`
+- [x] Middleware chặn mọi chat khác `TELEGRAM_ALLOWED_CHAT_ID` (R16); test kiểm tra `bot/` không import `mining`
+- [x] Lịch thông báo theo ngày học, thứ tự ưu tiên + ≤ 3 tin chủ động/ngày theo specs.md S15; `notifications` chống trùng
+- [x] `/review`, `/quiz`, `/tip`, `/streak`, `/today`, `/stop`; bảng `bot_sessions`; chống chấm trùng với web (R17)
 
 **Xong khi:** ôn được 20 thẻ qua Telegram và lịch ôn trên web cập nhật đúng; chat lạ nhắn bot không nhận được gì.
 **Không làm:** trò chuyện AI (M6), tin nhắn thoại.
+
+Ghi chú 2026-12-05: kiểm bằng API Telegram giả (`apps/api/src/test-support/telegram.ts`): người lạ nhắn không nhận được gì (kể cả `/start`); một phiên `/review` đủ × → `/z`, △ → gõ lại ○, hết phiên đóng dấu hanko; R17 (thẻ vừa ôn trên web → bot bỏ qua, chỉ 1 dòng `review_logs`); `/quiz` bằng nút; lịch S15 (`apps/api/src/scheduler.test.ts`: giữ chỗ 21:00, bỏ tin thấp khi đầy, không gửi bù, ghi trước khi gửi). Server chạy với token sai: chỉ ghi log, API vẫn chạy; mất mạng lúc khởi động → thử lại mỗi phút. **Chưa thử với bot Telegram thật** (cần Long tạo bot – README mục Telegram). "Xong khi" ôn 20 thẻ qua Telegram: test tự động dùng 3 thẻ fixture; lần đầu Long thử thật nên ghi lại kết quả ở đây. Mặc định agent chọn: specs S15.1.
 
 ## M6 – Mining + AI
 - [ ] Tokenizer kuromoji, `/api/mining/*`, màn Mining (tách từ hoàn toàn trên máy); bảng `user_items`, thêm từ theo specs.md S8.3
@@ -188,11 +190,15 @@ Ghi chú 2026-12-05: golden `streak.yaml` (9 case) phát lại từng ngày qua 
 - (M5b) **Lời chúc theo văn phong của Ryū-chan** (business 10.1: câu tiếng Nhật có furigana + nghĩa + nhãn văn phong ở mỗi mốc, kính ngữ "quá đà" ở mốc cao) chưa làm: là nội dung tự soạn → cần loại YAML mới (vd `content/streak/messages.yaml`) + Long duyệt (`reviewed: true`) trước khi hiện.
 - (M5b) **Cần Long xác nhận:** design.md §6 tả `HankoStamp` vẽ bằng code (vòng viền Shu 2.5px, chữ 龍); `design/stickers/README.md` nói dùng ảnh `hanko-ryu`. Đang dùng ảnh của Long (xoay -12°). Nếu chọn bản vẽ code thì sửa design.md hoặc README cho khớp.
 - (M5b) Đoạn nghỉ có ngày kỳ nghỉ chen giữa đang tính là hai đoạn riêng; S3.4 nói "liên tiếp" nên hiểu theo nghĩa đen.
+- (M5c) Web chưa dùng kiểm tra R17 phía mình: web chấm sau bot thì vẫn chấm (bot mới là bên bỏ câu). Nếu cần chặt hai chiều: câu hỏi web gửi kèm `last_review`, server từ chối khi đã đổi.
+- (M5c) Bot chưa hỏi được thẻ nghe chép (`listening-dictation` – cần âm thanh; có thể gửi file giọng đọc khi có TTS phía server/VOICEVOX).
 - (M7) `content.db` ~145 MB chủ yếu do từ điển đầy đủ; nếu chậm/khó đóng gói release thì xem lại (chỉ giữ entry common, hoặc tách `dict.db`).
 
 ---
 
 ## Nhật ký thay đổi lớn
+- 2026-12-05: M5c code xong trên `m5c-telegram` (bot grammY: `/review`, `/quiz`, `/today`, `/tip`, `/streak`, `/stop`, `/z`; lịch thông báo S15; Cài đặt Telegram).
+- 2026-12-05: M5b merge (PR #7). Bắt đầu M5c.
 - 2026-12-05: M5b code xong trên `m5b-streak` (streak + vé 有給 + kỳ nghỉ, Ryū-chan, cấp bậc, danh hiệu ẩn, thẻ tem tháng, màn chúc mừng cuối phiên).
 - 2026-12-05: M5 merge (PR #6). Bắt đầu M5b.
 - 2026-12-04: M5 code xong trên `m5-listening-stats-tests` (Tatoeba, tốc độ TTS, Stats + Mẹo hôm nay, test kanji + quiz cuối buổi với nhiễu sinh theo luật, màn test/kết quả, e2e).

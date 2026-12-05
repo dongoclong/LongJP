@@ -564,3 +564,16 @@ Tối đa **3 tin chủ động / ngày học** (lệnh do Long gõ và câu tr�
 - Hết chỗ → tin ưu tiên thấp hơn **bị bỏ**, không gửi bù hôm sau (thông tin vẫn có trên Dashboard).
 - Ghi `notifications` **trước** khi gửi (chống gửi trùng khi server khởi động lại).
 - Máy tắt lúc tới giờ → không gửi bù khi mở lại, trừ tin `morning` nếu vẫn còn trong buổi sáng (trước 12:00).
+
+### S15.1 Bot – mặc định khi làm M5c
+
+Agent chọn (2026-12-05); Long đổi được.
+
+- **Giờ:** tin sáng mặc định **07:30** (Settings, giờ VN); nhắc streak **21:00**. Mỗi loại tin bật/tắt riêng trong Settings; tắt `streak_warning` thì không giữ chỗ cho nó.
+- **"Giữ 1 chỗ" cho `streak_warning`:** trước 21:00 của ngày chưa học, tin chủ động khác chỉ được gửi khi sau nó vẫn còn ≥ 1 chỗ (tức tối đa 2 tin khác). Học xong hoặc đang kỳ nghỉ → không giữ chỗ.
+- **`milestone`, `test_result`, `streak_settled`** được ghi vào `notifications` khi sự kiện xảy ra (chưa gửi); bộ hẹn giờ (mỗi phút) gửi theo thứ tự ưu tiên khi còn chỗ. `streak_settled` không có tin riêng: gộp vào tin sáng (bỏ nếu tin sáng bị tắt/không gửi được). Ghi `sent_at` **trước** khi gọi Telegram; lỗi mạng thì log, không gửi lại tin đó (tránh trùng).
+- **`/review`:** tối đa N thẻ đến hạn lâu nhất (N = 20, Settings 5–50); thẻ anh em không liền nhau. Gõ trả lời bằng bàn phím Nhật của điện thoại (romaji cũng được, như ô kana trên web); thẻ trắc nghiệm (nghĩa chưa có tiếng Việt đã duyệt) dùng nút. Có lệnh `/z` = "Tôi đúng" cho câu vừa chấm sai. Chấm bằng cùng service với web (`answerCard`, mode `review`).
+- **R17:** bot nhớ `last_review` của thẻ lúc gửi câu hỏi; lúc chấm mà `last_review` đã khác (vừa ôn trên web) → bỏ câu đó, báo "đã ôn trên web", sang câu tiếp.
+- Phiên `/review` kết thúc (hết thẻ hoặc `/stop`) sau ≥ 1 câu → tính ngày hoàn thành như web (S3.1, S3.7). Phiên bỏ dở > 2 giờ → coi như kết thúc ở lần nhắn tiếp theo.
+- **`/quiz`:** chính là quiz cuối buổi của ngày (S10.2), trả lời bằng nút 1–4, nộp ở câu cuối; không có quiz → báo lý do. `/tip` = Mẹo hôm nay (S14). `/today` = số thẻ đến hạn, mục mới, test kanji đến hạn, streak. `/streak` = chuỗi, vé, cấp bậc.
+- Mọi tin của bot bằng tiếng Việt; tiếng Nhật giữ nguyên. Không bao giờ gửi `user_items` có `origin = 'real-talk'` hay nội dung Mining (S11).

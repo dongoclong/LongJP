@@ -5,6 +5,7 @@ import { serve } from '@hono/node-server';
 import { serveStatic } from '@hono/node-server/serve-static';
 import { contentDbPath } from '@nihongo/db';
 import { createApp } from './app';
+import { startBot } from './bot';
 import { ConfigError, loadConfig } from './config';
 import { openServiceContext, type ServiceContext } from './context';
 import { onServerStart } from './services/startup';
@@ -36,6 +37,8 @@ if (existsSync(contentDbPath({ DATA_DIR: config.DATA_DIR }))) {
   );
   // settle the streak now and whenever a new study day starts (specs.md S3.4)
   startStreakTimer(services);
+  // Telegram bot (business.md §8.1c): same process, long polling, only when enabled
+  if (config.TELEGRAM_ENABLED) startBot(services, config);
 } else {
   console.warn(
     'data/content.db not found – run "pnpm content:build" to enable lessons and reviews.',

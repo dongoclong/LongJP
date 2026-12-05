@@ -4,5 +4,6 @@ export * from './schemas/auth';
 export * from './schemas/health';
 export * from './schemas/learning';
 export * from './schemas/streak';
+export * from './schemas/telegram';
 export * from './schemas/tests';
 export * from './time/study-day';

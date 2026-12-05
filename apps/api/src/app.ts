@@ -30,7 +30,7 @@ const LEARNING_PATHS = [
   '/settings',
 ];
 
-function learningRoutes(ctx: ServiceContext) {
+function learningRoutes(ctx: ServiceContext, config: Config) {
   return new Hono()
     .route('/dashboard', dashboardRoutes(ctx))
     .route('/lessons', lessonRoutes(ctx))
@@ -40,7 +40,7 @@ function learningRoutes(ctx: ServiceContext) {
     .route('/stats', statsRoutes(ctx))
     .route('/tests', testRoutes(ctx))
     .route('/streak', streakRoutes(ctx))
-    .route('/settings', settingsRoutes(ctx));
+    .route('/settings', settingsRoutes(ctx, config.TELEGRAM_ENABLED));
 }
 
 /** Builds the API app without opening a port, so tests can call app.request(). */
@@ -53,7 +53,7 @@ export function createApp(config: Config, options: AppOptions = {}) {
     .route('/auth', pinAuth.routes);
 
   if (options.services) {
-    api.route('/', learningRoutes(options.services));
+    api.route('/', learningRoutes(options.services, config));
   } else {
     const missing = () => {
       throw new AppError(
