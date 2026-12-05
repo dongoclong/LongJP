@@ -8,8 +8,8 @@
 
 - **Milestone:** **M5b – Streak dễ thương** (Long bảo "bắt đầu làm đi" 2026-12-05, sau khi merge M5 – PR #6)
 - **Branch:** `m5b-streak`
-- **Bước đang làm:** F5 – xem trên trình duyệt (Dashboard, trang Streak, màn chúc mừng, kỳ nghỉ; 375px + dark), README/roadmap, PR. File: `README.md`, `docs/roadmap.md`, `HANDOFF.md`.
-- **Bước tiếp theo:** chờ Long review PR M5b.
+- **Bước đang làm:** không có. **M5b code xong** (F0–F5), mọi kiểm tra xanh.
+- **Bước tiếp theo:** chờ Long mở PR `m5b-streak` → `main` (máy Mac chưa có `gh`), review + merge. M5c chỉ làm khi Long bảo.
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -20,7 +20,7 @@ M5b theo `docs/roadmap.md`, business 10.1, specs S3, `design/stickers/README.md`
 - [x] F2 Kỳ nghỉ dài: API + ô trong Settings
 - [x] F3 Sticker → `apps/web/public/stickers/`; `RyuChan`, `HankoStamp`, `LeaveTicket`, `RankBadge`, `SecretTitle`; góc Dashboard; trang Streak (thẻ tem tháng)
 - [x] F4 Cuối phiên Review/Lesson: ghi nhận hoàn thành + màn chúc mừng (≤ 2 s, phím bất kỳ bỏ qua)
-- [ ] F5 e2e, checklist design §12, README/roadmap; mở PR
+- [x] F5 e2e, checklist design §12, README/roadmap; mở PR
 
 ## Trạng thái code
 
@@ -30,10 +30,12 @@ M5b theo `docs/roadmap.md`, business 10.1, specs S3, `design/stickers/README.md`
 - `scripts/` giờ là package `@nihongo/scripts` trong workspace (có typecheck + vitest riêng); `@nihongo/shared/content` = zod schema YAML.
 - `packages/db`: migration user.db ở `packages/db/migrations/0000_user_db.sql` (**đã commit → không sửa**, đổi schema thì `pnpm db:generate` sinh file mới); `content-sql/schema.sql` sinh lại được. `better-sqlite3` được phép build trong `pnpm-workspace.yaml`.
 - `pnpm content:build` hiện ~1 phút (vacuum chiếm phần lớn), `content.db` ~145 MB. Tra tiếng Anh (FTS trên gloss) xếp hạng còn kém – để M6 (Mining).
-- **Kiểm tra lần cuối:** 2026-12-05 trên macOS, `main` = afa1b84 (merge PR #6): lint/typecheck xanh, 240 test, `content:validate`, e2e 2/2; CI `check` + `e2e` xanh.
+- **Kiểm tra lần cuối:** 2026-12-05 trên macOS, branch `m5b-streak`: lint/typecheck xanh, 252 test (gồm 9 golden streak), e2e 2/2.
 
 ## Đang chờ Long
 
+- Mở PR + merge M5b: https://github.com/dongoclong/LongJP/pull/new/m5b-streak
+- Xác nhận `HankoStamp` dùng ảnh sticker hay vẽ code (roadmap "Đề xuất" M5b). Không chặn.
 - Mục "Đề xuất" mới của M5 trong `docs/roadmap.md` (UI cho tham số test kanji, nút "Thêm vào hàng ôn" của Mẹo hôm nay, biểu đồ xu hướng). Không chặn.
 - Mục "Đề xuất" trong `docs/roadmap.md` (quota 30 vs lô 20 thẻ, Hán Việt Nôm 年/二, các mục M2/M4). Không chặn.
 
@@ -71,6 +73,7 @@ M5b theo `docs/roadmap.md`, business 10.1, specs S3, `design/stickers/README.md`
 
 ## Nhật ký phiên (mới nhất trên cùng, tối đa 10 dòng)
 
+- 2026-12-05 · M5b code xong trên `m5b-streak` (F0–F5). Dừng ở: chờ Long mở PR + merge.
 - 2026-12-05 · M5 merge (PR #6), kiểm tra trên main xanh. Bắt đầu M5b trên `m5b-streak`.
 - 2026-12-04 · M5 code xong trên `m5-listening-stats-tests` (E0–E6). Dừng ở: chờ Long mở PR + merge.
 - 2026-12-03 · Máy Mac: `./dev.sh setup` + kiểm tra xanh. `deploy` đã merge (PR #5). Bắt đầu M5 trên `m5-listening-stats-tests`.
@@ -80,4 +83,3 @@ M5b theo `docs/roadmap.md`, business 10.1, specs S3, `design/stickers/README.md`
 - 2026-12-03 · M3 code xong trên `m3-srs-core` (C1–C6). Dừng ở: chờ Long mở PR + merge.
 - 2026-12-03 · M2 merge (PR #2). Bắt đầu M3 trên `m3-srs-core`.
 - 2026-12-03 · M2 code xong trên `m2-content-pipeline` (B1–B8). Dừng ở: chờ Long mở PR + merge.
-- 2026-12-03 · Long yêu cầu dựng base: làm M1 trên `m1-scaffold`, mọi kiểm tra local xanh. Dừng ở: chờ Long mở PR để CI chạy.

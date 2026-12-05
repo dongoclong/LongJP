@@ -161,14 +161,15 @@ function StampCard({ days, today }: { days: StreakResponse['days']; today: strin
             <span className="absolute top-1 left-1.5 tabular-nums text-muted-foreground">
               {Number(d.day.slice(8))}
             </span>
-            {d.completed && <HankoStamp size={30} />}
+            {/* below the day number, so a small cell (375px) never hides it */}
+            {d.completed && <HankoStamp size={28} className="mt-3" />}
             {!d.completed && d.ticket && (
-              <span lang="ja" className="font-ja text-base text-[var(--ticket-ink)]">
+              <span lang="ja" className="mt-3 font-ja text-base text-[var(--ticket-ink)]">
                 休
               </span>
             )}
             {!d.completed && !d.ticket && d.vacation && (
-              <span lang="ja" className="font-ja text-base text-muted-foreground">
+              <span lang="ja" className="mt-3 font-ja text-base text-muted-foreground">
                 暇
               </span>
             )}
