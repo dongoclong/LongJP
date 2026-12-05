@@ -3,7 +3,7 @@
  * Missing Vietnamese meanings stay null – the UI shows English (specs.md S8.2).
  */
 import { contentSchema, userSchema } from '@nihongo/db';
-import type { ItemStatus, ItemType, JlptLevel } from '@nihongo/shared';
+import type { ItemStatus, ItemType, JlptLevel, Register, Track } from '@nihongo/shared';
 import { eq, inArray } from 'drizzle-orm';
 import type { ServiceContext } from '../context';
 
@@ -91,7 +91,8 @@ export function getKanji(ctx: ServiceContext, itemId: string): KanjiData | undef
 
 export function getVocab(ctx: ServiceContext, itemId: string): VocabData | undefined {
   const row = ctx.content.select().from(s.vocab).where(eq(s.vocab.itemId, itemId)).get();
-  if (!row) return undefined;
+  // personal word from Mining (S8.3): built from the dictionary at startup
+  if (!row) return ctx.index.personalVocab.get(itemId) as VocabData | undefined;
   const { itemId: _, frequencyRank: __, ...data } = row;
   return data;
 }
@@ -204,6 +205,10 @@ export function itemLabels(ctx: ServiceContext, ids: Iterable<string>): Record<s
         .where(inArray(s.vocab.itemId, vocab))
         .all(),
     );
+    for (const id of vocab) {
+      const personal = ctx.index.personalVocab.get(id) as VocabData | undefined;
+      if (personal) labels[id] = personal.form;
+    }
   }
   const grammar = byType.get('grammar');
   if (grammar) {
@@ -231,7 +236,12 @@ export function itemLabels(ctx: ServiceContext, ids: Iterable<string>): Record<s
 export function getItemDetail(ctx: ServiceContext, id: string): ItemDetail | undefined {
   const indexed = ctx.index.items.get(id);
   if (!indexed) return undefined;
-  const row = ctx.content.select().from(s.items).where(eq(s.items.id, id)).get();
+  // personal words (Mining, S8.3) have no content row: words from work documents → track brse
+  const row =
+    ctx.content.select().from(s.items).where(eq(s.items.id, id)).get() ??
+    (ctx.index.isPersonal(id)
+      ? { register: 'neutral' as Register, tracks: ['brse'] as Track[] }
+      : undefined);
   if (!row) return undefined;
   const ruleNotes = new Map(
     ctx.content
