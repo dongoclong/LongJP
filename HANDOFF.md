@@ -9,7 +9,7 @@
 - **Milestone:** **M5 – Nghe, thống kê, kiểm tra định kỳ** (Long bảo "bắt đầu làm tiếp" 2026-12-03, sau khi merge M4 – PR #4 và `deploy` – PR #5)
 - **Branch:** `m5-listening-stats-tests`
 - **Bước đang làm:** không có. **M5 code xong** (E0–E6), mọi kiểm tra xanh.
-- **Bước tiếp theo:** chờ Long mở PR `m5-listening-stats-tests` → `main` (máy Mac chưa có `gh`), review + merge. M5b chỉ làm khi Long bảo.
+- **Bước tiếp theo:** chờ Long merge PR #6. Sau khi merge: `git checkout main && git pull`, chạy lại kiểm tra. M5b chỉ làm khi Long bảo.
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -35,7 +35,7 @@ M5 theo `docs/roadmap.md`. Quyết định của Long (2026-12-03, đã ghi spec
 
 ## Đang chờ Long
 
-- Mở PR + merge M5: https://github.com/dongoclong/LongJP/pull/new/m5-listening-stats-tests
+- Merge PR #6 (M5): https://github.com/dongoclong/LongJP/pull/6 – đã mở, CI `check` + `e2e` xanh trên `5d862d2`, merge được (2026-12-05: chưa merge).
 - Mục "Đề xuất" mới của M5 trong `docs/roadmap.md` (UI cho tham số test kanji, nút "Thêm vào hàng ôn" của Mẹo hôm nay, biểu đồ xu hướng). Không chặn.
 - Mục "Đề xuất" trong `docs/roadmap.md` (quota 30 vs lô 20 thẻ, Hán Việt Nôm 年/二, các mục M2/M4). Không chặn.
 
