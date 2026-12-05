@@ -3,6 +3,7 @@ import { createPinAuth, type PinAuthOptions } from './auth/pin';
 import type { Config } from './config';
 import type { ServiceContext } from './context';
 import { AppError, handleError } from './errors';
+import { miningRoutes } from './mining/routes';
 import { dashboardRoutes, statsRoutes } from './routes/dashboard';
 import { healthRoutes } from './routes/health';
 import { itemRoutes } from './routes/items';
@@ -27,6 +28,7 @@ const LEARNING_PATHS = [
   '/stats',
   '/tests',
   '/streak',
+  '/mining',
   '/settings',
 ];
 
@@ -40,6 +42,7 @@ function learningRoutes(ctx: ServiceContext, config: Config) {
     .route('/stats', statsRoutes(ctx))
     .route('/tests', testRoutes(ctx))
     .route('/streak', streakRoutes(ctx))
+    .route('/mining', miningRoutes(ctx))
     .route('/settings', settingsRoutes(ctx, config.TELEGRAM_ENABLED));
 }
 

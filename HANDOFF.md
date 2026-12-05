@@ -8,8 +8,8 @@
 
 - **Milestone:** **M6 – Mining + AI, phần 1/2** (Long bảo "làm tiếp đi" 2026-12-05, sau khi merge M5c – PR #8)
 - **Branch:** `m6-1-mining-ai-core`
-- **Bước đang làm:** H3 – `/api/mining/parse` + `/api/mining/add`. File: `apps/api/src/services/mining.ts`, `routes/mining.ts` (mới), `app.ts`, `packages/shared/src/schemas/mining.ts` (mới), test.
-- **Bước tiếp theo:** H4 – màn Mining.
+- **Bước đang làm:** H4 – màn Mining (web). File: `apps/web/src/features/mining/` (mới), `lib/routes.ts`, `app/router.tsx`, `app/AppLayout.tsx` (nav), `i18n/vi.ts`.
+- **Bước tiếp theo:** H5 – AiProvider an toàn + "Giải thích câu này".
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -19,7 +19,7 @@ Phần 1:
 - [x] H0 Docs: HANDOFF, roadmap (M5c merge, chia M6), specs S16, architecture (AI_MODEL mặc định)
 - [x] H1 `Tokenizer` kuromoji (server, khởi tạo một lần, sau interface); test tách từ
 - [x] H2 Item cá nhân từ Mining (S8.3): `user_items` origin `mining` → học/ôn như từ vựng thường (lesson đầu hàng đợi, thẻ, câu hỏi, item detail); từ đã có trong content.db → chỉ đưa lên đầu hàng đợi
-- [ ] H3 `/api/mining/parse` (tách từ, biết/chưa biết, cấp JLPT) + `/api/mining/add`; `mining_entries` (chỉ trong user.db)
+- [x] H3 `/api/mining/parse` (tách từ, biết/chưa biết, cấp JLPT) + `/api/mining/add`; `mining_entries` (chỉ trong user.db)
 - [ ] H4 Màn Mining (dán văn bản → danh sách từ → chọn từ chưa biết → thêm)
 - [ ] H5 `AiProvider` (Anthropic) + `SafeText` + `redact()` (che email/điện thoại/URL/số dài/`settings.redactTerms`) + xem trước + xác nhận; giới hạn lượt/ngày (`ai_usage`), timeout, thử lại 1 lần, JSON kiểm bằng zod, log chỉ số lượt/token; test `providers/ai` không import `mining`; nút "Giải thích câu này" trong Mining
 - [ ] H6 README/roadmap, e2e Mining, PR
@@ -43,6 +43,7 @@ Phần 1:
 
 ## Ghi chú bàn giao (chưa có trong docs)
 
+- Mining API (H3): code Mining ở thư mục riêng `apps/api/src/mining/` (service + routes) để test chặn import nhắm đúng; `mining_entries` giữ câu/văn bản, `user_items` không mang câu.
 - Mining (H1–H2): `providers/tokenizer` (kuromoji, `getTokenizer()` dùng chung), `services/personal.ts` (từ Mining → `user_items` + `ContentIndex.putItem`/`personalVocab`; nạp lại ở `onServerStart` **trước** `syncSuspendedCards`). `lessonQueue` không hoãn item mở thủ công (specs S16).
 - Lịch thông báo (G5): `bot/scheduler.ts` (`tick()` thuần, `startScheduler` mỗi phút, gọi trong `startBot`), cài đặt `settings.telegram` + `settings.botSessionSize`, route `GET/PUT /api/settings/telegram` (`enabled` lấy từ .env), form trong Cài đặt. `finishTest` ghi `notifications` kind `test_result`.
 - `/review` (G3): `bot/review.ts`, phiên ở `bot_sessions` (migration `0002` thêm cột `data`), R17 so `last_review` lúc hỏi; thẻ nghe chép bị bỏ trong chat (cần âm thanh); `settings.botSessionSize` (5–50, mặc định 20; UI ở G5). Hết phiên/`/stop` → `streakLines()` ghi ngày học + chúc mừng bằng chữ.

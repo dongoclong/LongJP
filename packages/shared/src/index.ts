@@ -3,6 +3,7 @@ export * from './constants';
 export * from './schemas/auth';
 export * from './schemas/health';
 export * from './schemas/learning';
+export * from './schemas/mining';
 export * from './schemas/streak';
 export * from './schemas/telegram';
 export * from './schemas/tests';
