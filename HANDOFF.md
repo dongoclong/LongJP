@@ -6,36 +6,36 @@
 
 ## Đang làm
 
-- **Milestone:** **M5c – Telegram bot cấp 1–2** (Long bảo "làm tiếp đi" 2026-12-05, sau khi merge M5b – PR #7)
-- **Branch:** `m5c-telegram`
-- **Bước đang làm:** không có. **M5c code xong** (G0–G6), mọi kiểm tra xanh. Chưa thử với bot Telegram thật.
-- **Bước tiếp theo:** chờ Long mở PR `m5c-telegram` → `main`, review + merge; Long tạo bot (README mục Telegram) để thử thật. M6 chỉ làm khi Long bảo.
+- **Milestone:** **M6 – Mining + AI, phần 1/2** (Long bảo "làm tiếp đi" 2026-12-05, sau khi merge M5c – PR #8)
+- **Branch:** `m6-1-mining-ai-core`
+- **Bước đang làm:** H0 – docs (HANDOFF, roadmap, specs S16). File: `HANDOFF.md`, `docs/roadmap.md`, `docs/specs.md`, `docs/architecture.md`.
+- **Bước tiếp theo:** H1 – Tokenizer kuromoji.
 
 ## Kế hoạch của bước/task hiện tại
 
-M5c theo `docs/roadmap.md`, business 8.1c, specs S15, architecture R15–R17, ADR 009. Không làm: trò chuyện AI (M6), tin nhắn thoại. Mặc định agent chọn (ghi specs S15.1): `/quiz` = quiz cuối buổi của ngày (nút 1–4); tin sáng 07:30, nhắc streak 21:00; R17 bằng ảnh chụp `last_review`. Chạy thật cần Long tạo bot (@BotFather) và đặt `TELEGRAM_*` trong `.env` – test không cần mạng (API Telegram giả).
+Long chốt 2026-12-05 (ghi specs S16): M6 chia **2 PR** – phần 1 = Mining + nền AI an toàn; phần 2 = bài luyện viết/nhập vai, dịch nghĩa nháp, bot cấp 3. Đề bài: dịch Việt→Nhật lấy cặp câu Tatoeba jpn–vie (import); kịch bản nhập vai / email / chuyển văn phong do agent soạn nháp (`ai-draft`, `reviewed: false`) – chỉ hiện khi Long duyệt. Model mặc định `claude-haiku-5-5`. Không làm (M6): Speaking giọng nói, Read-aloud (M6b).
 
-- [x] G0 Docs: HANDOFF, roadmap (M5b merge), specs S15.1
-- [x] G1 grammY; `apps/api/src/bot/` khởi động cùng server khi `TELEGRAM_ENABLED=true` (long polling); middleware chặn chat lạ (R16); `NotificationChannel`; test: chat lạ không nhận gì, `bot/` không import `mining`
-- [x] G2 Lệnh (`/stop` làm ở G3) `/start` `/help` `/today` `/tip` `/streak` `/stop`
-- [x] G3 `/review`: ≤ 20 thẻ (S12, chỉnh 5–50), `bot_sessions`, chấm qua `answerCard`, nghĩa chưa duyệt → nút chọn, R17, hết phiên → tính streak (S3.1)
-- [x] G4 `/quiz`: quiz cuối buổi bằng nút 1–4
-- [x] G5 Lịch thông báo S15 (≤ 3 tin/ngày, giữ chỗ streak_warning, ghi `notifications` trước khi gửi, không gửi bù) + Cài đặt (giờ sáng, bật/tắt từng loại)
-- [x] G6 README (tạo bot, lấy chat id), roadmap, PR
+Phần 1:
+- [ ] H0 Docs: HANDOFF, roadmap (M5c merge, chia M6), specs S16, architecture (AI_MODEL mặc định)
+- [ ] H1 `Tokenizer` kuromoji (server, khởi tạo một lần, sau interface); test tách từ
+- [ ] H2 Item cá nhân từ Mining (S8.3): `user_items` origin `mining` → học/ôn như từ vựng thường (lesson đầu hàng đợi, thẻ, câu hỏi, item detail); từ đã có trong content.db → chỉ đưa lên đầu hàng đợi
+- [ ] H3 `/api/mining/parse` (tách từ, biết/chưa biết, cấp JLPT) + `/api/mining/add`; `mining_entries` (chỉ trong user.db)
+- [ ] H4 Màn Mining (dán văn bản → danh sách từ → chọn từ chưa biết → thêm)
+- [ ] H5 `AiProvider` (Anthropic) + `SafeText` + `redact()` (che email/điện thoại/URL/số dài/`settings.redactTerms`) + xem trước + xác nhận; giới hạn lượt/ngày (`ai_usage`), timeout, thử lại 1 lần, JSON kiểm bằng zod, log chỉ số lượt/token; test `providers/ai` không import `mining`; nút "Giải thích câu này" trong Mining
+- [ ] H6 README/roadmap, e2e Mining, PR
 
 ## Trạng thái code
 
-- **Commit cuối:** xem `git log -1`. `main` = merge PR #7 (M5b).
+- **Commit cuối:** xem `git log -1`. `main` = merge PR #8 (M5c).
 - **Remote:** `origin` = `https://github.com/dongoclong/LongJP.git`. Mỗi bước xong → commit + `git push`.
 - **Thay đổi chưa commit:** không có.
 - `scripts/` giờ là package `@nihongo/scripts` trong workspace (có typecheck + vitest riêng); `@nihongo/shared/content` = zod schema YAML.
 - `packages/db`: migration user.db ở `packages/db/migrations/0000_user_db.sql` (**đã commit → không sửa**, đổi schema thì `pnpm db:generate` sinh file mới); `content-sql/schema.sql` sinh lại được. `better-sqlite3` được phép build trong `pnpm-workspace.yaml`.
 - `pnpm content:build` hiện ~1 phút (vacuum chiếm phần lớn), `content.db` ~145 MB. Tra tiếng Anh (FTS trên gloss) xếp hạng còn kém – để M6 (Mining).
-- **Kiểm tra lần cuối:** 2026-12-05 trên macOS, `main` = 13436a1 (merge PR #7): lint/typecheck xanh, 252 test, `content:validate`, e2e 2/2; CI `check` + `e2e` xanh.
+- **Kiểm tra lần cuối:** 2026-12-05 trên macOS, `main` = 82da2ee (merge PR #8): lint/typecheck xanh, 272 test, e2e 2/2; CI `check` + `e2e` xanh.
 
 ## Đang chờ Long
 
-- Mở PR + merge M5c: https://github.com/dongoclong/LongJP/pull/new/m5c-telegram
 - Tạo bot Telegram + điền `TELEGRAM_*` trong `.env` để thử thật (README).
 - Xác nhận `HankoStamp` dùng ảnh sticker hay vẽ code (roadmap "Đề xuất" M5b). Không chặn.
 - Mục "Đề xuất" mới của M5 trong `docs/roadmap.md` (UI cho tham số test kanji, nút "Thêm vào hàng ôn" của Mẹo hôm nay, biểu đồ xu hướng). Không chặn.
@@ -78,6 +78,7 @@ M5c theo `docs/roadmap.md`, business 8.1c, specs S15, architecture R15–R17, AD
 
 ## Nhật ký phiên (mới nhất trên cùng, tối đa 10 dòng)
 
+- 2026-12-05 · M5c merge (PR #8). Long chốt 3 câu M6 (nguồn đề, model, chia 2 PR). Bắt đầu M6 phần 1 trên `m6-1-mining-ai-core`.
 - 2026-12-05 · M5c code xong trên `m5c-telegram` (G0–G6). Dừng ở: chờ Long mở PR + merge, tạo bot thật.
 - 2026-12-05 · M5b merge (PR #7), kiểm tra trên main xanh. Bắt đầu M5c trên `m5c-telegram`.
 - 2026-12-05 · M5b code xong trên `m5b-streak` (F0–F5). Dừng ở: chờ Long mở PR + merge.
@@ -87,4 +88,3 @@ M5c theo `docs/roadmap.md`, business 8.1c, specs S15, architecture R15–R17, AD
 - 2026-12-03 · M4 merge (PR #4). Long cần chạy app từ máy khác bằng một lệnh → `dev.sh` trên branch `deploy`.
 - 2026-12-03 · M4 code xong trên `m4-core-ui` (D1–D7). Dừng ở: chờ Long mở PR + merge.
 - 2026-12-03 · M3 merge (PR #3). Bắt đầu M4 trên `m4-core-ui`.
-- 2026-12-03 · M3 code xong trên `m3-srs-core` (C1–C6). Dừng ở: chờ Long mở PR + merge.
