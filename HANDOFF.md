@@ -8,8 +8,8 @@
 
 - **Milestone:** **M5c – Telegram bot cấp 1–2** (Long bảo "làm tiếp đi" 2026-12-05, sau khi merge M5b – PR #7)
 - **Branch:** `m5c-telegram`
-- **Bước đang làm:** G5 – lịch thông báo S15 + Cài đặt (giờ sáng, bật/tắt từng loại, số thẻ/phiên bot). File: `apps/api/src/bot/notify.ts`, `bot/scheduler.ts` (mới), `services/tests.ts` (ghi `test_result`), `routes/settings.ts`, `packages/shared` (schema settings), `apps/web/src/features/settings/`.
-- **Bước tiếp theo:** G6 – README, roadmap, PR.
+- **Bước đang làm:** G6 – README (tạo bot, lấy chat id), roadmap, xem Cài đặt trên trình duyệt, PR. File: `README.md`, `docs/roadmap.md`, `docs/architecture.md`.
+- **Bước tiếp theo:** chờ Long review PR M5c + tạo bot thật để thử.
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -20,7 +20,7 @@ M5c theo `docs/roadmap.md`, business 8.1c, specs S15, architecture R15–R17, AD
 - [x] G2 Lệnh (`/stop` làm ở G3) `/start` `/help` `/today` `/tip` `/streak` `/stop`
 - [x] G3 `/review`: ≤ 20 thẻ (S12, chỉnh 5–50), `bot_sessions`, chấm qua `answerCard`, nghĩa chưa duyệt → nút chọn, R17, hết phiên → tính streak (S3.1)
 - [x] G4 `/quiz`: quiz cuối buổi bằng nút 1–4
-- [ ] G5 Lịch thông báo S15 (≤ 3 tin/ngày, giữ chỗ streak_warning, ghi `notifications` trước khi gửi, không gửi bù) + Cài đặt (giờ sáng, bật/tắt từng loại)
+- [x] G5 Lịch thông báo S15 (≤ 3 tin/ngày, giữ chỗ streak_warning, ghi `notifications` trước khi gửi, không gửi bù) + Cài đặt (giờ sáng, bật/tắt từng loại)
 - [ ] G6 README (tạo bot, lấy chat id), roadmap, PR
 
 ## Trạng thái code
@@ -41,6 +41,7 @@ M5c theo `docs/roadmap.md`, business 8.1c, specs S15, architecture R15–R17, AD
 
 ## Ghi chú bàn giao (chưa có trong docs)
 
+- Lịch thông báo (G5): `bot/scheduler.ts` (`tick()` thuần, `startScheduler` mỗi phút, gọi trong `startBot`), cài đặt `settings.telegram` + `settings.botSessionSize`, route `GET/PUT /api/settings/telegram` (`enabled` lấy từ .env), form trong Cài đặt. `finishTest` ghi `notifications` kind `test_result`.
 - `/review` (G3): `bot/review.ts`, phiên ở `bot_sessions` (migration `0002` thêm cột `data`), R17 so `last_review` lúc hỏi; thẻ nghe chép bị bỏ trong chat (cần âm thanh); `settings.botSessionSize` (5–50, mặc định 20; UI ở G5). Hết phiên/`/stop` → `streakLines()` ghi ngày học + chúc mừng bằng chữ.
 - Bot (G1–G2): `apps/api/src/bot/` (`index.ts` createBot/startBot, `guard.ts` R16, `commands.ts`, `texts.ts` mọi câu tiếng Việt). Test không cần mạng: `test-support/telegram.ts` (`fakeBot`: API giả ghi lại lời gọi, `say()`/`press()` đẩy update). `index.ts` server chỉ chạy bot khi `TELEGRAM_ENABLED=true` (config đã bắt buộc token + chat id).
 - Cuối phiên (F4): `StudySession` gọi `recordSessionEnd` một lần (hết thẻ hoặc Esc, khi đã trả lời ≥ 1 câu, sau khi các câu trả lời tới server); `CelebrationHost` ở màn kết thúc phiên và trong `AppLayout` (thoát bằng Esc → hiện trên Dashboard). Phím bỏ qua bị nuốt cả keydown lẫn keyup. Sửa kèm bug M5: màn kết quả test báo "Đúng hết" khi thẻ câu sai đã đến hạn sẵn.

@@ -13,8 +13,8 @@ import type { ServiceContext } from '../context';
 import { AppError } from '../errors';
 import { buildQuestion, type Question } from '../services/questions';
 import { answerCard, dueReviews, overrideReview, refOf } from '../services/reviews';
-import { getSetting } from '../services/settings';
 import { answeredToday, readState, recordCompletion } from '../services/streak';
+import { getTelegramSettings } from '../services/telegram-settings';
 import { bold, esc, HTML } from './format';
 import {
   type BotSession,
@@ -26,14 +26,8 @@ import {
 } from './sessions';
 import { T } from './texts';
 
-/** S12: cards per Telegram session, 5–50. */
-export const BOT_SESSION_DEFAULT = 20;
-export function botSessionSize(ctx: ServiceContext): number {
-  const v = getSetting<number>(ctx, 'botSessionSize');
-  return typeof v === 'number' && Number.isFinite(v)
-    ? Math.min(50, Math.max(5, Math.round(v)))
-    : BOT_SESSION_DEFAULT;
-}
+/** S12: cards per Telegram session, 5–50 (Settings). */
+const botSessionSize = (ctx: ServiceContext) => getTelegramSettings(ctx, true).botSessionSize;
 
 /** Cards that need sound cannot be asked in a chat. */
 const askable = (q: Question) => q.cardType !== 'listening-dictation';

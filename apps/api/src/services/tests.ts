@@ -474,6 +474,11 @@ export function finishTest(ctx: ServiceContext, id: number): TestResponse {
       .set({ finishedAt, scoreJson: { ...score, madeDue } })
       .where(eq(t.id, id))
       .run();
+    // the Telegram scheduler sends it when there is room (specs.md S15)
+    ctx.user
+      .insert(userSchema.notifications)
+      .values({ kind: 'test_result', studyDay: ctx.studyDay(now), channel: 'telegram' })
+      .run();
   })();
   const after = loadTest(ctx, id);
   return { status: 'finished', result: buildResult(ctx, after.test, after.answers) };

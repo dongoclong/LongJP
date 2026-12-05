@@ -11,6 +11,7 @@ import { registerInfoCommands } from './commands';
 import { allowOnly } from './guard';
 import { registerQuiz } from './quiz';
 import { registerReview, reviewAnswer, stopReview } from './review';
+import { startScheduler } from './scheduler';
 import { deleteSession, loadSession } from './sessions';
 import { T } from './texts';
 
@@ -54,6 +55,13 @@ export function createBot(
 /** Starts long polling; network errors are logged and retried by grammY, never crash the server. */
 export function startBot(ctx: ServiceContext, config: Config): Bot {
   const bot = createBot(ctx, config);
+  const chatId = config.TELEGRAM_ALLOWED_CHAT_ID ?? '';
+  // proactive messages only ever go to Long's chat (R16)
+  startScheduler(
+    ctx,
+    { send: async (text) => void (await bot.api.sendMessage(chatId, text)) },
+    config.TZ_STUDY,
+  );
   void bot.api
     .setMyCommands([
       { command: 'review', description: 'Ôn thẻ đến hạn' },

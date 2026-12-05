@@ -117,6 +117,40 @@ export const T = {
     madeDue: (n: number) => `${n} thẻ được đưa vào hàng ôn ngay – /review`,
     allRight: 'Đúng hết! 🎉',
   },
+  notify: {
+    streakWarning: (n: number) =>
+      n > 0
+        ? `21:00 rồi – hôm nay chưa học. Ôn vài thẻ để giữ chuỗi ${n}日 nhé: /review`
+        : '21:00 rồi – hôm nay chưa học. Ôn vài thẻ để bắt đầu chuỗi mới: /review',
+    morning: (p: {
+      due: number;
+      lessons: number;
+      kanjiTest: boolean;
+      streak: number;
+      settled: string;
+    }) =>
+      [
+        `おはよう！ Hôm nay ${p.due} thẻ cần ôn · ${p.lessons} mục mới.`,
+        p.kanjiTest ? 'Test kanji đã đến hạn (làm trên web).' : '',
+        p.settled,
+        `Chuỗi: ${p.streak}日 · /review để ôn ngay`,
+      ]
+        .filter(Boolean)
+        .join('\n'),
+    tickets: (days: string) => `Đã dùng vé 有給 cho ${days} – chuỗi vẫn giữ.`,
+    broken: (best: number) => `Ryū-chan đã ngủ – chuỗi dài nhất vẫn là ${best} ngày.`,
+    milestone: (p: { stage: string; rank: string | null; streak: number; secret: boolean }) =>
+      [
+        `🎉 Chuỗi ${p.streak}日 · Ryū-chan: ${p.stage}`,
+        p.rank ? `Cấp bậc: ${p.rank}` : '',
+        p.secret ? 'Danh hiệu ẩn: イケメンBrSE' : '',
+      ]
+        .filter(Boolean)
+        .join('\n'),
+    testResult: (kind: string, correct: number, total: number, due: number) =>
+      `${kind === 'kanji' ? 'Test kanji' : 'Quiz cuối buổi'}: ${correct}/${total} câu đúng.${due > 0 ? ` ${due} thẻ vào hàng ôn – /review` : ''}`,
+    tip: (title: string, text: string) => `Mẹo hôm nay: ${title}\n${text}`,
+  },
   stages: {
     egg: 'Trứng',
     hatched: 'Nở',
