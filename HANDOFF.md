@@ -6,35 +6,35 @@
 
 ## Đang làm
 
-- **Milestone:** **M5b – Streak dễ thương** (Long bảo "bắt đầu làm đi" 2026-12-05, sau khi merge M5 – PR #6)
-- **Branch:** `m5b-streak`
-- **Bước đang làm:** không có. **M5b code xong** (F0–F5), mọi kiểm tra xanh.
-- **Bước tiếp theo:** chờ Long mở PR `m5b-streak` → `main` (máy Mac chưa có `gh`), review + merge. M5c chỉ làm khi Long bảo.
+- **Milestone:** **M5c – Telegram bot cấp 1–2** (Long bảo "làm tiếp đi" 2026-12-05, sau khi merge M5b – PR #7)
+- **Branch:** `m5c-telegram`
+- **Bước đang làm:** G0 – docs (HANDOFF, roadmap, specs S15.1). File: `HANDOFF.md`, `docs/roadmap.md`, `docs/specs.md`.
+- **Bước tiếp theo:** G1 – grammY + khung bot.
 
 ## Kế hoạch của bước/task hiện tại
 
-M5b theo `docs/roadmap.md`, business 10.1, specs S3, `design/stickers/README.md`. Không làm: thông báo Telegram (M5c). Mặc định agent chọn (ghi specs S3.7, Long đổi được): phiên đầu tiên hoàn thành trong ngày → đóng dấu hanko ngắn; chạm mốc → màn chúc mừng; lời chúc tiếng Nhật của Ryū-chan để Đề xuất (cần nội dung đã duyệt).
+M5c theo `docs/roadmap.md`, business 8.1c, specs S15, architecture R15–R17, ADR 009. Không làm: trò chuyện AI (M6), tin nhắn thoại. Mặc định agent chọn (ghi specs S15.1): `/quiz` = quiz cuối buổi của ngày (nút 1–4); tin sáng 07:30, nhắc streak 21:00; R17 bằng ảnh chụp `last_review`. Chạy thật cần Long tạo bot (@BotFather) và đặt `TELEGRAM_*` trong `.env` – test không cần mạng (API Telegram giả).
 
-- [x] F0 Docs: HANDOFF, roadmap (M5 merge), specs S3.7 (API, màn chúc mừng, giai đoạn Ryū-chan, vé, kỳ nghỉ)
-- [x] F1 `services/streak.ts`: `settleStreak()` + `recordCompletion()` + cấp bậc/giai đoạn/danh hiệu; golden `docs/test-cases/streak.yaml`; `GET /api/streak`, `POST /api/streak/complete`; settle lúc khởi động + mỗi lần sang ngày học
-- [x] F2 Kỳ nghỉ dài: API + ô trong Settings
-- [x] F3 Sticker → `apps/web/public/stickers/`; `RyuChan`, `HankoStamp`, `LeaveTicket`, `RankBadge`, `SecretTitle`; góc Dashboard; trang Streak (thẻ tem tháng)
-- [x] F4 Cuối phiên Review/Lesson: ghi nhận hoàn thành + màn chúc mừng (≤ 2 s, phím bất kỳ bỏ qua)
-- [x] F5 e2e, checklist design §12, README/roadmap; mở PR
+- [ ] G0 Docs: HANDOFF, roadmap (M5b merge), specs S15.1
+- [ ] G1 grammY; `apps/api/src/bot/` khởi động cùng server khi `TELEGRAM_ENABLED=true` (long polling); middleware chặn chat lạ (R16); `NotificationChannel`; test: chat lạ không nhận gì, `bot/` không import `mining`
+- [ ] G2 Lệnh `/start` `/help` `/today` `/tip` `/streak` `/stop`
+- [ ] G3 `/review`: ≤ 20 thẻ (S12, chỉnh 5–50), `bot_sessions`, chấm qua `answerCard`, nghĩa chưa duyệt → nút chọn, R17, hết phiên → tính streak (S3.1)
+- [ ] G4 `/quiz`: quiz cuối buổi bằng nút 1–4
+- [ ] G5 Lịch thông báo S15 (≤ 3 tin/ngày, giữ chỗ streak_warning, ghi `notifications` trước khi gửi, không gửi bù) + Cài đặt (giờ sáng, bật/tắt từng loại)
+- [ ] G6 README (tạo bot, lấy chat id), roadmap, PR
 
 ## Trạng thái code
 
-- **Commit cuối:** xem `git log -1`. `main` = merge PR #6 (M5).
+- **Commit cuối:** xem `git log -1`. `main` = merge PR #7 (M5b).
 - **Remote:** `origin` = `https://github.com/dongoclong/LongJP.git`. Mỗi bước xong → commit + `git push`.
 - **Thay đổi chưa commit:** không có.
 - `scripts/` giờ là package `@nihongo/scripts` trong workspace (có typecheck + vitest riêng); `@nihongo/shared/content` = zod schema YAML.
 - `packages/db`: migration user.db ở `packages/db/migrations/0000_user_db.sql` (**đã commit → không sửa**, đổi schema thì `pnpm db:generate` sinh file mới); `content-sql/schema.sql` sinh lại được. `better-sqlite3` được phép build trong `pnpm-workspace.yaml`.
 - `pnpm content:build` hiện ~1 phút (vacuum chiếm phần lớn), `content.db` ~145 MB. Tra tiếng Anh (FTS trên gloss) xếp hạng còn kém – để M6 (Mining).
-- **Kiểm tra lần cuối:** 2026-12-05 trên macOS, branch `m5b-streak`: lint/typecheck xanh, 252 test (gồm 9 golden streak), e2e 2/2.
+- **Kiểm tra lần cuối:** 2026-12-05 trên macOS, `main` = 13436a1 (merge PR #7): lint/typecheck xanh, 252 test, `content:validate`, e2e 2/2; CI `check` + `e2e` xanh.
 
 ## Đang chờ Long
 
-- Mở PR + merge M5b: https://github.com/dongoclong/LongJP/pull/new/m5b-streak
 - Xác nhận `HankoStamp` dùng ảnh sticker hay vẽ code (roadmap "Đề xuất" M5b). Không chặn.
 - Mục "Đề xuất" mới của M5 trong `docs/roadmap.md` (UI cho tham số test kanji, nút "Thêm vào hàng ôn" của Mẹo hôm nay, biểu đồ xu hướng). Không chặn.
 - Mục "Đề xuất" trong `docs/roadmap.md` (quota 30 vs lô 20 thẻ, Hán Việt Nôm 年/二, các mục M2/M4). Không chặn.
@@ -73,6 +73,7 @@ M5b theo `docs/roadmap.md`, business 10.1, specs S3, `design/stickers/README.md`
 
 ## Nhật ký phiên (mới nhất trên cùng, tối đa 10 dòng)
 
+- 2026-12-05 · M5b merge (PR #7), kiểm tra trên main xanh. Bắt đầu M5c trên `m5c-telegram`.
 - 2026-12-05 · M5b code xong trên `m5b-streak` (F0–F5). Dừng ở: chờ Long mở PR + merge.
 - 2026-12-05 · M5 merge (PR #6), kiểm tra trên main xanh. Bắt đầu M5b trên `m5b-streak`.
 - 2026-12-04 · M5 code xong trên `m5-listening-stats-tests` (E0–E6). Dừng ở: chờ Long mở PR + merge.
@@ -82,4 +83,3 @@ M5b theo `docs/roadmap.md`, business 10.1, specs S3, `design/stickers/README.md`
 - 2026-12-03 · M3 merge (PR #3). Bắt đầu M4 trên `m4-core-ui`.
 - 2026-12-03 · M3 code xong trên `m3-srs-core` (C1–C6). Dừng ở: chờ Long mở PR + merge.
 - 2026-12-03 · M2 merge (PR #2). Bắt đầu M3 trên `m3-srs-core`.
-- 2026-12-03 · M2 code xong trên `m2-content-pipeline` (B1–B8). Dừng ở: chờ Long mở PR + merge.

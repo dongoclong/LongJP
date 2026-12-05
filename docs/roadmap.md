@@ -14,8 +14,8 @@
 | M3 – SRS core + chấm bài (API) | ✅ Merge (PR #3, 2026-12-03) | M2 | |
 | M4 – UI cốt lõi | ✅ Merge (PR #4, 2026-12-03) | M3 | `dev.sh` merge (PR #5) |
 | M5 – Nghe, thống kê, kiểm tra định kỳ (quiz + test kanji) | ✅ Merge (PR #6, 2026-12-05) | M4 | Câu ví dụ Tatoeba, test kanji theo specs S10.2 |
-| M5b – Streak dễ thương | ✅ Code xong (2026-12-05), chờ Long review PR | M4 | Mặc định ở specs S3.7 |
-| M5c – Telegram bot cấp 1–2 | ⬜ | M5, M5b | |
+| M5b – Streak dễ thương | ✅ Merge (PR #7, 2026-12-05) | M4 | Mặc định ở specs S3.7 |
+| M5c – Telegram bot cấp 1–2 | 🔨 Đang làm (`m5c-telegram`) | M5, M5b | Mặc định ở specs S15.1 |
 | M6 – Mining + AI (+ bot cấp 3) | ⬜ | M5 | |
 | M6b – Lấp khoảng trống BrSE | ⬜ | M6 | G1–G3 ưu tiên cao |
 | M7 – Nội dung N4, N3, BrSE + thi thử | ⬜ | M5, M6 | |
@@ -193,6 +193,7 @@ Ghi chú 2026-12-05: golden `streak.yaml` (9 case) phát lại từng ngày qua 
 ---
 
 ## Nhật ký thay đổi lớn
+- 2026-12-05: M5b merge (PR #7). Bắt đầu M5c.
 - 2026-12-05: M5b code xong trên `m5b-streak` (streak + vé 有給 + kỳ nghỉ, Ryū-chan, cấp bậc, danh hiệu ẩn, thẻ tem tháng, màn chúc mừng cuối phiên).
 - 2026-12-05: M5 merge (PR #6). Bắt đầu M5b.
 - 2026-12-04: M5 code xong trên `m5-listening-stats-tests` (Tatoeba, tốc độ TTS, Stats + Mẹo hôm nay, test kanji + quiz cuối buổi với nhiễu sinh theo luật, màn test/kết quả, e2e).
