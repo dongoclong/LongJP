@@ -8,6 +8,7 @@ import { createApp } from './app';
 import { startBot } from './bot';
 import { ConfigError, loadConfig } from './config';
 import { openServiceContext, type ServiceContext } from './context';
+import { createAnthropicProvider } from './providers/ai/anthropic';
 import { onServerStart } from './services/startup';
 import { startStreakTimer } from './services/streak';
 
@@ -45,7 +46,15 @@ if (existsSync(contentDbPath({ DATA_DIR: config.DATA_DIR }))) {
   );
 }
 
-const app = createApp(config, { services });
+// optional AI (specs.md S7): off unless AI_ENABLED=true
+const ai = config.AI_ENABLED
+  ? createAnthropicProvider({
+      apiKey: config.ANTHROPIC_API_KEY,
+      model: config.AI_MODEL,
+      timeoutMs: config.AI_TIMEOUT_MS,
+    })
+  : null;
+const app = createApp(config, { services, ai });
 
 // `pnpm start` (production): the API also serves the built web app on the same port.
 if (process.argv.includes('--serve-web')) {

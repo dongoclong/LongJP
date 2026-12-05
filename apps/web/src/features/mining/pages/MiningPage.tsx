@@ -6,6 +6,7 @@
 import type { MiningParseResponse, MiningWord } from '@nihongo/shared';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
+import { useAiStatusQuery } from '@/components/ai/api';
 import { JapaneseText } from '@/components/common/JapaneseText';
 import { Kbd } from '@/components/common/Kbd';
 import { JlptBadge } from '@/components/common/RegisterTag';
@@ -14,6 +15,7 @@ import { Input } from '@/components/ui/input';
 import { vi } from '@/i18n/vi';
 import { cn } from '@/lib/utils';
 import { miningApi } from '../api';
+import { ExplainSentence } from '../components/ExplainSentence';
 
 const t = vi.mining;
 const key = (w: MiningWord) => `${w.lemma}|${w.reading}`;
@@ -26,6 +28,8 @@ export function MiningPage() {
   const [onlyNew, setOnlyNew] = useState(true);
   const [picked, setPicked] = useState<Set<string>>(new Set());
   const [result, setResult] = useState<string | null>(null);
+  const [explaining, setExplaining] = useState<string | null>(null);
+  const ai = useAiStatusQuery();
 
   const parse = useMutation({
     mutationFn: miningApi.parse,
@@ -178,6 +182,17 @@ export function MiningPage() {
                     {t.count(w.count)}
                   </span>
                 </label>
+                {ai.data?.enabled && w.sentence && (
+                  <div className="pb-2 pl-7">
+                    {explaining === key(w) ? (
+                      <ExplainSentence sentence={w.sentence} onClose={() => setExplaining(null)} />
+                    ) : (
+                      <Button variant="ghost" size="sm" onClick={() => setExplaining(key(w))}>
+                        {t.explain.button}
+                      </Button>
+                    )}
+                  </div>
+                )}
               </li>
             ))}
           </ul>

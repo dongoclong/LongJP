@@ -1,5 +1,6 @@
 export * from './answer-checker';
 export * from './constants';
+export * from './schemas/ai';
 export * from './schemas/auth';
 export * from './schemas/health';
 export * from './schemas/learning';

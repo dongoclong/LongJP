@@ -8,8 +8,8 @@
 
 - **Milestone:** **M6 – Mining + AI, phần 1/2** (Long bảo "làm tiếp đi" 2026-12-05, sau khi merge M5c – PR #8)
 - **Branch:** `m6-1-mining-ai-core`
-- **Bước đang làm:** H5 – `AiProvider` (Anthropic) + `SafeText`/`redact()` + giới hạn/timeout + "Giải thích câu này". File: `apps/api/src/providers/ai/` (mới), `config.ts`, `routes/ai.ts` (mới), `packages/shared/src/schemas/ai.ts` (mới), web Mining.
-- **Bước tiếp theo:** H6 – xem trên trình duyệt, README/roadmap, PR.
+- **Bước đang làm:** H6 – xem Mining trên trình duyệt (content.db thật), e2e Mining, README/roadmap, PR. File: `apps/web/e2e/mining.spec.ts` (mới), `README.md`, `docs/roadmap.md`.
+- **Bước tiếp theo:** chờ Long review PR M6 phần 1.
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -21,7 +21,7 @@ Phần 1:
 - [x] H2 Item cá nhân từ Mining (S8.3): `user_items` origin `mining` → học/ôn như từ vựng thường (lesson đầu hàng đợi, thẻ, câu hỏi, item detail); từ đã có trong content.db → chỉ đưa lên đầu hàng đợi
 - [x] H3 `/api/mining/parse` (tách từ, biết/chưa biết, cấp JLPT) + `/api/mining/add`; `mining_entries` (chỉ trong user.db)
 - [x] H4 Màn Mining (dán văn bản → danh sách từ → chọn từ chưa biết → thêm)
-- [ ] H5 `AiProvider` (Anthropic) + `SafeText` + `redact()` (che email/điện thoại/URL/số dài/`settings.redactTerms`) + xem trước + xác nhận; giới hạn lượt/ngày (`ai_usage`), timeout, thử lại 1 lần, JSON kiểm bằng zod, log chỉ số lượt/token; test `providers/ai` không import `mining`; nút "Giải thích câu này" trong Mining
+- [x] H5 `AiProvider` (Anthropic) + `SafeText` + `redact()` (che email/điện thoại/URL/số dài/`settings.redactTerms`) + xem trước + xác nhận; giới hạn lượt/ngày (`ai_usage`), timeout, thử lại 1 lần, JSON kiểm bằng zod, log chỉ số lượt/token; test `providers/ai` không import `mining`; nút "Giải thích câu này" trong Mining
 - [ ] H6 README/roadmap, e2e Mining, PR
 
 ## Trạng thái code
@@ -43,6 +43,7 @@ Phần 1:
 
 ## Ghi chú bàn giao (chưa có trong docs)
 
+- AI (H5): `providers/ai/` (`safe-text.ts` = `SafeText` + `redact()` + bản xem trước dùng 1 lần, `anthropic.ts` = `messages.parse` + `zodOutputFormat`, `usage.ts` = `ai_usage`), route `/api/ai` (status, redact, explain, redact-terms); `createApp(config, { services, ai })` – test truyền provider giả. **Bẫy dependency:** `@anthropic-ai/sdk` kéo `@opentelemetry/api` (peer tùy chọn của drizzle-orm, vitest) → nếu chỉ vài package có nó thì pnpm tạo 2 bản drizzle/vitest, typecheck vỡ. Đã đặt `@opentelemetry/api` ở devDependencies **root** – đừng gỡ.
 - Mining API (H3): code Mining ở thư mục riêng `apps/api/src/mining/` (service + routes) để test chặn import nhắm đúng; `mining_entries` giữ câu/văn bản, `user_items` không mang câu.
 - Mining (H1–H2): `providers/tokenizer` (kuromoji, `getTokenizer()` dùng chung), `services/personal.ts` (từ Mining → `user_items` + `ContentIndex.putItem`/`personalVocab`; nạp lại ở `onServerStart` **trước** `syncSuspendedCards`). `lessonQueue` không hoãn item mở thủ công (specs S16).
 - Lịch thông báo (G5): `bot/scheduler.ts` (`tick()` thuần, `startScheduler` mỗi phút, gọi trong `startBot`), cài đặt `settings.telegram` + `settings.botSessionSize`, route `GET/PUT /api/settings/telegram` (`enabled` lấy từ .env), form trong Cài đặt. `finishTest` ghi `notifications` kind `test_result`.
