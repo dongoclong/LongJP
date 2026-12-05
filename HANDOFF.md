@@ -8,15 +8,15 @@
 
 - **Milestone:** **M5b – Streak dễ thương** (Long bảo "bắt đầu làm đi" 2026-12-05, sau khi merge M5 – PR #6)
 - **Branch:** `m5b-streak`
-- **Bước đang làm:** F0 – docs (HANDOFF, roadmap, specs S3.7). File: `HANDOFF.md`, `docs/roadmap.md`, `docs/specs.md`.
-- **Bước tiếp theo:** F1 – service streak + golden test.
+- **Bước đang làm:** F2 – kỳ nghỉ dài trong Settings (API đã có ở F1). File: `apps/web/src/features/settings/`, `components/streak/api.ts` (mới), `i18n/vi.ts`.
+- **Bước tiếp theo:** F3 – sticker + component + Dashboard + trang Streak.
 
 ## Kế hoạch của bước/task hiện tại
 
 M5b theo `docs/roadmap.md`, business 10.1, specs S3, `design/stickers/README.md`. Không làm: thông báo Telegram (M5c). Mặc định agent chọn (ghi specs S3.7, Long đổi được): phiên đầu tiên hoàn thành trong ngày → đóng dấu hanko ngắn; chạm mốc → màn chúc mừng; lời chúc tiếng Nhật của Ryū-chan để Đề xuất (cần nội dung đã duyệt).
 
-- [ ] F0 Docs: HANDOFF, roadmap (M5 merge), specs S3.7 (API, màn chúc mừng, giai đoạn Ryū-chan, vé, kỳ nghỉ)
-- [ ] F1 `services/streak.ts`: `settleStreak()` + `recordCompletion()` + cấp bậc/giai đoạn/danh hiệu; golden `docs/test-cases/streak.yaml`; `GET /api/streak`, `POST /api/streak/complete`; settle lúc khởi động + mỗi lần sang ngày học
+- [x] F0 Docs: HANDOFF, roadmap (M5 merge), specs S3.7 (API, màn chúc mừng, giai đoạn Ryū-chan, vé, kỳ nghỉ)
+- [x] F1 `services/streak.ts`: `settleStreak()` + `recordCompletion()` + cấp bậc/giai đoạn/danh hiệu; golden `docs/test-cases/streak.yaml`; `GET /api/streak`, `POST /api/streak/complete`; settle lúc khởi động + mỗi lần sang ngày học
 - [ ] F2 Kỳ nghỉ dài: API + ô trong Settings
 - [ ] F3 Sticker → `apps/web/public/stickers/`; `RyuChan`, `HankoStamp`, `LeaveTicket`, `RankBadge`, `SecretTitle`; góc Dashboard; trang Streak (thẻ tem tháng)
 - [ ] F4 Cuối phiên Review/Lesson: ghi nhận hoàn thành + màn chúc mừng (≤ 2 s, phím bất kỳ bỏ qua)
@@ -39,6 +39,7 @@ M5b theo `docs/roadmap.md`, business 10.1, specs S3, `design/stickers/README.md`
 
 ## Ghi chú bàn giao (chưa có trong docs)
 
+- Streak (F1): `services/streak.ts` (trạng thái ở `settings.streakState`, kỳ nghỉ `settings.vacation`, thông báo `settings.streakNotice`), route `/api/streak` (GET, POST `/complete`, PUT/DELETE `/vacation`), golden đọc thẳng `docs/test-cases/streak.yaml` (`apps/api/src/streak.test.ts`). `startStreakTimer` trong `index.ts` settle mỗi khi sang ngày học. Đoạn nghỉ có ngày kỳ nghỉ chen giữa = hai đoạn riêng ("liên tiếp" hiểu theo nghĩa đen).
 - E2E chạy lần đầu trên máy Mac cần `pnpm --filter @nihongo/web exec playwright install chromium` (Playwright cần chromium_headless_shell bản mới; tải ~100 MB, mạng chậm). Server e2e đặt `settings.kanjiTest.minKanji = 1`.
 - Web test (E5): API dùng chung ở `components/tests/` (Dashboard + cuối phiên + trang test); trang `/tests/:id` ngoài khung app; phím 1–4, ←/→/Enter, M đánh dấu, N nộp, Esc thoát (bài vẫn mở). Đã xem trên trình duyệt với content.db thật (bản sao tạm): Dashboard, test, kết quả, Stats – không lỗi console.
 - Test (E4): `services/test-distractors.ts` (luật nhiễu, hàm thuần), `test-questions.ts` (dựng câu, `kanji_ref`), `tests.ts` (vòng đời). Trên content.db N5 thật: 漢字読み sinh được 489/500 từ có kanji, 表記 395/500, kanji lẻ 74/79 (thêm nhiễu = cách đọc của kanji giống hình). Fixture test chỉ có 2 kanji → test đặt `settings.kanjiTest = { minKanji: 2 }`. `ServiceContext.random` (test dùng `seededRandom`).

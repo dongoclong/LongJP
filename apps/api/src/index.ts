@@ -8,6 +8,7 @@ import { createApp } from './app';
 import { ConfigError, loadConfig } from './config';
 import { openServiceContext, type ServiceContext } from './context';
 import { onServerStart } from './services/startup';
+import { startStreakTimer } from './services/streak';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const envFile = path.join(repoRoot, '.env');
@@ -33,6 +34,8 @@ if (existsSync(contentDbPath({ DATA_DIR: config.DATA_DIR }))) {
     `Content ready: ${services.index.items.size} items; unlocked ${start.unlocked.length}, ` +
       `learned ${start.learned.length}, suspended ${start.suspended.length} card(s)`,
   );
+  // settle the streak now and whenever a new study day starts (specs.md S3.4)
+  startStreakTimer(services);
 } else {
   console.warn(
     'data/content.db not found – run "pnpm content:build" to enable lessons and reviews.',
