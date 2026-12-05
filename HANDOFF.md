@@ -8,16 +8,16 @@
 
 - **Milestone:** **M5c – Telegram bot cấp 1–2** (Long bảo "làm tiếp đi" 2026-12-05, sau khi merge M5b – PR #7)
 - **Branch:** `m5c-telegram`
-- **Bước đang làm:** G0 – docs (HANDOFF, roadmap, specs S15.1). File: `HANDOFF.md`, `docs/roadmap.md`, `docs/specs.md`.
-- **Bước tiếp theo:** G1 – grammY + khung bot.
+- **Bước đang làm:** G3 – `/review` trong Telegram. File: `apps/api/src/bot/review.ts` (mới), `bot/index.ts`, `services/reviews.ts` (tham số R17), `packages/db/src/user-schema.ts` + migration `0002` (cột `data` cho `bot_sessions`), `settings` (botSessionSize).
+- **Bước tiếp theo:** G4 – `/quiz`.
 
 ## Kế hoạch của bước/task hiện tại
 
 M5c theo `docs/roadmap.md`, business 8.1c, specs S15, architecture R15–R17, ADR 009. Không làm: trò chuyện AI (M6), tin nhắn thoại. Mặc định agent chọn (ghi specs S15.1): `/quiz` = quiz cuối buổi của ngày (nút 1–4); tin sáng 07:30, nhắc streak 21:00; R17 bằng ảnh chụp `last_review`. Chạy thật cần Long tạo bot (@BotFather) và đặt `TELEGRAM_*` trong `.env` – test không cần mạng (API Telegram giả).
 
-- [ ] G0 Docs: HANDOFF, roadmap (M5b merge), specs S15.1
-- [ ] G1 grammY; `apps/api/src/bot/` khởi động cùng server khi `TELEGRAM_ENABLED=true` (long polling); middleware chặn chat lạ (R16); `NotificationChannel`; test: chat lạ không nhận gì, `bot/` không import `mining`
-- [ ] G2 Lệnh `/start` `/help` `/today` `/tip` `/streak` `/stop`
+- [x] G0 Docs: HANDOFF, roadmap (M5b merge), specs S15.1
+- [x] G1 grammY; `apps/api/src/bot/` khởi động cùng server khi `TELEGRAM_ENABLED=true` (long polling); middleware chặn chat lạ (R16); `NotificationChannel`; test: chat lạ không nhận gì, `bot/` không import `mining`
+- [x] G2 Lệnh (`/stop` làm ở G3) `/start` `/help` `/today` `/tip` `/streak` `/stop`
 - [ ] G3 `/review`: ≤ 20 thẻ (S12, chỉnh 5–50), `bot_sessions`, chấm qua `answerCard`, nghĩa chưa duyệt → nút chọn, R17, hết phiên → tính streak (S3.1)
 - [ ] G4 `/quiz`: quiz cuối buổi bằng nút 1–4
 - [ ] G5 Lịch thông báo S15 (≤ 3 tin/ngày, giữ chỗ streak_warning, ghi `notifications` trước khi gửi, không gửi bù) + Cài đặt (giờ sáng, bật/tắt từng loại)
@@ -41,6 +41,7 @@ M5c theo `docs/roadmap.md`, business 8.1c, specs S15, architecture R15–R17, AD
 
 ## Ghi chú bàn giao (chưa có trong docs)
 
+- Bot (G1–G2): `apps/api/src/bot/` (`index.ts` createBot/startBot, `guard.ts` R16, `commands.ts`, `texts.ts` mọi câu tiếng Việt). Test không cần mạng: `test-support/telegram.ts` (`fakeBot`: API giả ghi lại lời gọi, `say()`/`press()` đẩy update). `index.ts` server chỉ chạy bot khi `TELEGRAM_ENABLED=true` (config đã bắt buộc token + chat id).
 - Cuối phiên (F4): `StudySession` gọi `recordSessionEnd` một lần (hết thẻ hoặc Esc, khi đã trả lời ≥ 1 câu, sau khi các câu trả lời tới server); `CelebrationHost` ở màn kết thúc phiên và trong `AppLayout` (thoát bằng Esc → hiện trên Dashboard). Phím bỏ qua bị nuốt cả keydown lẫn keyup. Sửa kèm bug M5: màn kết quả test báo "Đúng hết" khi thẻ câu sai đã đến hạn sẵn.
 - Streak web (F2–F3): `components/streak/` (api, `Stickers.tsx` = RyuChan/HankoStamp/LeaveTicket/RankBadge/SecretTitle, góc Dashboard, dòng thông báo), trang `/streak` (thẻ tem tháng), kỳ nghỉ trong Cài đặt. Sticker chép sang `apps/web/public/stickers/` (bỏ `_sheet-original.png`). **Lệch tài liệu:** design.md §6 tả `HankoStamp` vẽ bằng code, README sticker nói dùng ảnh `hanko-ryu` → đang dùng ảnh (xoay -12°) – cần Long xác nhận.
 - Streak (F1): `services/streak.ts` (trạng thái ở `settings.streakState`, kỳ nghỉ `settings.vacation`, thông báo `settings.streakNotice`), route `/api/streak` (GET, POST `/complete`, PUT/DELETE `/vacation`), golden đọc thẳng `docs/test-cases/streak.yaml` (`apps/api/src/streak.test.ts`). `startStreakTimer` trong `index.ts` settle mỗi khi sang ngày học. Đoạn nghỉ có ngày kỳ nghỉ chen giữa = hai đoạn riêng ("liên tiếp" hiểu theo nghĩa đen).

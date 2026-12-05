@@ -1,0 +1,50 @@
+/**
+ * Telegram bot (business.md §8.1c, ADR 009): runs inside the API process with long polling, only
+ * when TELEGRAM_ENABLED=true. It is one more interface like the web app: it calls the same
+ * services and never grades on its own. R16: the allow-list middleware comes first.
+ * Must not import the Mining module (S11) – a test checks the imports of this folder.
+ */
+import { Bot, type BotConfig, type Context } from 'grammy';
+import type { Config } from '../config';
+import type { ServiceContext } from '../context';
+import { registerInfoCommands } from './commands';
+import { allowOnly } from './guard';
+
+export interface BotOptions {
+  /** Tests: skip getMe and capture the Telegram API calls. */
+  botInfo?: BotConfig<Context>['botInfo'];
+}
+
+export function createBot(
+  ctx: ServiceContext,
+  config: Pick<Config, 'TELEGRAM_BOT_TOKEN' | 'TELEGRAM_ALLOWED_CHAT_ID'>,
+  options: BotOptions = {},
+): Bot {
+  const bot = new Bot(config.TELEGRAM_BOT_TOKEN ?? '', { botInfo: options.botInfo });
+  bot.use(allowOnly(config.TELEGRAM_ALLOWED_CHAT_ID ?? ''));
+  registerInfoCommands(bot, ctx);
+  bot.catch((err) => console.error('telegram bot error:', err.message));
+  return bot;
+}
+
+/** Starts long polling; network errors are logged and retried by grammY, never crash the server. */
+export function startBot(ctx: ServiceContext, config: Config): Bot {
+  const bot = createBot(ctx, config);
+  void bot.api
+    .setMyCommands([
+      { command: 'review', description: 'Ôn thẻ đến hạn' },
+      { command: 'quiz', description: 'Quiz cuối buổi' },
+      { command: 'today', description: 'Hôm nay cần làm gì' },
+      { command: 'tip', description: 'Mẹo hôm nay' },
+      { command: 'streak', description: 'Chuỗi ngày học' },
+      { command: 'stop', description: 'Dừng phiên' },
+    ])
+    .catch((err: Error) => console.error('telegram setMyCommands failed:', err.message));
+  bot
+    .start({
+      drop_pending_updates: false,
+      onStart: (me) => console.log(`Telegram bot @${me.username} polling`),
+    })
+    .catch((err: Error) => console.error('telegram polling stopped:', err.message));
+  return bot;
+}
