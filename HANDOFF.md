@@ -45,6 +45,7 @@ Phần 1:
 
 ## Ghi chú bàn giao (chưa có trong docs)
 
+- Test `scripts/build/build.test.ts` nhóm "real sources" (chỉ chạy khi có `.cache/sources`) từng vượt timeout 5 s khi mọi package chạy test song song (cùng lúc test kuromoji nạp từ điển) → đặt timeout 60 s.
 - AI (H5): `providers/ai/` (`safe-text.ts` = `SafeText` + `redact()` + bản xem trước dùng 1 lần, `anthropic.ts` = `messages.parse` + `zodOutputFormat`, `usage.ts` = `ai_usage`), route `/api/ai` (status, redact, explain, redact-terms); `createApp(config, { services, ai })` – test truyền provider giả. **Bẫy dependency:** `@anthropic-ai/sdk` kéo `@opentelemetry/api` (peer tùy chọn của drizzle-orm, vitest) → nếu chỉ vài package có nó thì pnpm tạo 2 bản drizzle/vitest, typecheck vỡ. Đã đặt `@opentelemetry/api` ở devDependencies **root** – đừng gỡ.
 - Mining API (H3): code Mining ở thư mục riêng `apps/api/src/mining/` (service + routes) để test chặn import nhắm đúng; `mining_entries` giữ câu/văn bản, `user_items` không mang câu.
 - Mining (H1–H2): `providers/tokenizer` (kuromoji, `getTokenizer()` dùng chung), `services/personal.ts` (từ Mining → `user_items` + `ContentIndex.putItem`/`personalVocab`; nạp lại ở `onServerStart` **trước** `syncSuspendedCards`). `lessonQueue` không hoãn item mở thủ công (specs S16).

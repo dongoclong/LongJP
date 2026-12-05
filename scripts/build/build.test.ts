@@ -185,7 +185,8 @@ describe('ID snapshot (specs.md S6)', () => {
 // Needs the real sources (pnpm content:download); skipped in CI where .cache is absent.
 const haveSources = existsSync(path.join(sourcesDir, 'jmdict-eng.json.zip'));
 
-describe.skipIf(!haveSources)('assembleContent with real sources', () => {
+// two full builds from JMdict: well over the 5 s default when every package runs its tests at once
+describe.skipIf(!haveSources)('assembleContent with real sources', { timeout: 60_000 }, () => {
   const jmdict = haveSources ? loadJmdict() : null;
   const load = (): LoadedSources => {
     if (!jmdict) throw new Error('no sources');
