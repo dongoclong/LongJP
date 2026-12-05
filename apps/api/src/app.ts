@@ -9,6 +9,7 @@ import { itemRoutes } from './routes/items';
 import { lessonRoutes } from './routes/lessons';
 import { reviewRoutes } from './routes/reviews';
 import { settingsRoutes } from './routes/settings';
+import { testRoutes } from './routes/tests';
 
 export interface AppOptions {
   pinAuth?: PinAuthOptions;
@@ -23,6 +24,7 @@ const LEARNING_PATHS = [
   '/items',
   '/rules',
   '/stats',
+  '/tests',
   '/settings',
 ];
 
@@ -34,6 +36,7 @@ function learningRoutes(ctx: ServiceContext) {
     .route('/items', itemRoutes(ctx))
     .route('/rules', itemRoutes(ctx, 'rule'))
     .route('/stats', statsRoutes(ctx))
+    .route('/tests', testRoutes(ctx))
     .route('/settings', settingsRoutes(ctx));
 }
 

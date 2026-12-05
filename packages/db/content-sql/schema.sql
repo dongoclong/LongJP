@@ -106,6 +106,15 @@ CREATE TABLE `kanji` (
 
 CREATE UNIQUE INDEX `kanji_char_unique` ON `kanji` (`char`);
 
+CREATE TABLE `kanji_ref` (
+	`char` text PRIMARY KEY NOT NULL,
+	`on_readings` text NOT NULL,
+	`kun_readings` text NOT NULL,
+	`components` text NOT NULL,
+	`stroke_count` integer,
+	`frequency` integer
+);
+
 CREATE TABLE `passages` (
 	`item_id` text PRIMARY KEY NOT NULL,
 	`kind` text NOT NULL,
@@ -156,6 +165,18 @@ CREATE TABLE `rules` (
 	`question` text,
 	`file_order` integer NOT NULL
 );
+
+CREATE TABLE `sentence_words` (
+	`sentence_id` text NOT NULL,
+	`item_id` text NOT NULL,
+	`start` integer NOT NULL,
+	`length` integer NOT NULL,
+	`checked` integer NOT NULL,
+	`rank` integer NOT NULL,
+	PRIMARY KEY(`item_id`, `sentence_id`)
+);
+
+CREATE INDEX `sentence_words_sentence` ON `sentence_words` (`sentence_id`);
 
 CREATE TABLE `sentences` (
 	`item_id` text PRIMARY KEY NOT NULL,

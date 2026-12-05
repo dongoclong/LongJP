@@ -159,7 +159,9 @@ Không bao giờ dùng ID tự tăng của SQLite cho nội dung. Đổi slug = 
 - `passages` – `item_id`, `kind` (`reading` | `dialogue`), `ja`, `vi`, `speakers` (JSON, cho hội thoại nhiều giọng), `lines` (JSON `{speaker, ja}` từng câu của hội thoại), `questions` (JSON), `char_count`, `audio_key`
 - `templates` – `item_id`, `doc_type`, `structure` (JSON: các phần bắt buộc), `phrase_ids` (JSON), `example_ja`, `checklist` (JSON: tiêu chí AI chấm)
 - `syllabus` – `jlpt_level`, `item_id`, `order` – checklist bắt buộc từng cấp, dùng tính độ phủ
-- `sentences` – `item_id`, `ja`, `reading`, `vi`, `en`, `audio_key`
+- `sentences` – `item_id`, `ja`, `reading`, `vi`, `en`, `audio_key`. Câu Tatoeba (`s:tatoeba:<id>`) không phải item học, không có dòng trong `items` (specs S10.2)
+- `kanji_ref` – `char`, `on_readings`, `kun_readings`, `components` (KRADFILE), `stroke_count`, `frequency`: ~2500 kanji thông dụng + mọi kanji học được, nguồn nhiễu 表記 (specs S10.2)
+- `sentence_words` – `sentence_id`, `item_id` (từ vựng), `start`, `length` (vị trí từ đích trong câu để gạch chân), `checked` (dấu `~` của chỉ mục Tatoeba), `rank` (thứ tự ưu tiên trong các câu của từ)
 - `phrases` – `item_id`, `ja`, `vi`, `situation`, `alt_registers` (JSON: các bản ở văn phong khác)
 - `rules` – `item_id`, `rule_type`, `title`, `explanation_vi`, `examples` (JSON), `exceptions` (JSON)
 - `culture_stories` – `item_id`, `topic`, `title`, `story_vi`, `dialogue` (JSON: câu thoại ja + vi), `lesson_vi`, `dos` (JSON), `donts` (JSON), `phrase_ids` (JSON), `quiz` (JSON: tình huống, lựa chọn, đáp án, giải thích)
@@ -217,7 +219,7 @@ Không bao giờ dùng ID tự tăng của SQLite cho nội dung. Đổi slug = 
                                   data/content.db
 ```
 
-- `pnpm content:download` – tải nguồn về `.cache/sources` (gitignore). Ghi version nguồn vào `content/sources.lock.json`.
+- `pnpm content:download` – tải nguồn về `.cache/sources` (gitignore). Ghi version nguồn vào `content/sources.lock.json`. Nguồn Tatoeba (`jpn_indices`, `jpn_sentences`) là **rolling** (xuất bản lại hằng tuần, URL không đổi): có file trong cache thì dùng file đó; `--refresh-rolling` (hoặc `--update`) tải lại; sha256 + ngày tải ghi vào lock chỉ để biết đang build từ bản nào (ADR 010).
 - `pnpm content:validate` – kiểm tra toàn bộ YAML; lỗi thì CI đỏ.
 - `pnpm content:build` – sinh `data/content.db` từ đầu. Bỏ qua mọi thư mục bắt đầu bằng `_` (ví dụ `content/_examples/`). Cổng `reviewed` theo specs S8.2: nội dung tự soạn chưa duyệt không vào hàng học; item import vẫn học được, override chưa duyệt bị bỏ qua.
 - Build lưu cấp JLPT cho mọi từ có trong danh sách N5–N1 (không chỉ N5–N3), để từ thêm từ Mining (specs S8.3) hiển thị đúng cấp.
@@ -276,6 +278,8 @@ Chi tiết đã làm ở M3 (schema request/response: `packages/shared/src/schem
 - `POST /api/reviews/:cardId/answer` (`cardId` phải `encodeURIComponent`): body `{ answer, mode, firstAttempt?, easy?, durationMs? }`. Server không giữ trạng thái giữa hai lần nhập: lần nhập lại sau `near` gửi kèm `firstAttempt`, server chấm lại để xác nhận. Một lần chấm xong = **một** dòng `review_logs` (near rồi nhập lại → `result: near` + `error_type`, rating Hard/Again).
 - `POST /api/reviews/:logId/override`: chỉ log mới nhất của card, kết quả chưa đúng; card xếp lịch lại từ `card_before` bằng Good, log được đánh `overridden = true` (cột duy nhất của `review_logs` được sửa).
 - `GET /api/stats/coverage`: độ phủ theo checklist `syllabus` (S9).
+- `GET /api/stats?days=7` (M5): tỉ lệ đúng theo rule (kèm rule suy ra từ `error_type`), loại lỗi gần đúng, dạng câu, cấp JLPT, lỗi lặp lại (item sai ≥ 2 lần). `GET /api/dashboard` thêm `tipOfDay`, `weakRules` (S14; mẹo hôm nay lưu ở `settings.tipOfDay`, lịch sử ở `settings.tipHistory`).
+- Bài test (M5, specs S10.2; schema `packages/shared/src/schemas/tests.ts`): `GET /api/tests/due` (test kanji đến hạn? quiz cuối buổi có không? bài đang dở), `POST /api/tests {kind}` (tạo đề hoặc trả bài đang dở; 409 `TEST_NOT_ENOUGH_ITEMS` / `TEST_ALREADY_DONE`), `GET /api/tests/:id` (đề – **không** kèm đáp án – hoặc kết quả nếu đã nộp), `POST /api/tests/:id/answers {position, choice?, flagged?, durationMs?}` (204; quá hạn chót + 10 s → tự nộp, 409 `TEST_TIME_UP`), `POST /api/tests/:id/finish`, `POST /api/tests/postpone {kind: 'kanji'}` ("Để mai" – `settings.kanjiTestPostponedTo`). Đề lưu trong `test_answers.question` (migration `0001`); tham số test kanji đổi được qua `settings.kanjiTest` (chưa có UI).
 
 Bổ sung ở M4 (cho giao diện):
 - `POST /api/lessons/complete` trả thêm `questions` – quiz xác nhận, mỗi thẻ mới một câu, thẻ anh em không liền nhau; FE trả lời bằng `mode: 'lesson'` (cập nhật FSRS như review).
@@ -402,3 +406,4 @@ Không có bước deploy: app chạy trên máy của Long.
 | 007 | AI tùy chọn, sau interface | Kiểm soát chi phí, app vẫn chạy khi không có key | Bài tự do không chấm được khi tắt AI |
 | 008 | Nội dung tự soạn là YAML trong repo | Có version, review được, CI validate được | Phải chạy build để thấy thay đổi |
 | 009 | Telegram bot chạy trong cùng tiến trình API, long polling | Dùng chung service SRS/chấm bài, không cần URL công khai, không tốn tiền | Máy tắt thì bot tắt (R15) |
+| 010 | Câu ví dụ từ Tatoeba qua `jpn_indices` (liên kết câu ↔ từ JMdict có sẵn), nguồn rolling; giải nén bz2 bằng `seek-bzip` (MIT, JS thuần), tar đọc bằng code tự viết | Không cần tách từ (kuromoji) lúc build; Node không có bz2 sẵn, lệnh `bunzip2` không có trên Windows | Không ghim được phiên bản Tatoeba → tập câu có thể đổi giữa các lần build (câu không phải item học nên không ảnh hưởng lịch ôn) |

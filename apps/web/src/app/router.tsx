@@ -1,6 +1,6 @@
 /**
  * Routes. Pages are split per route (design.md §7.2): Review loads only what it needs.
- * Review and Lesson sit outside the app shell – one question on screen, no navigation (§5.1).
+ * Review, Lesson and Test sit outside the app shell – one question on screen, no navigation (§5.1).
  */
 import { lazy, type ReactNode, Suspense } from 'react';
 import { createBrowserRouter } from 'react-router';
@@ -17,11 +17,17 @@ const ReviewPage = lazy(() =>
 const LessonPage = lazy(() =>
   import('@/features/lesson/pages/LessonPage').then((m) => ({ default: m.LessonPage })),
 );
+const TestPage = lazy(() =>
+  import('@/features/tests/pages/TestPage').then((m) => ({ default: m.TestPage })),
+);
 const ItemPage = lazy(() =>
   import('@/features/items/pages/ItemPage').then((m) => ({ default: m.ItemPage })),
 );
 const RulePage = lazy(() =>
   import('@/features/rules/pages/RulePage').then((m) => ({ default: m.RulePage })),
+);
+const StatsPage = lazy(() =>
+  import('@/features/stats/pages/StatsPage').then((m) => ({ default: m.StatsPage })),
 );
 const SettingsPage = lazy(() =>
   import('@/features/settings/pages/SettingsPage').then((m) => ({ default: m.SettingsPage })),
@@ -34,12 +40,14 @@ export function createAppRouter() {
   return createBrowserRouter([
     { path: ROUTES.review, element: page(<ReviewPage />) },
     { path: ROUTES.lesson, element: page(<LessonPage />) },
+    { path: '/tests/:id', element: page(<TestPage />) },
     {
       element: <AppLayout />,
       children: [
         { index: true, element: page(<DashboardPage />) },
         { path: '/items/:id', element: page(<ItemPage />) },
         { path: '/rules/:id', element: page(<RulePage />) },
+        { path: ROUTES.stats, element: page(<StatsPage />) },
         { path: ROUTES.settings, element: page(<SettingsPage />) },
         { path: '*', element: <NotFoundPage /> },
       ],

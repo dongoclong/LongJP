@@ -21,6 +21,10 @@ export function setSetting(ctx: ServiceContext, key: string, value: unknown): vo
     .run();
 }
 
+export function deleteSetting(ctx: ServiceContext, key: string): void {
+  ctx.user.delete(userSchema.settings).where(eq(userSchema.settings.key, key)).run();
+}
+
 const clamp = (value: number, { min, max }: { min: number; max: number }) =>
   Math.min(max, Math.max(min, value));
 

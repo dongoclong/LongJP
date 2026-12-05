@@ -25,6 +25,8 @@ export interface ServiceContext {
   index: ContentIndex;
   now: () => Date;
   studyDay: (at: Date) => StudyDay;
+  /** 0 ≤ x < 1 – shuffling test papers; tests replace it with a seeded generator. */
+  random: () => number;
 }
 
 export function createServiceContext(
@@ -39,6 +41,7 @@ export function createServiceContext(
     userSqlite: dbs.user.sqlite,
     index: new ContentIndex(dbs.content.db),
     now,
+    random: Math.random,
     studyDay: (at) =>
       getStudyDay(at, { timeZone: config.TZ_STUDY, dayStartHour: config.DAY_START_HOUR }),
   };

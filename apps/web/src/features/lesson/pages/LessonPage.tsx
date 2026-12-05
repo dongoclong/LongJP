@@ -11,6 +11,7 @@ import { useFuriganaStore } from '@/components/common/furigana-store';
 import { Kbd, Shortcut } from '@/components/common/Kbd';
 import { ItemBody, ItemHeading } from '@/components/item/ItemView';
 import { StudySession } from '@/components/session/StudySession';
+import { SessionQuizOffer } from '@/components/tests/SessionQuizOffer';
 import { Button } from '@/components/ui/button';
 import { vi } from '@/i18n/vi';
 import { useHotkeys } from '@/lib/hotkeys';
@@ -75,7 +76,16 @@ export function LessonPage() {
     { enabled: quiz === null && !item && !next.isPending },
   );
 
-  if (quiz) return <StudySession mode="lesson" questions={quiz} onExit={leave} />;
+  if (quiz) {
+    return (
+      <StudySession
+        mode="lesson"
+        questions={quiz}
+        onExit={leave}
+        afterSession={<SessionQuizOffer />}
+      />
+    );
+  }
   if (next.isPending) return <div className="min-h-dvh" />;
 
   if (!item) {

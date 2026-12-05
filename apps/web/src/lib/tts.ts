@@ -2,7 +2,10 @@
  * Text to speech (frontend-dev skill "TTS", architecture §7): Web Speech API with a ja-JP voice.
  * No ja-JP voice → isAvailable() is false and the UI explains it in Settings; nothing breaks.
  */
+import { useTtsRate } from './tts-rate';
+
 export interface TtsProvider {
+  /** rate defaults to the speed chosen in Settings (0.75 / 1 / 1.25). */
   speak(text: string, options?: { rate?: number }): void;
   stop(): void;
   isAvailable(): boolean;
@@ -15,7 +18,7 @@ function japaneseVoice(): SpeechSynthesisVoice | undefined {
 }
 
 export const webSpeechTts: TtsProvider = {
-  speak(text, { rate = 1 } = {}) {
+  speak(text, { rate = useTtsRate.getState().rate } = {}) {
     const voice = japaneseVoice();
     if (!voice || !text) return;
     speechSynthesis.cancel();

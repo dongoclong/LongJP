@@ -24,6 +24,9 @@ export interface ContentFixture {
   syllabusLevels?: Row[];
   dictForms?: Row[];
   dictEntries?: Row[];
+  sentences?: Row[];
+  sentenceWords?: Row[];
+  kanjiRef?: Row[];
 }
 
 const TABLES: Record<keyof ContentFixture, string> = {
@@ -39,6 +42,9 @@ const TABLES: Record<keyof ContentFixture, string> = {
   syllabusLevels: 'syllabus_levels',
   dictForms: 'dict_forms',
   dictEntries: 'dict_entries',
+  sentences: 'sentences',
+  sentenceWords: 'sentence_words',
+  kanjiRef: 'kanji_ref',
 };
 
 const snake = (s: string) => s.replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`);

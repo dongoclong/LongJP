@@ -1,6 +1,7 @@
 /** Writes a BuildState into an empty content.db created from content-sql/schema.sql. */
 import type Database from 'better-sqlite3';
 import type { BuildState } from './model';
+import type { SentenceBuild } from './sentences';
 
 const toSql = (v: unknown) =>
   v === null || v === undefined
@@ -56,5 +57,28 @@ export function writeState(sqlite: Database.Database, state: BuildState): void {
     insertRows(sqlite, 'grammar_questions', state.grammarQuestions);
     insertRows(sqlite, 'syllabus', state.syllabus);
     insertRows(sqlite, 'syllabus_levels', state.syllabusLevels);
+  })();
+}
+
+/** Common kanji for 表記 wrong options (content-schema kanjiRef). */
+export function writeKanjiRef(
+  sqlite: Database.Database,
+  rows: {
+    char: string;
+    onReadings: string[];
+    kunReadings: string[];
+    components: string[];
+    strokeCount: number | null;
+    frequency: number | null;
+  }[],
+): void {
+  sqlite.transaction(() => insertRows(sqlite, 'kanji_ref', rows))();
+}
+
+/** Tatoeba sentences + where they show each vocab item (specs.md S10.2). */
+export function writeSentences(sqlite: Database.Database, build: SentenceBuild): void {
+  sqlite.transaction(() => {
+    insertRows(sqlite, 'sentences', build.sentences);
+    insertRows(sqlite, 'sentence_words', build.words as unknown as Record<string, unknown>[]);
   })();
 }

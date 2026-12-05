@@ -2,9 +2,11 @@
  * Downloads imported data sources into .cache/sources (gitignored) – architecture.md §5.
  *   pnpm content:download            download what is missing, verify sha256 from content/sources.lock.json
  *   pnpm content:download --update   move jmdict-simplified + JLPT lists to their latest versions first
+ *                                    and download rolling sources (Tatoeba) again
+ *   pnpm content:download --refresh-rolling   only download rolling sources (Tatoeba) again
  */
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { sourcesDir } from './lib/paths';
 import { jlptListFiles, readLock, type SourcesLock, writeLock } from './lib/sources-lock';
@@ -65,8 +67,19 @@ async function main() {
 
   mkdirSync(path.join(sourcesDir, 'jlpt-lists'), { recursive: true });
 
+  const refreshRolling =
+    process.argv.includes('--update') || process.argv.includes('--refresh-rolling');
   for (const source of lock.sources) {
     const target = path.join(sourcesDir, source.file);
+    mkdirSync(path.dirname(target), { recursive: true });
+    if (source.rolling && existsSync(target) && !refreshRolling) {
+      if (!source.sha256) {
+        source.sha256 = sha256(readFileSync(target));
+        source.downloadedAt = statSync(target).mtime.toISOString().slice(0, 10);
+      }
+      console.log(`✓ ${source.id} (cached – rolling source, --refresh-rolling downloads it again)`);
+      continue;
+    }
     if (existsSync(target) && source.sha256 && sha256(readFileSync(target)) === source.sha256) {
       console.log(`✓ ${source.id} (cached)`);
       continue;
@@ -74,7 +87,9 @@ async function main() {
     console.log(`↓ ${source.id} ${source.url}`);
     const bytes = await fetchBytes(source.url);
     const hash = sha256(bytes);
-    if (source.sha256 && source.sha256 !== hash) {
+    if (source.rolling) {
+      source.downloadedAt = new Date().toISOString().slice(0, 10);
+    } else if (source.sha256 && source.sha256 !== hash) {
       throw new Error(`sha256 mismatch for ${source.id}: expected ${source.sha256}, got ${hash}`);
     }
     source.sha256 = hash;

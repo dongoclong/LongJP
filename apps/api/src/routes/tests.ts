@@ -1,0 +1,48 @@
+import {
+  answerTestRequestSchema,
+  createTestRequestSchema,
+  postponeTestRequestSchema,
+  type TestResponse,
+  type TestsDueResponse,
+} from '@nihongo/shared';
+import { Hono } from 'hono';
+import type { ServiceContext } from '../context';
+import { AppError } from '../errors';
+import {
+  answerTest,
+  createTest,
+  finishTest,
+  getTest,
+  postponeKanjiTest,
+  testsDue,
+} from '../services/tests';
+import { parseJson } from '../validation';
+
+const testId = (raw: string) => {
+  const id = Number(raw);
+  if (!Number.isInteger(id) || id <= 0) throw new AppError(404, 'TEST_NOT_FOUND', 'Bad test id');
+  return id;
+};
+
+/** Periodic tests (architecture.md §6, specs.md S10.2). */
+export function testRoutes(ctx: ServiceContext) {
+  return new Hono()
+    .get('/due', (c) => c.json(testsDue(ctx) satisfies TestsDueResponse))
+    .post('/postpone', async (c) => {
+      await parseJson(c, postponeTestRequestSchema);
+      return c.json(postponeKanjiTest(ctx) satisfies TestsDueResponse);
+    })
+    .post('/', async (c) => {
+      const { kind } = await parseJson(c, createTestRequestSchema);
+      return c.json(createTest(ctx, kind) satisfies TestResponse, 201);
+    })
+    .get('/:id', (c) => c.json(getTest(ctx, testId(c.req.param('id'))) satisfies TestResponse))
+    .post('/:id/answers', async (c) => {
+      const body = await parseJson(c, answerTestRequestSchema);
+      answerTest(ctx, testId(c.req.param('id')), body);
+      return c.body(null, 204);
+    })
+    .post('/:id/finish', (c) =>
+      c.json(finishTest(ctx, testId(c.req.param('id'))) satisfies TestResponse),
+    );
+}

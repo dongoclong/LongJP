@@ -30,6 +30,8 @@ export interface AnswerInputProps {
   onChange: (value: string) => void;
   onSubmit: (value: string) => void;
   onInvalid?: (reason: 'kanji-in-kana') => void;
+  /** Enter on an empty box (listening cards: play again). Without it, empty Enter does nothing. */
+  onEmptySubmit?: () => void;
   state: AnswerState;
   readOnly?: boolean;
   /** Changes → the box shakes (near). */
@@ -45,6 +47,7 @@ export function AnswerInput({
   onChange,
   onSubmit,
   onInvalid,
+  onEmptySubmit,
   state,
   readOnly = false,
   nudgeKey = 0,
@@ -94,7 +97,10 @@ export function AnswerInput({
 
   function submit() {
     const text = mode === 'kana' ? kanaFinal(value) : value;
-    if (!text.trim()) return;
+    if (!text.trim()) {
+      onEmptySubmit?.();
+      return;
+    }
     if (mode === 'kana' && HAN.test(text)) {
       onInvalid?.('kanji-in-kana');
       return;

@@ -61,3 +61,16 @@ export function getStudyDay(instant: Date | string, options: StudyDayOptions = {
   }
   return local.toISOString().slice(0, 10);
 }
+
+/** Calendar arithmetic on study days ("YYYY-MM-DD"): addStudyDays('2026-12-31', 1) → '2027-01-01'. */
+export function addStudyDays(day: StudyDay, days: number): StudyDay {
+  const [y, m, d] = day.split('-').map(Number);
+  if (!y || !m || !d) throw new RangeError(`not a study day: ${day}`);
+  return new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10);
+}
+
+/** Whole days from `from` to `to` (negative when `to` is earlier). */
+export function studyDaysBetween(from: StudyDay, to: StudyDay): number {
+  const ms = (day: StudyDay) => Date.parse(`${day}T00:00:00Z`);
+  return Math.round((ms(to) - ms(from)) / 86_400_000);
+}

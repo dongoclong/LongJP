@@ -12,8 +12,8 @@
 | M1 – Scaffold monorepo + CI | ✅ Xong (2026-12-03) | M0 | PR #1, CI xanh |
 | M2 – DB + content pipeline (N5) | ✅ Xong (2026-12-03) | M1 | Danh sách JLPT: tanos qua Bluskyo/JLPT_Vocabulary (mặc định business §14) |
 | M3 – SRS core + chấm bài (API) | ✅ Merge (PR #3, 2026-12-03) | M2 | |
-| M4 – UI cốt lõi | ✅ Code xong (2026-12-03), chờ Long review PR | M3 | |
-| M5 – Nghe, thống kê, kiểm tra định kỳ (quiz + test kanji) | ⬜ | M4 | |
+| M4 – UI cốt lõi | ✅ Merge (PR #4, 2026-12-03) | M3 | `dev.sh` merge (PR #5) |
+| M5 – Nghe, thống kê, kiểm tra định kỳ (quiz + test kanji) | ✅ Code xong (2026-12-04), chờ Long review PR | M4 | Câu ví dụ Tatoeba, test kanji theo specs S10.2 |
 | M5b – Streak dễ thương | ⬜ | M4 | |
 | M5c – Telegram bot cấp 1–2 | ⬜ | M5, M5b | |
 | M6 – Mining + AI (+ bot cấp 3) | ⬜ | M5 | |
@@ -96,14 +96,17 @@ Ghi chú 2026-12-03: `checkAnswer` qua toàn bộ golden `answer-checker.yaml` (
 
 Ghi chú 2026-12-03: đo bằng Playwright trên bản build với `content.db` N5 thật: Enter → hiện dấu chấm 1–11 ms; mở `/review` tới câu đầu ≈ 1 s (gồm tải trang); layout shift khi trả lời ≈ 0 (CLS 0.00007, không tính lúc vừa gõ) – ô nhập, vùng kết quả (`min-h`) và dòng phím tắt (ô cố định, ẩn bằng `invisible`) giữ chỗ trước. JS 511 KB (gzip 160 KB); CSS 337 KB do khai báo `@font-face` theo `unicode-range` (trình duyệt chỉ tải phần font cần). Phiên ôn: FE chấm trước bằng `checkAnswer`, server chấm lại và thắng khi khác (dòng "đã chấm lại"); đúng lần đầu gửi khi rời câu để phím E nâng Easy; Z chờ `logId` nếu server chưa trả lời. Thêm API cho UI: `GET/PUT /api/settings`, `POST /lessons/complete` trả câu hỏi quiz, item detail kèm thẻ + lịch sử ôn + từ dễ nhầm, rule detail kèm item thuộc rule + tỉ lệ đúng; câu hỏi kèm `rules`. E2E (`pnpm --filter @nihongo/web test:e2e`) chạy với `content.db` sinh từ fixture `content/_examples`, có job CI riêng.
 
-## M5 – Nghe, thống kê, kiểm tra định kỳ
-- [ ] `TtsProvider` (giọng hệ điều hành), chỉnh tốc độ; thẻ `listening-dictation` (CER – specs.md S4.4)
-- [ ] Màn Stats: theo rule / kỹ năng / cấp, độ phủ, lỗi lặp lại; Dashboard đủ "Mẹo hôm nay" + 3 mẹo yếu (specs.md S14)
-- [ ] Bảng `tests`, `test_answers`; sinh câu 漢字読み và 表記 theo specs.md S10; quiz cuối buổi; test kanji 2–3 ngày (nhắc trên Dashboard, "Để mai"); màn kết quả
-- [ ] Câu sai trong test → `due = now` cho thẻ tương ứng dạng câu (specs.md S10.1)
+## M5 – Nghe, thống kê, kiểm tra định kỳ ✅
+- [x] `TtsProvider` (giọng hệ điều hành), chỉnh tốc độ; thẻ `listening-dictation` (CER – specs.md S4.4)
+- [x] Màn Stats: theo rule / kỹ năng / cấp, độ phủ, lỗi lặp lại; Dashboard đủ "Mẹo hôm nay" + 3 mẹo yếu (specs.md S14)
+- [x] Import câu ví dụ Tatoeba (specs.md S10.2, ADR 010)
+- [x] Bảng `tests`, `test_answers`; sinh câu 漢字読み và 表記 theo specs.md S10, S10.2; quiz cuối buổi; test kanji 3 ngày (nhắc trên Dashboard, "Để mai"); màn kết quả
+- [x] Câu sai trong test → `due = now` cho thẻ tương ứng dạng câu (specs.md S10.1)
 
 **Xong khi:** làm được một test kanji 25 câu sinh tự động, kết quả có điểm từng phần và câu sai đến hạn ôn ngay; Stats hiện đúng tỉ lệ theo rule từ dữ liệu thật.
 **Không làm:** thi thử rút gọn/đầy đủ (M7), câu hỏi cần duyệt (文脈規定, ★…), AI.
+
+Ghi chú 2026-12-04: Long chốt câu ví dụ lấy từ Tatoeba (`jpn_indices` – liên kết câu ↔ từ JMdict, nguồn rolling, ADR 010) và câu test kanji hỏi trên từ đã học chứa kanji (specs S10.2). N5: 2907 câu cho 630/662 từ. Nhiễu sinh theo luật từ dữ liệu import: 漢字読み 489/500 từ có kanji, 表記 395/500 (kanji giống hình theo KRADFILE + đồng âm, bảng `kanji_ref` ~2500 kanji), kanji lẻ 74/79. Đề không gửi đáp án tới trình duyệt; hết giờ tự nộp, câu bỏ trống tính sai. "Xong khi" kiểm bằng: test tích hợp `apps/api/src/tests.test.ts` (đến hạn, Để mai, hết giờ, S10.1), `stats.test.ts` (tỉ lệ theo rule từ dữ liệu ghi thật qua API), e2e `apps/web/e2e/tests.spec.ts`, và chạy thử trên content.db N5 thật (test 30 kanji: Dashboard → T → làm bài → kết quả → Stats, không lỗi console; 375px + dark). Tốc độ TTS lưu ở trình duyệt; thẻ nghe: Enter khi ô trống = nghe lại, S đổi tốc độ.
 
 ## M5b – Streak dễ thương (business.md 10.1, specs.md S3)
 - [ ] Bảng `streak` + `settleStreak()` + `recordCompletion()` (specs.md S3.4, S3.6); pass `docs/test-cases/streak.yaml`
@@ -176,11 +179,17 @@ Ghi chú 2026-12-03: đo bằng Playwright trên bản build với `content.db` 
 - (M6/M7) `phrase-recall` và nghe chép câu cần cách đọc câu (kuromoji). Hiện `toReading` chỉ biết cách viết của chính từ đó (đủ cho nghe chép từ vựng); gắn Tokenizer kuromoji khi làm Mining/phrase.
 - (Sau) `cards.suspended` hiện chỉ do nội dung (item deprecated/mất) và tự bỏ khi item quay lại; nếu thêm "tạm ẩn thẻ" thủ công thì cần cột riêng.
 - (M6) Tra tiếng Anh trong từ điển (FTS trên gloss) xếp hạng còn kém – cải thiện khi làm Mining.
+- (M5) Nút "Thêm vào hàng ôn" của Mẹo hôm nay (business 7.2) chưa làm: chưa rõ nghĩa (đặt `due = now` cho thẻ của các item thuộc rule? hay thẻ `rule-question`?). Dòng "câu chuyện văn hóa" trên Dashboard đợi màn Culture (M7).
+- (M5) Tham số test kanji (khoảng cách, số câu, thời gian, tối thiểu kanji) đã đọc từ `settings.kanjiTest` nhưng chưa có ô trong Settings (S12 ghi "chỉnh được"). Thêm UI khi Long cần.
+- (M5) Test kanji khi Long mới học kanji (chưa học từ chứa nó) hỏi kanji lẻ – ít giống đề thật; sẽ tự tốt lên khi học từ vựng. Có thể ưu tiên kanji đã có từ đã học.
+- (M5) Màn kết quả test chưa có biểu đồ xu hướng qua các lần (business 8.1b) – làm cùng thi thử M7.
 - (M7) `content.db` ~145 MB chủ yếu do từ điển đầy đủ; nếu chậm/khó đóng gói release thì xem lại (chỉ giữ entry common, hoặc tách `dict.db`).
 
 ---
 
 ## Nhật ký thay đổi lớn
+- 2026-12-04: M5 code xong trên `m5-listening-stats-tests` (Tatoeba, tốc độ TTS, Stats + Mẹo hôm nay, test kanji + quiz cuối buổi với nhiễu sinh theo luật, màn test/kết quả, e2e).
+- 2026-12-03: M4 merge (PR #4), `dev.sh` merge (PR #5). Bắt đầu M5. Long chốt: câu ví dụ lấy từ Tatoeba; test kanji hỏi trên từ đã học chứa kanji (specs S10.2).
 - 2026-12-03: M4 code xong trên branch `m4-core-ui` (design tokens + font tự host, component học, phiên Review/quiz Lesson bằng bàn phím, Dashboard, Lesson, Item/Rule detail, Settings, e2e Playwright). M3 merge (PR #3).
 - 2026-12-03: M3 code xong trên branch `m3-srs-core` (answer-checker, FSRS, mở khóa, sinh thẻ, chia lô lesson, API học + dashboard + độ phủ). M2 merge (PR #2).
 - 2026-12-03: M2 code xong trên branch `m2-content-pipeline` (schema DB, validate YAML, tải nguồn, build `content.db` N5, từ điển + FTS5, syllabus N5, ID snapshot, `db:backup`).

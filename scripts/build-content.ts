@@ -11,8 +11,9 @@ import { assembleContent, BUILD_ITEM_LEVELS } from './build/assemble';
 import { loadAuthoredContent } from './build/authored';
 import { checkIdSnapshot, formatSnapshot, parseSnapshot } from './build/checks';
 import { insertDictionary } from './build/dictionary';
-import { writeState } from './build/insert';
+import { writeKanjiRef, writeSentences, writeState } from './build/insert';
 import { loadJlptLists } from './build/lists';
+import { linkSentences, loadTatoeba, type VocabForSentences } from './build/sentences';
 import { loadJmdict, loadKanjidic, loadKradfile, loadUnihan } from './build/sources';
 import { WordIndex } from './build/word-index';
 import { contentDir } from './lib/paths';
@@ -48,6 +49,24 @@ const state = time('assemble items', () =>
     unihan,
   }),
 );
+const tatoeba = time('load Tatoeba', () => loadTatoeba());
+const sentenceBuild = tatoeba
+  ? time('link example sentences', () =>
+      linkSentences(
+        [...(state.rows.get('vocab')?.entries() ?? [])].map(
+          ([itemId, row]) => ({ itemId, ...row }) as unknown as VocabForSentences,
+        ),
+        tatoeba.indexLines,
+        tatoeba.sentenceText,
+      ),
+    )
+  : null;
+if (!sentenceBuild) {
+  state.report.warnings.push(
+    'Tatoeba not downloaded – no example sentences (run pnpm content:download)',
+  );
+}
+
 const previousIds = existsSync(snapshotFile)
   ? parseSnapshot(readFileSync(snapshotFile, 'utf8'))
   : null;
@@ -72,6 +91,25 @@ sqlite.pragma('synchronous = OFF');
 sqlite.exec(readFileSync(contentSchemaSqlFile, 'utf8'));
 time('dictionary tables', () => insertDictionary(sqlite, jmdict.words, lists.levelBySeq));
 time('item tables', () => writeState(sqlite, state));
+if (sentenceBuild) time('sentence tables', () => writeSentences(sqlite, sentenceBuild));
+time('kanji reference', () => {
+  const learnable = new Set(
+    [...state.items.values()].filter((i) => i.type === 'kanji').map((i) => i.id.slice(2)),
+  );
+  writeKanjiRef(
+    sqlite,
+    [...kanjidic.chars.values()]
+      .filter((k) => (k.frequency !== null && k.frequency <= 2500) || learnable.has(k.char))
+      .map((k) => ({
+        char: k.char,
+        onReadings: k.on,
+        kunReadings: k.kun,
+        components: kradfile.get(k.char) ?? [],
+        strokeCount: k.strokeCount,
+        frequency: k.frequency,
+      })),
+  );
+});
 
 const lock = readLock();
 const info = sqlite.prepare('insert into build_info (key, value) values (?, ?)');
@@ -79,6 +117,9 @@ info.run('jmdict', `${jmdict.version} (${jmdict.dictDate})`);
 info.run('kanjidic2', `${kanjidic.version} (${kanjidic.dictDate})`);
 info.run('unihan', lock.sources.find((s) => s.id === 'unihan')?.url ?? '');
 info.run('jlpt_lists', `${lock.jlptLists.repo}@${lock.jlptLists.commit}`);
+for (const source of lock.sources.filter((s) => s.rolling)) {
+  info.run(source.id, `${source.url} (${source.downloadedAt ?? 'unknown date'})`);
+}
 info.run('item_levels', BUILD_ITEM_LEVELS.join(','));
 time('vacuum', () => sqlite.exec('vacuum'));
 sqlite.close();
@@ -87,7 +128,11 @@ renameSync(temp, target);
 // --- report -------------------------------------------------------------------------------------
 const countBy = (type: string) => [...state.items.values()].filter((i) => i.type === type).length;
 const reportFile = path.join(path.dirname(target), 'content-build-report.json');
-writeFileSync(reportFile, `${JSON.stringify({ ...r, idsAdded: idDiff.added }, null, 2)}\n`);
+const vocabWithoutSentence = sentenceBuild?.vocabWithoutSentence ?? [];
+writeFileSync(
+  reportFile,
+  `${JSON.stringify({ ...r, idsAdded: idDiff.added, vocabWithoutSentence }, null, 2)}\n`,
+);
 
 console.log(`\n✓ ${target}`);
 console.log(
@@ -110,6 +155,11 @@ console.log(
   `  list rows matched to several entries (lowest common ent_seq taken): ${r.listAmbiguous.length}`,
 );
 console.log(`  unreviewed overrides skipped: ${r.skippedUnreviewedOverrides.length}`);
+if (sentenceBuild) {
+  console.log(
+    `  Tatoeba sentences: ${sentenceBuild.sentences.length} (vocab with a sentence ${countBy('vocab') - vocabWithoutSentence.length}, without ${vocabWithoutSentence.length})`,
+  );
+}
 console.log(`  full report: ${reportFile}`);
 
 if (acceptIds || previousIds === null) {

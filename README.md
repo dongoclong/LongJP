@@ -6,7 +6,7 @@ Chạy local trên macOS (Windows cũng chạy được), CI trên GitHub Action
 
 ## Trạng thái
 
-Xong **M4 – UI cốt lõi**: học lesson → quiz → ôn (FSRS) hoàn toàn bằng bàn phím trên trình duyệt; Dashboard, trang item/rule, Cài đặt. Chưa có nghe, thống kê, kiểm tra định kỳ (M5). Chi tiết: [`docs/roadmap.md`](docs/roadmap.md).
+Xong **M5 – Nghe, thống kê, kiểm tra định kỳ** (chờ review): ngoài học/ôn bằng bàn phím (M4) có tốc độ đọc cho bài nghe, màn Thống kê, Mẹo hôm nay, test kanji 3 ngày/lần và quiz cuối buổi dạng đề JLPT (漢字読み, 表記) dùng câu ví dụ Tatoeba. Chưa có streak (M5b), Telegram (M5c). Chi tiết: [`docs/roadmap.md`](docs/roadmap.md).
 
 ## Tài liệu
 
@@ -76,22 +76,25 @@ pnpm build && pnpm start   # một tiến trình ở http://localhost:3000 (web 
 ## Dữ liệu (từ M2)
 
 ```bash
-pnpm content:download   # tải JMdict, KANJIDIC2, KRADFILE, Unihan về .cache/sources (~21 MB, kiểm sha256 theo content/sources.lock.json)
+pnpm content:download   # tải JMdict, KANJIDIC2, KRADFILE, Unihan, câu Tatoeba về .cache/sources (~27 MB, kiểm sha256 theo content/sources.lock.json)
+                        # Tatoeba xuất bản lại hằng tuần: có file rồi thì dùng file đó, --refresh-rolling để tải bản mới
 pnpm content:validate   # kiểm tra YAML trong content/
 pnpm content:build      # sinh data/content.db (~1 phút, ~145 MB) + data/content-build-report.json
 pnpm db:migrate         # tạo/cập nhật data/user.db
 pnpm db:backup          # sao lưu user.db vào BACKUP_DIR (đặt trong .env, ví dụ thư mục iCloud Drive)
 ```
 
-Build in báo cáo: kanji thiếu Hán Việt, từ chưa có nghĩa tiếng Việt, dòng danh sách không tra được trong JMdict. ID item mới so với `content/ids.snapshot.txt`: ID biến mất → build lỗi (specs.md S6).
+Build in báo cáo: kanji thiếu Hán Việt, từ chưa có nghĩa tiếng Việt, dòng danh sách không tra được trong JMdict, số từ có/không có câu ví dụ Tatoeba (danh sách ở `vocabWithoutSentence` của báo cáo). ID item mới so với `content/ids.snapshot.txt`: ID biến mất → build lỗi (specs.md S6).
 
-**Học trên giao diện (từ M4):** sau `pnpm content:build`, `pnpm dev`, mở http://localhost:5173. Mọi thao tác có phím tắt: `Enter` bắt đầu/nộp/câu tiếp, `Esc` thoát, `?` xem toàn bộ phím trong phiên ôn, `g d` / `g r` / `g l` / `g s` chuyển màn.
+**Học trên giao diện (từ M4):** sau `pnpm content:build`, `pnpm dev`, mở http://localhost:5173. Mọi thao tác có phím tắt: `Enter` bắt đầu/nộp/câu tiếp, `Esc` thoát, `?` xem toàn bộ phím trong phiên ôn, `g d` / `g r` / `g l` / `g t` (thống kê) / `g s` chuyển màn.
+
+**Kiểm tra định kỳ (từ M5):** Dashboard hiện "Test kanji đến hạn" sau 3 ngày học (phím `T`, hoặc "Để mai"); cuối phiên ôn/học có quiz (phím `Q`). Trong bài: `1–4` chọn, `←/→` chuyển câu, `M` đánh dấu, `N` nộp bài, `Esc` thoát (bài vẫn giữ, làm tiếp sau).
 
 **E2E (Playwright):**
 
 ```bash
 pnpm --filter @nihongo/web exec playwright install chromium   # lần đầu
-pnpm --filter @nihongo/web test:e2e                           # build web + chạy luồng ôn ○ / △ / × / âm khác / Z
+pnpm --filter @nihongo/web test:e2e                           # build web + luồng ôn ○ / △ / × / âm khác / Z + làm và nộp test kanji
 ```
 
 **Thử API bằng curl (từ M3):** sau `pnpm content:build`, chạy `pnpm dev` rồi:
@@ -108,6 +111,6 @@ Lệnh đầy đủ ở `CLAUDE.md`.
 
 ## Nguồn dữ liệu
 
-JMdict, KANJIDIC2, KRADFILE/RADKFILE (EDRDG, CC BY-SA), danh sách JLPT của Jonathan Waller (tanos.co.uk, CC BY), Tatoeba (CC BY 2.0 FR), Unihan (Unicode License). Chi tiết và những nguồn **không** được import: `docs/business.md` mục 13.
+JMdict, KANJIDIC2, KRADFILE/RADKFILE (EDRDG, CC BY-SA), danh sách JLPT của Jonathan Waller (tanos.co.uk, CC BY), Tatoeba – câu ví dụ và chỉ mục `jpn_indices` (CC BY 2.0 FR), Unihan (Unicode License). Chi tiết và những nguồn **không** được import: `docs/business.md` mục 13.
 
 Repo nên để **private**.

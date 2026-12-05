@@ -1,11 +1,13 @@
 /**
  * API + built web app for the Playwright e2e (apps/web/e2e). A fresh data dir in the OS temp
- * folder: content.db from the test fixture (content/_examples data), empty user.db.
+ * folder: content.db from the test fixture (content/_examples data), empty user.db – except
+ * settings.kanjiTest = { minKanji: 1 }: the fixture has only 2 kanji (S12 lets the value change).
  * Never touches data/. Usage: node --import tsx apps/api/src/test-support/e2e-server.ts
  */
 import { mkdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import { migrateUserDb, openUserDb, userDbPath, userSchema } from '@nihongo/db';
 import { createContentDb, RULE_CONTENT } from './fixture';
 
 const dataDir = path.join(tmpdir(), 'nihongo-app-e2e');
@@ -13,6 +15,13 @@ rmSync(dataDir, { recursive: true, force: true });
 mkdirSync(dataDir, { recursive: true });
 const content = createContentDb(RULE_CONTENT, path.join(dataDir, 'content.db'));
 content.sqlite.close();
+const user = openUserDb(userDbPath({ DATA_DIR: dataDir }));
+migrateUserDb(user.db);
+user.db
+  .insert(userSchema.settings)
+  .values({ key: 'kanjiTest', value: { minKanji: 1 } })
+  .run();
+user.sqlite.close();
 
 process.env.DATA_DIR = dataDir;
 process.env.PORT = process.env.E2E_PORT ?? '3199';

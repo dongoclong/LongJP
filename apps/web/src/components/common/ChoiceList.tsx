@@ -15,6 +15,7 @@ export function ChoiceList({
   onChoose,
   disabled = false,
   label,
+  lang,
 }: {
   choices: string[];
   chosen: number | null;
@@ -23,6 +24,8 @@ export function ChoiceList({
   onChoose: (index: number) => void;
   disabled?: boolean;
   label: string;
+  /** "ja" when the options are Japanese (design.md §3.1). */
+  lang?: string;
 }) {
   useHotkeys(Object.fromEntries(choices.map((_, i) => [String(i + 1), () => onChoose(i)])), {
     enabled: !disabled,
@@ -46,7 +49,9 @@ export function ChoiceList({
               )}
             >
               <Kbd>{i + 1}</Kbd>
-              <span className="flex-1">{choice}</span>
+              <span lang={lang} className={cn('flex-1', lang === 'ja' && 'text-lg')}>
+                {choice}
+              </span>
               <span className="size-8 shrink-0">
                 {mark && <GradeMark grade={mark} className="size-8" />}
               </span>

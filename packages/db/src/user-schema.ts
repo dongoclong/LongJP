@@ -92,6 +92,8 @@ export const tests = sqliteTable('tests', {
   startedAt: text('started_at').notNull(),
   finishedAt: text('finished_at'),
   postponedTo: text('postponed_to'),
+  /** Hand-in time limit (kanji test: started + 12 min – specs.md S10.2); null = no limit. */
+  deadline: text('deadline'),
   scoreJson: json<Record<string, unknown>>('score_json'),
 });
 
@@ -100,6 +102,8 @@ export const testAnswers = sqliteTable(
   {
     id: integer('id').primaryKey({ autoIncrement: true }),
     testId: integer('test_id').notNull(),
+    /** Order of the question in the paper (0-based). */
+    position: integer('position').notNull().default(0),
     itemId: text('item_id'),
     questionType: text('question_type').notNull(),
     choice: text('choice'),
@@ -107,6 +111,8 @@ export const testAnswers = sqliteTable(
     flagged: bool('flagged').notNull().default(false),
     ruleIds: json<string[]>('rule_ids').notNull(),
     durationMs: integer('duration_ms'),
+    /** The generated question (prompt, 4 options, right option, card to make due) – tests.ts. */
+    question: json<Record<string, unknown>>('question'),
   },
   (t) => [index('test_answers_test').on(t.testId)],
 );

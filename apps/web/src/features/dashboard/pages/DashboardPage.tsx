@@ -1,17 +1,20 @@
 /**
  * "Hôm nay" (design.md §5.2): a day sheet read top to bottom, not a grid of stat cards.
  * One primary action: start reviewing, or learn new when nothing is due.
- * Tip of the day, weak rules, culture story and streak come in later milestones.
+ * Order (§5.2): today's work → tip of the day → weak rules → progress (specs.md S14).
+ * Culture story and streak come in later milestones.
  */
-import { useNavigate } from 'react-router';
+import { Link, useNavigate } from 'react-router';
+import { AccuracyRow } from '@/components/common/AccuracyRow';
 import { Kbd } from '@/components/common/Kbd';
+import { ProgressRule } from '@/components/common/ProgressRule';
 import { formatStudyDay } from '@/components/item/format';
+import { KanjiTestDue } from '@/components/tests/KanjiTestDue';
 import { Button } from '@/components/ui/button';
 import { vi } from '@/i18n/vi';
 import { ApiError } from '@/lib/api-client';
 import { useHotkeys } from '@/lib/hotkeys';
 import { ROUTES } from '@/lib/routes';
-import { ProgressRule } from '../components/ProgressRule';
 import { useCoverageQuery, useDashboardQuery } from '../hooks/useDashboard';
 
 const t = vi.dashboard;
@@ -126,7 +129,44 @@ export function DashboardPage() {
           </Button>
         </div>
         <p className="min-h-5 text-sm text-muted-foreground">{lessonNote}</p>
+        <KanjiTestDue />
       </section>
+
+      {d?.tipOfDay && (
+        <section className="flex flex-col gap-2">
+          <h2 className="border-b pb-2 text-sm text-muted-foreground">{t.tip.title}</h2>
+          <Link
+            to={ROUTES.rule(d.tipOfDay.ruleId)}
+            className="w-fit text-lg font-semibold hover:underline"
+          >
+            {d.tipOfDay.title}
+          </Link>
+          <p className="max-w-[70ch] leading-relaxed">{d.tipOfDay.explanationVi}</p>
+          {d.tipOfDay.stats && (
+            <p className="text-sm text-muted-foreground">
+              {t.tip.wrong(d.tipOfDay.stats.wrong, d.tipOfDay.stats.answers)}
+            </p>
+          )}
+        </section>
+      )}
+
+      {d && d.weakRules.length > 0 && (
+        <section className="flex flex-col">
+          <h2 className="mb-1 border-b pb-2 text-sm text-muted-foreground">{t.weak.title}</h2>
+          {d.weakRules.map((r) => (
+            <AccuracyRow
+              key={r.ruleId}
+              label={
+                <Link to={ROUTES.rule(r.ruleId)} className="hover:underline">
+                  {r.title}
+                </Link>
+              }
+              correct={r.answers - r.wrong}
+              answers={r.answers}
+            />
+          ))}
+        </section>
+      )}
 
       {levels.map((level) => (
         <section key={level.level} className="flex flex-col">
