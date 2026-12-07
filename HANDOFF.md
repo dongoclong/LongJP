@@ -8,8 +8,8 @@
 
 - **Milestone:** **M6.5 – Giáo trình theo bài + dữ liệu N5–N3** (Long yêu cầu 2026-12-05 sau khi xem UI; làm trước M6 phần 2)
 - **Branch:** `m65-curriculum`
-- **Bước đang làm:** không có (K5 xong 2026-12-07).
-- **Bước tiếp theo:** K7 – e2e, README/roadmap, PR.
+- **Bước đang làm:** không có – **M6.5 code xong 2026-12-07**, chờ Long mở PR.
+- **Bước tiếp theo:** Long mở PR `m65-curriculum` → `main`; duyệt nội dung nháp (ngữ pháp N5, mẹo N5) + `--accept-ids`.
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -22,7 +22,7 @@ Long chốt 2026-12-05 (specs S17): business không đổi; mỗi cấp tách th
 - [x] K4 Ngữ pháp N5 đầy đủ (nháp chờ duyệt) – 124 điểm, 132 câu hỏi
 - [x] K5 Mẹo N5 (thành viên lọc từ dữ liệu, lời giải thích nháp) – 18 mẹo
 - [x] K6 API + màn Giáo trình + "Học bài này" + "Học vượt"
-- [ ] K7 e2e, README/roadmap, PR
+- [x] K7 e2e, README/roadmap (PR do Long mở)
 
 ## Trạng thái code
 
@@ -32,10 +32,12 @@ Long chốt 2026-12-05 (specs S17): business không đổi; mỗi cấp tách th
 - `scripts/` giờ là package `@nihongo/scripts` trong workspace (có typecheck + vitest riêng); `@nihongo/shared/content` = zod schema YAML.
 - `packages/db`: migration user.db ở `packages/db/migrations/0000_user_db.sql` (**đã commit → không sửa**, đổi schema thì `pnpm db:generate` sinh file mới); `content-sql/schema.sql` sinh lại được. `better-sqlite3` được phép build trong `pnpm-workspace.yaml`.
 - `pnpm content:build` hiện ~1 phút (vacuum chiếm phần lớn), `content.db` ~145 MB. Tra tiếng Anh (FTS trên gloss) xếp hạng còn kém – để M6 (Mining).
-- **Kiểm tra lần cuối:** 2026-12-07 trên Windows, branch `m65-curriculum` (K5): lint/typecheck xanh, 299 test; content build không lỗi (18 mẹo); màn bài + trang mẹo xem bằng Playwright với content.db thật (bản sao tạm) – không lỗi console. e2e chưa chạy lại (K7).
+- **Kiểm tra lần cuối:** 2026-12-07 trên Windows, branch `m65-curriculum` (K7): lint/typecheck xanh, 299 test, e2e 4/4 (thêm `curriculum.spec.ts`); content build không lỗi.
 
 ## Đang chờ Long
 
+- **Mở PR `m65-curriculum` → `main`** (máy Windows không có `gh`): https://github.com/dongoclong/LongJP/compare/main...m65-curriculum
+- Duyệt nháp: `content/grammar/n5.yaml` (124 điểm), `content/rules/n5.yaml` (18 mẹo; bài của mẹo ở `rules:` trong `content/curriculum/n5.yaml`) → đổi `reviewed: true` → `pnpm content:build --accept-ids` (142 ID mới). Chưa duyệt thì không vào Lesson.
 - (Tuỳ chọn) đặt `ANTHROPIC_API_KEY` + `AI_ENABLED=true` để thử "Giải thích câu" thật.
 - Tạo bot Telegram + điền `TELEGRAM_*` trong `.env` để thử thật (README).
 - Xác nhận `HankoStamp` dùng ảnh sticker hay vẽ code (roadmap "Đề xuất" M5b). Không chặn.
@@ -91,6 +93,7 @@ Long chốt 2026-12-05 (specs S17): business không đổi; mỗi cấp tách th
 
 ## Nhật ký phiên (mới nhất trên cùng, tối đa 10 dòng)
 
+- 2026-12-07 · M6.5 code xong trên `m65-curriculum` (K0–K7, Windows). Dừng ở: chờ Long mở PR, duyệt ngữ pháp/mẹo N5 nháp, `--accept-ids`.
 - 2026-12-05 · M6 phần 1 merge (PR #9). Long xem UI, chốt giáo trình theo bài + dữ liệu N5–N3 (specs S17) → M6.5 trên `m65-curriculum`.
 - 2026-12-05 · M6 phần 1 code xong trên `m6-1-mining-ai-core` (H0–H6). Dừng ở: chờ Long mở PR + merge.
 - 2026-12-05 · M5c merge (PR #8). Long chốt 3 câu M6 (nguồn đề, model, chia 2 PR). Bắt đầu M6 phần 1 trên `m6-1-mining-ai-core`.
@@ -100,4 +103,3 @@ Long chốt 2026-12-05 (specs S17): business không đổi; mỗi cấp tách th
 - 2026-12-05 · M5 merge (PR #6), kiểm tra trên main xanh. Bắt đầu M5b trên `m5b-streak`.
 - 2026-12-04 · M5 code xong trên `m5-listening-stats-tests` (E0–E6). Dừng ở: chờ Long mở PR + merge.
 - 2026-12-03 · Máy Mac: `./dev.sh setup` + kiểm tra xanh. `deploy` đã merge (PR #5). Bắt đầu M5 trên `m5-listening-stats-tests`.
-- 2026-12-03 · M4 merge (PR #4). Long cần chạy app từ máy khác bằng một lệnh → `dev.sh` trên branch `deploy`.

@@ -158,7 +158,7 @@ Long yêu cầu 2026-12-05 sau khi xem UI: nội dung mỗi cấp tách thành b
 - [x] Nội dung ngữ pháp N5 (giải thích, ví dụ, câu hỏi điền chỗ trống) – nháp chờ duyệt; N4/N3 làm tiếp theo đợt – 124 điểm, 132 câu hỏi trong `content/grammar/n5.yaml` (2026-12-07)
 - [x] Mẹo N5 (Hán Việt → On…): thành viên lọc tự động từ dữ liệu import, lời giải thích nháp chờ duyệt – 18 mẹo trong `content/rules/n5.yaml` (`match` trong rule YAML), gắn vào bài N5 (2026-12-07)
 - [x] API + màn **Giáo trình** (cấp → bài → nội dung bài → "Học bài này") + "Học vượt" (2026-12-07)
-- [ ] e2e, README, PR
+- [x] e2e (`apps/web/e2e/curriculum.spec.ts`), README; PR do Long mở (2026-12-07)
 
 **Xong khi:** chọn N5/N4/N3 thấy đủ bài với kanji/từ thật; vào một bài, "Học bài này" học đúng mục của bài (chia lô theo mẹo); ngữ pháp N5 có đủ nháp để Long duyệt.
 **Không làm:** bài luyện viết/AI (M6 phần 2), đề thi thử (M7), nội dung N2/N1.
@@ -221,6 +221,7 @@ Long yêu cầu 2026-12-05 sau khi xem UI: nội dung mỗi cấp tách thành b
 ---
 
 ## Nhật ký thay đổi lớn
+- 2026-12-07: M6.5 code xong trên `m65-curriculum` (kanji/từ N4–N3, giáo trình 80 bài, ngữ pháp N5 nháp, 18 mẹo N5 nháp với thành viên lọc từ dữ liệu, màn Giáo trình + Học bài này + Học vượt, e2e). Chờ Long duyệt nội dung nháp + `--accept-ids`.
 - 2026-12-05: M6 phần 1 merge (PR #9). Long xem UI, yêu cầu giáo trình theo bài + dữ liệu N5–N3 → milestone M6.5 (specs S17), làm trước M6 phần 2.
 - 2026-12-05: M6 phần 1 code xong trên `m6-1-mining-ai-core` (kuromoji, Mining → item cá nhân, AI tuỳ chọn với che dữ liệu + xem trước + giới hạn).
 - 2026-12-05: M5c merge (PR #8). Bắt đầu M6 phần 1. Long chốt: 2 PR; dịch Việt→Nhật dùng Tatoeba jpn–vie, kịch bản khác = nháp chờ duyệt; model mặc định `claude-haiku-5-5`.

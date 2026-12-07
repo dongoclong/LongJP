@@ -6,7 +6,7 @@ Chạy local trên macOS (Windows cũng chạy được), CI trên GitHub Action
 
 ## Trạng thái
 
-Xong **M6 phần 1 – Mining + nền AI** (chờ review): đào từ từ tài liệu thật, AI tuỳ chọn có che dữ liệu. Trước đó **M5c – Telegram bot**: ôn `/review`, quiz `/quiz`, nhắc buổi sáng / giữ streak 21:00 / lên chức / kết quả test qua Telegram. Trước đó: **M5b – Streak dễ thương**: ngoài học/ôn bằng bàn phím (M4), nghe, thống kê, test kanji và quiz cuối buổi (M5), giờ có chuỗi ngày học với Ryū-chan lớn dần, vé 有給休暇, cấp bậc 新入社員 → 会長, thẻ tem hanko tháng, kỳ nghỉ dài và màn chúc mừng cuối phiên. Chưa có Mining + AI (M6). Chi tiết: [`docs/roadmap.md`](docs/roadmap.md).
+Xong **M6.5 – Giáo trình theo bài + dữ liệu N5–N3** (chờ review): N5 Bài 1–25, N4 Bài 26–50, N3 30 bài, mỗi bài có mẹo, kanji, từ, ngữ pháp; ngữ pháp N5 (124 điểm) và 18 mẹo N5 là **nháp chờ duyệt**. Trước đó **M6 phần 1 – Mining + nền AI**: đào từ từ tài liệu thật, AI tuỳ chọn có che dữ liệu. Trước đó **M5c – Telegram bot**: ôn `/review`, quiz `/quiz`, nhắc buổi sáng / giữ streak 21:00 / lên chức / kết quả test qua Telegram. Trước đó: **M5b – Streak dễ thương**: ngoài học/ôn bằng bàn phím (M4), nghe, thống kê, test kanji và quiz cuối buổi (M5), giờ có chuỗi ngày học với Ryū-chan lớn dần, vé 有給休暇, cấp bậc 新入社員 → 会長, thẻ tem hanko tháng, kỳ nghỉ dài và màn chúc mừng cuối phiên. Chưa có Mining + AI (M6). Chi tiết: [`docs/roadmap.md`](docs/roadmap.md).
 
 ## Tài liệu
 
@@ -87,6 +87,9 @@ pnpm db:backup          # sao lưu user.db vào BACKUP_DIR (đặt trong .env, v
 Build in báo cáo: kanji thiếu Hán Việt, từ chưa có nghĩa tiếng Việt, dòng danh sách không tra được trong JMdict, số từ có/không có câu ví dụ Tatoeba (danh sách ở `vocabWithoutSentence` của báo cáo). ID item mới so với `content/ids.snapshot.txt`: ID biến mất → build lỗi (specs.md S6).
 
 **Học trên giao diện (từ M4):** sau `pnpm content:build`, `pnpm dev`, mở http://localhost:5173. Mọi thao tác có phím tắt: `Enter` bắt đầu/nộp/câu tiếp, `Esc` thoát, `?` xem toàn bộ phím trong phiên ôn, `g d` / `g r` / `g l` / `g t` (thống kê) / `g s` chuyển màn.
+
+**Giáo trình (từ M6.5):** `g l` mở **Giáo trình**: chọn cấp (`1`–`3`), `↑ ↓` chọn bài, `Enter` mở (không chọn gì → bài đang dở). Trong bài: mẹo, kanji, từ, ngữ pháp kèm trạng thái; `Enter` = **Học bài này** (lô Lesson chỉ lấy mục của bài, vẫn chia theo mẹo), `← →` bài trước/sau, **Học vượt** trên mục 🔒. Mục "nháp – chờ duyệt" chưa học được cho tới khi đổi `reviewed: true` trong YAML.
+Dữ liệu bài: `content/curriculum/<cấp>.yaml` (tên bài, ngữ pháp, mẹo soạn tay; kanji/từ chia bằng `pnpm --filter @nihongo/scripts run generate-curriculum N5`). Mẹo: `content/rules/*.yaml` – thành viên do build tự tìm theo `match` (specs.md S17). Duyệt nội dung nháp (`content/grammar/n5.yaml`, `content/rules/n5.yaml`) xong thì chạy `pnpm content:build --accept-ids` để ghi ID mới vào snapshot.
 
 **Mining + AI (từ M6 phần 1):** mục **Đào từ** (`g m`): dán email/ticket/spec tiếng Nhật → tách từ ngay trên máy (kuromoji, lần đầu mất vài giây để nạp từ điển) → tích từ chưa biết → **Thêm vào hàng học** (lên đầu hàng đợi Học mới). Văn bản chỉ nằm trong `data/user.db`, không gửi đi đâu.
 AI là tuỳ chọn: đặt `AI_ENABLED=true`, `ANTHROPIC_API_KEY=…` trong `.env` (model mặc định `claude-haiku-5-5`, giới hạn `AI_DAILY_LIMIT` lượt/ngày). Khi bật, mỗi từ trong Mining có nút **Giải thích câu (AI)**: app che email/số điện thoại/URL/dãy số/từ trong danh sách che (Cài đặt → AI) → hiện đúng nội dung sẽ gửi → bạn bấm **Gửi** mới gửi.
