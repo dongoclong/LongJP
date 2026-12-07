@@ -168,7 +168,7 @@ Long yêu cầu 2026-12-05 sau khi xem UI: nội dung mỗi cấp tách thành b
 
 Long chốt 2026-12-07 (specs S18): G1 = nháp đủ 86 điểm ngữ pháp N4 (N3 để M7); G2 = Đọc hiểu với lịch FSRS riêng mỗi bài; G3 = dịch Nhật → Việt trong Luyện viết, nguồn Tatoeba đổi chiều + đoạn BrSE agent soạn.
 
-- [ ] G1: checklist ngữ pháp N4 đầy đủ theo khung giáo trình; độ phủ N4
+- [x] G1: checklist ngữ pháp N4 đầy đủ theo khung giáo trình; độ phủ N4 – 2026-12-07: `content/grammar/n4.yaml` đủ 86/86 điểm (bài 26–50, có câu hỏi + nearMiss), tất cả `ai-draft`; vào Lesson sau khi Long duyệt
 - [ ] G2: module Reading (passage, đồng hồ, tốc độ đọc)
 - [ ] G3: bài dịch Nhật → Việt có AI chấm
 - [ ] G8a: Shadowing · G8b: Nói với AI (`SttProvider`, fallback S7.2) · G8c: Real-talk log · G8d: Read-aloud cấp 1 → 2–3; câu đề xuất → item cá nhân theo specs.md S13
