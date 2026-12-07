@@ -8,7 +8,7 @@
 
 - **Milestone:** **M6.5 – Giáo trình theo bài + dữ liệu N5–N3** (Long yêu cầu 2026-12-05 sau khi xem UI; làm trước M6 phần 2)
 - **Branch:** `m65-curriculum`
-- **Bước đang làm:** K4 – ngữ pháp N5 nháp trong `content/grammar/n5.yaml`, theo đợt 5 bài. Xong: Bài 1–10 (58 điểm). Tiếp: Bài 11–15, 16–20, 21–25.
+- **Bước đang làm:** K4 – ngữ pháp N5 nháp trong `content/grammar/n5.yaml`, theo đợt 5 bài. Xong: Bài 1–15 (81 điểm). Tiếp: Bài 16–20, 21–25.
 - **Bước tiếp theo:** hết K4 → K5 – mẹo N5.
 
 ## Kế hoạch của bước/task hiện tại
