@@ -38,7 +38,8 @@ const ICONS: Record<string, ReactNode> = {
 const NAV = [
   { key: 'today', to: ROUTES.dashboard, label: vi.nav.today, hotkey: 'g d' },
   { key: 'review', to: ROUTES.review, label: vi.nav.review, hotkey: 'g r' },
-  { key: 'lesson', to: ROUTES.lesson, label: vi.nav.lesson, hotkey: 'g l' },
+  // "Học" opens the curriculum (specs.md S17); "Học mới" on Today still takes the head of the queue
+  { key: 'lesson', to: ROUTES.curriculum, label: vi.nav.lesson, hotkey: 'g l' },
   { key: 'stats', to: ROUTES.stats, label: vi.nav.stats, hotkey: 'g t' },
   { key: 'mining', to: ROUTES.mining, label: vi.nav.mining, hotkey: 'g m' },
   { key: 'settings', to: ROUTES.settings, label: vi.nav.settings, hotkey: 'g s' },

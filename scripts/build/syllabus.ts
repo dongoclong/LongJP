@@ -20,6 +20,8 @@ export function syllabusFromLists(
   level: JlptLevel,
   lists: JlptLists,
   source: string,
+  /** First JMdict reading of an entry – for list rows that have no reading (like the build does). */
+  readingOf: (entSeq: number) => string | undefined = () => undefined,
 ): GeneratedSyllabus {
   const vocab: SyllabusContent['vocab'] = [];
   const excluded: string[] = [];
@@ -32,7 +34,7 @@ export function syllabusFromLists(
     }
     if (seen.has(seq)) continue;
     seen.add(seq);
-    vocab.push({ form: row.form, reading: row.reading });
+    vocab.push({ form: row.form, reading: row.reading || readingOf(seq) || row.form });
   }
   return {
     content: {

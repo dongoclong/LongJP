@@ -3,6 +3,11 @@ export const ROUTES = {
   dashboard: '/',
   review: '/review',
   lesson: '/lesson',
+  /** "Học bài này" (specs.md S17): a lesson batch taken from one lesson of the curriculum. */
+  lessonOf: (lessonId: string) => `/lesson?lesson=${encodeURIComponent(lessonId)}`,
+  curriculum: '/curriculum',
+  curriculumLevel: (level: string) => `/curriculum?level=${level}`,
+  curriculumLesson: (id: string) => `/curriculum/${encodeURIComponent(id)}`,
   stats: '/stats',
   mining: '/mining',
   streak: '/streak',

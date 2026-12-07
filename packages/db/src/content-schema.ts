@@ -140,6 +140,35 @@ export const syllabus = sqliteTable(
   (t) => [primaryKey({ columns: [t.jlptLevel, t.kind, t.order] })],
 );
 
+/** Lessons of a level (specs.md S17): id `l:n5-01`; not learnable items. */
+export const lessons = sqliteTable(
+  'lessons',
+  {
+    id: text('id').primaryKey(),
+    jlptLevel: text('jlpt_level').$type<JlptLevel>().notNull(),
+    number: integer('number').notNull(),
+    title: text('title').notNull(),
+    /** The curriculum file was reviewed by Long (the order is usable either way). */
+    reviewed: bool('reviewed').notNull(),
+  },
+  (t) => [index('lessons_level').on(t.jlptLevel, t.number)],
+);
+
+export const lessonItems = sqliteTable(
+  'lesson_items',
+  {
+    lessonId: text('lesson_id').notNull(),
+    /** null when the entry has no content yet (a grammar point not written). */
+    itemId: text('item_id'),
+    /** The entry as written in the curriculum (item ID or label). */
+    entry: text('entry').notNull(),
+    kind: text('kind').$type<'rule' | 'kanji' | 'vocab' | 'grammar'>().notNull(),
+    label: text('label').notNull(),
+    order: integer('order').notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.lessonId, t.order] }), index('lesson_items_item').on(t.itemId)],
+);
+
 export const syllabusLevels = sqliteTable('syllabus_levels', {
   jlptLevel: text('jlpt_level').$type<JlptLevel>().primaryKey(),
   complete: bool('complete').notNull(),

@@ -1,0 +1,117 @@
+/**
+ * Curriculum by lesson (specs.md S17) on the example content: lesson 1 = 学 + 学校,
+ * lesson 2 = 晴 + 晴れ + the grammar point ～ている (no content in this fixture → pending).
+ */
+import {
+  curriculumLessonSchema,
+  curriculumResponseSchema,
+  lessonsNextResponseSchema,
+  unlockItemResponseSchema,
+} from '@nihongo/shared';
+import { describe, expect, it } from 'vitest';
+import { createApp } from './app';
+import { loadConfig } from './config';
+import { completeLesson } from './services/lessons';
+import { type ContentFixture, createTestContext, EXAMPLE_CONTENT } from './test-support/fixture';
+
+const lesson = (n: number, title: string) => ({
+  id: `l:n5-0${n}`,
+  jlptLevel: 'N5',
+  number: n,
+  title,
+  reviewed: false,
+});
+const entry = (
+  lessonId: string,
+  order: number,
+  kind: string,
+  itemId: string | null,
+  label: string,
+) => ({
+  lessonId,
+  itemId,
+  entry: itemId ?? label,
+  kind,
+  label,
+  order,
+});
+const FIXTURE: ContentFixture = {
+  ...EXAMPLE_CONTENT,
+  lessons: [lesson(1, 'Bài một'), lesson(2, 'Bài hai')],
+  lessonItems: [
+    entry('l:n5-01', 0, 'kanji', 'k:学', '学'),
+    entry('l:n5-01', 1, 'vocab', 'v:9000002', '学校'),
+    entry('l:n5-02', 0, 'kanji', 'k:晴', '晴'),
+    entry('l:n5-02', 1, 'vocab', 'v:9000001', '晴れ'),
+    entry('l:n5-02', 2, 'grammar', null, '～ている'),
+  ],
+};
+
+function setup() {
+  const ctx = createTestContext(FIXTURE);
+  const app = createApp(loadConfig({}), { services: ctx });
+  const get = async (path: string) => {
+    const res = await app.request(`/api${path}`);
+    return { status: res.status, body: await res.json() };
+  };
+  return { ctx, get };
+}
+
+describe('GET /api/curriculum', () => {
+  it('lists the lessons of a level with their progress', async () => {
+    const { ctx, get } = setup();
+    completeLesson(ctx, ['k:学']);
+    const res = curriculumResponseSchema.parse((await get('/curriculum?level=N5')).body);
+    expect(res.levels).toEqual(['N5']);
+    expect(res.lessons.map((l) => [l.number, l.title, l.counts])).toEqual([
+      [1, 'Bài một', { total: 2, learned: 1, available: 0, locked: 1, pending: 0 }],
+      [2, 'Bài hai', { total: 3, learned: 0, available: 1, locked: 1, pending: 1 }],
+    ]);
+  });
+
+  it('lesson detail: entries with status, pending grammar, neighbours', async () => {
+    const { get } = setup();
+    const res = curriculumLessonSchema.parse((await get('/curriculum/lessons/l:n5-02')).body);
+    expect(res).toMatchObject({ number: 2, prevId: 'l:n5-01', nextId: null });
+    expect(res.entries.map((e) => [e.kind, e.label, e.status])).toEqual([
+      ['kanji', '晴', 'available'],
+      ['vocab', '晴れ', 'locked'],
+      ['grammar', '～ている', null],
+    ]);
+    expect(res.entries[0]?.meaning).toContain('trời nắng');
+    expect((await get('/curriculum/lessons/l:n5-99')).status).toBe(404);
+  });
+});
+
+describe('GET /api/lessons/next?lesson=', () => {
+  it('"Học bài này" takes the batch from that lesson only', async () => {
+    const { get } = setup();
+    const all = lessonsNextResponseSchema.parse((await get('/lessons/next')).body);
+    expect(all.batch?.itemIds[0]).toBe('k:晴'); // the fixture's global order
+    const two = lessonsNextResponseSchema.parse((await get('/lessons/next?lesson=l:n5-01')).body);
+    expect(two.batch?.itemIds).toEqual(['k:学']);
+    expect(two.available).toBe(1);
+    expect((await get('/lessons/next?lesson=l:n5-09')).status).toBe(404);
+  });
+});
+
+describe('POST /api/items/:id/unlock ("học vượt", S1.3)', () => {
+  it('a locked word of a lesson becomes available and joins that lesson queue', async () => {
+    const { ctx, get } = setup();
+    const app = createApp(loadConfig({}), { services: ctx });
+    const unlock = (id: string) =>
+      app.request(`/api/items/${encodeURIComponent(id)}/unlock`, { method: 'POST' });
+
+    const res = await unlock('v:9000001');
+    expect(res.status).toBe(200);
+    expect(unlockItemResponseSchema.parse(await res.json())).toEqual({
+      itemId: 'v:9000001',
+      status: 'available',
+    });
+    const two = lessonsNextResponseSchema.parse((await get('/lessons/next?lesson=l:n5-02')).body);
+    expect(two.available).toBe(2); // 晴 + the word learned ahead
+    // already learnable → unchanged; unknown → 404
+    expect(((await (await unlock('k:晴')).json()) as { status: string }).status).toBe('available');
+    expect((await unlock('k:無')).status).toBe(404);
+  });
+});

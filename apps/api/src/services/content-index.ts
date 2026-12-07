@@ -30,6 +30,15 @@ export class ContentIndex {
   readonly confusable = new Map<string, string[]>();
   /** Personal items of user.db (specs.md S8.3, S13) – not in content.db; see services/personal.ts. */
   readonly personal = new Set<string>();
+  /** Lessons of the curriculum in order (specs.md S17) and the lesson of each item in one. */
+  readonly lessons: {
+    id: string;
+    jlptLevel: JlptLevel;
+    number: number;
+    title: string;
+    reviewed: boolean;
+  }[] = [];
+  readonly lessonOf = new Map<string, string>();
   /** Word data of personal items, built from dict_entries (services/personal.ts). */
   readonly personalVocab = new Map<string, unknown>();
 
@@ -52,6 +61,17 @@ export class ContentIndex {
     for (const link of db.select().from(contentSchema.itemLinks).all()) {
       if (link.kind === 'requires') push(this.requires, link.fromId, link.toId);
       if (link.kind === 'confusable') push(this.confusable, link.fromId, link.toId);
+    }
+    const levelOrder = (l: JlptLevel) => ['N5', 'N4', 'N3', 'N2', 'N1'].indexOf(l);
+    this.lessons.push(
+      ...db
+        .select()
+        .from(contentSchema.lessons)
+        .all()
+        .sort((a, b) => levelOrder(a.jlptLevel) - levelOrder(b.jlptLevel) || a.number - b.number),
+    );
+    for (const li of db.select().from(contentSchema.lessonItems).all()) {
+      if (li.itemId && !this.lessonOf.has(li.itemId)) this.lessonOf.set(li.itemId, li.lessonId);
     }
     for (const ri of db.select().from(contentSchema.ruleItems).all()) {
       push(this.rulesOfItem, ri.itemId, ri.ruleId);

@@ -27,6 +27,8 @@ export interface ContentFixture {
   sentences?: Row[];
   sentenceWords?: Row[];
   kanjiRef?: Row[];
+  lessons?: Row[];
+  lessonItems?: Row[];
 }
 
 const TABLES: Record<keyof ContentFixture, string> = {
@@ -45,6 +47,8 @@ const TABLES: Record<keyof ContentFixture, string> = {
   sentences: 'sentences',
   sentenceWords: 'sentence_words',
   kanjiRef: 'kanji_ref',
+  lessons: 'lessons',
+  lessonItems: 'lesson_items',
 };
 
 const snake = (s: string) => s.replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`);
@@ -218,6 +222,45 @@ export const RULE_CONTENT: ContentFixture = {
   ],
   ruleItems: [
     { ruleId: 'r:han-viet-nh-to-ei', itemId: 'k:晴', note: 'tình → セイ', role: 'example' },
+  ],
+};
+
+/**
+ * Two N5 lessons over RULE_CONTENT for the e2e (specs.md S17): lesson 1 = the rule, 晴, 晴れ and a
+ * grammar point without content (pending); lesson 2 = 学, 学校.
+ */
+const lessonEntry = (
+  lessonId: string,
+  order: number,
+  kind: string,
+  itemId: string | null,
+  label: string,
+) => ({
+  lessonId,
+  itemId,
+  entry: itemId ?? label,
+  kind,
+  label,
+  order,
+});
+export const CURRICULUM_LESSONS: ContentFixture = {
+  lessons: [
+    { id: 'l:n5-01', jlptLevel: 'N5', number: 1, title: 'Bài một', reviewed: false },
+    { id: 'l:n5-02', jlptLevel: 'N5', number: 2, title: 'Bài hai', reviewed: false },
+  ],
+  lessonItems: [
+    lessonEntry(
+      'l:n5-01',
+      0,
+      'rule',
+      'r:han-viet-nh-to-ei',
+      'Hán Việt tận cùng -nh → âm On tận cùng イ',
+    ),
+    lessonEntry('l:n5-01', 1, 'kanji', 'k:晴', '晴'),
+    lessonEntry('l:n5-01', 2, 'vocab', 'v:9000001', '晴れ'),
+    lessonEntry('l:n5-01', 3, 'grammar', null, '～ている'),
+    lessonEntry('l:n5-02', 0, 'kanji', 'k:学', '学'),
+    lessonEntry('l:n5-02', 1, 'vocab', 'v:9000002', '学校'),
   ],
 };
 

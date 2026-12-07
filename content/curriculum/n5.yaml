@@ -1,0 +1,944 @@
+# Giáo trình N5 theo bài (specs.md S17). Khung: Minna no Nihongo I, bài 1–25 – chỉ thứ tự và tên điểm ngữ pháp.
+# title/grammar/rules: soạn tay (ai-draft, chờ Long duyệt). kanji/vocab: `generate-curriculum` chia từ danh sách tanos
+# (kanji đều theo thứ tự danh sách; từ vào bài sớm nhất có đủ kanji của nó) – chạy lại chỉ thay kanji/vocab.
+level: N5
+frame: "Minna no Nihongo I, bài 1–25 – chỉ thứ tự và tên điểm ngữ pháp"
+source: "ai-draft"
+reviewed: false
+lessons:
+  - number: 1
+    title: "Tự giới thiệu ở công ty"
+    grammar:
+      - { id: "g:n-wa-n-desu", pattern: "N1 は N2 です" }
+      - { id: "g:ja-arimasen", pattern: "N1 は N2 じゃ（では）ありません" }
+      - { id: "g:ka-question", pattern: "S か（câu hỏi）" }
+      - { id: "g:mo-also", pattern: "N も" }
+      - { id: "g:no-belonging", pattern: "N1 の N2（thuộc về）" }
+      - { id: "g:san-suffix", pattern: "～さん" }
+    rules: ["r:hv-n-m-on-n", "r:hv-c-ch-on-ku-ki", "r:hv-t-on-tsu-chi", "r:special-reading-n5", "r:numbers-days", "r:sound-change-sokuon"]
+    kanji: ["k:日", "k:一", "k:国", "k:人"]
+    vocab:
+      - { form: "明日", reading: "あした" }
+      - { form: "一", reading: "いち" }
+      - { form: "一日", reading: "いちにち" }
+      - { form: "一緒", reading: "いっしょ" }
+      - { form: "一昨日", reading: "おととい" }
+      - { form: "昨日", reading: "きのう" }
+      - { form: "国", reading: "くに" }
+      - { form: "一日", reading: "ついたち" }
+      - { form: "日曜日", reading: "にちようび" }
+      - { form: "人", reading: "ひと" }
+      - { form: "一つ", reading: "ひとつ" }
+      - { form: "一人", reading: "ひとり" }
+      - { form: "もう一度", reading: "もういちど" }
+      - { form: "会う", reading: "あう" }
+      - { form: "青", reading: "あお" }
+      - { form: "青い", reading: "あおい" }
+      - { form: "赤", reading: "あか" }
+      - { form: "赤い", reading: "あかい" }
+      - { form: "明い", reading: "あかるい" }
+      - { form: "秋", reading: "あき" }
+      - { form: "開く", reading: "あく" }
+      - { form: "開ける", reading: "あける" }
+      - { form: "朝", reading: "あさ" }
+      - { form: "朝御飯", reading: "あさごはん" }
+      - { form: "あさって", reading: "あさって" }
+      - { form: "足", reading: "あし" }
+      - { form: "あそこ", reading: "あそこ" }
+      - { form: "遊ぶ", reading: "あそぶ" }
+      - { form: "暖かい", reading: "あたたかい" }
+      - { form: "頭", reading: "あたま" }
+      - { form: "新しい", reading: "あたらしい" }
+      - { form: "あちら", reading: "あちら" }
+  - number: 2
+    title: "Đồ vật trên bàn làm việc"
+    grammar:
+      - { id: "g:kore-sore-are", pattern: "これ／それ／あれ" }
+      - { id: "g:kono-sono-ano", pattern: "この／その／あの N" }
+      - { id: "g:sou-desu", pattern: "そうです／そうじゃありません" }
+      - { id: "g:ka-choice", pattern: "S1 か、S2 か" }
+      - { id: "g:no-content", pattern: "N1 の N2（nội dung, loại）" }
+    rules: ["r:hv-p-on-u", "r:katakana-loanwords"]
+    kanji: ["k:年", "k:大", "k:十"]
+    vocab:
+      - { form: "大きい", reading: "おおきい" }
+      - { form: "大きな", reading: "おおきな" }
+      - { form: "大勢", reading: "おおぜい" }
+      - { form: "一昨年", reading: "おととし" }
+      - { form: "大人", reading: "おとな" }
+      - { form: "去年", reading: "きょねん" }
+      - { form: "十", reading: "じゅう" }
+      - { form: "大使館", reading: "たいしかん" }
+      - { form: "大丈夫", reading: "だいじょうぶ" }
+      - { form: "大好き", reading: "だいすき" }
+      - { form: "大切", reading: "たいせつ" }
+      - { form: "十日", reading: "とおか" }
+      - { form: "年", reading: "とし" }
+      - { form: "暑い", reading: "あつい" }
+      - { form: "熱い", reading: "あつい" }
+      - { form: "厚い", reading: "あつい" }
+      - { form: "あなた", reading: "あなた" }
+      - { form: "兄", reading: "あに" }
+      - { form: "姉", reading: "あね" }
+      - { form: "あの", reading: "あの" }
+      - { form: "アパート", reading: "アパート" }
+      - { form: "あびる", reading: "あびる" }
+      - { form: "危ない", reading: "あぶない" }
+      - { form: "甘い", reading: "あまい" }
+      - { form: "あまり", reading: "あまり" }
+      - { form: "飴", reading: "あめ" }
+      - { form: "洗う", reading: "あらう" }
+      - { form: "ある", reading: "ある" }
+      - { form: "歩く", reading: "あるく" }
+      - { form: "あれ", reading: "あれ" }
+      - { form: "いい", reading: "いい" }
+      - { form: "よい", reading: "よい" }
+  - number: 3
+    title: "Phòng ban ở đâu"
+    grammar:
+      - { id: "g:koko-soko-asoko", pattern: "ここ／そこ／あそこ／こちら" }
+      - { id: "g:place-desu", pattern: "N は 場所 です" }
+      - { id: "g:doko-dochira", pattern: "どこ／どちら" }
+      - { id: "g:no-origin", pattern: "N1 の N2（xuất xứ）" }
+      - { id: "g:ikura", pattern: "いくら" }
+    rules: ["r:hv-ng-on-u", "r:suru-verb-kango"]
+    kanji: ["k:二", "k:本", "k:中"]
+    vocab:
+      - { form: "中", reading: "なか" }
+      - { form: "二", reading: "に" }
+      - { form: "二十歳", reading: "はたち" }
+      - { form: "二十日", reading: "はつか" }
+      - { form: "二つ", reading: "ふたつ" }
+      - { form: "二人", reading: "ふたり" }
+      - { form: "二日", reading: "ふつか" }
+      - { form: "本", reading: "ほん" }
+      - { form: "本棚", reading: "ほんだな" }
+      - { form: "いいえ", reading: "いいえ" }
+      - { form: "言う", reading: "いう" }
+      - { form: "家", reading: "いえ" }
+      - { form: "いかが", reading: "いかが" }
+      - { form: "いくつ", reading: "いくつ" }
+      - { form: "いくら", reading: "いくら" }
+      - { form: "池", reading: "いけ" }
+      - { form: "医者", reading: "いしゃ" }
+      - { form: "いす", reading: "いす" }
+      - { form: "忙しい", reading: "いそがしい" }
+      - { form: "痛い", reading: "いたい" }
+      - { form: "いちばん", reading: "いちばん" }
+      - { form: "いつ", reading: "いつ" }
+      - { form: "いつも", reading: "いつも" }
+      - { form: "犬", reading: "いぬ" }
+      - { form: "意味", reading: "いみ" }
+      - { form: "妹", reading: "いもうと" }
+      - { form: "嫌", reading: "いや" }
+      - { form: "居る", reading: "いる" }
+  - number: 4
+    title: "Giờ làm việc"
+    grammar:
+      - { id: "g:ji-fun", pattern: "～時～分" }
+      - { id: "g:masu-tenses", pattern: "V ます／ません／ました／ませんでした" }
+      - { id: "g:ni-time", pattern: "N（thời điểm）に V" }
+      - { id: "g:kara-made", pattern: "N1 から N2 まで" }
+      - { id: "g:to-and", pattern: "N1 と N2" }
+      - { id: "g:ne-particle", pattern: "S ね" }
+    rules: []
+    kanji: ["k:長", "k:出", "k:三"]
+    vocab:
+      - { form: "三", reading: "さん" }
+      - { form: "出す", reading: "だす" }
+      - { form: "出かける", reading: "でかける" }
+      - { form: "出口", reading: "でぐち" }
+      - { form: "出る", reading: "でる" }
+      - { form: "長い", reading: "ながい" }
+      - { form: "三日", reading: "みっか" }
+      - { form: "三つ", reading: "みっつ" }
+      - { form: "要る", reading: "いる" }
+      - { form: "色", reading: "いろ" }
+      - { form: "いろいろ", reading: "いろいろ" }
+      - { form: "薄い", reading: "うすい" }
+      - { form: "歌", reading: "うた" }
+      - { form: "歌う", reading: "うたう" }
+      - { form: "海", reading: "うみ" }
+      - { form: "売る", reading: "うる" }
+      - { form: "煩い", reading: "うるさい" }
+      - { form: "絵", reading: "え" }
+      - { form: "映画", reading: "えいが" }
+      - { form: "映画館", reading: "えいがかん" }
+      - { form: "ええ", reading: "ええ" }
+      - { form: "駅", reading: "えき" }
+      - { form: "エレベーター", reading: "エレベーター" }
+      - { form: "鉛筆", reading: "えんぴつ" }
+      - { form: "おいしい", reading: "おいしい" }
+      - { form: "多い", reading: "おおい" }
+      - { form: "起きる", reading: "おきる" }
+  - number: 5
+    title: "Đi công tác"
+    grammar:
+      - { id: "g:e-iku", pattern: "N（nơi）へ 行きます／来ます／帰ります" }
+      - { id: "g:mo-negative", pattern: "どこ［へ］も 行きません" }
+      - { id: "g:de-means", pattern: "N（phương tiện）で" }
+      - { id: "g:to-with", pattern: "N（người）と V" }
+      - { id: "g:itsu", pattern: "いつ" }
+      - { id: "g:yo-particle", pattern: "S よ" }
+    rules: []
+    kanji: ["k:時", "k:行", "k:見"]
+    vocab:
+      - { form: "行く", reading: "いく" }
+      - { form: "銀行", reading: "ぎんこう" }
+      - { form: "時々", reading: "ときどき" }
+      - { form: "時計", reading: "とけい" }
+      - { form: "飛行機", reading: "ひこうき" }
+      - { form: "見せる", reading: "みせる" }
+      - { form: "見る", reading: "みる" }
+      - { form: "旅行", reading: "りょこう" }
+      - { form: "置く", reading: "おく" }
+      - { form: "奥さん", reading: "おくさん" }
+      - { form: "お酒", reading: "おさけ" }
+      - { form: "お皿", reading: "おさら" }
+      - { form: "教える", reading: "おしえる" }
+      - { form: "押す", reading: "おす" }
+      - { form: "遅い", reading: "おそい" }
+      - { form: "お茶", reading: "おちゃ" }
+      - { form: "お手洗い", reading: "おてあらい" }
+      - { form: "弟", reading: "おとうと" }
+      - { form: "おなか", reading: "おなか" }
+      - { form: "同じ", reading: "おなじ" }
+      - { form: "お兄さん", reading: "おにいさん" }
+      - { form: "お姉さん", reading: "おねえさん" }
+      - { form: "おばあさん", reading: "おばあさん" }
+      - { form: "お風呂", reading: "おふろ" }
+      - { form: "お弁当", reading: "おべんとう" }
+      - { form: "覚える", reading: "おぼえる" }
+      - { form: "おまわりさん", reading: "おまわりさん" }
+  - number: 6
+    title: "Rủ đồng nghiệp"
+    grammar:
+      - { id: "g:wo-object", pattern: "N を V" }
+      - { id: "g:wo-shimasu", pattern: "N を します" }
+      - { id: "g:nani-wo", pattern: "何を しますか" }
+      - { id: "g:de-place", pattern: "N（nơi）で V" }
+      - { id: "g:masenka", pattern: "V ませんか" }
+      - { id: "g:mashou", pattern: "V ましょう" }
+    rules: []
+    kanji: ["k:月", "k:後", "k:前"]
+    vocab:
+      - { form: "後", reading: "あと" }
+      - { form: "後ろ", reading: "うしろ" }
+      - { form: "月曜日", reading: "げつようび" }
+      - { form: "一月", reading: "ひとつき" }
+      - { form: "前", reading: "まえ" }
+      - { form: "重い", reading: "おもい" }
+      - { form: "おもしろい", reading: "おもしろい" }
+      - { form: "泳ぐ", reading: "およぐ" }
+      - { form: "降りる", reading: "おりる" }
+      - { form: "終る", reading: "おわる" }
+      - { form: "音楽", reading: "おんがく" }
+      - { form: "会社", reading: "かいしゃ" }
+      - { form: "階段", reading: "かいだん" }
+      - { form: "買い物", reading: "かいもの" }
+      - { form: "買う", reading: "かう" }
+      - { form: "返す", reading: "かえす" }
+      - { form: "帰る", reading: "かえる" }
+      - { form: "かかる", reading: "かかる" }
+      - { form: "かぎ", reading: "かぎ" }
+      - { form: "かける", reading: "かける" }
+      - { form: "傘", reading: "かさ" }
+      - { form: "貸す", reading: "かす" }
+      - { form: "風", reading: "かぜ" }
+      - { form: "風邪", reading: "かぜ" }
+  - number: 7
+    title: "Tặng quà, cho mượn"
+    grammar:
+      - { id: "g:de-tool", pattern: "N（dụng cụ）で V" }
+      - { id: "g:go-de", pattern: "「từ」は ～語で 何ですか" }
+      - { id: "g:ni-agemasu", pattern: "N（người）に あげます／貸します／教えます" }
+      - { id: "g:ni-moraimasu", pattern: "N（người）に もらいます／借ります／習います" }
+      - { id: "g:mou-mashita", pattern: "もう V ました" }
+    rules: ["r:hv-nh-on-i", "r:radical-gate", "r:on-kun-basic"]
+    kanji: ["k:生", "k:五", "k:間", "k:上"]
+    vocab:
+      - { form: "上げる", reading: "あげる" }
+      - { form: "五日", reading: "いつか" }
+      - { form: "五つ", reading: "いつつ" }
+      - { form: "上", reading: "うえ" }
+      - { form: "生まれる", reading: "うまれる" }
+      - { form: "上着", reading: "うわぎ" }
+      - { form: "五", reading: "ご" }
+      - { form: "時間", reading: "じかん" }
+      - { form: "上手", reading: "じょうず" }
+      - { form: "生徒", reading: "せいと" }
+      - { form: "誕生日", reading: "たんじょうび" }
+      - { form: "家族", reading: "かぞく" }
+      - { form: "方", reading: "かた" }
+      - { form: "カップ", reading: "カップ" }
+      - { form: "家庭", reading: "かてい" }
+      - { form: "角", reading: "かど" }
+      - { form: "かばん", reading: "かばん" }
+      - { form: "花瓶", reading: "かびん" }
+      - { form: "紙", reading: "かみ" }
+      - { form: "カメラ", reading: "カメラ" }
+      - { form: "辛い", reading: "からい" }
+      - { form: "体", reading: "からだ" }
+      - { form: "借りる", reading: "かりる" }
+      - { form: "軽い", reading: "かるい" }
+      - { form: "カレー", reading: "カレー" }
+      - { form: "カレンダー", reading: "カレンダー" }
+      - { form: "かわいい", reading: "かわいい" }
+      - { form: "漢字", reading: "かんじ" }
+      - { form: "黄色", reading: "きいろ" }
+      - { form: "黄色い", reading: "きいろい" }
+  - number: 8
+    title: "Miêu tả công ty, đồng nghiệp"
+    grammar:
+      - { id: "g:adjectives", pattern: "Tính từ い／な" }
+      - { id: "g:adj-desu", pattern: "N は なA［な］です／いA です" }
+      - { id: "g:adj-noun", pattern: "なA な N／いA N" }
+      - { id: "g:totemo-amari", pattern: "とても／あまり" }
+      - { id: "g:dou-desuka", pattern: "N は どうですか" }
+      - { id: "g:donna", pattern: "N1 は どんな N2 ですか" }
+      - { id: "g:ga-but", pattern: "S1 が、S2（nhưng）" }
+      - { id: "g:dore", pattern: "どれ" }
+    rules: []
+    kanji: ["k:東", "k:四", "k:今"]
+    vocab:
+      - { form: "今", reading: "いま" }
+      - { form: "今日", reading: "きょう" }
+      - { form: "今朝", reading: "けさ" }
+      - { form: "今年", reading: "ことし" }
+      - { form: "今月", reading: "こんげつ" }
+      - { form: "今週", reading: "こんしゅう" }
+      - { form: "今晩", reading: "こんばん" }
+      - { form: "四", reading: "し" }
+      - { form: "東", reading: "ひがし" }
+      - { form: "四日", reading: "よっか" }
+      - { form: "四つ", reading: "よっつ" }
+      - { form: "消える", reading: "きえる" }
+      - { form: "ギター", reading: "ギター" }
+      - { form: "汚い", reading: "きたない" }
+      - { form: "喫茶店", reading: "きっさてん" }
+      - { form: "切手", reading: "きって" }
+      - { form: "切符", reading: "きっぷ" }
+      - { form: "牛肉", reading: "ぎゅうにく" }
+      - { form: "牛乳", reading: "ぎゅうにゅう" }
+      - { form: "教室", reading: "きょうしつ" }
+      - { form: "兄弟", reading: "きょうだい" }
+      - { form: "嫌い", reading: "きらい" }
+      - { form: "切る", reading: "きる" }
+      - { form: "着る", reading: "きる" }
+      - { form: "きれい", reading: "きれい" }
+      - { form: "キロ", reading: "キロ" }
+      - { form: "キログラム", reading: "キログラム" }
+      - { form: "キロメートル", reading: "キロメートル" }
+      - { form: "薬", reading: "くすり" }
+      - { form: "ください", reading: "ください" }
+  - number: 9
+    title: "Sở thích và khả năng"
+    grammar:
+      - { id: "g:ga-suki", pattern: "N が 好きです／嫌いです／上手です／下手です" }
+      - { id: "g:ga-arimasu-have", pattern: "N が あります（có, sở hữu）" }
+      - { id: "g:ga-wakarimasu", pattern: "N が わかります" }
+      - { id: "g:degree-adverbs", pattern: "よく／だいたい／たくさん／少し／あまり／全然" }
+      - { id: "g:kara-reason", pattern: "S1 から、S2（lý do）" }
+      - { id: "g:doushite", pattern: "どうして" }
+    rules: []
+    kanji: ["k:金", "k:九", "k:入"]
+    vocab:
+      - { form: "入口", reading: "いりぐち" }
+      - { form: "入れる", reading: "いれる" }
+      - { form: "お金", reading: "おかね" }
+      - { form: "九", reading: "きゅう" }
+      - { form: "金曜日", reading: "きんようび" }
+      - { form: "九日", reading: "ここのか" }
+      - { form: "九つ", reading: "ここのつ" }
+      - { form: "入る", reading: "はいる" }
+      - { form: "果物", reading: "くだもの" }
+      - { form: "口", reading: "くち" }
+      - { form: "靴", reading: "くつ" }
+      - { form: "曇り", reading: "くもり" }
+      - { form: "曇る", reading: "くもる" }
+      - { form: "暗い", reading: "くらい" }
+      - { form: "クラス", reading: "クラス" }
+      - { form: "グラム", reading: "グラム" }
+      - { form: "黒", reading: "くろ" }
+      - { form: "黒い", reading: "くろい" }
+      - { form: "警官", reading: "けいかん" }
+      - { form: "消す", reading: "けす" }
+      - { form: "結構", reading: "けっこう" }
+      - { form: "結婚", reading: "けっこん" }
+      - { form: "玄関", reading: "げんかん" }
+      - { form: "公園", reading: "こうえん" }
+      - { form: "交差点", reading: "こうさてん" }
+      - { form: "紅茶", reading: "こうちゃ" }
+  - number: 10
+    title: "Ở đâu, có gì"
+    grammar:
+      - { id: "g:arimasu-imasu", pattern: "N が あります／います" }
+      - { id: "g:place-ni-ga", pattern: "場所 に N が あります／います" }
+      - { id: "g:n-wa-place-ni", pattern: "N は 場所 に あります／います" }
+      - { id: "g:position", pattern: "N1 の N2（vị trí: 上・下・前・後ろ…）" }
+      - { id: "g:ya-nado", pattern: "N1 や N2［など］" }
+    rules: []
+    kanji: ["k:学", "k:高", "k:円"]
+    vocab:
+      - { form: "学生", reading: "がくせい" }
+      - { form: "大学", reading: "だいがく" }
+      - { form: "高い", reading: "たかい" }
+      - { form: "留学生", reading: "りゅうがくせい" }
+      - { form: "交番", reading: "こうばん" }
+      - { form: "声", reading: "こえ" }
+      - { form: "コート", reading: "コート" }
+      - { form: "コーヒー", reading: "コーヒー" }
+      - { form: "ここ", reading: "ここ" }
+      - { form: "答える", reading: "こたえる" }
+      - { form: "こちら", reading: "こちら" }
+      - { form: "コップ", reading: "コップ" }
+      - { form: "言葉", reading: "ことば" }
+      - { form: "この", reading: "この" }
+      - { form: "御飯", reading: "ごはん" }
+      - { form: "コピーする", reading: "コピーする" }
+      - { form: "困る", reading: "こまる" }
+      - { form: "これ", reading: "これ" }
+      - { form: "こんな", reading: "こんな" }
+      - { form: "さあ", reading: "さあ" }
+      - { form: "財布", reading: "さいふ" }
+      - { form: "魚", reading: "さかな" }
+      - { form: "咲く", reading: "さく" }
+  - number: 11
+    title: "Đếm số lượng"
+    grammar:
+      - { id: "g:counters", pattern: "Số đếm ～つ／～人／～台／～枚／～回" }
+      - { id: "g:quantity-verb", pattern: "Số lượng + V" }
+      - { id: "g:period-ni-times", pattern: "Khoảng thời gian に ～回 V" }
+      - { id: "g:dake", pattern: "Số lượng／N だけ" }
+    rules: []
+    kanji: ["k:子", "k:外", "k:八"]
+    vocab:
+      - { form: "お菓子", reading: "おかし" }
+      - { form: "外国", reading: "がいこく" }
+      - { form: "外国人", reading: "がいこくじん" }
+      - { form: "子供", reading: "こども" }
+      - { form: "外", reading: "そと" }
+      - { form: "八", reading: "はち" }
+      - { form: "帽子", reading: "ぼうし" }
+      - { form: "八つ", reading: "やっつ" }
+      - { form: "八日", reading: "ようか" }
+      - { form: "作文", reading: "さくぶん" }
+      - { form: "差す", reading: "さす" }
+      - { form: "雑誌", reading: "ざっし" }
+      - { form: "砂糖", reading: "さとう" }
+      - { form: "寒い", reading: "さむい" }
+      - { form: "散歩", reading: "さんぽする" }
+      - { form: "塩", reading: "しお" }
+      - { form: "しかし", reading: "しかし" }
+      - { form: "仕事", reading: "しごと" }
+      - { form: "静か", reading: "しずか" }
+      - { form: "質問", reading: "しつもん" }
+      - { form: "死ぬ", reading: "しぬ" }
+      - { form: "字引", reading: "じびき" }
+      - { form: "自分", reading: "じぶん" }
+      - { form: "閉まる", reading: "しまる" }
+      - { form: "閉める", reading: "しめる" }
+      - { form: "締める", reading: "しめる" }
+      - { form: "じゃ", reading: "じゃ" }
+      - { form: "写真", reading: "しゃしん" }
+  - number: 12
+    title: "So sánh phương án"
+    grammar:
+      - { id: "g:past-noun-adj", pattern: "Quá khứ của danh từ／tính từ（でした／かったです）" }
+      - { id: "g:yori", pattern: "N1 は N2 より Adj です" }
+      - { id: "g:dochira-ga", pattern: "N1 と N2 と どちらが Adj ですか" }
+      - { id: "g:ichiban", pattern: "N［の 中］で 何／どこ／だれ／いつ が いちばん Adj ですか" }
+    rules: []
+    kanji: ["k:六", "k:下", "k:来"]
+    vocab:
+      - { form: "靴下", reading: "くつした" }
+      - { form: "来る", reading: "くる" }
+      - { form: "さ来年", reading: "さらいねん" }
+      - { form: "下", reading: "した" }
+      - { form: "地下鉄", reading: "ちかてつ" }
+      - { form: "下手", reading: "へた" }
+      - { form: "六日", reading: "むいか" }
+      - { form: "六つ", reading: "むっつ" }
+      - { form: "来月", reading: "らいげつ" }
+      - { form: "来週", reading: "らいしゅう" }
+      - { form: "来年", reading: "らいねん" }
+      - { form: "廊下", reading: "ろうか" }
+      - { form: "六", reading: "ろく" }
+      - { form: "シャツ", reading: "シャツ" }
+      - { form: "シャワー", reading: "シャワー" }
+      - { form: "授業", reading: "じゅぎょう" }
+      - { form: "宿題", reading: "しゅくだい" }
+      - { form: "丈夫", reading: "じょうぶ" }
+      - { form: "しょうゆ", reading: "しょうゆ" }
+      - { form: "知る", reading: "しる" }
+      - { form: "吸う", reading: "すう" }
+      - { form: "スカート", reading: "スカート" }
+      - { form: "好き", reading: "すき" }
+      - { form: "少ない", reading: "すくない" }
+      - { form: "すぐに", reading: "すぐに" }
+      - { form: "少し", reading: "すこし" }
+      - { form: "涼しい", reading: "すずしい" }
+      - { form: "ストーブ", reading: "ストーブ" }
+      - { form: "スプーン", reading: "スプーン" }
+      - { form: "スポーツ", reading: "スポーツ" }
+      - { form: "ズボン", reading: "ズボン" }
+      - { form: "住む", reading: "すむ" }
+  - number: 13
+    title: "Mong muốn"
+    grammar:
+      - { id: "g:ga-hoshii", pattern: "N が 欲しいです" }
+      - { id: "g:tai", pattern: "V ます-stem たいです" }
+      - { id: "g:ni-iku-purpose", pattern: "N（nơi）へ V ます-stem／N に 行きます（mục đích）" }
+      - { id: "g:dokoka-nanika", pattern: "どこか／何か" }
+      - { id: "g:go-o-prefix", pattern: "ご～／お～" }
+    rules: []
+    kanji: ["k:気", "k:小", "k:七", "k:山"]
+    vocab:
+      - { form: "元気", reading: "げんき" }
+      - { form: "七", reading: "しち" }
+      - { form: "小さい", reading: "ちいさい" }
+      - { form: "小さな", reading: "ちいさな" }
+      - { form: "七つ", reading: "ななつ" }
+      - { form: "七日", reading: "なのか" }
+      - { form: "病気", reading: "びょうき" }
+      - { form: "山", reading: "やま" }
+      - { form: "スリッパ", reading: "スリッパ" }
+      - { form: "する", reading: "する" }
+      - { form: "座る", reading: "すわる" }
+      - { form: "背", reading: "せ" }
+      - { form: "セーター", reading: "セーター" }
+      - { form: "せっけん", reading: "せっけん" }
+      - { form: "背広", reading: "せびろ" }
+      - { form: "狭い", reading: "せまい" }
+      - { form: "ゼロ", reading: "ゼロ" }
+      - { form: "洗濯", reading: "せんたく" }
+      - { form: "全部", reading: "ぜんぶ" }
+      - { form: "掃除", reading: "そうじする" }
+      - { form: "そうして", reading: "そうして" }
+      - { form: "そして", reading: "そして" }
+      - { form: "そこ", reading: "そこ" }
+      - { form: "そちら", reading: "そちら" }
+      - { form: "その", reading: "その" }
+      - { form: "そば", reading: "そば" }
+      - { form: "空", reading: "そら" }
+  - number: 14
+    title: "Nhờ vả lịch sự"
+    grammar:
+      - { id: "g:te-form", pattern: "Thể て" }
+      - { id: "g:te-kudasai", pattern: "V て ください" }
+      - { id: "g:te-iru-progress", pattern: "V て います（đang làm）" }
+      - { id: "g:mashouka", pattern: "V ましょうか" }
+      - { id: "g:ga-observe", pattern: "N が V（hiện tượng quan sát được）" }
+      - { id: "g:ga-intro", pattern: "S1 が、S2（mở đầu câu）" }
+    rules: ["r:radical-speech", "r:radical-woman"]
+    kanji: ["k:話", "k:女", "k:北"]
+    vocab:
+      - { form: "女", reading: "おんな" }
+      - { form: "女の子", reading: "おんなのこ" }
+      - { form: "北", reading: "きた" }
+      - { form: "話", reading: "はなし" }
+      - { form: "話す", reading: "はなす" }
+      - { form: "それ", reading: "それ" }
+      - { form: "それから", reading: "それから" }
+      - { form: "それでは", reading: "それでは" }
+      - { form: "台所", reading: "だいどころ" }
+      - { form: "たいへん", reading: "たいへん" }
+      - { form: "たくさん", reading: "たくさん" }
+      - { form: "タクシー", reading: "タクシー" }
+      - { form: "立つ", reading: "たつ" }
+      - { form: "たて", reading: "たて" }
+      - { form: "建物", reading: "たてもの" }
+      - { form: "楽しい", reading: "たのしい" }
+      - { form: "頼む", reading: "たのむ" }
+      - { form: "たばこ", reading: "たばこ" }
+      - { form: "たぶん", reading: "たぶん" }
+      - { form: "卵", reading: "たまご" }
+      - { form: "誰", reading: "だれ" }
+      - { form: "だんだん", reading: "だんだん" }
+      - { form: "近い", reading: "ちかい" }
+      - { form: "違う", reading: "ちがう" }
+  - number: 15
+    title: "Được phép và bị cấm"
+    grammar:
+      - { id: "g:te-mo-ii", pattern: "V て も いいですか" }
+      - { id: "g:te-wa-ikenai", pattern: "V て は いけません" }
+      - { id: "g:te-iru-state", pattern: "V て います（trạng thái, nghề nghiệp）" }
+      - { id: "g:shitte-imasu", pattern: "知って います／住んで います" }
+    rules: []
+    kanji: ["k:午", "k:百", "k:書"]
+    vocab:
+      - { form: "書く", reading: "かく" }
+      - { form: "午後", reading: "ごご" }
+      - { form: "午前", reading: "ごぜん" }
+      - { form: "辞書", reading: "じしょ" }
+      - { form: "図書館", reading: "としょかん" }
+      - { form: "葉書", reading: "はがき" }
+      - { form: "百", reading: "ひゃく" }
+      - { form: "八百屋", reading: "やおや" }
+      - { form: "近く", reading: "ちかく" }
+      - { form: "地図", reading: "ちず" }
+      - { form: "茶色", reading: "ちゃいろ" }
+      - { form: "ちゃわん", reading: "ちゃわん" }
+      - { form: "ちょうど", reading: "ちょうど" }
+      - { form: "ちょっと", reading: "ちょっと" }
+      - { form: "使う", reading: "つかう" }
+      - { form: "疲れる", reading: "つかれる" }
+      - { form: "次", reading: "つぎ" }
+      - { form: "着く", reading: "つく" }
+      - { form: "机", reading: "つくえ" }
+      - { form: "作る", reading: "つくる" }
+      - { form: "つける", reading: "つける" }
+      - { form: "勤める", reading: "つとめる" }
+      - { form: "つまらない", reading: "つまらない" }
+      - { form: "冷たい", reading: "つめたい" }
+      - { form: "強い", reading: "つよい" }
+      - { form: "手", reading: "て" }
+      - { form: "テープ", reading: "テープ" }
+  - number: 16
+    title: "Trình tự công việc"
+    grammar:
+      - { id: "g:te-te", pattern: "V1 て、V2 て、V3（liệt kê hành động）" }
+      - { id: "g:kute-de", pattern: "いA → くて／N・なA → で" }
+      - { id: "g:te-kara", pattern: "V1 て から V2" }
+      - { id: "g:n-wa-n-ga-adj", pattern: "N1 は N2 が Adj" }
+      - { id: "g:douyatte", pattern: "どうやって" }
+      - { id: "g:dono", pattern: "どれ／どの N" }
+    rules: []
+    kanji: ["k:先", "k:名", "k:川"]
+    vocab:
+      - { form: "川", reading: "かわ" }
+      - { form: "先", reading: "さき" }
+      - { form: "先月", reading: "せんげつ" }
+      - { form: "先週", reading: "せんしゅう" }
+      - { form: "先生", reading: "せんせい" }
+      - { form: "名前", reading: "なまえ" }
+      - { form: "有名", reading: "ゆうめい" }
+      - { form: "テーブル", reading: "テーブル" }
+      - { form: "テープレコーダー", reading: "テープレコーダー" }
+      - { form: "手紙", reading: "てがみ" }
+      - { form: "できる", reading: "できる" }
+      - { form: "テスト", reading: "テスト" }
+      - { form: "では", reading: "では" }
+      - { form: "デパート", reading: "デパート" }
+      - { form: "でも", reading: "でも" }
+      - { form: "テレビ", reading: "テレビ" }
+      - { form: "戸", reading: "と" }
+      - { form: "ドア", reading: "ドア" }
+      - { form: "トイレ", reading: "トイレ" }
+      - { form: "どう", reading: "どう" }
+      - { form: "どうして", reading: "どうして" }
+      - { form: "どうぞ", reading: "どうぞ" }
+      - { form: "動物", reading: "どうぶつ" }
+      - { form: "どうも", reading: "どうも" }
+      - { form: "遠い", reading: "とおい" }
+      - { form: "どこ", reading: "どこ" }
+  - number: 17
+    title: "Quy định ở công ty"
+    grammar:
+      - { id: "g:nai-form", pattern: "Thể ない" }
+      - { id: "g:naide-kudasai", pattern: "V ないで ください" }
+      - { id: "g:nakereba", pattern: "V なければ なりません" }
+      - { id: "g:nakutemo", pattern: "V なくても いいです" }
+      - { id: "g:topic-object", pattern: "N（tân ngữ）は（chủ đề hóa）" }
+      - { id: "g:made-ni", pattern: "N（thời hạn）までに V" }
+    rules: []
+    kanji: ["k:千", "k:水", "k:半"]
+    vocab:
+      - { form: "水曜日", reading: "すいようび" }
+      - { form: "千", reading: "せん" }
+      - { form: "半", reading: "はん" }
+      - { form: "半分", reading: "はんぶん" }
+      - { form: "水", reading: "みず" }
+      - { form: "所", reading: "ところ" }
+      - { form: "どちら", reading: "どちら" }
+      - { form: "とても", reading: "とても" }
+      - { form: "どなた", reading: "どなた" }
+      - { form: "隣", reading: "となり" }
+      - { form: "どの", reading: "どの" }
+      - { form: "飛ぶ", reading: "とぶ" }
+      - { form: "止まる", reading: "とまる" }
+      - { form: "鳥", reading: "とり" }
+      - { form: "とり肉", reading: "とりにく" }
+      - { form: "取る", reading: "とる" }
+      - { form: "撮る", reading: "とる" }
+      - { form: "どれ", reading: "どれ" }
+      - { form: "ナイフ", reading: "ナイフ" }
+      - { form: "鳴く", reading: "なく" }
+      - { form: "無くす", reading: "なくす" }
+      - { form: "なぜ", reading: "なぜ" }
+      - { form: "夏", reading: "なつ" }
+  - number: 18
+    title: "Kỹ năng của tôi"
+    grammar:
+      - { id: "g:dictionary-form", pattern: "Thể từ điển" }
+      - { id: "g:koto-ga-dekiru", pattern: "N／V る こと が できます" }
+      - { id: "g:shumi-koto", pattern: "趣味は N／V る こと です" }
+      - { id: "g:mae-ni", pattern: "V る／N の／Số lượng まえに" }
+      - { id: "g:nakanaka", pattern: "なかなか" }
+      - { id: "g:zehi", pattern: "ぜひ" }
+    rules: ["r:radical-rain"]
+    kanji: ["k:男", "k:西", "k:電"]
+    vocab:
+      - { form: "男", reading: "おとこ" }
+      - { form: "男の子", reading: "おとこのこ" }
+      - { form: "電気", reading: "でんき" }
+      - { form: "電話", reading: "でんわ" }
+      - { form: "西", reading: "にし" }
+      - { form: "など", reading: "など" }
+      - { form: "習う", reading: "ならう" }
+      - { form: "並ぶ", reading: "ならぶ" }
+      - { form: "並べる", reading: "ならべる" }
+      - { form: "なる", reading: "なる" }
+      - { form: "賑やか", reading: "にぎやか" }
+      - { form: "肉", reading: "にく" }
+      - { form: "荷物", reading: "にもつ" }
+      - { form: "ニュース", reading: "ニュース" }
+      - { form: "庭", reading: "にわ" }
+      - { form: "脱ぐ", reading: "ぬぐ" }
+      - { form: "温い", reading: "ぬるい" }
+      - { form: "ネクタイ", reading: "ネクタイ" }
+      - { form: "猫", reading: "ねこ" }
+      - { form: "寝る", reading: "ねる" }
+      - { form: "ノート", reading: "ノート" }
+      - { form: "登る", reading: "のぼる" }
+      - { form: "飲み物", reading: "のみもの" }
+      - { form: "飲む", reading: "のむ" }
+  - number: 19
+    title: "Kinh nghiệm làm việc"
+    grammar:
+      - { id: "g:ta-form", pattern: "Thể た" }
+      - { id: "g:ta-koto-ga-aru", pattern: "V た こと が あります" }
+      - { id: "g:tari-tari", pattern: "V1 たり、V2 たり します" }
+      - { id: "g:naru", pattern: "いA → く なります／N・なA に なります" }
+    rules: []
+    kanji: ["k:校", "k:語", "k:土", "k:木"]
+    vocab:
+      - { form: "英語", reading: "えいご" }
+      - { form: "学校", reading: "がっこう" }
+      - { form: "木", reading: "き" }
+      - { form: "土曜日", reading: "どようび" }
+      - { form: "木曜日", reading: "もくようび" }
+      - { form: "乗る", reading: "のる" }
+      - { form: "歯", reading: "は" }
+      - { form: "パーティー", reading: "パーティー" }
+      - { form: "はい", reading: "はい" }
+      - { form: "灰皿", reading: "はいざら" }
+      - { form: "はく", reading: "はく" }
+      - { form: "箱", reading: "はこ" }
+      - { form: "橋", reading: "はし" }
+      - { form: "始まる", reading: "はじまる" }
+      - { form: "初め", reading: "はじめ" }
+      - { form: "初めて", reading: "はじめて" }
+      - { form: "走る", reading: "はしる" }
+      - { form: "バス", reading: "バス" }
+      - { form: "バター", reading: "バター" }
+      - { form: "働く", reading: "はたらく" }
+      - { form: "花", reading: "はな" }
+      - { form: "鼻", reading: "はな" }
+      - { form: "早い", reading: "はやい" }
+      - { form: "春", reading: "はる" }
+  - number: 20
+    title: "Nói chuyện thân mật"
+    grammar:
+      - { id: "g:plain-form", pattern: "Thể thông thường（普通形）" }
+      - { id: "g:plain-speech", pattern: "Câu văn nói thân mật（dùng 普通形）" }
+    rules: ["r:radical-food"]
+    kanji: ["k:聞", "k:食", "k:車"]
+    vocab:
+      - { form: "聞く", reading: "きく" }
+      - { form: "車", reading: "くるま" }
+      - { form: "自転車", reading: "じてんしゃ" }
+      - { form: "自動車", reading: "じどうしゃ" }
+      - { form: "食堂", reading: "しょくどう" }
+      - { form: "新聞", reading: "しんぶん" }
+      - { form: "食べ物", reading: "たべもの" }
+      - { form: "食べる", reading: "たべる" }
+      - { form: "電車", reading: "でんしゃ" }
+      - { form: "貼る", reading: "はる" }
+      - { form: "晴れ", reading: "はれ" }
+      - { form: "晴れる", reading: "はれる" }
+      - { form: "晩", reading: "ばん" }
+      - { form: "パン", reading: "パン" }
+      - { form: "ハンカチ", reading: "ハンカチ" }
+      - { form: "番号", reading: "ばんごう" }
+      - { form: "晩御飯", reading: "ばんごはん" }
+      - { form: "引く", reading: "ひく" }
+      - { form: "弾く", reading: "ひく" }
+      - { form: "低い", reading: "ひくい" }
+      - { form: "暇", reading: "ひま" }
+      - { form: "病院", reading: "びょういん" }
+      - { form: "昼", reading: "ひる" }
+      - { form: "昼御飯", reading: "ひるごはん" }
+      - { form: "広い", reading: "ひろい" }
+      - { form: "フィルム", reading: "フィルム" }
+      - { form: "封筒", reading: "ふうとう" }
+      - { form: "プール", reading: "プール" }
+  - number: 21
+    title: "Nêu ý kiến trong cuộc họp"
+    grammar:
+      - { id: "g:to-omou", pattern: "普通形 と 思います" }
+      - { id: "g:to-iu", pattern: "「S」／普通形 と 言います" }
+      - { id: "g:deshou-confirm", pattern: "普通形 でしょう？（xác nhận）" }
+      - { id: "g:de-event", pattern: "N1（nơi）で N2 が あります（sự kiện）" }
+      - { id: "g:n-de-situation", pattern: "N（tình huống）で" }
+      - { id: "g:demo-suggest", pattern: "N でも V" }
+    rules: ["r:radical-person"]
+    kanji: ["k:何", "k:南", "k:万"]
+    vocab:
+      - { form: "何", reading: "なん" }
+      - { form: "何", reading: "なに" }
+      - { form: "万", reading: "まん" }
+      - { form: "万年筆", reading: "まんねんひつ" }
+      - { form: "南", reading: "みなみ" }
+      - { form: "フォーク", reading: "フォーク" }
+      - { form: "吹く", reading: "ふく" }
+      - { form: "服", reading: "ふく" }
+      - { form: "豚肉", reading: "ぶたにく" }
+      - { form: "太い", reading: "ふとい" }
+      - { form: "冬", reading: "ふゆ" }
+      - { form: "降る", reading: "ふる" }
+      - { form: "古い", reading: "ふるい" }
+      - { form: "ふろ", reading: "ふろ" }
+      - { form: "文章", reading: "ぶんしょう" }
+      - { form: "ページ", reading: "ページ" }
+      - { form: "ベッド", reading: "ベッド" }
+      - { form: "ペット", reading: "ペット" }
+      - { form: "部屋", reading: "へや" }
+      - { form: "辺", reading: "へん" }
+      - { form: "ペン", reading: "ペン" }
+      - { form: "勉強", reading: "べんきょうする" }
+      - { form: "便利", reading: "べんり" }
+      - { form: "ボールペン", reading: "ボールペン" }
+  - number: 22
+    title: "Mệnh đề bổ nghĩa"
+    grammar:
+      - { id: "g:noun-modifier", pattern: "Mệnh đề bổ nghĩa danh từ（V／A／N 普通形 + N）" }
+      - { id: "g:jikan-yakusoku", pattern: "V る 時間／約束／用事" }
+    rules: []
+    kanji: ["k:毎", "k:白", "k:天"]
+    vocab:
+      - { form: "白", reading: "しろ" }
+      - { form: "白い", reading: "しろい" }
+      - { form: "天気", reading: "てんき" }
+      - { form: "毎朝", reading: "まいあさ" }
+      - { form: "毎月", reading: "まいげつ" }
+      - { form: "毎週", reading: "まいしゅう" }
+      - { form: "毎日", reading: "まいにち" }
+      - { form: "毎年", reading: "まいねん" }
+      - { form: "毎晩", reading: "まいばん" }
+      - { form: "ほか", reading: "ほか" }
+      - { form: "ポケット", reading: "ポケット" }
+      - { form: "欲しい", reading: "ほしい" }
+      - { form: "ポスト", reading: "ポスト" }
+      - { form: "細い", reading: "ほそい" }
+      - { form: "ボタン", reading: "ボタン" }
+      - { form: "ホテル", reading: "ホテル" }
+      - { form: "ほんとう", reading: "ほんとう" }
+      - { form: "曲る", reading: "まがる" }
+      - { form: "まずい", reading: "まずい" }
+      - { form: "また", reading: "また" }
+      - { form: "まだ", reading: "まだ" }
+      - { form: "町", reading: "まち" }
+      - { form: "待つ", reading: "まつ" }
+      - { form: "まっすぐ", reading: "まっすぐ" }
+      - { form: "マッチ", reading: "マッチ" }
+      - { form: "窓", reading: "まど" }
+      - { form: "丸い", reading: "まるい" }
+      - { form: "磨く", reading: "みがく" }
+  - number: 23
+    title: "Hỏi đường, khi nào"
+    grammar:
+      - { id: "g:toki", pattern: "V る／V た／Adj／N の とき、～" }
+      - { id: "g:to-conditional", pattern: "V る と、～（điều kiện tất yếu）" }
+      - { id: "g:wo-movement", pattern: "N（nơi）を V（di chuyển: 渡る・曲がる）" }
+    rules: []
+    kanji: ["k:母", "k:火", "k:右"]
+    vocab:
+      - { form: "お母さん", reading: "おかあさん" }
+      - { form: "伯母さん", reading: "おばさん" }
+      - { form: "火曜日", reading: "かようび" }
+      - { form: "右", reading: "みぎ" }
+      - { form: "短い", reading: "みじかい" }
+      - { form: "店", reading: "みせ" }
+      - { form: "道", reading: "みち" }
+      - { form: "緑", reading: "みどり" }
+      - { form: "皆さん", reading: "みなさん" }
+      - { form: "耳", reading: "みみ" }
+      - { form: "みんな", reading: "みんな" }
+      - { form: "向こう", reading: "むこう" }
+      - { form: "難しい", reading: "むずかしい" }
+      - { form: "村", reading: "むら" }
+      - { form: "目", reading: "め" }
+      - { form: "メートル", reading: "メートル" }
+      - { form: "眼鏡", reading: "めがね" }
+      - { form: "もう", reading: "もう" }
+      - { form: "持つ", reading: "もつ" }
+      - { form: "もっと", reading: "もっと" }
+      - { form: "物", reading: "もの" }
+      - { form: "門", reading: "もん" }
+      - { form: "問題", reading: "もんだい" }
+  - number: 24
+    title: "Giúp đỡ lẫn nhau"
+    grammar:
+      - { id: "g:kuremasu", pattern: "くれます" }
+      - { id: "g:te-ageru", pattern: "V て あげます" }
+      - { id: "g:te-morau", pattern: "V て もらいます" }
+      - { id: "g:te-kureru", pattern: "V て くれます" }
+    rules: []
+    kanji: ["k:読", "k:友", "k:左"]
+    vocab:
+      - { form: "友達", reading: "ともだち" }
+      - { form: "左", reading: "ひだり" }
+      - { form: "読む", reading: "よむ" }
+      - { form: "野菜", reading: "やさい" }
+      - { form: "易しい", reading: "やさしい" }
+      - { form: "安い", reading: "やすい" }
+      - { form: "やる", reading: "やる" }
+      - { form: "夕方", reading: "ゆうがた" }
+      - { form: "夕飯", reading: "ゆうはん" }
+      - { form: "郵便局", reading: "ゆうびんきょく" }
+      - { form: "昨夜", reading: "ゆうべ" }
+      - { form: "雪", reading: "ゆき" }
+      - { form: "洋服", reading: "ようふく" }
+      - { form: "よく", reading: "よく" }
+      - { form: "横", reading: "よこ" }
+      - { form: "呼ぶ", reading: "よぶ" }
+      - { form: "夜", reading: "よる" }
+      - { form: "弱い", reading: "よわい" }
+      - { form: "ラジオ", reading: "ラジオ" }
+      - { form: "ラジカセ", reading: "ラジカセ" }
+      - { form: "ラジオカセット", reading: "ラジオカセット" }
+      - { form: "りっぱ", reading: "りっぱ" }
+  - number: 25
+    title: "Giả định"
+    grammar:
+      - { id: "g:tara", pattern: "普通形 quá khứ ら（～たら）" }
+      - { id: "g:tara-when", pattern: "V たら、～（khi đã…）" }
+      - { id: "g:temo", pattern: "V て も／A くても／N でも" }
+      - { id: "g:moshi-ikura", pattern: "もし／いくら" }
+    rules: []
+    kanji: ["k:休", "k:父", "k:雨"]
+    vocab:
+      - { form: "雨", reading: "あめ" }
+      - { form: "お父さん", reading: "おとうさん" }
+      - { form: "夏休み", reading: "なつやすみ" }
+      - { form: "休み", reading: "やすみ" }
+      - { form: "休む", reading: "やすむ" }
+      - { form: "両親", reading: "りょうしん" }
+      - { form: "料理", reading: "りょうり" }
+      - { form: "零", reading: "れい" }
+      - { form: "冷蔵庫", reading: "れいぞうこ" }
+      - { form: "レコード", reading: "レコード" }
+      - { form: "レストラン", reading: "レストラン" }
+      - { form: "練習", reading: "れんしゅうする" }
+      - { form: "ワイシャツ", reading: "ワイシャツ" }
+      - { form: "若い", reading: "わかい" }
+      - { form: "分かる", reading: "わかる" }
+      - { form: "忘れる", reading: "わすれる" }
+      - { form: "私", reading: "わたくし" }
+      - { form: "私", reading: "わたし" }
+      - { form: "渡す", reading: "わたす" }
+      - { form: "渡る", reading: "わたる" }
+      - { form: "悪い", reading: "わるい" }
+      - { form: "より", reading: "より" }
+      - { form: "ほう", reading: "ほう" }

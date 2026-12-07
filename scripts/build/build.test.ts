@@ -245,8 +245,14 @@ describe.skipIf(!haveSources)('assembleContent with real sources', { timeout: 60
       // Grammar requires/links to items outside the build are dropped with a warning, not an error.
       expect(state.items.get('g:te-iru')?.type).toBe('grammar');
       expect(state.grammarQuestions).toHaveLength(1);
-      // 晴 is not N5 → its override is reported, and requires toward missing items are errors only for built items.
-      expect(state.report.warnings.some((w) => w.includes('k:晴'))).toBe(true);
+      // 晴 is built since N3 is (M6.5): its reviewed override applies, and its requires toward
+      // the radical 青 – not in this build – is an error (architecture.md §5: no requires outside).
+      expect(state.rows.get('kanji')?.get('k:晴')?.meaningsVi).toEqual([
+        'trời nắng',
+        'quang đãng',
+        'trong',
+      ]);
+      expect(state.report.errors).toContain('k:晴 requires rad:青, which is not in this build');
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

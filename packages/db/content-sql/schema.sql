@@ -115,6 +115,28 @@ CREATE TABLE `kanji_ref` (
 	`frequency` integer
 );
 
+CREATE TABLE `lesson_items` (
+	`lesson_id` text NOT NULL,
+	`item_id` text,
+	`entry` text NOT NULL,
+	`kind` text NOT NULL,
+	`label` text NOT NULL,
+	`order` integer NOT NULL,
+	PRIMARY KEY(`lesson_id`, `order`)
+);
+
+CREATE INDEX `lesson_items_item` ON `lesson_items` (`item_id`);
+
+CREATE TABLE `lessons` (
+	`id` text PRIMARY KEY NOT NULL,
+	`jlpt_level` text NOT NULL,
+	`number` integer NOT NULL,
+	`title` text NOT NULL,
+	`reviewed` integer NOT NULL
+);
+
+CREATE INDEX `lessons_level` ON `lessons` (`jlpt_level`,`number`);
+
 CREATE TABLE `passages` (
 	`item_id` text PRIMARY KEY NOT NULL,
 	`kind` text NOT NULL,

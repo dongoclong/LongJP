@@ -1,0 +1,425 @@
+# Mẹo N5 (specs.md S17, K5). Nháp do agent soạn – chờ Long duyệt (reviewed: false → chưa vào Lesson).
+# Thành viên: build tự tìm theo `match` trong dữ liệu import (Hán Việt: Unihan; âm On, thành phần:
+# KANJIDIC2/KRADFILE; từ loại, nhãn 熟字訓: JMdict) – không gõ tay âm đọc. Ghi chú của ví dụ chép từ
+# content.db. Bài của mỗi mẹo: `rules:` trong content/curriculum/n5.yaml (bài sớm nhất có thành viên).
+
+# --- Hán Việt → âm On (business §5.1) ---------------------------------------------------------
+
+- id: r:hv-ng-on-u
+  ruleType: han-viet-on
+  jlptLevel: N5
+  tracks: [jlpt]
+  register: neutral
+  title: "Hán Việt tận cùng -ng → âm On tận cùng ウ"
+  explanationVi: >
+    Kanji có âm Hán Việt tận cùng bằng -ng thường có âm On tận cùng bằng ウ (thường là ～オウ,
+    ～ョウ, ～ュウ). Gặp chữ mới đọc Hán Việt ra -ng thì đoán âm On kéo dài bằng ウ.
+  match:
+    kanji: { hanVietFinal: ["ng"], onFinal: ["ウ"] }
+  examples:
+    - { item: "k:東", note: "đông → トウ" }
+    - { item: "k:中", note: "trung → チュウ" }
+    - { item: "k:長", note: "trường → チョウ" }
+    - { item: "k:上", note: "thượng → ジョウ, ショウ" }
+  exceptions: []
+  question:
+    promptVi: "Hán Việt tận cùng -ng (東 đông, 中 trung), âm On thường tận cùng bằng gì?"
+    input: kana
+    accepted: ["う"]
+  source: ai-draft
+  reviewed: false
+
+- id: r:hv-nh-on-i
+  ruleType: han-viet-on
+  jlptLevel: N5
+  tracks: [jlpt]
+  register: neutral
+  title: "Hán Việt tận cùng -nh → âm On tận cùng イ"
+  explanationVi: >
+    Kanji có âm Hán Việt tận cùng bằng -nh thường có âm On tận cùng bằng イ (～エイ). Nhiều chữ
+    còn thêm một âm On khác tận cùng ～ョウ.
+  match:
+    kanji: { hanVietFinal: ["nh"], onFinal: ["イ"] }
+  examples:
+    - { item: "k:生", note: "sinh → セイ (thêm ショウ)" }
+    - { item: "k:名", note: "danh → メイ (thêm ミョウ)" }
+  exceptions: []
+  question:
+    promptVi: "Hán Việt tận cùng -nh (生 sinh, 名 danh), âm On thường tận cùng bằng gì?"
+    input: kana
+    accepted: ["い"]
+  source: ai-draft
+  reviewed: false
+
+- id: r:hv-n-m-on-n
+  ruleType: han-viet-on
+  jlptLevel: N5
+  tracks: [jlpt]
+  register: neutral
+  title: "Hán Việt tận cùng -n / -m → âm On tận cùng ン"
+  explanationVi: >
+    Kanji có âm Hán Việt tận cùng bằng -n hoặc -m thường có âm On tận cùng bằng ン. Đây là nhóm
+    lớn nhất và đều đặn nhất: tam → サン, nhân → ジン, điện → デン.
+  match:
+    kanji: { hanVietFinal: ["n", "m"], onFinal: ["ン"] }
+  examples:
+    - { item: "k:三", note: "tam → サン" }
+    - { item: "k:人", note: "nhân → ジン, ニン" }
+    - { item: "k:電", note: "điện → デン" }
+    - { item: "k:先", note: "tiên → セン" }
+    - { item: "k:金", note: "kim → キン, コン" }
+  exceptions: []
+  question:
+    promptVi: "Hán Việt tận cùng -n hoặc -m (三 tam, 電 điện), âm On thường tận cùng bằng gì?"
+    input: kana
+    accepted: ["ん"]
+  source: ai-draft
+  reviewed: false
+
+- id: r:hv-c-ch-on-ku-ki
+  ruleType: han-viet-on
+  jlptLevel: N5
+  tracks: [jlpt]
+  register: neutral
+  title: "Hán Việt tận cùng -c / -ch → âm On tận cùng ク / キ"
+  explanationVi: >
+    Kanji có âm Hán Việt tận cùng bằng -c hoặc -ch thường có âm On tận cùng bằng ク (đôi khi キ).
+    Khi ghép từ, ク đứng trước âm k/s/t/h hay bị rút thành っ (xem mẹo âm ngắt っ).
+  match:
+    kanji: { hanVietFinal: ["c", "ch"], onFinal: ["ク", "キ"] }
+  examples:
+    - { item: "k:学", note: "học → ガク" }
+    - { item: "k:国", note: "quốc → コク" }
+    - { item: "k:白", note: "bạch → ハク, ビャク" }
+    - { item: "k:六", note: "lục → ロク, リク" }
+  exceptions: []
+  question:
+    promptVi: "Hán Việt tận cùng -c (学 học, 国 quốc), âm On thường tận cùng bằng gì?"
+    input: kana
+    accepted: ["く"]
+  source: ai-draft
+  reviewed: false
+
+- id: r:hv-t-on-tsu-chi
+  ruleType: han-viet-on
+  jlptLevel: N5
+  tracks: [jlpt]
+  register: neutral
+  title: "Hán Việt tận cùng -t → âm On tận cùng ツ / チ"
+  explanationVi: >
+    Kanji có âm Hán Việt tận cùng bằng -t thường có âm On tận cùng bằng ツ hoặc チ, nhiều chữ có
+    cả hai. Khi ghép từ, ツ/チ trước âm k/s/t/h hay bị rút thành っ.
+  match:
+    kanji: { hanVietFinal: ["t"], onFinal: ["ツ", "チ"] }
+  examples:
+    - { item: "k:一", note: "nhất → イチ, イツ" }
+    - { item: "k:月", note: "nguyệt → ゲツ, ガツ" }
+    - { item: "k:八", note: "bát → ハチ, ハツ" }
+    - { item: "k:出", note: "xuất → シュツ" }
+  exceptions: []
+  question:
+    promptVi: "Hán Việt tận cùng -t (一 nhất, 八 bát), âm On thường tận cùng bằng ツ hoặc gì?"
+    input: kana
+    accepted: ["ち"]
+  source: ai-draft
+  reviewed: false
+
+- id: r:hv-p-on-u
+  ruleType: han-viet-on
+  jlptLevel: N5
+  tracks: [jlpt]
+  register: neutral
+  title: "Hán Việt tận cùng -p → âm On tận cùng ウ (đôi khi ツ)"
+  explanationVi: >
+    Kanji có âm Hán Việt tận cùng bằng -p thường có âm On kéo dài bằng ウ (～ュウ, ～ウ); một số chữ
+    tận cùng ツ. Trước âm k/s/t/h có thể rút thành っ (十 → ジッ, ジュッ).
+  match:
+    kanji: { hanVietFinal: ["p"], onFinal: ["ウ", "ツ"] }
+  examples:
+    - { item: "k:十", note: "thập → ジュウ (ジッ, ジュッ)" }
+    - { item: "k:入", note: "nhập → ニュウ" }
+  exceptions: []
+  question:
+    promptVi: "Hán Việt tận cùng -p (十 thập, 入 nhập), âm On thường tận cùng bằng gì?"
+    input: kana
+    accepted: ["う"]
+  source: ai-draft
+  reviewed: false
+
+# --- Bộ thủ chỉ nghĩa (KRADFILE viết 亻 là 化) ----------------------------------------------
+
+- id: r:radical-person
+  ruleType: semantic-radical
+  jlptLevel: N5
+  tracks: [jlpt]
+  register: neutral
+  title: "Bộ 亻 (người) – chữ về người và việc người làm"
+  explanationVi: >
+    Bộ 亻 đứng bên trái là dạng thu gọn của 人 (người). Chữ có 亻 thường nói về con người hoặc việc
+    người làm: 休 (người tựa gốc cây → nghỉ), 何, rồi 作, 住, 使, 働 ở N4–N3.
+  match:
+    kanji: { component: "化" }
+  examples:
+    - { item: "k:休", note: "người + cây → nghỉ" }
+    - { item: "k:何" }
+  exceptions: []
+  question:
+    promptVi: "Bộ 亻 bên trái chữ 休 chỉ gì?"
+    input: vi
+    accepted: ["người", "con người"]
+  source: ai-draft
+  reviewed: false
+
+- id: r:radical-speech
+  ruleType: semantic-radical
+  jlptLevel: N5
+  tracks: [jlpt]
+  register: neutral
+  title: "Bộ 言 (lời nói) – chữ về nói, đọc, ngôn ngữ"
+  explanationVi: >
+    Chữ có bộ 言 (thường đứng bên trái) liên quan tới lời nói, ngôn ngữ: 話 (nói chuyện), 語 (ngôn
+    ngữ), 読 (đọc); lên N4–N3 gặp 計, 試, 記, 説, 調, 議 – rất hay gặp trong tài liệu công việc.
+  match:
+    kanji: { component: "言" }
+  examples:
+    - { item: "k:話", note: "nói chuyện" }
+    - { item: "k:語", note: "ngôn ngữ" }
+    - { item: "k:読", note: "đọc" }
+  exceptions: []
+  question:
+    promptVi: "Bộ 言 trong 話, 語, 読 chỉ nghĩa gì?"
+    input: vi
+    accepted: ["lời nói", "lời", "nói", "ngôn ngữ"]
+  source: ai-draft
+  reviewed: false
+
+- id: r:radical-gate
+  ruleType: semantic-radical
+  jlptLevel: N5
+  tracks: [jlpt]
+  register: neutral
+  title: "Bộ 門 (cổng) – chữ có khung cửa"
+  explanationVi: >
+    Chữ bọc trong 門 (cổng hai cánh): 間 (mặt trời lọt qua khe cửa → khoảng giữa), 聞 (tai ở cửa →
+    nghe); N4–N3: 開 (mở), 閉 (đóng), 問, 関.
+  match:
+    kanji: { component: "門" }
+  examples:
+    - { item: "k:間", note: "khoảng giữa" }
+    - { item: "k:聞", note: "nghe" }
+  exceptions: []
+  question:
+    promptVi: "Phần bọc ngoài của 間 và 聞 là bộ gì (nghĩa tiếng Việt)?"
+    input: vi
+    accepted: ["cổng", "cửa", "môn"]
+  source: ai-draft
+  reviewed: false
+
+- id: r:radical-woman
+  ruleType: semantic-radical
+  jlptLevel: N5
+  tracks: [jlpt]
+  register: neutral
+  title: "Bộ 女 (phụ nữ) – chữ về phụ nữ, gia đình"
+  explanationVi: >
+    Chữ có 女 thường liên quan tới phụ nữ hoặc quan hệ gia đình: 姉 (chị), 妹 (em gái) ở N4; 妻,
+    婦, 娘, 婚 ở N3. Một số chữ như 安, 始 có 女 nhưng nghĩa đã xa.
+  match:
+    kanji: { component: "女" }
+  examples:
+    - { item: "k:女", note: "phụ nữ" }
+  exceptions: []
+  question:
+    promptVi: "Bộ 女 trong 姉, 妹 chỉ gì?"
+    input: vi
+    accepted: ["phụ nữ", "nữ", "con gái", "đàn bà"]
+  source: ai-draft
+  reviewed: false
+
+- id: r:radical-rain
+  ruleType: semantic-radical
+  jlptLevel: N5
+  tracks: [jlpt]
+  register: neutral
+  title: "Bộ 雨 (mưa) – chữ về thời tiết"
+  explanationVi: >
+    Chữ có 雨 ở trên nói về hiện tượng thời tiết: 雨 (mưa), 電 (tia chớp → điện), 雪 (tuyết, N3).
+  match:
+    kanji: { component: "雨" }
+  examples:
+    - { item: "k:雨", note: "mưa" }
+    - { item: "k:電", note: "tia chớp → điện" }
+  exceptions: []
+  question:
+    promptVi: "Phần 雨 trên đầu chữ 電 nghĩa là gì?"
+    input: vi
+    accepted: ["mưa"]
+  source: ai-draft
+  reviewed: false
+
+- id: r:radical-food
+  ruleType: semantic-radical
+  jlptLevel: N5
+  tracks: [jlpt]
+  register: neutral
+  title: "Bộ 食 (ăn) – chữ về ăn uống"
+  explanationVi: >
+    Chữ có 食 (bên trái viết gọn thành 飠) liên quan tới ăn uống: 食 (ăn), 飲 (uống), 飯 (cơm),
+    館 (nhà – ban đầu là nhà trọ cho khách ăn ở).
+  match:
+    kanji: { component: "食" }
+  examples:
+    - { item: "k:食", note: "ăn" }
+  exceptions: []
+  question:
+    promptVi: "Bộ 食 trong 飲, 飯 chỉ gì?"
+    input: vi
+    accepted: ["ăn", "ăn uống", "đồ ăn"]
+  source: ai-draft
+  reviewed: false
+
+# --- Từ vựng ------------------------------------------------------------------------------------
+
+- id: r:special-reading-n5
+  ruleType: special-reading
+  jlptLevel: N5
+  tracks: [jlpt]
+  register: neutral
+  title: "Cách đọc đặc biệt (熟字訓) – phải thuộc cả từ"
+  explanationVi: >
+    Một số từ đọc theo nghĩa của cả cụm chữ, không ghép từ âm của từng kanji: 今日 không đọc theo
+    今 + 日 mà là きょう. Không suy ra được – học thuộc cả từ. Thành viên lấy theo nhãn
+    gikun / ateji của JMdict, thêm vài từ hay gặp.
+  match:
+    vocab: { tag: ["gikun", "ateji"] }
+  examples:
+    - { form: "今日", reading: "きょう" }
+    - { form: "明日", reading: "あした" }
+    - { form: "大人", reading: "おとな" }
+    - { form: "時計", reading: "とけい" }
+    - { form: "上手", reading: "じょうず" }
+    - { form: "一人", reading: "ひとり" }
+    - { form: "二人", reading: "ふたり" }
+  exceptions: []
+  question:
+    promptVi: "今日 đọc là gì?"
+    input: kana
+    accepted: ["きょう"]
+  source: ai-draft
+  reviewed: false
+
+- id: r:numbers-days
+  ruleType: numbers-time
+  jlptLevel: N5
+  tracks: [jlpt, brse]
+  register: neutral
+  title: "Ngày trong tháng 1–10, 20: đọc riêng, dễ nghe nhầm"
+  explanationVi: >
+    Ngày 1–10 và 20 dùng cách đọc thuần Nhật, không theo số + にち. Cặp dễ nghe nhầm nhất khi chốt
+    deadline: 四日 (よっか, ngày 4) và 八日 (ようか, ngày 8). 一日 đọc ついたち khi là ngày mùng 1, đọc
+    いちにち khi là "một ngày".
+  examples:
+    - { form: "一日", reading: "ついたち", note: "mùng 1" }
+    - { form: "二日", reading: "ふつか" }
+    - { form: "三日", reading: "みっか" }
+    - { form: "四日", reading: "よっか", note: "≠ 八日 ようか" }
+    - { form: "五日", reading: "いつか" }
+    - { form: "六日", reading: "むいか" }
+    - { form: "七日", reading: "なのか" }
+    - { form: "八日", reading: "ようか", note: "≠ 四日 よっか" }
+    - { form: "九日", reading: "ここのか" }
+    - { form: "十日", reading: "とおか" }
+    - { form: "二十日", reading: "はつか" }
+  exceptions:
+    - { form: "一日", reading: "いちにち", note: "một ngày (khoảng thời gian)" }
+  question:
+    promptVi: "Ngày 8 (八日) đọc là gì?"
+    input: kana
+    accepted: ["ようか"]
+  source: ai-draft
+  reviewed: false
+
+- id: r:katakana-loanwords
+  ruleType: katakana-it
+  jlptLevel: N5
+  tracks: [jlpt, brse]
+  register: neutral
+  title: "Từ mượn viết katakana: ー là âm dài, ッ là âm ngắt"
+  explanationVi: >
+    Từ mượn (phần lớn từ tiếng Anh) viết bằng katakana. Âm dài viết bằng ー (コーヒー, テーブル), âm
+    ngắt bằng ッ nhỏ (ベッド, ポケット); âm không có trong tiếng Nhật ghép với chữ nhỏ (パーティー).
+    Từ IT ở chỗ làm (サーバー, リリース) theo đúng quy tắc này.
+  match:
+    vocab: { katakana: true }
+  examples:
+    - { form: "コーヒー", reading: "コーヒー", note: "ー: âm dài" }
+    - { form: "ベッド", reading: "ベッド", note: "ッ: âm ngắt" }
+    - { form: "パーティー", reading: "パーティー", note: "ティ: chữ nhỏ ghép âm" }
+  exceptions: []
+  source: ai-draft
+  reviewed: false
+
+- id: r:suru-verb-kango
+  ruleType: suru-verb
+  jlptLevel: N5
+  tracks: [jlpt, brse]
+  register: neutral
+  title: "Danh từ Hán + する → động từ"
+  explanationVi: >
+    Nhiều danh từ gốc Hán (2 kanji, đọc On) thêm する thành động từ: 勉強 (việc học) → 勉強する (học).
+    Chia như する: 勉強します, 勉強した. Ở chỗ làm gặp liên tục: 確認する, 修正する, 対応する.
+  match:
+    vocab: { pos: ["vs"], kango: true }
+  examples:
+    - { form: "勉強", reading: "べんきょう" }
+    - { form: "練習", reading: "れんしゅう" }
+    - { form: "質問", reading: "しつもん" }
+  exceptions: []
+  question:
+    promptVi: "勉強 (việc học) thêm gì để thành động từ \"học\"?"
+    input: kana
+    accepted: ["する"]
+  source: ai-draft
+  reviewed: false
+
+- id: r:sound-change-sokuon
+  ruleType: sound-change
+  jlptLevel: N5
+  tracks: [jlpt]
+  register: neutral
+  title: "Âm ngắt っ trong từ ghép kanji"
+  explanationVi: >
+    Khi ghép hai kanji, âm On kết thúc bằng ク, ツ, チ đứng trước âm hàng か・さ・た・は thường rút thành
+    っ: 学 (ガク) + 校 (コウ) → がっこう. Một số từ đọc Kun cũng có っ (切手 きって, 三日 みっか) –
+    danh sách thành viên gồm mọi từ ghép kanji có っ, nên đọc kỹ từng từ.
+  match:
+    vocab: { kango: true, readingHas: ["っ"] }
+  examples:
+    - { form: "学校", reading: "がっこう", note: "ガク + コウ" }
+    - { form: "結婚", reading: "けっこん" }
+    - { form: "雑誌", reading: "ざっし" }
+  exceptions: []
+  question:
+    promptVi: "学 (ガク) + 校 (コウ) đọc là?"
+    input: kana
+    accepted: ["がっこう"]
+  source: ai-draft
+  reviewed: false
+
+- id: r:on-kun-basic
+  ruleType: on-kun
+  jlptLevel: N5
+  tracks: [jlpt]
+  register: neutral
+  title: "Từ ghép kanji thường đọc On; kanji + okurigana thường đọc Kun"
+  explanationVi: >
+    Hai kanji đứng liền nhau thường đọc âm On (先生 せんせい, 学生 がくせい). Kanji có kana đi sau
+    (okurigana) thường đọc âm Kun (生まれる うまれる). Là xu hướng, không phải luật: từ đọc đặc biệt
+    (今日 きょう) và nhiều từ thuần Nhật viết 2 kanji (切手 きって) không theo quy tắc này.
+  examples:
+    - { form: "先生", reading: "せんせい", note: "On + On" }
+    - { form: "学生", reading: "がくせい", note: "On + On" }
+    - { form: "生まれる", reading: "うまれる", note: "Kun + okurigana" }
+  exceptions: []
+  source: ai-draft
+  reviewed: false

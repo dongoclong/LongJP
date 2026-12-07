@@ -48,6 +48,23 @@ export class BuildState {
     order: number;
   }[] = [];
   readonly syllabusLevels: { jlptLevel: JlptLevel; complete: boolean; source: string }[] = [];
+  /** Lessons of content/curriculum (specs.md S17) – not items, not in the ID snapshot. */
+  readonly lessons: {
+    id: string;
+    jlptLevel: JlptLevel;
+    number: number;
+    title: string;
+    reviewed: boolean;
+  }[] = [];
+  readonly lessonItems: {
+    lessonId: string;
+    /** null when the entry has no built item yet (grammar not written, word not found). */
+    itemId: string | null;
+    entry: string;
+    kind: string;
+    label: string;
+    order: number;
+  }[] = [];
   readonly report: BuildReport = {
     errors: [],
     warnings: [],

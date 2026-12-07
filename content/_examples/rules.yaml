@@ -60,3 +60,21 @@
     accepted: ["がっこう"]
   source: own
   reviewed: true
+
+# `match`: build tự tìm thành viên trong dữ liệu import (specs.md S17). Ví dụ từ vựng ghi
+# form + reading (build tra JMdict ra ID), không viết ent_seq.
+- id: r:counter-example
+  ruleType: counter
+  jlptLevel: N5
+  tracks: [jlpt]
+  register: neutral
+  title: "Trợ từ đếm đi sau số"
+  explanationVi: >
+    Đếm đồ vật dùng số + trợ từ đếm hợp với loại vật.
+  match:
+    vocab: { pos: ["ctr"] }
+  examples:
+    - { form: "本", reading: "ほん", note: "vật dài" }
+  exceptions: []
+  source: ai-draft
+  reviewed: false

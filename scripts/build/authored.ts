@@ -5,6 +5,7 @@
  */
 import type {
   CultureContent,
+  CurriculumContent,
   GrammarContent,
   HanVietOverride,
   KanjiOverride,
@@ -30,6 +31,7 @@ export interface AuthoredContent {
   vocabOverrides: VocabOverride[];
   hanViet: HanVietOverride[];
   syllabus: SyllabusContent[];
+  curriculum: CurriculumContent[];
   migrations: MigrationContent[];
 }
 
@@ -46,6 +48,7 @@ export function loadAuthoredContent(contentDir: string): AuthoredContent {
     vocabOverrides: [],
     hanViet: [],
     syllabus: [],
+    curriculum: [],
     migrations: [],
   };
   const problems: string[] = [];
@@ -85,6 +88,9 @@ export function loadAuthoredContent(contentDir: string): AuthoredContent {
         break;
       case 'syllabus':
         out.syllabus.push(parsed.data);
+        break;
+      case 'curriculum':
+        out.curriculum.push(parsed.data);
         break;
       case 'migration':
         out.migrations.push(parsed.data);
@@ -157,9 +163,11 @@ export function addAuthoredItems(
         file,
       },
     );
-    for (const ex of rule.examples) state.addRuleItem(rule.id, ex.item, 'example', ex.note ?? null);
+    // word examples (form + reading) are resolved to item IDs first – resolveRuleWords
+    for (const ex of rule.examples)
+      if ('item' in ex) state.addRuleItem(rule.id, ex.item, 'example', ex.note ?? null);
     for (const ex of rule.exceptions)
-      state.addRuleItem(rule.id, ex.item, 'exception', ex.note ?? null);
+      if ('item' in ex) state.addRuleItem(rule.id, ex.item, 'exception', ex.note ?? null);
   }
 
   for (const g of authored.grammar) {

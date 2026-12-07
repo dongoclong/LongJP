@@ -251,6 +251,8 @@ REST + JSON, prefix `/api`. Server là nguồn chấm điểm cuối cùng (FE c
 | POST | `/api/reviews/:cardId/answer` | Nhận câu trả lời → chấm → cập nhật FSRS → trả kết quả + rule liên quan |
 | POST | `/api/reviews/:logId/override` | "Tôi đúng": hoàn tác lần chấm sai, chấm lại thành đúng, lưu đáp án để bổ sung đồng nghĩa |
 | GET | `/api/items/:id`, `/api/rules/:id` | Chi tiết |
+| POST | `/api/items/:id/unlock` | "Học vượt" (specs S1.3): `locked → available`, `unlocked_reason = manual` |
+| GET | `/api/curriculum?level=`, `/api/curriculum/lessons/:id` | Giáo trình theo bài (specs S17) |
 | GET | `/api/search?q=` | Tra từ điển (FTS5) |
 | POST | `/api/mining/parse` | Tách từ văn bản dán vào, đánh dấu từ đã biết |
 | POST | `/api/mining/add` | Thêm từ vào hàng đợi lesson |

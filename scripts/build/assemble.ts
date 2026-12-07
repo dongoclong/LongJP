@@ -9,15 +9,17 @@ import type { JlptLevel } from '@nihongo/shared';
 import type { HanVietOverride, KanjiOverride } from '@nihongo/shared/content';
 import { type AuthoredContent, addAuthoredItems, ruleOrder } from './authored';
 import { checkLinks, checkRequireCycles } from './checks';
+import { addCurriculum } from './curriculum';
 import { addKanjiItems } from './kanji';
 import type { JlptLists } from './lists';
 import { BuildState } from './model';
+import { addRuleMatches, resolveRuleWords } from './rule-match';
 import type { JmdictWord, KanjidicChar, UnihanData } from './sources';
 import { addSyllabus } from './syllabus';
 import { addVocabItems, resolveVocabOverrides, type VocabCandidate } from './vocab';
 import type { WordIndex } from './word-index';
 
-export const BUILD_ITEM_LEVELS: readonly JlptLevel[] = ['N5'];
+export const BUILD_ITEM_LEVELS: readonly JlptLevel[] = ['N5', 'N4', 'N3'];
 
 export interface LoadedSources {
   index: WordIndex;
@@ -119,8 +121,11 @@ export function assembleContent(authored: AuthoredContent, src: LoadedSources): 
   }
 
   // --- authored items, syllabus, checks ---------------------------------------------------------
-  addAuthoredItems(state, authored, rank);
+  const resolved = resolveRuleWords(state, authored, src.index);
+  addAuthoredItems(state, resolved, rank);
+  addRuleMatches(state, resolved, src.words);
   addSyllabus(state, authored.syllabus, src.index);
+  addCurriculum(state, authored.curriculum, src.index);
   checkLinks(state);
   checkRequireCycles(state);
   return state;

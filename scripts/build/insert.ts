@@ -57,6 +57,8 @@ export function writeState(sqlite: Database.Database, state: BuildState): void {
     insertRows(sqlite, 'grammar_questions', state.grammarQuestions);
     insertRows(sqlite, 'syllabus', state.syllabus);
     insertRows(sqlite, 'syllabus_levels', state.syllabusLevels);
+    insertRows(sqlite, 'lessons', state.lessons);
+    insertRows(sqlite, 'lesson_items', state.lessonItems);
   })();
 }
 
