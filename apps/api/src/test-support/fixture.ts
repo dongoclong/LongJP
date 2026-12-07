@@ -29,6 +29,7 @@ export interface ContentFixture {
   kanjiRef?: Row[];
   lessons?: Row[];
   lessonItems?: Row[];
+  exercises?: Row[];
 }
 
 const TABLES: Record<keyof ContentFixture, string> = {
@@ -49,6 +50,7 @@ const TABLES: Record<keyof ContentFixture, string> = {
   kanjiRef: 'kanji_ref',
   lessons: 'lessons',
   lessonItems: 'lesson_items',
+  exercises: 'exercises',
 };
 
 const snake = (s: string) => s.replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`);

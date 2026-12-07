@@ -105,7 +105,8 @@ export const exerciseAttempts = sqliteTable(
     answer: text('answer'),
     /** Second try after an AI `near` (S4.2: correct → Hard, wrong → Again). */
     retryAnswer: text('retry_answer'),
-    turns: json<{ role: 'ai' | 'user'; text: string }[]>('turns'),
+    /** `end` marks the turn the conversation closed on (AI: goal reached; Long: finished early). */
+    turns: json<{ role: 'ai' | 'user'; text: string; end?: boolean }[]>('turns'),
     verdict: text('verdict').$type<'correct' | 'near' | 'wrong'>(),
     aiResult: json<Record<string, unknown>>('ai_result'),
     selfRating: text('self_rating').$type<'good' | 'ok' | 'not-yet'>(),

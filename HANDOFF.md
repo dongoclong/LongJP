@@ -8,8 +8,8 @@
 
 - **Milestone:** **M6 phần 2 – Luyện viết, nhập vai, nghĩa tiếng Việt, bot cấp 3** (M6.5 merge PR #10, 2026-12-07)
 - **Branch:** `m6-2-writing-ai`
-- **Bước đang làm:** không có (W3 xong).
-- **Bước tiếp theo:** W4 – API `/api/writing/*` + `/api/roleplay/*` (`apps/api/src/services/writing.ts`, `routes/writing.ts`): lưu bài trước khi gọi AI, AI `near` → nhập lại 1 lần, fallback tự chấm S7.1, lịch FSRS `exercise_cards`.
+- **Bước đang làm:** không có (W4 xong).
+- **Bước tiếp theo:** W5 – màn **Luyện viết** (`g w`, `apps/web/src/pages/WritingPage.tsx` + hook `useWriting`): chọn loại đề, ô gõ (wanakana tắt cho tiếng Nhật IME), hiện chấm AI / đáp án mẫu + nút Tốt/Tạm/Chưa, nhập lại khi `retry`, màn chat nhập vai. Theo `design.md` + skill frontend-dev. API đã có: `/api/writing/*` (architecture §6 "Bổ sung ở M6 phần 2").
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -19,7 +19,7 @@ Long chốt 2026-12-07 (specs S16 "phần 2"): màn Luyện viết + FSRS riêng
 - [x] W1 Tatoeba jpn–vie (`vie_sentences` + `jpn-vie_links`, CC BY 2.0 FR) → `sentences.vi` + đề dịch Việt → Nhật trong content.db
 - [x] W2 `content/exercises/*.yaml` (chuyển văn phong, email, kịch bản nhập vai – nháp) + zod + build bảng `exercises`
 - [x] W3 user.db: lịch FSRS + bài làm của đề, phiên nhập vai; AiProvider: chấm câu tự do, lượt nhập vai, nhận xét buổi
-- [ ] W4 API Luyện viết + nhập vai (lưu bài trước khi gọi AI, fallback tự chấm S7.1)
+- [x] W4 API Luyện viết + nhập vai (lưu bài trước khi gọi AI, fallback tự chấm S7.1)
 - [ ] W5 Màn Luyện viết (`g w`) + nhập vai
 - [ ] W6 `scripts/draft-vi-meanings.ts` + màn Duyệt nghĩa (ghi `content/overrides/meanings-vi/*.yaml`)
 - [ ] W7 Bot cấp 3: hỏi đáp tự do, nhập vai bằng chữ

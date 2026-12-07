@@ -15,6 +15,7 @@ import { reviewRoutes } from './routes/reviews';
 import { settingsRoutes } from './routes/settings';
 import { streakRoutes } from './routes/streak';
 import { testRoutes } from './routes/tests';
+import { writingRoutes } from './routes/writing';
 
 export interface AppOptions {
   pinAuth?: PinAuthOptions;
@@ -37,6 +38,7 @@ const LEARNING_PATHS = [
   '/curriculum',
   '/ai',
   '/settings',
+  '/writing',
 ];
 
 function learningRoutes(ctx: ServiceContext, config: Config, ai: AiProvider | null) {
@@ -52,7 +54,8 @@ function learningRoutes(ctx: ServiceContext, config: Config, ai: AiProvider | nu
     .route('/mining', miningRoutes(ctx))
     .route('/curriculum', curriculumRoutes(ctx))
     .route('/ai', aiRoutes(ctx, config, ai))
-    .route('/settings', settingsRoutes(ctx, config.TELEGRAM_ENABLED));
+    .route('/settings', settingsRoutes(ctx, config.TELEGRAM_ENABLED))
+    .route('/writing', writingRoutes(ctx, config, ai));
 }
 
 /** Builds the API app without opening a port, so tests can call app.request(). */

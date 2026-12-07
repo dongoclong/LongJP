@@ -9,4 +9,5 @@ export * from './schemas/mining';
 export * from './schemas/streak';
 export * from './schemas/telegram';
 export * from './schemas/tests';
+export * from './schemas/writing';
 export * from './time/study-day';
