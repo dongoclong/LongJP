@@ -8,8 +8,8 @@
 
 - **Milestone:** **M6 phần 2 – Luyện viết, nhập vai, nghĩa tiếng Việt, bot cấp 3** (M6.5 merge PR #10, 2026-12-07)
 - **Branch:** `m6-2-writing-ai`
-- **Bước đang làm:** không có (W7 xong).
-- **Bước tiếp theo:** W8 – e2e Playwright cho màn Luyện viết (AI tắt: trả lời → đáp án mẫu → tự chấm → đề tiếp; e2e-server cần đề `reviewed: true` – dùng `WRITING_CONTENT` của fixture), roadmap M6 (tick mục, ghi chú), HANDOFF, nội dung PR cho Long mở.
+- **Bước đang làm:** không có – M6 phần 2 code xong (W0–W8).
+- **Bước tiếp theo:** Long mở PR `m6-2-writing-ai` → `main` (nội dung PR: tóm tắt ở roadmap M6 "Ghi chú 2026-12-07 (phần 2)"), merge. Sau đó: M6b (roadmap) – không tự bắt đầu.
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -23,7 +23,7 @@ Long chốt 2026-12-07 (specs S16 "phần 2"): màn Luyện viết + FSRS riêng
 - [x] W5 Màn Luyện viết (`g w`) + nhập vai
 - [x] W6 `scripts/draft-vi-meanings.ts` + màn Duyệt nghĩa (ghi `content/overrides/meanings-vi/*.yaml`)
 - [x] W7 Bot cấp 3: hỏi đáp tự do, nhập vai bằng chữ
-- [ ] W8 e2e, README, roadmap; Long mở PR
+- [x] W8 e2e, README, roadmap; Long mở PR
 
 ## Trạng thái code
 
@@ -98,6 +98,7 @@ Long chốt 2026-12-07 (specs S16 "phần 2"): màn Luyện viết + FSRS riêng
 
 ## Nhật ký phiên (mới nhất trên cùng, tối đa 10 dòng)
 
+- 2026-12-07 · M6 phần 2 code xong trên `m6-2-writing-ai` (W0–W8, Windows). Dừng ở: chờ Long mở PR; duyệt `content/exercises/*.yaml`; thử AI thật khi có key.
 - 2026-12-07 · M6.5 code xong trên `m65-curriculum` (K0–K7, Windows). Dừng ở: chờ Long mở PR, duyệt ngữ pháp/mẹo N5 nháp, `--accept-ids`.
 - 2026-12-05 · M6 phần 1 merge (PR #9). Long xem UI, chốt giáo trình theo bài + dữ liệu N5–N3 (specs S17) → M6.5 trên `m65-curriculum`.
 - 2026-12-05 · M6 phần 1 code xong trên `m6-1-mining-ai-core` (H0–H6). Dừng ở: chờ Long mở PR + merge.

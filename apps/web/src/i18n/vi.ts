@@ -525,6 +525,7 @@ export const vi = {
     newQuota: (n: number, max: number) => `Đề mới hôm nay: ${n}/${max}`,
     empty: 'Chưa có đề nào đã duyệt cho mục này.',
     newLimit: 'Hết đề mới hôm nay và chưa có bài đến hạn. Mai quay lại nhé.',
+    done: 'Đã làm hết đề của mục này – bài sẽ quay lại khi đến hạn ôn.',
     isNew: 'Đề mới',
     instruction: {
       translate: 'Dịch sang tiếng Nhật',

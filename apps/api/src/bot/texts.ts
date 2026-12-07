@@ -162,6 +162,7 @@ export const T = {
     aiNote: 'AI trả lời – có thể sai, đối chiếu khi cần.',
     noRoleplay: {
       'new-limit': 'Hết bài nhập vai mới hôm nay và chưa có bài đến hạn.',
+      done: 'Đã làm hết bài nhập vai – bài sẽ quay lại khi đến hạn ôn.',
       empty: 'Chưa có kịch bản nhập vai nào đã duyệt.',
     } as Record<string, string>,
     start: (title: string, you: string, partner: string, goal: string) =>

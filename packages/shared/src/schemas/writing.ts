@@ -63,8 +63,11 @@ export type WritingExercise = z.infer<typeof writingExerciseSchema>;
 export const writingNextQuerySchema = z.object({ kind: z.enum(EXERCISE_KINDS).optional() });
 export const writingNextResponseSchema = z.object({
   exercise: writingExerciseSchema.nullable(),
-  /** Why there is nothing: nothing due and no new one left today, or nothing at all. */
-  reason: z.enum(['new-limit', 'empty']).nullable(),
+  /**
+   * Why there is nothing: new-limit = today's new quota used up; done = every exercise has a
+   * card and none is due; empty = no reviewed exercise of this kind at all.
+   */
+  reason: z.enum(['new-limit', 'done', 'empty']).nullable(),
 });
 export type WritingNextResponse = z.infer<typeof writingNextResponseSchema>;
 

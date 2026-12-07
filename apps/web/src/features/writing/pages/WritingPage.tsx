@@ -86,7 +86,11 @@ export function WritingPage() {
       {next.isError && <p className="text-sm text-destructive">⚠ {t.error}</p>}
       {next.data && !exercise && (
         <p className="text-sm text-muted-foreground">
-          {next.data.reason === 'new-limit' ? t.newLimit : t.empty}
+          {next.data.reason === 'new-limit'
+            ? t.newLimit
+            : next.data.reason === 'done'
+              ? t.done
+              : t.empty}
         </p>
       )}
       {exercise &&

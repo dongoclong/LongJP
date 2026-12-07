@@ -241,7 +241,7 @@ export function nextExercise(
     .sort((a, b) => (cards.get(a.id)?.due ?? '').localeCompare(cards.get(b.id)?.due ?? ''));
   if (due[0]) return { exercise: toExercise(due[0], false), reason: null };
   const fresh = usable.find((x) => !cards.has(x.id));
-  if (!fresh) return { exercise: null, reason: 'empty' };
+  if (!fresh) return { exercise: null, reason: usable.length > 0 ? 'done' : 'empty' };
   if (newToday(ctx) >= writingNewPerDay(ctx)) return { exercise: null, reason: 'new-limit' };
   return { exercise: toExercise(fresh, true), reason: null };
 }

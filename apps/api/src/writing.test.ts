@@ -3,6 +3,7 @@
  * fake AI. Exercises come from content/_examples/exercises.yaml (marked reviewed here so the
  * API serves them; one copy stays unreviewed to prove drafts are never served).
  */
+import { readFileSync } from 'node:fs';
 import { userSchema } from '@nihongo/db';
 import {
   type AiGrade,
@@ -68,7 +69,7 @@ describe('writing with AI off (S7.1)', () => {
   });
 
   it('saves the answer, shows the model answer, self-grade Tạm → Hard schedules the card', async () => {
-    const { attempt, card, attempts } = setup(null);
+    const { attempt, call, card, attempts } = setup(null);
     const a = await attempt('POST', '/answer', {
       exerciseId: 'x:example-register',
       answer: ANSWER,
@@ -83,6 +84,9 @@ describe('writing with AI off (S7.1)', () => {
     });
     expect(graded).toMatchObject({ status: 'done', rating: 'Hard' });
     expect(graded.nextDue).toBe(card('x:example-register')?.due);
+    // the only register exercise now has a card that is not due yet
+    const next = writingNextResponseSchema.parse((await call('GET', '/next?kind=register')).body);
+    expect(next).toEqual({ exercise: null, reason: 'done' });
     expect(attempts()[0]).toMatchObject({ selfRating: 'ok', rating: 'Hard' });
   });
 
@@ -294,5 +298,14 @@ describe('role-play (S16 phần 2)', () => {
     expect(attempts()[0]?.turns?.at(-1)).toMatchObject({ role: 'user', text: 'コーヒーください' });
     const g = await attempt('POST', `/attempts/${s.attemptId}/self-grade`, { selfRating: 'ok' });
     expect(g.rating).toBe('Hard');
+  });
+});
+
+describe('S11', () => {
+  it('the writing service never imports the Mining module (only content + Long’s answers go to AI)', () => {
+    for (const file of ['./services/writing.ts', './routes/writing.ts']) {
+      const source = readFileSync(new URL(file, import.meta.url), 'utf8');
+      expect(source, file).not.toMatch(/from ['"][^'"]*mining[^'"]*['"]/i);
+    }
   });
 });
