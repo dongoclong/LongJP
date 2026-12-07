@@ -10,7 +10,7 @@ describe('content/_examples', () => {
     const examples = listYamlFiles(contentDir, { includeUnderscoreDirs: true }).filter((f) =>
       f.startsWith('_examples/'),
     );
-    expect(examples).toHaveLength(10);
+    expect(examples).toHaveLength(11);
     for (const file of examples) {
       const { issues } = loadContentFile(contentDir, file);
       expect(issues, file).toEqual([]);

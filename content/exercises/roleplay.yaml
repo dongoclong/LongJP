@@ -1,0 +1,107 @@
+# Kịch bản nhập vai bằng gõ (business §9: họp, báo bug, xin dời deadline, đi nhậu). Nháp do agent soạn – chờ Long duyệt.
+# AI đóng `aiRole`, mở đầu bằng `opening`; Long đóng `userRole`, tối đa 8 lượt (specs S16 phần 2).
+# `turns[n].modelJa` = câu trả lời mẫu cho lượt thứ n của Long – dùng để tự chấm khi tắt AI.
+
+- id: x:rp-first-day
+  kind: roleplay
+  jlptLevel: N5
+  tracks: [jlpt, brse]
+  register: neutral
+  title: "Ngày đầu đi làm: chào trưởng nhóm"
+  promptVi: "Ngày đầu đến công ty ở Nhật. Chào trưởng nhóm, tự giới thiệu và nói bạn mong được giúp đỡ."
+  roleplay:
+    aiRole: "チームリーダーの山田さん（優しい上司、です/ます で話す）"
+    userRole: "新しく入社したベトナム人エンジニア"
+    goalVi: "Chào hỏi, giới thiệu tên + nơi đến, nói muốn cố gắng, nhờ giúp đỡ"
+    opening: "おはようございます。今日から一緒に働く方ですね。"
+    turns:
+      - { modelJa: "おはようございます。はじめまして、ロンと申します。ベトナムから来ました。", hintVi: "chào + tên + đến từ đâu" }
+      - { modelJa: "前はハノイの会社でエンジニアをしていました。", hintVi: "trước đây làm gì" }
+      - { modelJa: "日本語はまだ上手ではありませんが、頑張ります。", hintVi: "tiếng Nhật chưa giỏi nhưng sẽ cố gắng" }
+      - { modelJa: "どうぞよろしくお願いします。", hintVi: "nhờ giúp đỡ" }
+  source: ai-draft
+  reviewed: false
+
+- id: x:rp-drinking-party
+  kind: roleplay
+  jlptLevel: N4
+  tracks: [life]
+  register: casual
+  title: "Đi nhậu với đồng nghiệp"
+  promptVi: "Sau giờ làm, đồng nghiệp rủ đi nhậu. Nhận lời, nói chuyện cuối tuần, rồi xin về trước vì sáng mai có họp."
+  roleplay:
+    aiRole: "同僚の佐藤さん（同い年、タメ口で話す）"
+    userRole: "同僚（あなた）"
+    goalVi: "Nhận lời rủ, kể cuối tuần, xin về sớm một cách lịch sự với đồng nghiệp thân"
+    opening: "お疲れ！今日このあと飲みに行かない？"
+    turns:
+      - { modelJa: "いいね、行こう！どこに行く？", hintVi: "nhận lời" }
+      - { modelJa: "週末は友達と山に行ったよ。すごく楽しかった。", hintVi: "kể cuối tuần" }
+      - { modelJa: "このビール、おいしいね。", hintVi: "khen đồ uống" }
+      - { modelJa: "ごめん、明日朝から会議があるから、そろそろ帰るね。", hintVi: "xin về trước + lý do" }
+      - { modelJa: "今日はありがとう。また行こうね。", hintVi: "cảm ơn, hẹn lần sau" }
+  source: ai-draft
+  reviewed: false
+
+- id: x:rp-daily-standup
+  kind: roleplay
+  jlptLevel: N4
+  tracks: [brse]
+  register: business-spoken
+  title: "Họp daily: báo tiến độ"
+  promptVi: "Họp đứng buổi sáng. Báo hôm qua làm gì, hôm nay làm gì, và có một vấn đề cần hỏi."
+  roleplay:
+    aiRole: "プロジェクトリーダーの鈴木さん（朝会の司会）"
+    userRole: "開発チームのメンバー（あなた）"
+    goalVi: "Báo việc hôm qua, việc hôm nay, vấn đề đang gặp, hỏi ai có thể hỗ trợ"
+    opening: "では、朝会を始めます。進捗をお願いします。"
+    turns:
+      - { modelJa: "昨日はログイン画面の実装を終えました。", hintVi: "hôm qua đã làm xong gì" }
+      - { modelJa: "今日はパスワード変更画面を作ります。", hintVi: "hôm nay làm gì" }
+      - { modelJa: "一つ問題があります。APIの仕様書にエラーコードが書いていません。", hintVi: "vấn đề gặp phải" }
+      - { modelJa: "どなたに確認すればいいでしょうか。", hintVi: "hỏi nên xác nhận với ai" }
+      - { modelJa: "承知しました。ありがとうございます。", hintVi: "cảm ơn" }
+  source: ai-draft
+  reviewed: false
+
+- id: x:rp-report-bug
+  kind: roleplay
+  jlptLevel: N3
+  tracks: [brse]
+  register: business-spoken
+  title: "Báo lỗi production cho khách hàng"
+  promptVi: "Gọi cho khách hàng báo lỗi trên môi trường production: màn danh sách không hiện sau khi đăng nhập. Nói tình trạng, ảnh hưởng, và khi nào báo tiếp."
+  roleplay:
+    aiRole: "顧客側の担当者、田中さん（少し心配している）"
+    userRole: "開発会社のBrSE（あなた）"
+    goalVi: "Báo lỗi rõ ràng: hiện tượng, phạm vi ảnh hưởng, đang làm gì, mốc báo cáo tiếp; xin lỗi đúng mức"
+    opening: "はい、田中です。どうされましたか。"
+    turns:
+      - { modelJa: "お疲れ様です。ABC社の〇〇です。本番環境で不具合が発生しましたので、ご報告いたします。", hintVi: "mở đầu, báo có lỗi" }
+      - { modelJa: "ログイン後に一覧画面が表示されない現象です。", hintVi: "hiện tượng" }
+      - { modelJa: "現在、全てのユーザーに影響が出ております。", hintVi: "phạm vi ảnh hưởng" }
+      - { modelJa: "原因を調査中で、本日17時までに状況をご報告いたします。", hintVi: "đang làm gì + mốc báo tiếp" }
+      - { modelJa: "ご迷惑をおかけして、大変申し訳ございません。", hintVi: "xin lỗi" }
+  source: ai-draft
+  reviewed: false
+
+- id: x:rp-postpone-deadline
+  kind: roleplay
+  jlptLevel: N3
+  tracks: [brse]
+  register: business-spoken
+  title: "Xin dời deadline trong buổi họp"
+  promptVi: "Trong buổi họp, xin khách hàng dời hạn giao một tuần vì spec thay đổi giữa chừng. Đưa ra phương án và hỏi khách có đồng ý không."
+  roleplay:
+    aiRole: "顧客のプロジェクトマネージャー、高橋さん（納期を守ってほしい）"
+    userRole: "開発会社のBrSE（あなた）"
+    goalVi: "Nêu vấn đề, lý do (spec đổi), đề xuất lịch mới hoặc giao một phần trước, hỏi ý kiến khách"
+    opening: "では、スケジュールについて確認させてください。予定通り大丈夫ですか。"
+    turns:
+      - { modelJa: "実は、そのことでご相談があります。", hintVi: "mở lời: có việc muốn bàn" }
+      - { modelJa: "先週仕様の変更があったため、予定より作業が増えてしまいました。", hintVi: "lý do" }
+      - { modelJa: "大変申し訳ないのですが、納期を一週間延ばしていただくことは可能でしょうか。", hintVi: "xin dời 1 tuần" }
+      - { modelJa: "もし難しければ、主要な機能だけ予定通りお渡しし、残りを来週お渡しする方法もございます。", hintVi: "phương án khác" }
+      - { modelJa: "どちらがよろしいでしょうか。", hintVi: "hỏi khách chọn" }
+  source: ai-draft
+  reviewed: false

@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import {
   cultureSchema,
+  exerciseSchema,
   grammarSchema,
   passageSchema,
   phraseSchema,
@@ -23,6 +24,7 @@ export const CONTENT_FILE_KINDS = {
   culture: z.array(cultureSchema),
   templates: z.array(templateSchema),
   passages: z.array(passageSchema),
+  exercises: z.array(exerciseSchema),
   'kanji-overrides': z.array(kanjiOverrideSchema),
   'vocab-overrides': z.array(vocabOverrideSchema),
   'han-viet': z.array(hanVietOverrideSchema),
@@ -47,6 +49,7 @@ export function contentKindForPath(relativePath: string): ContentFileKind | null
       culture: 'culture',
       templates: 'templates',
       passages: 'passages',
+      exercises: 'exercises',
       'kanji-overrides': 'kanji-overrides',
       'vocab-overrides': 'vocab-overrides',
       'syllabus-n5': 'syllabus',
@@ -62,6 +65,7 @@ export function contentKindForPath(relativePath: string): ContentFileKind | null
     ['culture/', 'culture'],
     ['templates/', 'templates'],
     ['passages/', 'passages'],
+    ['exercises/', 'exercises'],
     ['overrides/kanji/', 'kanji-overrides'],
     ['overrides/meanings-vi/', 'vocab-overrides'],
     ['syllabus/', 'syllabus'],

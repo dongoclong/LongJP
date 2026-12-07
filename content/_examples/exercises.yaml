@@ -1,0 +1,40 @@
+# Mẫu đề luyện viết (specs.md S16 phần 2). Đề dịch Việt → Nhật không viết ở đây – build lấy từ Tatoeba jpn–vie.
+- id: x:example-register
+  kind: register
+  jlptLevel: N4
+  tracks: [brse]
+  register: formal-written          # văn phong đích
+  title: "～じゃない → ～ではありません"
+  promptVi: "Viết lại theo văn viết trang trọng."
+  sourceJa: "それは仕様じゃない。"
+  modelAnswers: ["それは仕様ではありません。"]
+  source: ai-draft
+  reviewed: false
+
+- id: x:example-email
+  kind: email
+  jlptLevel: N3
+  tracks: [brse]
+  register: formal-written
+  title: "Xác nhận lịch họp"
+  promptVi: "Xác nhận lịch họp thứ Năm 14:00 với khách hàng."
+  checklist: ["Có tiêu đề", "Ngày giờ họp"]
+  source: ai-draft
+  reviewed: false
+
+- id: x:example-roleplay
+  kind: roleplay
+  jlptLevel: N5
+  tracks: [life]
+  register: neutral
+  title: "Gọi món"
+  promptVi: "Gọi một cà phê ở quán."
+  roleplay:
+    aiRole: "店員"
+    userRole: "客"
+    goalVi: "Gọi món, hỏi giá"
+    opening: "いらっしゃいませ。ご注文は？"
+    turns:
+      - { modelJa: "コーヒーを一つください。", hintVi: "gọi món" }
+  source: ai-draft
+  reviewed: false

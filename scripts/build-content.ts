@@ -12,6 +12,7 @@ import { loadAuthoredContent } from './build/authored';
 import { checkIdSnapshot, formatSnapshot, parseSnapshot } from './build/checks';
 import { insertDictionary } from './build/dictionary';
 import {
+  authoredExercises,
   type ExerciseRow,
   levelIndex,
   translationExercises,
@@ -126,7 +127,9 @@ sqlite.exec(readFileSync(contentSchemaSqlFile, 'utf8'));
 time('dictionary tables', () => insertDictionary(sqlite, jmdict.words, lists.levelBySeq));
 time('item tables', () => writeState(sqlite, state));
 if (sentenceBuild) time('sentence tables', () => writeSentences(sqlite, sentenceBuild, vie));
-time('exercises', () => writeExercises(sqlite, exercises));
+time('exercises', () =>
+  writeExercises(sqlite, [...exercises, ...authoredExercises(authored.exercises)]),
+);
 time('kanji reference', () => {
   const learnable = new Set(
     [...state.items.values()].filter((i) => i.type === 'kanji').map((i) => i.id.slice(2)),

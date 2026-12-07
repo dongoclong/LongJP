@@ -6,6 +6,7 @@
  * built levels, or without an index line, is left out.
  */
 import type { ExerciseKind, JlptLevel, Register, Track } from '@nihongo/shared';
+import type { ExerciseContent } from '@nihongo/shared/content';
 import { levelRank, pad } from './model';
 import { parseIndexLine, SENTENCE_LIMITS } from './sentences';
 
@@ -96,4 +97,33 @@ export function translationExercises(
     });
   }
   return [...rows.values()].sort((a, b) => a.sortKey.localeCompare(b.sortKey));
+}
+
+/**
+ * Authored exercises (content/exercises): kept with `reviewed` – unreviewed ones never reach Long
+ * (S8.2). Ordered after the Tatoeba ones of the same level by file order.
+ */
+export function authoredExercises(list: ExerciseContent[]): ExerciseRow[] {
+  return list
+    .filter((x) => !x.deprecated)
+    .map((x, i) => ({
+      id: x.id,
+      kind: x.kind,
+      jlptLevel: x.jlptLevel,
+      register: x.register,
+      tracks: x.tracks,
+      title: x.title,
+      promptVi: x.promptVi,
+      sourceJa: x.sourceJa ?? null,
+      modelAnswers: x.modelAnswers ?? [],
+      data:
+        x.kind === 'email'
+          ? { checklist: x.checklist ?? [] }
+          : x.kind === 'roleplay' && x.roleplay
+            ? { ...x.roleplay }
+            : null,
+      sortKey: `${levelRank(x.jlptLevel)}-a-${pad(i)}`,
+      reviewed: x.reviewed,
+      source: x.source,
+    }));
 }

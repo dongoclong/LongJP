@@ -1,6 +1,7 @@
 /** Việt → Nhật exercises from Tatoeba pairs (specs.md S16 phần 2). Words and sentences are synthetic placeholders. */
+import { exerciseSchema } from '@nihongo/shared/content';
 import { describe, expect, it } from 'vitest';
-import { levelIndex, translationExercises } from './exercises';
+import { authoredExercises, levelIndex, translationExercises } from './exercises';
 
 const levels = levelIndex([
   { form: '甲', forms: ['甲'], readings: ['かぶ'], level: 'N5' },
@@ -47,5 +48,59 @@ describe('translationExercises', () => {
       ['x:tatoeba:1', 'N4', 'neutral', 'câu một', ['甲は乙ですね。']],
     ]);
     expect(rows[0]).toMatchObject({ kind: 'translate', reviewed: true, source: 'tatoeba:3' });
+  });
+});
+
+describe('authored exercises', () => {
+  const base = {
+    jlptLevel: 'N4',
+    tracks: ['brse'],
+    register: 'formal-written',
+    title: 't',
+    promptVi: 'p',
+    source: 'ai-draft',
+    reviewed: false,
+  };
+
+  it('checks the fields of each kind', () => {
+    const ok = (x: object) => exerciseSchema.safeParse({ ...base, ...x }).success;
+    expect(ok({ id: 'x:a', kind: 'register', sourceJa: '甲', modelAnswers: ['乙'] })).toBe(true);
+    expect(ok({ id: 'x:a', kind: 'register', sourceJa: '甲' })).toBe(false); // no model answer
+    expect(ok({ id: 'x:a', kind: 'email', checklist: ['c'] })).toBe(true);
+    expect(ok({ id: 'x:a', kind: 'email' })).toBe(false);
+    expect(ok({ id: 'x:a', kind: 'email', checklist: ['c'], sourceJa: '甲' })).toBe(false);
+    const roleplay = {
+      aiRole: 'a',
+      userRole: 'u',
+      goalVi: 'g',
+      opening: 'o',
+      turns: [{ modelJa: '甲' }],
+    };
+    expect(ok({ id: 'x:a', kind: 'roleplay', roleplay })).toBe(true);
+    expect(ok({ id: 'x:a', kind: 'roleplay', roleplay, modelAnswers: ['甲'] })).toBe(false);
+    expect(ok({ id: 'x:tatoeba:1', kind: 'email', checklist: ['c'] })).toBe(false); // slug IDs only
+  });
+
+  it('turns them into rows with kind data, keeps reviewed, drops deprecated', () => {
+    const rows = authoredExercises([
+      exerciseSchema.parse({ ...base, id: 'x:a', kind: 'email', checklist: ['c'] }),
+      exerciseSchema.parse({
+        ...base,
+        id: 'x:b',
+        kind: 'register',
+        sourceJa: '甲',
+        modelAnswers: ['乙'],
+        deprecated: true,
+      }),
+    ]);
+    expect(rows).toEqual([
+      expect.objectContaining({
+        id: 'x:a',
+        kind: 'email',
+        data: { checklist: ['c'] },
+        modelAnswers: [],
+        reviewed: false,
+      }),
+    ]);
   });
 });
