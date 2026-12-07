@@ -16,9 +16,9 @@
 | M5 – Nghe, thống kê, kiểm tra định kỳ (quiz + test kanji) | ✅ Merge (PR #6, 2026-12-05) | M4 | Câu ví dụ Tatoeba, test kanji theo specs S10.2 |
 | M5b – Streak dễ thương | ✅ Merge (PR #7, 2026-12-05) | M4 | Mặc định ở specs S3.7 |
 | M5c – Telegram bot cấp 1–2 | ✅ Merge (PR #8, 2026-12-05) | M5, M5b | Mặc định ở specs S15.1; chưa thử với bot thật |
-| M6 – Mining + AI (+ bot cấp 3) | 🔨 Phần 1 merge (PR #9, 2026-12-05); phần 2 code xong (`m6-2-writing-ai`, 2026-12-07) – chờ PR | M5 | 2 PR – specs S16 |
+| M6 – Mining + AI (+ bot cấp 3) | ✅ Merge (PR #9 phần 1, 2026-12-05; PR #11 phần 2, 2026-12-07) | M5 | 2 PR – specs S16 |
 | M6.5 – Giáo trình theo bài + dữ liệu N5–N3 | ✅ Merge (PR #10, 2026-12-07) | M6 phần 1 | specs S17 – Long ưu tiên trước M6 phần 2 |
-| M6b – Lấp khoảng trống BrSE | ⬜ | M6 | G1–G3 ưu tiên cao |
+| M6b – Lấp khoảng trống BrSE | 🔨 Đang làm (`m6b-brse-gaps`) | M6 | G1–G3 ưu tiên cao – specs S18 |
 | M7 – Nội dung N4, N3, BrSE + thi thử | ⬜ | M5, M6 | |
 
 Test case chuẩn phải pass theo milestone:
@@ -165,6 +165,9 @@ Long yêu cầu 2026-12-05 sau khi xem UI: nội dung mỗi cấp tách thành b
 **Không làm:** bài luyện viết/AI (M6 phần 2), đề thi thử (M7), nội dung N2/N1.
 
 ## M6b – Lấp khoảng trống BrSE (brse-competency.md mục 6)
+
+Long chốt 2026-12-07 (specs S18): G1 = nháp đủ 86 điểm ngữ pháp N4 (N3 để M7); G2 = Đọc hiểu với lịch FSRS riêng mỗi bài; G3 = dịch Nhật → Việt trong Luyện viết, nguồn Tatoeba đổi chiều + đoạn BrSE agent soạn.
+
 - [ ] G1: checklist ngữ pháp N4 đầy đủ theo khung giáo trình; độ phủ N4
 - [ ] G2: module Reading (passage, đồng hồ, tốc độ đọc)
 - [ ] G3: bài dịch Nhật → Việt có AI chấm

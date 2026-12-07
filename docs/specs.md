@@ -621,3 +621,13 @@ Long chốt 2026-12-05: **business không đổi** – Lesson vẫn chia lô the
 - Màn **Giáo trình**: chọn cấp N5/N4/N3 → danh sách bài (số bài, tên, tiến độ: đã học / tổng mục, đang học) → vào bài: mẹo, kanji, từ, ngữ pháp với trạng thái từng mục → **"Học bài này"** mở Lesson với lô lấy từ chính bài đó (vẫn chia lô theo mẹo, vẫn tính quota thẻ mới). Mục còn khóa vì item nền chưa vững hiện 🔒; học được khi mở khóa hoặc "học vượt" (S1.3).
 - Chọn bài bất kỳ, không bắt học tuần tự; "Học mới" trên Dashboard vẫn lấy đầu hàng đợi (= bài đang dở sớm nhất).
 - Từ Mining (S8.3) không thuộc bài nào, vẫn ở đầu hàng đợi.
+
+---
+
+## S18. Lấp khoảng trống BrSE (M6b)
+
+Long chốt 2026-12-07 (brse-competency mục 6):
+- **G1 – Ngữ pháp N4:** agent soạn nháp nội dung **đủ 86 điểm** của checklist N4 (`content/syllabus/n4.yaml`, khung Minna II bài 26–50) vào `content/grammar/n4.yaml`: giải thích, ví dụ, câu hỏi điền chỗ trống – `source: ai-draft`, `reviewed: false`, như N5 (S17). Soạn theo nhóm bài, mỗi nhóm một commit để Long duyệt dần. N3 để M7.
+- **G2 – Đọc hiểu:** đoạn văn `passage` (kind `reading`: email, spec, thông báo…) với câu hỏi trắc nghiệm. Mỗi bài có **lịch FSRS riêng** như Luyện viết (S16 phần 2): đúng hết → `Good`, sai câu nào → `Again`; bài quay lại khi đến hạn; có quota bài mới/ngày. Đồng hồ đếm lên, có thời gian gợi ý theo độ dài; hiện **tốc độ đọc** (chữ/phút) và xu hướng.
+- **G3 – Dịch Nhật → Việt:** loại đề mới trong màn Luyện viết. AI chấm **đủ ý chính + đúng thuật ngữ**; AI tắt → bản dịch mẫu + tự chấm Tốt/Tạm/Chưa. Nguồn: câu ngắn = cặp Tatoeba jpn–vie đổi chiều (dữ liệu import); đoạn dài = trích spec/email/ticket do agent soạn nháp (`reviewed: false`, tên người/công ty hư cấu).
+- G8 (nói), G4–G6 (nghe họp, 議事録, template): hỏi Long khi tới lượt.

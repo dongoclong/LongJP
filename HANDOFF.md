@@ -6,28 +6,29 @@
 
 ## Đang làm
 
-- **Milestone:** **M6 phần 2 – Luyện viết, nhập vai, nghĩa tiếng Việt, bot cấp 3** (M6.5 merge PR #10, 2026-12-07)
-- **Branch:** `m6-2-writing-ai`
-- **Bước đang làm:** không có – M6 phần 2 code xong (W0–W8).
-- **Bước tiếp theo:** Long mở PR `m6-2-writing-ai` → `main` (nội dung PR: tóm tắt ở roadmap M6 "Ghi chú 2026-12-07 (phần 2)"), merge. **Long chốt 2026-12-07: chờ merge xong mới bắt đầu M6b** – khi đó tạo nhánh `m6b-brse-gaps` từ `main`, thứ tự đề xuất G1 → G2 → G3 → G8 → G4–G6. Trong lúc chờ: không code.
+- **Milestone:** **M6b – Lấp khoảng trống BrSE** (M6 phần 2 merge PR #11, 2026-12-07)
+- **Branch:** `m6b-brse-gaps`
+- **Bước đang làm:** không có (B0 xong).
+- **Bước tiếp theo:** B1 – ngữ pháp N4 bài 26–30 (`content/grammar/n4.yaml`).
 
 ## Kế hoạch của bước/task hiện tại
 
-Long chốt 2026-12-07 (specs S16 "phần 2"): màn Luyện viết + FSRS riêng cho mỗi đề; nhập vai chat nhiều lượt (≤ 8 lượt); màn Duyệt nghĩa trong app ghi YAML; `draft-vi-meanings` theo đợt, N5 trước.
+Long chốt 2026-12-07 (specs S18): G1 nháp đủ 86 điểm ngữ pháp N4; G2 Đọc hiểu + FSRS riêng mỗi bài; G3 dịch Nhật → Việt (Tatoeba đổi chiều + đoạn BrSE nháp). G8, G4–G6: hỏi Long khi tới.
 
-- [x] W0 Docs: specs S16, roadmap, HANDOFF
-- [x] W1 Tatoeba jpn–vie (`vie_sentences` + `jpn-vie_links`, CC BY 2.0 FR) → `sentences.vi` + đề dịch Việt → Nhật trong content.db
-- [x] W2 `content/exercises/*.yaml` (chuyển văn phong, email, kịch bản nhập vai – nháp) + zod + build bảng `exercises`
-- [x] W3 user.db: lịch FSRS + bài làm của đề, phiên nhập vai; AiProvider: chấm câu tự do, lượt nhập vai, nhận xét buổi
-- [x] W4 API Luyện viết + nhập vai (lưu bài trước khi gọi AI, fallback tự chấm S7.1)
-- [x] W5 Màn Luyện viết (`g w`) + nhập vai
-- [x] W6 `scripts/draft-vi-meanings.ts` + màn Duyệt nghĩa (ghi `content/overrides/meanings-vi/*.yaml`)
-- [x] W7 Bot cấp 3: hỏi đáp tự do, nhập vai bằng chữ
-- [x] W8 e2e, README, roadmap; Long mở PR
+- [x] B0 Docs: specs S18, roadmap, HANDOFF
+- [ ] B1–B5 G1: `content/grammar/n4.yaml` theo nhóm bài 26–30, 31–35, 36–40, 41–45, 46–50 (nháp, `content:validate` + build sau mỗi nhóm)
+- [ ] B6 G2 backend: passage vào content.db, lịch FSRS + bài làm (user.db), API `/api/reading/*`
+- [ ] B7 G2 màn Đọc hiểu (đồng hồ, tốc độ đọc, xu hướng)
+- [ ] B8 G2 nội dung: passage nháp N5/N4 (email, spec, thông báo)
+- [ ] B9 G3: đề `translate-ja` (Tatoeba đổi chiều + YAML), prompt chấm ý chính/thuật ngữ, ô nhập tiếng Việt
+- [ ] B10 G3 nội dung: đoạn spec/email/ticket nháp để dịch
+- [ ] B11 Hỏi Long G8 (Shadowing, Nói với AI, Real-talk, Read-aloud) → làm
+- [ ] B12 Hỏi Long G4–G6 (nghe họp nhiều giọng, 議事録, template) → làm
+- [ ] B13 e2e, README, roadmap; Long mở PR
 
 ## Trạng thái code
 
-- **Commit cuối:** xem `git log -1`. `main` = merge PR #10 (M6.5).
+- **Commit cuối:** xem `git log -1`. `main` = merge PR #11 (M6 phần 2).
 - **Remote:** `origin` = `https://github.com/dongoclong/LongJP.git`. Mỗi bước xong → commit + `git push`.
 - **Thay đổi chưa commit:** không có.
 - `scripts/` giờ là package `@nihongo/scripts` trong workspace (có typecheck + vitest riêng); `@nihongo/shared/content` = zod schema YAML.
@@ -98,6 +99,7 @@ Long chốt 2026-12-07 (specs S16 "phần 2"): màn Luyện viết + FSRS riêng
 
 ## Nhật ký phiên (mới nhất trên cùng, tối đa 10 dòng)
 
+- 2026-12-07 · M6 phần 2 merge (PR #11). Long chốt G1–G3 (specs S18). Bắt đầu M6b trên `m6b-brse-gaps`.
 - 2026-12-07 · M6 phần 2 code xong trên `m6-2-writing-ai` (W0–W8, Windows). Dừng ở: chờ Long mở PR; duyệt `content/exercises/*.yaml`; thử AI thật khi có key.
 - 2026-12-07 · M6.5 code xong trên `m65-curriculum` (K0–K7, Windows). Dừng ở: chờ Long mở PR, duyệt ngữ pháp/mẹo N5 nháp, `--accept-ids`.
 - 2026-12-05 · M6 phần 1 merge (PR #9). Long xem UI, chốt giáo trình theo bài + dữ liệu N5–N3 (specs S17) → M6.5 trên `m65-curriculum`.
