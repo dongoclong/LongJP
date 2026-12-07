@@ -46,6 +46,24 @@
       "sha256": "ef6fb586c43ff35fdae75cbb43a07ecd49b1795a1ba547d080df50189a8a9cee",
       "rolling": true,
       "downloadedAt": "2026-12-03"
+    },
+    {
+      "id": "tatoeba-vie-sentences",
+      "license": "CC BY 2.0 FR – Tatoeba (tatoeba.org)",
+      "url": "https://downloads.tatoeba.org/exports/per_language/vie/vie_sentences.tsv.bz2",
+      "file": "tatoeba/vie_sentences.tsv.bz2",
+      "sha256": "a0125e3b17c0c6c308f0d47504ab25b994e8575c7fd5544a58758153c5687be2",
+      "rolling": true,
+      "downloadedAt": "2026-12-07"
+    },
+    {
+      "id": "tatoeba-jpn-vie-links",
+      "license": "CC BY 2.0 FR – Tatoeba (tatoeba.org)",
+      "url": "https://downloads.tatoeba.org/exports/per_language/jpn/jpn-vie_links.tsv.bz2",
+      "file": "tatoeba/jpn-vie_links.tsv.bz2",
+      "sha256": "81df256251b3cc0dea2c62dc5d1b472ecd1258b065de7baa8d82d5f451f40b5f",
+      "rolling": true,
+      "downloadedAt": "2026-12-07"
     }
   ],
   "jlptLists": {

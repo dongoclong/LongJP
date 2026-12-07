@@ -8,15 +8,15 @@
 
 - **Milestone:** **M6 phần 2 – Luyện viết, nhập vai, nghĩa tiếng Việt, bot cấp 3** (M6.5 merge PR #10, 2026-12-07)
 - **Branch:** `m6-2-writing-ai`
-- **Bước đang làm:** W1 – Tatoeba jpn–vie: `content/sources.lock.json` (2 nguồn mới), `scripts/download-sources.ts`, `scripts/build/sentences.ts`, bảng đề dịch.
-- **Bước tiếp theo:** W2 – `content/exercises/*.yaml`.
+- **Bước đang làm:** không có (W1 xong).
+- **Bước tiếp theo:** W2 – `content/exercises/*.yaml` (chuyển văn phong, email, nhập vai – nháp) + zod + build vào bảng `exercises`.
 
 ## Kế hoạch của bước/task hiện tại
 
 Long chốt 2026-12-07 (specs S16 "phần 2"): màn Luyện viết + FSRS riêng cho mỗi đề; nhập vai chat nhiều lượt (≤ 8 lượt); màn Duyệt nghĩa trong app ghi YAML; `draft-vi-meanings` theo đợt, N5 trước.
 
 - [x] W0 Docs: specs S16, roadmap, HANDOFF
-- [ ] W1 Tatoeba jpn–vie (`vie_sentences` + `jpn-vie_links`, CC BY 2.0 FR) → `sentences.vi` + đề dịch Việt → Nhật trong content.db
+- [x] W1 Tatoeba jpn–vie (`vie_sentences` + `jpn-vie_links`, CC BY 2.0 FR) → `sentences.vi` + đề dịch Việt → Nhật trong content.db
 - [ ] W2 `content/exercises/*.yaml` (chuyển văn phong, email, kịch bản nhập vai – nháp) + zod + build bảng `exercises`
 - [ ] W3 user.db: lịch FSRS + bài làm của đề, phiên nhập vai; AiProvider: chấm câu tự do, lượt nhập vai, nhận xét buổi
 - [ ] W4 API Luyện viết + nhập vai (lưu bài trước khi gọi AI, fallback tự chấm S7.1)
@@ -46,6 +46,7 @@ Long chốt 2026-12-07 (specs S16 "phần 2"): màn Luyện viết + FSRS riêng
 
 ## Ghi chú bàn giao (chưa có trong docs)
 
+- M6.2 W1: máy khác cần `pnpm content:download` để lấy 2 file Tatoeba mới (`vie_sentences`, `jpn-vie_links`); thiếu thì build chỉ cảnh báo, không có đề dịch. Bảng content.db `exercises` (không phải item, không vào ID snapshot) – `scripts/build/exercises.ts`.
 - K5: `content/rules/n5.yaml` = 18 mẹo nháp (6 Hán Việt → On, 6 bộ thủ chỉ nghĩa, 熟字訓, ngày trong tháng, katakana, danh từ Hán + する, っ, On/Kun). `match` → `scripts/build/rule-match.ts` (thành viên + ngoại lệ tự tìm, vd 幸 町 頂 là ngoại lệ của -nh → イ). KRADFILE viết 亻 là `化`, 氵 là `汁`. Ghi chú ví dụ chép từ content.db. Bài của mẹo = bài N5 sớm nhất có thành viên (Bài 1 có 6 mẹo – Long có thể dời). Mẹo bộ thủ 氵 辶 扌 糸 宀 bắt đầu từ N4 → để K mẹo N4. Bỏ mẹo trợ từ đếm vì `ctr` của JMdict nhiễu (駅, 山…) – cần danh sách tay khi làm. Màn bài: mục đã build mà chưa duyệt hiện "nháp – chờ duyệt", chưa build hiện "chờ nội dung".
 - K4 (`content/grammar/n5.yaml`): đã chạy mọi `accepted` qua `checkAnswer` → đúng, mọi `nearMiss` → gần đúng. Mỗi điểm ngữ pháp = giải thích + 1–2 ví dụ (có văn phong) + 1–2 câu điền chỗ trống (`accepted`, `nearMiss`, `contrastWith` cho cặp dễ nhầm); tất cả `ai-draft`, `reviewed: false`. Build vẫn đưa ngữ pháp chưa duyệt vào content.db (bị chặn khỏi Lesson theo S8.2) → báo "N new ID(s) since the snapshot" – **chưa** `--accept-ids` (cần Long đồng ý, làm khi duyệt).
 

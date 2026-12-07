@@ -596,6 +596,7 @@ Mặc định agent chọn khi làm phần 1 (Long đổi được):
 
 Long chốt 2026-12-07 (phần 2):
 - **Bài luyện viết** (dịch Việt → Nhật, chuyển văn phong, viết email): màn **Luyện viết** riêng (`g w`). Mỗi đề có **lịch FSRS riêng** (không trộn vào phiên Review thẻ ngắn, không tính quota thẻ mới của Lesson). Chấm: AI (S7.1, JSON cố định) hoặc tự chấm Tốt/Tạm/Chưa → `Good`/`Hard`/`Again`.
+- **Đề dịch Việt → Nhật** (mặc định agent chọn, Long đổi được): cặp Tatoeba jpn–vie (`vie_sentences` + `jpn-vie_links`, CC BY 2.0 FR); câu Nhật 6–40 ký tự, có dòng `jpn_indices`; cấp = cấp khó nhất trong các từ của câu (bỏ qua trợ từ 1 chữ kana); câu có từ chứa kanji ngoài N5–N3 bị bỏ. Đề bài = bản dịch Việt đầu tiên, đáp án mẫu = câu Nhật; văn phong `neutral` nếu kết thúc bằng です/ます (kể cả ～ですね), còn lại `casual`. ID `x:tatoeba:<id câu Nhật>`. Lần build 2026-12-07: 978 đề (N5 239, N4 296, N3 443). Câu ví dụ có bản dịch thì `sentences.vi` cũng được điền.
 - **Nhập vai bằng gõ:** chat **nhiều lượt** theo kịch bản (AI đóng vai người Nhật, tối đa 8 lượt của Long), hết buổi AI nhận xét (lỗi, kính ngữ, câu tự nhiên hơn). AI tắt → từng lượt hiện câu mẫu trong kịch bản YAML để tự chấm.
 - **Nghĩa tiếng Việt:** `scripts/draft-vi-meanings.ts` dịch **theo đợt** (`--level`, `--limit` mặc định 100, in ước tính token trước khi gửi, bỏ qua từ đã có nháp/đã duyệt), bắt đầu N5. Duyệt trên **màn Duyệt nghĩa** trong app: Enter chấp nhận / sửa rồi Enter → app ghi `content/overrides/meanings-vi/*.yaml` với `reviewed: true` (Long commit file, build lại).
 

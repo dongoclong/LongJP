@@ -11,9 +11,20 @@ import { assembleContent, BUILD_ITEM_LEVELS } from './build/assemble';
 import { loadAuthoredContent } from './build/authored';
 import { checkIdSnapshot, formatSnapshot, parseSnapshot } from './build/checks';
 import { insertDictionary } from './build/dictionary';
-import { writeKanjiRef, writeSentences, writeState } from './build/insert';
+import {
+  type ExerciseRow,
+  levelIndex,
+  translationExercises,
+  type VocabForLevels,
+} from './build/exercises';
+import { writeExercises, writeKanjiRef, writeSentences, writeState } from './build/insert';
 import { loadJlptLists } from './build/lists';
-import { linkSentences, loadTatoeba, type VocabForSentences } from './build/sentences';
+import {
+  linkSentences,
+  loadTatoeba,
+  loadTatoebaVie,
+  type VocabForSentences,
+} from './build/sentences';
 import { loadJmdict, loadKanjidic, loadKradfile, loadUnihan } from './build/sources';
 import { WordIndex } from './build/word-index';
 import { contentDir } from './lib/paths';
@@ -66,6 +77,29 @@ if (!sentenceBuild) {
     'Tatoeba not downloaded – no example sentences (run pnpm content:download)',
   );
 }
+// Việt → Nhật exercises from Tatoeba jpn–vie pairs (specs.md S16 phần 2)
+const vie = time('load Tatoeba jpn–vie', () => loadTatoebaVie());
+const exercises: ExerciseRow[] =
+  tatoeba && vie
+    ? time('translation exercises', () =>
+        translationExercises(
+          tatoeba.indexLines,
+          tatoeba.sentenceText,
+          vie,
+          levelIndex(
+            [...(state.rows.get('vocab')?.entries() ?? [])].map(([id, row]) => ({
+              ...(row as unknown as Omit<VocabForLevels, 'level'>),
+              level: state.items.get(id)?.jlptLevel ?? null,
+            })),
+          ),
+        ),
+      )
+    : [];
+if (!vie) {
+  state.report.warnings.push(
+    'Tatoeba jpn–vie not downloaded – no translation exercises (run pnpm content:download)',
+  );
+}
 
 const previousIds = existsSync(snapshotFile)
   ? parseSnapshot(readFileSync(snapshotFile, 'utf8'))
@@ -91,7 +125,8 @@ sqlite.pragma('synchronous = OFF');
 sqlite.exec(readFileSync(contentSchemaSqlFile, 'utf8'));
 time('dictionary tables', () => insertDictionary(sqlite, jmdict.words, lists.levelBySeq));
 time('item tables', () => writeState(sqlite, state));
-if (sentenceBuild) time('sentence tables', () => writeSentences(sqlite, sentenceBuild));
+if (sentenceBuild) time('sentence tables', () => writeSentences(sqlite, sentenceBuild, vie));
+time('exercises', () => writeExercises(sqlite, exercises));
 time('kanji reference', () => {
   const learnable = new Set(
     [...state.items.values()].filter((i) => i.type === 'kanji').map((i) => i.id.slice(2)),
@@ -159,6 +194,13 @@ if (sentenceBuild) {
   console.log(
     `  Tatoeba sentences: ${sentenceBuild.sentences.length} (vocab with a sentence ${countBy('vocab') - vocabWithoutSentence.length}, without ${vocabWithoutSentence.length})`,
   );
+}
+if (exercises.length > 0) {
+  const counts = new Map<string, number>();
+  for (const e of exercises)
+    counts.set(e.jlptLevel ?? '–', (counts.get(e.jlptLevel ?? '–') ?? 0) + 1);
+  const byLevel = [...counts].map(([level, n]) => `${level} ${n}`);
+  console.log(`  translation exercises (Việt → Nhật): ${exercises.length} (${byLevel.join(', ')})`);
 }
 console.log(`  full report: ${reportFile}`);
 

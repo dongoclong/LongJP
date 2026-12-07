@@ -1,5 +1,6 @@
 /** Writes a BuildState into an empty content.db created from content-sql/schema.sql. */
 import type Database from 'better-sqlite3';
+import type { ExerciseRow } from './exercises';
 import type { BuildState } from './model';
 import type { SentenceBuild } from './sentences';
 
@@ -62,6 +63,13 @@ export function writeState(sqlite: Database.Database, state: BuildState): void {
   })();
 }
 
+/** Writing exercises (specs.md S16 phần 2). */
+export function writeExercises(sqlite: Database.Database, rows: ExerciseRow[]): void {
+  sqlite.transaction(() =>
+    insertRows(sqlite, 'exercises', rows as unknown as Record<string, unknown>[]),
+  )();
+}
+
 /** Common kanji for 表記 wrong options (content-schema kanjiRef). */
 export function writeKanjiRef(
   sqlite: Database.Database,
@@ -78,9 +86,21 @@ export function writeKanjiRef(
 }
 
 /** Tatoeba sentences + where they show each vocab item (specs.md S10.2). */
-export function writeSentences(sqlite: Database.Database, build: SentenceBuild): void {
+/** Example sentences; `vie` (Tatoeba jpn–vie) fills the Vietnamese translation when there is one. */
+export function writeSentences(
+  sqlite: Database.Database,
+  build: SentenceBuild,
+  vie: ReadonlyMap<number, string[]> | null = null,
+): void {
   sqlite.transaction(() => {
-    insertRows(sqlite, 'sentences', build.sentences);
+    insertRows(
+      sqlite,
+      'sentences',
+      build.sentences.map((s) => ({
+        ...s,
+        vi: vie?.get(Number(s.itemId.slice('s:tatoeba:'.length)))?.[0] ?? null,
+      })),
+    );
     insertRows(sqlite, 'sentence_words', build.words as unknown as Record<string, unknown>[]);
   })();
 }
