@@ -8,8 +8,8 @@
 
 - **Milestone:** **M6 phần 2 – Luyện viết, nhập vai, nghĩa tiếng Việt, bot cấp 3** (M6.5 merge PR #10, 2026-12-07)
 - **Branch:** `m6-2-writing-ai`
-- **Bước đang làm:** không có (W2 xong).
-- **Bước tiếp theo:** W3 – user.db (lịch FSRS + bài làm của đề, phiên nhập vai) + AiProvider (chấm câu tự do, lượt nhập vai, nhận xét buổi).
+- **Bước đang làm:** không có (W3 xong).
+- **Bước tiếp theo:** W4 – API `/api/writing/*` + `/api/roleplay/*` (`apps/api/src/services/writing.ts`, `routes/writing.ts`): lưu bài trước khi gọi AI, AI `near` → nhập lại 1 lần, fallback tự chấm S7.1, lịch FSRS `exercise_cards`.
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -18,7 +18,7 @@ Long chốt 2026-12-07 (specs S16 "phần 2"): màn Luyện viết + FSRS riêng
 - [x] W0 Docs: specs S16, roadmap, HANDOFF
 - [x] W1 Tatoeba jpn–vie (`vie_sentences` + `jpn-vie_links`, CC BY 2.0 FR) → `sentences.vi` + đề dịch Việt → Nhật trong content.db
 - [x] W2 `content/exercises/*.yaml` (chuyển văn phong, email, kịch bản nhập vai – nháp) + zod + build bảng `exercises`
-- [ ] W3 user.db: lịch FSRS + bài làm của đề, phiên nhập vai; AiProvider: chấm câu tự do, lượt nhập vai, nhận xét buổi
+- [x] W3 user.db: lịch FSRS + bài làm của đề, phiên nhập vai; AiProvider: chấm câu tự do, lượt nhập vai, nhận xét buổi
 - [ ] W4 API Luyện viết + nhập vai (lưu bài trước khi gọi AI, fallback tự chấm S7.1)
 - [ ] W5 Màn Luyện viết (`g w`) + nhập vai
 - [ ] W6 `scripts/draft-vi-meanings.ts` + màn Duyệt nghĩa (ghi `content/overrides/meanings-vi/*.yaml`)
@@ -46,6 +46,7 @@ Long chốt 2026-12-07 (specs S16 "phần 2"): màn Luyện viết + FSRS riêng
 
 ## Ghi chú bàn giao (chưa có trong docs)
 
+- M6.2 W3: migration `0003_user_db.sql` = `exercise_cards` (FSRS riêng của đề) + `exercise_attempts` (bài làm, `mode` ai/self, `status` open/retry/done, `turns` của nhập vai). `AiProvider` thêm `gradeWriting`, `roleplayReply`, `reviewRoleplay` (JSON zod trong `packages/shared/src/schemas/ai.ts`). Test dùng `test-support/fake-ai.ts`.
 - M6.2 W2: `content/exercises/{register,email,roleplay}.yaml` = 12 + 6 + 5 đề nháp (ai-draft, chờ Long duyệt; tên người/công ty giả định). Đề chưa duyệt vẫn vào content.db với `reviewed: false` – service phải lọc (S8.2).
 - M6.2 W1: máy khác cần `pnpm content:download` để lấy 2 file Tatoeba mới (`vie_sentences`, `jpn-vie_links`); thiếu thì build chỉ cảnh báo, không có đề dịch. Bảng content.db `exercises` (không phải item, không vào ID snapshot) – `scripts/build/exercises.ts`.
 - K5: `content/rules/n5.yaml` = 18 mẹo nháp (6 Hán Việt → On, 6 bộ thủ chỉ nghĩa, 熟字訓, ngày trong tháng, katakana, danh từ Hán + する, っ, On/Kun). `match` → `scripts/build/rule-match.ts` (thành viên + ngoại lệ tự tìm, vd 幸 町 頂 là ngoại lệ của -nh → イ). KRADFILE viết 亻 là `化`, 氵 là `汁`. Ghi chú ví dụ chép từ content.db. Bài của mẹo = bài N5 sớm nhất có thành viên (Bài 1 có 6 mẹo – Long có thể dời). Mẹo bộ thủ 氵 辶 扌 糸 宀 bắt đầu từ N4 → để K mẹo N4. Bỏ mẹo trợ từ đếm vì `ctr` của JMdict nhiễu (駅, 山…) – cần danh sách tay khi làm. Màn bài: mục đã build mà chưa duyệt hiện "nháp – chờ duyệt", chưa build hiện "chờ nội dung".

@@ -12,6 +12,7 @@ import { createApp } from './app';
 import { loadConfig } from './config';
 import type { AiProvider } from './providers/ai/provider';
 import { redact } from './providers/ai/safe-text';
+import { FAKE_USAGE, fakeAi } from './test-support/fake-ai';
 import { createTestContext, RULE_CONTENT } from './test-support/fixture';
 
 // a line of content/_examples/passages.yaml + synthetic personal data
@@ -19,19 +20,15 @@ const SENTENCE = 'ロンさん、ログイン画面の作業はどうですか�
 const SECRET = `${SENTENCE} 担当: 田中商事 tanaka@example.com https://jira.example.com/T-1 090-1234-5678 見積 1250000円`;
 
 function fakeProvider(fail = false) {
-  const sent: string[] = [];
-  const provider: AiProvider = {
-    model: 'fake-model',
-    async explainSentence(text) {
-      sent.push(text);
+  return fakeAi({
+    explainSentence: async () => {
       if (fail) throw new Error('timeout');
       return {
         result: { translationVi: 'vi', words: [], grammar: [], registerNote: 'note' },
-        usage: { inputTokens: 10, outputTokens: 20 },
+        usage: FAKE_USAGE,
       };
     },
-  };
-  return { provider, sent };
+  });
 }
 
 function setup(ai: AiProvider | null, env: Record<string, string> = {}) {

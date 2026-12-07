@@ -37,3 +37,33 @@ export const redactTermsSchema = z
   .object({ terms: z.array(z.string().trim().min(1).max(100)).max(200) })
   .strict();
 export type RedactTerms = z.infer<typeof redactTermsSchema>;
+
+// --- writing practice (specs.md S7.1, S16 phần 2) --------------------------------------------
+
+export const AI_VERDICTS = ['correct', 'near', 'wrong'] as const;
+const issue = z.object({ type: z.string(), text_vi: z.string() });
+
+/** S7.1: the fixed JSON of a graded free answer (translation, register, email). */
+export const aiGradeSchema = z.object({
+  verdict: z.enum(AI_VERDICTS),
+  issues: z.array(issue),
+  suggestion_ja: z.string(),
+  register_ok: z.boolean(),
+});
+export type AiGrade = z.infer<typeof aiGradeSchema>;
+
+/** One reply of the AI in a role-play; `done` once the scenario reached its goal. */
+export const roleplayReplySchema = z.object({ reply_ja: z.string(), done: z.boolean() });
+export type RoleplayReply = z.infer<typeof roleplayReplySchema>;
+
+/** Review at the end of a role-play: errors, keigo, more natural sentences per turn of Long. */
+export const roleplayReviewSchema = z.object({
+  verdict: z.enum(AI_VERDICTS),
+  summary_vi: z.string(),
+  issues: z.array(issue),
+  better: z.array(
+    z.object({ turn: z.number().int(), original: z.string(), suggestion_ja: z.string() }),
+  ),
+  register_ok: z.boolean(),
+});
+export type RoleplayReview = z.infer<typeof roleplayReviewSchema>;

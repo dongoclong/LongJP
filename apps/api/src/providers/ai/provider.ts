@@ -1,17 +1,72 @@
 /** AiProvider (architecture.md §7): only SafeText goes in, zod-checked JSON comes out (S7.1, S11). */
-import { type SentenceExplanation, sentenceExplanationSchema } from '@nihongo/shared';
+import {
+  type AiGrade,
+  aiGradeSchema,
+  type ExerciseKind,
+  type Register,
+  type RoleplayReply,
+  type RoleplayReview,
+  roleplayReplySchema,
+  roleplayReviewSchema,
+  type SentenceExplanation,
+  sentenceExplanationSchema,
+} from '@nihongo/shared';
 import type { SafeText } from './safe-text';
 
-export type { SentenceExplanation };
-export { sentenceExplanationSchema };
+export type { AiGrade, RoleplayReply, RoleplayReview, SentenceExplanation };
+export { aiGradeSchema, roleplayReplySchema, roleplayReviewSchema, sentenceExplanationSchema };
 
 export interface AiUsage {
   inputTokens: number;
   outputTokens: number;
 }
 
+export interface AiResult<T> {
+  result: T;
+  usage: AiUsage;
+}
+
+/** A writing exercise as the AI sees it – reviewed content/ data only (S11). */
+export interface WritingTask {
+  kind: Exclude<ExerciseKind, 'roleplay'>;
+  /** Register Long's answer should be written in. */
+  register: Register;
+  promptVi: SafeText;
+  sourceJa: SafeText | null;
+  checklist: SafeText[];
+  modelAnswers: SafeText[];
+}
+
+/** A role-play scenario (content/exercises, reviewed) and the conversation so far. */
+export interface RoleplayScenario {
+  register: Register;
+  promptVi: SafeText;
+  aiRole: SafeText;
+  userRole: SafeText;
+  goalVi: SafeText;
+  /** Long's turns allowed in total (specs.md S16 phần 2: 8). */
+  maxTurns: number;
+}
+export interface RoleplayTurn {
+  role: 'ai' | 'user';
+  /** AI lines come from content/ or an earlier AI reply; user lines are Long's own text. */
+  text: SafeText;
+}
+
 export interface AiProvider {
   readonly model: string;
   /** A Japanese sentence explained for a Vietnamese learner (Mining, after redaction). */
-  explainSentence(sentence: SafeText): Promise<{ result: SentenceExplanation; usage: AiUsage }>;
+  explainSentence(sentence: SafeText): Promise<AiResult<SentenceExplanation>>;
+  /** Grades a free answer: translation, register transform, email (S7.1 JSON). */
+  gradeWriting(task: WritingTask, answer: SafeText): Promise<AiResult<AiGrade>>;
+  /** The AI's next line in a role-play. */
+  roleplayReply(
+    scenario: RoleplayScenario,
+    turns: RoleplayTurn[],
+  ): Promise<AiResult<RoleplayReply>>;
+  /** Review of a finished role-play. */
+  reviewRoleplay(
+    scenario: RoleplayScenario,
+    turns: RoleplayTurn[],
+  ): Promise<AiResult<RoleplayReview>>;
 }
