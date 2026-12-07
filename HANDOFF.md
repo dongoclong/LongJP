@@ -8,16 +8,16 @@
 
 - **Milestone:** **M6b – Lấp khoảng trống BrSE** (M6 phần 2 merge PR #11, 2026-12-07)
 - **Branch:** `m6b-brse-gaps`
-- **Bước đang làm:** không có (B3 xong).
-- **Bước tiếp theo:** B4 – ngữ pháp N4 bài 41–45 (điểm 60–72 theo `content/syllabus/n4.yaml`).
+- **Bước đang làm:** – (B6 xong).
+- **Bước tiếp theo:** B7 – màn Đọc hiểu (`apps/web`, gọi `/api/reading/summary|next|answer`; đồng hồ đếm lên, thời gian gợi ý, kết quả + tốc độ, xu hướng 10 lần). Mặc định ở specs S18 "Chi tiết G2".
 
 ## Kế hoạch của bước/task hiện tại
 
 Long chốt 2026-12-07 (specs S18): G1 nháp đủ 86 điểm ngữ pháp N4; G2 Đọc hiểu + FSRS riêng mỗi bài; G3 dịch Nhật → Việt (Tatoeba đổi chiều + đoạn BrSE nháp). G8, G4–G6: hỏi Long khi tới.
 
 - [x] B0 Docs: specs S18, roadmap, HANDOFF
-- [ ] B1–B5 G1: `content/grammar/n4.yaml` theo nhóm bài 26–30 ✓, 31–35 ✓, 36–40 ✓, 41–45, 46–50 (nháp, `content:validate` + build sau mỗi nhóm)
-- [ ] B6 G2 backend: passage vào content.db, lịch FSRS + bài làm (user.db), API `/api/reading/*`
+- [x] B1–B5 G1: `content/grammar/n4.yaml` đủ 86 điểm nháp (bài 26–50)
+- [x] B6 G2 backend: `services/reading.ts`, `routes/reading.ts` (`GET /summary`, `GET /next`, `POST /answer`), bảng `reading_cards`/`reading_attempts` (migration 0004), test `apps/api/src/reading.test.ts`
 - [ ] B7 G2 màn Đọc hiểu (đồng hồ, tốc độ đọc, xu hướng)
 - [ ] B8 G2 nội dung: passage nháp N5/N4 (email, spec, thông báo)
 - [ ] B9 G3: đề `translate-ja` (Tatoeba đổi chiều + YAML), prompt chấm ý chính/thuật ngữ, ô nhập tiếng Việt
@@ -34,11 +34,11 @@ Long chốt 2026-12-07 (specs S18): G1 nháp đủ 86 điểm ngữ pháp N4; G2
 - `scripts/` giờ là package `@nihongo/scripts` trong workspace (có typecheck + vitest riêng); `@nihongo/shared/content` = zod schema YAML.
 - `packages/db`: migration user.db ở `packages/db/migrations/0000_user_db.sql` (**đã commit → không sửa**, đổi schema thì `pnpm db:generate` sinh file mới); `content-sql/schema.sql` sinh lại được. `better-sqlite3` được phép build trong `pnpm-workspace.yaml`.
 - `pnpm content:build` hiện ~1 phút (vacuum chiếm phần lớn), `content.db` ~145 MB. Tra tiếng Anh (FTS trên gloss) xếp hạng còn kém – để M6 (Mining).
-- **Kiểm tra lần cuối:** 2026-12-07 trên Windows, branch `m6-2-writing-ai` (W8): lint/typecheck xanh, 334 test, e2e 5/5 (thêm `writing.spec.ts`).
+- **Kiểm tra lần cuối:** 2026-12-07 trên macOS, `main` = 3cfb00f (merge PR #12): `content:download` (thêm 2 file Tatoeba jpn–vie) + `content:build` (201 ID mới chờ duyệt), lint/typecheck xanh, 334 test, 23 file nội dung hợp lệ.
 
 ## Đang chờ Long
 
-- Duyệt nháp: `content/grammar/n5.yaml` (124 điểm), `content/rules/n5.yaml` (18 mẹo; bài của mẹo ở `rules:` trong `content/curriculum/n5.yaml`) → đổi `reviewed: true` → `pnpm content:build --accept-ids` (201 ID mới, gồm 59 điểm N4 bài 26–40). Chưa duyệt thì không vào Lesson.
+- Duyệt nháp: `content/grammar/n5.yaml` (124 điểm), `content/grammar/n4.yaml` (86 điểm), `content/rules/n5.yaml` (18 mẹo; bài của mẹo ở `rules:` trong `content/curriculum/n5.yaml`) → đổi `reviewed: true` (từng điểm + từng câu hỏi). Chưa duyệt thì không vào Lesson. ID đã ghi vào snapshot (Long đồng ý `--accept-ids` 228 ID ngày 2026-12-07) – sau này đổi/xóa ID phải qua migration (S6).
 - Duyệt nháp đề luyện viết: `content/exercises/register.yaml` (12), `email.yaml` (6), `roleplay.yaml` (5) → `reviewed: true` → `pnpm content:build`. Chưa duyệt thì màn Luyện viết chỉ có 978 đề dịch Tatoeba.
 - (Khi có `ANTHROPIC_API_KEY`) chạy `pnpm content:draft-vi -- --level N5 --limit 100` xem ước tính, rồi thêm `--yes`; duyệt ở Cài đặt → Duyệt nghĩa tiếng Việt; commit `content/overrides/meanings-vi/n5.yaml` + `pnpm content:build`.
 - (Tuỳ chọn) đặt `ANTHROPIC_API_KEY` + `AI_ENABLED=true` để thử "Giải thích câu" thật.
@@ -53,7 +53,7 @@ Long chốt 2026-12-07 (specs S18): G1 nháp đủ 86 điểm ngữ pháp N4; G2
 - M6.2 W2: `content/exercises/{register,email,roleplay}.yaml` = 12 + 6 + 5 đề nháp (ai-draft, chờ Long duyệt; tên người/công ty giả định). Đề chưa duyệt vẫn vào content.db với `reviewed: false` – service phải lọc (S8.2).
 - M6.2 W1: máy khác cần `pnpm content:download` để lấy 2 file Tatoeba mới (`vie_sentences`, `jpn-vie_links`); thiếu thì build chỉ cảnh báo, không có đề dịch. Bảng content.db `exercises` (không phải item, không vào ID snapshot) – `scripts/build/exercises.ts`.
 - K5: `content/rules/n5.yaml` = 18 mẹo nháp (6 Hán Việt → On, 6 bộ thủ chỉ nghĩa, 熟字訓, ngày trong tháng, katakana, danh từ Hán + する, っ, On/Kun). `match` → `scripts/build/rule-match.ts` (thành viên + ngoại lệ tự tìm, vd 幸 町 頂 là ngoại lệ của -nh → イ). KRADFILE viết 亻 là `化`, 氵 là `汁`. Ghi chú ví dụ chép từ content.db. Bài của mẹo = bài N5 sớm nhất có thành viên (Bài 1 có 6 mẹo – Long có thể dời). Mẹo bộ thủ 氵 辶 扌 糸 宀 bắt đầu từ N4 → để K mẹo N4. Bỏ mẹo trợ từ đếm vì `ctr` của JMdict nhiễu (駅, 山…) – cần danh sách tay khi làm. Màn bài: mục đã build mà chưa duyệt hiện "nháp – chờ duyệt", chưa build hiện "chờ nội dung".
-- K4 (`content/grammar/n5.yaml`): đã chạy mọi `accepted` qua `checkAnswer` → đúng, mọi `nearMiss` → gần đúng. Mỗi điểm ngữ pháp = giải thích + 1–2 ví dụ (có văn phong) + 1–2 câu điền chỗ trống (`accepted`, `nearMiss`, `contrastWith` cho cặp dễ nhầm); tất cả `ai-draft`, `reviewed: false`. Build vẫn đưa ngữ pháp chưa duyệt vào content.db (bị chặn khỏi Lesson theo S8.2) → báo "N new ID(s) since the snapshot" – **chưa** `--accept-ids` (cần Long đồng ý, làm khi duyệt).
+- K4 (`content/grammar/n5.yaml`): đã chạy mọi `accepted` qua `checkAnswer` → đúng, mọi `nearMiss` → gần đúng. Mỗi điểm ngữ pháp = giải thích + 1–2 ví dụ (có văn phong) + 1–2 câu điền chỗ trống (`accepted`, `nearMiss`, `contrastWith` cho cặp dễ nhầm); tất cả `ai-draft`, `reviewed: false`. Build vẫn đưa ngữ pháp chưa duyệt vào content.db (bị chặn khỏi Lesson theo S8.2); ID đã `--accept-ids` 2026-12-07.
 
 - K6 (web): `features/curriculum/` – `/curriculum?level=` (danh sách bài, phím 1–3 đổi cấp, ↑↓ chọn, Enter mở / bài đang dở) và `/curriculum/:id` (mục theo nhóm, "Học bài này" = `/lesson?lesson=<id>`, "Học vượt" trên mục 🔒, ← → bài trước/sau, Esc về danh sách). Nav "Học" (`g l`) giờ mở Giáo trình; Dashboard vẫn "Học mới" theo hàng đợi. `keyboard.ts`: `pressFocused` – Enter là phím tắt trang nhưng trên link/nút đang focus vẫn bấm đúng link/nút đó (vì `useHotkeys` chặn default). API mới `POST /api/items/:id/unlock`.
 

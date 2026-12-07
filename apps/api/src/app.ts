@@ -12,6 +12,7 @@ import { healthRoutes } from './routes/health';
 import { itemRoutes } from './routes/items';
 import { lessonRoutes } from './routes/lessons';
 import { meaningRoutes } from './routes/meanings';
+import { readingRoutes } from './routes/reading';
 import { reviewRoutes } from './routes/reviews';
 import { settingsRoutes } from './routes/settings';
 import { streakRoutes } from './routes/streak';
@@ -42,6 +43,7 @@ const LEARNING_PATHS = [
   '/ai',
   '/settings',
   '/writing',
+  '/reading',
   '/meanings',
 ];
 
@@ -65,6 +67,7 @@ function learningRoutes(
     .route('/ai', aiRoutes(ctx, config, ai))
     .route('/settings', settingsRoutes(ctx, config.TELEGRAM_ENABLED))
     .route('/writing', writingRoutes(ctx, config, ai))
+    .route('/reading', readingRoutes(ctx))
     .route('/meanings', meaningRoutes(ctx, meaningsDir));
 }
 

@@ -117,6 +117,45 @@ export const exerciseAttempts = sqliteTable(
   (t) => [index('exercise_attempts_exercise').on(t.exerciseId, t.createdAt)],
 );
 
+/** FSRS schedule of a reading passage (specs.md S18 G2) – one row per passage Long submitted. */
+export const readingCards = sqliteTable(
+  'reading_cards',
+  {
+    passageId: text('passage_id').primaryKey(),
+    due: text('due').notNull(),
+    stability: real('stability').notNull(),
+    difficulty: real('difficulty').notNull(),
+    elapsedDays: integer('elapsed_days').notNull(),
+    scheduledDays: integer('scheduled_days').notNull(),
+    learningSteps: integer('learning_steps').notNull(),
+    reps: integer('reps').notNull(),
+    lapses: integer('lapses').notNull(),
+    state: integer('state').notNull(),
+    lastReview: text('last_review'),
+    createdAt: createdAt(),
+  },
+  (t) => [index('reading_cards_due').on(t.due)],
+);
+
+/** Every submitted reading passage: answers, time and speed (S18 G2 trend). */
+export const readingAttempts = sqliteTable(
+  'reading_attempts',
+  {
+    id: integer('id').primaryKey({ autoIncrement: true }),
+    passageId: text('passage_id').notNull(),
+    /** Chosen choice (0-based) per question; null = left blank. */
+    answers: json<(number | null)[]>('answers').notNull(),
+    correct: integer('correct').notNull(),
+    total: integer('total').notNull(),
+    seconds: integer('seconds').notNull(),
+    charCount: integer('char_count').notNull(),
+    cpm: integer('cpm').notNull(),
+    rating: text('rating').$type<RatingName>().notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [index('reading_attempts_created').on(t.createdAt)],
+);
+
 /** Append-only answer history – source of every statistic; never updated or deleted. */
 export const reviewLogs = sqliteTable(
   'review_logs',

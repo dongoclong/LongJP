@@ -1525,3 +1525,870 @@
       reviewed: false
   source: ai-draft
   reviewed: false
+
+# --- Bài 41 – Cho–nhận lịch sự -------------------------------------------------------------------
+
+- id: g:itadaku
+  jlptLevel: N4
+  syllabusOrder: 60
+  tracks: [jlpt, life, brse]
+  register: neutral
+  pattern: "いただきます／くださいます／やります"
+  structure: "（người trên）に N を いただきます · （người trên）が N を くださいます · （người dưới, con vật, cây）に N を やります"
+  explanationVi: >
+    Cho–nhận theo vai: nhận từ người trên → いただきます (khiêm nhường của もらいます); người trên cho mình
+    → くださいます (tôn kính của くれます); cho người dưới, con vật, cây → やります. Với sếp, khách hàng
+    luôn dùng いただきます／くださいます.
+  confusableWith: ["g:te-itadaku"]
+  examples:
+    - { ja: "部長に お土産を いただきました。", vi: "Tôi được trưởng phòng tặng quà.", register: neutral }
+    - { ja: "お客様が 資料を くださいました。", vi: "Khách hàng đã đưa tài liệu cho tôi.", register: business-spoken }
+    - { ja: "毎朝 花に 水を やります。", vi: "Sáng nào tôi cũng tưới nước cho hoa.", register: neutral }
+  questions:
+    - id: g:itadaku#q1
+      sentence: "部長に 本を ＿＿＿＿＿。"
+      vi: "Tôi đã được trưởng phòng cho sách."
+      accepted: ["いただきました"]
+      nearMiss:
+        - { answer: "もらいました", hint: "Nhận từ người trên → いただきました (khiêm nhường của もらいます)" }
+      source: ai-draft
+      reviewed: false
+    - id: g:itadaku#q2
+      sentence: "課長が お菓子を ＿＿＿＿＿。"
+      vi: "Trưởng nhóm đã cho (tôi) bánh."
+      accepted: ["くださいました"]
+      nearMiss:
+        - { answer: "くれました", hint: "Người trên cho mình → くださいました (tôn kính của くれます)" }
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:te-itadaku
+  jlptLevel: N4
+  syllabusOrder: 61
+  tracks: [jlpt, life, brse]
+  register: neutral
+  pattern: "V て いただきます／くださいます／やります"
+  structure: "（người trên）に V て いただきます · （người trên）が V て くださいます · （người dưới）に V て やります"
+  explanationVi: >
+    Nhận một hành động (sự giúp đỡ) theo vai, giống bài 24 (てもらう／てくれる／てあげる) nhưng lịch sự:
+    được người trên làm giúp → ～ていただきます; người trên làm giúp mình → ～てくださいます. Dùng nhiều
+    khi báo cáo với khách hàng (確認していただきました…).
+  confusableWith: ["g:itadaku"]
+  examples:
+    - { ja: "部長に 資料を 見て いただきました。", vi: "Tôi đã được trưởng phòng xem giúp tài liệu.", register: neutral }
+    - { ja: "田中さんが 駅まで 送って くださいました。", vi: "Anh Tanaka đã đưa tôi ra ga.", register: neutral }
+    - { ja: "子どもに 本を 読んで やりました。", vi: "Tôi đã đọc sách cho con.", register: neutral }
+  questions:
+    - id: g:te-itadaku#q1
+      sentence: "先輩に 仕様を 説明して ＿＿＿＿＿。"
+      vi: "Tôi đã được đàn anh giải thích spec cho."
+      accepted: ["いただきました"]
+      nearMiss:
+        - { answer: "もらいました", hint: "Được người trên làm giúp → ～ていただきました" }
+      source: ai-draft
+      reviewed: false
+    - id: g:te-itadaku#q2
+      sentence: "お客様が テスト結果を 確認して ＿＿＿＿＿。"
+      vi: "Khách hàng đã (vui lòng) kiểm tra kết quả test giúp."
+      accepted: ["くださいました"]
+      nearMiss:
+        - { answer: "くれました", hint: "Người trên làm giúp mình → ～てくださいました" }
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+# --- Bài 42 – Mục đích ---------------------------------------------------------------------------
+
+- id: g:tame-ni
+  jlptLevel: N4
+  syllabusOrder: 62
+  tracks: [jlpt, life, brse]
+  register: neutral
+  pattern: "V る／N の ために、～"
+  structure: "V る（động từ có chủ ý）＋ ために · N ＋ の ＋ ために"
+  explanationVi: >
+    "Để …" (mục đích) với động từ có chủ ý, hoặc "vì …" (lợi ích của ai/cái gì) với danh từ. Động từ không
+    chủ ý (わかる, できる, 見える…) hoặc thể ない thì dùng ように (bài 36).
+  confusableWith: ["g:you-ni-purpose"]
+  examples:
+    - { ja: "日本で 働く ために、日本語を 勉強して います。", vi: "Tôi học tiếng Nhật để làm việc ở Nhật.", register: neutral }
+    - { ja: "家族の ために、毎日 働いて います。", vi: "Tôi làm việc mỗi ngày vì gia đình.", register: neutral }
+  questions:
+    - id: g:tame-ni#q1
+      sentence: "家を 買う ＿＿＿＿、貯金して います。"
+      vi: "Tôi đang tiết kiệm để mua nhà."
+      accepted: ["ために"]
+      nearMiss:
+        - { answer: "のに", hint: "Mục đích của hành động có chủ ý → ために; のに đi với 便利・使う・かかる" }
+      source: ai-draft
+      reviewed: false
+    - id: g:tame-ni#q2
+      sentence: "お客様の ＿＿＿＿、テストを しっかり します。"
+      vi: "Vì khách hàng, chúng tôi kiểm thử kỹ."
+      accepted: ["ために"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:no-ni-use
+  jlptLevel: N4
+  syllabusOrder: 63
+  tracks: [jlpt, life, brse]
+  register: neutral
+  pattern: "V る の に／N に（dùng cho）"
+  structure: "V る ＋ の に · N ＋ に ＋ 使う／いい／便利／必要／（時間・お金が）かかる"
+  explanationVi: >
+    "Để (làm) …" khi nói công dụng, sự cần thiết hay chi phí: 便利です, 使います, 必要です, ～かかります.
+    Danh từ thì chỉ cần に (引っ越しに お金が かかる).
+  confusableWith: ["g:tame-ni"]
+  examples:
+    - { ja: "この アプリは 日本語を 勉強するのに 便利です。", vi: "Ứng dụng này tiện để học tiếng Nhật.", register: neutral }
+    - { ja: "この 修正に 3日 かかります。", vi: "Sửa chỗ này mất 3 ngày.", register: neutral }
+  questions:
+    - id: g:no-ni-use#q1
+      sentence: "この ツールは ログを 調べる＿＿ 便利です。"
+      vi: "Công cụ này tiện để tra log."
+      accepted: ["のに"]
+      nearMiss:
+        - { answer: "ために", hint: "Đi với 便利・使う・必要・かかる thì dùng のに" }
+      source: ai-draft
+      reviewed: false
+    - id: g:no-ni-use#q2
+      sentence: "引っ越し＿ お金が かかります。"
+      vi: "Chuyển nhà tốn tiền."
+      accepted: ["に"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:quantity-wa-mo
+  jlptLevel: N4
+  syllabusOrder: 64
+  tracks: [jlpt, life, brse]
+  register: neutral
+  pattern: "Số lượng は／も"
+  structure: "Số lượng ＋ は（ít nhất）· Số lượng ＋ も（nhiều đến mức）"
+  explanationVi: >
+    Đặt sau số lượng: は = "ít nhất" (ước lượng tối thiểu); も = "những, tận" (người nói thấy nhiều).
+    Hay gặp khi ước lượng (見積もり): 少なくとも 3日は かかります.
+  examples:
+    - { ja: "この 作業は 3日は かかります。", vi: "Việc này mất ít nhất 3 ngày.", register: neutral }
+    - { ja: "会議に 2時間も かかりました。", vi: "Cuộc họp mất tận 2 tiếng.", register: neutral }
+  questions:
+    - id: g:quantity-wa-mo#q1
+      sentence: "修正に 1週間＿ かかりました。"
+      vi: "Sửa mất tận 1 tuần."
+      accepted: ["も"]
+      nearMiss:
+        - { answer: "は", hint: "Nhấn mạnh 'nhiều đến' → も; 'ít nhất' → は" }
+      source: ai-draft
+      reviewed: false
+    - id: g:quantity-wa-mo#q2
+      sentence: "テストには 少なくとも 2日＿ 必要です。"
+      vi: "Kiểm thử cần ít nhất 2 ngày."
+      accepted: ["は"]
+      nearMiss:
+        - { answer: "も", hint: "'Ít nhất' → は; も là 'nhiều đến'" }
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+# --- Bài 43 – Dáng vẻ ----------------------------------------------------------------------------
+
+- id: g:sou-looks
+  jlptLevel: N4
+  syllabusOrder: 65
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "V ます-stem／Adj そうです（có vẻ）"
+  structure: "V ます-stem ＋ そうです · いA（bỏ い）＋ そうです · なA ＋ そうです · いい → よさそう · ない → なさそう"
+  explanationVi: >
+    "Trông có vẻ …" theo những gì nhìn thấy: 雨が 降りそうです (sắp mưa), おいしそうです. Khác ～そうです
+    "nghe nói" ở bài 47 (đi sau thể thông thường).
+  confusableWith: ["g:sou-hearsay"]
+  examples:
+    - { ja: "雨が 降りそうです。", vi: "Có vẻ sắp mưa.", register: neutral }
+    - { ja: "部長は 今日 忙しそうです。", vi: "Hôm nay trưởng phòng trông có vẻ bận.", register: neutral }
+  questions:
+    - id: g:sou-looks#q1
+      sentence: "空が 暗いですね。雨が ＿＿＿そうです。（降る）"
+      vi: "Trời tối nhỉ. Có vẻ sắp mưa."
+      accepted: ["降り", "ふり"]
+      nearMiss:
+        - { answer: "降る", hint: "そうです (có vẻ) đi sau V ます-stem: 降りそう" }
+      source: ai-draft
+      reviewed: false
+    - id: g:sou-looks#q2
+      sentence: "この 方法は ＿＿＿そうです。（いい）"
+      vi: "Cách này có vẻ ổn."
+      accepted: ["よさ"]
+      nearMiss:
+        - { answer: "いい", hint: "いい + そう → よさそう" }
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:te-kuru
+  jlptLevel: N4
+  syllabusOrder: 66
+  tracks: [jlpt, life, brse]
+  register: neutral
+  pattern: "V て 来ます"
+  structure: "V て形 ＋ 来ます"
+  explanationVi: >
+    "Đi làm … rồi quay lại": 飲み物を 買って 来ます. Hay dùng khi rời chỗ một lát (資料を 取って 来ます).
+  examples:
+    - { ja: "ちょっと コンビニで 飲み物を 買って 来ます。", vi: "Tôi ra cửa hàng tiện lợi mua đồ uống rồi quay lại.", register: neutral }
+    - { ja: "会議室から 資料を 取って 来ます。", vi: "Tôi đi lấy tài liệu ở phòng họp về.", register: neutral }
+  questions:
+    - id: g:te-kuru#q1
+      sentence: "ちょっと 飲み物を ＿＿＿ 来ます。（買う）"
+      vi: "Tôi đi mua đồ uống rồi quay lại."
+      accepted: ["買って", "かって"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+# --- Bài 44 – Quá mức, dễ và khó -----------------------------------------------------------------
+
+- id: g:sugiru
+  jlptLevel: N4
+  syllabusOrder: 67
+  tracks: [jlpt, life, brse]
+  register: neutral
+  pattern: "V ます-stem／A すぎます"
+  structure: "V ます-stem ＋ すぎます · いA（bỏ い）＋ すぎます · なA ＋ すぎます"
+  explanationVi: >
+    "Quá …" (vượt mức, thường là không tốt): 飲みすぎました, 高すぎます, 複雑すぎます.
+  examples:
+    - { ja: "昨日は 飲みすぎました。", vi: "Hôm qua tôi uống quá nhiều.", register: neutral }
+    - { ja: "この 仕様は 複雑すぎます。", vi: "Spec này phức tạp quá.", register: neutral }
+  questions:
+    - id: g:sugiru#q1
+      sentence: "ゆうべ ＿＿＿すぎて、頭が 痛いです。（飲む）"
+      vi: "Tối qua uống quá nhiều nên giờ đau đầu."
+      accepted: ["飲み", "のみ"]
+      nearMiss:
+        - { answer: "飲む", hint: "すぎる đi sau V ます-stem: 飲みすぎる" }
+      source: ai-draft
+      reviewed: false
+    - id: g:sugiru#q2
+      sentence: "この 画面は 文字が ＿＿＿すぎます。（小さい）"
+      vi: "Màn hình này chữ nhỏ quá."
+      accepted: ["小さ", "ちいさ"]
+      nearMiss:
+        - { answer: "小さい", hint: "いA bỏ い rồi thêm すぎる: 小さすぎる" }
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:yasui-nikui
+  jlptLevel: N4
+  syllabusOrder: 68
+  tracks: [jlpt, life, brse]
+  register: neutral
+  pattern: "V ます-stem やすい／にくい"
+  structure: "V ます-stem ＋ やすい（dễ）／にくい（khó）"
+  explanationVi: >
+    "Dễ …／khó …" làm gì: 分かりやすい説明, 読みにくいコード. Chia như tính từ い (やすくない, にくかった).
+  examples:
+    - { ja: "この マニュアルは 分かりやすいです。", vi: "Tài liệu hướng dẫn này dễ hiểu.", register: neutral }
+    - { ja: "この コードは 読みにくいです。", vi: "Đoạn code này khó đọc.", register: neutral }
+  questions:
+    - id: g:yasui-nikui#q1
+      sentence: "この ペンは ＿＿＿やすいです。（書く）"
+      vi: "Cái bút này dễ viết."
+      accepted: ["書き", "かき"]
+      nearMiss:
+        - { answer: "書く", hint: "やすい đi sau V ます-stem: 書きやすい" }
+      source: ai-draft
+      reviewed: false
+    - id: g:yasui-nikui#q2
+      sentence: "変数の 名前が 短すぎて、＿＿＿＿にくいです。（分かる）"
+      vi: "Tên biến ngắn quá nên khó hiểu."
+      accepted: ["分かり", "わかり"]
+      nearMiss:
+        - { answer: "分かる", hint: "にくい đi sau V ます-stem: 分かりにくい" }
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:ku-suru
+  jlptLevel: N4
+  syllabusOrder: 69
+  tracks: [jlpt, life, brse]
+  register: neutral
+  pattern: "いA → く／なA・N → に します"
+  structure: "いA（bỏ い）＋ く します · なA／N ＋ に します"
+  explanationVi: >
+    "Làm cho … (trở nên) …" – người làm chủ động thay đổi: 音を 小さく します, 画面を きれいに します.
+    Khác ～く なります (tự trở nên, bài 19).
+  confusableWith: ["g:naru"]
+  examples:
+    - { ja: "音を 小さく して ください。", vi: "Hãy vặn nhỏ âm lượng.", register: neutral }
+    - { ja: "画面の デザインを シンプルに しました。", vi: "Tôi đã làm thiết kế màn hình đơn giản hơn.", register: neutral }
+  questions:
+    - id: g:ku-suru#q1
+      sentence: "文字を もう少し ＿＿＿＿ して ください。（大きい）"
+      vi: "Hãy làm chữ to hơn một chút."
+      accepted: ["大きく", "おおきく"]
+      nearMiss:
+        - { answer: "大きい", hint: "いA + する → bỏ い thêm く: 大きくする" }
+      source: ai-draft
+      reviewed: false
+    - id: g:ku-suru#q2
+      sentence: "部屋を ＿＿＿＿ しました。（きれい）"
+      vi: "Tôi đã dọn phòng cho sạch sẽ."
+      accepted: ["きれいに"]
+      nearMiss:
+        - { answer: "きれく", hint: "きれい là tính từ な → きれいに します" }
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:ni-suru-decide
+  jlptLevel: N4
+  syllabusOrder: 70
+  tracks: [jlpt, life, brse]
+  register: neutral
+  pattern: "N に します（quyết định）"
+  structure: "N ＋ に します"
+  explanationVi: >
+    "Chọn …／quyết định là …" khi chọn trong nhiều phương án: 飲み物は コーヒーに します,
+    会議は 木曜日に しましょう.
+  examples:
+    - { ja: "飲み物は コーヒーに します。", vi: "Đồ uống thì tôi chọn cà phê.", register: neutral }
+    - { ja: "次の 会議は 木曜日に しましょう。", vi: "Cuộc họp tới chốt vào thứ Năm nhé.", register: neutral }
+  questions:
+    - id: g:ni-suru-decide#q1
+      sentence: "昼ご飯は ラーメン＿ します。"
+      vi: "Bữa trưa tôi chọn mì ramen."
+      accepted: ["に"]
+      nearMiss:
+        - { answer: "を", hint: "Chọn/quyết định → N に します" }
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+# --- Bài 45 – Trường hợp -------------------------------------------------------------------------
+
+- id: g:baai
+  jlptLevel: N4
+  syllabusOrder: 71
+  tracks: [jlpt, life, brse]
+  register: neutral
+  pattern: "V る／V ない／V た／A／N の 場合は、～"
+  structure: "V る／V ない／V た ＋ 場合は · いA ＋ 場合は · なA ＋ な 場合は · N ＋ の 場合は"
+  explanationVi: >
+    "Trong trường hợp …" – nêu tình huống giả định và cách xử lý. Rất hay gặp trong spec, hướng dẫn,
+    email (エラーが 出た 場合は…).
+  examples:
+    - { ja: "雨の 場合は、中止です。", vi: "Trường hợp mưa thì hủy.", register: neutral }
+    - { ja: "エラーが 出た 場合は、ログを 送って ください。", vi: "Trường hợp có lỗi thì hãy gửi log.", register: formal-written }
+  questions:
+    - id: g:baai#q1
+      sentence: "会議に 遅れる ＿＿＿は、チャットで 連絡して ください。"
+      vi: "Trường hợp đến họp trễ thì hãy báo qua chat."
+      accepted: ["場合", "ばあい"]
+      source: ai-draft
+      reviewed: false
+    - id: g:baai#q2
+      sentence: "雨＿ 場合は、イベントは 中止です。"
+      vi: "Trường hợp mưa thì sự kiện sẽ hủy."
+      accepted: ["の"]
+      nearMiss:
+        - { answer: "な", hint: "Danh từ + の 場合: 雨の場合" }
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:noni-contrast
+  jlptLevel: N4
+  syllabusOrder: 72
+  tracks: [jlpt, life, brse]
+  register: neutral
+  pattern: "普通形 のに、～"
+  structure: "V／いA 普通形 ＋ のに · なA／N ＋ な ＋ のに"
+  explanationVi: >
+    "Vậy mà …, thế mà …": kết quả trái với mong đợi, thường kèm bất mãn, tiếc nuối. Khác ので (lý do,
+    bài 39).
+  confusableWith: ["g:node"]
+  examples:
+    - { ja: "約束したのに、彼は 来ませんでした。", vi: "Đã hẹn rồi vậy mà anh ấy không đến.", register: neutral }
+    - { ja: "日曜日なのに、仕事です。", vi: "Chủ nhật mà vẫn phải làm việc.", register: neutral }
+  questions:
+    - id: g:noni-contrast#q1
+      sentence: "何度も 確認した＿＿、ミスが ありました。"
+      vi: "Đã kiểm tra nhiều lần vậy mà vẫn có lỗi."
+      accepted: ["のに"]
+      nearMiss:
+        - { answer: "ので", hint: "Kết quả trái mong đợi → のに; ので là lý do" }
+      source: ai-draft
+      reviewed: false
+    - id: g:noni-contrast#q2
+      sentence: "今日は 日曜日＿＿＿、会社に 行きます。"
+      vi: "Hôm nay là chủ nhật vậy mà tôi vẫn đến công ty."
+      accepted: ["なのに"]
+      nearMiss:
+        - { answer: "のに", hint: "Danh từ + な + のに: 日曜日なのに" }
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+# --- Bài 46 – Thời điểm của hành động ------------------------------------------------------------
+
+- id: g:tokoro
+  jlptLevel: N4
+  syllabusOrder: 73
+  tracks: [jlpt, life, brse]
+  register: neutral
+  pattern: "V る／V て いる／V た ところです"
+  structure: "V る ＋ ところです（sắp）· V て いる ＋ ところです（đang）· V た ＋ ところです（vừa xong）"
+  explanationVi: >
+    Nói đúng thời điểm của hành động: V る ところ = sắp làm; V ている ところ = đang làm dở;
+    V た ところ = vừa mới xong. Hay dùng khi trả lời tiến độ: 今 確認している ところです.
+  confusableWith: ["g:ta-bakari"]
+  examples:
+    - { ja: "今から 会議に 出る ところです。", vi: "Tôi sắp đi họp đây.", register: neutral }
+    - { ja: "今 原因を 調べて いる ところです。", vi: "Tôi đang điều tra nguyên nhân.", register: neutral }
+    - { ja: "たった今 メールを 送った ところです。", vi: "Tôi vừa mới gửi mail xong.", register: neutral }
+  questions:
+    - id: g:tokoro#q1
+      sentence: "A：報告書は？ B：今 ＿＿＿＿ ところです。（書く – đang viết）"
+      vi: "A: Báo cáo đâu? B: Tôi đang viết đây."
+      accepted: ["書いている", "かいている", "書いてる", "かいてる"]
+      nearMiss:
+        - { answer: "書く", hint: "Đang làm dở → V ている ところ" }
+      source: ai-draft
+      reviewed: false
+    - id: g:tokoro#q2
+      sentence: "たった今 会議が ＿＿＿＿ ところです。（終わる – vừa xong）"
+      vi: "Cuộc họp vừa mới kết thúc."
+      accepted: ["終わった", "おわった"]
+      nearMiss:
+        - { answer: "終わる", hint: "Vừa xong → V た ところ" }
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:ta-bakari
+  jlptLevel: N4
+  syllabusOrder: 74
+  tracks: [jlpt, life, brse]
+  register: neutral
+  pattern: "V た ばかりです"
+  structure: "V た ＋ ばかりです"
+  explanationVi: >
+    "Mới … (chưa lâu)" theo cảm nhận của người nói – có thể là vài phút hay vài tháng:
+    入社したばかりです. Khác V た ところ (đúng ngay lúc vừa xong).
+  confusableWith: ["g:tokoro"]
+  examples:
+    - { ja: "先月 入社した ばかりです。", vi: "Tôi mới vào công ty tháng trước.", register: neutral }
+    - { ja: "この パソコンは 買った ばかりなのに、もう 壊れました。", vi: "Cái máy tính này mới mua vậy mà đã hỏng.", register: neutral }
+  questions:
+    - id: g:ta-bakari#q1
+      sentence: "日本に ＿＿＿ ばかりで、まだ 何も 分かりません。（来る）"
+      vi: "Tôi mới sang Nhật nên chưa biết gì cả."
+      accepted: ["来た", "きた"]
+      nearMiss:
+        - { answer: "来る", hint: "ばかり (mới …) đi sau V た" }
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:hazu
+  jlptLevel: N4
+  syllabusOrder: 75
+  tracks: [jlpt, life, brse]
+  register: neutral
+  pattern: "～はずです"
+  structure: "V／いA 普通形 ＋ はずです · なA ＋ な ＋ はずです · N ＋ の ＋ はずです"
+  explanationVi: >
+    "Chắc chắn là …, lẽ ra …" – suy luận có căn cứ: 昨日 送ったので、もう 届いている はずです.
+    Phủ định: ～はずが ありません (không thể nào).
+  examples:
+    - { ja: "昨日 送ったので、もう 届いて いる はずです。", vi: "Hôm qua đã gửi nên chắc chắn đã tới rồi.", register: neutral }
+    - { ja: "彼は 今日 休みの はずです。", vi: "Hôm nay chắc chắn anh ấy nghỉ.", register: neutral }
+  questions:
+    - id: g:hazu#q1
+      sentence: "修正は 昨日 終わったので、もう 動く ＿＿＿です。"
+      vi: "Sửa xong từ hôm qua rồi nên chắc chắn nó sẽ chạy."
+      accepted: ["はず"]
+      source: ai-draft
+      reviewed: false
+    - id: g:hazu#q2
+      sentence: "田中さんは 今日 出張＿ はずです。"
+      vi: "Hôm nay chắc chắn anh Tanaka đi công tác."
+      accepted: ["の"]
+      nearMiss:
+        - { answer: "な", hint: "Danh từ + の + はず: 出張のはず" }
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+# --- Bài 47 – Nghe nói và hình như ---------------------------------------------------------------
+
+- id: g:sou-hearsay
+  jlptLevel: N4
+  syllabusOrder: 76
+  tracks: [jlpt, life, brse]
+  register: neutral
+  pattern: "普通形 そうです（nghe nói）"
+  structure: "V／いA／なA／N 普通形 ＋ そうです（なA・N: ～だ そうです）"
+  explanationVi: >
+    "Nghe nói …" – truyền đạt lại thông tin nghe/đọc được; nguồn tin dùng ～に よると.
+    Đi sau thể thông thường (降るそうです), khác ～そうです "có vẻ" ở bài 43 (降りそうです).
+  confusableWith: ["g:sou-looks"]
+  examples:
+    - { ja: "天気予報に よると、明日は 雨が 降る そうです。", vi: "Theo dự báo thời tiết, nghe nói mai trời mưa.", register: neutral }
+    - { ja: "部長の 話では、来週 新しい 案件が 始まる そうです。", vi: "Theo lời trưởng phòng, nghe nói tuần sau dự án mới bắt đầu.", register: neutral }
+  questions:
+    - id: g:sou-hearsay#q1
+      sentence: "ニュースに よると、明日は 雨が ＿＿＿ そうです。（降る – nghe nói）"
+      vi: "Theo tin tức, nghe nói mai trời mưa."
+      accepted: ["降る", "ふる"]
+      nearMiss:
+        - { answer: "降り", hint: "Nghe nói → thể thông thường + そうです; 降りそう là 'có vẻ'" }
+      contrastWith: g:sou-looks
+      source: ai-draft
+      reviewed: false
+    - id: g:sou-hearsay#q2
+      sentence: "お客様の 担当者は 新しい 人＿ そうです。"
+      vi: "Nghe nói người phụ trách bên khách hàng là người mới."
+      accepted: ["だ"]
+      nearMiss:
+        - { answer: "な", hint: "Danh từ + だ + そうです (nghe nói)" }
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:you-desu
+  jlptLevel: N4
+  syllabusOrder: 77
+  tracks: [jlpt, life, brse]
+  register: neutral
+  pattern: "～ようです"
+  structure: "V／いA 普通形 ＋ ようです · なA ＋ な ＋ ようです · N ＋ の ＋ ようです"
+  explanationVi: >
+    "Hình như …" – phán đoán dựa trên những gì người nói tự thấy, nghe, cảm nhận. Mềm, không khẳng định –
+    hay dùng khi báo cáo lỗi chưa chắc chắn: サーバーが 止まって いる ようです.
+  confusableWith: ["g:sou-hearsay"]
+  examples:
+    - { ja: "サーバーが 止まって いる ようです。", vi: "Hình như server đang dừng.", register: neutral }
+    - { ja: "人が 大勢 集まって いますね。事故の ようです。", vi: "Người tụ tập đông quá. Hình như có tai nạn.", register: neutral }
+  questions:
+    - id: g:you-desu#q1
+      sentence: "ログを 見ると、設定に 問題が ある ＿＿＿です。"
+      vi: "Xem log thì hình như có vấn đề ở cấu hình."
+      accepted: ["よう"]
+      source: ai-draft
+      reviewed: false
+    - id: g:you-desu#q2
+      sentence: "電気が 消えて います。留守＿ ようです。"
+      vi: "Đèn tắt rồi. Hình như không có ai ở nhà."
+      accepted: ["の"]
+      nearMiss:
+        - { answer: "な", hint: "Danh từ + の + ようです: 留守のようです" }
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:ga-suru-sense
+  jlptLevel: N4
+  syllabusOrder: 78
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "声／音／におい／味 が します"
+  structure: "声・音・におい・味 ＋ が します"
+  explanationVi: >
+    Diễn tả cảm nhận bằng giác quan: nghe thấy tiếng, ngửi thấy mùi, thấy có vị. Trợ từ là が, động từ
+    là します: いい においが します.
+  examples:
+    - { ja: "隣の 部屋から 声が します。", vi: "Có tiếng người từ phòng bên.", register: neutral }
+    - { ja: "台所から いい においが します。", vi: "Từ bếp có mùi thơm.", register: neutral }
+  questions:
+    - id: g:ga-suru-sense#q1
+      sentence: "変な 音＿ しますね。"
+      vi: "Có tiếng gì lạ nhỉ."
+      accepted: ["が"]
+      nearMiss:
+        - { answer: "を", hint: "Cảm nhận bằng giác quan → N が します" }
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+# --- Bài 48 – Sai khiến --------------------------------------------------------------------------
+
+- id: g:causative
+  jlptLevel: N4
+  syllabusOrder: 79
+  tracks: [jlpt, life, brse]
+  register: neutral
+  pattern: "Thể sai khiến（使役）"
+  structure: "Nhóm I: い-đoạn → あ-đoạn ＋ せます（書く → 書かせます）· Nhóm II: ～させます · する → させます · 来る → 来させます"
+  explanationVi: >
+    "Bắt／cho (ai) làm …". Người làm hành động đi với を (động từ không có tân ngữ) hoặc に (đã có を):
+    子どもを 遊ばせます, 部下に 資料を 作らせます. Dùng với người dưới; với người trên thì không dùng.
+  examples:
+    - { ja: "部長は 私に 報告書を 書かせました。", vi: "Trưởng phòng bắt tôi viết báo cáo.", register: neutral }
+    - { ja: "子どもを 公園で 遊ばせます。", vi: "Tôi cho con chơi ở công viên.", register: neutral }
+  questions:
+    - id: g:causative#q1
+      sentence: "先生は 学生に 漢字を ＿＿＿＿＿。（覚える）"
+      vi: "Thầy giáo bắt học sinh nhớ chữ Hán."
+      accepted: ["覚えさせました", "おぼえさせました", "覚えさせます", "おぼえさせます"]
+      nearMiss:
+        - { answer: "覚えられました", hint: "Sai khiến nhóm II → ～させます; られる là bị động" }
+      source: ai-draft
+      reviewed: false
+    - id: g:causative#q2
+      sentence: "リーダーは 新人に テストを ＿＿＿＿＿。（する）"
+      vi: "Leader cho người mới làm test."
+      accepted: ["させました", "させます"]
+      nearMiss:
+        - { answer: "されました", hint: "する → させる (sai khiến); される là bị động" }
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:causative-itadaku
+  jlptLevel: N4
+  syllabusOrder: 80
+  tracks: [jlpt, life, brse]
+  register: business-spoken
+  pattern: "V 使役 て いただけませんか"
+  structure: "V 使役 て形 ＋ いただけませんか／いただきたいのですが"
+  explanationVi: >
+    "Cho phép tôi … được không ạ?" – xin phép lịch sự, rất hay dùng ở công ty: 今日 早く 帰らせて
+    いただけませんか. Bản tuyên bố lịch sự hơn: ～させて いただきます.
+  examples:
+    - { ja: "体調が 悪いので、早く 帰らせて いただけませんか。", vi: "Tôi không khỏe, cho phép tôi về sớm được không ạ?", register: business-spoken }
+    - { ja: "この 件、少し 考えさせて いただけませんか。", vi: "Việc này, cho tôi suy nghĩ thêm một chút được không ạ?", register: business-spoken }
+  questions:
+    - id: g:causative-itadaku#q1
+      sentence: "すみません、明日 ＿＿＿＿ いただけませんか。（休む）"
+      vi: "Xin lỗi, cho phép tôi nghỉ ngày mai được không ạ?"
+      accepted: ["休ませて", "やすませて"]
+      nearMiss:
+        - { answer: "休んで", hint: "Xin phép cho mình làm → thể sai khiến: 休ませていただけませんか" }
+      source: ai-draft
+      reviewed: false
+    - id: g:causative-itadaku#q2
+      sentence: "その 資料を ＿＿＿＿ いただけませんか。（コピーする）"
+      vi: "Cho phép tôi photo tài liệu đó được không ạ?"
+      accepted: ["コピーさせて"]
+      nearMiss:
+        - { answer: "コピーして", hint: "Mình xin được làm → させて; して いただけませんか là nhờ người khác làm" }
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+# --- Bài 49 – Tôn kính ngữ -----------------------------------------------------------------------
+
+- id: g:sonkeigo
+  jlptLevel: N4
+  syllabusOrder: 81
+  tracks: [jlpt, brse]
+  register: business-spoken
+  pattern: "Tôn kính ngữ（尊敬語）"
+  structure: "Thể bị động dùng làm tôn kính: 書かれます・来られます・されます"
+  explanationVi: >
+    Tôn kính ngữ nâng hành động của người trên (sếp, khách hàng). Cách đơn giản nhất: dùng dạng bị
+    động – 部長は 何時に 来られますか. Lịch sự hơn: お V に なります (điểm tiếp theo) hoặc động từ
+    đặc biệt. Không dùng cho hành động của chính mình.
+  confusableWith: ["g:kenjougo"]
+  examples:
+    - { ja: "部長は もう 帰られました。", vi: "Trưởng phòng đã về rồi ạ.", register: business-spoken }
+    - { ja: "社長は 来週 出張されます。", vi: "Giám đốc tuần sau sẽ đi công tác.", register: business-spoken }
+  questions:
+    - id: g:sonkeigo#q1
+      sentence: "課長は 何時に ＿＿＿＿＿か。（来る – tôn kính, dạng られる）"
+      vi: "Trưởng nhóm mấy giờ đến ạ?"
+      accepted: ["来られます", "こられます"]
+      nearMiss:
+        - { answer: "来ます", hint: "Hành động của người trên → tôn kính: 来られます" }
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:o-ni-naru
+  jlptLevel: N4
+  syllabusOrder: 82
+  tracks: [jlpt, brse]
+  register: business-spoken
+  pattern: "お V ます-stem に なります"
+  structure: "お ＋ V ます-stem ＋ に なります"
+  explanationVi: >
+    Tôn kính ngữ dạng thường gặp: お帰りに なります, お待ちに なりますか. Không dùng với động từ
+    nhóm III dạng N＋する hay động từ một âm tiết (見る, 寝る) – những động từ đó dùng động từ tôn kính
+    đặc biệt hoặc dạng られる.
+  confusableWith: ["g:o-shimasu"]
+  examples:
+    - { ja: "部長は もう お帰りに なりました。", vi: "Trưởng phòng đã về rồi ạ.", register: business-spoken }
+    - { ja: "この 資料を お読みに なりましたか。", vi: "Anh/chị đã đọc tài liệu này chưa ạ?", register: business-spoken }
+  questions:
+    - id: g:o-ni-naru#q1
+      sentence: "社長は もう お＿＿＿に なりました。（帰る）"
+      vi: "Giám đốc đã về rồi ạ."
+      accepted: ["帰り", "かえり"]
+      nearMiss:
+        - { answer: "帰る", hint: "お + V ます-stem + に なります: お帰りになります" }
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:special-sonkeigo
+  jlptLevel: N4
+  syllabusOrder: 83
+  tracks: [jlpt, brse]
+  register: business-spoken
+  pattern: "Động từ tôn kính đặc biệt（いらっしゃる・召し上がる…）"
+  structure: "いる・行く・来る → いらっしゃいます · 食べる・飲む → 召し上がります · 言う → おっしゃいます · 見る → ご覧に なります · する → なさいます · 知っている → ご存じです"
+  explanationVi: >
+    Một số động từ hay dùng có dạng tôn kính riêng, phải học thuộc. Chia ます: いらっしゃいます,
+    おっしゃいます, なさいます (không phải いらっしゃります).
+  confusableWith: ["g:special-kenjougo"]
+  examples:
+    - { ja: "部長は 会議室に いらっしゃいます。", vi: "Trưởng phòng đang ở phòng họp ạ.", register: business-spoken }
+    - { ja: "お客様が そう おっしゃいました。", vi: "Khách hàng đã nói như vậy ạ.", register: business-spoken }
+  questions:
+    - id: g:special-sonkeigo#q1
+      sentence: "部長は 今 どちらに ＿＿＿＿＿か。（いる – tôn kính）"
+      vi: "Trưởng phòng bây giờ đang ở đâu ạ?"
+      accepted: ["いらっしゃいます"]
+      nearMiss:
+        - { answer: "おります", hint: "おります là khiêm nhường (cho mình); người trên → いらっしゃいます" }
+        - { answer: "いらっしゃります", hint: "Chia ます đặc biệt: いらっしゃいます" }
+      source: ai-draft
+      reviewed: false
+    - id: g:special-sonkeigo#q2
+      sentence: "お客様は 何と ＿＿＿＿＿か。（言う – tôn kính）"
+      vi: "Khách hàng đã nói gì ạ?"
+      accepted: ["おっしゃいました", "おっしゃいます"]
+      nearMiss:
+        - { answer: "申しました", hint: "申す là khiêm nhường (cho mình); người trên → おっしゃいました" }
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+# --- Bài 50 – Khiêm nhường ngữ -------------------------------------------------------------------
+
+- id: g:kenjougo
+  jlptLevel: N4
+  syllabusOrder: 84
+  tracks: [jlpt, brse]
+  register: business-spoken
+  pattern: "Khiêm nhường ngữ（謙譲語）"
+  structure: "Hạ hành động của mình／người phía mình: お／ご V します · động từ khiêm nhường đặc biệt"
+  explanationVi: >
+    Khiêm nhường ngữ hạ thấp hành động của mình (hoặc người trong công ty mình khi nói với khách)
+    để tôn người nghe. Với khách hàng, sếp của mình cũng được nói bằng khiêm nhường: 部長の 田中は
+    ただいま 席を 外して おります.
+  confusableWith: ["g:sonkeigo"]
+  examples:
+    - { ja: "資料は 私が お送りします。", vi: "Tài liệu thì tôi sẽ gửi ạ.", register: business-spoken }
+    - { ja: "田中は ただいま 席を 外して おります。", vi: "Tanaka hiện không có ở chỗ ạ.", register: business-spoken }
+  questions:
+    - id: g:kenjougo#q1
+      sentence: "（Nói với khách）田中は 今 会議中で ＿＿＿＿。（いる – khiêm nhường）"
+      vi: "Tanaka hiện đang họp ạ."
+      accepted: ["ございます", "おります"]
+      nearMiss:
+        - { answer: "いらっしゃいます", hint: "Người phía mình nói với khách → khiêm nhường おります" }
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:o-shimasu
+  jlptLevel: N4
+  syllabusOrder: 85
+  tracks: [jlpt, brse]
+  register: business-spoken
+  pattern: "お／ご V ます-stem します"
+  structure: "お ＋ V ます-stem ＋ します（いたします）· ご ＋ N（Hán）＋ します"
+  explanationVi: >
+    Khiêm nhường khi mình làm gì cho người trên: お持ちします, ご説明します, ご連絡いたします.
+    Động từ gốc Nhật → お; danh từ Hán (説明, 連絡, 案内) → ご.
+  confusableWith: ["g:o-ni-naru"]
+  examples:
+    - { ja: "荷物を お持ちします。", vi: "Để tôi cầm hành lý giúp ạ.", register: business-spoken }
+    - { ja: "後ほど ご連絡します。", vi: "Lát nữa tôi sẽ liên lạc ạ.", register: business-spoken }
+  questions:
+    - id: g:o-shimasu#q1
+      sentence: "仕様に ついて 私から ＿＿＿＿します。（説明）"
+      vi: "Về spec, tôi xin phép giải thích ạ."
+      accepted: ["ご説明", "ごせつめい"]
+      nearMiss:
+        - { answer: "お説明", hint: "Danh từ Hán → ご: ご説明します" }
+      source: ai-draft
+      reviewed: false
+    - id: g:o-shimasu#q2
+      sentence: "駅まで お＿＿＿します。（送る）"
+      vi: "Để tôi tiễn anh/chị ra ga ạ."
+      accepted: ["送り", "おくり"]
+      nearMiss:
+        - { answer: "送る", hint: "お + V ます-stem + します: お送りします" }
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:special-kenjougo
+  jlptLevel: N4
+  syllabusOrder: 86
+  tracks: [jlpt, brse]
+  register: business-spoken
+  pattern: "Động từ khiêm nhường đặc biệt（参る・申す・いたす…）"
+  structure: "行く・来る → 参ります · 言う → 申します · する → いたします · いる → おります · 食べる・飲む・もらう → いただきます · 見る → 拝見します · 知っている → 存じて おります"
+  explanationVi: >
+    Dạng khiêm nhường riêng của các động từ hay dùng – dùng cho hành động của mình. Câu mở đầu điện
+    thoại, email: ～と 申します, よろしく お願いいたします, 資料を 拝見しました.
+  confusableWith: ["g:special-sonkeigo"]
+  examples:
+    - { ja: "ABC社の グエンと 申します。", vi: "Tôi là Nguyễn ở công ty ABC ạ.", register: business-spoken }
+    - { ja: "資料を 拝見しました。", vi: "Tôi đã xem tài liệu ạ.", register: business-spoken }
+  questions:
+    - id: g:special-kenjougo#q1
+      sentence: "はじめまして。ロンと ＿＿＿＿。（言う – khiêm nhường）"
+      vi: "Xin chào, tôi tên là Long ạ."
+      accepted: ["申します", "もうします"]
+      nearMiss:
+        - { answer: "おっしゃいます", hint: "おっしゃる là tôn kính (người trên); nói về mình → 申します" }
+      source: ai-draft
+      reviewed: false
+    - id: g:special-kenjougo#q2
+      sentence: "明日 10時に そちらへ ＿＿＿＿。（行く – khiêm nhường）"
+      vi: "Mai 10 giờ tôi sẽ đến chỗ anh/chị ạ."
+      accepted: ["参ります", "まいります"]
+      nearMiss:
+        - { answer: "いらっしゃいます", hint: "いらっしゃる là tôn kính; mình đi → 参ります" }
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false

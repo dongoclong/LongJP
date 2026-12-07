@@ -6,8 +6,10 @@
  */
 import { readFileSync } from 'node:fs';
 import { contentSchema, contentSchemaSqlFile, migrateUserDb, openUserDb } from '@nihongo/db';
+import { passageSchema } from '@nihongo/shared/content';
 import Database from 'better-sqlite3';
 import { drizzle } from 'drizzle-orm/better-sqlite3';
+import { parse as parseYaml } from 'yaml';
 import { createServiceContext, type ServiceContext } from '../context';
 
 type Row = Record<string, unknown>;
@@ -30,6 +32,7 @@ export interface ContentFixture {
   lessons?: Row[];
   lessonItems?: Row[];
   exercises?: Row[];
+  passages?: Row[];
 }
 
 const TABLES: Record<keyof ContentFixture, string> = {
@@ -51,6 +54,7 @@ const TABLES: Record<keyof ContentFixture, string> = {
   lessons: 'lessons',
   lessonItems: 'lesson_items',
   exercises: 'exercises',
+  passages: 'passages',
 };
 
 const snake = (s: string) => s.replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`);
@@ -358,3 +362,74 @@ export const WRITING_CONTENT: ContentFixture = {
     }),
   ],
 };
+
+/**
+ * Reading passages from content/_examples/passages.yaml (reviewed by Long): the reading one, the
+ * dialogue (never served by Đọc hiểu), copies of the reading one under other IDs to have several
+ * passages (`-2`, `-3`), and an unreviewed copy (`-draft`) to prove drafts are never served.
+ */
+export const READING_CONTENT: ContentFixture = (() => {
+  const raw = parseYaml(
+    readFileSync(new URL('../../../../content/_examples/passages.yaml', import.meta.url), 'utf8'),
+  ) as unknown[];
+  const parsed = raw.map((r) => passageSchema.parse(r));
+  const reading = parsed.find((p) => p.kind === 'reading');
+  const dialogue = parsed.find((p) => p.kind === 'dialogue');
+  if (reading?.kind !== 'reading' || dialogue?.kind !== 'dialogue') {
+    throw new Error('examples need one reading and one dialogue passage');
+  }
+  const copy = (suffix: string) => ({
+    ...reading,
+    id: `${reading.id}${suffix}`,
+    questions: reading.questions.map((q) => ({
+      ...q,
+      id: q.id.replace(reading.id, `${reading.id}${suffix}`),
+    })),
+  });
+  const readings = [
+    { p: reading, reviewed: true },
+    { p: copy('-2'), reviewed: true },
+    { p: copy('-3'), reviewed: true },
+    { p: copy('-draft'), reviewed: false },
+  ];
+  const items: Row[] = [];
+  const passages: Row[] = [];
+  readings.forEach(({ p, reviewed }, n) => {
+    items.push(
+      item(p.id, 'passage', `2-1-${n}`, {
+        jlptLevel: p.jlptLevel,
+        tracks: p.tracks,
+        register: p.register,
+        reviewed,
+        source: 'own',
+      }),
+    );
+    passages.push({
+      itemId: p.id,
+      kind: 'reading',
+      ja: p.ja,
+      vi: p.vi,
+      questions: p.questions,
+      charCount: [...p.ja.replace(/\s/g, '')].length,
+    });
+  });
+  items.push(
+    item(dialogue.id, 'passage', '2-1-9', {
+      jlptLevel: dialogue.jlptLevel,
+      tracks: dialogue.tracks,
+      register: dialogue.register,
+      source: 'own',
+    }),
+  );
+  passages.push({
+    itemId: dialogue.id,
+    kind: 'dialogue',
+    ja: dialogue.lines.map((l) => l.ja).join('\n'),
+    vi: dialogue.vi ?? null,
+    speakers: dialogue.speakers,
+    lines: dialogue.lines,
+    questions: dialogue.questions,
+    charCount: 1,
+  });
+  return { items, passages };
+})();

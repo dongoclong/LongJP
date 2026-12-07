@@ -29,6 +29,8 @@ describe('user.db migrations', () => {
         'mining_entries',
         'notifications',
         'read_aloud_attempts',
+        'reading_attempts',
+        'reading_cards',
         'real_talk_logs',
         'review_logs',
         'settings',

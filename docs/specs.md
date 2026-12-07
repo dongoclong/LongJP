@@ -631,3 +631,11 @@ Long chốt 2026-12-07 (brse-competency mục 6):
 - **G2 – Đọc hiểu:** đoạn văn `passage` (kind `reading`: email, spec, thông báo…) với câu hỏi trắc nghiệm. Mỗi bài có **lịch FSRS riêng** như Luyện viết (S16 phần 2): đúng hết → `Good`, sai câu nào → `Again`; bài quay lại khi đến hạn; có quota bài mới/ngày. Đồng hồ đếm lên, có thời gian gợi ý theo độ dài; hiện **tốc độ đọc** (chữ/phút) và xu hướng.
 - **G3 – Dịch Nhật → Việt:** loại đề mới trong màn Luyện viết. AI chấm **đủ ý chính + đúng thuật ngữ**; AI tắt → bản dịch mẫu + tự chấm Tốt/Tạm/Chưa. Nguồn: câu ngắn = cặp Tatoeba jpn–vie đổi chiều (dữ liệu import); đoạn dài = trích spec/email/ticket do agent soạn nháp (`reviewed: false`, tên người/công ty hư cấu).
 - G8 (nói), G4–G6 (nghe họp, 議事録, template): hỏi Long khi tới lượt.
+
+**Chi tiết G2 – Đọc hiểu** (mặc định agent chọn 2026-12-07, Long đổi được):
+- Màn **Đọc hiểu** chỉ phục vụ passage `kind: reading` có `reviewed: true` (passage `dialogue` để dành cho nghe, G4). Passage không sinh thẻ Review/Lesson; lịch nằm ở `reading_cards` (FSRS riêng, như `exercise_cards`).
+- Thứ tự: bài đến hạn trước (hạn sớm nhất), rồi bài mới theo thứ tự cấp (`sort_key`). Bài mới tối đa **2/ngày** (`settings.readingNewPerDay`, 1–10), đếm theo thẻ `reading_cards` tạo trong ngày học. Thẻ chỉ được tạo khi nộp bài lần đầu.
+- Làm bài: đọc + trả lời trắc nghiệm trên cùng màn, nộp một lần. Server chấm (FE không nhận đáp án trước khi nộp). Đúng hết → `Good`; sai ≥ 1 câu → `Again`. Sau khi nộp hiện đáp án đúng, câu đã chọn, tóm tắt tiếng Việt.
+- **Đồng hồ** đếm lên từ lúc mở bài tới lúc nộp (gồm cả thời gian trả lời); FE gửi số giây (1–7200). **Thời gian gợi ý** = số chữ (bỏ khoảng trắng) ÷ tốc độ gợi ý theo cấp × 60 + 30 giây mỗi câu hỏi, làm tròn lên bội số 30 giây. Tốc độ gợi ý (chữ/phút): N5 100, N4 150, N3 200, N2 300, N1 400; passage không có cấp dùng mức N3.
+- **Tốc độ đọc** = số chữ ÷ số phút làm bài (làm tròn số nguyên). **Xu hướng** = 10 lần làm gần nhất (ngày học, chữ/phút, đúng/tổng) + trung bình chữ/phút của 5 lần gần nhất.
+- Đọc hiểu **không** tính là ngày học streak (như Luyện viết); mọi lần làm được lưu ở `reading_attempts`.
