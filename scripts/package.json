@@ -12,9 +12,11 @@
     "generate-syllabus": "tsx generate-syllabus.ts",
     "generate-curriculum": "tsx generate-curriculum.ts",
     "build-content": "tsx build-content.ts",
-    "backup": "tsx backup-user-db.ts"
+    "backup": "tsx backup-user-db.ts",
+    "draft-vi-meanings": "tsx draft-vi-meanings.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
     "@nihongo/db": "workspace:*",
     "@nihongo/shared": "workspace:*",
     "better-sqlite3": "^13.2.0",

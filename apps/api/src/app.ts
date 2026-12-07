@@ -11,6 +11,7 @@ import { dashboardRoutes, statsRoutes } from './routes/dashboard';
 import { healthRoutes } from './routes/health';
 import { itemRoutes } from './routes/items';
 import { lessonRoutes } from './routes/lessons';
+import { meaningRoutes } from './routes/meanings';
 import { reviewRoutes } from './routes/reviews';
 import { settingsRoutes } from './routes/settings';
 import { streakRoutes } from './routes/streak';
@@ -23,6 +24,8 @@ export interface AppOptions {
   services?: ServiceContext;
   /** AI provider when AI_ENABLED=true (index.ts); tests pass a fake. null/undefined = AI off. */
   ai?: AiProvider | null;
+  /** content/overrides/meanings-vi of the repo ("Duyệt nghĩa" writes there); null = none. */
+  meaningsDir?: string | null;
 }
 
 const LEARNING_PATHS = [
@@ -39,9 +42,15 @@ const LEARNING_PATHS = [
   '/ai',
   '/settings',
   '/writing',
+  '/meanings',
 ];
 
-function learningRoutes(ctx: ServiceContext, config: Config, ai: AiProvider | null) {
+function learningRoutes(
+  ctx: ServiceContext,
+  config: Config,
+  ai: AiProvider | null,
+  meaningsDir: string | null,
+) {
   return new Hono()
     .route('/dashboard', dashboardRoutes(ctx))
     .route('/lessons', lessonRoutes(ctx))
@@ -55,7 +64,8 @@ function learningRoutes(ctx: ServiceContext, config: Config, ai: AiProvider | nu
     .route('/curriculum', curriculumRoutes(ctx))
     .route('/ai', aiRoutes(ctx, config, ai))
     .route('/settings', settingsRoutes(ctx, config.TELEGRAM_ENABLED))
-    .route('/writing', writingRoutes(ctx, config, ai));
+    .route('/writing', writingRoutes(ctx, config, ai))
+    .route('/meanings', meaningRoutes(ctx, meaningsDir));
 }
 
 /** Builds the API app without opening a port, so tests can call app.request(). */
@@ -68,7 +78,10 @@ export function createApp(config: Config, options: AppOptions = {}) {
     .route('/auth', pinAuth.routes);
 
   if (options.services) {
-    api.route('/', learningRoutes(options.services, config, options.ai ?? null));
+    api.route(
+      '/',
+      learningRoutes(options.services, config, options.ai ?? null, options.meaningsDir ?? null),
+    );
   } else {
     const missing = () => {
       throw new AppError(

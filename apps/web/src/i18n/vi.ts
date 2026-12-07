@@ -574,6 +574,26 @@ export const vi = {
       turnN: (n: number) => `Lượt ${n}`,
     },
   },
+  meanings: {
+    title: 'Duyệt nghĩa tiếng Việt',
+    intro:
+      'Nghĩa do AI dịch từ nghĩa tiếng Anh của JMdict – chưa dùng khi chưa duyệt. Sửa nếu cần (các nghĩa cách nhau bằng dấu ;), Enter để chấp nhận.',
+    settingsLink: 'Duyệt nghĩa tiếng Việt (nháp do AI dịch)',
+    all: 'Tất cả',
+    other: 'Khác',
+    left: (n: number, reviewed: number) => `Còn ${n} nháp · đã duyệt ${reviewed}`,
+    english: 'Nghĩa tiếng Anh (JMdict)',
+    inputLabel: 'Nghĩa tiếng Việt',
+    accept: 'Chấp nhận',
+    skip: 'Bỏ qua',
+    reject: 'Xoá nháp',
+    aiDraft: 'AI gợi ý',
+    notInDb: 'Từ này chưa có trong content.db.',
+    empty: 'Không còn nháp nào. Tạo thêm: pnpm content:draft-vi -- --level N5 --limit 100 --yes',
+    saved: (n: number) =>
+      `Đã ghi ${n} nghĩa vào content/overrides/meanings-vi/. Commit file rồi chạy pnpm content:build để dùng.`,
+    error: 'Không ghi được – thử lại.',
+  },
   health: {
     title: 'Trạng thái',
     checking: 'Đang kiểm tra API…',

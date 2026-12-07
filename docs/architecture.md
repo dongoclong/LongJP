@@ -292,7 +292,7 @@ Bổ sung ở M4 (cho giao diện):
 
 Bổ sung ở M5c (Telegram, specs S15.1): bot ở `apps/api/src/bot/` (`createBot`/`startBot`; polling tự thử lại mỗi phút khi mất mạng, dừng hẳn khi token sai), phiên ở `bot_sessions` (migration `0002` thêm cột `data`), lịch thông báo `bot/scheduler.ts` (`tick()` mỗi phút). `GET/PUT /api/settings/telegram`: giờ tin sáng, số tin/ngày, bật/tắt từng loại, số thẻ/phiên `/review`; `enabled` chỉ đọc (từ `.env`). `GET/PUT/DELETE /api/streak…` có từ M5b.
 
-Bổ sung ở M6 phần 2: `/api/writing` – `GET /summary`, `GET /next?kind=`, `POST /answer`, `GET /attempts/:id`, `POST /attempts/:id/retry`, `POST /attempts/:id/self-grade`, `POST /roleplay/start`, `POST /roleplay/:id/turn`, `POST /roleplay/:id/finish` (thay cho `/api/ai/grade`, `/api/ai/roleplay` dự kiến; không stream – mỗi lượt là một lời đáp ngắn).
+Bổ sung ở M6 phần 2: `/api/writing` – `GET /summary`, `GET /next?kind=`, `POST /answer`, `GET /attempts/:id`, `POST /attempts/:id/retry`, `POST /attempts/:id/self-grade`, `POST /roleplay/start`, `POST /roleplay/:id/turn`, `POST /roleplay/:id/finish` (thay cho `/api/ai/grade`, `/api/ai/roleplay` dự kiến; không stream – mỗi lượt là một lời đáp ngắn). `/api/meanings` – `GET /drafts?level=`, `POST /review`, `POST /reject`: đọc/sửa tại chỗ `content/overrides/meanings-vi/*.yaml` của repo (giữ comment, chỉ mục `reviewed: false`); `scripts/draft-vi-meanings.ts` tạo nháp.
 
 `/api/mining/add` tạo `user_items` (`origin = 'mining'`) hoặc đưa item đã có lên đầu hàng đợi (specs S8.3).
 

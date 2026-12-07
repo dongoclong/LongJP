@@ -5,6 +5,7 @@ export * from './schemas/auth';
 export * from './schemas/curriculum';
 export * from './schemas/health';
 export * from './schemas/learning';
+export * from './schemas/meanings';
 export * from './schemas/mining';
 export * from './schemas/streak';
 export * from './schemas/telegram';

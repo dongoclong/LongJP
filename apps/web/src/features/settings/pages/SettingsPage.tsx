@@ -1,5 +1,7 @@
+import { Link } from 'react-router';
 import { Button } from '@/components/ui/button';
 import { vi } from '@/i18n/vi';
+import { ROUTES } from '@/lib/routes';
 import { AiSettings } from '../components/AiSettings';
 import { LearningSettings } from '../components/LearningSettings';
 import { TelegramSettingsForm } from '../components/TelegramSettingsForm';
@@ -18,6 +20,12 @@ export function SettingsPage() {
       <VacationSettings />
       <TelegramSettingsForm />
       <AiSettings />
+      <Link
+        to={ROUTES.meanings}
+        className="text-sm text-primary underline-offset-4 hover:underline"
+      >
+        {vi.meanings.settingsLink} →
+      </Link>
       <ThemeSwitch />
       <VoiceCheck />
       <section className="flex flex-col gap-2 border-t pt-6">

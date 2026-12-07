@@ -54,7 +54,8 @@ const ai = config.AI_ENABLED
       timeoutMs: config.AI_TIMEOUT_MS,
     })
   : null;
-const app = createApp(config, { services, ai });
+const meaningsDir = path.join(repoRoot, 'content', 'overrides', 'meanings-vi');
+const app = createApp(config, { services, ai, meaningsDir });
 
 // `pnpm start` (production): the API also serves the built web app on the same port.
 if (process.argv.includes('--serve-web')) {

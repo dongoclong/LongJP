@@ -8,8 +8,8 @@
 
 - **Milestone:** **M6 phần 2 – Luyện viết, nhập vai, nghĩa tiếng Việt, bot cấp 3** (M6.5 merge PR #10, 2026-12-07)
 - **Branch:** `m6-2-writing-ai`
-- **Bước đang làm:** không có (W5 xong).
-- **Bước tiếp theo:** W6 – `scripts/draft-vi-meanings.ts` (theo đợt: `--level`, `--limit` 100, in ước tính token trước, bỏ qua từ đã có nháp/duyệt; nháp `source: ai-draft`, `reviewed: false`) + màn **Duyệt nghĩa** (Enter chấp nhận / sửa rồi Enter → API ghi `content/overrides/meanings-vi/*.yaml` với `reviewed: true`). Xem specs S16 phần 2.
+- **Bước đang làm:** không có (W6 xong).
+- **Bước tiếp theo:** W7 – bot Telegram cấp 3 (specs S15/S16 phần 2): hỏi đáp tự do + nhập vai bằng chữ trong Telegram, dùng `AiProvider` + giới hạn `AI_DAILY_LIMIT`; AI tắt → bot báo không có. Không gửi Mining/real-talk (S11), chỉ `TELEGRAM_ALLOWED_CHAT_ID`. Xem `apps/api/src/bot/`.
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -21,7 +21,7 @@ Long chốt 2026-12-07 (specs S16 "phần 2"): màn Luyện viết + FSRS riêng
 - [x] W3 user.db: lịch FSRS + bài làm của đề, phiên nhập vai; AiProvider: chấm câu tự do, lượt nhập vai, nhận xét buổi
 - [x] W4 API Luyện viết + nhập vai (lưu bài trước khi gọi AI, fallback tự chấm S7.1)
 - [x] W5 Màn Luyện viết (`g w`) + nhập vai
-- [ ] W6 `scripts/draft-vi-meanings.ts` + màn Duyệt nghĩa (ghi `content/overrides/meanings-vi/*.yaml`)
+- [x] W6 `scripts/draft-vi-meanings.ts` + màn Duyệt nghĩa (ghi `content/overrides/meanings-vi/*.yaml`)
 - [ ] W7 Bot cấp 3: hỏi đáp tự do, nhập vai bằng chữ
 - [ ] W8 e2e, README, roadmap; Long mở PR
 
@@ -39,6 +39,7 @@ Long chốt 2026-12-07 (specs S16 "phần 2"): màn Luyện viết + FSRS riêng
 
 - Duyệt nháp: `content/grammar/n5.yaml` (124 điểm), `content/rules/n5.yaml` (18 mẹo; bài của mẹo ở `rules:` trong `content/curriculum/n5.yaml`) → đổi `reviewed: true` → `pnpm content:build --accept-ids` (142 ID mới). Chưa duyệt thì không vào Lesson.
 - Duyệt nháp đề luyện viết: `content/exercises/register.yaml` (12), `email.yaml` (6), `roleplay.yaml` (5) → `reviewed: true` → `pnpm content:build`. Chưa duyệt thì màn Luyện viết chỉ có 978 đề dịch Tatoeba.
+- (Khi có `ANTHROPIC_API_KEY`) chạy `pnpm content:draft-vi -- --level N5 --limit 100` xem ước tính, rồi thêm `--yes`; duyệt ở Cài đặt → Duyệt nghĩa tiếng Việt; commit `content/overrides/meanings-vi/n5.yaml` + `pnpm content:build`.
 - (Tuỳ chọn) đặt `ANTHROPIC_API_KEY` + `AI_ENABLED=true` để thử "Giải thích câu" thật.
 - Tạo bot Telegram + điền `TELEGRAM_*` trong `.env` để thử thật (README).
 - Xác nhận `HankoStamp` dùng ảnh sticker hay vẽ code (roadmap "Đề xuất" M5b). Không chặn.
