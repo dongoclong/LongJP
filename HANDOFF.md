@@ -8,8 +8,8 @@
 
 - **Milestone:** **M6b – Lấp khoảng trống BrSE** (M6 phần 2 merge PR #11, 2026-12-07)
 - **Branch:** `m6b-brse-gaps`
-- **Bước đang làm:** B6 – G2 backend Đọc hiểu: B6a ✓ (specs S18 "Chi tiết G2", `packages/shared/src/schemas/reading.ts`, migration 0004 `reading_cards`/`reading_attempts` – chạy `pnpm db:migrate`); B6b service `apps/api/src/services/reading.ts` + route `/api/reading/*` + `apps/api/src/reading.test.ts`.
-- **Bước tiếp theo:** B7 – màn Đọc hiểu.
+- **Bước đang làm:** – (B6 xong).
+- **Bước tiếp theo:** B7 – màn Đọc hiểu (`apps/web`, gọi `/api/reading/summary|next|answer`; đồng hồ đếm lên, thời gian gợi ý, kết quả + tốc độ, xu hướng 10 lần). Mặc định ở specs S18 "Chi tiết G2".
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -17,7 +17,7 @@ Long chốt 2026-12-07 (specs S18): G1 nháp đủ 86 điểm ngữ pháp N4; G2
 
 - [x] B0 Docs: specs S18, roadmap, HANDOFF
 - [x] B1–B5 G1: `content/grammar/n4.yaml` đủ 86 điểm nháp (bài 26–50)
-- [ ] B6 G2 backend: passage vào content.db, lịch FSRS + bài làm (user.db), API `/api/reading/*`
+- [x] B6 G2 backend: `services/reading.ts`, `routes/reading.ts` (`GET /summary`, `GET /next`, `POST /answer`), bảng `reading_cards`/`reading_attempts` (migration 0004), test `apps/api/src/reading.test.ts`
 - [ ] B7 G2 màn Đọc hiểu (đồng hồ, tốc độ đọc, xu hướng)
 - [ ] B8 G2 nội dung: passage nháp N5/N4 (email, spec, thông báo)
 - [ ] B9 G3: đề `translate-ja` (Tatoeba đổi chiều + YAML), prompt chấm ý chính/thuật ngữ, ô nhập tiếng Việt
