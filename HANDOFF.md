@@ -9,7 +9,7 @@
 - **Milestone:** **M6 phần 2 – Luyện viết, nhập vai, nghĩa tiếng Việt, bot cấp 3** (M6.5 merge PR #10, 2026-12-07)
 - **Branch:** `m6-2-writing-ai`
 - **Bước đang làm:** không có – M6 phần 2 code xong (W0–W8).
-- **Bước tiếp theo:** Long mở PR `m6-2-writing-ai` → `main` (nội dung PR: tóm tắt ở roadmap M6 "Ghi chú 2026-12-07 (phần 2)"), merge. Sau đó: M6b (roadmap) – không tự bắt đầu.
+- **Bước tiếp theo:** Long mở PR `m6-2-writing-ai` → `main` (nội dung PR: tóm tắt ở roadmap M6 "Ghi chú 2026-12-07 (phần 2)"), merge. **Long chốt 2026-12-07: chờ merge xong mới bắt đầu M6b** – khi đó tạo nhánh `m6b-brse-gaps` từ `main`, thứ tự đề xuất G1 → G2 → G3 → G8 → G4–G6. Trong lúc chờ: không code.
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -33,7 +33,7 @@ Long chốt 2026-12-07 (specs S16 "phần 2"): màn Luyện viết + FSRS riêng
 - `scripts/` giờ là package `@nihongo/scripts` trong workspace (có typecheck + vitest riêng); `@nihongo/shared/content` = zod schema YAML.
 - `packages/db`: migration user.db ở `packages/db/migrations/0000_user_db.sql` (**đã commit → không sửa**, đổi schema thì `pnpm db:generate` sinh file mới); `content-sql/schema.sql` sinh lại được. `better-sqlite3` được phép build trong `pnpm-workspace.yaml`.
 - `pnpm content:build` hiện ~1 phút (vacuum chiếm phần lớn), `content.db` ~145 MB. Tra tiếng Anh (FTS trên gloss) xếp hạng còn kém – để M6 (Mining).
-- **Kiểm tra lần cuối:** 2026-12-07 trên Windows, branch `m65-curriculum` (K7): lint/typecheck xanh, 299 test, e2e 4/4 (thêm `curriculum.spec.ts`); content build không lỗi.
+- **Kiểm tra lần cuối:** 2026-12-07 trên Windows, branch `m6-2-writing-ai` (W8): lint/typecheck xanh, 334 test, e2e 5/5 (thêm `writing.spec.ts`).
 
 ## Đang chờ Long
 
