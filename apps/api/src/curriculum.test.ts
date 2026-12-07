@@ -6,6 +6,7 @@ import {
   curriculumLessonSchema,
   curriculumResponseSchema,
   lessonsNextResponseSchema,
+  unlockItemResponseSchema,
 } from '@nihongo/shared';
 import { describe, expect, it } from 'vitest';
 import { createApp } from './app';
@@ -91,5 +92,26 @@ describe('GET /api/lessons/next?lesson=', () => {
     expect(two.batch?.itemIds).toEqual(['k:学']);
     expect(two.available).toBe(1);
     expect((await get('/lessons/next?lesson=l:n5-09')).status).toBe(404);
+  });
+});
+
+describe('POST /api/items/:id/unlock ("học vượt", S1.3)', () => {
+  it('a locked word of a lesson becomes available and joins that lesson queue', async () => {
+    const { ctx, get } = setup();
+    const app = createApp(loadConfig({}), { services: ctx });
+    const unlock = (id: string) =>
+      app.request(`/api/items/${encodeURIComponent(id)}/unlock`, { method: 'POST' });
+
+    const res = await unlock('v:9000001');
+    expect(res.status).toBe(200);
+    expect(unlockItemResponseSchema.parse(await res.json())).toEqual({
+      itemId: 'v:9000001',
+      status: 'available',
+    });
+    const two = lessonsNextResponseSchema.parse((await get('/lessons/next?lesson=l:n5-02')).body);
+    expect(two.available).toBe(2); // 晴 + the word learned ahead
+    // already learnable → unchanged; unknown → 404
+    expect(((await (await unlock('k:晴')).json()) as { status: string }).status).toBe('available');
+    expect((await unlock('k:無')).status).toBe(404);
   });
 });

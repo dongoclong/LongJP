@@ -8,8 +8,8 @@
 
 - **Milestone:** **M6.5 – Giáo trình theo bài + dữ liệu N5–N3** (Long yêu cầu 2026-12-05 sau khi xem UI; làm trước M6 phần 2)
 - **Branch:** `m65-curriculum`
-- **Bước đang làm:** K6 – API đã có; màn Giáo trình (web) + "Học bài này" (làm trước K4/K5 để Long xem được bài sớm). File: `apps/web/src/features/curriculum/` (mới), `features/lesson` (`?lesson=`), `lib/routes.ts`, `app/router.tsx`, `app/AppLayout.tsx`, `i18n/vi.ts`.
-- **Bước tiếp theo:** K4 – nội dung ngữ pháp N5 (nháp), K5 – mẹo N5.
+- **Bước đang làm:** không có (K6 xong 2026-12-07 trên máy Windows).
+- **Bước tiếp theo:** K4 – nội dung ngữ pháp N5 (nháp, `ai-draft`), rồi K5 – mẹo N5.
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -21,7 +21,7 @@ Long chốt 2026-12-05 (specs S17): business không đổi; mỗi cấp tách th
 - [x] K3 Khung bài N5/N4/N3: tên bài + điểm ngữ pháp (nháp)
 - [ ] K4 Ngữ pháp N5 đầy đủ (nháp chờ duyệt)
 - [ ] K5 Mẹo N5 (thành viên lọc từ dữ liệu, lời giải thích nháp)
-- [ ] K6 API + màn Giáo trình + "Học bài này"
+- [x] K6 API + màn Giáo trình + "Học bài này" + "Học vượt"
 - [ ] K7 e2e, README/roadmap, PR
 
 ## Trạng thái code
@@ -32,7 +32,7 @@ Long chốt 2026-12-05 (specs S17): business không đổi; mỗi cấp tách th
 - `scripts/` giờ là package `@nihongo/scripts` trong workspace (có typecheck + vitest riêng); `@nihongo/shared/content` = zod schema YAML.
 - `packages/db`: migration user.db ở `packages/db/migrations/0000_user_db.sql` (**đã commit → không sửa**, đổi schema thì `pnpm db:generate` sinh file mới); `content-sql/schema.sql` sinh lại được. `better-sqlite3` được phép build trong `pnpm-workspace.yaml`.
 - `pnpm content:build` hiện ~1 phút (vacuum chiếm phần lớn), `content.db` ~145 MB. Tra tiếng Anh (FTS trên gloss) xếp hạng còn kém – để M6 (Mining).
-- **Kiểm tra lần cuối:** 2026-12-05 trên macOS, `main` = 82da2ee (merge PR #8): lint/typecheck xanh, 272 test, e2e 2/2; CI `check` + `e2e` xanh.
+- **Kiểm tra lần cuối:** 2026-12-07 trên Windows, branch `m65-curriculum` (K6): lint/typecheck xanh, 292 test; màn Giáo trình xem bằng Playwright với content.db N5–N3 thật (bản sao tạm) – không lỗi console. e2e chưa chạy lại (K7).
 
 ## Đang chờ Long
 
@@ -43,6 +43,8 @@ Long chốt 2026-12-05 (specs S17): business không đổi; mỗi cấp tách th
 - Mục "Đề xuất" trong `docs/roadmap.md` (quota 30 vs lô 20 thẻ, Hán Việt Nôm 年/二, các mục M2/M4). Không chặn.
 
 ## Ghi chú bàn giao (chưa có trong docs)
+
+- K6 (web): `features/curriculum/` – `/curriculum?level=` (danh sách bài, phím 1–3 đổi cấp, ↑↓ chọn, Enter mở / bài đang dở) và `/curriculum/:id` (mục theo nhóm, "Học bài này" = `/lesson?lesson=<id>`, "Học vượt" trên mục 🔒, ← → bài trước/sau, Esc về danh sách). Nav "Học" (`g l`) giờ mở Giáo trình; Dashboard vẫn "Học mới" theo hàng đợi. `keyboard.ts`: `pressFocused` – Enter là phím tắt trang nhưng trên link/nút đang focus vẫn bấm đúng link/nút đó (vì `useHotkeys` chặn default). API mới `POST /api/items/:id/unlock`.
 
 - K3: 330 điểm ngữ pháp (N5 124, N4 86, N3 120) – tên + thứ tự trong `content/curriculum/*.yaml`, cũng ghi vào `content/syllabus/*.yaml` (`grammar:`) để tính độ phủ; chưa có nội dung → "chờ" trong bài.
 - K2: `content/curriculum/<cấp>.yaml` (zod `curriculumSchema`), `pnpm --filter @nihongo/scripts run generate-curriculum <N5|N4|N3>` chỉ thay kanji/vocab (giữ title/grammar/rules). Build: bảng `lessons`, `lesson_items` (không phải item, không vào snapshot); sort_key item trong bài = `<cấp>-L<bài>-<loại>-…`, item cùng cấp ngoài bài = `<cấp>-Z-…`. API `GET /api/curriculum?level=`, `/api/curriculum/lessons/:id`, `GET /api/lessons/next?lesson=l:n5-03`; lô Lesson không vượt qua ranh giới bài.

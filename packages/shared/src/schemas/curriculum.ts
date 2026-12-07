@@ -62,3 +62,10 @@ export const lessonsNextQuerySchema = z.object({
     .regex(/^l:n[1-5]-\d{2}$/)
     .optional(),
 });
+
+/** POST /api/items/:id/unlock – "học vượt" (specs.md S1.3): locked → available. */
+export const unlockItemResponseSchema = z.object({
+  itemId: z.string(),
+  status: z.enum(ITEM_STATUSES),
+});
+export type UnlockItemResponse = z.infer<typeof unlockItemResponseSchema>;

@@ -1,13 +1,17 @@
-import type { ItemDetailDto } from '@nihongo/shared';
+import type { ItemDetailDto, UnlockItemResponse } from '@nihongo/shared';
 import { Hono } from 'hono';
 import type { ServiceContext } from '../context';
 import { AppError } from '../errors';
-import { getItemDetail } from '../services/items';
+import { getItemDetail, itemStatuses } from '../services/items';
+import { unlockManually } from '../services/lessons';
 import { itemCards, itemHistory, ruleAccuracy } from '../services/progress';
 
-/** GET /api/items/:id and GET /api/rules/:id (a rule is an item of type "rule"). */
+/**
+ * GET /api/items/:id and GET /api/rules/:id (a rule is an item of type "rule");
+ * POST /api/items/:id/unlock – "học vượt" (specs.md S1.3).
+ */
 export function itemRoutes(ctx: ServiceContext, type?: 'rule') {
-  return new Hono().get('/:id', (c) => {
+  const routes = new Hono().get('/:id', (c) => {
     const id = c.req.param('id');
     const detail = getItemDetail(ctx, id);
     if (!detail || (type && detail.type !== type)) {
@@ -23,5 +27,12 @@ export function itemRoutes(ctx: ServiceContext, type?: 'rule') {
       history: itemHistory(ctx, id),
       ...(detail.type === 'rule' && { accuracy: ruleAccuracy(ctx, id) }),
     } satisfies ItemDetailDto);
+  });
+  if (type) return routes;
+  return routes.post('/:id/unlock', (c) => {
+    const id = c.req.param('id');
+    unlockManually(ctx, id);
+    const status = itemStatuses(ctx, [id]).get(id) ?? 'locked';
+    return c.json({ itemId: id, status } satisfies UnlockItemResponse);
   });
 }

@@ -6,7 +6,7 @@
 import type { ItemDetailDto, QuestionDto } from '@nihongo/shared';
 import { useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
-import { useNavigate } from 'react-router';
+import { useNavigate, useSearchParams } from 'react-router';
 import { useFuriganaStore } from '@/components/common/furigana-store';
 import { Kbd, Shortcut } from '@/components/common/Kbd';
 import { ItemBody, ItemHeading } from '@/components/item/ItemView';
@@ -32,7 +32,9 @@ function speech(item: ItemDetailDto): string | null {
 export function LessonPage() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const next = useNextLessonQuery();
+  // "Học bài này" (specs.md S17): ?lesson=l:n5-03 → batch from that lesson, back to it after
+  const lessonId = useSearchParams()[0].get('lesson') ?? undefined;
+  const next = useNextLessonQuery(lessonId);
   const complete = useCompleteLessonMutation();
   const toggleFurigana = useFuriganaStore((s) => s.toggle);
   const [step, setStep] = useState(0);
@@ -44,7 +46,8 @@ export function LessonPage() {
 
   const leave = () => {
     void queryClient.invalidateQueries({ queryKey: ['dashboard'] });
-    navigate(ROUTES.dashboard);
+    void queryClient.invalidateQueries({ queryKey: ['curriculum'] });
+    navigate(lessonId ? ROUTES.curriculumLesson(lessonId) : ROUTES.dashboard);
   };
 
   function finish() {
@@ -93,12 +96,14 @@ export function LessonPage() {
       ? vi.session.loadError
       : next.data?.reason === 'quota'
         ? t.quota
-        : t.empty;
+        : lessonId
+          ? t.lessonEmpty
+          : t.empty;
     return (
       <main className="mx-auto flex min-h-dvh max-w-md flex-col items-start justify-center gap-4 p-6">
         <p>{message}</p>
         <Button onClick={leave}>
-          {t.back}{' '}
+          {lessonId ? t.backToLesson : t.back}{' '}
           <Kbd className="border-primary-foreground/30 bg-transparent text-primary-foreground">
             ↵
           </Kbd>

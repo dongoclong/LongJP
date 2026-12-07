@@ -26,6 +26,14 @@ const ItemPage = lazy(() =>
 const RulePage = lazy(() =>
   import('@/features/rules/pages/RulePage').then((m) => ({ default: m.RulePage })),
 );
+const CurriculumPage = lazy(() =>
+  import('@/features/curriculum/pages/CurriculumPage').then((m) => ({ default: m.CurriculumPage })),
+);
+const CurriculumLessonPage = lazy(() =>
+  import('@/features/curriculum/pages/CurriculumLessonPage').then((m) => ({
+    default: m.CurriculumLessonPage,
+  })),
+);
 const StatsPage = lazy(() =>
   import('@/features/stats/pages/StatsPage').then((m) => ({ default: m.StatsPage })),
 );
@@ -53,6 +61,8 @@ export function createAppRouter() {
         { index: true, element: page(<DashboardPage />) },
         { path: '/items/:id', element: page(<ItemPage />) },
         { path: '/rules/:id', element: page(<RulePage />) },
+        { path: ROUTES.curriculum, element: page(<CurriculumPage />) },
+        { path: '/curriculum/:id', element: page(<CurriculumLessonPage />) },
         { path: ROUTES.stats, element: page(<StatsPage />) },
         { path: ROUTES.mining, element: page(<MiningPage />) },
         { path: ROUTES.streak, element: page(<StreakPage />) },
