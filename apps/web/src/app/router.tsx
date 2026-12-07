@@ -43,6 +43,9 @@ const StreakPage = lazy(() =>
 const MiningPage = lazy(() =>
   import('@/features/mining/pages/MiningPage').then((m) => ({ default: m.MiningPage })),
 );
+const WritingPage = lazy(() =>
+  import('@/features/writing/pages/WritingPage').then((m) => ({ default: m.WritingPage })),
+);
 const SettingsPage = lazy(() =>
   import('@/features/settings/pages/SettingsPage').then((m) => ({ default: m.SettingsPage })),
 );
@@ -64,6 +67,7 @@ export function createAppRouter() {
         { path: ROUTES.curriculum, element: page(<CurriculumPage />) },
         { path: '/curriculum/:id', element: page(<CurriculumLessonPage />) },
         { path: ROUTES.stats, element: page(<StatsPage />) },
+        { path: ROUTES.writing, element: page(<WritingPage />) },
         { path: ROUTES.mining, element: page(<MiningPage />) },
         { path: ROUTES.streak, element: page(<StreakPage />) },
         { path: ROUTES.settings, element: page(<SettingsPage />) },
