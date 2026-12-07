@@ -4,6 +4,7 @@ import {
   answerInput,
   authored,
   cultureId,
+  exerciseId,
   grammarId,
   itemId,
   jaExample,
@@ -297,3 +298,64 @@ export const passageSchema = z
     }
   });
 export type PassageContent = z.infer<typeof passageSchema>;
+
+// --- writing exercise (specs.md S16 phần 2) ---------------------------------------------------
+
+/**
+ * Authored writing exercises (Việt → Nhật ones come from Tatoeba at build time):
+ * - register: rewrite `sourceJa` in the target `register`; `modelAnswers` ≥ 1.
+ * - email: write an email for the situation in `promptVi`; `checklist` = what it must say;
+ *   `modelAnswers` optional (none → the exercise needs AI, S7.1).
+ * - roleplay: a typed conversation; AI plays `roleplay.aiRole` and opens with `opening`;
+ *   `turns[].modelJa` = a model reply for Long's n-th turn (self-grading when AI is off).
+ */
+export const exerciseSchema = z
+  .strictObject({
+    id: exerciseId,
+    kind: z.enum(['register', 'email', 'roleplay']),
+    jlptLevel: nullableJlptLevel,
+    tracks,
+    /** Target register: what Long's answer should be written in. */
+    register,
+    title: nonEmpty,
+    promptVi: nonEmpty,
+    sourceJa: nonEmpty.optional(),
+    modelAnswers: z.array(nonEmpty).optional(),
+    checklist: z.array(nonEmpty).optional(),
+    roleplay: z
+      .strictObject({
+        aiRole: nonEmpty,
+        userRole: nonEmpty,
+        goalVi: nonEmpty,
+        opening: nonEmpty,
+        turns: z
+          .array(z.strictObject({ modelJa: nonEmpty, hintVi: nonEmpty.optional() }))
+          .min(1)
+          .max(8),
+      })
+      .optional(),
+    ...optionalItemMeta,
+    ...authored,
+  })
+  .superRefine((x, ctx) => {
+    const need = (ok: boolean, path: string, message: string) => {
+      if (!ok) ctx.addIssue({ code: 'custom', path: [path], message });
+    };
+    need(x.kind === 'register' || x.sourceJa === undefined, 'sourceJa', 'only for kind register');
+    need(x.kind !== 'register' || x.sourceJa !== undefined, 'sourceJa', 'required for register');
+    need(
+      x.kind !== 'register' || (x.modelAnswers?.length ?? 0) > 0,
+      'modelAnswers',
+      'register needs at least one model answer',
+    );
+    need(x.kind === 'email' || x.checklist === undefined, 'checklist', 'only for kind email');
+    need(x.kind !== 'email' || (x.checklist?.length ?? 0) > 0, 'checklist', 'required for email');
+    need(x.kind === 'roleplay' || x.roleplay === undefined, 'roleplay', 'only for kind roleplay');
+    need(x.kind !== 'roleplay' || x.roleplay !== undefined, 'roleplay', 'required for roleplay');
+    need(
+      x.kind !== 'roleplay' || x.modelAnswers === undefined,
+      'modelAnswers',
+      'use roleplay.turns',
+    );
+  });
+export type ExerciseContent = z.infer<typeof exerciseSchema>;

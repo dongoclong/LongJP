@@ -3,7 +3,7 @@
  * No incremental migrations: `pnpm db:generate` writes content-sql/schema.sql from this file.
  * JSON columns hold arrays/objects; IDs are stable strings (§4.3), never SQLite rowids.
  */
-import type { JlptLevel, Register, RuleType, Track } from '@nihongo/shared';
+import type { ExerciseKind, JlptLevel, Register, RuleType, Track } from '@nihongo/shared';
 import { index, integer, primaryKey, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 
 const json = <T>(name: string) => text(name, { mode: 'json' }).$type<T>();
@@ -189,6 +189,35 @@ export const kanjiRef = sqliteTable('kanji_ref', {
 });
 
 /** Example sentences. Tatoeba sentences (s:tatoeba:<id>) are not learnable items (specs.md S10.2). */
+/**
+ * Writing exercises (specs.md S16 phần 2) – not items: no unlock, no Lesson, own FSRS schedule in
+ * user.db. IDs: `x:tatoeba:<jpn sentence id>` (Việt → Nhật pairs) or `x:<slug>` (content/exercises).
+ */
+export const exercises = sqliteTable(
+  'exercises',
+  {
+    id: text('id').primaryKey(),
+    kind: text('kind').$type<ExerciseKind>().notNull(),
+    jlptLevel: text('jlpt_level').$type<JlptLevel | null>(),
+    register: text('register').$type<Register>().notNull(),
+    tracks: json<Track[]>('tracks').notNull(),
+    /** Short label for lists (situation name, scenario title); null for translations. */
+    title: text('title'),
+    /** What Long sees: the Vietnamese sentence, the situation, the instruction. */
+    promptVi: text('prompt_vi').notNull(),
+    /** register: the Japanese sentence to rewrite. */
+    sourceJa: text('source_ja'),
+    /** Model answers for self-grading when AI is off (S7.1); empty → the exercise needs AI. */
+    modelAnswers: json<string[]>('model_answers').notNull(),
+    /** Kind-specific: email checklist, role-play scenario (roles, opening line, model turns). */
+    data: json<Record<string, unknown>>('data'),
+    sortKey: text('sort_key').notNull(),
+    reviewed: bool('reviewed').notNull(),
+    source: text('source').notNull(),
+  },
+  (t) => [index('exercises_kind').on(t.kind, t.sortKey)],
+);
+
 export const sentences = sqliteTable('sentences', {
   itemId: text('item_id').primaryKey(),
   ja: text('ja').notNull(),

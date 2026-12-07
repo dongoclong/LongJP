@@ -6,38 +6,40 @@
 
 ## Đang làm
 
-- **Milestone:** **M6.5 – Giáo trình theo bài + dữ liệu N5–N3** (Long yêu cầu 2026-12-05 sau khi xem UI; làm trước M6 phần 2)
-- **Branch:** `m65-curriculum`
-- **Bước đang làm:** không có – **M6.5 code xong 2026-12-07**, chờ Long mở PR.
-- **Bước tiếp theo:** Long mở PR `m65-curriculum` → `main`; duyệt nội dung nháp (ngữ pháp N5, mẹo N5) + `--accept-ids`.
+- **Milestone:** **M6 phần 2 – Luyện viết, nhập vai, nghĩa tiếng Việt, bot cấp 3** (M6.5 merge PR #10, 2026-12-07)
+- **Branch:** `m6-2-writing-ai`
+- **Bước đang làm:** không có – M6 phần 2 code xong (W0–W8).
+- **Bước tiếp theo:** Long mở PR `m6-2-writing-ai` → `main` (nội dung PR: tóm tắt ở roadmap M6 "Ghi chú 2026-12-07 (phần 2)"), merge. **Long chốt 2026-12-07: chờ merge xong mới bắt đầu M6b** – khi đó tạo nhánh `m6b-brse-gaps` từ `main`, thứ tự đề xuất G1 → G2 → G3 → G8 → G4–G6. Trong lúc chờ: không code.
 
 ## Kế hoạch của bước/task hiện tại
 
-Long chốt 2026-12-05 (specs S17): business không đổi; mỗi cấp tách thành bài theo giáo trình – N5 Bài 1–25, N4 Bài 26–50 (khung Minna), N3 30 bài; mỗi bài có mẹo, kanji, từ, ngữ pháp; "Học bài này" vẫn chia lô theo mẹo. **Ưu tiên dữ liệu N5, N4, N3.** Long đồng ý thêm ID N4/N3 vào `content/ids.snapshot.txt` (yêu cầu "tạo data N4, N3").
+Long chốt 2026-12-07 (specs S16 "phần 2"): màn Luyện viết + FSRS riêng cho mỗi đề; nhập vai chat nhiều lượt (≤ 8 lượt); màn Duyệt nghĩa trong app ghi YAML; `draft-vi-meanings` theo đợt, N5 trước.
 
-- [x] K0 Docs: specs S17, roadmap M6.5, HANDOFF
-- [x] K1 Build kanji + từ N4, N3 (import), syllabus N4/N3, `--accept-ids`
-- [x] K2 `content/curriculum/<cấp>.yaml` + zod + `generate-curriculum` + build (bảng bài) + hàng đợi Lesson theo bài
-- [x] K3 Khung bài N5/N4/N3: tên bài + điểm ngữ pháp (nháp)
-- [x] K4 Ngữ pháp N5 đầy đủ (nháp chờ duyệt) – 124 điểm, 132 câu hỏi
-- [x] K5 Mẹo N5 (thành viên lọc từ dữ liệu, lời giải thích nháp) – 18 mẹo
-- [x] K6 API + màn Giáo trình + "Học bài này" + "Học vượt"
-- [x] K7 e2e, README/roadmap (PR do Long mở)
+- [x] W0 Docs: specs S16, roadmap, HANDOFF
+- [x] W1 Tatoeba jpn–vie (`vie_sentences` + `jpn-vie_links`, CC BY 2.0 FR) → `sentences.vi` + đề dịch Việt → Nhật trong content.db
+- [x] W2 `content/exercises/*.yaml` (chuyển văn phong, email, kịch bản nhập vai – nháp) + zod + build bảng `exercises`
+- [x] W3 user.db: lịch FSRS + bài làm của đề, phiên nhập vai; AiProvider: chấm câu tự do, lượt nhập vai, nhận xét buổi
+- [x] W4 API Luyện viết + nhập vai (lưu bài trước khi gọi AI, fallback tự chấm S7.1)
+- [x] W5 Màn Luyện viết (`g w`) + nhập vai
+- [x] W6 `scripts/draft-vi-meanings.ts` + màn Duyệt nghĩa (ghi `content/overrides/meanings-vi/*.yaml`)
+- [x] W7 Bot cấp 3: hỏi đáp tự do, nhập vai bằng chữ
+- [x] W8 e2e, README, roadmap; Long mở PR
 
 ## Trạng thái code
 
-- **Commit cuối:** xem `git log -1`. `main` = merge PR #9 (M6 phần 1).
+- **Commit cuối:** xem `git log -1`. `main` = merge PR #10 (M6.5).
 - **Remote:** `origin` = `https://github.com/dongoclong/LongJP.git`. Mỗi bước xong → commit + `git push`.
 - **Thay đổi chưa commit:** không có.
 - `scripts/` giờ là package `@nihongo/scripts` trong workspace (có typecheck + vitest riêng); `@nihongo/shared/content` = zod schema YAML.
 - `packages/db`: migration user.db ở `packages/db/migrations/0000_user_db.sql` (**đã commit → không sửa**, đổi schema thì `pnpm db:generate` sinh file mới); `content-sql/schema.sql` sinh lại được. `better-sqlite3` được phép build trong `pnpm-workspace.yaml`.
 - `pnpm content:build` hiện ~1 phút (vacuum chiếm phần lớn), `content.db` ~145 MB. Tra tiếng Anh (FTS trên gloss) xếp hạng còn kém – để M6 (Mining).
-- **Kiểm tra lần cuối:** 2026-12-07 trên Windows, branch `m65-curriculum` (K7): lint/typecheck xanh, 299 test, e2e 4/4 (thêm `curriculum.spec.ts`); content build không lỗi.
+- **Kiểm tra lần cuối:** 2026-12-07 trên Windows, branch `m6-2-writing-ai` (W8): lint/typecheck xanh, 334 test, e2e 5/5 (thêm `writing.spec.ts`).
 
 ## Đang chờ Long
 
-- **Mở PR `m65-curriculum` → `main`** (máy Windows không có `gh`): https://github.com/dongoclong/LongJP/compare/main...m65-curriculum
 - Duyệt nháp: `content/grammar/n5.yaml` (124 điểm), `content/rules/n5.yaml` (18 mẹo; bài của mẹo ở `rules:` trong `content/curriculum/n5.yaml`) → đổi `reviewed: true` → `pnpm content:build --accept-ids` (142 ID mới). Chưa duyệt thì không vào Lesson.
+- Duyệt nháp đề luyện viết: `content/exercises/register.yaml` (12), `email.yaml` (6), `roleplay.yaml` (5) → `reviewed: true` → `pnpm content:build`. Chưa duyệt thì màn Luyện viết chỉ có 978 đề dịch Tatoeba.
+- (Khi có `ANTHROPIC_API_KEY`) chạy `pnpm content:draft-vi -- --level N5 --limit 100` xem ước tính, rồi thêm `--yes`; duyệt ở Cài đặt → Duyệt nghĩa tiếng Việt; commit `content/overrides/meanings-vi/n5.yaml` + `pnpm content:build`.
 - (Tuỳ chọn) đặt `ANTHROPIC_API_KEY` + `AI_ENABLED=true` để thử "Giải thích câu" thật.
 - Tạo bot Telegram + điền `TELEGRAM_*` trong `.env` để thử thật (README).
 - Xác nhận `HankoStamp` dùng ảnh sticker hay vẽ code (roadmap "Đề xuất" M5b). Không chặn.
@@ -46,6 +48,9 @@ Long chốt 2026-12-05 (specs S17): business không đổi; mỗi cấp tách th
 
 ## Ghi chú bàn giao (chưa có trong docs)
 
+- M6.2 W3: migration `0003_user_db.sql` = `exercise_cards` (FSRS riêng của đề) + `exercise_attempts` (bài làm, `mode` ai/self, `status` open/retry/done, `turns` của nhập vai). `AiProvider` thêm `gradeWriting`, `roleplayReply`, `reviewRoleplay` (JSON zod trong `packages/shared/src/schemas/ai.ts`). Test dùng `test-support/fake-ai.ts`.
+- M6.2 W2: `content/exercises/{register,email,roleplay}.yaml` = 12 + 6 + 5 đề nháp (ai-draft, chờ Long duyệt; tên người/công ty giả định). Đề chưa duyệt vẫn vào content.db với `reviewed: false` – service phải lọc (S8.2).
+- M6.2 W1: máy khác cần `pnpm content:download` để lấy 2 file Tatoeba mới (`vie_sentences`, `jpn-vie_links`); thiếu thì build chỉ cảnh báo, không có đề dịch. Bảng content.db `exercises` (không phải item, không vào ID snapshot) – `scripts/build/exercises.ts`.
 - K5: `content/rules/n5.yaml` = 18 mẹo nháp (6 Hán Việt → On, 6 bộ thủ chỉ nghĩa, 熟字訓, ngày trong tháng, katakana, danh từ Hán + する, っ, On/Kun). `match` → `scripts/build/rule-match.ts` (thành viên + ngoại lệ tự tìm, vd 幸 町 頂 là ngoại lệ của -nh → イ). KRADFILE viết 亻 là `化`, 氵 là `汁`. Ghi chú ví dụ chép từ content.db. Bài của mẹo = bài N5 sớm nhất có thành viên (Bài 1 có 6 mẹo – Long có thể dời). Mẹo bộ thủ 氵 辶 扌 糸 宀 bắt đầu từ N4 → để K mẹo N4. Bỏ mẹo trợ từ đếm vì `ctr` của JMdict nhiễu (駅, 山…) – cần danh sách tay khi làm. Màn bài: mục đã build mà chưa duyệt hiện "nháp – chờ duyệt", chưa build hiện "chờ nội dung".
 - K4 (`content/grammar/n5.yaml`): đã chạy mọi `accepted` qua `checkAnswer` → đúng, mọi `nearMiss` → gần đúng. Mỗi điểm ngữ pháp = giải thích + 1–2 ví dụ (có văn phong) + 1–2 câu điền chỗ trống (`accepted`, `nearMiss`, `contrastWith` cho cặp dễ nhầm); tất cả `ai-draft`, `reviewed: false`. Build vẫn đưa ngữ pháp chưa duyệt vào content.db (bị chặn khỏi Lesson theo S8.2) → báo "N new ID(s) since the snapshot" – **chưa** `--accept-ids` (cần Long đồng ý, làm khi duyệt).
 
@@ -93,6 +98,7 @@ Long chốt 2026-12-05 (specs S17): business không đổi; mỗi cấp tách th
 
 ## Nhật ký phiên (mới nhất trên cùng, tối đa 10 dòng)
 
+- 2026-12-07 · M6 phần 2 code xong trên `m6-2-writing-ai` (W0–W8, Windows). Dừng ở: chờ Long mở PR; duyệt `content/exercises/*.yaml`; thử AI thật khi có key.
 - 2026-12-07 · M6.5 code xong trên `m65-curriculum` (K0–K7, Windows). Dừng ở: chờ Long mở PR, duyệt ngữ pháp/mẹo N5 nháp, `--accept-ids`.
 - 2026-12-05 · M6 phần 1 merge (PR #9). Long xem UI, chốt giáo trình theo bài + dữ liệu N5–N3 (specs S17) → M6.5 trên `m65-curriculum`.
 - 2026-12-05 · M6 phần 1 code xong trên `m6-1-mining-ai-core` (H0–H6). Dừng ở: chờ Long mở PR + merge.

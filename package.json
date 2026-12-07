@@ -17,6 +17,7 @@
     "content:download": "pnpm --filter @nihongo/scripts run download",
     "content:validate": "pnpm --filter @nihongo/scripts run validate",
     "content:build": "pnpm --filter @nihongo/scripts run build-content",
+    "content:draft-vi": "pnpm --filter @nihongo/scripts run draft-vi-meanings",
     "db:generate": "pnpm --filter @nihongo/db run generate",
     "db:migrate": "pnpm --filter @nihongo/db run migrate",
     "db:backup": "pnpm --filter @nihongo/scripts run backup"

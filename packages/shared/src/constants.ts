@@ -82,6 +82,14 @@ export const RULE_TYPES = [
 ] as const;
 export type RuleType = (typeof RULE_TYPES)[number];
 
+/**
+ * Writing practice (business.md §9, specs.md S16 phần 2): Việt → Nhật translation (Tatoeba
+ * pairs), register transform, email by situation, role-play by typing. Each has its own FSRS
+ * schedule, outside the Review session.
+ */
+export const EXERCISE_KINDS = ['translate', 'register', 'email', 'roleplay'] as const;
+export type ExerciseKind = (typeof EXERCISE_KINDS)[number];
+
 /** specs.md S5 – `core` cards decide when an item is solid (S1.2). */
 export const CARD_TYPES = {
   'radical-meaning': { item: 'radical', core: true },

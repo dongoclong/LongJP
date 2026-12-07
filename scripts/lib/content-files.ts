@@ -88,6 +88,7 @@ export function declaredIds(file: ParsedContentFile): string[] {
     case 'phrases':
     case 'culture':
     case 'templates':
+    case 'exercises':
       return file.data.map((x) => x.id);
     case 'grammar':
     case 'passages':

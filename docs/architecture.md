@@ -193,6 +193,8 @@ Không bao giờ dùng ID tự tăng của SQLite cho nội dung. Đổi slug = 
 - `bot_sessions` – `chat_id`, `mode` (`review` | `quiz` | `chat`), `queue` (JSON card id), `current`, `updated_at`
 - `settings` – `key`, `value` (JSON)
 - `ai_usage` – `date`, `requests`, `input_tokens`, `output_tokens`
+- `exercise_cards` – `exercise_id`, các trường FSRS, `created_at` – lịch riêng của đề luyện viết/nhập vai (specs S16 phần 2), không nằm trong `cards`
+- `exercise_attempts` – `id`, `exercise_id`, `kind`, `mode` (`ai` | `self`), `status` (`open` | `retry` | `done`), `answer`, `retry_answer`, `turns` (JSON hội thoại nhập vai), `verdict`, `ai_result` (JSON), `self_rating`, `rating`, `created_at`, `graded_at`
 
 Ảnh hưởng tới lịch FSRS:
 - `lesson`, `review` → cập nhật FSRS.
@@ -289,6 +291,8 @@ Bổ sung ở M4 (cho giao diện):
 - `GET/PUT /api/settings`: `newCardsPerDay`, `unlockStabilityDays` trong giới hạn S12 (sai giới hạn → 400). Lưu xong chạy lại mở khóa + mở thẻ phụ. Theme sáng/tối là tùy chọn của trình duyệt (localStorage), không lưu server.
 
 Bổ sung ở M5c (Telegram, specs S15.1): bot ở `apps/api/src/bot/` (`createBot`/`startBot`; polling tự thử lại mỗi phút khi mất mạng, dừng hẳn khi token sai), phiên ở `bot_sessions` (migration `0002` thêm cột `data`), lịch thông báo `bot/scheduler.ts` (`tick()` mỗi phút). `GET/PUT /api/settings/telegram`: giờ tin sáng, số tin/ngày, bật/tắt từng loại, số thẻ/phiên `/review`; `enabled` chỉ đọc (từ `.env`). `GET/PUT/DELETE /api/streak…` có từ M5b.
+
+Bổ sung ở M6 phần 2: `/api/writing` – `GET /summary`, `GET /next?kind=`, `POST /answer`, `GET /attempts/:id`, `POST /attempts/:id/retry`, `POST /attempts/:id/self-grade`, `POST /roleplay/start`, `POST /roleplay/:id/turn`, `POST /roleplay/:id/finish` (thay cho `/api/ai/grade`, `/api/ai/roleplay` dự kiến; không stream – mỗi lượt là một lời đáp ngắn). `/api/meanings` – `GET /drafts?level=`, `POST /review`, `POST /reject`: đọc/sửa tại chỗ `content/overrides/meanings-vi/*.yaml` của repo (giữ comment, chỉ mục `reviewed: false`); `scripts/draft-vi-meanings.ts` tạo nháp.
 
 `/api/mining/add` tạo `user_items` (`origin = 'mining'`) hoặc đưa item đã có lên đầu hàng đợi (specs S8.3).
 

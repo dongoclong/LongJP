@@ -1,0 +1,146 @@
+# Chuyển văn phong (business §9: "Chuyển văn phong – AI hoặc đáp án mẫu"). Nháp do agent soạn – chờ Long duyệt.
+# `register` = văn phong đích của câu trả lời; `modelAnswers` = các cách viết chấp nhận (tự chấm khi tắt AI).
+
+- id: x:reg-cannot-go-tomorrow
+  kind: register
+  jlptLevel: N5
+  tracks: [jlpt, life]
+  register: neutral
+  title: "Từ chối: đời thường → です/ます"
+  promptVi: "Viết lại câu sau bằng です/ます (nói với người không thân)."
+  sourceJa: "明日、行けない。"
+  modelAnswers: ["明日は行けません。", "明日、行けません。"]
+  source: ai-draft
+  reviewed: false
+
+- id: x:reg-not-a-bug
+  kind: register
+  jlptLevel: N4
+  tracks: [brse]
+  register: formal-written
+  title: "～じゃない → ～ではありません (văn viết)"
+  promptVi: "Viết lại câu sau theo văn viết trang trọng để gửi khách hàng."
+  sourceJa: "このバグは仕様じゃない。"
+  modelAnswers: ["この不具合は仕様ではありません。", "このバグは仕様ではありません。"]
+  source: ai-draft
+  reviewed: false
+
+- id: x:reg-must-fix-today
+  kind: register
+  jlptLevel: N4
+  tracks: [brse]
+  register: formal-written
+  title: "～なきゃ → ～なければなりません"
+  promptVi: "Viết lại câu sau theo văn viết (báo cáo gửi cấp trên)."
+  sourceJa: "今日中に直さなきゃ。"
+  modelAnswers: ["本日中に修正しなければなりません。", "今日中に直さなければなりません。"]
+  source: ai-draft
+  reviewed: false
+
+- id: x:reg-testing-now
+  kind: register
+  jlptLevel: N4
+  tracks: [brse]
+  register: formal-written
+  title: "～てる → ～ております (email)"
+  promptVi: "Viết lại câu sau để dùng trong email gửi khách hàng."
+  sourceJa: "今テストしてる。"
+  modelAnswers: ["現在テストしております。", "現在、テストを実施しております。"]
+  source: ai-draft
+  reviewed: false
+
+- id: x:reg-wait-a-moment
+  kind: register
+  jlptLevel: N4
+  tracks: [brse]
+  register: business-spoken
+  title: "Nhờ chờ: lịch sự → kính ngữ công việc"
+  promptVi: "Nói lại câu sau theo cách nói khi nghe điện thoại của khách hàng."
+  sourceJa: "ちょっと待ってください。"
+  modelAnswers: ["少々お待ちください。", "少々お待ちくださいませ。"]
+  source: ai-draft
+  reviewed: false
+
+- id: x:reg-understood-chat
+  kind: register
+  jlptLevel: N4
+  tracks: [brse]
+  register: business-chat
+  title: "Trả lời chat công việc"
+  promptVi: "Trả lời tin nhắn Slack của leader bằng văn chat công việc (không dùng văn bạn bè)."
+  sourceJa: "わかった、確認する。"
+  modelAnswers: ["承知しました。確認します。", "了解です。確認します！", "かしこまりました。確認します。"]
+  source: ai-draft
+  reviewed: false
+
+- id: x:reg-see-documents
+  kind: register
+  jlptLevel: N3
+  tracks: [brse]
+  register: business-spoken
+  title: "見る → 拝見する (khiêm nhường)"
+  promptVi: "Nói với khách hàng rằng ngày mai bạn sẽ xem tài liệu – dùng khiêm nhường ngữ."
+  sourceJa: "明日、資料を見ます。"
+  modelAnswers: ["明日、資料を拝見します。", "明日、資料を拝見いたします。"]
+  source: ai-draft
+  reviewed: false
+
+- id: x:reg-manager-is-in-room
+  kind: register
+  jlptLevel: N3
+  tracks: [brse]
+  register: business-spoken
+  title: "いる → いらっしゃる (tôn kính)"
+  promptVi: "Nói với khách hàng rằng trưởng phòng bên KHÁCH đang ở phòng họp – dùng tôn kính ngữ."
+  sourceJa: "部長は会議室にいます。"
+  modelAnswers: ["部長は会議室にいらっしゃいます。"]
+  source: ai-draft
+  reviewed: false
+
+- id: x:reg-may-i-talk-now
+  kind: register
+  jlptLevel: N3
+  tracks: [brse]
+  register: business-spoken
+  title: "いいですか → よろしいでしょうか"
+  promptVi: "Hỏi khách hàng xem bây giờ có tiện nói chuyện không, theo cách nói công việc."
+  sourceJa: "今、話してもいいですか。"
+  modelAnswers: ["今、お時間よろしいでしょうか。", "今、少しお時間よろしいでしょうか。"]
+  source: ai-draft
+  reviewed: false
+
+- id: x:reg-say-again
+  kind: register
+  jlptLevel: N3
+  tracks: [brse]
+  register: business-spoken
+  title: "Nhờ nói lại (khi họp với khách)"
+  promptVi: "Nhờ khách hàng nói lại một lần nữa vì bạn nghe chưa rõ."
+  sourceJa: "もう一回言ってください。"
+  modelAnswers: ["もう一度おっしゃっていただけますか。", "恐れ入りますが、もう一度おっしゃっていただけますか。"]
+  source: ai-draft
+  reviewed: false
+
+- id: x:reg-want-to-ask
+  kind: register
+  jlptLevel: N3
+  tracks: [brse]
+  register: formal-written
+  title: "聞きたい → お伺いしたい (email)"
+  promptVi: "Mở đầu email hỏi khách hàng về spec, viết lại câu sau cho trang trọng."
+  sourceJa: "仕様について聞きたいことがあります。"
+  modelAnswers: ["仕様について確認させていただきたい点がございます。", "仕様についてお伺いしたいことがございます。"]
+  source: ai-draft
+  reviewed: false
+
+- id: x:reg-forgot-to-send
+  kind: register
+  jlptLevel: N3
+  tracks: [brse]
+  register: formal-written
+  title: "Xin lỗi trong email"
+  promptVi: "Viết lại lời xin lỗi sau thành văn email gửi khách hàng."
+  sourceJa: "すみません、資料を送るのを忘れてました。"
+  modelAnswers: ["資料の送付が漏れておりました。大変申し訳ございません。", "資料をお送りするのを失念しておりました。申し訳ございません。"]
+  source: ai-draft
+  reviewed: false

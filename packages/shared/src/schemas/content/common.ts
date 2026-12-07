@@ -25,6 +25,8 @@ export const ruleId = slugId('r');
 export const cultureId = slugId('c');
 export const passageId = slugId('rd');
 export const templateId = slugId('t');
+/** Authored writing exercise (content/exercises); Tatoeba ones are x:tatoeba:<id>, built only. */
+export const exerciseId = slugId('x');
 export const vocabId = z
   .string()
   .regex(/^v:(\d+|x-[a-z0-9-]+)$/, 'vocab ID must be "v:<ent_seq>" or "v:x-<slug>"');

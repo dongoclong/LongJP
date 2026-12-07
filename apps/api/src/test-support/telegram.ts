@@ -6,6 +6,7 @@ import type { Bot } from 'grammy';
 import type { Update } from 'grammy/types';
 import { createBot } from '../bot';
 import type { ServiceContext } from '../context';
+import type { WritingAi } from '../services/writing';
 
 export const LONG_CHAT = 1001;
 export const STRANGER_CHAT = 2002;
@@ -15,7 +16,7 @@ export interface SentCall {
   payload: Record<string, unknown>;
 }
 
-export function fakeBot(ctx: ServiceContext) {
+export function fakeBot(ctx: ServiceContext, ai?: WritingAi) {
   const calls: SentCall[] = [];
   const bot: Bot = createBot(
     ctx,
@@ -34,6 +35,7 @@ export function fakeBot(ctx: ServiceContext) {
         has_topics_enabled: false,
         allows_users_to_create_topics: false,
       } as never,
+      ...(ai && { ai }),
     },
   );
   let messageId = 100;

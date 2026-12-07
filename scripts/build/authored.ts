@@ -6,6 +6,7 @@
 import type {
   CultureContent,
   CurriculumContent,
+  ExerciseContent,
   GrammarContent,
   HanVietOverride,
   KanjiOverride,
@@ -27,6 +28,7 @@ export interface AuthoredContent {
   culture: CultureContent[];
   templates: TemplateContent[];
   passages: PassageContent[];
+  exercises: ExerciseContent[];
   kanjiOverrides: KanjiOverride[];
   vocabOverrides: VocabOverride[];
   hanViet: HanVietOverride[];
@@ -44,6 +46,7 @@ export function loadAuthoredContent(contentDir: string): AuthoredContent {
     culture: [],
     templates: [],
     passages: [],
+    exercises: [],
     kanjiOverrides: [],
     vocabOverrides: [],
     hanViet: [],
@@ -76,6 +79,9 @@ export function loadAuthoredContent(contentDir: string): AuthoredContent {
         break;
       case 'passages':
         out.passages.push(...parsed.data);
+        break;
+      case 'exercises':
+        out.exercises.push(...parsed.data);
         break;
       case 'kanji-overrides':
         out.kanjiOverrides.push(...parsed.data);

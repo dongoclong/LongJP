@@ -10,6 +10,8 @@ export const ROUTES = {
   curriculumLesson: (id: string) => `/curriculum/${encodeURIComponent(id)}`,
   stats: '/stats',
   mining: '/mining',
+  writing: '/writing',
+  meanings: '/meanings',
   streak: '/streak',
   test: (id: number) => `/tests/${id}`,
   settings: '/settings',

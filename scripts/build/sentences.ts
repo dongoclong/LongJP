@@ -194,7 +194,37 @@ export function readTarEntry(tar: Uint8Array, name: string): Uint8Array | null {
 export const TATOEBA_FILES = {
   indices: 'tatoeba/jpn_indices.tar.bz2',
   sentences: 'tatoeba/jpn_sentences.tsv.bz2',
+  vieSentences: 'tatoeba/vie_sentences.tsv.bz2',
+  jpnVieLinks: 'tatoeba/jpn-vie_links.tsv.bz2',
 } as const;
+
+/**
+ * Vietnamese translations of Japanese sentences (jpn-vie links): jpn sentence id → texts, lowest
+ * vie id first. null when the two files are not downloaded.
+ */
+export function loadTatoebaVie(): Map<number, string[]> | null {
+  const sentencesFile = path.join(sourcesDir, TATOEBA_FILES.vieSentences);
+  const linksFile = path.join(sourcesDir, TATOEBA_FILES.jpnVieLinks);
+  if (!existsSync(sentencesFile) || !existsSync(linksFile)) return null;
+  const vie = new Map<number, string>();
+  for (const line of new TextDecoder().decode(decodeBz2(readFileSync(sentencesFile))).split('\n')) {
+    const [id, lang, text] = line.split('\t');
+    if (id && lang === 'vie' && text) vie.set(Number(id), text.trim());
+  }
+  const pairs: [number, number][] = [];
+  for (const line of new TextDecoder().decode(decodeBz2(readFileSync(linksFile))).split('\n')) {
+    const [jpn, vieId] = line.split('\t').map(Number);
+    if (jpn && vieId && vie.has(vieId)) pairs.push([jpn, vieId]);
+  }
+  pairs.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const out = new Map<number, string[]>();
+  for (const [jpn, vieId] of pairs) {
+    const list = out.get(jpn) ?? [];
+    list.push(vie.get(vieId) as string);
+    out.set(jpn, list);
+  }
+  return out;
+}
 
 /** Lines of jpn_indices.csv and the text of every Japanese sentence; null when not downloaded. */
 export function loadTatoeba(): { indexLines: string[]; sentenceText: Map<number, string> } | null {

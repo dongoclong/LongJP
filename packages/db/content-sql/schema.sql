@@ -39,6 +39,24 @@ CREATE TABLE `dict_forms` (
 
 CREATE INDEX `dict_forms_ent` ON `dict_forms` (`ent_seq`);
 
+CREATE TABLE `exercises` (
+	`id` text PRIMARY KEY NOT NULL,
+	`kind` text NOT NULL,
+	`jlpt_level` text,
+	`register` text NOT NULL,
+	`tracks` text NOT NULL,
+	`title` text,
+	`prompt_vi` text NOT NULL,
+	`source_ja` text,
+	`model_answers` text NOT NULL,
+	`data` text,
+	`sort_key` text NOT NULL,
+	`reviewed` integer NOT NULL,
+	`source` text NOT NULL
+);
+
+CREATE INDEX `exercises_kind` ON `exercises` (`kind`,`sort_key`);
+
 CREATE TABLE `grammar` (
 	`item_id` text PRIMARY KEY NOT NULL,
 	`pattern` text NOT NULL,

@@ -1,0 +1,165 @@
+# Viết email theo tình huống (business §9, track brse). Nháp do agent soạn – chờ Long duyệt.
+# `checklist` = ý bắt buộc (AI chấm theo đó); `modelAnswers` = email mẫu để tự chấm khi tắt AI.
+# Tên người/công ty là giả định (田中様, ABC社) – không lấy từ tài liệu thật (S11).
+
+- id: x:mail-postpone-deadline
+  kind: email
+  jlptLevel: N3
+  tracks: [brse]
+  register: formal-written
+  title: "Xin dời hạn giao 2 ngày"
+  promptVi: >
+    Gửi 田中様 (khách hàng): bản release dự kiến thứ Sáu này phải dời sang thứ Ba tuần sau vì
+    kiểm thử phát hiện lỗi ở màn đăng nhập. Xin lỗi và nhờ khách xác nhận lịch mới.
+  checklist:
+    - "Có tiêu đề (件名) nêu rõ việc dời lịch"
+    - "Mở đầu đúng kiểu email công việc (お世話になっております…)"
+    - "Nêu lý do: phát hiện lỗi màn đăng nhập khi kiểm thử"
+    - "Nêu ngày cũ (thứ Sáu) và ngày mới (thứ Ba tuần sau)"
+    - "Xin lỗi và nhờ khách xác nhận"
+  modelAnswers:
+    - |
+      件名：リリース日程変更のお願い
+
+      田中様
+
+      お世話になっております。ABC社の〇〇です。
+      今週金曜日に予定しておりましたリリースについて、テストでログイン画面の不具合が見つかったため、来週火曜日に変更させていただけないでしょうか。
+      ご迷惑をおかけし、大変申し訳ございません。
+      ご確認のほど、よろしくお願いいたします。
+  source: ai-draft
+  reviewed: false
+
+- id: x:mail-bug-fixed
+  kind: email
+  jlptLevel: N3
+  tracks: [brse]
+  register: formal-written
+  title: "Báo đã sửa lỗi, nhờ khách kiểm tra"
+  promptVi: >
+    Báo 田中様 rằng lỗi "không xuất được CSV" đã sửa xong và đã đưa lên môi trường test (検証環境).
+    Nhờ khách kiểm tra giúp.
+  checklist:
+    - "Có tiêu đề"
+    - "Nói rõ lỗi nào đã được sửa"
+    - "Nói đã đưa lên môi trường test"
+    - "Nhờ khách kiểm tra (ご確認いただけますでしょうか…)"
+  modelAnswers:
+    - |
+      件名：CSV出力不具合の修正完了について
+
+      田中様
+
+      お世話になっております。ABC社の〇〇です。
+      ご報告いただいたCSVが出力できない不具合について、修正が完了し、検証環境に反映いたしました。
+      お手数ですが、ご確認いただけますでしょうか。
+      よろしくお願いいたします。
+  source: ai-draft
+  reviewed: false
+
+- id: x:mail-spec-question
+  kind: email
+  jlptLevel: N3
+  tracks: [brse]
+  register: formal-written
+  title: "Hỏi lại điểm chưa rõ trong spec"
+  promptVi: >
+    Hỏi 田中様: trong spec màn tìm kiếm, khi không có kết quả thì hiện thông báo gì? Và kết quả tối
+    đa bao nhiêu dòng mỗi trang? Nhờ trả lời trước thứ Tư để kịp lịch.
+  checklist:
+    - "Có tiêu đề"
+    - "Nói đang hỏi về spec màn tìm kiếm"
+    - "Đủ 2 câu hỏi (thông báo khi không có kết quả; số dòng mỗi trang)"
+    - "Nhờ trả lời trước thứ Tư, nói lý do (kịp lịch)"
+  modelAnswers:
+    - |
+      件名：検索画面の仕様に関するご質問
+
+      田中様
+
+      お世話になっております。ABC社の〇〇です。
+      検索画面の仕様について、2点確認させてください。
+      1. 検索結果が0件の場合、どのようなメッセージを表示すればよろしいでしょうか。
+      2. 1ページあたりの最大表示件数は何件でしょうか。
+      スケジュールの都合上、水曜日までにご回答いただけますと幸いです。
+      よろしくお願いいたします。
+  source: ai-draft
+  reviewed: false
+
+- id: x:mail-sick-leave
+  kind: email
+  jlptLevel: N4
+  tracks: [brse, life]
+  register: business-chat
+  title: "Báo nghỉ ốm (chat với team)"
+  promptVi: >
+    Nhắn cho team trên Slack: hôm nay bạn bị sốt nên xin nghỉ. Việc gấp thì liên lạc qua điện
+    thoại. Họp chiều nay nhờ 佐藤さん thay.
+  checklist:
+    - "Nói nghỉ hôm nay và lý do (sốt)"
+    - "Cách liên lạc khi có việc gấp"
+    - "Nhờ 佐藤さん thay phần họp chiều"
+    - "Xin lỗi vì làm phiền (ご迷惑をおかけします…)"
+  modelAnswers:
+    - |
+      おはようございます。熱があるため、本日はお休みさせていただきます。
+      急ぎの件は電話でご連絡ください。
+      午後の会議は佐藤さんにお願いしています。
+      ご迷惑をおかけしてすみません。
+  source: ai-draft
+  reviewed: false
+
+- id: x:mail-thanks-after-meeting
+  kind: email
+  jlptLevel: N3
+  tracks: [brse]
+  register: formal-written
+  title: "Cảm ơn sau buổi họp, gửi biên bản"
+  promptVi: >
+    Sau buổi họp hôm nay với khách hàng: cảm ơn đã dành thời gian, gửi kèm biên bản họp (議事録),
+    nhờ khách xem và báo nếu có chỗ cần sửa.
+  checklist:
+    - "Có tiêu đề"
+    - "Cảm ơn vì buổi họp hôm nay"
+    - "Nói có gửi kèm biên bản"
+    - "Nhờ khách xem và báo nếu cần sửa"
+  modelAnswers:
+    - |
+      件名：本日の打ち合わせ議事録の送付
+
+      田中様
+
+      お世話になっております。ABC社の〇〇です。
+      本日はお忙しいところ、お時間をいただきありがとうございました。
+      打ち合わせの議事録を添付いたしましたので、ご確認ください。
+      修正点がございましたら、お知らせいただけますと幸いです。
+      引き続きよろしくお願いいたします。
+  source: ai-draft
+  reviewed: false
+
+- id: x:mail-confirm-meeting
+  kind: email
+  jlptLevel: N4
+  tracks: [brse]
+  register: formal-written
+  title: "Xác nhận lịch họp"
+  promptVi: >
+    Xác nhận với 田中様 lịch họp: thứ Năm tuần sau, 14:00–15:00, họp online (Teams). Nói sẽ gửi
+    đường link trước ngày họp.
+  checklist:
+    - "Có tiêu đề"
+    - "Ngày, giờ bắt đầu và kết thúc"
+    - "Hình thức họp (online, Teams)"
+    - "Nói sẽ gửi link trước"
+  modelAnswers:
+    - |
+      件名：打ち合わせ日程のご確認
+
+      田中様
+
+      お世話になっております。ABC社の〇〇です。
+      次回の打ち合わせですが、来週木曜日14時から15時まで、Teamsにて実施させていただきます。
+      会議のURLは前日までにお送りいたします。
+      よろしくお願いいたします。
+  source: ai-draft
+  reviewed: false

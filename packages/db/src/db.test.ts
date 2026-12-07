@@ -23,6 +23,8 @@ describe('user.db migrations', () => {
         'ai_usage',
         'bot_sessions',
         'cards',
+        'exercise_attempts',
+        'exercise_cards',
         'item_progress',
         'mining_entries',
         'notifications',

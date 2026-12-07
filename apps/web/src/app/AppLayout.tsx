@@ -32,6 +32,8 @@ const ICONS: Record<string, ReactNode> = {
   stats: <path d="M5 4v16M5 7.5h10M5 12h14M5 16.5h7" {...stroke} />,
   // a pickaxe-like mark: "đào từ"
   mining: <path d="M5 19 13 11M9 5c4-1 8 1 10 5M13 11l3-3" {...stroke} />,
+  // a pen nib: "Luyện viết"
+  writing: <path d="M5 19l3.5-1 10-10-2.5-2.5-10 10L5 19ZM14 6.5l2.5 2.5" {...stroke} />,
   settings: <path d="M5 7h14M5 12h14M5 17h14" {...stroke} />,
 };
 
@@ -41,6 +43,7 @@ const NAV = [
   // "Học" opens the curriculum (specs.md S17); "Học mới" on Today still takes the head of the queue
   { key: 'lesson', to: ROUTES.curriculum, label: vi.nav.lesson, hotkey: 'g l' },
   { key: 'stats', to: ROUTES.stats, label: vi.nav.stats, hotkey: 'g t' },
+  { key: 'writing', to: ROUTES.writing, label: vi.nav.writing, hotkey: 'g w' },
   { key: 'mining', to: ROUTES.mining, label: vi.nav.mining, hotkey: 'g m' },
   { key: 'settings', to: ROUTES.settings, label: vi.nav.settings, hotkey: 'g s' },
 ] as const;
@@ -63,7 +66,7 @@ export function AppLayout() {
             title={`${n.label} (${n.hotkey})`}
             className={({ isActive }) =>
               cn(
-                'flex min-h-11 flex-1 flex-col items-center justify-center gap-0.5 text-xs transition-colors duration-[var(--dur-fast)] lg:h-12 lg:flex-none',
+                'flex min-h-11 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] whitespace-nowrap sm:text-xs transition-colors duration-[var(--dur-fast)] lg:h-12 lg:flex-none',
                 isActive ? 'text-primary' : 'text-muted-foreground hover:text-foreground',
               )
             }

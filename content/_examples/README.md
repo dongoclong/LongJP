@@ -14,6 +14,7 @@ Khi viết zod schema ở `packages/shared/schemas/content`, mọi file ở đâ
 | `culture.yaml` | câu chuyện văn hóa công sở | `content/culture/*.yaml` |
 | `templates.yaml` | mẫu tài liệu BrSE | `content/templates/*.yaml` |
 | `passages.yaml` | đọc hiểu / hội thoại nghe | `content/passages/*.yaml` |
+| `exercises.yaml` | đề luyện viết: chuyển văn phong, email, nhập vai | `content/exercises/*.yaml` |
 | `syllabus-n5.yaml` | checklist giáo trình một cấp | `content/syllabus/n5.yaml` |
 | `migration.yaml` | đổi ID có lịch sử ôn | `content/migrations/YYYYMMDD-<tên>.yaml` |
 

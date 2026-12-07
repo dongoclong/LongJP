@@ -9,6 +9,8 @@ export const T = {
     '/today – hôm nay cần làm gì',
     '/tip – mẹo hôm nay',
     '/streak – chuỗi ngày học, vé, cấp bậc',
+    '/ask <câu hỏi> – hỏi AI về tiếng Nhật',
+    '/roleplay – nhập vai bằng tin nhắn (/end để kết thúc)',
     '/stop – dừng phiên đang làm',
   ].join('\n'),
   start: 'Chào Long! Ryū-chan đây. Gõ /review để ôn, /help để xem lệnh.',
@@ -150,6 +152,41 @@ export const T = {
     testResult: (kind: string, correct: number, total: number, due: number) =>
       `${kind === 'kanji' ? 'Test kanji' : 'Quiz cuối buổi'}: ${correct}/${total} câu đúng.${due > 0 ? ` ${due} thẻ vào hàng ôn – /review` : ''}`,
     tip: (title: string, text: string) => `Mẹo hôm nay: ${title}\n${text}`,
+  },
+  chat: {
+    aiOff: 'AI đang tắt (AI_ENABLED=false) – /ask cần AI.',
+    limit: 'Hết lượt AI hôm nay – mở lại lúc 04:00.',
+    failed: 'AI không trả lời – thử lại sau.',
+    askUsage: 'Gõ câu hỏi ngay sau lệnh, ví dụ: /ask giải thích ～ている và ～てある',
+    hidden: (n: number) => `(Đã che ${n} chỗ có thể là thông tin riêng trước khi gửi.)`,
+    aiNote: 'AI trả lời – có thể sai, đối chiếu khi cần.',
+    noRoleplay: {
+      'new-limit': 'Hết bài nhập vai mới hôm nay và chưa có bài đến hạn.',
+      done: 'Đã làm hết bài nhập vai – bài sẽ quay lại khi đến hạn ôn.',
+      empty: 'Chưa có kịch bản nhập vai nào đã duyệt.',
+    } as Record<string, string>,
+    start: (title: string, you: string, partner: string, goal: string) =>
+      [`Nhập vai: ${title}`, `Bạn: ${you}`, `Đối phương: ${partner}`, `Mục tiêu: ${goal}`].join(
+        '\n',
+      ),
+    selfMode: 'AI không dùng được – sau mỗi câu bot gửi câu mẫu để bạn tự so.',
+    howTo: 'Gõ câu trả lời bằng tiếng Nhật. /end để kết thúc, /stop để bỏ.',
+    hint: (h: string) => `Gợi ý: ${h}`,
+    model: (m: string) => `Câu mẫu: ${m}`,
+    turnsLeft: (n: number) => `Còn ${n} lượt.`,
+    finished: 'Hội thoại kết thúc.',
+    selfGrade: 'So với câu mẫu, bạn tự chấm:',
+    self: { good: 'Tốt', ok: 'Tạm', 'not-yet': 'Chưa' } as Record<string, string>,
+    review: 'Nhận xét của AI',
+    better: 'Câu tự nhiên hơn:',
+    verdict: { correct: '○ Tốt', near: '△ Tạm', wrong: '× Chưa đạt' } as Record<string, string>,
+    rating: { Again: 'Sẽ hỏi lại sớm', Hard: 'Tạm', Good: 'Tốt', Easy: 'Dễ' } as Record<
+      string,
+      string
+    >,
+    nextDue: (day: string) => `Lần tới: ${day}`,
+    noTurn: 'Chưa nói câu nào – gõ một câu trước khi /end.',
+    nothing: 'Không có hội thoại nào đang chạy. /roleplay để bắt đầu.',
   },
   stages: {
     egg: 'Trứng',

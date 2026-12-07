@@ -29,6 +29,7 @@ export interface ContentFixture {
   kanjiRef?: Row[];
   lessons?: Row[];
   lessonItems?: Row[];
+  exercises?: Row[];
 }
 
 const TABLES: Record<keyof ContentFixture, string> = {
@@ -49,6 +50,7 @@ const TABLES: Record<keyof ContentFixture, string> = {
   kanjiRef: 'kanji_ref',
   lessons: 'lessons',
   lessonItems: 'lesson_items',
+  exercises: 'exercises',
 };
 
 const snake = (s: string) => s.replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`);
@@ -288,5 +290,71 @@ export const MINING_DICT: ContentFixture = {
     { entSeq: 9000003, text: '会議', kind: 'kanji', common: true },
     { entSeq: 9000003, text: 'かいぎ', kind: 'kana', common: true },
     { entSeq: 9100001, text: 'テストゴ', kind: 'kana', common: true },
+  ],
+};
+
+const exercise = (extra: Record<string, unknown>) => ({
+  jlptLevel: 'N4',
+  tracks: ['brse'],
+  register: 'formal-written',
+  title: null,
+  sourceJa: null,
+  modelAnswers: [],
+  data: null,
+  reviewed: true,
+  source: 'ai-draft',
+  ...extra,
+});
+
+/**
+ * Writing exercises of content/_examples/exercises.yaml, marked reviewed so the API serves them;
+ * one copy stays unreviewed to prove drafts are never served.
+ */
+export const WRITING_CONTENT: ContentFixture = {
+  exercises: [
+    exercise({
+      id: 'x:example-register',
+      kind: 'register',
+      title: '～じゃない → ～ではありません',
+      promptVi: 'Viết lại theo văn viết trang trọng.',
+      sourceJa: 'それは仕様じゃない。',
+      modelAnswers: ['それは仕様ではありません。'],
+      sortKey: '2-a-000001',
+    }),
+    exercise({
+      id: 'x:example-email',
+      kind: 'email',
+      jlptLevel: 'N3',
+      title: 'Xác nhận lịch họp',
+      promptVi: 'Xác nhận lịch họp thứ Năm 14:00 với khách hàng.',
+      data: { checklist: ['Có tiêu đề', 'Ngày giờ họp'] },
+      sortKey: '3-a-000002',
+    }),
+    exercise({
+      id: 'x:example-roleplay',
+      kind: 'roleplay',
+      jlptLevel: 'N5',
+      tracks: ['life'],
+      register: 'neutral',
+      title: 'Gọi món',
+      promptVi: 'Gọi một cà phê ở quán.',
+      data: {
+        aiRole: '店員',
+        userRole: '客',
+        goalVi: 'Gọi món, hỏi giá',
+        opening: 'いらっしゃいませ。ご注文は？',
+        turns: [{ modelJa: 'コーヒーを一つください。', hintVi: 'gọi món' }],
+      },
+      sortKey: '1-a-000003',
+    }),
+    exercise({
+      id: 'x:example-register-draft',
+      kind: 'register',
+      promptVi: 'Viết lại theo văn viết trang trọng.',
+      sourceJa: 'それは仕様じゃない。',
+      modelAnswers: ['それは仕様ではありません。'],
+      sortKey: '2-a-000004',
+      reviewed: false,
+    }),
   ],
 };

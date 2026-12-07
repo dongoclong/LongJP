@@ -16,8 +16,8 @@
 | M5 – Nghe, thống kê, kiểm tra định kỳ (quiz + test kanji) | ✅ Merge (PR #6, 2026-12-05) | M4 | Câu ví dụ Tatoeba, test kanji theo specs S10.2 |
 | M5b – Streak dễ thương | ✅ Merge (PR #7, 2026-12-05) | M4 | Mặc định ở specs S3.7 |
 | M5c – Telegram bot cấp 1–2 | ✅ Merge (PR #8, 2026-12-05) | M5, M5b | Mặc định ở specs S15.1; chưa thử với bot thật |
-| M6 – Mining + AI (+ bot cấp 3) | 🔨 Phần 1 merge (PR #9, 2026-12-05); phần 2 chưa làm | M5 | 2 PR – specs S16 |
-| M6.5 – Giáo trình theo bài + dữ liệu N5–N3 | 🔨 Đang làm (`m65-curriculum`) | M6 phần 1 | specs S17 – Long ưu tiên trước M6 phần 2 |
+| M6 – Mining + AI (+ bot cấp 3) | 🔨 Phần 1 merge (PR #9, 2026-12-05); phần 2 code xong (`m6-2-writing-ai`, 2026-12-07) – chờ PR | M5 | 2 PR – specs S16 |
+| M6.5 – Giáo trình theo bài + dữ liệu N5–N3 | ✅ Merge (PR #10, 2026-12-07) | M6 phần 1 | specs S17 – Long ưu tiên trước M6 phần 2 |
 | M6b – Lấp khoảng trống BrSE | ⬜ | M6 | G1–G3 ưu tiên cao |
 | M7 – Nội dung N4, N3, BrSE + thi thử | ⬜ | M5, M6 | |
 
@@ -138,14 +138,15 @@ Long chốt 2026-12-05: làm thành **2 PR**. **Phần 1:** Mining (tokenizer, `
 
 - [x] Tokenizer kuromoji, `/api/mining/*`, màn Mining (tách từ hoàn toàn trên máy); bảng `user_items`, thêm từ theo specs.md S8.3 *(phần 1)*
 - [x] `AiProvider` + `SafeText` + `redact()` + xem trước khi gửi (specs.md S11); test kiểm tra `providers/ai` không import `mining` *(phần 1)*
-- [ ] Giới hạn lượt/ngày, timeout, fallback tự chấm (specs.md S7.1) *(phần 1: giới hạn + timeout + thử lại 1 lần + JSON kiểm bằng zod; tự chấm khi tắt AI làm cùng bài luyện ở phần 2)*
-- [ ] Dịch Việt → Nhật, chuyển văn phong, viết email, nhập vai bằng gõ
-- [ ] `scripts/draft-vi-meanings.ts` (AI dịch nháp, `reviewed: false`) + màn/luồng duyệt
-- [ ] Telegram bot cấp 3: hỏi đáp tự do, nhập vai bằng chữ
+- [x] Giới hạn lượt/ngày, timeout, fallback tự chấm (specs.md S7.1) *(phần 1: giới hạn + timeout + thử lại 1 lần + JSON kiểm bằng zod; phần 2: AI tắt / hết lượt / lỗi → đáp án mẫu + Tốt/Tạm/Chưa)*
+- [x] Dịch Việt → Nhật, chuyển văn phong, viết email, nhập vai bằng gõ – màn **Luyện viết** (`g w`), lịch FSRS riêng `exercise_cards` *(phần 2)*
+- [x] `scripts/draft-vi-meanings.ts` (AI dịch nháp, `reviewed: false`) + màn/luồng duyệt – `pnpm content:draft-vi`, màn **Duyệt nghĩa** *(phần 2)*
+- [x] Telegram bot cấp 3: hỏi đáp tự do, nhập vai bằng chữ – `/ask`, `/roleplay`, `/end` *(phần 2)*
 
 **Xong khi:** với `AI_ENABLED=false` mọi bài vẫn làm được ở chế độ tự chấm; với AI bật, prompt log chứng minh không có nội dung Mining nào bị gửi đi.
 
 Ghi chú 2026-12-05 (phần 1): từ Mining thành item cá nhân (`user_items` + dữ liệu `dict_entries`), học/ôn như từ thường, giữ qua khởi động lại; từ đã có trong content.db chỉ lên đầu hàng đợi (mở thủ công nếu còn khóa). Thử với email mẫu `content/_examples/passages.yaml` trên content.db N5 thật: 27 từ, thêm 13 từ cá nhân, đứng đầu Lesson. "Không có nội dung Mining nào bị gửi đi" kiểm bằng `apps/api/src/ai.test.ts`: provider giả chỉ nhận đúng bản xem trước đã che (không còn email/URL/điện thoại/số/từ trong danh sách che), bản xem trước dùng 1 lần, `providers/ai` không import `mining`. Chưa thử với API Claude thật (cần key của Long). Phụ thuộc mới: `kuromoji`, `@anthropic-ai/sdk` (`@opentelemetry/api` đặt ở root để pnpm không tạo 2 bản drizzle/vitest).
+Ghi chú 2026-12-07 (phần 2): **Luyện viết** – 978 đề dịch Việt → Nhật từ cặp Tatoeba jpn–vie (`x:tatoeba:<id>`, đã duyệt vì là dữ liệu import) + 23 đề agent soạn nháp (`content/exercises/`: 12 đổi văn phong, 6 email, 5 nhập vai – chờ Long duyệt, chưa hiện). Mỗi đề một thẻ FSRS trong `exercise_cards`, 5 đề mới/ngày, không vào phiên Review/quota Lesson; câu trả lời lưu trước khi gọi AI; AI `near` → nhập lại 1 lần (đúng → Hard). Nhập vai nhiều lượt (≤ 8), AI nhận xét cuối buổi; AI tắt → câu mẫu từng lượt + tự chấm. **Nghĩa tiếng Việt** – `pnpm content:draft-vi -- --level N5 --limit 100` (in ước tính, `--yes` mới gửi; N5 còn 662 từ chưa có nghĩa), màn Duyệt nghĩa ghi `reviewed: true` thẳng vào `content/overrides/meanings-vi/*.yaml` (giữ comment, không sửa mục đã duyệt). **Bot cấp 3** – `/ask` (tự che thông tin riêng trước khi gửi), `/roleplay` dùng chung service + thẻ với web. "Xong khi": AI tắt → mọi bài làm được (đề email chưa có đáp án mẫu ẩn và báo "cần AI", đúng S7.1) – e2e `apps/web/e2e/writing.spec.ts`; AI bật → provider giả ghi lại mọi thứ gửi đi: chỉ nội dung `content/` + câu Long gõ (`writing.test.ts`, `bot-chat.test.ts`), `services/writing.ts`, `bot/` không import `mining`. **Chưa thử với API Claude thật** (cần key). Mặc định agent chọn: specs S16 phần 2.
 **Không làm:** Speaking giọng nói, Read-aloud (M6b).
 
 ## M6.5 – Giáo trình theo bài + dữ liệu N5–N3 (specs.md S17)
@@ -221,6 +222,7 @@ Long yêu cầu 2026-12-05 sau khi xem UI: nội dung mỗi cấp tách thành b
 ---
 
 ## Nhật ký thay đổi lớn
+- 2026-12-07: M6.5 merge (PR #10). Bắt đầu M6 phần 2 trên `m6-2-writing-ai`; Long chốt màn Luyện viết + FSRS, nhập vai nhiều lượt, màn Duyệt nghĩa, dịch nghĩa theo đợt (specs S16).
 - 2026-12-07: M6.5 code xong trên `m65-curriculum` (kanji/từ N4–N3, giáo trình 80 bài, ngữ pháp N5 nháp, 18 mẹo N5 nháp với thành viên lọc từ dữ liệu, màn Giáo trình + Học bài này + Học vượt, e2e). Chờ Long duyệt nội dung nháp + `--accept-ids`.
 - 2026-12-05: M6 phần 1 merge (PR #9). Long xem UI, yêu cầu giáo trình theo bài + dữ liệu N5–N3 → milestone M6.5 (specs S17), làm trước M6 phần 2.
 - 2026-12-05: M6 phần 1 code xong trên `m6-1-mining-ai-core` (kuromoji, Mining → item cá nhân, AI tuỳ chọn với che dữ liệu + xem trước + giới hạn).

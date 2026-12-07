@@ -3,7 +3,14 @@
  * Change this file → `pnpm db:generate` → review the SQL → commit → `pnpm db:migrate`.
  * Times are ISO 8601 UTC strings; `study_day` columns are getStudyDay() strings (YYYY-MM-DD).
  */
-import type { CardType, ErrorType, ItemStatus, JlptLevel } from '@nihongo/shared';
+import type {
+  CardType,
+  ErrorType,
+  ExerciseKind,
+  ItemStatus,
+  JlptLevel,
+  RatingName,
+} from '@nihongo/shared';
 import { sql } from 'drizzle-orm';
 import { index, integer, primaryKey, real, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 
@@ -56,6 +63,58 @@ export const cards = sqliteTable(
     createdAt: createdAt(),
   },
   (t) => [index('cards_due').on(t.suspended, t.due), index('cards_item').on(t.itemId)],
+);
+
+/**
+ * FSRS schedule of a writing exercise (specs.md S16 phần 2) – one row per exercise Long started.
+ * Separate from `cards`: never in the Review session, not counted in the daily new-card quota.
+ */
+export const exerciseCards = sqliteTable(
+  'exercise_cards',
+  {
+    exerciseId: text('exercise_id').primaryKey(),
+    due: text('due').notNull(),
+    stability: real('stability').notNull(),
+    difficulty: real('difficulty').notNull(),
+    elapsedDays: integer('elapsed_days').notNull(),
+    scheduledDays: integer('scheduled_days').notNull(),
+    learningSteps: integer('learning_steps').notNull(),
+    reps: integer('reps').notNull(),
+    lapses: integer('lapses').notNull(),
+    state: integer('state').notNull(),
+    lastReview: text('last_review'),
+    createdAt: createdAt(),
+  },
+  (t) => [index('exercise_cards_due').on(t.due)],
+);
+
+/**
+ * Every try at a writing exercise. Long's answer is saved before any AI call (S7.1) and never
+ * lost. Role-play keeps the whole conversation in `turns`. Answers are Long's own text (S11).
+ */
+export const exerciseAttempts = sqliteTable(
+  'exercise_attempts',
+  {
+    id: integer('id').primaryKey({ autoIncrement: true }),
+    exerciseId: text('exercise_id').notNull(),
+    kind: text('kind').$type<ExerciseKind>().notNull(),
+    /** ai = graded/played by the AI; self = model answer shown, Long grades himself (S7.1). */
+    mode: text('mode').$type<'ai' | 'self'>().notNull(),
+    /** open: waiting for a grade (or a retry after `near`, or a role-play in progress). */
+    status: text('status').$type<'open' | 'retry' | 'done'>().notNull(),
+    answer: text('answer'),
+    /** Second try after an AI `near` (S4.2: correct → Hard, wrong → Again). */
+    retryAnswer: text('retry_answer'),
+    /** `end` marks the turn the conversation closed on (AI: goal reached; Long: finished early). */
+    turns: json<{ role: 'ai' | 'user'; text: string; end?: boolean }[]>('turns'),
+    verdict: text('verdict').$type<'correct' | 'near' | 'wrong'>(),
+    aiResult: json<Record<string, unknown>>('ai_result'),
+    selfRating: text('self_rating').$type<'good' | 'ok' | 'not-yet'>(),
+    rating: text('rating').$type<RatingName>(),
+    createdAt: createdAt(),
+    gradedAt: text('graded_at'),
+  },
+  (t) => [index('exercise_attempts_exercise').on(t.exerciseId, t.createdAt)],
 );
 
 /** Append-only answer history – source of every statistic; never updated or deleted. */

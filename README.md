@@ -94,12 +94,16 @@ Dữ liệu bài: `content/curriculum/<cấp>.yaml` (tên bài, ngữ pháp, m�
 **Mining + AI (từ M6 phần 1):** mục **Đào từ** (`g m`): dán email/ticket/spec tiếng Nhật → tách từ ngay trên máy (kuromoji, lần đầu mất vài giây để nạp từ điển) → tích từ chưa biết → **Thêm vào hàng học** (lên đầu hàng đợi Học mới). Văn bản chỉ nằm trong `data/user.db`, không gửi đi đâu.
 AI là tuỳ chọn: đặt `AI_ENABLED=true`, `ANTHROPIC_API_KEY=…` trong `.env` (model mặc định `claude-haiku-5-5`, giới hạn `AI_DAILY_LIMIT` lượt/ngày). Khi bật, mỗi từ trong Mining có nút **Giải thích câu (AI)**: app che email/số điện thoại/URL/dãy số/từ trong danh sách che (Cài đặt → AI) → hiện đúng nội dung sẽ gửi → bạn bấm **Gửi** mới gửi.
 
+**Luyện viết + nhập vai (từ M6 phần 2):** mục **Viết** (`g w`): dịch Việt → Nhật (978 câu Tatoeba), đổi văn phong, viết email, nhập vai bằng gõ. Gõ bằng IME, `Enter` nộp (email: `Ctrl+Enter`). Bật AI → AI chấm (gần đúng thì sửa và nộp lại 1 lần); tắt AI → xem đáp án mẫu rồi tự chấm `1` Tốt / `2` Tạm / `3` Chưa. Mỗi đề có lịch ôn riêng, tối đa 5 đề mới/ngày. Đề do agent soạn (`content/exercises/*.yaml`) chỉ hiện khi đã `reviewed: true`.
+
+**Nghĩa tiếng Việt do AI dịch nháp (từ M6 phần 2):** `pnpm content:draft-vi -- --level N5 --limit 100` in số từ + ước tính token (không gửi gì); thêm `--yes` để gửi (cần `ANTHROPIC_API_KEY`). Nháp ghi vào `content/overrides/meanings-vi/n5.yaml` (`reviewed: false`, bỏ qua từ đã có). Duyệt ở **Cài đặt → Duyệt nghĩa tiếng Việt**: sửa nếu cần, `Enter` chấp nhận (ghi `reviewed: true` vào file), **Xoá nháp** nếu sai. Xong thì commit file và chạy `pnpm content:build`.
+
 **Telegram bot (từ M5c):** ôn và nhận nhắc qua Telegram khi máy tính ở nhà đang bật (bot chạy cùng server, không cần mở port).
 
 1. Trong Telegram, nhắn `@BotFather` → `/newbot` → đặt tên → nhận **token** dạng `123456:ABC…`.
 2. Lấy **chat id** của bạn: khi server **chưa** chạy bot, nhắn cho bot mới một câu bất kỳ, rồi mở `https://api.telegram.org/bot<TOKEN>/getUpdates` trên trình duyệt – số trong `"chat":{"id":…}` là chat id.
 3. Trong `.env`: `TELEGRAM_ENABLED=true`, `TELEGRAM_BOT_TOKEN=<token>`, `TELEGRAM_ALLOWED_CHAT_ID=<chat id>` → khởi động lại (`./dev.sh start` hoặc `pnpm start`). Log hiện `Telegram bot @… polling`.
-4. Lệnh: `/review` (gõ câu trả lời; `/z` = "Tôi đúng"), `/quiz`, `/today`, `/tip`, `/streak`, `/stop`. Giờ tin sáng, loại tin, số thẻ mỗi phiên: Cài đặt → Telegram.
+4. Lệnh: `/review` (gõ câu trả lời; `/z` = "Tôi đúng"), `/quiz`, `/today`, `/tip`, `/streak`, `/stop`; từ M6 phần 2: `/ask <câu hỏi>` (cần AI), `/roleplay` nhập vai bằng tin nhắn (`/end` kết thúc; AI tắt thì tự chấm theo câu mẫu). Giờ tin sáng, loại tin, số thẻ mỗi phiên: Cài đặt → Telegram.
 
 Bot chỉ trả lời đúng chat id trên (người khác nhắn không nhận được gì). Không bao giờ gửi nội dung Mining/real-talk. Máy tắt thì bot tắt (R15) – không gửi bù tin đã lỡ.
 

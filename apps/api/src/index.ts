@@ -27,6 +27,14 @@ try {
   throw err;
 }
 
+// optional AI (specs.md S7): off unless AI_ENABLED=true
+const ai = config.AI_ENABLED
+  ? createAnthropicProvider({
+      apiKey: config.ANTHROPIC_API_KEY,
+      model: config.AI_MODEL,
+      timeoutMs: config.AI_TIMEOUT_MS,
+    })
+  : null;
 // Learning API needs data/content.db (pnpm content:build); without it only health/auth work.
 let services: ServiceContext | undefined;
 if (existsSync(contentDbPath({ DATA_DIR: config.DATA_DIR }))) {
@@ -39,22 +47,15 @@ if (existsSync(contentDbPath({ DATA_DIR: config.DATA_DIR }))) {
   // settle the streak now and whenever a new study day starts (specs.md S3.4)
   startStreakTimer(services);
   // Telegram bot (business.md §8.1c): same process, long polling, only when enabled
-  if (config.TELEGRAM_ENABLED) startBot(services, config);
+  if (config.TELEGRAM_ENABLED) startBot(services, config, ai);
 } else {
   console.warn(
     'data/content.db not found – run "pnpm content:build" to enable lessons and reviews.',
   );
 }
 
-// optional AI (specs.md S7): off unless AI_ENABLED=true
-const ai = config.AI_ENABLED
-  ? createAnthropicProvider({
-      apiKey: config.ANTHROPIC_API_KEY,
-      model: config.AI_MODEL,
-      timeoutMs: config.AI_TIMEOUT_MS,
-    })
-  : null;
-const app = createApp(config, { services, ai });
+const meaningsDir = path.join(repoRoot, 'content', 'overrides', 'meanings-vi');
+const app = createApp(config, { services, ai, meaningsDir });
 
 // `pnpm start` (production): the API also serves the built web app on the same port.
 if (process.argv.includes('--serve-web')) {

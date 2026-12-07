@@ -5,7 +5,16 @@ import { lockFile } from './paths';
 export const JLPT_LEVEL_NUMBERS = [1, 2, 3, 4, 5] as const;
 
 const sourceSchema = z.object({
-  id: z.enum(['jmdict', 'kanjidic2', 'kradfile', 'unihan', 'tatoeba-indices', 'tatoeba-sentences']),
+  id: z.enum([
+    'jmdict',
+    'kanjidic2',
+    'kradfile',
+    'unihan',
+    'tatoeba-indices',
+    'tatoeba-sentences',
+    'tatoeba-vie-sentences',
+    'tatoeba-jpn-vie-links',
+  ]),
   license: z.string(),
   url: z.url(),
   file: z.string(),
