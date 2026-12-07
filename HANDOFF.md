@@ -8,8 +8,8 @@
 
 - **Milestone:** **M6.5 – Giáo trình theo bài + dữ liệu N5–N3** (Long yêu cầu 2026-12-05 sau khi xem UI; làm trước M6 phần 2)
 - **Branch:** `m65-curriculum`
-- **Bước đang làm:** không có (K6 xong 2026-12-07 trên máy Windows).
-- **Bước tiếp theo:** K4 – nội dung ngữ pháp N5 (nháp, `ai-draft`), rồi K5 – mẹo N5.
+- **Bước đang làm:** K4 – ngữ pháp N5 nháp trong `content/grammar/n5.yaml`, theo đợt 5 bài. Xong: Bài 1–5 (28 điểm). Tiếp: Bài 6–10, 11–15, 16–20, 21–25.
+- **Bước tiếp theo:** hết K4 → K5 – mẹo N5.
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -43,6 +43,8 @@ Long chốt 2026-12-05 (specs S17): business không đổi; mỗi cấp tách th
 - Mục "Đề xuất" trong `docs/roadmap.md` (quota 30 vs lô 20 thẻ, Hán Việt Nôm 年/二, các mục M2/M4). Không chặn.
 
 ## Ghi chú bàn giao (chưa có trong docs)
+
+- K4: mỗi điểm ngữ pháp = giải thích + 1–2 ví dụ (có văn phong) + 1–2 câu điền chỗ trống (`accepted`, `nearMiss`, `contrastWith` cho cặp dễ nhầm); tất cả `ai-draft`, `reviewed: false`. Build vẫn đưa ngữ pháp chưa duyệt vào content.db (bị chặn khỏi Lesson theo S8.2) → báo "N new ID(s) since the snapshot" – **chưa** `--accept-ids` (cần Long đồng ý, làm khi duyệt).
 
 - K6 (web): `features/curriculum/` – `/curriculum?level=` (danh sách bài, phím 1–3 đổi cấp, ↑↓ chọn, Enter mở / bài đang dở) và `/curriculum/:id` (mục theo nhóm, "Học bài này" = `/lesson?lesson=<id>`, "Học vượt" trên mục 🔒, ← → bài trước/sau, Esc về danh sách). Nav "Học" (`g l`) giờ mở Giáo trình; Dashboard vẫn "Học mới" theo hàng đợi. `keyboard.ts`: `pressFocused` – Enter là phím tắt trang nhưng trên link/nút đang focus vẫn bấm đúng link/nút đó (vì `useHotkeys` chặn default). API mới `POST /api/items/:id/unlock`.
 

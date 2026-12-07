@@ -1,0 +1,678 @@
+# Ngữ pháp N5 (specs.md S17, roadmap M6.5 K4). Thứ tự = content/syllabus/n5.yaml (khung Minna I, bài 1–25).
+# Toàn bộ là NHÁP do agent soạn (source: ai-draft, reviewed: false): giải thích, câu ví dụ và câu hỏi đều tự soạn,
+# không chép sách. Long đối chiếu rồi sửa và đổi reviewed: true từng điểm (cả từng câu hỏi) – chưa duyệt thì
+# app hiện "chờ nội dung" và không đưa vào Lesson (S8.2).
+
+# --- Bài 1 – Tự giới thiệu ở công ty -------------------------------------------------------------
+
+- id: g:n-wa-n-desu
+  jlptLevel: N5
+  syllabusOrder: 1
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "N1 は N2 です"
+  structure: "N1 は N2 です"
+  explanationVi: >
+    "N1 là N2". は là trợ từ chủ đề, viết は nhưng đọc "wa". です làm câu lịch sự (thể ます/です),
+    dùng được với người mới gặp, cấp trên, khách hàng.
+  examples:
+    - { ja: "わたしは ロンです。", vi: "Tôi là Long.", register: neutral }
+    - { ja: "わたしは エンジニアです。", vi: "Tôi là kỹ sư.", register: neutral }
+  questions:
+    - id: g:n-wa-n-desu#q1
+      sentence: "わたし＿＿ ロンです。"
+      vi: "Tôi là Long."
+      accepted: ["は"]
+      nearMiss:
+        - { answer: "わ", hint: "Trợ từ chủ đề viết là は (đọc wa), không viết わ" }
+      source: ai-draft
+      reviewed: false
+    - id: g:n-wa-n-desu#q2
+      sentence: "田中さんは エンジニア＿＿＿。"
+      vi: "Anh Tanaka là kỹ sư."
+      accepted: ["です"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:ja-arimasen
+  jlptLevel: N5
+  syllabusOrder: 2
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "N1 は N2 じゃ（では）ありません"
+  structure: "N1 は N2 じゃありません／ではありません"
+  explanationVi: >
+    Phủ định của です: "N1 không phải là N2". じゃありません hay dùng khi nói; ではありません cứng hơn,
+    hợp văn viết và lúc trang trọng.
+  confusableWith: ["g:n-wa-n-desu"]
+  examples:
+    - { ja: "わたしは 学生じゃありません。", vi: "Tôi không phải là sinh viên.", register: neutral }
+    - { ja: "この 件は 不具合ではありません。", vi: "Việc này không phải là lỗi.", register: formal-written }
+  questions:
+    - id: g:ja-arimasen#q1
+      sentence: "わたしは 学生＿＿＿＿＿。（phủ định）"
+      vi: "Tôi không phải là sinh viên."
+      accepted: ["じゃありません", "ではありません", "じゃないです", "ではないです"]
+      nearMiss:
+        - { answer: "じゃありませんでした", hint: "Đây là phủ định quá khứ; câu này hỏi hiện tại" }
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:ka-question
+  jlptLevel: N5
+  syllabusOrder: 3
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "S か（câu hỏi）"
+  structure: "S（です／ます）か"
+  explanationVi: >
+    Thêm か vào cuối câu để thành câu hỏi, không đổi trật tự từ. Câu hỏi có/không trả lời bằng
+    はい／いいえ; câu có từ để hỏi (だれ, 何…) thì trả lời thẳng vào thông tin.
+  examples:
+    - { ja: "ミラーさんは アメリカ人ですか。…はい、アメリカ人です。", vi: "Anh Miller là người Mỹ à? …Vâng, là người Mỹ.", register: neutral }
+    - { ja: "あの 方は だれですか。…田中さんです。", vi: "Vị kia là ai vậy? …Là anh Tanaka.", register: neutral }
+  questions:
+    - id: g:ka-question#q1
+      sentence: "ミラーさんは アメリカ人です＿＿。"
+      vi: "Anh Miller là người Mỹ à?"
+      accepted: ["か"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:mo-also
+  jlptLevel: N5
+  syllabusOrder: 4
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "N も"
+  structure: "N も ～"
+  explanationVi: >
+    "N cũng…". も thay chỗ của は (hoặc が, を) khi thông tin giống với điều vừa nói.
+  confusableWith: ["g:n-wa-n-desu"]
+  examples:
+    - { ja: "田中さんは エンジニアです。わたしも エンジニアです。", vi: "Anh Tanaka là kỹ sư. Tôi cũng là kỹ sư.", register: neutral }
+  questions:
+    - id: g:mo-also#q1
+      sentence: "田中さんは エンジニアです。わたし＿＿ エンジニアです。"
+      vi: "Anh Tanaka là kỹ sư. Tôi cũng là kỹ sư."
+      accepted: ["も"]
+      nearMiss:
+        - { answer: "は", hint: "Muốn nói \"cũng\" thì dùng も thay cho は" }
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:no-belonging
+  jlptLevel: N5
+  syllabusOrder: 5
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "N1 の N2（thuộc về）"
+  structure: "N1 の N2"
+  explanationVi: >
+    N1 bổ nghĩa cho N2: N2 thuộc về N1 (của ai, của tổ chức nào). Thứ tự ngược với tiếng Việt:
+    会社の 人 = người của công ty.
+  examples:
+    - { ja: "わたしは ABC会社の 社員です。", vi: "Tôi là nhân viên của công ty ABC.", register: neutral }
+    - { ja: "これは わたしの パソコンです。", vi: "Đây là máy tính của tôi.", register: neutral }
+  questions:
+    - id: g:no-belonging#q1
+      sentence: "わたしは ABC会社＿＿ 社員です。"
+      vi: "Tôi là nhân viên của công ty ABC."
+      accepted: ["の"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:san-suffix
+  jlptLevel: N5
+  syllabusOrder: 6
+  tracks: [jlpt, brse, life]
+  register: neutral
+  pattern: "～さん"
+  structure: "tên người + さん"
+  explanationVi: >
+    Thêm sau tên người khác để tỏ lịch sự (anh/chị/ông/bà). Không dùng cho chính mình. Khi nói với
+    khách hàng về người trong công ty mình thì bỏ さん (ウチ・ソト – business mục 7.1).
+  examples:
+    - { ja: "田中さんは 課長です。", vi: "Anh Tanaka là trưởng nhóm.", register: neutral }
+    - { ja: "田中は ただいま 席を 外して おります。", vi: "(Nói với khách) Tanaka hiện không có ở chỗ ngồi.", register: business-spoken }
+  questions:
+    - id: g:san-suffix#q1
+      sentence: "こちらは 山田＿＿＿です。"
+      vi: "Đây là anh Yamada."
+      accepted: ["さん"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+# --- Bài 2 – Đồ vật trên bàn làm việc ------------------------------------------------------------
+
+- id: g:kore-sore-are
+  jlptLevel: N5
+  syllabusOrder: 7
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "これ／それ／あれ"
+  structure: "これ／それ／あれ は N です"
+  explanationVi: >
+    Đại từ chỉ vật, đứng một mình như danh từ. これ: gần người nói; それ: gần người nghe;
+    あれ: xa cả hai người.
+  confusableWith: ["g:kono-sono-ano"]
+  examples:
+    - { ja: "これは わたしの パソコンです。", vi: "Đây là máy tính của tôi.", register: neutral }
+    - { ja: "それは 何ですか。", vi: "Cái đó (chỗ bạn) là gì vậy?", register: neutral }
+  questions:
+    - id: g:kore-sore-are#q1
+      sentence: "＿＿＿は 何ですか。（cái đó, gần người nghe）"
+      vi: "Cái đó là gì vậy?"
+      accepted: ["それ"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:kono-sono-ano
+  jlptLevel: N5
+  syllabusOrder: 8
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "この／その／あの N"
+  structure: "この／その／あの + N"
+  explanationVi: >
+    Đứng trước danh từ để chỉ định: この N (N này), その N (N đó), あの N (N kia). Không đứng một mình –
+    đứng một mình thì dùng これ／それ／あれ.
+  confusableWith: ["g:kore-sore-are"]
+  examples:
+    - { ja: "この 資料は 田中さんのです。", vi: "Tài liệu này là của anh Tanaka.", register: neutral }
+    - { ja: "あの 人は だれですか。", vi: "Người kia là ai vậy?", register: neutral }
+  questions:
+    - id: g:kono-sono-ano#q1
+      sentence: "＿＿＿ かばんは だれのですか。（cái túi kia, xa cả hai）"
+      vi: "Cái túi kia là của ai?"
+      accepted: ["あの"]
+      nearMiss:
+        - { answer: "あれ", hint: "Trước danh từ dùng あの, không dùng あれ" }
+      contrastWith: g:kore-sore-are
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:sou-desu
+  jlptLevel: N5
+  syllabusOrder: 9
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "そうです／そうじゃありません"
+  structure: "はい、そうです／いいえ、そうじゃありません"
+  explanationVi: >
+    Trả lời câu hỏi "N ですか": đúng → はい、そうです; sai → いいえ、そうじゃありません (hoặc nói luôn
+    điều đúng: いいえ、N です).
+  examples:
+    - { ja: "それは ノートですか。…はい、そうです。", vi: "Đó là quyển vở à? …Vâng, đúng vậy.", register: neutral }
+    - { ja: "これは 田中さんの 傘ですか。…いいえ、そうじゃありません。", vi: "Đây là ô của anh Tanaka à? …Không, không phải.", register: neutral }
+  questions:
+    - id: g:sou-desu#q1
+      sentence: "「これは ボールペンですか。」「はい、＿＿＿＿。」"
+      vi: "\"Đây là bút bi à?\" \"Vâng, đúng vậy.\""
+      accepted: ["そうです"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:ka-choice
+  jlptLevel: N5
+  syllabusOrder: 10
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "S1 か、S2 か"
+  structure: "S1 ですか、S2 ですか"
+  explanationVi: >
+    Câu hỏi lựa chọn: "S1 hay S2?". Trả lời bằng điều được chọn, không dùng はい／いいえ.
+  examples:
+    - { ja: "これは「9」ですか、「7」ですか。…「7」です。", vi: "Đây là số 9 hay số 7? …Là số 7.", register: neutral }
+  questions:
+    - id: g:ka-choice#q1
+      sentence: "それは ペンですか、シャープペンシルです＿＿。"
+      vi: "Đó là bút mực hay bút chì kim?"
+      accepted: ["か"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:no-content
+  jlptLevel: N5
+  syllabusOrder: 11
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "N1 の N2（nội dung, loại）"
+  structure: "N1 の N2"
+  explanationVi: >
+    N1 nói N2 thuộc loại gì hoặc về cái gì: IT の 本 (sách về IT), 日本語の 雑誌 (tạp chí tiếng Nhật).
+  confusableWith: ["g:no-belonging"]
+  examples:
+    - { ja: "これは IT の 本です。", vi: "Đây là sách về IT.", register: neutral }
+  questions:
+    - id: g:no-content#q1
+      sentence: "これは 日本語＿＿ 本です。"
+      vi: "Đây là sách tiếng Nhật."
+      accepted: ["の"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+# --- Bài 3 – Phòng ban ở đâu ---------------------------------------------------------------------
+
+- id: g:koko-soko-asoko
+  jlptLevel: N5
+  syllabusOrder: 12
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "ここ／そこ／あそこ／こちら"
+  structure: "ここ／そこ／あそこ は N です"
+  explanationVi: >
+    Đại từ chỉ nơi chốn: ここ (chỗ này), そこ (chỗ đó), あそこ (chỗ kia). こちら／そちら／あちら là cách nói
+    lịch sự hơn (cũng dùng để chỉ hướng), hay dùng với khách.
+  examples:
+    - { ja: "ここは 会議室です。", vi: "Đây là phòng họp.", register: neutral }
+    - { ja: "お手洗いは あちらです。", vi: "Nhà vệ sinh ở phía kia ạ.", register: business-spoken }
+  questions:
+    - id: g:koko-soko-asoko#q1
+      sentence: "＿＿＿は 食堂です。（chỗ này）"
+      vi: "Chỗ này là nhà ăn."
+      accepted: ["ここ", "こちら"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:place-desu
+  jlptLevel: N5
+  syllabusOrder: 13
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "N は 場所 です"
+  structure: "N（người, vật, nơi）は 場所 です"
+  explanationVi: >
+    Nói người/vật/nơi chốn đang ở đâu: "N ở (địa điểm)". Hỏi thì dùng どこですか.
+  examples:
+    - { ja: "部長は 会議室です。", vi: "Trưởng phòng đang ở phòng họp.", register: neutral }
+    - { ja: "エレベーターは あそこです。", vi: "Thang máy ở đằng kia.", register: neutral }
+  questions:
+    - id: g:place-desu#q1
+      sentence: "エレベーター＿＿ あそこです。"
+      vi: "Thang máy ở đằng kia."
+      accepted: ["は"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:doko-dochira
+  jlptLevel: N5
+  syllabusOrder: 14
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "どこ／どちら"
+  structure: "N は どこ／どちら ですか"
+  explanationVi: >
+    Hỏi nơi chốn: どこ (ở đâu); どちら lịch sự hơn. どちら còn dùng để hỏi công ty, quốc gia của người
+    đối diện: 会社は どちらですか.
+  examples:
+    - { ja: "トイレは どこですか。", vi: "Nhà vệ sinh ở đâu?", register: neutral }
+    - { ja: "会社は どちらですか。…ABC です。", vi: "Anh làm ở công ty nào ạ? …Công ty ABC.", register: business-spoken }
+  questions:
+    - id: g:doko-dochira#q1
+      sentence: "トイレは ＿＿＿ですか。"
+      vi: "Nhà vệ sinh ở đâu?"
+      accepted: ["どこ", "どちら"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:no-origin
+  jlptLevel: N5
+  syllabusOrder: 15
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "N1 の N2（xuất xứ）"
+  structure: "N1（nước, công ty）の N2"
+  explanationVi: >
+    N1 là nơi sản xuất của N2: 日本の 車 (xe của Nhật), ベトナムの コーヒー (cà phê Việt Nam).
+    Hỏi xuất xứ: どこの N ですか.
+  confusableWith: ["g:no-belonging", "g:no-content"]
+  examples:
+    - { ja: "これは ベトナムの コーヒーです。", vi: "Đây là cà phê Việt Nam.", register: neutral }
+    - { ja: "それは どこの パソコンですか。", vi: "Đó là máy tính của hãng nào?", register: neutral }
+  questions:
+    - id: g:no-origin#q1
+      sentence: "これは 日本＿＿ 車です。"
+      vi: "Đây là xe của Nhật."
+      accepted: ["の"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:ikura
+  jlptLevel: N5
+  syllabusOrder: 16
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "いくら"
+  structure: "N は いくら ですか"
+  explanationVi: >
+    Hỏi giá tiền: "N bao nhiêu tiền?". Trả lời bằng số + 円.
+  examples:
+    - { ja: "この パソコンは いくらですか。…15万円です。", vi: "Máy tính này bao nhiêu tiền? …150 nghìn yên.", register: neutral }
+  questions:
+    - id: g:ikura#q1
+      sentence: "この かばんは ＿＿＿ですか。（bao nhiêu tiền）"
+      vi: "Cái túi này bao nhiêu tiền?"
+      accepted: ["いくら"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+# --- Bài 4 – Giờ làm việc ------------------------------------------------------------------------
+
+- id: g:ji-fun
+  jlptLevel: N5
+  syllabusOrder: 17
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "～時～分"
+  structure: "số + 時（じ）+ số + 分（ふん／ぷん）"
+  explanationVi: >
+    Nói giờ: 時 = giờ, 分 = phút, 半 = rưỡi. Chú ý cách đọc: 4時 よじ, 7時 しちじ, 9時 くじ; 分 đọc ふん
+    hoặc ぷん tùy số (1分 いっぷん, 5分 ごふん, 10分 じゅっぷん). Hỏi giờ: 何時ですか.
+  examples:
+    - { ja: "今 9時半です。", vi: "Bây giờ là 9 giờ rưỡi.", register: neutral }
+    - { ja: "会議は 10時15分からです。", vi: "Cuộc họp bắt đầu từ 10 giờ 15.", register: neutral }
+  questions:
+    - id: g:ji-fun#q1
+      sentence: "今 何＿＿ですか。"
+      vi: "Bây giờ là mấy giờ?"
+      accepted: ["時", "じ"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:masu-tenses
+  jlptLevel: N5
+  syllabusOrder: 18
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "V ます／ません／ました／ませんでした"
+  structure: "V ます（hiện tại, tương lai）／ません／ました（quá khứ）／ませんでした"
+  explanationVi: >
+    Bốn dạng lịch sự của động từ: ます (làm – thói quen hoặc tương lai), ません (không làm),
+    ました (đã làm), ませんでした (đã không làm).
+  examples:
+    - { ja: "毎日 9時から 働きます。", vi: "Hằng ngày tôi làm việc từ 9 giờ.", register: neutral }
+    - { ja: "昨日は 残業しませんでした。", vi: "Hôm qua tôi đã không làm thêm giờ.", register: neutral }
+  questions:
+    - id: g:masu-tenses#q1
+      sentence: "昨日 残業し＿＿＿。（có làm, quá khứ）"
+      vi: "Hôm qua tôi đã làm thêm giờ."
+      accepted: ["ました"]
+      nearMiss:
+        - { answer: "ます", hint: "昨日 là quá khứ → ました" }
+      source: ai-draft
+      reviewed: false
+    - id: g:masu-tenses#q2
+      sentence: "日曜日は 働き＿＿＿＿＿。（không làm, quá khứ）"
+      vi: "Chủ nhật tôi đã không làm việc."
+      accepted: ["ませんでした"]
+      nearMiss:
+        - { answer: "ません", hint: "Đã không làm (quá khứ) → ませんでした" }
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:ni-time
+  jlptLevel: N5
+  syllabusOrder: 19
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "N（thời điểm）に V"
+  structure: "giờ／ngày／tháng cụ thể + に + V"
+  explanationVi: >
+    に chỉ thời điểm hành động xảy ra khi thời gian là con số cụ thể (6時に, 3月に, 日曜日に).
+    Không dùng に với từ thời gian tương đối: 今日, 明日, 毎日, 今週…
+  examples:
+    - { ja: "毎朝 6時に 起きます。", vi: "Sáng nào tôi cũng dậy lúc 6 giờ.", register: neutral }
+    - { ja: "明日 会議が あります。", vi: "Ngày mai có cuộc họp. (明日 không đi với に)", register: neutral }
+  questions:
+    - id: g:ni-time#q1
+      sentence: "毎朝 6時＿＿ 起きます。"
+      vi: "Sáng nào tôi cũng dậy lúc 6 giờ."
+      accepted: ["に"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:kara-made
+  jlptLevel: N5
+  syllabusOrder: 20
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "N1 から N2 まで"
+  structure: "N1（điểm bắt đầu）から N2（điểm kết thúc）まで"
+  explanationVi: >
+    "Từ N1 đến N2" – dùng cho thời gian và nơi chốn. Dùng riêng từng cái cũng được: 9時から, 5時まで.
+  examples:
+    - { ja: "仕事は 9時から 6時までです。", vi: "Công việc từ 9 giờ đến 6 giờ.", register: neutral }
+    - { ja: "東京から 大阪まで 新幹線で 行きます。", vi: "Tôi đi từ Tokyo đến Osaka bằng tàu Shinkansen.", register: neutral }
+  questions:
+    - id: g:kara-made#q1
+      sentence: "仕事は 9時から 6時＿＿＿です。"
+      vi: "Công việc từ 9 giờ đến 6 giờ."
+      accepted: ["まで"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:to-and
+  jlptLevel: N5
+  syllabusOrder: 21
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "N1 と N2"
+  structure: "N1 と N2"
+  explanationVi: >
+    "N1 và N2" – chỉ nối danh từ với danh từ (không nối câu, không nối động từ).
+  examples:
+    - { ja: "休みは 土曜日と 日曜日です。", vi: "Ngày nghỉ là thứ Bảy và Chủ nhật.", register: neutral }
+  questions:
+    - id: g:to-and#q1
+      sentence: "休みは 土曜日＿＿ 日曜日です。"
+      vi: "Ngày nghỉ là thứ Bảy và Chủ nhật."
+      accepted: ["と"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:ne-particle
+  jlptLevel: N5
+  syllabusOrder: 22
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "S ね"
+  structure: "S ね"
+  explanationVi: >
+    Đặt cuối câu để tìm sự đồng cảm hoặc xác nhận với người nghe ("nhỉ", "nhé"): người nói cho rằng
+    người nghe cũng nghĩ như vậy.
+  confusableWith: ["g:yo-particle"]
+  examples:
+    - { ja: "毎日 遅くまで 大変ですね。", vi: "Ngày nào cũng làm muộn, vất vả nhỉ.", register: neutral }
+  questions:
+    - id: g:ne-particle#q1
+      sentence: "「毎日 12時まで 働きます。」「大変です＿＿。」"
+      vi: "\"Ngày nào tôi cũng làm đến 12 giờ.\" \"Vất vả nhỉ.\""
+      accepted: ["ね"]
+      contrastWith: g:yo-particle
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+# --- Bài 5 – Đi công tác -------------------------------------------------------------------------
+
+- id: g:e-iku
+  jlptLevel: N5
+  syllabusOrder: 23
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "N（nơi）へ 行きます／来ます／帰ります"
+  structure: "N（nơi）へ 行きます／来ます／帰ります"
+  explanationVi: >
+    へ chỉ hướng di chuyển, viết へ nhưng đọc "e". Dùng に thay cho へ cũng được (に nhấn vào điểm đến).
+    帰ります = về nơi của mình (nhà, nước mình).
+  examples:
+    - { ja: "来週 大阪へ 行きます。", vi: "Tuần sau tôi đi Osaka.", register: neutral }
+    - { ja: "7時に うちへ 帰ります。", vi: "7 giờ tôi về nhà.", register: neutral }
+  questions:
+    - id: g:e-iku#q1
+      sentence: "明日 東京＿＿ 行きます。"
+      vi: "Ngày mai tôi đi Tokyo."
+      accepted: ["へ", "に"]
+      nearMiss:
+        - { answer: "え", hint: "Trợ từ chỉ hướng viết là へ (đọc e)" }
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:mo-negative
+  jlptLevel: N5
+  syllabusOrder: 24
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "どこ［へ］も 行きません"
+  structure: "từ để hỏi + も + V（phủ định）"
+  explanationVi: >
+    Từ để hỏi + も + động từ phủ định = phủ định hoàn toàn: どこ［へ］も 行きません (không đi đâu cả),
+    何も 食べません (không ăn gì cả), だれも いません (không có ai).
+  examples:
+    - { ja: "日曜日は どこも 行きませんでした。", vi: "Chủ nhật tôi đã không đi đâu cả.", register: neutral }
+    - { ja: "朝は 何も 食べません。", vi: "Buổi sáng tôi không ăn gì cả.", register: neutral }
+  questions:
+    - id: g:mo-negative#q1
+      sentence: "昨日は どこ＿＿ 行きませんでした。"
+      vi: "Hôm qua tôi đã không đi đâu cả."
+      accepted: ["も", "へも"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:de-means
+  jlptLevel: N5
+  syllabusOrder: 25
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "N（phương tiện）で"
+  structure: "N（phương tiện）で 行きます／来ます／帰ります"
+  explanationVi: >
+    で chỉ phương tiện đi lại: 電車で, 車で, 飛行機で. Đi bộ thì nói 歩いて (không có で).
+  examples:
+    - { ja: "新幹線で 大阪へ 行きます。", vi: "Tôi đi Osaka bằng Shinkansen.", register: neutral }
+    - { ja: "駅から 会社まで 歩いて 行きます。", vi: "Tôi đi bộ từ ga đến công ty.", register: neutral }
+  questions:
+    - id: g:de-means#q1
+      sentence: "電車＿＿ 会社へ 来ます。"
+      vi: "Tôi đến công ty bằng tàu điện."
+      accepted: ["で"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:to-with
+  jlptLevel: N5
+  syllabusOrder: 26
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "N（người）と V"
+  structure: "N（người）と V"
+  explanationVi: >
+    と chỉ người cùng làm hành động: "cùng với N". Làm một mình thì nói 一人で.
+  confusableWith: ["g:to-and"]
+  examples:
+    - { ja: "部長と 大阪へ 出張します。", vi: "Tôi đi công tác Osaka cùng trưởng phòng.", register: neutral }
+    - { ja: "一人で 東京へ 行きました。", vi: "Tôi đã đi Tokyo một mình.", register: neutral }
+  questions:
+    - id: g:to-with#q1
+      sentence: "同僚＿＿ 大阪へ 行きます。"
+      vi: "Tôi đi Osaka cùng đồng nghiệp."
+      accepted: ["と"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:itsu
+  jlptLevel: N5
+  syllabusOrder: 27
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "いつ"
+  structure: "いつ V ますか"
+  explanationVi: >
+    Hỏi thời điểm: "khi nào". いつ không đi với に.
+  examples:
+    - { ja: "いつ 日本へ 来ましたか。…去年の 4月に 来ました。", vi: "Anh đến Nhật khi nào? …Tôi đến vào tháng 4 năm ngoái.", register: neutral }
+  questions:
+    - id: g:itsu#q1
+      sentence: "＿＿＿ ベトナムへ 帰りますか。"
+      vi: "Khi nào anh về Việt Nam?"
+      accepted: ["いつ"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:yo-particle
+  jlptLevel: N5
+  syllabusOrder: 28
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "S よ"
+  structure: "S よ"
+  explanationVi: >
+    Đặt cuối câu khi báo cho người nghe điều họ chưa biết hoặc nhấn mạnh ý mình ("đấy", "đó").
+    Dùng nhiều với cấp trên có thể nghe như dạy đời – nên dùng vừa phải.
+  confusableWith: ["g:ne-particle"]
+  examples:
+    - { ja: "この 電車は 大阪へ 行きませんよ。", vi: "Chuyến tàu này không đi Osaka đâu đấy.", register: neutral }
+  questions:
+    - id: g:yo-particle#q1
+      sentence: "「この 電車は 大阪へ 行きますか。」「いいえ、行きません＿＿。次の 電車です。」"
+      vi: "\"Tàu này đi Osaka không?\" \"Không đâu. Chuyến sau cơ.\""
+      accepted: ["よ"]
+      contrastWith: g:ne-particle
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
