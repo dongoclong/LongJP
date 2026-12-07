@@ -32,8 +32,9 @@ interface JmdictRaw {
 
 export interface JmdictWord {
   entSeq: number;
-  kanji: { text: string; common: boolean }[];
-  kana: { text: string; common: boolean; appliesToKanji: string[] }[];
+  /** `tags`: JMdict form/reading info (ateji, gikun…) – used by rule matching (rule-match.ts). */
+  kanji: { text: string; common: boolean; tags?: string[] }[];
+  kana: { text: string; common: boolean; appliesToKanji: string[]; tags?: string[] }[];
   senses: { pos: string[]; glosses: string[] }[];
   common: boolean;
 }
@@ -42,8 +43,13 @@ export function loadJmdict(): { version: string; dictDate: string; words: Jmdict
   const raw = readSingleJson<JmdictRaw>('jmdict-eng.json.zip');
   const words = raw.words.map((w) => ({
     entSeq: Number(w.id),
-    kanji: w.kanji.map((k) => ({ text: k.text, common: k.common })),
-    kana: w.kana.map((k) => ({ text: k.text, common: k.common, appliesToKanji: k.appliesToKanji })),
+    kanji: w.kanji.map((k) => ({ text: k.text, common: k.common, tags: k.tags })),
+    kana: w.kana.map((k) => ({
+      text: k.text,
+      common: k.common,
+      appliesToKanji: k.appliesToKanji,
+      tags: k.tags,
+    })),
     senses: w.sense.map((s) => ({
       pos: s.partOfSpeech,
       glosses: s.gloss.filter((g) => g.lang === 'eng').map((g) => g.text),

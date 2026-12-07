@@ -15,7 +15,7 @@ lessons:
       - { id: "g:mo-also", pattern: "N も" }
       - { id: "g:no-belonging", pattern: "N1 の N2（thuộc về）" }
       - { id: "g:san-suffix", pattern: "～さん" }
-    rules: []
+    rules: ["r:hv-n-m-on-n", "r:hv-c-ch-on-ku-ki", "r:hv-t-on-tsu-chi", "r:special-reading-n5", "r:numbers-days", "r:sound-change-sokuon"]
     kanji: ["k:日", "k:一", "k:国", "k:人"]
     vocab:
       - { form: "明日", reading: "あした" }
@@ -58,7 +58,7 @@ lessons:
       - { id: "g:sou-desu", pattern: "そうです／そうじゃありません" }
       - { id: "g:ka-choice", pattern: "S1 か、S2 か" }
       - { id: "g:no-content", pattern: "N1 の N2（nội dung, loại）" }
-    rules: []
+    rules: ["r:hv-p-on-u", "r:katakana-loanwords"]
     kanji: ["k:年", "k:大", "k:十"]
     vocab:
       - { form: "大きい", reading: "おおきい" }
@@ -101,7 +101,7 @@ lessons:
       - { id: "g:doko-dochira", pattern: "どこ／どちら" }
       - { id: "g:no-origin", pattern: "N1 の N2（xuất xứ）" }
       - { id: "g:ikura", pattern: "いくら" }
-    rules: []
+    rules: ["r:hv-ng-on-u", "r:suru-verb-kango"]
     kanji: ["k:二", "k:本", "k:中"]
     vocab:
       - { form: "中", reading: "なか" }
@@ -254,7 +254,7 @@ lessons:
       - { id: "g:ni-agemasu", pattern: "N（người）に あげます／貸します／教えます" }
       - { id: "g:ni-moraimasu", pattern: "N（người）に もらいます／借ります／習います" }
       - { id: "g:mou-mashita", pattern: "もう V ました" }
-    rules: []
+    rules: ["r:hv-nh-on-i", "r:radical-gate", "r:on-kun-basic"]
     kanji: ["k:生", "k:五", "k:間", "k:上"]
     vocab:
       - { form: "上げる", reading: "あげる" }
@@ -530,7 +530,7 @@ lessons:
       - { id: "g:mashouka", pattern: "V ましょうか" }
       - { id: "g:ga-observe", pattern: "N が V（hiện tượng quan sát được）" }
       - { id: "g:ga-intro", pattern: "S1 が、S2（mở đầu câu）" }
-    rules: []
+    rules: ["r:radical-speech", "r:radical-woman"]
     kanji: ["k:話", "k:女", "k:北"]
     vocab:
       - { form: "女", reading: "おんな" }
@@ -676,7 +676,7 @@ lessons:
       - { id: "g:mae-ni", pattern: "V る／N の／Số lượng まえに" }
       - { id: "g:nakanaka", pattern: "なかなか" }
       - { id: "g:zehi", pattern: "ぜひ" }
-    rules: []
+    rules: ["r:radical-rain"]
     kanji: ["k:男", "k:西", "k:電"]
     vocab:
       - { form: "男", reading: "おとこ" }
@@ -742,7 +742,7 @@ lessons:
     grammar:
       - { id: "g:plain-form", pattern: "Thể thông thường（普通形）" }
       - { id: "g:plain-speech", pattern: "Câu văn nói thân mật（dùng 普通形）" }
-    rules: []
+    rules: ["r:radical-food"]
     kanji: ["k:聞", "k:食", "k:車"]
     vocab:
       - { form: "聞く", reading: "きく" }
@@ -782,7 +782,7 @@ lessons:
       - { id: "g:de-event", pattern: "N1（nơi）で N2 が あります（sự kiện）" }
       - { id: "g:n-de-situation", pattern: "N（tình huống）で" }
       - { id: "g:demo-suggest", pattern: "N でも V" }
-    rules: []
+    rules: ["r:radical-person"]
     kanji: ["k:何", "k:南", "k:万"]
     vocab:
       - { form: "何", reading: "なん" }

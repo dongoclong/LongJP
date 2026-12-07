@@ -119,7 +119,11 @@ export function addCurriculum(
         reviewed: file.reviewed,
       });
       const entries: { itemId: string | null; kind: keyof typeof KIND_ORDER; label: string }[] = [
-        ...lesson.rules.map((id) => ({ itemId: id, kind: 'rule' as const, label: id })),
+        ...lesson.rules.map((id) => ({
+          itemId: id,
+          kind: 'rule' as const,
+          label: String(state.rows.get('rules')?.get(id)?.title ?? id),
+        })),
         ...lesson.kanji.map((id) => ({ itemId: id, kind: 'kanji' as const, label: id.slice(2) })),
         ...lesson.vocab.map((v) => {
           // same resolution as the list rows (する-verbs listed with する)

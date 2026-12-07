@@ -8,8 +8,8 @@
 
 - **Milestone:** **M6.5 – Giáo trình theo bài + dữ liệu N5–N3** (Long yêu cầu 2026-12-05 sau khi xem UI; làm trước M6 phần 2)
 - **Branch:** `m65-curriculum`
-- **Bước đang làm:** không có (K4 xong 2026-12-07).
-- **Bước tiếp theo:** K5 – mẹo N5 (thành viên lọc từ dữ liệu import, lời giải thích nháp).
+- **Bước đang làm:** không có (K5 xong 2026-12-07).
+- **Bước tiếp theo:** K7 – e2e, README/roadmap, PR.
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -20,7 +20,7 @@ Long chốt 2026-12-05 (specs S17): business không đổi; mỗi cấp tách th
 - [x] K2 `content/curriculum/<cấp>.yaml` + zod + `generate-curriculum` + build (bảng bài) + hàng đợi Lesson theo bài
 - [x] K3 Khung bài N5/N4/N3: tên bài + điểm ngữ pháp (nháp)
 - [x] K4 Ngữ pháp N5 đầy đủ (nháp chờ duyệt) – 124 điểm, 132 câu hỏi
-- [ ] K5 Mẹo N5 (thành viên lọc từ dữ liệu, lời giải thích nháp)
+- [x] K5 Mẹo N5 (thành viên lọc từ dữ liệu, lời giải thích nháp) – 18 mẹo
 - [x] K6 API + màn Giáo trình + "Học bài này" + "Học vượt"
 - [ ] K7 e2e, README/roadmap, PR
 
@@ -32,7 +32,7 @@ Long chốt 2026-12-05 (specs S17): business không đổi; mỗi cấp tách th
 - `scripts/` giờ là package `@nihongo/scripts` trong workspace (có typecheck + vitest riêng); `@nihongo/shared/content` = zod schema YAML.
 - `packages/db`: migration user.db ở `packages/db/migrations/0000_user_db.sql` (**đã commit → không sửa**, đổi schema thì `pnpm db:generate` sinh file mới); `content-sql/schema.sql` sinh lại được. `better-sqlite3` được phép build trong `pnpm-workspace.yaml`.
 - `pnpm content:build` hiện ~1 phút (vacuum chiếm phần lớn), `content.db` ~145 MB. Tra tiếng Anh (FTS trên gloss) xếp hạng còn kém – để M6 (Mining).
-- **Kiểm tra lần cuối:** 2026-12-07 trên Windows, branch `m65-curriculum` (K6): lint/typecheck xanh, 292 test; màn Giáo trình xem bằng Playwright với content.db N5–N3 thật (bản sao tạm) – không lỗi console. e2e chưa chạy lại (K7).
+- **Kiểm tra lần cuối:** 2026-12-07 trên Windows, branch `m65-curriculum` (K5): lint/typecheck xanh, 299 test; content build không lỗi (18 mẹo); màn bài + trang mẹo xem bằng Playwright với content.db thật (bản sao tạm) – không lỗi console. e2e chưa chạy lại (K7).
 
 ## Đang chờ Long
 
@@ -44,6 +44,7 @@ Long chốt 2026-12-05 (specs S17): business không đổi; mỗi cấp tách th
 
 ## Ghi chú bàn giao (chưa có trong docs)
 
+- K5: `content/rules/n5.yaml` = 18 mẹo nháp (6 Hán Việt → On, 6 bộ thủ chỉ nghĩa, 熟字訓, ngày trong tháng, katakana, danh từ Hán + する, っ, On/Kun). `match` → `scripts/build/rule-match.ts` (thành viên + ngoại lệ tự tìm, vd 幸 町 頂 là ngoại lệ của -nh → イ). KRADFILE viết 亻 là `化`, 氵 là `汁`. Ghi chú ví dụ chép từ content.db. Bài của mẹo = bài N5 sớm nhất có thành viên (Bài 1 có 6 mẹo – Long có thể dời). Mẹo bộ thủ 氵 辶 扌 糸 宀 bắt đầu từ N4 → để K mẹo N4. Bỏ mẹo trợ từ đếm vì `ctr` của JMdict nhiễu (駅, 山…) – cần danh sách tay khi làm. Màn bài: mục đã build mà chưa duyệt hiện "nháp – chờ duyệt", chưa build hiện "chờ nội dung".
 - K4 (`content/grammar/n5.yaml`): đã chạy mọi `accepted` qua `checkAnswer` → đúng, mọi `nearMiss` → gần đúng. Mỗi điểm ngữ pháp = giải thích + 1–2 ví dụ (có văn phong) + 1–2 câu điền chỗ trống (`accepted`, `nearMiss`, `contrastWith` cho cặp dễ nhầm); tất cả `ai-draft`, `reviewed: false`. Build vẫn đưa ngữ pháp chưa duyệt vào content.db (bị chặn khỏi Lesson theo S8.2) → báo "N new ID(s) since the snapshot" – **chưa** `--accept-ids` (cần Long đồng ý, làm khi duyệt).
 
 - K6 (web): `features/curriculum/` – `/curriculum?level=` (danh sách bài, phím 1–3 đổi cấp, ↑↓ chọn, Enter mở / bài đang dở) và `/curriculum/:id` (mục theo nhóm, "Học bài này" = `/lesson?lesson=<id>`, "Học vượt" trên mục 🔒, ← → bài trước/sau, Esc về danh sách). Nav "Học" (`g l`) giờ mở Giáo trình; Dashboard vẫn "Học mới" theo hàng đợi. `keyboard.ts`: `pressFocused` – Enter là phím tắt trang nhưng trên link/nút đang focus vẫn bấm đúng link/nút đó (vì `useHotkeys` chặn default). API mới `POST /api/items/:id/unlock`.

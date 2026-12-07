@@ -29,8 +29,10 @@ const ROW = 'data-entry-row';
 
 type Entry = CurriculumLesson['entries'][number];
 
-function StatusTag({ status }: { status: Entry['status'] }) {
-  if (status === null) return <span className="text-muted-foreground">{t.pending}</span>;
+function StatusTag({ status, itemId }: Pick<Entry, 'status' | 'itemId'>) {
+  // not learnable: built but unreviewed → draft (S17 / S8.2); not built → no content yet
+  if (status === null)
+    return <span className="text-muted-foreground">{itemId ? t.draft : t.pending}</span>;
   return (
     <span
       className={cn(
@@ -88,7 +90,7 @@ function EntryRow({ entry }: { entry: Entry }) {
           </Button>
         )}
         {unlock.isError && <span className="text-destructive">⚠ {t.unlockError}</span>}
-        <StatusTag status={entry.status} />
+        <StatusTag status={entry.status} itemId={entry.itemId} />
       </span>
     </li>
   );

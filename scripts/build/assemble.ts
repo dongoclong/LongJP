@@ -13,6 +13,7 @@ import { addCurriculum } from './curriculum';
 import { addKanjiItems } from './kanji';
 import type { JlptLists } from './lists';
 import { BuildState } from './model';
+import { addRuleMatches, resolveRuleWords } from './rule-match';
 import type { JmdictWord, KanjidicChar, UnihanData } from './sources';
 import { addSyllabus } from './syllabus';
 import { addVocabItems, resolveVocabOverrides, type VocabCandidate } from './vocab';
@@ -120,7 +121,9 @@ export function assembleContent(authored: AuthoredContent, src: LoadedSources): 
   }
 
   // --- authored items, syllabus, checks ---------------------------------------------------------
-  addAuthoredItems(state, authored, rank);
+  const resolved = resolveRuleWords(state, authored, src.index);
+  addAuthoredItems(state, resolved, rank);
+  addRuleMatches(state, resolved, src.words);
   addSyllabus(state, authored.syllabus, src.index);
   addCurriculum(state, authored.curriculum, src.index);
   checkLinks(state);

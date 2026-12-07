@@ -19,6 +19,7 @@ Khi viết zod schema ở `packages/shared/schemas/content`, mọi file ở đâ
 
 Quy tắc chung (chi tiết: `docs/specs.md` S6, `CLAUDE.md` mục "Dữ liệu tiếng Nhật"):
 - Trường `reviewed`: `true` = Long đã duyệt. Nội dung tự soạn `reviewed: false` không vào Lesson/Review/Test. Override cho item import (`kanji-overrides`, `vocab-overrides`) `reviewed: false` thì **bị bỏ qua**, item vẫn học được bằng dữ liệu import (specs.md S8.2).
+- Rule có thể có `match` (bộ lọc thành viên từ dữ liệu import – specs.md S17) và ví dụ từ vựng dạng `{ form, reading, note }`.
 - Câu hỏi ngữ pháp có thể có `contrastWith: "g:<slug>"` → dùng cho thẻ `grammar-contrast` (specs.md S4.4, S5). Phrase có thể có `accepted: [...]` (biến thể tự nhiên cùng văn phong) cho `phrase-recall`.
 - Trường `source`: `own` (Long tự viết), `ai-draft` (AI nháp), `tatoeba:<id>`, `import` (sinh từ JMdict/KANJIDIC2).
 - **Từ vựng không tham chiếu bằng `ent_seq` viết tay.** Override từ vựng dùng cặp `form` + `reading`; build tự tra ra `ent_seq`. Tra ra 0 hoặc > 1 entry → build lỗi.

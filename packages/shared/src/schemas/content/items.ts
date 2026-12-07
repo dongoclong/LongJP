@@ -30,7 +30,54 @@ const optionalItemMeta = {
 
 // --- rule (business.md §5) ---------------------------------------------------------------------
 
-const ruleExample = z.strictObject({ item: itemId, note: nonEmpty.optional() });
+/** An example names an item by ID, or a word by form + reading (resolved through JMdict). */
+const ruleExample = z.union([
+  z.strictObject({ item: itemId, note: nonEmpty.optional() }),
+  z.strictObject({ form: nonEmpty, reading: nonEmpty, note: nonEmpty.optional() }),
+]);
+export type RuleExampleContent = z.infer<typeof ruleExample>;
+
+const finals = z.array(nonEmpty).min(1);
+
+/**
+ * Members found by the build in imported data (specs.md S17): nobody types readings by hand.
+ * kanji – `hanVietFinal` + `onFinal`: a Hán Việt reading ends with one of `hanVietFinal` and an
+ * On reading with one of `onFinal`; kanji whose Hán Việt all end that way but with no such On
+ * reading become exceptions. `component`: a KRADFILE component, as KRADFILE writes it (氵 = 汁).
+ * vocab – `pos`: a JMdict part of speech; `tag`: a JMdict tag on the word's form or reading
+ * (gikun, ateji); `katakana`: written in katakana only; `kango`: written in kanji only, at least
+ * two; `readingHas`: the reading contains one of these. Criteria of one kind must all hold.
+ */
+const ruleMatch = z
+  .strictObject({
+    kanji: z
+      .strictObject({
+        hanVietFinal: finals.optional(),
+        onFinal: finals.optional(),
+        component: nonEmpty.optional(),
+      })
+      .refine((k) => (k.hanVietFinal === undefined) === (k.onFinal === undefined), {
+        message: 'hanVietFinal and onFinal go together',
+      })
+      .refine((k) => k.hanVietFinal !== undefined || k.component !== undefined, {
+        message: 'needs hanVietFinal + onFinal or component',
+      })
+      .optional(),
+    vocab: z
+      .strictObject({
+        pos: finals.optional(),
+        tag: finals.optional(),
+        katakana: z.literal(true).optional(),
+        kango: z.literal(true).optional(),
+        readingHas: finals.optional(),
+      })
+      .refine((v) => Object.keys(v).length > 0, { message: 'needs at least one criterion' })
+      .optional(),
+  })
+  .refine((m) => m.kanji !== undefined || m.vocab !== undefined, {
+    message: 'needs kanji or vocab',
+  });
+export type RuleMatchContent = z.infer<typeof ruleMatch>;
 
 export const ruleSchema = z.strictObject({
   id: ruleId,
@@ -44,6 +91,7 @@ export const ruleSchema = z.strictObject({
   component: z.union([radicalId, kanjiId]).optional(),
   examples: z.array(ruleExample).min(1),
   exceptions: z.array(ruleExample),
+  match: ruleMatch.optional(),
   question: z
     .strictObject({
       promptVi: nonEmpty,

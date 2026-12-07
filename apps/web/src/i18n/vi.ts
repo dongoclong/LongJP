@@ -404,7 +404,7 @@ export const vi = {
     continueAt: (n: number, title: string) => `Tiếp tục: Bài ${n} · ${title}`,
     allDone: 'Không còn bài nào có mục chờ học ở cấp này.',
     progress: (learned: number, total: number) => `${learned}/${total} đã học`,
-    pendingCount: (n: number) => `${n} chờ nội dung`,
+    pendingCount: (n: number) => `${n} nháp / chưa có nội dung`,
     back: (level: string) => `Giáo trình ${level}`,
     draft: 'nháp – chờ duyệt',
     learnThis: 'Học bài này',
@@ -414,7 +414,7 @@ export const vi = {
       learned: (n: number) => `${n} đã học`,
       available: (n: number) => `${n} chờ học`,
       locked: (n: number) => `${n} chưa mở`,
-      pending: (n: number) => `${n} chờ nội dung`,
+      pending: (n: number) => `${n} nháp / chưa có nội dung`,
     },
     kinds: {
       rule: 'Mẹo',

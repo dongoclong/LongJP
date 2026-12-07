@@ -156,7 +156,7 @@ Long yêu cầu 2026-12-05 sau khi xem UI: nội dung mỗi cấp tách thành b
 - [x] `content/curriculum/<cấp>.yaml` + zod + `generate-curriculum` (chia kanji/từ vào bài); build bảng bài vào content.db; hàng đợi Lesson theo số bài – 80 bài, 3699 mục
 - [x] Khung bài N5 (1–25), N4 (26–50), N3 (30 bài): tên bài + điểm ngữ pháp (nháp chờ duyệt) – 330 điểm ngữ pháp
 - [x] Nội dung ngữ pháp N5 (giải thích, ví dụ, câu hỏi điền chỗ trống) – nháp chờ duyệt; N4/N3 làm tiếp theo đợt – 124 điểm, 132 câu hỏi trong `content/grammar/n5.yaml` (2026-12-07)
-- [ ] Mẹo N5 (Hán Việt → On…): thành viên lọc tự động từ dữ liệu import, lời giải thích nháp chờ duyệt
+- [x] Mẹo N5 (Hán Việt → On…): thành viên lọc tự động từ dữ liệu import, lời giải thích nháp chờ duyệt – 18 mẹo trong `content/rules/n5.yaml` (`match` trong rule YAML), gắn vào bài N5 (2026-12-07)
 - [x] API + màn **Giáo trình** (cấp → bài → nội dung bài → "Học bài này") + "Học vượt" (2026-12-07)
 - [ ] e2e, README, PR
 
