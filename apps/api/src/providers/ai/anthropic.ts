@@ -12,6 +12,7 @@ import {
   type AiProvider,
   type AiResult,
   aiGradeSchema,
+  askAnswerSchema,
   type RoleplayScenario,
   type RoleplayTurn,
   roleplayReplySchema,
@@ -75,6 +76,15 @@ const REVIEW_SYSTEM = (s: RoleplayScenario) =>
     'better: for each learner turn worth improving, `turn` = its number (1 = first learner turn),',
     '`original` = the learner text, `suggestion_ja` = a more natural sentence.',
   ].join(' ');
+
+const ASK_SYSTEM = [
+  `You are a patient Japanese teacher answering a question sent by chat. ${LEARNER}`,
+  'Answer in Vietnamese, short (at most about 12 lines), plain text without Markdown.',
+  'Japanese examples: the sentence, its reading in hiragana in parentheses when it has kanji,',
+  'and a Vietnamese translation. Compare similar patterns when asked. Parts in ［］ were hidden',
+  'for privacy – do not guess them. If the question is not about Japanese, Japan or working',
+  'with Japanese people, answer in one line and suggest a Japanese-learning question instead.',
+].join(' ');
 
 const transcript = (turns: RoleplayTurn[]) => {
   let n = 0;
@@ -153,5 +163,6 @@ export function createAnthropicProvider(options: {
         roleplayReviewSchema,
         3000,
       ),
+    answerQuestion: (question) => ask(ASK_SYSTEM, question, askAnswerSchema, 1500),
   };
 }

@@ -1,4 +1,4 @@
-/** One running session per chat (bot_sessions): `/review` or `/quiz` (specs.md S15.1). */
+/** One running session per chat (bot_sessions): `/review`, `/quiz` or a role-play (S15.1). */
 import { userSchema } from '@nihongo/db';
 import { eq } from 'drizzle-orm';
 import type { ServiceContext } from '../context';
@@ -24,9 +24,14 @@ export interface QuizData {
   position: number;
 }
 
+/** Role-play in chat (bot level 3): the writing attempt being played. */
+export interface ChatData {
+  attemptId: number;
+}
+
 export interface BotSession<D> {
   chatId: string;
-  mode: 'review' | 'quiz';
+  mode: 'review' | 'quiz' | 'chat';
   queue: string[];
   current: string | null;
   updatedAt: string;
@@ -39,7 +44,7 @@ export function loadSession<D>(ctx: ServiceContext, chatId: string): BotSession<
     .from(userSchema.botSessions)
     .where(eq(userSchema.botSessions.chatId, chatId))
     .get();
-  if (!row || (row.mode !== 'review' && row.mode !== 'quiz')) return null;
+  if (!row) return null;
   return { ...row, mode: row.mode, data: (row.data ?? {}) as D };
 }
 

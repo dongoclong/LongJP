@@ -52,6 +52,10 @@ export const aiGradeSchema = z.object({
 });
 export type AiGrade = z.infer<typeof aiGradeSchema>;
 
+/** Free question in Telegram (bot level 3): the answer in Vietnamese, plain text. */
+export const askAnswerSchema = z.object({ answer_vi: z.string() });
+export type AskAnswer = z.infer<typeof askAnswerSchema>;
+
 /** One reply of the AI in a role-play; `done` once the scenario reached its goal. */
 export const roleplayReplySchema = z.object({ reply_ja: z.string(), done: z.boolean() });
 export type RoleplayReply = z.infer<typeof roleplayReplySchema>;

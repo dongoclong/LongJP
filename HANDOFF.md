@@ -8,8 +8,8 @@
 
 - **Milestone:** **M6 phần 2 – Luyện viết, nhập vai, nghĩa tiếng Việt, bot cấp 3** (M6.5 merge PR #10, 2026-12-07)
 - **Branch:** `m6-2-writing-ai`
-- **Bước đang làm:** không có (W6 xong).
-- **Bước tiếp theo:** W7 – bot Telegram cấp 3 (specs S15/S16 phần 2): hỏi đáp tự do + nhập vai bằng chữ trong Telegram, dùng `AiProvider` + giới hạn `AI_DAILY_LIMIT`; AI tắt → bot báo không có. Không gửi Mining/real-talk (S11), chỉ `TELEGRAM_ALLOWED_CHAT_ID`. Xem `apps/api/src/bot/`.
+- **Bước đang làm:** không có (W7 xong).
+- **Bước tiếp theo:** W8 – e2e Playwright cho màn Luyện viết (AI tắt: trả lời → đáp án mẫu → tự chấm → đề tiếp; e2e-server cần đề `reviewed: true` – dùng `WRITING_CONTENT` của fixture), roadmap M6 (tick mục, ghi chú), HANDOFF, nội dung PR cho Long mở.
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -22,7 +22,7 @@ Long chốt 2026-12-07 (specs S16 "phần 2"): màn Luyện viết + FSRS riêng
 - [x] W4 API Luyện viết + nhập vai (lưu bài trước khi gọi AI, fallback tự chấm S7.1)
 - [x] W5 Màn Luyện viết (`g w`) + nhập vai
 - [x] W6 `scripts/draft-vi-meanings.ts` + màn Duyệt nghĩa (ghi `content/overrides/meanings-vi/*.yaml`)
-- [ ] W7 Bot cấp 3: hỏi đáp tự do, nhập vai bằng chữ
+- [x] W7 Bot cấp 3: hỏi đáp tự do, nhập vai bằng chữ
 - [ ] W8 e2e, README, roadmap; Long mở PR
 
 ## Trạng thái code

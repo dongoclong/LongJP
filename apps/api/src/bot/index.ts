@@ -7,6 +7,9 @@
 import { Bot, type BotConfig, type Context } from 'grammy';
 import type { Config } from '../config';
 import type { ServiceContext } from '../context';
+import type { AiProvider } from '../providers/ai/provider';
+import type { WritingAi } from '../services/writing';
+import { chatTurn, registerChat } from './chat';
 import { registerInfoCommands } from './commands';
 import { allowOnly } from './guard';
 import { registerQuiz } from './quiz';
@@ -20,6 +23,8 @@ const RETRY_MS = 60_000;
 export interface BotOptions {
   /** Tests: skip getMe and capture the Telegram API calls. */
   botInfo?: BotConfig<Context>['botInfo'];
+  /** Level 3 (/ask, /roleplay); without a provider /ask says AI is off, role-play is self-graded. */
+  ai?: WritingAi;
 }
 
 export function createBot(
@@ -32,6 +37,7 @@ export function createBot(
   registerInfoCommands(bot, ctx);
   registerReview(bot, ctx);
   registerQuiz(bot, ctx);
+  registerChat(bot, ctx, options.ai ?? { provider: null, dailyLimit: 0 });
 
   bot.command('stop', async (c) => {
     if (await stopReview(c, ctx)) return;
@@ -48,6 +54,9 @@ export function createBot(
   bot.on('message:text', async (c) => {
     if (c.message.text.startsWith('/')) return;
     if (await reviewAnswer(c, ctx, c.message.text)) return;
+    if (await chatTurn(c, ctx, options.ai ?? { provider: null, dailyLimit: 0 }, c.message.text)) {
+      return;
+    }
     await c.reply(T.review.noSession);
   });
   bot.catch((err) => console.error('telegram bot error:', err.message));
@@ -55,8 +64,8 @@ export function createBot(
 }
 
 /** Starts long polling; network errors are logged and retried by grammY, never crash the server. */
-export function startBot(ctx: ServiceContext, config: Config): Bot {
-  const bot = createBot(ctx, config);
+export function startBot(ctx: ServiceContext, config: Config, ai: AiProvider | null): Bot {
+  const bot = createBot(ctx, config, { ai: { provider: ai, dailyLimit: config.AI_DAILY_LIMIT } });
   const chatId = config.TELEGRAM_ALLOWED_CHAT_ID ?? '';
   // proactive messages only ever go to Long's chat (R16)
   startScheduler(
@@ -71,6 +80,9 @@ export function startBot(ctx: ServiceContext, config: Config): Bot {
       { command: 'today', description: 'Hôm nay cần làm gì' },
       { command: 'tip', description: 'Mẹo hôm nay' },
       { command: 'streak', description: 'Chuỗi ngày học' },
+      { command: 'ask', description: 'Hỏi AI về tiếng Nhật' },
+      { command: 'roleplay', description: 'Nhập vai bằng tin nhắn' },
+      { command: 'end', description: 'Kết thúc nhập vai' },
       { command: 'stop', description: 'Dừng phiên' },
     ])
     .catch((err: Error) => console.error('telegram setMyCommands failed:', err.message));

@@ -103,7 +103,7 @@ AI là tuỳ chọn: đặt `AI_ENABLED=true`, `ANTHROPIC_API_KEY=…` trong `.e
 1. Trong Telegram, nhắn `@BotFather` → `/newbot` → đặt tên → nhận **token** dạng `123456:ABC…`.
 2. Lấy **chat id** của bạn: khi server **chưa** chạy bot, nhắn cho bot mới một câu bất kỳ, rồi mở `https://api.telegram.org/bot<TOKEN>/getUpdates` trên trình duyệt – số trong `"chat":{"id":…}` là chat id.
 3. Trong `.env`: `TELEGRAM_ENABLED=true`, `TELEGRAM_BOT_TOKEN=<token>`, `TELEGRAM_ALLOWED_CHAT_ID=<chat id>` → khởi động lại (`./dev.sh start` hoặc `pnpm start`). Log hiện `Telegram bot @… polling`.
-4. Lệnh: `/review` (gõ câu trả lời; `/z` = "Tôi đúng"), `/quiz`, `/today`, `/tip`, `/streak`, `/stop`. Giờ tin sáng, loại tin, số thẻ mỗi phiên: Cài đặt → Telegram.
+4. Lệnh: `/review` (gõ câu trả lời; `/z` = "Tôi đúng"), `/quiz`, `/today`, `/tip`, `/streak`, `/stop`; từ M6 phần 2: `/ask <câu hỏi>` (cần AI), `/roleplay` nhập vai bằng tin nhắn (`/end` kết thúc; AI tắt thì tự chấm theo câu mẫu). Giờ tin sáng, loại tin, số thẻ mỗi phiên: Cài đặt → Telegram.
 
 Bot chỉ trả lời đúng chat id trên (người khác nhắn không nhận được gì). Không bao giờ gửi nội dung Mining/real-talk. Máy tắt thì bot tắt (R15) – không gửi bù tin đã lỡ.
 

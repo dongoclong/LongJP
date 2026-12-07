@@ -67,11 +67,16 @@ describe('ExercisePanel', () => {
     expect(screen.getByText(/AI đang tắt/)).toBeInTheDocument();
     expect(box()).toHaveAttribute('readonly');
 
-    fireEvent.keyDown(box(), { key: '2' });
-    await waitFor(() => expect(writingApi.selfGrade).toHaveBeenCalledWith(1, 'ok'));
+    // hotkeys attach in an effect after the render: press until the listener is there
+    await waitFor(() => {
+      fireEvent.keyDown(box(), { key: '2' });
+      expect(writingApi.selfGrade).toHaveBeenCalledWith(1, 'ok');
+    });
     await waitFor(() => expect(onGraded).toHaveBeenCalled());
-    fireEvent.keyDown(box(), { key: 'Enter' });
-    expect(onNext).toHaveBeenCalledTimes(1);
+    await waitFor(() => {
+      fireEvent.keyDown(box(), { key: 'Enter' });
+      expect(onNext).toHaveBeenCalled();
+    });
   });
 
   it('AI near: △, no answer shown, the box stays editable for one retry', async () => {

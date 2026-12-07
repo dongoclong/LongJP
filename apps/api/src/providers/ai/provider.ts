@@ -1,7 +1,9 @@
 /** AiProvider (architecture.md §7): only SafeText goes in, zod-checked JSON comes out (S7.1, S11). */
 import {
   type AiGrade,
+  type AskAnswer,
   aiGradeSchema,
+  askAnswerSchema,
   type ExerciseKind,
   type Register,
   type RoleplayReply,
@@ -13,8 +15,14 @@ import {
 } from '@nihongo/shared';
 import type { SafeText } from './safe-text';
 
-export type { AiGrade, RoleplayReply, RoleplayReview, SentenceExplanation };
-export { aiGradeSchema, roleplayReplySchema, roleplayReviewSchema, sentenceExplanationSchema };
+export type { AiGrade, AskAnswer, RoleplayReply, RoleplayReview, SentenceExplanation };
+export {
+  aiGradeSchema,
+  askAnswerSchema,
+  roleplayReplySchema,
+  roleplayReviewSchema,
+  sentenceExplanationSchema,
+};
 
 export interface AiUsage {
   inputTokens: number;
@@ -69,4 +77,6 @@ export interface AiProvider {
     scenario: RoleplayScenario,
     turns: RoleplayTurn[],
   ): Promise<AiResult<RoleplayReview>>;
+  /** A free question about Japanese from Long (Telegram /ask), answered in Vietnamese. */
+  answerQuestion(question: SafeText): Promise<AiResult<AskAnswer>>;
 }

@@ -74,7 +74,10 @@ describe('RoleplayPanel (AI off)', () => {
     expect(await screen.findByText(MODEL)).toBeInTheDocument();
     expect(screen.getByText('Hội thoại đã kết thúc.')).toBeInTheDocument();
 
-    fireEvent.keyDown(document.body, { key: '1' });
-    await waitFor(() => expect(writingApi.selfGrade).toHaveBeenCalledWith(7, 'good'));
+    // hotkeys attach in an effect after the render: press until the listener is there
+    await waitFor(() => {
+      fireEvent.keyDown(document.body, { key: '1' });
+      expect(writingApi.selfGrade).toHaveBeenCalledWith(7, 'good');
+    });
   });
 });
