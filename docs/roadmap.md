@@ -16,8 +16,8 @@
 | M5 – Nghe, thống kê, kiểm tra định kỳ (quiz + test kanji) | ✅ Merge (PR #6, 2026-12-05) | M4 | Câu ví dụ Tatoeba, test kanji theo specs S10.2 |
 | M5b – Streak dễ thương | ✅ Merge (PR #7, 2026-12-05) | M4 | Mặc định ở specs S3.7 |
 | M5c – Telegram bot cấp 1–2 | ✅ Merge (PR #8, 2026-12-05) | M5, M5b | Mặc định ở specs S15.1; chưa thử với bot thật |
-| M6 – Mining + AI (+ bot cấp 3) | 🔨 Phần 1 merge (PR #9, 2026-12-05); phần 2 chưa làm | M5 | 2 PR – specs S16 |
-| M6.5 – Giáo trình theo bài + dữ liệu N5–N3 | 🔨 Đang làm (`m65-curriculum`) | M6 phần 1 | specs S17 – Long ưu tiên trước M6 phần 2 |
+| M6 – Mining + AI (+ bot cấp 3) | 🔨 Phần 1 merge (PR #9, 2026-12-05); phần 2 đang làm (`m6-2-writing-ai`) | M5 | 2 PR – specs S16 |
+| M6.5 – Giáo trình theo bài + dữ liệu N5–N3 | ✅ Merge (PR #10, 2026-12-07) | M6 phần 1 | specs S17 – Long ưu tiên trước M6 phần 2 |
 | M6b – Lấp khoảng trống BrSE | ⬜ | M6 | G1–G3 ưu tiên cao |
 | M7 – Nội dung N4, N3, BrSE + thi thử | ⬜ | M5, M6 | |
 
@@ -221,6 +221,7 @@ Long yêu cầu 2026-12-05 sau khi xem UI: nội dung mỗi cấp tách thành b
 ---
 
 ## Nhật ký thay đổi lớn
+- 2026-12-07: M6.5 merge (PR #10). Bắt đầu M6 phần 2 trên `m6-2-writing-ai`; Long chốt màn Luyện viết + FSRS, nhập vai nhiều lượt, màn Duyệt nghĩa, dịch nghĩa theo đợt (specs S16).
 - 2026-12-07: M6.5 code xong trên `m65-curriculum` (kanji/từ N4–N3, giáo trình 80 bài, ngữ pháp N5 nháp, 18 mẹo N5 nháp với thành viên lọc từ dữ liệu, màn Giáo trình + Học bài này + Học vượt, e2e). Chờ Long duyệt nội dung nháp + `--accept-ids`.
 - 2026-12-05: M6 phần 1 merge (PR #9). Long xem UI, yêu cầu giáo trình theo bài + dữ liệu N5–N3 → milestone M6.5 (specs S17), làm trước M6 phần 2.
 - 2026-12-05: M6 phần 1 code xong trên `m6-1-mining-ai-core` (kuromoji, Mining → item cá nhân, AI tuỳ chọn với che dữ liệu + xem trước + giới hạn).

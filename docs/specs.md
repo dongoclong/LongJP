@@ -594,6 +594,11 @@ Mặc định agent chọn khi làm phần 1 (Long đổi được):
 - **Item cá nhân từ Mining:** dữ liệu lấy từ `dict_entries` (JMdict), nghĩa tiếng Anh tới khi có nghĩa tiếng Việt đã duyệt; track `brse` (từ tài liệu công việc); không vào bài test (S8.3).
 - **"Giải thích câu này" (AI):** chỉ khi Long bấm; app chạy `redact()` (email, số điện thoại, URL, chuỗi số ≥ 4 chữ số, mọi từ trong `settings.redactTerms`) → hiện bản sẽ gửi → Long bấm xác nhận mới gửi (S11). Log chỉ ghi số lượt/token.
 
+Long chốt 2026-12-07 (phần 2):
+- **Bài luyện viết** (dịch Việt → Nhật, chuyển văn phong, viết email): màn **Luyện viết** riêng (`g w`). Mỗi đề có **lịch FSRS riêng** (không trộn vào phiên Review thẻ ngắn, không tính quota thẻ mới của Lesson). Chấm: AI (S7.1, JSON cố định) hoặc tự chấm Tốt/Tạm/Chưa → `Good`/`Hard`/`Again`.
+- **Nhập vai bằng gõ:** chat **nhiều lượt** theo kịch bản (AI đóng vai người Nhật, tối đa 8 lượt của Long), hết buổi AI nhận xét (lỗi, kính ngữ, câu tự nhiên hơn). AI tắt → từng lượt hiện câu mẫu trong kịch bản YAML để tự chấm.
+- **Nghĩa tiếng Việt:** `scripts/draft-vi-meanings.ts` dịch **theo đợt** (`--level`, `--limit` mặc định 100, in ước tính token trước khi gửi, bỏ qua từ đã có nháp/đã duyệt), bắt đầu N5. Duyệt trên **màn Duyệt nghĩa** trong app: Enter chấp nhận / sửa rồi Enter → app ghi `content/overrides/meanings-vi/*.yaml` với `reviewed: true` (Long commit file, build lại).
+
 ---
 
 ## S17. Giáo trình theo bài (M6.5)
