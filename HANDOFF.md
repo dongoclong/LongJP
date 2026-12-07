@@ -8,8 +8,8 @@
 
 - **Milestone:** **M6b – Lấp khoảng trống BrSE** (M6 phần 2 merge PR #11, 2026-12-07)
 - **Branch:** `m6b-brse-gaps`
-- **Bước đang làm:** – (B6 xong).
-- **Bước tiếp theo:** B7 – màn Đọc hiểu (`apps/web`, gọi `/api/reading/summary|next|answer`; đồng hồ đếm lên, thời gian gợi ý, kết quả + tốc độ, xu hướng 10 lần). Mặc định ở specs S18 "Chi tiết G2".
+- **Bước đang làm:** – (B7 xong).
+- **Bước tiếp theo:** B8 – nội dung Đọc hiểu: passage nháp N5/N4 (email, spec, thông báo; tên người/công ty hư cấu) vào `content/passages/n5.yaml`, `n4.yaml` theo định dạng `content/_examples/passages.yaml`, `source: ai-draft`, `reviewed: false`.
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -18,7 +18,7 @@ Long chốt 2026-12-07 (specs S18): G1 nháp đủ 86 điểm ngữ pháp N4; G2
 - [x] B0 Docs: specs S18, roadmap, HANDOFF
 - [x] B1–B5 G1: `content/grammar/n4.yaml` đủ 86 điểm nháp (bài 26–50)
 - [x] B6 G2 backend: `services/reading.ts`, `routes/reading.ts` (`GET /summary`, `GET /next`, `POST /answer`), bảng `reading_cards`/`reading_attempts` (migration 0004), test `apps/api/src/reading.test.ts`
-- [ ] B7 G2 màn Đọc hiểu (đồng hồ, tốc độ đọc, xu hướng)
+- [x] B7 G2 màn Đọc hiểu `/reading` (`g o`, mục "Đọc" trên thanh điều hướng): `apps/web/src/features/reading/*`, e2e `apps/web/e2e/reading.spec.ts`
 - [ ] B8 G2 nội dung: passage nháp N5/N4 (email, spec, thông báo)
 - [ ] B9 G3: đề `translate-ja` (Tatoeba đổi chiều + YAML), prompt chấm ý chính/thuật ngữ, ô nhập tiếng Việt
 - [ ] B10 G3 nội dung: đoạn spec/email/ticket nháp để dịch
@@ -48,6 +48,8 @@ Long chốt 2026-12-07 (specs S18): G1 nháp đủ 86 điểm ngữ pháp N4; G2
 - Mục "Đề xuất" trong `docs/roadmap.md` (quota 30 vs lô 20 thẻ, Hán Việt Nôm 年/二, các mục M2/M4). Không chặn.
 
 ## Ghi chú bàn giao (chưa có trong docs)
+
+- e2e: phím tắt gắn trong `useEffect` sau khi render → bấm phím ngay sau `goto`/đổi màn có thể bị mất. Chờ một phần tử của màn mới (heading, nút) trước khi bấm, hoặc `expect(...).toPass()` bấm tới khi thấy hiệu lực (xem `e2e/reading.spec.ts`).
 
 - M6.2 W3: migration `0003_user_db.sql` = `exercise_cards` (FSRS riêng của đề) + `exercise_attempts` (bài làm, `mode` ai/self, `status` open/retry/done, `turns` của nhập vai). `AiProvider` thêm `gradeWriting`, `roleplayReply`, `reviewRoleplay` (JSON zod trong `packages/shared/src/schemas/ai.ts`). Test dùng `test-support/fake-ai.ts`.
 - M6.2 W2: `content/exercises/{register,email,roleplay}.yaml` = 12 + 6 + 5 đề nháp (ai-draft, chờ Long duyệt; tên người/công ty giả định). Đề chưa duyệt vẫn vào content.db với `reviewed: false` – service phải lọc (S8.2).

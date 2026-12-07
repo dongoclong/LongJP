@@ -40,6 +40,7 @@ export function readingSpeed(charCount: number, seconds: number): number {
 }
 
 export const readingTrendPointSchema = z.object({
+  attemptId: z.number().int(),
   studyDay: z.string(),
   passageId: z.string(),
   cpm: z.number().int(),

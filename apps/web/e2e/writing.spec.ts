@@ -7,6 +7,8 @@ import { expect, test } from '@playwright/test';
 
 test('writing: g w, register exercise self-graded, role-play without AI', async ({ page }) => {
   await page.goto('/');
+  // the shell binds g-sequences once it has rendered
+  await expect(page.getByRole('heading', { name: /^Hôm nay/ })).toBeVisible();
   await page.keyboard.press('g');
   await page.keyboard.press('w');
   await expect(page).toHaveURL(/\/writing$/);

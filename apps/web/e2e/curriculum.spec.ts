@@ -9,6 +9,8 @@ import { expect, test } from '@playwright/test';
 
 test('curriculum: g l, ↓ Enter, ← →, Học vượt, Học bài này, Esc back', async ({ page }) => {
   await page.goto('/');
+  // the shell binds g-sequences once it has rendered
+  await expect(page.getByRole('heading', { name: /^Hôm nay/ })).toBeVisible();
   await page.keyboard.press('g');
   await page.keyboard.press('l');
   await expect(page).toHaveURL(/\/curriculum$/);
@@ -48,6 +50,7 @@ test('curriculum: g l, ↓ Enter, ← →, Học vượt, Học bài này, Esc b
   // Esc leaves the lesson back to the curriculum lesson, Esc again to the level list
   await page.keyboard.press('Escape');
   await expect(page).toHaveURL(/\/curriculum\/l(:|%3A)n5-01$/);
+  await expect(page.getByRole('heading', { name: 'Bài một' })).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page).toHaveURL(/\/curriculum\?level=N5$/);
 });

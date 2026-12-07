@@ -34,6 +34,13 @@ const ICONS: Record<string, ReactNode> = {
   mining: <path d="M5 19 13 11M9 5c4-1 8 1 10 5M13 11l3-3" {...stroke} />,
   // a pen nib: "Luyện viết"
   writing: <path d="M5 19l3.5-1 10-10-2.5-2.5-10 10L5 19ZM14 6.5l2.5 2.5" {...stroke} />,
+  // an open book: "Đọc hiểu"
+  reading: (
+    <path
+      d="M12 7c-2-1.5-5-2-8-1.5v12c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-12c-3-.5-6 0-8 1.5Zm0 0v12"
+      {...stroke}
+    />
+  ),
   settings: <path d="M5 7h14M5 12h14M5 17h14" {...stroke} />,
 };
 
@@ -44,6 +51,7 @@ const NAV = [
   { key: 'lesson', to: ROUTES.curriculum, label: vi.nav.lesson, hotkey: 'g l' },
   { key: 'stats', to: ROUTES.stats, label: vi.nav.stats, hotkey: 'g t' },
   { key: 'writing', to: ROUTES.writing, label: vi.nav.writing, hotkey: 'g w' },
+  { key: 'reading', to: ROUTES.reading, label: vi.nav.reading, hotkey: 'g o' },
   { key: 'mining', to: ROUTES.mining, label: vi.nav.mining, hotkey: 'g m' },
   { key: 'settings', to: ROUTES.settings, label: vi.nav.settings, hotkey: 'g s' },
 ] as const;
