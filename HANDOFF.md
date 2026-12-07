@@ -8,15 +8,15 @@
 
 - **Milestone:** **M6b – Lấp khoảng trống BrSE** (M6 phần 2 merge PR #11, 2026-12-07)
 - **Branch:** `m6b-brse-gaps`
-- **Bước đang làm:** không có (B2 xong).
-- **Bước tiếp theo:** B3 – ngữ pháp N4 bài 36–40 (điểm 40–59 theo `content/syllabus/n4.yaml`).
+- **Bước đang làm:** không có (B3 xong).
+- **Bước tiếp theo:** B4 – ngữ pháp N4 bài 41–45 (điểm 60–72 theo `content/syllabus/n4.yaml`).
 
 ## Kế hoạch của bước/task hiện tại
 
 Long chốt 2026-12-07 (specs S18): G1 nháp đủ 86 điểm ngữ pháp N4; G2 Đọc hiểu + FSRS riêng mỗi bài; G3 dịch Nhật → Việt (Tatoeba đổi chiều + đoạn BrSE nháp). G8, G4–G6: hỏi Long khi tới.
 
 - [x] B0 Docs: specs S18, roadmap, HANDOFF
-- [ ] B1–B5 G1: `content/grammar/n4.yaml` theo nhóm bài 26–30 ✓, 31–35 ✓, 36–40, 41–45, 46–50 (nháp, `content:validate` + build sau mỗi nhóm)
+- [ ] B1–B5 G1: `content/grammar/n4.yaml` theo nhóm bài 26–30 ✓, 31–35 ✓, 36–40 ✓, 41–45, 46–50 (nháp, `content:validate` + build sau mỗi nhóm)
 - [ ] B6 G2 backend: passage vào content.db, lịch FSRS + bài làm (user.db), API `/api/reading/*`
 - [ ] B7 G2 màn Đọc hiểu (đồng hồ, tốc độ đọc, xu hướng)
 - [ ] B8 G2 nội dung: passage nháp N5/N4 (email, spec, thông báo)
@@ -38,7 +38,7 @@ Long chốt 2026-12-07 (specs S18): G1 nháp đủ 86 điểm ngữ pháp N4; G2
 
 ## Đang chờ Long
 
-- Duyệt nháp: `content/grammar/n5.yaml` (124 điểm), `content/rules/n5.yaml` (18 mẹo; bài của mẹo ở `rules:` trong `content/curriculum/n5.yaml`) → đổi `reviewed: true` → `pnpm content:build --accept-ids` (181 ID mới, gồm 39 điểm N4 bài 26–35). Chưa duyệt thì không vào Lesson.
+- Duyệt nháp: `content/grammar/n5.yaml` (124 điểm), `content/rules/n5.yaml` (18 mẹo; bài của mẹo ở `rules:` trong `content/curriculum/n5.yaml`) → đổi `reviewed: true` → `pnpm content:build --accept-ids` (201 ID mới, gồm 59 điểm N4 bài 26–40). Chưa duyệt thì không vào Lesson.
 - Duyệt nháp đề luyện viết: `content/exercises/register.yaml` (12), `email.yaml` (6), `roleplay.yaml` (5) → `reviewed: true` → `pnpm content:build`. Chưa duyệt thì màn Luyện viết chỉ có 978 đề dịch Tatoeba.
 - (Khi có `ANTHROPIC_API_KEY`) chạy `pnpm content:draft-vi -- --level N5 --limit 100` xem ước tính, rồi thêm `--yes`; duyệt ở Cài đặt → Duyệt nghĩa tiếng Việt; commit `content/overrides/meanings-vi/n5.yaml` + `pnpm content:build`.
 - (Tuỳ chọn) đặt `ANTHROPIC_API_KEY` + `AI_ENABLED=true` để thử "Giải thích câu" thật.

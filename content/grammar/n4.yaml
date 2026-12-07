@@ -1019,3 +1019,509 @@
       reviewed: false
   source: ai-draft
   reviewed: false
+
+# --- Bài 36 – Cố gắng thay đổi thói quen --------------------------------------------------------
+
+- id: g:you-ni-purpose
+  jlptLevel: N4
+  syllabusOrder: 40
+  tracks: [jlpt, life, brse]
+  register: neutral
+  pattern: "V る／V ない ように、～"
+  structure: "V 辞書形（thể khả năng, động từ không ý chí）／V ない形 ＋ ように、～"
+  explanationVi: >
+    Mục đích với động từ không có ý chí: thể khả năng (聞こえる, できる), 分かる, なる, hoặc thể ない:
+    "để (có thể) …", "để không …". Động từ ý chí thì dùng ～ために (bài 42).
+  confusableWith: ["g:tame-ni"]
+  examples:
+    - { ja: "忘れないように、メモします。", vi: "Tôi ghi chú lại để không quên.", register: neutral }
+    - { ja: "後ろの 人にも 聞こえるように、大きい 声で 話して ください。", vi: "Hãy nói to để người phía sau cũng nghe được.", register: neutral }
+  questions:
+    - id: g:you-ni-purpose#q1
+      sentence: "締め切りを 忘れない＿＿＿、カレンダーに 書きます。"
+      vi: "Tôi ghi vào lịch để không quên hạn chót."
+      accepted: ["ように"]
+      nearMiss:
+        - { answer: "ために", hint: "ために đi với động từ ý chí; sau ～ない／thể khả năng dùng ように" }
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:you-ni-naru
+  jlptLevel: N4
+  syllabusOrder: 41
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "V る ように なります"
+  structure: "V 辞書形／thể khả năng ＋ ように なります · phủ định: V なく なります"
+  explanationVi: >
+    Thay đổi dần về khả năng hoặc thói quen: "đã trở nên (có thể) …". Phủ định: ～なくなりました
+    ("không còn … nữa").
+  confusableWith: ["g:you-ni-suru"]
+  examples:
+    - { ja: "日本語の ニュースが 少し 分かるように なりました。", vi: "Tôi đã bắt đầu hiểu được chút tin tức tiếng Nhật.", register: neutral }
+    - { ja: "最近 毎朝 運動するように なりました。", vi: "Dạo này sáng nào tôi cũng tập thể dục.", register: neutral }
+  questions:
+    - id: g:you-ni-naru#q1
+      sentence: "漢字が 少し 読める ＿＿＿ なりました。"
+      vi: "Tôi đã đọc được một chút chữ Hán."
+      accepted: ["ように"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:you-ni-suru
+  jlptLevel: N4
+  syllabusOrder: 42
+  tracks: [jlpt, life, brse]
+  register: neutral
+  pattern: "V る／V ない ように します"
+  structure: "V 辞書形／V ない形 ＋ ように します／して います／して ください"
+  explanationVi: >
+    Cố gắng tạo thói quen, chú ý làm/không làm: "cố gắng (không) …". ～ようにしています = đang duy trì;
+    ～ようにしてください = nhắc người khác chú ý (mềm hơn ～てください).
+  confusableWith: ["g:you-ni-naru"]
+  examples:
+    - { ja: "毎日 野菜を 食べるように して います。", vi: "Tôi cố gắng ngày nào cũng ăn rau.", register: neutral }
+    - { ja: "会議には 遅れないように して ください。", vi: "Hãy chú ý đừng đến họp muộn.", register: neutral }
+  questions:
+    - id: g:you-ni-suru#q1
+      sentence: "これからは 5分前に 来る ＿＿＿＿＿。（cố gắng）"
+      vi: "Từ giờ tôi sẽ cố gắng đến trước 5 phút."
+      accepted: ["ようにします"]
+      nearMiss:
+        - { answer: "ようになります", hint: "ようになります là thay đổi tự nhiên; cố gắng tạo thói quen dùng ようにします" }
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:adverb-form
+  jlptLevel: N4
+  syllabusOrder: 43
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "いA → く／なA → に（trạng từ）"
+  structure: "いA（bỏ い）＋ く ＋ V · なA ＋ に ＋ V"
+  explanationVi: >
+    Biến tính từ thành trạng từ để bổ nghĩa cho động từ: 早い → 早く起きる, 静か → 静かに話す,
+    丁寧 → 丁寧に説明する.
+  examples:
+    - { ja: "毎朝 早く 起きます。", vi: "Sáng nào tôi cũng dậy sớm.", register: neutral }
+    - { ja: "手順を 丁寧に 説明します。", vi: "Tôi sẽ giải thích quy trình cẩn thận.", register: neutral }
+  questions:
+    - id: g:adverb-form#q1
+      sentence: "図書館では ＿＿＿ 話して ください。（静か）"
+      vi: "Trong thư viện hãy nói khẽ."
+      accepted: ["静かに", "しずかに"]
+      source: ai-draft
+      reviewed: false
+    - id: g:adverb-form#q2
+      sentence: "あしたは ＿＿＿ 来て ください。（早い）"
+      vi: "Ngày mai hãy đến sớm."
+      accepted: ["早く", "はやく"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+# --- Bài 37 – Bị động ---------------------------------------------------------------------------
+
+- id: g:passive
+  jlptLevel: N4
+  syllabusOrder: 44
+  tracks: [jlpt, life, brse]
+  register: neutral
+  pattern: "Thể bị động（受身）"
+  structure: "Nhóm 1 う段 → あ段 ＋ れる（書く→書かれる, 言う→言われる）· Nhóm 2 る → られる · する→される · 来る→来られる"
+  explanationVi: >
+    "Bị / được …". Chia như động từ nhóm 2. Văn bản công việc hay dùng bị động khi không cần nói ai
+    làm: 会議が開かれます, 仕様が変更されました.
+  examples:
+    - { ja: "先生に ほめられました。", vi: "Tôi được thầy khen.", register: neutral }
+    - { ja: "仕様が 変更されました。", vi: "Spec đã bị thay đổi.", register: formal-written }
+  questions:
+    - id: g:passive#q1
+      sentence: "部長に 名前を ＿＿＿＿＿。（呼ぶ – bị động, quá khứ）"
+      vi: "Tôi bị trưởng phòng gọi tên."
+      accepted: ["呼ばれました", "よばれました"]
+      nearMiss:
+        - { answer: "呼べました", hint: "呼べる là thể khả năng; bị động của 呼ぶ là 呼ばれる" }
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:passive-ni
+  jlptLevel: N4
+  syllabusOrder: 45
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "N1 は N2 に V 受身"
+  structure: "N1（người bị tác động）は N2（người làm）に ＋ V 受身"
+  explanationVi: >
+    Người bị tác động làm chủ ngữ (は), người thực hiện hành động đi với に: "N1 bị/được N2 …".
+  examples:
+    - { ja: "わたしは 課長に 注意されました。", vi: "Tôi bị trưởng nhóm nhắc nhở.", register: neutral }
+    - { ja: "弟は 犬に かまれました。", vi: "Em trai tôi bị chó cắn.", register: neutral }
+  questions:
+    - id: g:passive-ni#q1
+      sentence: "わたしは お客さん＿ 質問されました。"
+      vi: "Tôi bị khách hàng hỏi."
+      accepted: ["に"]
+      nearMiss:
+        - { answer: "が", hint: "Người thực hiện hành động trong câu bị động đi với に" }
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:passive-object
+  jlptLevel: N4
+  syllabusOrder: 46
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "N1 は N2 に N3 を V 受身"
+  structure: "N1 は N2 に N3（vật/bộ phận của N1）を ＋ V 受身"
+  explanationVi: >
+    Vật hoặc bộ phận cơ thể của N1 bị tác động; thường mang cảm giác bị phiền: "bị (ai) làm (gì) với
+    (cái gì của mình)". Vật vẫn giữ を.
+  examples:
+    - { ja: "電車で 足を 踏まれました。", vi: "Tôi bị giẫm vào chân trên tàu.", register: neutral }
+    - { ja: "わたしは 弟に パソコンを 壊されました。", vi: "Tôi bị em trai làm hỏng máy tính.", register: neutral }
+  questions:
+    - id: g:passive-object#q1
+      sentence: "電車で だれかに 足＿ 踏まれました。"
+      vi: "Trên tàu tôi bị ai đó giẫm vào chân."
+      accepted: ["を"]
+      nearMiss:
+        - { answer: "が", hint: "Vật/bộ phận của người bị tác động vẫn giữ を" }
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:kara-de-tsukuru
+  jlptLevel: N4
+  syllabusOrder: 47
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "N から／で つくります"
+  structure: "N（nguyên liệu）から／で ＋ 作ります（作られます）"
+  explanationVi: >
+    Nói nguyên liệu: で khi vẫn nhìn thấy nguyên liệu (bàn làm bằng gỗ); から khi nguyên liệu đã biến
+    đổi, không còn nhận ra (rượu làm từ gạo).
+  examples:
+    - { ja: "この 机は 木で 作られて います。", vi: "Cái bàn này được làm bằng gỗ.", register: neutral }
+    - { ja: "日本酒は 米から 造られます。", vi: "Rượu Nhật được làm từ gạo.", register: neutral }
+  questions:
+    - id: g:kara-de-tsukuru#q1
+      sentence: "ワインは ぶどう＿＿ 作られます。"
+      vi: "Rượu vang được làm từ nho."
+      accepted: ["から"]
+      nearMiss:
+        - { answer: "で", hint: "Nguyên liệu đã biến đổi (không còn thấy) dùng から" }
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+# --- Bài 38 – Danh từ hóa với の -----------------------------------------------------------------
+
+- id: g:no-wa-adj
+  jlptLevel: N4
+  syllabusOrder: 48
+  tracks: [jlpt, life, brse]
+  register: neutral
+  pattern: "V る の は Adj です"
+  structure: "V 辞書形 ＋ の は ＋ Adj です"
+  explanationVi: >
+    の biến cụm động từ thành danh từ ("việc …") để làm chủ đề rồi nhận xét: "Việc … thì khó / vui /
+    quan trọng".
+  examples:
+    - { ja: "日本語で メールを 書くのは 難しいです。", vi: "Viết email bằng tiếng Nhật thì khó.", register: neutral }
+    - { ja: "毎日 レビューするのは 大切です。", vi: "Review hằng ngày là việc quan trọng.", register: neutral }
+  questions:
+    - id: g:no-wa-adj#q1
+      sentence: "毎日 漢字を 覚える＿＿ 大変です。"
+      vi: "Ngày nào cũng nhớ chữ Hán thì vất vả."
+      accepted: ["のは"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:no-ga-adj
+  jlptLevel: N4
+  syllabusOrder: 49
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "V る の が Adj です"
+  structure: "V 辞書形 ＋ の が ＋ 好き／嫌い／上手／下手／早い／遅い です"
+  explanationVi: >
+    Với tính từ chỉ sở thích, năng lực, tốc độ (好き, 上手, 早い…) thì cụm "việc …" đi với が:
+    写真を撮るのが好きです.
+  confusableWith: ["g:no-wa-adj"]
+  examples:
+    - { ja: "わたしは 写真を 撮るのが 好きです。", vi: "Tôi thích chụp ảnh.", register: neutral }
+    - { ja: "田中さんは 説明するのが 上手です。", vi: "Anh Tanaka giải thích rất giỏi.", register: neutral }
+  questions:
+    - id: g:no-ga-adj#q1
+      sentence: "わたしは 料理を 作る＿＿ 好きです。"
+      vi: "Tôi thích nấu ăn."
+      accepted: ["のが"]
+      nearMiss:
+        - { answer: "のは", hint: "Với 好き／上手／下手, đối tượng dùng が: ～のが好きです" }
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:no-wo
+  jlptLevel: N4
+  syllabusOrder: 50
+  tracks: [jlpt, life, brse]
+  register: neutral
+  pattern: "V る の を 忘れました／知って いますか"
+  structure: "普通形 ＋ の を ＋ 忘れる／知っている"
+  explanationVi: >
+    Cụm "việc …" làm tân ngữ của 忘れる (quên làm), 知っている (biết chuyện …). Quên làm gì: V る のを
+    忘れました.
+  examples:
+    - { ja: "傘を 持って くるのを 忘れました。", vi: "Tôi quên mang ô.", register: neutral }
+    - { ja: "会議が 中止に なったのを 知って いますか。", vi: "Anh có biết cuộc họp bị hủy rồi không?", register: neutral }
+  questions:
+    - id: g:no-wo#q1
+      sentence: "メールに ファイルを 添付する＿＿ 忘れました。"
+      vi: "Tôi quên đính kèm file vào email."
+      accepted: ["のを"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:ta-no-wa
+  jlptLevel: N4
+  syllabusOrder: 51
+  tracks: [jlpt, life, brse]
+  register: neutral
+  pattern: "V た の は N です"
+  structure: "普通形 ＋ の は ＋ N（thông tin muốn nhấn mạnh）です"
+  explanationVi: >
+    Nhấn mạnh thông tin mới (người, thời gian, nơi chốn): "Người/lúc/nơi … là …". Phần sau は là điều
+    người nghe muốn biết.
+  examples:
+    - { ja: "わたしが 生まれたのは ハノイです。", vi: "Nơi tôi sinh ra là Hà Nội.", register: neutral }
+    - { ja: "この バグを 見つけたのは 田中さんです。", vi: "Người tìm ra bug này là anh Tanaka.", register: neutral }
+  questions:
+    - id: g:ta-no-wa#q1
+      sentence: "最初に 問題に 気づいた＿＿ 山田さんです。"
+      vi: "Người đầu tiên nhận ra vấn đề là anh Yamada."
+      accepted: ["のは"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+# --- Bài 39 – Nguyên nhân -----------------------------------------------------------------------
+
+- id: g:te-cause
+  jlptLevel: N4
+  syllabusOrder: 52
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "V て／V なくて／A くて（nguyên nhân cảm xúc）"
+  structure: "V て形／V なくて／いA くて／なA で ＋ （cảm xúc, trạng thái）"
+  explanationVi: >
+    Thể て nối nguyên nhân với kết quả là cảm xúc hay trạng thái (びっくりした, 困った, 安心した). Vế
+    sau không là ý chí, nhờ vả – khi đó dùng ので／から.
+  examples:
+    - { ja: "ニュースを 聞いて、びっくりしました。", vi: "Nghe tin tôi giật mình.", register: neutral }
+    - { ja: "日本語が 分からなくて、困りました。", vi: "Không hiểu tiếng Nhật nên tôi rất khổ sở.", register: neutral }
+  questions:
+    - id: g:te-cause#q1
+      sentence: "会議の 内容が 分から＿＿＿、困りました。"
+      vi: "Không hiểu nội dung cuộc họp nên tôi bối rối."
+      accepted: ["なくて"]
+      nearMiss:
+        - { answer: "ないで", hint: "Nguyên nhân dùng ～なくて; ～ないで là cách thức" }
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:de-cause
+  jlptLevel: N4
+  syllabusOrder: 53
+  tracks: [jlpt, life, brse]
+  register: neutral
+  pattern: "N で（nguyên nhân）"
+  structure: "N（sự kiện, bệnh, tai nạn）＋ で、～"
+  explanationVi: >
+    で sau danh từ chỉ nguyên nhân: thiên tai, bệnh, tai nạn, sự cố (地震で, 病気で, 事故で). Kết quả
+    thường là trạng thái, không phải ý chí.
+  examples:
+    - { ja: "地震で ビルが 壊れました。", vi: "Tòa nhà bị đổ vì động đất.", register: neutral }
+    - { ja: "障害で システムが 使えません。", vi: "Vì sự cố nên không dùng được hệ thống.", register: neutral }
+  questions:
+    - id: g:de-cause#q1
+      sentence: "台風＿ 電車が 止まりました。"
+      vi: "Tàu dừng chạy vì bão."
+      accepted: ["で"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:node
+  jlptLevel: N4
+  syllabusOrder: 54
+  tracks: [jlpt, life, brse]
+  register: neutral
+  pattern: "普通形 ので"
+  structure: "普通形（な形容詞・N: ～な）＋ ので、～"
+  explanationVi: >
+    "Vì … nên …" – trình bày lý do một cách khách quan, nhẹ nhàng hơn から; hợp khi xin phép, xin lỗi
+    với cấp trên, khách hàng. Danh từ/tính từ đuôi な thêm な: 休みなので.
+  examples:
+    - { ja: "熱が あるので、早く 帰っても いいですか。", vi: "Vì tôi bị sốt, tôi về sớm có được không ạ?", register: neutral }
+    - { ja: "明日は 祝日なので、会社は 休みです。", vi: "Vì mai là ngày lễ nên công ty nghỉ.", register: neutral }
+  questions:
+    - id: g:node#q1
+      sentence: "用事が ある＿＿、お先に 失礼します。"
+      vi: "Vì có việc nên tôi xin phép về trước."
+      accepted: ["ので"]
+      nearMiss:
+        - { answer: "から", hint: "から đúng ngữ pháp, nhưng xin phép thì ので nhẹ nhàng, lịch sự hơn" }
+      source: ai-draft
+      reviewed: false
+    - id: g:node#q2
+      sentence: "明日は 祝日＿＿＿、会社は 休みです。"
+      vi: "Vì mai là ngày lễ nên công ty nghỉ."
+      accepted: ["なので"]
+      nearMiss:
+        - { answer: "ので", hint: "Sau danh từ thêm な: 祝日なので" }
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:tochuu-de
+  jlptLevel: N4
+  syllabusOrder: 55
+  tracks: [jlpt, life, brse]
+  register: neutral
+  pattern: "途中で"
+  structure: "V 辞書形／N の ＋ 途中で"
+  explanationVi: >
+    "Trên đường …", "giữa chừng …": 会社へ行く途中で (trên đường đi làm), 会議の途中で (giữa buổi họp).
+  examples:
+    - { ja: "会社へ 来る 途中で、事故を 見ました。", vi: "Trên đường đến công ty tôi thấy một vụ tai nạn.", register: neutral }
+    - { ja: "会議の 途中で 電話が かかって きました。", vi: "Giữa buổi họp có điện thoại gọi đến.", register: neutral }
+  questions:
+    - id: g:tochuu-de#q1
+      sentence: "家へ 帰る ＿＿＿＿、スーパーに 寄りました。"
+      vi: "Trên đường về nhà tôi ghé siêu thị."
+      accepted: ["途中で", "とちゅうで"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+# --- Bài 40 – Kiểm tra, xác nhận ----------------------------------------------------------------
+
+- id: g:ka-embedded
+  jlptLevel: N4
+  syllabusOrder: 56
+  tracks: [jlpt, life, brse]
+  register: neutral
+  pattern: "疑問詞 普通形 か、～"
+  structure: "疑問詞 ＋ 普通形（N・なA: bỏ だ）＋ か ＋ 分かりません／教えてください…"
+  explanationVi: >
+    Câu hỏi có từ để hỏi lồng vào câu lớn: "(không biết) … là gì / khi nào / ai". Danh từ và tính từ
+    đuôi な bỏ だ: 原因が何か.
+  confusableWith: ["g:ka-douka"]
+  examples:
+    - { ja: "会議が 何時に 始まるか 教えて ください。", vi: "Cho tôi biết cuộc họp bắt đầu lúc mấy giờ.", register: neutral }
+    - { ja: "だれが 担当か 分かりません。", vi: "Tôi không biết ai là người phụ trách.", register: neutral }
+  questions:
+    - id: g:ka-embedded#q1
+      sentence: "エラーの 原因が 何＿ まだ 分かりません。"
+      vi: "Vẫn chưa biết nguyên nhân lỗi là gì."
+      accepted: ["か"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:ka-douka
+  jlptLevel: N4
+  syllabusOrder: 57
+  tracks: [jlpt, life, brse]
+  register: neutral
+  pattern: "普通形 か どうか、～"
+  structure: "普通形（N・なA: bỏ だ）＋ か どうか ＋ 分かりません／確認します…"
+  explanationVi: >
+    Câu hỏi có/không lồng vào câu: "có … hay không". Rất hay dùng khi xác nhận: 動くかどうか確認します.
+  confusableWith: ["g:ka-embedded"]
+  examples:
+    - { ja: "金曜日に 間に合うか どうか 分かりません。", vi: "Tôi không biết có kịp thứ Sáu hay không.", register: neutral }
+    - { ja: "正しく 動くか どうか 確認して ください。", vi: "Hãy kiểm tra xem có chạy đúng không.", register: neutral }
+  questions:
+    - id: g:ka-douka#q1
+      sentence: "修正が 正しい＿＿＿＿ 確認して ください。"
+      vi: "Hãy kiểm tra xem bản sửa có đúng không."
+      accepted: ["かどうか"]
+      nearMiss:
+        - { answer: "か", hint: "Không có từ để hỏi (何, いつ…) thì dùng かどうか" }
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:te-miru
+  jlptLevel: N4
+  syllabusOrder: 58
+  tracks: [jlpt, life, brse]
+  register: neutral
+  pattern: "V て みます"
+  structure: "V て形 ＋ みます"
+  explanationVi: >
+    "Thử làm …" để xem kết quả thế nào. Nhờ người khác thử: ～てみてください.
+  examples:
+    - { ja: "一度 使って みて ください。", vi: "Anh dùng thử một lần xem.", register: neutral }
+    - { ja: "新しい ライブラリを 試して みました。", vi: "Tôi đã thử dùng thư viện mới.", register: neutral }
+  questions:
+    - id: g:te-miru#q1
+      sentence: "この 方法で もう一度 ＿＿＿ みます。（やる）"
+      vi: "Tôi sẽ thử làm lại một lần nữa bằng cách này."
+      accepted: ["やって"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:sa-noun
+  jlptLevel: N4
+  syllabusOrder: 59
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "いA → ～さ（danh từ hóa）"
+  structure: "いA（bỏ い）＋ さ · なA ＋ さ"
+  explanationVi: >
+    Biến tính từ thành danh từ chỉ mức độ: 大きい → 大きさ (kích thước), 暑い → 暑さ (cái nóng),
+    便利 → 便利さ.
+  examples:
+    - { ja: "この 箱の 大きさは どのくらいですか。", vi: "Kích thước cái hộp này khoảng bao nhiêu?", register: neutral }
+    - { ja: "日本の 夏の 暑さに びっくりしました。", vi: "Tôi bất ngờ với cái nóng mùa hè ở Nhật.", register: neutral }
+  questions:
+    - id: g:sa-noun#q1
+      sentence: "この ファイルの 大き＿は 2MBです。"
+      vi: "Dung lượng của file này là 2MB."
+      accepted: ["さ"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
