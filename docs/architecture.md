@@ -195,6 +195,8 @@ Không bao giờ dùng ID tự tăng của SQLite cho nội dung. Đổi slug = 
 - `ai_usage` – `date`, `requests`, `input_tokens`, `output_tokens`
 - `exercise_cards` – `exercise_id`, các trường FSRS, `created_at` – lịch riêng của đề luyện viết/nhập vai (specs S16 phần 2), không nằm trong `cards`
 - `exercise_attempts` – `id`, `exercise_id`, `kind`, `mode` (`ai` | `self`), `status` (`open` | `retry` | `done`), `answer`, `retry_answer`, `turns` (JSON hội thoại nhập vai), `verdict`, `ai_result` (JSON), `self_rating`, `rating`, `created_at`, `graded_at`
+- `reading_cards` – `passage_id`, các trường FSRS, `created_at` – lịch riêng của bài Đọc hiểu (specs S18 G2)
+- `reading_attempts` – `id`, `passage_id`, `answers` (JSON chỉ số đã chọn), `correct`, `total`, `seconds`, `char_count`, `cpm`, `rating`, `created_at`
 
 Ảnh hưởng tới lịch FSRS:
 - `lesson`, `review` → cập nhật FSRS.
