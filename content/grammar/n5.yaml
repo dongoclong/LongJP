@@ -1951,3 +1951,574 @@
       reviewed: false
   source: ai-draft
   reviewed: false
+
+# --- Bài 16 – Trình tự công việc -----------------------------------------------------------------
+
+- id: g:te-te
+  jlptLevel: N5
+  syllabusOrder: 82
+  tracks: [jlpt, brse, life]
+  register: neutral
+  pattern: "V1 て、V2 て、V3（liệt kê hành động）"
+  structure: "V1 て、V2 て、V3"
+  explanationVi: >
+    Nối nhiều hành động theo đúng thứ tự xảy ra; thì của cả câu do động từ cuối quyết định. Hay dùng
+    khi mô tả các bước làm việc.
+  examples:
+    - { ja: "ログインして、ファイルを 選んで、アップロードします。", vi: "Đăng nhập, chọn file rồi tải lên.", register: neutral }
+    - { ja: "昨日は 9時に 会社へ 来て、メールを 読みました。", vi: "Hôm qua 9 giờ tôi đến công ty rồi đọc email.", register: neutral }
+  questions:
+    - id: g:te-te#q1
+      sentence: "ログインし＿＿、ファイルを 選びます。"
+      vi: "Đăng nhập rồi chọn file."
+      accepted: ["て"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:kute-de
+  jlptLevel: N5
+  syllabusOrder: 83
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "いA → くて／N・なA → で"
+  structure: "いA（bỏ い）+ くて／なA・N + で"
+  explanationVi: >
+    Nối tính từ, danh từ với câu sau: 安くて おいしい (rẻ và ngon), 便利で 速い (tiện và nhanh).
+    いい → よくて.
+  examples:
+    - { ja: "この ツールは 便利で 速いです。", vi: "Công cụ này tiện và nhanh.", register: neutral }
+    - { ja: "あの 店は 安くて おいしいです。", vi: "Quán đó rẻ và ngon.", register: neutral }
+  questions:
+    - id: g:kute-de#q1
+      sentence: "あの 店は 安＿＿＿ おいしいです。"
+      vi: "Quán đó rẻ và ngon."
+      accepted: ["くて"]
+      nearMiss:
+        - { answer: "いで", hint: "Tính từ い: bỏ い thêm くて" }
+      source: ai-draft
+      reviewed: false
+    - id: g:kute-de#q2
+      sentence: "この ツールは 便利＿＿ 速いです。"
+      vi: "Công cụ này tiện và nhanh."
+      accepted: ["で"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:te-kara
+  jlptLevel: N5
+  syllabusOrder: 84
+  tracks: [jlpt, brse, life]
+  register: neutral
+  pattern: "V1 て から V2"
+  structure: "V1 て + から、V2"
+  explanationVi: >
+    "Sau khi V1 thì V2" – nhấn mạnh V1 phải xong trước. Hay dùng khi dặn thứ tự công việc.
+  examples:
+    - { ja: "テストを してから リリースします。", vi: "Kiểm thử xong rồi mới phát hành.", register: neutral }
+  questions:
+    - id: g:te-kara#q1
+      sentence: "テストを して＿＿＿ リリースします。"
+      vi: "Kiểm thử xong rồi mới phát hành."
+      accepted: ["から"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:n-wa-n-ga-adj
+  jlptLevel: N5
+  syllabusOrder: 85
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "N1 は N2 が Adj"
+  structure: "N1 は N2 が Adj です"
+  explanationVi: >
+    Miêu tả một đặc điểm của N1: N2 là bộ phận/khía cạnh của N1. 田中さんは 背が 高いです
+    (anh Tanaka cao – "về chiều cao thì cao").
+  examples:
+    - { ja: "田中さんは 背が 高いです。", vi: "Anh Tanaka cao.", register: neutral }
+    - { ja: "この 町は 交通が 便利です。", vi: "Thị trấn này giao thông thuận tiện.", register: neutral }
+  questions:
+    - id: g:n-wa-n-ga-adj#q1
+      sentence: "田中さんは 背＿＿ 高いです。"
+      vi: "Anh Tanaka cao."
+      accepted: ["が"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:douyatte
+  jlptLevel: N5
+  syllabusOrder: 86
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "どうやって"
+  structure: "どうやって V ますか"
+  explanationVi: >
+    Hỏi cách làm, cách đi: "làm thế nào / bằng cách nào". Trả lời thường dùng ～て、～て.
+  examples:
+    - { ja: "会社まで どうやって 行きますか。…駅から バスに 乗って 行きます。", vi: "Đến công ty đi thế nào? …Từ ga đi xe buýt.", register: neutral }
+  questions:
+    - id: g:douyatte#q1
+      sentence: "この アプリは ＿＿＿＿＿ 使いますか。（bằng cách nào）"
+      vi: "Ứng dụng này dùng thế nào?"
+      accepted: ["どうやって"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:dono
+  jlptLevel: N5
+  syllabusOrder: 87
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "どれ／どの N"
+  structure: "どれ（đứng một mình）／どの + N"
+  explanationVi: >
+    Hỏi chọn một trong nhiều thứ: どれ đứng một mình, どの đứng trước danh từ (giống これ／この).
+  confusableWith: ["g:dore"]
+  examples:
+    - { ja: "どの 人が 田中さんですか。…あの 眼鏡の 人です。", vi: "Người nào là anh Tanaka? …Người đeo kính kia.", register: neutral }
+  questions:
+    - id: g:dono#q1
+      sentence: "＿＿＿ 人が 田中さんですか。"
+      vi: "Người nào là anh Tanaka?"
+      accepted: ["どの"]
+      nearMiss:
+        - { answer: "どれ", hint: "Trước danh từ dùng どの" }
+      contrastWith: g:dore
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+# --- Bài 17 – Quy định ở công ty -----------------------------------------------------------------
+
+- id: g:nai-form
+  jlptLevel: N5
+  syllabusOrder: 88
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "Thể ない"
+  structure: "Nhóm 1: đuôi う-hàng → あ-hàng + ない（書く→書かない; う→わ: 買う→買わない）; Nhóm 2: る→ない; Nhóm 3: しない, 来ない（こない）"
+  explanationVi: >
+    Thể phủ định dạng thường, là nền của ～ないでください, ～なければなりません… Đuôi う đổi thành
+    わ (không phải あ): 言う → 言わない. ある → ない.
+  examples:
+    - { ja: "書く → 書かない、買う → 買わない、食べる → 食べない", vi: "viết, mua, ăn (thể ない)", register: neutral }
+    - { ja: "する → しない、来る → 来ない（こない）", vi: "làm, đến (thể ない)", register: neutral }
+  questions:
+    - id: g:nai-form#q1
+      sentence: "買う → ＿＿＿＿（thể ない）"
+      vi: "mua → thể ない"
+      accepted: ["買わない", "かわない"]
+      nearMiss:
+        - { answer: "買あない", hint: "Đuôi う đổi thành わ: 買わない" }
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:naide-kudasai
+  jlptLevel: N5
+  syllabusOrder: 89
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "V ないで ください"
+  structure: "V ない + で ください"
+  explanationVi: >
+    Nhờ, yêu cầu ai đó đừng làm V: "xin đừng V".
+  examples:
+    - { ja: "ここに 荷物を 置かないで ください。", vi: "Xin đừng để hành lý ở đây.", register: neutral }
+  questions:
+    - id: g:naide-kudasai#q1
+      sentence: "ここに 荷物を 置か＿＿＿ ください。"
+      vi: "Xin đừng để hành lý ở đây."
+      accepted: ["ないで"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:nakereba
+  jlptLevel: N5
+  syllabusOrder: 90
+  tracks: [jlpt, brse, life]
+  register: neutral
+  pattern: "V なければ なりません"
+  structure: "V ない（bỏ い）+ ければ なりません"
+  explanationVi: >
+    Bắt buộc: "phải V". Văn nói hay rút gọn: ～なきゃ (casual). Hay gặp trong quy định, spec.
+  confusableWith: ["g:nakutemo"]
+  examples:
+    - { ja: "金曜日までに 報告書を 出さなければ なりません。", vi: "Phải nộp báo cáo trước thứ Sáu.", register: neutral }
+    - { ja: "もう 帰らなきゃ。", vi: "Phải về thôi.", register: casual }
+  questions:
+    - id: g:nakereba#q1
+      sentence: "金曜日までに 報告書を 出さ＿＿＿＿ なりません。"
+      vi: "Phải nộp báo cáo trước thứ Sáu."
+      accepted: ["なければ"]
+      contrastWith: g:nakutemo
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:nakutemo
+  jlptLevel: N5
+  syllabusOrder: 91
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "V なくても いいです"
+  structure: "V ない（bỏ い）+ くても いいです"
+  explanationVi: >
+    Không bắt buộc: "không V cũng được".
+  confusableWith: ["g:nakereba"]
+  examples:
+    - { ja: "明日は 会社へ 来なくても いいです。", vi: "Ngày mai không đến công ty cũng được.", register: neutral }
+  questions:
+    - id: g:nakutemo#q1
+      sentence: "明日は 会社へ 来な＿＿＿ いいです。"
+      vi: "Ngày mai không đến công ty cũng được."
+      accepted: ["くても"]
+      contrastWith: g:nakereba
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:topic-object
+  jlptLevel: N5
+  syllabusOrder: 92
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "N（tân ngữ）は（chủ đề hóa）"
+  structure: "N（tân ngữ）は V"
+  explanationVi: >
+    Đưa tân ngữ lên đầu làm chủ đề: を đổi thành は. Hay dùng khi nói về một việc cụ thể đã nhắc tới:
+    資料は 机の 上に 置いて ください.
+  examples:
+    - { ja: "資料は 机の 上に 置いて ください。", vi: "Tài liệu thì để trên bàn nhé.", register: neutral }
+  questions:
+    - id: g:topic-object#q1
+      sentence: "荷物＿＿ ここに 置いて ください。（chủ đề）"
+      vi: "Hành lý thì để ở đây nhé."
+      accepted: ["は"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:made-ni
+  jlptLevel: N5
+  syllabusOrder: 93
+  tracks: [jlpt, brse, life]
+  register: neutral
+  pattern: "N（thời hạn）までに V"
+  structure: "N（thời hạn）+ までに + V"
+  explanationVi: >
+    Hạn chót: "trước (thời điểm)" – làm xong trước lúc đó. Khác まで (làm liên tục đến lúc đó).
+    Rất hay gặp khi nói deadline.
+  confusableWith: ["g:kara-made"]
+  examples:
+    - { ja: "金曜日までに 返事を ください。", vi: "Xin trả lời trước thứ Sáu.", register: neutral }
+    - { ja: "5時まで 働きます。", vi: "Tôi làm đến 5 giờ. (まで: liên tục đến lúc đó)", register: neutral }
+  questions:
+    - id: g:made-ni#q1
+      sentence: "金曜日＿＿＿＿ 返事を ください。（hạn chót）"
+      vi: "Xin trả lời trước thứ Sáu."
+      accepted: ["までに"]
+      nearMiss:
+        - { answer: "まで", hint: "Hạn chót (làm xong trước lúc đó) là までに" }
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+# --- Bài 18 – Kỹ năng của tôi --------------------------------------------------------------------
+
+- id: g:dictionary-form
+  jlptLevel: N5
+  syllabusOrder: 94
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "Thể từ điển"
+  structure: "Nhóm 1: い-hàng → う-hàng（書きます→書く）; Nhóm 2: ます→る（食べます→食べる）; Nhóm 3: する, 来る（くる）"
+  explanationVi: >
+    Dạng gốc của động từ (tra từ điển ra dạng này), là nền của ～ことができます, ～まえに…
+  examples:
+    - { ja: "書きます → 書く、飲みます → 飲む、食べます → 食べる", vi: "viết, uống, ăn (thể từ điển)", register: neutral }
+  questions:
+    - id: g:dictionary-form#q1
+      sentence: "飲みます → ＿＿＿（thể từ điển）"
+      vi: "uống → thể từ điển"
+      accepted: ["飲む", "のむ"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:koto-ga-dekiru
+  jlptLevel: N5
+  syllabusOrder: 95
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "N／V る こと が できます"
+  structure: "N／V（thể từ điển）こと + が できます"
+  explanationVi: >
+    Khả năng: "có thể V". Với danh từ chỉ kỹ năng thì dùng thẳng: 日本語が できます.
+  examples:
+    - { ja: "わたしは Java を 書く ことが できます。", vi: "Tôi có thể viết Java.", register: neutral }
+    - { ja: "ミラーさんは 日本語が できます。", vi: "Anh Miller biết tiếng Nhật.", register: neutral }
+  questions:
+    - id: g:koto-ga-dekiru#q1
+      sentence: "わたしは Java を 書く＿＿＿が できます。"
+      vi: "Tôi có thể viết Java."
+      accepted: ["こと"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:shumi-koto
+  jlptLevel: N5
+  syllabusOrder: 96
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "趣味は N／V る こと です"
+  structure: "趣味は N です／V（thể từ điển）こと です"
+  explanationVi: >
+    Nói sở thích: động từ phải thêm こと để thành danh từ: 趣味は 写真を 撮る ことです.
+  examples:
+    - { ja: "わたしの 趣味は 写真を 撮る ことです。", vi: "Sở thích của tôi là chụp ảnh.", register: neutral }
+  questions:
+    - id: g:shumi-koto#q1
+      sentence: "わたしの 趣味は 本を 読む＿＿＿です。"
+      vi: "Sở thích của tôi là đọc sách."
+      accepted: ["こと"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:mae-ni
+  jlptLevel: N5
+  syllabusOrder: 97
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "V る／N の／Số lượng まえに"
+  structure: "V（thể từ điển）／N の／khoảng thời gian + まえに"
+  explanationVi: >
+    "Trước khi V / trước N": 寝る まえに (trước khi ngủ), 会議の まえに (trước cuộc họp),
+    3年まえに (3 năm trước). Động từ trước まえに luôn ở thể từ điển, kể cả khi kể chuyện quá khứ.
+  examples:
+    - { ja: "会議の まえに 資料を 読んで ください。", vi: "Hãy đọc tài liệu trước cuộc họp.", register: neutral }
+    - { ja: "日本へ 来る まえに 日本語を 勉強しました。", vi: "Trước khi đến Nhật tôi đã học tiếng Nhật.", register: neutral }
+  questions:
+    - id: g:mae-ni#q1
+      sentence: "会議＿＿ まえに 資料を 読んで ください。"
+      vi: "Hãy đọc tài liệu trước cuộc họp."
+      accepted: ["の"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:nakanaka
+  jlptLevel: N5
+  syllabusOrder: 98
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "なかなか"
+  structure: "なかなか + V（phủ định）"
+  explanationVi: >
+    "Mãi không…, khó mà…" – đi với phủ định: なかなか 終わりません (mãi không xong).
+  examples:
+    - { ja: "この バグは なかなか 直りません。", vi: "Con bug này mãi không sửa được.", register: neutral }
+  questions:
+    - id: g:nakanaka#q1
+      sentence: "この バグは ＿＿＿＿ 直りません。（mãi không）"
+      vi: "Con bug này mãi không sửa được."
+      accepted: ["なかなか"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:zehi
+  jlptLevel: N5
+  syllabusOrder: 99
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "ぜひ"
+  structure: "ぜひ + V たいです／V て ください"
+  explanationVi: >
+    "Nhất định, rất mong" – đi với mong muốn (～たい) hoặc lời mời, nhờ (～てください).
+  examples:
+    - { ja: "ぜひ ベトナムへ 来て ください。", vi: "Nhất định hãy đến Việt Nam nhé.", register: neutral }
+  questions:
+    - id: g:zehi#q1
+      sentence: "＿＿＿ ベトナムへ 来て ください。（nhất định）"
+      vi: "Nhất định hãy đến Việt Nam nhé."
+      accepted: ["ぜひ", "是非"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+# --- Bài 19 – Kinh nghiệm làm việc ---------------------------------------------------------------
+
+- id: g:ta-form
+  jlptLevel: N5
+  syllabusOrder: 100
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "Thể た"
+  structure: "Chia như thể て, đổi て→た, で→だ（書いて→書いた, 飲んで→飲んだ）"
+  explanationVi: >
+    Quá khứ dạng thường. Cách chia giống hệt thể て, chỉ thay て bằng た, で bằng だ.
+  examples:
+    - { ja: "書く → 書いた、飲む → 飲んだ、行く → 行った", vi: "viết, uống, đi (thể た)", register: neutral }
+  questions:
+    - id: g:ta-form#q1
+      sentence: "飲む → ＿＿＿＿（thể た）"
+      vi: "uống → thể た"
+      accepted: ["飲んだ", "のんだ"]
+      nearMiss:
+        - { answer: "飲んた", hint: "で → だ: 飲んで → 飲んだ" }
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:ta-koto-ga-aru
+  jlptLevel: N5
+  syllabusOrder: 101
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "V た こと が あります"
+  structure: "V（thể た）+ こと が あります"
+  explanationVi: >
+    Kinh nghiệm: "đã từng V". Chưa từng: ～た ことが ありません. Không dùng cho việc vừa làm hôm qua.
+  examples:
+    - { ja: "日本の 会社で 働いた ことが あります。", vi: "Tôi đã từng làm ở công ty Nhật.", register: neutral }
+  questions:
+    - id: g:ta-koto-ga-aru#q1
+      sentence: "日本の 会社で 働いた＿＿＿が あります。"
+      vi: "Tôi đã từng làm ở công ty Nhật."
+      accepted: ["こと"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:tari-tari
+  jlptLevel: N5
+  syllabusOrder: 102
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "V1 たり、V2 たり します"
+  structure: "V1 た + り、V2 た + り + します"
+  explanationVi: >
+    Liệt kê vài hành động tiêu biểu (không theo thứ tự, còn việc khác nữa): "lúc thì…, lúc thì…".
+  confusableWith: ["g:te-te"]
+  examples:
+    - { ja: "週末は 映画を 見たり、買い物を したり します。", vi: "Cuối tuần tôi xem phim, đi mua sắm…", register: neutral }
+  questions:
+    - id: g:tari-tari#q1
+      sentence: "週末は 映画を 見＿＿、買い物を したり します。"
+      vi: "Cuối tuần tôi xem phim, đi mua sắm…"
+      accepted: ["たり"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:naru
+  jlptLevel: N5
+  syllabusOrder: 103
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "いA → く なります／N・なA に なります"
+  structure: "いA（bỏ い）+ く なります／N・なA + に なります"
+  explanationVi: >
+    Sự thay đổi: "trở nên…": 寒く なります (trở lạnh), 上手に なります (giỏi lên),
+    エンジニアに なります (trở thành kỹ sư).
+  examples:
+    - { ja: "日本語が 上手に なりました。", vi: "Tiếng Nhật đã giỏi lên.", register: neutral }
+    - { ja: "これから 寒く なります。", vi: "Từ giờ trời sẽ lạnh đi.", register: neutral }
+  questions:
+    - id: g:naru#q1
+      sentence: "日本語が 上手＿＿ なりました。"
+      vi: "Tiếng Nhật đã giỏi lên."
+      accepted: ["に"]
+      source: ai-draft
+      reviewed: false
+    - id: g:naru#q2
+      sentence: "これから 寒＿＿ なります。"
+      vi: "Từ giờ trời sẽ lạnh đi."
+      accepted: ["く"]
+      nearMiss:
+        - { answer: "いに", hint: "Tính từ い: bỏ い thêm く なります" }
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+# --- Bài 20 – Nói chuyện thân mật ----------------------------------------------------------------
+
+- id: g:plain-form
+  jlptLevel: N5
+  syllabusOrder: 104
+  tracks: [jlpt, life]
+  register: casual
+  pattern: "Thể thông thường（普通形）"
+  structure: "V: 書く／書かない／書いた／書かなかった; いA: 高い／高くない／高かった; なA・N: 元気だ／元気じゃない／元気だった"
+  explanationVi: >
+    Dạng không có です／ます, dùng khi nói với bạn bè, người thân, và trong nhiều mẫu ngữ pháp
+    (～と思います, ～でしょう…). Với danh từ và tính từ な, khẳng định hiện tại là だ.
+  examples:
+    - { ja: "明日 会社へ 行く？…うん、行く。", vi: "Mai đi làm không? …Ừ, đi.", register: casual }
+    - { ja: "今日は 暇だ。", vi: "Hôm nay rảnh.", register: casual }
+  questions:
+    - id: g:plain-form#q1
+      sentence: "行きませんでした → ＿＿＿＿＿＿（普通形）"
+      vi: "đã không đi → thể thông thường"
+      accepted: ["行かなかった", "いかなかった"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:plain-speech
+  jlptLevel: N5
+  syllabusOrder: 105
+  tracks: [jlpt, life]
+  register: casual
+  pattern: "Câu văn nói thân mật（dùng 普通形）"
+  structure: "普通形 + ？（lên giọng）; bỏ trợ từ を／は／へ; だ ở cuối câu hỏi thường bỏ"
+  explanationVi: >
+    Khi nói thân mật: câu hỏi không dùng か mà lên giọng (行く？); hay lược bỏ trợ từ; câu hỏi với danh
+    từ, tính từ な thì bỏ だ (暇？). うん = vâng, ううん = không. Không dùng với cấp trên, khách hàng.
+  confusableWith: ["g:plain-form"]
+  examples:
+    - { ja: "コーヒー、飲む？…うん、飲む。", vi: "Uống cà phê không? …Ừ, uống.", register: casual }
+    - { ja: "今 暇？…ううん、忙しい。", vi: "Giờ rảnh không? …Không, bận.", register: casual }
+  questions:
+    - id: g:plain-speech#q1
+      sentence: "「今 暇？」「＿＿＿、忙しい。」（không）"
+      vi: "\"Giờ rảnh không?\" \"Không, bận.\""
+      accepted: ["ううん"]
+      nearMiss:
+        - { answer: "うん", hint: "うん là \"ừ\"; \"không\" là ううん" }
+      register: casual
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
