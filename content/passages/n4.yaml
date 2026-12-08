@@ -1,0 +1,210 @@
+# Đọc hiểu N4 (specs.md S18 G2, roadmap M6b B8) – email, spec, ticket, thông báo trong công ty.
+# Toàn bộ là NHÁP do agent soạn (source: ai-draft, reviewed: false): đoạn văn, câu hỏi, tóm tắt đều tự soạn,
+# không chép đề thi, sách hay tài liệu khách hàng. Tên người, công ty, sản phẩm là hư cấu.
+# Long đọc lại (từ vựng/ngữ pháp có vượt N4 không, kính ngữ có tự nhiên không, đáp án có đúng một cách
+# hiểu không) rồi đổi reviewed: true – chưa duyệt thì màn Đọc hiểu không hiện bài (S8.2).
+# answer: số thứ tự lựa chọn đúng, bắt đầu từ 1.
+
+- id: rd:n4-meeting-change-mail
+  kind: reading
+  jlptLevel: N4
+  tracks: [jlpt, brse]
+  register: formal-written
+  ja: |
+    件名：定例会議の日時変更について
+
+    開発チームの皆様
+
+    お疲れ様です。佐藤です。
+    来週の定例会議ですが、お客様の都合で、水曜日の午後二時から木曜日の午前十時に変わりました。
+    場所は同じ会議室Bです。
+    会議の前に、今週のテスト結果を共有フォルダに入れておいてください。
+    木曜日に参加できない人は、火曜日までに私に連絡してください。
+
+    よろしくお願いします。
+  vi: "Email: họp định kỳ tuần sau đổi từ thứ Tư 14:00 sang thứ Năm 10:00 (vẫn phòng B) do phía khách; trước họp bỏ kết quả test tuần này vào thư mục chung; ai không dự được báo Sato trước thứ Ba."
+  questions:
+    - id: rd:n4-meeting-change-mail#q1
+      promptJa: "会議はいつになりましたか。"
+      choices: ["水曜日の午後二時", "水曜日の午前十時", "木曜日の午前十時", "木曜日の午後二時"]
+      answer: 3
+    - id: rd:n4-meeting-change-mail#q2
+      promptJa: "会議の前に何をしなければなりませんか。"
+      choices: ["会議室を予約する", "テスト結果を共有フォルダに入れる", "お客様に連絡する", "佐藤さんに資料を送る"]
+      answer: 2
+    - id: rd:n4-meeting-change-mail#q3
+      promptJa: "木曜日の会議に出られない人はどうしますか。"
+      choices: ["火曜日までに佐藤さんに連絡する", "水曜日までにお客様に連絡する", "会議のあとで資料を読む", "会議室Bに行く"]
+      answer: 1
+  source: ai-draft
+  reviewed: false
+
+- id: rd:n4-bug-ticket
+  kind: reading
+  jlptLevel: N4
+  tracks: [jlpt, brse]
+  register: formal-written
+  ja: |
+    【不具合】検索画面で結果が表示されない
+
+    ・発生した日：12月3日
+    ・画面：商品検索
+    ・内容：商品名に「ー」（長い音の記号）が入っていると、検索しても結果が一つも出ない。
+    ・「ー」がない商品名なら、正しく表示される。
+    ・スマホでもパソコンでも同じ。
+    ・お客様から、今週中に直してほしいと言われています。
+    担当：リン　　確認：木村
+  vi: "Ticket lỗi: màn tìm sản phẩm không ra kết quả khi tên có dấu trường âm 「ー」; tên không có dấu thì bình thường; lỗi cả trên điện thoại và máy tính; khách muốn sửa trong tuần."
+  questions:
+    - id: rd:n4-bug-ticket#q1
+      promptJa: "どんなときに結果が表示されませんか。"
+      choices: ["スマホで検索したとき", "商品名に「ー」が入っているとき", "商品名が長いとき", "パソコンで検索したとき"]
+      answer: 2
+    - id: rd:n4-bug-ticket#q2
+      promptJa: "お客様は何と言っていますか。"
+      choices: ["今週中に直してほしい", "来週までに説明してほしい", "スマホだけ直してほしい", "検索画面をなくしてほしい"]
+      answer: 1
+  source: ai-draft
+  reviewed: false
+
+- id: rd:n4-release-notice
+  kind: reading
+  jlptLevel: N4
+  tracks: [jlpt, brse]
+  register: formal-written
+  ja: |
+    お知らせ：システムメンテナンスについて
+
+    いつも「ひまわり予約」をご利用いただき、ありがとうございます。
+    新しい機能を追加するため、下の時間にメンテナンスを行います。
+    　12月14日（土）午前一時～午前五時
+    この時間は、予約の確認や変更ができません。
+    メンテナンスが早く終わった場合は、その時からご利用いただけます。
+    ご迷惑をおかけしますが、よろしくお願いいたします。
+  vi: "Thông báo bảo trì hệ thống đặt chỗ 'Himawari': thứ Bảy 14/12 từ 1:00–5:00 sáng để thêm chức năng mới; trong lúc đó không xem/đổi đặt chỗ được; xong sớm thì dùng được ngay."
+  questions:
+    - id: rd:n4-release-notice#q1
+      promptJa: "どうしてメンテナンスをしますか。"
+      choices: ["不具合を直すため", "新しい機能を追加するため", "予約が多いため", "システムが古いため"]
+      answer: 2
+    - id: rd:n4-release-notice#q2
+      promptJa: "メンテナンスが午前三時に終わったら、どうなりますか。"
+      choices: ["午前五時まで使えない", "午前三時から使える", "次の日から使える", "予約の確認だけできる"]
+      answer: 2
+  source: ai-draft
+  reviewed: false
+
+- id: rd:n4-spec-question-mail
+  kind: reading
+  jlptLevel: N4
+  tracks: [jlpt, brse]
+  register: formal-written
+  ja: |
+    件名：会員登録画面の仕様について（質問）
+
+    株式会社あおば　山口様
+
+    いつもお世話になっております。こだまシステムのロンです。
+    会員登録画面について、二つ質問がございます。
+
+    一、電話番号は必ず入力しなければなりませんか。
+    二、パスワードは何文字以上にすればよろしいでしょうか。
+
+    金曜日から作業を始める予定ですので、
+    お手数ですが、木曜日までにお返事いただけますと助かります。
+
+    よろしくお願いいたします。
+  vi: "Email hỏi khách về spec màn đăng ký: số điện thoại có bắt buộc không, mật khẩu tối thiểu mấy ký tự; bắt đầu làm từ thứ Sáu nên xin trả lời trước thứ Năm."
+  questions:
+    - id: rd:n4-spec-question-mail#q1
+      promptJa: "ロンさんは何について質問していますか。"
+      choices: ["会議の日時", "会員登録画面の仕様", "作業の料金", "テストの結果"]
+      answer: 2
+    - id: rd:n4-spec-question-mail#q2
+      promptJa: "どうして木曜日までに返事がほしいのですか。"
+      choices: ["木曜日に会議があるから", "金曜日から作業を始めるから", "木曜日にリリースするから", "山口さんが金曜日に休むから"]
+      answer: 2
+  source: ai-draft
+  reviewed: false
+
+- id: rd:n4-office-rules
+  kind: reading
+  jlptLevel: N4
+  tracks: [jlpt, life, brse]
+  register: neutral
+  ja: |
+    新しく入った方へ
+
+    ・毎朝九時半から五分ぐらい、チームで朝会をします。遅れる場合は、チャットで連絡してください。
+    ・会社のパソコンは、家に持って帰らないでください。
+    ・休みたいときは、一週間前までにリーダーに言ってください。急に休む場合は、朝九時までに電話してください。
+    ・わからないことがあったら、一人で考えすぎないで、すぐ聞いてください。
+  vi: "Hướng dẫn cho người mới: họp sáng 9:30 khoảng 5 phút, trễ thì báo chat; không mang máy công ty về nhà; muốn nghỉ báo leader trước 1 tuần, nghỉ đột xuất gọi điện trước 9:00; không hiểu thì hỏi ngay."
+  questions:
+    - id: rd:n4-office-rules#q1
+      promptJa: "朝会に遅れるとき、どうしますか。"
+      choices: ["電話する", "チャットで連絡する", "リーダーにメールを送る", "何もしなくてもいい"]
+      answer: 2
+    - id: rd:n4-office-rules#q2
+      promptJa: "今朝、急に熱が出て休みたいです。どうしますか。"
+      choices: ["一週間前にリーダーに言う", "九時半の朝会で言う", "朝九時までに電話する", "次の日にチャットで連絡する"]
+      answer: 3
+    - id: rd:n4-office-rules#q3
+      promptJa: "この文に合うものはどれですか。"
+      choices: ["パソコンは家で使ってもいい", "わからないことは一人で考える", "朝会は三十分ぐらいある", "わからないことはすぐ聞いたほうがいい"]
+      answer: 4
+  source: ai-draft
+  reviewed: false
+
+- id: rd:n4-progress-report
+  kind: reading
+  jlptLevel: N4
+  tracks: [jlpt, brse]
+  register: business-chat
+  ja: |
+    お疲れ様です。今週の進捗をご報告します。
+
+    ・ログイン機能：開発とテストが終わりました。
+    ・お知らせ一覧画面：開発は八割ぐらい終わっています。テストは来週の月曜日から始めます。
+    ・メール送信機能：お客様からの仕様の返事を待っているので、まだ始めていません。
+
+    お知らせ一覧画面は、予定より二日ぐらい遅れていますが、リリースの日には間に合う予定です。
+    何かあれば、またご連絡します。
+  vi: "Báo cáo tiến độ tuần: đăng nhập xong cả dev và test; màn danh sách thông báo dev ~80%, test từ thứ Hai, trễ khoảng 2 ngày nhưng kịp ngày phát hành; chức năng gửi mail chưa bắt đầu vì đang chờ khách trả lời spec."
+  questions:
+    - id: rd:n4-progress-report#q1
+      promptJa: "メール送信機能をまだ始めていないのはどうしてですか。"
+      choices: ["テストが終わっていないから", "お客様の返事を待っているから", "ログイン機能が遅れているから", "リリースの日が変わったから"]
+      answer: 2
+    - id: rd:n4-progress-report#q2
+      promptJa: "お知らせ一覧画面について、正しいものはどれですか。"
+      choices: ["テストはもう終わった", "予定より少し遅れているが、リリースには間に合う", "リリースに間に合わない", "まだ始めていない"]
+      answer: 2
+  source: ai-draft
+  reviewed: false
+
+- id: rd:n4-leave-request
+  kind: reading
+  jlptLevel: N4
+  tracks: [jlpt, life, brse]
+  register: business-chat
+  ja: |
+    中村さん
+
+    お疲れ様です。グエンです。
+    来月の十日から十四日まで、国に帰るため、休みをいただきたいと思っています。
+    休みの間の作業は、ハさんに頼んでおきました。
+    引き継ぎの資料は、来週の金曜日までに作ります。
+    お忙しいところすみませんが、ご確認をお願いします。
+  vi: "Tin xin nghỉ: Nguyễn muốn nghỉ 10–14 tháng sau để về nước; đã nhờ chị Hà làm thay; sẽ làm tài liệu bàn giao trước thứ Sáu tuần sau; nhờ anh Nakamura xác nhận."
+  questions:
+    - id: rd:n4-leave-request#q1
+      promptJa: "グエンさんはどうして休みますか。"
+      choices: ["病気だから", "国に帰るから", "引っ越しするから", "研修があるから"]
+      answer: 2
+    - id: rd:n4-leave-request#q2
+      promptJa: "グエンさんが休んでいる間、作業をするのはだれですか。"
+      choices: ["中村さん", "グエンさん", "ハさん", "まだ決まっていない"]
+      answer: 3
+  source: ai-draft
+  reviewed: false

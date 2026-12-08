@@ -1,0 +1,130 @@
+# Đọc hiểu N5 (specs.md S18 G2, roadmap M6b B8).
+# Toàn bộ là NHÁP do agent soạn (source: ai-draft, reviewed: false): đoạn văn, câu hỏi, tóm tắt đều tự soạn,
+# không chép đề thi hay sách. Tên người, công ty, địa điểm là hư cấu.
+# Long đọc lại (từ vựng/ngữ pháp có vượt N5 không, đáp án có đúng một cách hiểu không) rồi đổi
+# reviewed: true – chưa duyệt thì màn Đọc hiểu không hiện bài (S8.2).
+# answer: số thứ tự lựa chọn đúng, bắt đầu từ 1.
+
+- id: rd:n5-office-memo
+  kind: reading
+  jlptLevel: N5
+  tracks: [jlpt, life, brse]
+  register: neutral
+  ja: |
+    みなさんへ
+
+    あしたの　かいぎは　ごぜん　十時からです。
+    かいぎしつは　三がいの　大きい　へやです。
+    のみものは　ありません。じぶんで　もって　きて　ください。
+    かいぎの　あとで、みんなで　ひるごはんを　たべます。
+
+    やまもと
+  vi: "Thông báo: họp sáng mai từ 10 giờ ở phòng lớn tầng 3, tự mang đồ uống, họp xong ăn trưa cùng nhau."
+  questions:
+    - id: rd:n5-office-memo#q1
+      promptJa: "かいぎは　どこで　しますか。"
+      choices: ["二かいの　小さい　へや", "三がいの　大きい　へや", "三がいの　小さい　へや", "しょくどう"]
+      answer: 2
+    - id: rd:n5-office-memo#q2
+      promptJa: "かいぎに　なにを　もって　いきますか。"
+      choices: ["ひるごはん", "のみもの", "かさ", "なにも　もって　いきません"]
+      answer: 2
+  source: ai-draft
+  reviewed: false
+
+- id: rd:n5-new-colleague
+  kind: reading
+  jlptLevel: N5
+  tracks: [jlpt, life, brse]
+  register: neutral
+  ja: |
+    はじめまして。わたしは　グエン・ミンです。ベトナムの　ハノイから　きました。
+    きょうから　この　かいしゃで　はたらきます。しごとは　プログラマーです。
+    にほんごは　まだ　あまり　じょうずじゃ　ありません。でも、まいにち　べんきょうして　います。
+    しゅみは　サッカーと　りょうりです。
+    どうぞ　よろしく　おねがいします。
+  vi: "Tự giới thiệu của Minh: người Hà Nội, lập trình viên, vào công ty từ hôm nay, tiếng Nhật chưa giỏi nhưng học mỗi ngày, thích bóng đá và nấu ăn."
+  questions:
+    - id: rd:n5-new-colleague#q1
+      promptJa: "グエンさんの　しごとは　なんですか。"
+      choices: ["せんせい", "いしゃ", "プログラマー", "がくせい"]
+      answer: 3
+    - id: rd:n5-new-colleague#q2
+      promptJa: "グエンさんに　ついて　ただしい　ものは　どれですか。"
+      choices: ["にほんごが　とても　じょうずです", "まいにち　にほんごを　べんきょうして　います", "きのうから　この　かいしゃで　はたらいて　います", "しゅみは　テニスです"]
+      answer: 2
+  source: ai-draft
+  reviewed: false
+
+- id: rd:n5-closed-day
+  kind: reading
+  jlptLevel: N5
+  tracks: [jlpt, life]
+  register: neutral
+  ja: |
+    おしらせ
+
+    らいしゅうの　月よう日は　やすみです。
+    火よう日から　金よう日までは　ごぜん　九時から　ごご　六時まで　あいて　います。
+    土よう日は　ごご　三時までです。日よう日は　やすみです。
+
+    みどり図書館
+  vi: "Thông báo của thư viện: thứ Hai tuần sau nghỉ; thứ Ba–thứ Sáu mở 9:00–18:00; thứ Bảy đến 15:00; Chủ nhật nghỉ."
+  questions:
+    - id: rd:n5-closed-day#q1
+      promptJa: "らいしゅうの　土よう日、なん時まで　あいて　いますか。"
+      choices: ["ごぜん　九時", "ごご　三時", "ごご　六時", "あいて　いません"]
+      answer: 2
+    - id: rd:n5-closed-day#q2
+      promptJa: "らいしゅう、やすみの　日は　いつですか。"
+      choices: ["月よう日だけ", "日よう日だけ", "月よう日と　日よう日", "土よう日と　日よう日"]
+      answer: 3
+  source: ai-draft
+  reviewed: false
+
+- id: rd:n5-chat-late
+  kind: reading
+  jlptLevel: N5
+  tracks: [jlpt, life, brse]
+  register: casual
+  ja: |
+    たなか：おはよう。ごめん、でんしゃが　おくれて　いるから、すこし　おそく　なる。
+    たなか：十時の　かいぎには　まにあうと　おもう。
+    すずき：わかった。しりょうは　わたしが　コピーして　おくね。
+    たなか：ありがとう！　えきに　ついたら　また　れんらくする。
+  vi: "Chat: Tanaka đến muộn vì tàu trễ nhưng nghĩ vẫn kịp họp 10 giờ; Suzuki sẽ photo tài liệu; Tanaka đến ga sẽ báo lại."
+  questions:
+    - id: rd:n5-chat-late#q1
+      promptJa: "たなかさんは　どうして　おそく　なりますか。"
+      choices: ["あさ　おきるのが　おそかったから", "でんしゃが　おくれて　いるから", "びょうきだから", "しりょうを　コピーするから"]
+      answer: 2
+    - id: rd:n5-chat-late#q2
+      promptJa: "しりょうを　コピーするのは　だれですか。"
+      choices: ["たなかさん", "すずきさん", "たなかさんと　すずきさん", "かいぎの　ひと"]
+      answer: 2
+  source: ai-draft
+  reviewed: false
+
+- id: rd:n5-weekend
+  kind: reading
+  jlptLevel: N5
+  tracks: [jlpt, life]
+  register: neutral
+  ja: |
+    せんしゅうの　日よう日、ともだちと　うみへ　いきました。
+    あさ　七時に　うちを　でて、くるまで　二じかん　かかりました。
+    てんきが　よくて、うみは　とても　きれいでした。
+    ひるごはんに　さかなを　たべました。おいしかったです。
+    でも、かえりは　みちが　こんで　いて、四じかん　かかりました。
+  vi: "Chủ nhật tuần trước đi biển với bạn: đi xe mất 2 tiếng, trời đẹp, ăn cá trưa; về bị tắc đường mất 4 tiếng."
+  questions:
+    - id: rd:n5-weekend#q1
+      promptJa: "うみまで　なんじかん　かかりましたか。"
+      choices: ["一じかん", "二じかん", "四じかん", "七じかん"]
+      answer: 2
+    - id: rd:n5-weekend#q2
+      promptJa: "かえりは　どうでしたか。"
+      choices: ["みちが　すいて　いました", "でんしゃで　かえりました", "みちが　こんで　いました", "あめが　ふりました"]
+      answer: 3
+  source: ai-draft
+  reviewed: false
