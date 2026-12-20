@@ -122,9 +122,9 @@ Mọi phần tử chứa tiếng Nhật có `lang="ja"`.
 
 ### 5.1 Khung app
 
-- **Desktop (≥ 1024px):** thanh điều hướng dọc bên trái rộng 64px (chỉ icon + tooltip + phím tắt `g d`, `g r`…), nội dung ở giữa, rộng tối đa 960px.
+- **Desktop (≥ 1024px):** thanh điều hướng dọc bên trái rộng 80px: icon + tên tiếng Việt + tên tiếng Nhật nhỏ bên dưới (Long chốt 2026-12-20 – chỉ icon khó nhận ra), tooltip có phím tắt `g d`, `g r`…; nội dung ở giữa, rộng tối đa 960px.
 - **Tablet (640–1023px):** như desktop, nội dung full width có lề 24px.
-- **Mobile (< 640px):** thanh điều hướng dưới cùng 5 mục (Hôm nay, Ôn, Học, Nói, Thêm). Màn Review/Lesson ẩn thanh điều hướng để tập trung.
+- **Mobile (< 640px):** thanh điều hướng dưới cùng 5 mục (Hôm nay, Ôn, Học, Nói, Thêm), mỗi mục cũng có tên tiếng Việt + tiếng Nhật. Màn Review/Lesson ẩn thanh điều hướng để tập trung.
 - Căn **trái** cho mọi màn có danh sách/nội dung đọc. Căn **giữa** chỉ cho câu hỏi trong Review/Lesson/Shadowing.
 
 ### 5.2 Dashboard – "Hôm nay"

@@ -18,7 +18,7 @@
 | M5c – Telegram bot cấp 1–2 | ✅ Merge (PR #8, 2026-12-05) | M5, M5b | Mặc định ở specs S15.1; chưa thử với bot thật |
 | M6 – Mining + AI (+ bot cấp 3) | ✅ Merge (PR #9 phần 1, 2026-12-05; PR #11 phần 2, 2026-12-07) | M5 | 2 PR – specs S16 |
 | M6.5 – Giáo trình theo bài + dữ liệu N5–N3 | ✅ Merge (PR #10, 2026-12-07) | M6 phần 1 | specs S17 – Long ưu tiên trước M6 phần 2 |
-| M6b – Lấp khoảng trống BrSE | 🔨 Phần 1 chờ PR (`m6b-brse-gaps`): G1, G2, G3, G8a, G8c | M6 | specs S18. Phần 2 (G8b, G8d, G4–G6) hoãn tới N3 – Long chốt 2026-12-20 |
+| M6b – Lấp khoảng trống BrSE | ✅ Phần 1 merge (PR #14, #15, 2026-12-20): G1, G2, G3, G8a, G8c; nhãn Việt + Nhật trên thanh điều hướng (`m6b-nav-labels`) | M6 | specs S18. Phần 2 (G8b, G8d, G4–G6) hoãn tới N3 – Long chốt 2026-12-20 |
 | M7 – Nội dung N4, N3, BrSE + thi thử | ⬜ | M5, M6 | |
 
 Test case chuẩn phải pass theo milestone:
