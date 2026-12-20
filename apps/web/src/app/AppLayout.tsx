@@ -2,8 +2,9 @@
  * App shell (design.md §5.1): 64px icon rail on the left from 1024px, bottom bar below.
  * Every destination has a visible shortcut ("g d", "g r"…), shown in the tooltip.
  */
-import type { ReactNode } from 'react';
-import { NavLink, Outlet, useNavigate } from 'react-router';
+import { type ReactNode, useEffect, useState } from 'react';
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router';
+import { Kbd } from '@/components/common/Kbd';
 import { CelebrationHost } from '@/components/streak/CelebrationHost';
 import { vi } from '@/i18n/vi';
 import { useHotkeys } from '@/lib/hotkeys';
@@ -34,6 +35,8 @@ const ICONS: Record<string, ReactNode> = {
   mining: <path d="M5 19 13 11M9 5c4-1 8 1 10 5M13 11l3-3" {...stroke} />,
   // a pen nib: "Luyện viết"
   writing: <path d="M5 19l3.5-1 10-10-2.5-2.5-10 10L5 19ZM14 6.5l2.5 2.5" {...stroke} />,
+  // a speech bubble: "Nói"
+  speaking: <path d="M5 6.5h14v9H10l-4 3v-3H5Z" {...stroke} />,
   // an open book: "Đọc hiểu"
   reading: (
     <path
@@ -42,23 +45,45 @@ const ICONS: Record<string, ReactNode> = {
     />
   ),
   settings: <path d="M5 7h14M5 12h14M5 17h14" {...stroke} />,
+  // three dots: "Thêm" (phones)
+  more: (
+    <>
+      <circle cx="6" cy="12" r="1.3" fill="currentColor" />
+      <circle cx="12" cy="12" r="1.3" fill="currentColor" />
+      <circle cx="18" cy="12" r="1.3" fill="currentColor" />
+    </>
+  ),
 };
 
+/** `phone`: one of the 4 destinations of the phone bar (design.md §5.1); the rest go under "Thêm". */
+const ESC = 'Escape';
+const ITEM =
+  'flex min-h-11 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] whitespace-nowrap sm:text-xs transition-colors duration-[var(--dur-fast)] lg:h-12 lg:flex-none';
+
 const NAV = [
-  { key: 'today', to: ROUTES.dashboard, label: vi.nav.today, hotkey: 'g d' },
-  { key: 'review', to: ROUTES.review, label: vi.nav.review, hotkey: 'g r' },
+  { key: 'today', to: ROUTES.dashboard, label: vi.nav.today, hotkey: 'g d', phone: true },
+  { key: 'review', to: ROUTES.review, label: vi.nav.review, hotkey: 'g r', phone: true },
   // "Học" opens the curriculum (specs.md S17); "Học mới" on Today still takes the head of the queue
-  { key: 'lesson', to: ROUTES.curriculum, label: vi.nav.lesson, hotkey: 'g l' },
-  { key: 'stats', to: ROUTES.stats, label: vi.nav.stats, hotkey: 'g t' },
-  { key: 'writing', to: ROUTES.writing, label: vi.nav.writing, hotkey: 'g w' },
-  { key: 'reading', to: ROUTES.reading, label: vi.nav.reading, hotkey: 'g o' },
-  { key: 'mining', to: ROUTES.mining, label: vi.nav.mining, hotkey: 'g m' },
-  { key: 'settings', to: ROUTES.settings, label: vi.nav.settings, hotkey: 'g s' },
+  { key: 'lesson', to: ROUTES.curriculum, label: vi.nav.lesson, hotkey: 'g l', phone: true },
+  { key: 'speaking', to: ROUTES.speaking, label: vi.nav.speaking, hotkey: 'g n', phone: true },
+  { key: 'stats', to: ROUTES.stats, label: vi.nav.stats, hotkey: 'g t', phone: false },
+  { key: 'writing', to: ROUTES.writing, label: vi.nav.writing, hotkey: 'g w', phone: false },
+  { key: 'reading', to: ROUTES.reading, label: vi.nav.reading, hotkey: 'g o', phone: false },
+  { key: 'mining', to: ROUTES.mining, label: vi.nav.mining, hotkey: 'g m', phone: false },
+  { key: 'settings', to: ROUTES.settings, label: vi.nav.settings, hotkey: 'g s', phone: false },
 ] as const;
+const MORE = NAV.filter((n) => !n.phone);
 
 export function AppLayout() {
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const [moreOpen, setMoreOpen] = useState(false);
   useHotkeys(Object.fromEntries(NAV.map((n) => [n.hotkey, () => navigate(n.to)])));
+  useHotkeys({ [ESC]: () => setMoreOpen(false) }, { enabled: moreOpen });
+  // the menu closes once a destination is chosen
+  // biome-ignore lint/correctness/useExhaustiveDependencies: on navigation only
+  useEffect(() => setMoreOpen(false), [pathname]);
+  const inMore = MORE.some((n) => pathname.startsWith(n.to));
 
   return (
     <div className="min-h-dvh lg:pl-16">
@@ -74,7 +99,8 @@ export function AppLayout() {
             title={`${n.label} (${n.hotkey})`}
             className={({ isActive }) =>
               cn(
-                'flex min-h-11 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] whitespace-nowrap sm:text-xs transition-colors duration-[var(--dur-fast)] lg:h-12 lg:flex-none',
+                ITEM,
+                !n.phone && 'max-sm:hidden',
                 isActive ? 'text-primary' : 'text-muted-foreground hover:text-foreground',
               )
             }
@@ -85,7 +111,52 @@ export function AppLayout() {
             <span className="lg:sr-only">{n.label}</span>
           </NavLink>
         ))}
+        {/* phones: the other destinations under "Thêm" (design.md §5.1) */}
+        <button
+          type="button"
+          aria-expanded={moreOpen}
+          aria-controls="nav-more"
+          onClick={() => setMoreOpen((o) => !o)}
+          className={cn(
+            ITEM,
+            'sm:hidden',
+            moreOpen || inMore ? 'text-primary' : 'text-muted-foreground hover:text-foreground',
+          )}
+        >
+          <svg viewBox="0 0 24 24" className="size-6" aria-hidden="true">
+            {ICONS.more}
+          </svg>
+          <span>{vi.nav.more}</span>
+        </button>
       </nav>
+      {moreOpen && (
+        <div
+          id="nav-more"
+          className="fixed inset-x-0 bottom-14 z-10 border-t bg-card px-2 py-2 shadow-lg sm:hidden"
+        >
+          <ul className="flex flex-col">
+            {MORE.map((n) => (
+              <li key={n.key}>
+                <NavLink
+                  to={n.to}
+                  className={({ isActive }) =>
+                    cn(
+                      'flex min-h-11 items-center gap-3 rounded-md px-3 text-sm',
+                      isActive ? 'text-primary' : 'text-foreground hover:bg-muted',
+                    )
+                  }
+                >
+                  <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true">
+                    {ICONS[n.key]}
+                  </svg>
+                  <span className="flex-1">{n.label}</span>
+                  <Kbd>{n.hotkey}</Kbd>
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       <main className="mx-auto max-w-[960px] px-4 pt-6 pb-24 sm:px-6 lg:pb-12">
         <Outlet />
       </main>

@@ -653,7 +653,7 @@ Long chốt 2026-12-07 (brse-competency mục 6):
 - Màn **Nói** (`/speaking`, phím `g n`, một mục trên thanh điều hướng – design.md §5.1 "Nói") có tab **Shadowing** và **Buổi nói thật**; Nói với AI, Read-aloud thêm tab sau.
 - **Câu luyện:** (1) câu ví dụ Tatoeba của từ đã học (`status ∈ {learning, learned}`); (2) item cá nhân `u:` đã có câu đúng (S13). Không cần micro, không chấm tự động, không AI.
 - **Phiên:** 10 câu (`settings.shadowingPerSession`, 5–30), mỗi câu một lần. Thứ tự: câu có lần tự chấm gần nhất là **Chưa** → câu chưa luyện bao giờ (theo thứ tự học của từ) → **Tạm** → **Tốt** (luyện lâu nhất trước).
-- **Một câu:** câu tiếng Nhật giữa màn (furigana khi có, `H`), nghĩa tiếng Việt nếu có. Tự phát giọng đọc khi hiện câu; `R` nghe lại; `T` đổi tốc độ 0.75 → 1.0 → 1.25 (bắt đầu từ tốc độ ở Settings); `1`/`2`/`3` = Tốt/Tạm/Chưa → ghi `shadowing_logs` (`item_id` = ID câu `s:…` hoặc `u:…`) → câu tiếp; `Esc` thoát. Không có giọng ja-JP → hiện hướng dẫn, vẫn tự chấm được.
+- **Một câu:** câu tiếng Nhật giữa màn (furigana khi có, `H`), nghĩa tiếng Việt nếu có. Tự phát giọng đọc khi hiện câu; `R` nghe lại; `S` đổi tốc độ 0.75 → 1.0 → 1.25 (cùng phím, cùng lựa chọn tốc độ với Review/Settings); `1`/`2`/`3` = Tốt/Tạm/Chưa → ghi `shadowing_logs` (`item_id` = ID câu `s:…` hoặc `u:…`) → câu tiếp; `Esc` thoát. Không có giọng ja-JP → hiện hướng dẫn, vẫn tự chấm được.
 - Shadowing **không** tính ngày học streak (S3.1: chỉ Review/Lesson).
 
 **Chi tiết G8c – Real-talk log** (mặc định agent chọn 2026-12-20, Long đổi được):

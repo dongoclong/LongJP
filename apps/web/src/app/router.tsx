@@ -49,6 +49,9 @@ const WritingPage = lazy(() =>
 const ReadingPage = lazy(() =>
   import('@/features/reading/pages/ReadingPage').then((m) => ({ default: m.ReadingPage })),
 );
+const SpeakingPage = lazy(() =>
+  import('@/features/speaking/pages/SpeakingPage').then((m) => ({ default: m.SpeakingPage })),
+);
 const MeaningsReviewPage = lazy(() =>
   import('@/features/meanings/pages/MeaningsReviewPage').then((m) => ({
     default: m.MeaningsReviewPage,
@@ -77,6 +80,7 @@ export function createAppRouter() {
         { path: ROUTES.stats, element: page(<StatsPage />) },
         { path: ROUTES.writing, element: page(<WritingPage />) },
         { path: ROUTES.reading, element: page(<ReadingPage />) },
+        { path: ROUTES.speaking, element: page(<SpeakingPage />) },
         { path: ROUTES.meanings, element: page(<MeaningsReviewPage />) },
         { path: ROUTES.mining, element: page(<MiningPage />) },
         { path: ROUTES.streak, element: page(<StreakPage />) },

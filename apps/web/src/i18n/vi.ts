@@ -12,6 +12,8 @@ export const vi = {
     mining: 'Đào từ',
     writing: 'Viết',
     reading: 'Đọc',
+    speaking: 'Nói',
+    more: 'Thêm',
     settings: 'Cài đặt',
     streak: 'Chuỗi ngày học',
   },
@@ -620,6 +622,29 @@ export const vi = {
     trendPoint: (day: string, cpm: number, c: number, t: number) =>
       `${day}: ${cpm} chữ/phút, ${c}/${t} đúng`,
     keys: { choose: 'chọn đáp án', move: 'câu trước/sau', submit: 'nộp' },
+  },
+  speaking: {
+    title: 'Nói',
+    intro: 'Luyện nói không cần micro. Không tính vào chuỗi ngày học.',
+    tabs: { shadowing: 'Shadowing', realTalk: 'Buổi nói thật' },
+    shadowing: {
+      intro:
+        'Nghe câu, nói theo thành tiếng, rồi tự đánh giá. Câu lấy từ từ đã học và câu của bạn.',
+      empty: 'Chưa có câu để luyện – học vài từ (Học) hoặc thêm câu từ buổi nói thật.',
+      today: (n: number) => `Hôm nay đã luyện ${n} câu`,
+      progress: (i: number, n: number) => `${i}/${n}`,
+      word: (w: string) => `từ: ${w}`,
+      personal: 'Câu của bạn',
+      last: { good: 'Lần trước: Tốt', ok: 'Lần trước: Tạm', 'not-yet': 'Lần trước: Chưa' },
+      noVoice:
+        'Máy chưa có giọng đọc tiếng Nhật – vẫn tự đọc và tự đánh giá được. Xem hướng dẫn ở Cài đặt.',
+      prompt: 'Nói theo câu này, rồi tự đánh giá:',
+      rate: { good: 'Tốt', ok: 'Tạm', 'not-yet': 'Chưa' },
+      done: (n: number) => `Xong phiên: ${n} câu.`,
+      again: 'Phiên mới',
+      error: 'Có lỗi – thử lại.',
+      keys: { listen: 'nghe lại', speed: 'tốc độ', furigana: 'furigana', rate: 'tự đánh giá' },
+    },
   },
   meanings: {
     title: 'Duyệt nghĩa tiếng Việt',
