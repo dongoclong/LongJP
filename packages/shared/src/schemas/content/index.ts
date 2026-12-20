@@ -8,7 +8,7 @@ import {
   ruleSchema,
   templateSchema,
 } from './items';
-import { curriculumSchema, migrationSchema, syllabusSchema } from './meta';
+import { brseTermsSchema, curriculumSchema, migrationSchema, syllabusSchema } from './meta';
 import { hanVietOverrideSchema, kanjiOverrideSchema, vocabOverrideSchema } from './overrides';
 
 export * from './common';
@@ -31,6 +31,7 @@ export const CONTENT_FILE_KINDS = {
   syllabus: syllabusSchema,
   curriculum: curriculumSchema,
   migration: migrationSchema,
+  'brse-terms': brseTermsSchema,
 } as const;
 export type ContentFileKind = keyof typeof CONTENT_FILE_KINDS;
 
@@ -58,6 +59,7 @@ export function contentKindForPath(relativePath: string): ContentFileKind | null
     return byName[name] ?? null;
   }
   if (p === 'overrides/han-viet.yaml') return 'han-viet';
+  if (p === 'brse/terms.yaml') return 'brse-terms';
   const byDir: [string, ContentFileKind][] = [
     ['rules/', 'rules'],
     ['grammar/', 'grammar'],

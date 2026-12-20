@@ -65,3 +65,22 @@ export const curriculumSchema = z
     }
   });
 export type CurriculumContent = z.infer<typeof curriculumSchema>;
+
+/**
+ * content/brse/terms.yaml – IT terms by project stage (brse-competency.md 5.1, specs.md S19).
+ * Only the written form: reading and meanings come from JMdict at build time (CLAUDE.md – never
+ * written by hand). A term not in JMdict is reported, not invented.
+ */
+export const brseTermsSchema = z.strictObject({
+  stages: z
+    .array(
+      z.strictObject({
+        /** Tag put on the words, e.g. `stage-test`. */
+        tag: z.string().regex(/^stage-[a-z]+(?:-[a-z]+)*$/, 'tag must be "stage-<kebab>"'),
+        titleVi: z.string().trim().min(1),
+        terms: z.array(z.string().trim().min(1)).min(1),
+      }),
+    )
+    .min(1),
+});
+export type BrseTermsContent = z.infer<typeof brseTermsSchema>;

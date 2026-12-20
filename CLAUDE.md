@@ -1,7 +1,7 @@
 # CLAUDE.md – nihongo-app
 
 App học tiếng Nhật cá nhân của Long (backend dev, đang N5–N4, mục tiêu N3 cứng → N2 để làm BrSE ở Nhật).
-Học theo mẹo (rule), bài luyện gõ phím, kiểm tra định kỳ dạng đề JLPT, ưu tiên nghe, mọi câu có văn phong. Chạy local trên macOS (máy chính của Long), CI trên GitHub Actions.
+Học để giao tiếp (chuẩn ngữ pháp), học theo mẹo (rule), bài luyện gõ phím, kiểm tra định kỳ dạng đề JLPT, ưu tiên nghe, mọi câu có văn phong. Phát triển trên macOS (máy chính của Long); bản dùng hằng ngày chạy 24/7 trên một máy ảo Azure for Students riêng (ADR 011, `docs/deploy.md`); CI trên GitHub Actions.
 
 ## Đọc theo thứ tự trước khi làm bất cứ gì
 
@@ -81,7 +81,7 @@ Agent **không được tự viết ra** các dữ liệu sau vào `content/`, s
 - **Mọi item phải có `register`** và ít nhất một `track`.
 - **AI là tùy chọn.** App phải chạy đầy đủ khi `AI_ENABLED=false` (specs.md S7).
 - **Server là nơi chấm điểm cuối cùng.** FE chấm trước để phản hồi nhanh bằng chung hàm trong `packages/shared`.
-- Không thêm dịch vụ trả phí, không thêm hosting. Thư viện mới phải có lý do; quyết định lớn → ADR.
+- Không thêm dịch vụ trả phí. Hosting duy nhất: **một máy ảo riêng** của Long (Azure for Students – ADR 011, Long chốt 2026-12-20); không thêm dịch vụ hosting/cloud nào khác khi Long chưa đồng ý. Thư viện mới phải có lý do; quyết định lớn → ADR.
 
 ## Ngôn ngữ
 

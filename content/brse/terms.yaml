@@ -1,0 +1,26 @@
+# Thuật ngữ IT theo giai đoạn dự án (specs.md S19, brse-competency.md 5.1 – danh sách do Long viết).
+# Chỉ ghi CHỮ VIẾT. Cách đọc và nghĩa lấy từ JMdict lúc build (CLAUDE.md: không tự viết).
+# Từ đã có trong danh sách JLPT → chỉ gắn thêm track brse + tag giai đoạn.
+# Từ không có trong JMdict (vd. 要件定義書, 外部設計) → build báo "not in JMdict", không tạo item.
+stages:
+  - tag: stage-proposal
+    titleVi: "Đề xuất, hợp đồng"
+    terms: [提案書, 見積書, 見積もり, 工数, 人月, 請負契約, 準委任契約, 納期]
+  - tag: stage-requirements
+    titleVi: "Yêu cầu"
+    terms: [要件, 要件定義, 要件定義書, 業務フロー, 機能要件, 非機能要件]
+  - tag: stage-design
+    titleVi: "Thiết kế"
+    terms: [設計, 基本設計, 外部設計, 詳細設計, 内部設計, 画面設計, 仕様]
+  - tag: stage-development
+    titleVi: "Phát triển"
+    terms: [製造, 実装, コードレビュー, 改修, 修正, 影響範囲]
+  - tag: stage-test
+    titleVi: "Test"
+    terms: [単体テスト, 結合テスト, 総合テスト, 受入テスト, テスト仕様書, 不具合]
+  - tag: stage-release
+    titleVi: "Phát hành, vận hành"
+    terms: [リリース, 本番環境, 検収, 保守, 運用, 障害, 障害対応]
+  - tag: stage-management
+    titleVi: "Quản lý"
+    terms: [進捗, 工程, 課題管理表, 議事録, 報告書, 仕様変更, リスク, 確認, 共有, 対応]

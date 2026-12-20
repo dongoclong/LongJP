@@ -8,6 +8,7 @@
 import type { JlptLevel } from '@nihongo/shared';
 import type { HanVietOverride, KanjiOverride } from '@nihongo/shared/content';
 import { type AuthoredContent, addAuthoredItems, ruleOrder } from './authored';
+import { applyBrseTerms, resolveBrseTerms } from './brse';
 import { checkLinks, checkRequireCycles } from './checks';
 import { addCurriculum } from './curriculum';
 import { addKanjiItems } from './kanji';
@@ -105,6 +106,18 @@ export function assembleContent(authored: AuthoredContent, src: LoadedSources): 
     }
   }
   addVocabItems(state, { candidates, words: src.words, overrides: vocabOverrides, ruleRank: rank });
+  // BrSE IT terms (S19): tag the JLPT words, add the others (reading/meanings from JMdict)
+  const brse = applyBrseTerms(
+    state,
+    resolveBrseTerms(authored.brseTerms, src.index),
+    src.lists.levelBySeq,
+  );
+  addVocabItems(state, {
+    candidates: brse,
+    words: src.words,
+    overrides: vocabOverrides,
+    ruleRank: rank,
+  });
 
   for (const id of kanjiOverrides.keys()) {
     if (!state.items.has(id))
