@@ -8,8 +8,8 @@
 
 - **Milestone:** **M6b – Lấp khoảng trống BrSE** (M6 phần 2 merge PR #11, 2026-12-07)
 - **Branch:** `m6b-brse-gaps`
-- **Bước đang làm:** – (B11a docs xong).
-- **Bước tiếp theo:** B11b – Shadowing API (`apps/api/src/services/shadowing.ts`, `routes/shadowing.ts`: `GET /api/shadowing/session`, `POST /api/shadowing/logs`) + test.
+- **Bước đang làm:** – (B11b xong).
+- **Bước tiếp theo:** B11c – màn Nói `/speaking` (`g n`, mục "Nói" thay vì thêm mục mới cho từng bài – thanh dưới mobile đã 8 mục) với tab Shadowing; `apps/web/src/features/speaking/*` + e2e.
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -23,7 +23,7 @@ Long chốt 2026-12-07 (specs S18): G1 nháp đủ 86 điểm ngữ pháp N4; G2
 - [x] B9 G3: kind `translate-ja` (978 đề Tatoeba đổi chiều `x:tatoeba-ja:<id>` + YAML có `terms`), prompt chấm riêng (`GRADE_JA_VI_SYSTEM`), ô nhập tiếng Việt, tab "Dịch Nhật → Việt"; test `apps/api/src/writing-ja.test.ts`
 - [x] B10 G3 nội dung: 8 đoạn nháp `content/exercises/translate-ja.yaml` (spec, email, ticket, chat, 議事録, báo cáo sự cố; N4 ×4, N3 ×4)
 - [x] B11a Hỏi Long G8 (2026-12-20): M6b làm Shadowing + Real-talk; Nói với AI + Read-aloud PR sau; Chrome trên Mac. Mặc định ở specs S18 "Chi tiết G8a/G8c"
-- [ ] B11b Shadowing API + test
+- [x] B11b Shadowing API (`GET /api/shadowing/session`, `POST /api/shadowing/logs`) + `apps/api/src/shadowing.test.ts`
 - [ ] B11c Màn Nói (`/speaking`, `g n`) – tab Shadowing + e2e
 - [ ] B11d Real-talk API (buổi, đề xuất → `user_items` real-talk, sửa câu đúng) + test (S11: không ra AI/Telegram)
 - [ ] B11e Tab Buổi nói thật
