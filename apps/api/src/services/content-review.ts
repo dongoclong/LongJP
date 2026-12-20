@@ -1,6 +1,6 @@
 /**
- * Reviewing authored drafts in the app (specs.md S19). Reads content/{rules,grammar,passages,
- * exercises}/*.yaml and, on approval, writes `reviewed: true` for the entry and every question of
+ * Reviewing authored drafts in the app (specs.md S19). Reads content/{rules,grammar,phrases,
+ * passages,exercises}/*.yaml and, on approval, writes `reviewed: true` for the entry and every question of
  * it into the same file – only the text of that entry changes (comments, blank lines kept). An edited entry is checked
  * with the schema of its file kind before anything is written; its ID cannot change. Entries
  * already reviewed are never touched (CLAUDE.md). Long commits the file and runs content:build.
@@ -62,6 +62,7 @@ const isDraft = (d: Json) => d.reviewed === false && d.deprecated !== true;
 function label(kind: ReviewKind, d: Json): string {
   const s = (v: unknown) => (typeof v === 'string' && v ? v : null);
   if (kind === 'grammar') return s(d.pattern) ?? String(d.id);
+  if (kind === 'phrases') return s(d.situation) ?? String(d.id);
   return s(d.title) ?? s(d.titleVi) ?? String(d.id);
 }
 

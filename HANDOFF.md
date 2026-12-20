@@ -8,15 +8,15 @@
 
 - **Milestone:** **M7 – Nội dung N4, N3, BrSE + thi thử**, phần 2: track BrSE (mẫu câu). Phần 1 (màn Duyệt nội dung) chờ PR `m7-content-review`; M6c chờ PR `m6c-deploy-azure`.
 - **Branch:** `m7-brse` (tách từ `m7-content-review` – merge theo thứ tự m6c → m7-content-review → m7-brse)
-- **Bước đang làm:** P1 – `phrase-recall` cho mẫu câu content (`apps/api/src/services/questions.ts`, `items.ts`), tab Mẫu câu (`REVIEW_KINDS`), test.
-- **Bước tiếp theo:** P2 – nháp mẫu câu BrSE `content/phrases/brse.yaml`.
+- **Bước đang làm:** P2 – nháp mẫu câu BrSE `content/phrases/brse.yaml`.
+- **Bước tiếp theo:** P3 – README, roadmap; Long mở PR.
 
 ## Kế hoạch của bước/task hiện tại
 
 M7 phần 2 – track BrSE (specs S19 "Chi tiết track BrSE – phần 1", Long bảo cứ làm 2026-12-20):
 
 - [x] P0 Docs: specs S19, roadmap, HANDOFF
-- [ ] P1 `phrase-recall` cho `content/phrases/` (câu hỏi, chấm server, trang mục) + tab Mẫu câu ở màn duyệt + test
+- [x] P1 `phrase-recall` cho `content/phrases/` (đề = tình huống + nghĩa, chấm server theo S4.4), trang mục hiện nghĩa + văn phong khác, tab Mẫu câu ở màn duyệt; test `apps/api/src/phrases.test.ts`
 - [ ] P2 Nháp mẫu câu BrSE theo chủ đề (`content/phrases/brse.yaml`), validate + build
 - [ ] P3 README, roadmap; Long mở PR
 

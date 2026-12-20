@@ -118,6 +118,11 @@ export function getGrammar(ctx: ServiceContext, itemId: string): GrammarData | u
   };
 }
 
+/** A phrase of content/phrases (specs.md S19): situation, the sentence, accepted variants. */
+export function getPhrase(ctx: ServiceContext, itemId: string) {
+  return ctx.content.select().from(s.phrases).where(eq(s.phrases.itemId, itemId)).get();
+}
+
 export function getRule(ctx: ServiceContext, itemId: string): RuleData | undefined {
   const row = ctx.content.select().from(s.rules).where(eq(s.rules.itemId, itemId)).get();
   if (!row) return undefined;
@@ -255,7 +260,20 @@ export function getItemDetail(ctx: ServiceContext, id: string): ItemDetail | und
   const vocab = indexed.type === 'vocab' ? getVocab(ctx, id) : undefined;
   const grammar = indexed.type === 'grammar' ? getGrammar(ctx, id) : undefined;
   const rule = indexed.type === 'rule' ? getRuleDetail(ctx, id) : undefined;
-  const phrase = ctx.index.personalPhrases.get(id);
+  const personal = ctx.index.personalPhrases.get(id);
+  const content = indexed.type === 'phrase' && !personal ? getPhrase(ctx, id) : undefined;
+  const phrase = personal
+    ? { ...personal, vi: null, altRegisters: [] }
+    : content && {
+        origin: 'content',
+        situation: content.situation,
+        recorded: null,
+        correct: content.ja,
+        kind: null,
+        aiSuggested: false,
+        vi: content.vi,
+        altRegisters: content.altRegisters,
+      };
   const requires = ctx.index.requires.get(id) ?? [];
   const confusable = ctx.index.confusable.get(id) ?? [];
   const rules = [...ruleNotes.keys()];
