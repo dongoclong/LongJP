@@ -1,0 +1,12 @@
+# HTTPS in front of the app (ADR 011, R18). Caddy gets the Let's Encrypt certificate itself.
+@DOMAIN@ {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:3000
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "no-referrer"
+		-Server
+	}
+}

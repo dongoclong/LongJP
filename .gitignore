@@ -11,6 +11,8 @@ test-results/
 
 # app data – never commit (user.db = learning progress, recordings = personal voice)
 data/
+# user.db backups on the server (docs/deploy.md) – never commit
+backups/
 *.db
 *.db-wal
 *.db-shm

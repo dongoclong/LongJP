@@ -73,6 +73,10 @@ pnpm build && pnpm start   # một tiến trình ở http://localhost:3000 (web 
 
 **Windows:** `winget install Git.Git OpenJS.NodeJS.LTS GitHub.cli` (hoặc nvm-windows: `nvm install 24`), `corepack enable`; các lệnh `pnpm` giữ nguyên.
 
+## Chạy 24/7 trên máy ảo (từ M6c)
+
+Muốn dùng khi Mac tắt (điện thoại + bot Telegram): máy ảo Azure for Students + HTTPS, làm theo [`docs/deploy.md`](docs/deploy.md). Trên máy ảo đặt `PUBLIC_URL` và `ACCESS_PIN` ≥ 8 ký tự; cập nhật bằng `bash deploy/update.sh`.
+
 ## Dữ liệu (từ M2)
 
 ```bash

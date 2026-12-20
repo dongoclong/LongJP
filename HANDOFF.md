@@ -8,8 +8,8 @@
 
 - **Milestone:** **M6c – Chạy 24/7 trên máy ảo (Azure for Students)** (M6b phần 1 merge PR #15, nhãn điều hướng PR #16, 2026-12-20)
 - **Branch:** `m6c-deploy-azure`
-- **Bước đang làm:** D2 – `deploy/` (setup Ubuntu, systemd, Caddyfile, backup) + `docs/deploy.md`.
-- **Bước tiếp theo:** D3 – Long tạo máy ảo và làm theo `docs/deploy.md`.
+- **Bước đang làm:** – (D2 xong, chờ Long tạo máy ảo – D3).
+- **Bước tiếp theo:** D3 – Long làm theo `docs/deploy.md` (bước 0–8), báo lỗi/log (`journalctl -u nihongo -n 50`, `sudo journalctl -u caddy -n 50`) để sửa. Có thể mở PR `m6c-deploy-azure` trước khi thử thật.
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -17,7 +17,7 @@ Long chốt 2026-12-20: chạy 24/7 trên máy ảo Azure for Students; cho phé
 
 - [x] D0 Docs: ADR 011, R15/R18, S11, roadmap M6c, HANDOFF
 - [x] D1 Code: `PUBLIC_URL` → `ACCESS_PIN` ≥ 8 ký tự bắt buộc, cookie `Secure`; màn PIN dùng bàn phím thường; test config/app
-- [ ] D2 `deploy/` + `docs/deploy.md`; README trỏ tới
+- [x] D2 `deploy/` (setup-ubuntu.sh, update.sh, nihongo.service, backup service/timer, Caddyfile) + `docs/deploy.md`; README trỏ tới. Chưa chạy thử trên Ubuntu thật (chỉ `bash -n`).
 - [ ] D3 Long tạo máy ảo, làm theo `docs/deploy.md`, báo lỗi để sửa
 
 ## Trạng thái code

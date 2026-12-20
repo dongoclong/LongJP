@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily nihongo-app backup
+
+[Timer]
+# 03:30 UTC = 10:30 Vietnam time
+OnCalendar=*-*-* 03:30:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target
