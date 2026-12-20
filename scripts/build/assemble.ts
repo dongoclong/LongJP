@@ -74,7 +74,12 @@ export function assembleContent(authored: AuthoredContent, src: LoadedSources): 
   });
 
   // --- vocab --------------------------------------------------------------------------------
-  const vocabOverrides = resolveVocabOverrides(state, authored.vocabOverrides, src.index);
+  const vocabOverrides = resolveVocabOverrides(
+    state,
+    authored.vocabOverrides,
+    src.index,
+    src.lists.levelBySeq,
+  );
   const candidates: VocabCandidate[] = [];
   for (const level of BUILD_ITEM_LEVELS) {
     const rows = src.lists.vocabByLevel.get(level) ?? [];

@@ -8,7 +8,7 @@
 
 - **Milestone:** **M7 – Nội dung N4, N3, BrSE + thi thử**, phần 3: từ IT theo giai đoạn (PR #17–#19 đã merge 2026-12-20).
 - **Branch:** `m7-vi-meanings` (tách từ `m7-it-vocab` – merge sau PR đó)
-- **Bước đang làm:** dịch nháp nghĩa tiếng Việt N5 ngay trong phiên agent (Long dùng gói Claude Pro, không nạp API – 2026-12-20): từng đợt 100 từ theo thứ tự học → `content/overrides/meanings-vi/n5.yaml` (`ai-draft`, `reviewed: false`, cùng quy tắc `SYSTEM_PROMPT` của `scripts/lib/meanings-vi.ts`). Đợt 1 xong (99 từ). Công cụ tạm: `scripts/.tmp-dump.ts`, `scripts/.tmp-append.ts` (không commit).
+- **Bước đang làm:** – (nghĩa nháp N5 xong: 654/662 từ trong `content/overrides/meanings-vi/n5.yaml`; 8 từ bị ghép nhầm JMdict để lại – roadmap Đề xuất). Chờ Long mở PR `m7-vi-meanings` (sau `m7-it-vocab`).
 - **Bước tiếp theo:** M7 – bài "dùng ngữ pháp trong tình huống" cho mỗi điểm ngữ pháp (business nguyên tắc 8, specs S19) → gắn mẫu câu vào bài giáo trình → Nói với AI → mẹo N4/N3 → câu hỏi + thi thử → Culture.
 
 ## Kế hoạch của bước/task hiện tại
@@ -31,6 +31,7 @@ M7 phần 3 – từ IT theo giai đoạn (specs S19), Long bảo làm tiếp 20
 
 ## Đang chờ Long
 
+- **Duyệt nghĩa tiếng Việt N5** (654 từ nháp do agent dịch, miễn phí trong gói Pro): Cài đặt → Duyệt nghĩa, Enter = chấp nhận; xong commit `content/overrides/meanings-vi/n5.yaml` + `pnpm content:build`. N4/N3: bảo agent dịch tiếp.
 - Duyệt nháp bằng **Cài đặt → Duyệt nội dung** (thay cho sửa YAML tay): xong thì commit `content/**` + `pnpm content:build` (bài đọc `rd:` mới → `--accept-ids`).
 - Kích hoạt **Azure for Students** (Partner offers trong GitHub Education) rồi tạo máy ảo theo `docs/deploy.md` (khi D2 xong).
 - Duyệt đề dịch Nhật → Việt nháp `content/exercises/translate-ja.yaml` (8 đoạn: tiếng Nhật, bản dịch mẫu, thuật ngữ) → `reviewed: true` mới hiện ở Luyện viết. 978 câu Tatoeba Nhật → Việt dùng được ngay.
@@ -47,7 +48,7 @@ M7 phần 3 – từ IT theo giai đoạn (specs S19), Long bảo làm tiếp 20
 
 ## Ghi chú bàn giao (chưa có trong docs)
 
-- `よい【よい】` trong danh sách N5 được ghép nhầm vào mục JMdict "buổi tối" (宵) – không dịch nghĩa; cần sửa cách tra từ (vd. ghép với 良い) – hỏi Long.
+- 8 từ N5 bị ghép nhầm mục JMdict (よい, つける, どの, はく, ほんとう, また, よく, ほう) – không dịch nghĩa; thẻ nghĩa của chúng đang hỏi nghĩa sai → roadmap Đề xuất, hỏi Long.
 
 - Long bổ sung business.md nguyên tắc 8 "Học để giao tiếp, giao tiếp phải chuẩn ngữ pháp" (2026-12-20) – mọi tính năng mới nên ưu tiên bài "nói/viết câu đúng trong tình huống" hơn trắc nghiệm.
 

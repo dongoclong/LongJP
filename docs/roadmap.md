@@ -214,6 +214,8 @@ Long chốt 2026-12-20 (specs S19): làm **màn Duyệt nội dung** trước, r
 
 ## Đề xuất (agent ghi vào đây thay vì tự làm)
 
+- (2026-12-20) 8 từ N5 trong danh sách tanos bị ghép nhầm mục JMdict nên thẻ nghĩa sai: よい→宵, つける→漬ける, どの→殿, はく→掃く, ほんとう→本島, また→股, よく→欲, ほう→報. Cần sửa cách ghép (vd. bảng ghép tay form+cách đọc → từ đúng, Long duyệt) – chưa dịch nghĩa các từ này.
+
 - (M7, 2026-12-20) Trang "Từ BrSE" theo giai đoạn với nút "Học nhóm này" (như "Học bài này" S17) – hiện từ IT nằm cuối hàng Học mới. 11 từ ghép không có trong JMdict cần vocab override có cách đọc (Long duyệt).
 
 - ~~(M7, 2026-12-20) Gắn mẫu câu BrSE vào từng bài giáo trình~~ → đã đưa vào kế hoạch M7 (business.md nguyên tắc 8).

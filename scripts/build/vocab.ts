@@ -5,6 +5,7 @@
  */
 import type { JlptLevel, Register, Track } from '@nihongo/shared';
 import type { VocabOverride } from '@nihongo/shared/content';
+import { resolveListRow } from './lists';
 import { type BuildState, levelRank, pad } from './model';
 import type { JmdictWord } from './sources';
 import type { WordIndex } from './word-index';
@@ -31,10 +32,23 @@ export function resolveVocabOverrides(
   state: BuildState,
   overrides: VocabOverride[],
   index: WordIndex,
+  /** Entries the JLPT lists resolved to (lists.levelBySeq). */
+  listSeqs: ReadonlySet<number> | ReadonlyMap<number, unknown> = new Set(),
 ): Map<number, ResolvedOverride> {
   const out = new Map<number, ResolvedOverride>();
   for (const override of overrides) {
-    const res = index.resolve(override.form, override.reading, { strict: true });
+    let res = index.resolve(override.form, override.reading, { strict: true });
+    if (res.entSeq === null) {
+      // kana-only list words (あの, ある…) and する-verbs listed with する (勉強【べんきょうする】):
+      // resolve as the JLPT list did, if that word is built –
+      // the meaning drafts of S16 are written for exactly those list words
+      const asList = resolveListRow(index, {
+        form: override.form,
+        reading: override.reading,
+        note: '',
+      });
+      if (asList.entSeq !== null && listSeqs.has(asList.entSeq)) res = asList;
+    }
     if (res.entSeq === null) {
       const detail =
         res.status === 'ambiguous'
