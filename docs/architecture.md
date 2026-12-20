@@ -9,7 +9,7 @@ Cập nhật lần cuối: 2026-12-03
 
 ## 1. Ràng buộc
 
-- **Một người dùng** (Long), chạy **local** trên máy macOS (code phải chạy được cả trên Windows). Không thuê server, không tốn tiền hosting.
+- **Một người dùng** (Long). Phát triển **local** trên macOS (code phải chạy được cả trên Windows). Bản dùng hằng ngày chạy trên **một máy ảo Linux riêng** (Azure for Students – ADR 011, Long chốt 2026-12-20) để dùng được khi Mac tắt; không dịch vụ trả phí nào khác.
 - CI/build chạy trên **GitHub Actions** (lint, test, build, đóng gói nội dung).
 - Dùng được trên điện thoại khi cùng mạng Wi-Fi với máy tính.
 - Code phải đủ rõ để một session/account khác đọc docs là code tiếp được.
@@ -397,9 +397,10 @@ Không có bước deploy: app chạy trên máy của Long.
 | R12 | Hội thoại giọng nói tốn token AI (mỗi lượt gửi lại lịch sử) | Chi phí tăng nhanh | Giới hạn số lượt/buổi và số buổi/ngày trong settings; tóm tắt lịch sử khi buổi dài; nhận xét cuối buổi gọi một lần |
 | R13 | Nhận dạng giọng nói tiếng Nhật sai (nhất là khi phát âm chưa chuẩn) | AI trả lời lệch ý, người học nản | Hiện chữ đã nhận dạng trước khi gửi, cho sửa bằng gõ; thống kê tỉ lệ nhận dạng đúng như chỉ số độ rõ phát âm |
 | R14 | File ghi âm phình to; ghi âm là dữ liệu cá nhân | Đầy ổ đĩa, lộ giọng nói nếu lỡ commit | Lưu trong `data/recordings/` (đã gitignore), giới hạn số bản/bài, nút xóa toàn bộ trong Settings |
-| R15 | Bot và thông báo chỉ chạy khi máy bật | Ra ngoài mà máy ở nhà tắt → không ôn được qua Telegram, không có nhắc | Ghi rõ trong Settings. Sau này nếu cần 24/7: chạy app trên một máy luôn bật (laptop cũ, Raspberry Pi), vẫn không thuê hosting |
+| R15 | Bot và thông báo chỉ chạy khi máy bật | Ra ngoài mà máy ở nhà tắt → không ôn được qua Telegram, không có nhắc | ADR 011: chạy trên máy ảo luôn bật. **Chỉ một nơi chạy bot**: khi máy ảo bật bot thì `.env` trên Mac để `TELEGRAM_ENABLED=false` (hai tiến trình cùng long polling → Telegram báo lỗi 409) |
 | R16 | Lộ dữ liệu qua Telegram (server bên thứ ba) / người lạ nhắn bot | Lộ tài liệu khách hàng; người lạ đọc tiến độ, dùng AI tốn tiền | Kiểm tra `TELEGRAM_ALLOWED_CHAT_ID` ở middleware đầu tiên; nội dung nguồn Mining bị chặn ở tầng `NotificationChannel` (không có hàm nào gửi được `mining_entries`); token chỉ ở `.env` |
 | R17 | Bot và web cùng ôn một thẻ cùng lúc | Chấm hai lần, lịch FSRS sai | Cập nhật card trong transaction có kiểm tra `last_review` chưa đổi; xung đột → bỏ câu đó ở bên chậm hơn |
+| R18 | App mở ra internet (ADR 011) | Người lạ dò PIN, đọc dữ liệu Mining/real-talk, dùng API key AI | `PUBLIC_URL` đặt → bắt buộc `ACCESS_PIN` ≥ 8 ký tự, cookie `Secure`; chỉ HTTPS qua Caddy (Let's Encrypt), API chỉ nghe `127.0.0.1`; khóa 1 phút sau 5 lần sai; tường lửa chỉ mở 22/80/443, SSH bằng key; backup `user.db` hằng ngày + kéo về Mac |
 
 ---
 
@@ -417,3 +418,4 @@ Không có bước deploy: app chạy trên máy của Long.
 | 008 | Nội dung tự soạn là YAML trong repo | Có version, review được, CI validate được | Phải chạy build để thấy thay đổi |
 | 009 | Telegram bot chạy trong cùng tiến trình API, long polling | Dùng chung service SRS/chấm bài, không cần URL công khai, không tốn tiền | Máy tắt thì bot tắt (R15) |
 | 010 | Câu ví dụ từ Tatoeba qua `jpn_indices` (liên kết câu ↔ từ JMdict có sẵn), nguồn rolling; giải nén bz2 bằng `seek-bzip` (MIT, JS thuần), tar đọc bằng code tự viết | Không cần tách từ (kuromoji) lúc build; Node không có bz2 sẵn, lệnh `bunzip2` không có trên Windows | Không ghim được phiên bản Tatoeba → tập câu có thể đổi giữa các lần build (câu không phải item học nên không ảnh hưởng lịch ôn) |
+| 011 | Chạy 24/7 trên **một máy ảo Linux riêng** (Azure for Students, Ubuntu) – Long chốt 2026-12-20; thay ADR 005 | Dùng được khi Mac tắt (web + bot Telegram + nhắc); SQLite giữ nguyên, code gần như không đổi | Dùng credit sinh viên (hết credit phải trả phí hoặc chuyển máy); dữ liệu nhạy cảm nằm trên máy ảo → bắt buộc HTTPS + PIN mạnh (R18), backup về Mac; xem `docs/deploy.md` |

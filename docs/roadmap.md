@@ -19,6 +19,7 @@
 | M6 – Mining + AI (+ bot cấp 3) | ✅ Merge (PR #9 phần 1, 2026-12-05; PR #11 phần 2, 2026-12-07) | M5 | 2 PR – specs S16 |
 | M6.5 – Giáo trình theo bài + dữ liệu N5–N3 | ✅ Merge (PR #10, 2026-12-07) | M6 phần 1 | specs S17 – Long ưu tiên trước M6 phần 2 |
 | M6b – Lấp khoảng trống BrSE | ✅ Phần 1 merge (PR #14, #15, 2026-12-20): G1, G2, G3, G8a, G8c; nhãn Việt + Nhật trên thanh điều hướng (`m6b-nav-labels`) | M6 | specs S18. Phần 2 (G8b, G8d, G4–G6) hoãn tới N3 – Long chốt 2026-12-20 |
+| M6c – Chạy 24/7 trên máy ảo (Azure for Students) | 🔨 Đang làm (`m6c-deploy-azure`) | M6b | Long chốt 2026-12-20 – ADR 011, R18, `docs/deploy.md` |
 | M7 – Nội dung N4, N3, BrSE + thi thử | ⬜ | M5, M6 | |
 
 Test case chuẩn phải pass theo milestone:
@@ -177,6 +178,18 @@ Long chốt 2026-12-07 (specs S18): G1 = nháp đủ 86 điểm ngữ pháp N4 (
 
 **Xong khi:** từng mục G có thể dùng hằng ngày; Speaking/Read-aloud có fallback hoạt động khi không có micro.
 **Không làm:** chấm phát âm Azure (tùy chọn, để sau), nội dung N3/N2 hàng loạt.
+
+## M6c – Chạy 24/7 trên máy ảo (Azure for Students)
+
+Long chốt 2026-12-20: muốn dùng khi Mac tắt; nền tảng **máy ảo Azure for Students** (credit sinh viên); dữ liệu nhạy cảm **được nằm trên máy ảo riêng** với HTTPS + PIN mạnh (ADR 011, specs S11, architecture R18).
+
+- [ ] Docs: ADR 011, R18, S11, roadmap, HANDOFF
+- [ ] Code: `PUBLIC_URL` → bắt buộc `ACCESS_PIN` ≥ 8 ký tự, cookie `Secure`; test
+- [ ] `deploy/`: script cài Ubuntu (Node, pnpm, swap, Caddy), service systemd, Caddyfile, backup hằng ngày; `docs/deploy.md` từng bước (tạo máy ảo, DNS `*.cloudapp.azure.com`, chép `content.db` + `.env`, cập nhật code, kéo backup về Mac)
+- [ ] Long tạo máy ảo theo hướng dẫn và thử thật
+
+**Xong khi:** mở `https://<tên>.<vùng>.cloudapp.azure.com` trên điện thoại khi Mac tắt, nhập PIN, học/ôn được; bot Telegram chạy trên máy ảo; có backup hằng ngày.
+**Không làm:** Docker/Kubernetes, CI tự deploy, nhiều người dùng, đồng bộ hai chiều Mac ↔ máy ảo.
 
 ## M7 – Nội dung N4, N3, BrSE + thi thử
 - [ ] Danh sách + rule + checklist N4, rồi N3 (`complete: true` khi đủ)

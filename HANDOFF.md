@@ -6,30 +6,19 @@
 
 ## Đang làm
 
-- **Milestone:** **M6b – Lấp khoảng trống BrSE** (M6 phần 2 merge PR #11, 2026-12-07)
-- **Branch:** `m6b-nav-labels` (sửa nhỏ sau PR #15: tên tiếng Việt + tiếng Nhật dưới icon điều hướng – Long yêu cầu 2026-12-20)
-- **Bước đang làm:** – (M6b phần 1 merge PR #15; nhãn điều hướng xong, chờ Long mở PR `m6b-nav-labels`).
-- **Bước tiếp theo:** sau khi merge: chờ Long chọn milestone tiếp (M7 nội dung N4/N3 + thi thử, hoặc M6b phần 2 khi vào N3: G8b Nói với AI, G8d Read-aloud, G4–G6).
+- **Milestone:** **M6c – Chạy 24/7 trên máy ảo (Azure for Students)** (M6b phần 1 merge PR #15, nhãn điều hướng PR #16, 2026-12-20)
+- **Branch:** `m6c-deploy-azure`
+- **Bước đang làm:** D1 – code `PUBLIC_URL` (bắt buộc PIN ≥ 8, cookie Secure): `apps/api/src/config.ts`, `apps/api/src/auth/pin.ts`, test.
+- **Bước tiếp theo:** D2 – `deploy/` (setup Ubuntu, systemd, Caddyfile, backup) + `docs/deploy.md`.
 
 ## Kế hoạch của bước/task hiện tại
 
-Long chốt 2026-12-07 (specs S18): G1 nháp đủ 86 điểm ngữ pháp N4; G2 Đọc hiểu + FSRS riêng mỗi bài; G3 dịch Nhật → Việt (Tatoeba đổi chiều + đoạn BrSE nháp). G8, G4–G6: hỏi Long khi tới.
+Long chốt 2026-12-20: chạy 24/7 trên máy ảo Azure for Students; cho phép dữ liệu nhạy cảm trên máy ảo riêng (HTTPS + PIN mạnh). ADR 011, R18, specs S11. Gói sinh viên GitHub của Long hết hạn 26/02/2028.
 
-- [x] B0 Docs: specs S18, roadmap, HANDOFF
-- [x] B1–B5 G1: `content/grammar/n4.yaml` đủ 86 điểm nháp (bài 26–50)
-- [x] B6 G2 backend: `services/reading.ts`, `routes/reading.ts` (`GET /summary`, `GET /next`, `POST /answer`), bảng `reading_cards`/`reading_attempts` (migration 0004), test `apps/api/src/reading.test.ts`
-- [x] B7 G2 màn Đọc hiểu `/reading` (`g o`, mục "Đọc" trên thanh điều hướng): `apps/web/src/features/reading/*`, e2e `apps/web/e2e/reading.spec.ts`
-- [x] B8 G2 nội dung: 12 passage nháp (`content/passages/n5.yaml` 5 bài, `n4.yaml` 7 bài – email, spec, ticket, thông báo)
-- [x] B9 G3: kind `translate-ja` (978 đề Tatoeba đổi chiều `x:tatoeba-ja:<id>` + YAML có `terms`), prompt chấm riêng (`GRADE_JA_VI_SYSTEM`), ô nhập tiếng Việt, tab "Dịch Nhật → Việt"; test `apps/api/src/writing-ja.test.ts`
-- [x] B10 G3 nội dung: 8 đoạn nháp `content/exercises/translate-ja.yaml` (spec, email, ticket, chat, 議事録, báo cáo sự cố; N4 ×4, N3 ×4)
-- [x] B11a Hỏi Long G8 (2026-12-20): M6b làm Shadowing + Real-talk; Nói với AI + Read-aloud PR sau; Chrome trên Mac. Mặc định ở specs S18 "Chi tiết G8a/G8c"
-- [x] B11b Shadowing API (`GET /api/shadowing/session`, `POST /api/shadowing/logs`) + `apps/api/src/shadowing.test.ts`
-- [x] B11c Màn Nói (`/speaking`, `g n`) – tab Shadowing (`features/speaking/*`) + e2e `speaking.spec.ts`; điện thoại: thanh dưới 5 mục + menu "Thêm" (design.md §5.1) vì 9 mục bị tràn chữ
-- [x] B11d Real-talk API: `GET/POST /api/real-talk`, `POST /api/real-talk/:id/phrases/:index/add`, `PUT /api/real-talk/items/:itemId/correct`; test `apps/api/src/real-talk.test.ts` (gồm S11: bot/, providers/ai/ không import)
-- [x] B11e Tab "Buổi nói thật" (`features/speaking/components/RealTalkPanel.tsx`) + e2e trong `speaking.spec.ts`
-- [x] B11f Thẻ `phrase-recall` cho item `u:` có câu đúng: vào index (`personalPhrases`, type `phrase`, đầu hàng Học mới), câu hỏi = câu ghi lại + bối cảnh, server chấm trên cách đọc kuromoji (`ctx.sentenceReading`, nạp nền lúc khởi động), bot `/review` bỏ item real-talk; trang mục hiện câu cá nhân. Test trong `real-talk.test.ts`
-- [x] B12 Hỏi Long G4–G6 (2026-12-20): hoãn tới N3 cùng G8b/G8d; G4 dùng giọng macOS (specs S18)
-- [x] B13 e2e (8 luồng), README, roadmap. **Long mở PR**: https://github.com/dongoclong/LongJP/pull/new/m6b-brse-gaps
+- [x] D0 Docs: ADR 011, R15/R18, S11, roadmap M6c, HANDOFF
+- [ ] D1 Code: `PUBLIC_URL` → `ACCESS_PIN` ≥ 8 ký tự bắt buộc, cookie `Secure`; test
+- [ ] D2 `deploy/` + `docs/deploy.md`; README trỏ tới
+- [ ] D3 Long tạo máy ảo, làm theo `docs/deploy.md`, báo lỗi để sửa
 
 ## Trạng thái code
 
@@ -43,6 +32,8 @@ Long chốt 2026-12-07 (specs S18): G1 nháp đủ 86 điểm ngữ pháp N4; G2
 
 ## Đang chờ Long
 
+- **CLAUDE.md** còn câu "Không thêm dịch vụ trả phí, không thêm hosting" – trái ADR 011 (Long chốt 2026-12-20). CLAUDE.md agent không được tự sửa: Long sửa, hoặc bảo agent sửa.
+- Kích hoạt **Azure for Students** (Partner offers trong GitHub Education) rồi tạo máy ảo theo `docs/deploy.md` (khi D2 xong).
 - Duyệt đề dịch Nhật → Việt nháp `content/exercises/translate-ja.yaml` (8 đoạn: tiếng Nhật, bản dịch mẫu, thuật ngữ) → `reviewed: true` mới hiện ở Luyện viết. 978 câu Tatoeba Nhật → Việt dùng được ngay.
 - Duyệt bài đọc nháp `content/passages/{n5,n4}.yaml` (12 bài) → `reviewed: true` thì mới hiện ở màn Đọc hiểu; 12 ID `rd:` mới **chưa** `--accept-ids` (chờ Long duyệt).
 - Duyệt nháp: `content/grammar/n5.yaml` (124 điểm), `content/grammar/n4.yaml` (86 điểm), `content/rules/n5.yaml` (18 mẹo; bài của mẹo ở `rules:` trong `content/curriculum/n5.yaml`) → đổi `reviewed: true` (từng điểm + từng câu hỏi). Chưa duyệt thì không vào Lesson. ID đã ghi vào snapshot (Long đồng ý `--accept-ids` 228 ID ngày 2026-12-07) – sau này đổi/xóa ID phải qua migration (S6).

@@ -486,6 +486,8 @@ Cho phép có kiểm soát:
 - Bài Workplace (dịch spec, viết 議事録…) chỉ dùng nội dung **tự soạn hoặc đã ẩn danh** trong `content/`.
 - Speaking/Read-aloud: chỉ gửi chữ đã nhận dạng, không gửi file âm thanh lên AI.
 
+**Máy ảo riêng (ADR 011, Long chốt 2026-12-20):** `user.db` – kể cả Mining, real-talk, sau này ghi âm – được phép nằm trên máy ảo Linux riêng của Long (Azure for Students). Điều kiện: chỉ truy cập qua HTTPS + PIN ≥ 8 ký tự (architecture R18); không ai khác có tài khoản trên máy; backup mã hóa ở phía Long (kéo về Mac). Mọi quy tắc trên (không AI, không Telegram, không log) giữ nguyên.
+
 Kỹ thuật: `AiProvider` nhận dữ liệu qua kiểu `SafeText` (chỉ tạo được từ nội dung `content/`, câu trả lời của Long, hoặc qua hàm `redact()` có xác nhận). Module `mining` không được import vào `providers/ai` (có test kiểm tra import). Log chỉ ghi số lượt/token, không ghi nội dung prompt.
 
 ---
