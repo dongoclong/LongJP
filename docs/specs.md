@@ -664,3 +664,17 @@ Long chốt 2026-12-07 (brse-competency mục 6):
 - Lưu xong → danh sách đề xuất = từng câu; Long sửa rồi bấm **thêm từng câu** → `user_items` (`origin = 'real-talk'`, `u:<uuid>`, data: bối cảnh, câu ghi, loại, câu đúng). Không có gì tự vào hàng ôn (S13).
 - Item chưa có câu đúng nằm ở mục **Chờ bổ sung câu đúng** (sửa được); có câu đúng mới vào Shadowing và sinh thẻ `phrase-recall` (S13).
 - Dữ liệu nhạy cảm (S11): không gửi AI, Telegram, log; không hiện trong bot.
+
+---
+
+## S19. Nội dung N4, N3, BrSE + thi thử (M7)
+
+Long chốt 2026-12-20:
+- **Thứ tự:** (1) **màn Duyệt nội dung** trong app, (2) **track BrSE** (từ IT theo giai đoạn, email mẫu, câu họp, 報連相, kính ngữ), rồi mẹo N4/N3, ngân hàng câu hỏi dạng JLPT, thi thử, Culture. Mỗi phần một PR.
+- **Culture:** agent soạn nháp tình huống chung (tên hư cấu, `ai-draft`, `reviewed: false`); Long thêm chuyện thật (đã ẩn danh) sau.
+
+**Chi tiết màn Duyệt nội dung** (mặc định agent chọn 2026-12-20, Long đổi được):
+- Mở từ **Cài đặt → Duyệt nội dung** (như Duyệt nghĩa), route `/content-review`. Liệt kê mục **nháp** (`reviewed: false`, không `deprecated`) trong `content/` theo loại: Mẹo (`rules/`), Ngữ pháp (`grammar/`, theo thứ tự `syllabusOrder`), Bài đọc (`passages/`), Đề viết (`exercises/`); loại mới (câu hỏi JLPT, culture, phrase) thêm vào khi có.
+- Từng mục một: xem trước nội dung (giải thích, ví dụ, câu hỏi + đáp án). Phím: `Enter` **duyệt** · `E` sửa YAML của mục · `→` bỏ qua (để sau) · `Esc` thoát. Trong ô sửa: `Ctrl+Enter` lưu và duyệt, `Esc` huỷ.
+- **Duyệt** = ghi `reviewed: true` cho mục **và mọi câu hỏi con có cờ `reviewed`** vào đúng file YAML (giữ comment, giữ thứ tự). Bản sửa được kiểm tra bằng schema của loại đó; ID không được đổi; sai → báo lỗi, không ghi gì. Mục đã `reviewed: true` không bao giờ bị màn này sửa (CLAUDE.md).
+- Duyệt xong app nhắc: **commit file** + `pnpm content:build` (mục có ID mới, vd. bài đọc `rd:` → `--accept-ids`; lần bấm duyệt chính là Long đồng ý ghi ID đó). Màn này chỉ ghi file trong `content/` của máy đang chạy (Mac dev); trên máy ảo (ADR 011) không dùng để duyệt.

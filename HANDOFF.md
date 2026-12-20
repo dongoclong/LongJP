@@ -6,19 +6,21 @@
 
 ## Đang làm
 
-- **Milestone:** **M6c – Chạy 24/7 trên máy ảo (Azure for Students)** (M6b phần 1 merge PR #15, nhãn điều hướng PR #16, 2026-12-20)
-- **Branch:** `m6c-deploy-azure`
-- **Bước đang làm:** – (D2 xong, chờ Long tạo máy ảo – D3).
-- **Bước tiếp theo:** D3 – Long làm theo `docs/deploy.md` (bước 0–8), báo lỗi/log (`journalctl -u nihongo -n 50`, `sudo journalctl -u caddy -n 50`) để sửa. Có thể mở PR `m6c-deploy-azure` trước khi thử thật.
+- **Milestone:** **M7 – Nội dung N4, N3, BrSE + thi thử**, phần 1: màn Duyệt nội dung (specs S19). M6c (`m6c-deploy-azure`) code xong, chờ Long mở PR + thử máy ảo.
+- **Branch:** `m7-content-review` (tách từ `m6c-deploy-azure` để HANDOFF không xung đột – merge PR M6c trước)
+- **Bước đang làm:** R1 – API `apps/api/src/services/content-review.ts` + `routes/content-review.ts` (liệt kê nháp, duyệt/sửa YAML giữ comment) + test.
+- **Bước tiếp theo:** R2 – màn `/content-review` (web) + e2e.
 
 ## Kế hoạch của bước/task hiện tại
 
-Long chốt 2026-12-20: chạy 24/7 trên máy ảo Azure for Students; cho phép dữ liệu nhạy cảm trên máy ảo riêng (HTTPS + PIN mạnh). ADR 011, R18, specs S11. Gói sinh viên GitHub của Long hết hạn 26/02/2028.
+M7 – Long chốt 2026-12-20 (specs S19): màn Duyệt nội dung → track BrSE → mẹo N4/N3, câu hỏi JLPT, thi thử, Culture (agent nháp chung).
 
-- [x] D0 Docs: ADR 011, R15/R18, S11, roadmap M6c, HANDOFF
-- [x] D1 Code: `PUBLIC_URL` → `ACCESS_PIN` ≥ 8 ký tự bắt buộc, cookie `Secure`; màn PIN dùng bàn phím thường; test config/app
-- [x] D2 `deploy/` (setup-ubuntu.sh, update.sh, nihongo.service, backup service/timer, Caddyfile) + `docs/deploy.md`; README trỏ tới. Chưa chạy thử trên Ubuntu thật (chỉ `bash -n`).
-- [ ] D3 Long tạo máy ảo, làm theo `docs/deploy.md`, báo lỗi để sửa
+- [x] R0 Docs: specs S19, roadmap M7, HANDOFF
+- [ ] R1 API duyệt nội dung (list/approve, YAML giữ comment, validate schema, không đụng mục đã duyệt) + test
+- [ ] R2 Màn `/content-review` (Cài đặt → Duyệt nội dung) + e2e
+- [ ] R3 README, roadmap; Long mở PR
+
+M6c (đã xong code, nhánh `m6c-deploy-azure`): D3 – Long tạo máy ảo theo `docs/deploy.md`.
 
 ## Trạng thái code
 

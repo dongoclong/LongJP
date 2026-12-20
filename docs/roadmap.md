@@ -20,7 +20,7 @@
 | M6.5 – Giáo trình theo bài + dữ liệu N5–N3 | ✅ Merge (PR #10, 2026-12-07) | M6 phần 1 | specs S17 – Long ưu tiên trước M6 phần 2 |
 | M6b – Lấp khoảng trống BrSE | ✅ Phần 1 merge (PR #14, #15, 2026-12-20): G1, G2, G3, G8a, G8c; nhãn Việt + Nhật trên thanh điều hướng (`m6b-nav-labels`) | M6 | specs S18. Phần 2 (G8b, G8d, G4–G6) hoãn tới N3 – Long chốt 2026-12-20 |
 | M6c – Chạy 24/7 trên máy ảo (Azure for Students) | 🔨 Đang làm (`m6c-deploy-azure`) | M6b | Long chốt 2026-12-20 – ADR 011, R18, `docs/deploy.md` |
-| M7 – Nội dung N4, N3, BrSE + thi thử | ⬜ | M5, M6 | |
+| M7 – Nội dung N4, N3, BrSE + thi thử | 🔨 Đang làm (`m7-content-review` trước) | M5, M6 | specs S19 – màn duyệt → BrSE → mẹo, câu hỏi, thi thử, Culture |
 
 Test case chuẩn phải pass theo milestone:
 
@@ -192,6 +192,10 @@ Long chốt 2026-12-20: muốn dùng khi Mac tắt; nền tảng **máy ảo Azu
 **Không làm:** Docker/Kubernetes, CI tự deploy, nhiều người dùng, đồng bộ hai chiều Mac ↔ máy ảo.
 
 ## M7 – Nội dung N4, N3, BrSE + thi thử
+
+Long chốt 2026-12-20 (specs S19): làm **màn Duyệt nội dung** trước, rồi **track BrSE**; Culture do agent soạn nháp chung. Mỗi phần một PR.
+
+- [ ] Màn Duyệt nội dung (`/content-review`): duyệt mẹo, ngữ pháp, bài đọc, đề viết nháp ngay trong app (PR `m7-content-review`)
 - [ ] Danh sách + rule + checklist N4, rồi N3 (`complete: true` khi đủ)
 - [ ] Track BrSE: từ IT theo giai đoạn, email mẫu, câu họp, 報連相, kính ngữ
 - [ ] Culture: màn Culture + 15–20 câu chuyện (vài câu chuyện thật đã ẩn danh)
