@@ -26,6 +26,12 @@ export function SettingsPage() {
       >
         {vi.meanings.settingsLink} →
       </Link>
+      <Link
+        to={ROUTES.contentReview}
+        className="-mt-6 text-sm text-primary underline-offset-4 hover:underline"
+      >
+        {vi.contentReview.settingsLink} →
+      </Link>
       <ThemeSwitch />
       <VoiceCheck />
       <section className="flex flex-col gap-2 border-t pt-6">

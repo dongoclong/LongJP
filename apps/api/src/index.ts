@@ -64,7 +64,9 @@ if (existsSync(contentDbPath({ DATA_DIR: config.DATA_DIR }))) {
 
 const meaningsDir = path.join(repoRoot, 'content', 'overrides', 'meanings-vi');
 // reviewing drafts writes into content/ – a dev machine only, not the server on the internet (S19)
-const contentDir = config.PUBLIC_URL ? null : path.join(repoRoot, 'content');
+const contentDir = config.PUBLIC_URL
+  ? null
+  : path.resolve(repoRoot, config.CONTENT_DIR ?? 'content');
 const app = createApp(config, { services, ai, meaningsDir, contentDir });
 
 // `pnpm start` (production): the API also serves the built web app on the same port.

@@ -195,7 +195,7 @@ Long chốt 2026-12-20: muốn dùng khi Mac tắt; nền tảng **máy ảo Azu
 
 Long chốt 2026-12-20 (specs S19): làm **màn Duyệt nội dung** trước, rồi **track BrSE**; Culture do agent soạn nháp chung. Mỗi phần một PR.
 
-- [ ] Màn Duyệt nội dung (`/content-review`): duyệt mẹo, ngữ pháp, bài đọc, đề viết nháp ngay trong app (PR `m7-content-review`)
+- [x] Màn Duyệt nội dung (`/content-review`): duyệt mẹo, ngữ pháp, bài đọc, đề viết nháp ngay trong app (PR `m7-content-review`, 2026-12-20)
 - [ ] Danh sách + rule + checklist N4, rồi N3 (`complete: true` khi đủ)
 - [ ] Track BrSE: từ IT theo giai đoạn, email mẫu, câu họp, 報連相, kính ngữ
 - [ ] Culture: màn Culture + 15–20 câu chuyện (vài câu chuyện thật đã ẩn danh)

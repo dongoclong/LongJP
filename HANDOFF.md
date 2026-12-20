@@ -8,8 +8,8 @@
 
 - **Milestone:** **M7 – Nội dung N4, N3, BrSE + thi thử**, phần 1: màn Duyệt nội dung (specs S19). M6c (`m6c-deploy-azure`) code xong, chờ Long mở PR + thử máy ảo.
 - **Branch:** `m7-content-review` (tách từ `m6c-deploy-azure` để HANDOFF không xung đột – merge PR M6c trước)
-- **Bước đang làm:** R2 – màn `/content-review` (`apps/web/src/features/content-review/*`), link từ Cài đặt, e2e.
-- **Bước tiếp theo:** R3 – README, roadmap; Long mở PR.
+- **Bước đang làm:** – (R1–R3 xong, chờ Long mở PR – sau PR `m6c-deploy-azure`).
+- **Bước tiếp theo:** M7 phần 2 – track BrSE (từ IT theo giai đoạn, email mẫu, câu họp, 報連相, kính ngữ) – hỏi Long chi tiết trước khi soạn.
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -17,8 +17,8 @@ M7 – Long chốt 2026-12-20 (specs S19): màn Duyệt nội dung → track BrS
 
 - [x] R0 Docs: specs S19, roadmap M7, HANDOFF
 - [x] R1 API `GET /api/content-review?kind=`, `POST /api/content-review/approve` – sửa đúng đoạn chữ của mục trong file (comment, dòng trống, kiểu `[a, b]` giữ nguyên), validate schema cả file, không đụng mục đã duyệt; tắt khi `PUBLIC_URL` (máy ảo). Test `apps/api/src/content-review.test.ts`
-- [ ] R2 Màn `/content-review` (Cài đặt → Duyệt nội dung) + e2e
-- [ ] R3 README, roadmap; Long mở PR
+- [x] R2 Màn `/content-review` (Cài đặt → Duyệt nội dung; `features/content-review/*`) + e2e `content-review.spec.ts` (server e2e duyệt bản sao qua `CONTENT_DIR`). Gia cố e2e review/speaking (bấm phím trước khi gắn)
+- [x] R3 README, roadmap. **Long mở PR**: https://github.com/dongoclong/LongJP/pull/new/m7-content-review (merge `m6c-deploy-azure` trước)
 
 M6c (đã xong code, nhánh `m6c-deploy-azure`): D3 – Long tạo máy ảo theo `docs/deploy.md`.
 
@@ -34,6 +34,7 @@ M6c (đã xong code, nhánh `m6c-deploy-azure`): D3 – Long tạo máy ảo the
 
 ## Đang chờ Long
 
+- Duyệt nháp bằng **Cài đặt → Duyệt nội dung** (thay cho sửa YAML tay): xong thì commit `content/**` + `pnpm content:build` (bài đọc `rd:` mới → `--accept-ids`).
 - **CLAUDE.md** còn câu "Không thêm dịch vụ trả phí, không thêm hosting" – trái ADR 011 (Long chốt 2026-12-20). CLAUDE.md agent không được tự sửa: Long sửa, hoặc bảo agent sửa.
 - Kích hoạt **Azure for Students** (Partner offers trong GitHub Education) rồi tạo máy ảo theo `docs/deploy.md` (khi D2 xong).
 - Duyệt đề dịch Nhật → Việt nháp `content/exercises/translate-ja.yaml` (8 đoạn: tiếng Nhật, bản dịch mẫu, thuật ngữ) → `reviewed: true` mới hiện ở Luyện viết. 978 câu Tatoeba Nhật → Việt dùng được ngay.

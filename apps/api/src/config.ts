@@ -43,6 +43,8 @@ export const configSchema = z
     DAY_START_HOUR: intWithDefault(DEFAULT_DAY_START_HOUR).pipe(z.number().min(0).max(23)),
     DATA_DIR: z.preprocess((v) => (v === '' ? undefined : v), z.string().default('./data')),
     BACKUP_DIR: optionalString,
+    /** content/ folder "Duyệt nội dung" writes to (default: content/ of the repo; e2e uses a copy). */
+    CONTENT_DIR: optionalString,
 
     AI_ENABLED: booleanFlag,
     ANTHROPIC_API_KEY: optionalString,
