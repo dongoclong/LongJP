@@ -196,6 +196,8 @@ Long chốt 2026-12-20: muốn dùng khi Mac tắt; nền tảng **máy ảo Azu
 Long chốt 2026-12-20 (specs S19): làm **màn Duyệt nội dung** trước, rồi **track BrSE**; Culture do agent soạn nháp chung. Mỗi phần một PR.
 
 - [x] Màn Duyệt nội dung (`/content-review`): duyệt mẹo, ngữ pháp, bài đọc, đề viết nháp ngay trong app (PR `m7-content-review`, 2026-12-20)
+- [ ] Track BrSE phần 1: mẫu câu học được (`phrase-recall` cho `content/phrases/`), nháp mẫu câu BrSE theo chủ đề, tab Mẫu câu ở màn duyệt (PR `m7-brse`)
+- [ ] Track BrSE phần 2: danh sách từ IT theo giai đoạn (JMdict, tag giai đoạn), email/template
 - [ ] Danh sách + rule + checklist N4, rồi N3 (`complete: true` khi đủ)
 - [ ] Track BrSE: từ IT theo giai đoạn, email mẫu, câu họp, 報連相, kính ngữ
 - [ ] Culture: màn Culture + 15–20 câu chuyện (vài câu chuyện thật đã ẩn danh)
@@ -208,6 +210,8 @@ Long chốt 2026-12-20 (specs S19): làm **màn Duyệt nội dung** trước, r
 ---
 
 ## Đề xuất (agent ghi vào đây thay vì tự làm)
+
+- (M7, 2026-12-20) Cho phép gắn mẫu câu BrSE (`p:`) vào từng bài giáo trình (`content/curriculum/*.yaml` thêm `phrases:`) để học sớm theo bài, thay vì sau bài cuối của cấp (S17).
 
 - (M2) **25 từ kana có nhiều entry JMdict** (ví dụ はし) đang được chọn tự động (entry common, `ent_seq` nhỏ nhất). Cần Long xem `data/content-build-report.json` → `listAmbiguous`, từ nào sai thì thêm override `form` + `reading` (có kanji) để chỉ đúng entry. Có thể cần thêm trường chọn entry khi form chỉ có kana.
 - (M2) **16 dòng list N5 không vào checklist** (ghi ở đầu `content/syllabus/n5.yaml`, ví dụ 伯父【おじさん】, ゆっくりと): lỗi ghép cột của nguồn. Long quyết từng từ: thêm tay vào syllabus/overrides hay bỏ.

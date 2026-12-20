@@ -6,21 +6,19 @@
 
 ## Đang làm
 
-- **Milestone:** **M7 – Nội dung N4, N3, BrSE + thi thử**, phần 1: màn Duyệt nội dung (specs S19). M6c (`m6c-deploy-azure`) code xong, chờ Long mở PR + thử máy ảo.
-- **Branch:** `m7-content-review` (tách từ `m6c-deploy-azure` để HANDOFF không xung đột – merge PR M6c trước)
-- **Bước đang làm:** – (R1–R3 xong, chờ Long mở PR – sau PR `m6c-deploy-azure`).
-- **Bước tiếp theo:** M7 phần 2 – track BrSE (từ IT theo giai đoạn, email mẫu, câu họp, 報連相, kính ngữ) – hỏi Long chi tiết trước khi soạn.
+- **Milestone:** **M7 – Nội dung N4, N3, BrSE + thi thử**, phần 2: track BrSE (mẫu câu). Phần 1 (màn Duyệt nội dung) chờ PR `m7-content-review`; M6c chờ PR `m6c-deploy-azure`.
+- **Branch:** `m7-brse` (tách từ `m7-content-review` – merge theo thứ tự m6c → m7-content-review → m7-brse)
+- **Bước đang làm:** P1 – `phrase-recall` cho mẫu câu content (`apps/api/src/services/questions.ts`, `items.ts`), tab Mẫu câu (`REVIEW_KINDS`), test.
+- **Bước tiếp theo:** P2 – nháp mẫu câu BrSE `content/phrases/brse.yaml`.
 
 ## Kế hoạch của bước/task hiện tại
 
-M7 – Long chốt 2026-12-20 (specs S19): màn Duyệt nội dung → track BrSE → mẹo N4/N3, câu hỏi JLPT, thi thử, Culture (agent nháp chung).
+M7 phần 2 – track BrSE (specs S19 "Chi tiết track BrSE – phần 1", Long bảo cứ làm 2026-12-20):
 
-- [x] R0 Docs: specs S19, roadmap M7, HANDOFF
-- [x] R1 API `GET /api/content-review?kind=`, `POST /api/content-review/approve` – sửa đúng đoạn chữ của mục trong file (comment, dòng trống, kiểu `[a, b]` giữ nguyên), validate schema cả file, không đụng mục đã duyệt; tắt khi `PUBLIC_URL` (máy ảo). Test `apps/api/src/content-review.test.ts`
-- [x] R2 Màn `/content-review` (Cài đặt → Duyệt nội dung; `features/content-review/*`) + e2e `content-review.spec.ts` (server e2e duyệt bản sao qua `CONTENT_DIR`). Gia cố e2e review/speaking (bấm phím trước khi gắn)
-- [x] R3 README, roadmap. **Long mở PR**: https://github.com/dongoclong/LongJP/pull/new/m7-content-review (merge `m6c-deploy-azure` trước)
-
-M6c (đã xong code, nhánh `m6c-deploy-azure`): D3 – Long tạo máy ảo theo `docs/deploy.md`.
+- [x] P0 Docs: specs S19, roadmap, HANDOFF
+- [ ] P1 `phrase-recall` cho `content/phrases/` (câu hỏi, chấm server, trang mục) + tab Mẫu câu ở màn duyệt + test
+- [ ] P2 Nháp mẫu câu BrSE theo chủ đề (`content/phrases/brse.yaml`), validate + build
+- [ ] P3 README, roadmap; Long mở PR
 
 ## Trạng thái code
 
