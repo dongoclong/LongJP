@@ -631,6 +631,7 @@ Long chốt 2026-12-07 (brse-competency mục 6):
 - **G2 – Đọc hiểu:** đoạn văn `passage` (kind `reading`: email, spec, thông báo…) với câu hỏi trắc nghiệm. Mỗi bài có **lịch FSRS riêng** như Luyện viết (S16 phần 2): đúng hết → `Good`, sai câu nào → `Again`; bài quay lại khi đến hạn; có quota bài mới/ngày. Đồng hồ đếm lên, có thời gian gợi ý theo độ dài; hiện **tốc độ đọc** (chữ/phút) và xu hướng.
 - **G3 – Dịch Nhật → Việt:** loại đề mới trong màn Luyện viết. AI chấm **đủ ý chính + đúng thuật ngữ**; AI tắt → bản dịch mẫu + tự chấm Tốt/Tạm/Chưa. Nguồn: câu ngắn = cặp Tatoeba jpn–vie đổi chiều (dữ liệu import); đoạn dài = trích spec/email/ticket do agent soạn nháp (`reviewed: false`, tên người/công ty hư cấu).
 - G8 (nói), G4–G6 (nghe họp, 議事録, template): hỏi Long khi tới lượt.
+- **G8 – Long chốt 2026-12-20:** M6b làm **Shadowing + Real-talk log** (không cần micro/AI). **Nói với AI** và **Read-aloud** tách sang PR sau; trình duyệt luyện nói là **Chrome trên Mac** (localhost – micro dùng được không cần HTTPS; điện thoại/HTTPS LAN R9 chưa làm).
 
 **Chi tiết G2 – Đọc hiểu** (mặc định agent chọn 2026-12-07, Long đổi được):
 - Màn **Đọc hiểu** chỉ phục vụ passage `kind: reading` có `reviewed: true` (passage `dialogue` để dành cho nghe, G4). Passage không sinh thẻ Review/Lesson; lịch nằm ở `reading_cards` (FSRS riêng, như `exercise_cards`).
@@ -647,3 +648,16 @@ Long chốt 2026-12-07 (brse-competency mục 6):
 - **Ô trả lời** tiếng Việt: một dòng (Enter) cho câu ngắn; nhiều dòng (Ctrl+Enter) khi đề có xuống dòng hoặc dài hơn 40 chữ.
 - **AI chấm** (JSON S7.1, giữ nguyên các trường): `correct` = đủ ý chính, đúng thuật ngữ, tiếng Việt tự nhiên (diễn đạt khác bản mẫu vẫn đúng); `near` = một lỗi nhỏ sửa được (một ý hơi lệch, một thuật ngữ sai); `wrong` = thiếu/sai ý chính hoặc nhiều lỗi. Loại lỗi thêm `terminology`. "Câu sửa" = bản dịch tiếng Việt đã sửa, gần lời Long. `register_ok` = giọng văn tiếng Việt hợp loại văn bản (email khách hàng không viết như chat bạn bè).
 - **AI tắt / hết lượt / lỗi:** hiện bản dịch mẫu (+ thuật ngữ) → tự chấm Tốt/Tạm/Chưa.
+
+**Chi tiết G8a – Shadowing** (mặc định agent chọn 2026-12-20, Long đổi được):
+- Màn **Nói** (`/speaking`, phím `g n`, một mục trên thanh điều hướng – design.md §5.1 "Nói") có tab **Shadowing** và **Buổi nói thật**; Nói với AI, Read-aloud thêm tab sau.
+- **Câu luyện:** (1) câu ví dụ Tatoeba của từ đã học (`status ∈ {learning, learned}`); (2) item cá nhân `u:` đã có câu đúng (S13). Không cần micro, không chấm tự động, không AI.
+- **Phiên:** 10 câu (`settings.shadowingPerSession`, 5–30), mỗi câu một lần. Thứ tự: câu có lần tự chấm gần nhất là **Chưa** → câu chưa luyện bao giờ (theo thứ tự học của từ) → **Tạm** → **Tốt** (luyện lâu nhất trước).
+- **Một câu:** câu tiếng Nhật giữa màn (furigana khi có, `H`), nghĩa tiếng Việt nếu có. Tự phát giọng đọc khi hiện câu; `R` nghe lại; `T` đổi tốc độ 0.75 → 1.0 → 1.25 (bắt đầu từ tốc độ ở Settings); `1`/`2`/`3` = Tốt/Tạm/Chưa → ghi `shadowing_logs` (`item_id` = ID câu `s:…` hoặc `u:…`) → câu tiếp; `Esc` thoát. Không có giọng ja-JP → hiện hướng dẫn, vẫn tự chấm được.
+- Shadowing **không** tính ngày học streak (S3.1: chỉ Review/Lesson).
+
+**Chi tiết G8c – Real-talk log** (mặc định agent chọn 2026-12-20, Long đổi được):
+- Tab **Buổi nói thật**: ghi một buổi = ngày (mặc định hôm nay), bối cảnh (bắt buộc, vd. "Họp với khách"), các câu: loại (**không nghe kịp** / **không nói được**), câu Long ghi lại (tiếng Nhật nhớ được hoặc ý tiếng Việt muốn nói), câu đúng tiếng Nhật (tùy chọn), ghi chú chung. Lưu vào `real_talk_logs`.
+- Lưu xong → danh sách đề xuất = từng câu; Long sửa rồi bấm **thêm từng câu** → `user_items` (`origin = 'real-talk'`, `u:<uuid>`, data: bối cảnh, câu ghi, loại, câu đúng). Không có gì tự vào hàng ôn (S13).
+- Item chưa có câu đúng nằm ở mục **Chờ bổ sung câu đúng** (sửa được); có câu đúng mới vào Shadowing và sinh thẻ `phrase-recall` (S13).
+- Dữ liệu nhạy cảm (S11): không gửi AI, Telegram, log; không hiện trong bot.
