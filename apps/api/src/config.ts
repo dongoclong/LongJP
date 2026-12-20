@@ -19,6 +19,8 @@ const intWithDefault = (fallback: number) =>
   );
 
 const LOOPBACK_HOSTS = new Set(['127.0.0.1', 'localhost', '::1']);
+/** R18: PIN length when the app is on the internet. */
+export const PUBLIC_PIN_MIN = 8;
 
 export const configSchema = z
   .object({
@@ -27,10 +29,22 @@ export const configSchema = z
     ACCESS_PIN: optionalString.pipe(
       z.string().min(4, 'ACCESS_PIN must have at least 4 characters').optional(),
     ),
+    /**
+     * Address the app is reached at from the internet (ADR 011), e.g.
+     * https://longjp.japaneast.cloudapp.azure.com – set on the server only. Requires a strong PIN (R18).
+     */
+    PUBLIC_URL: optionalString.pipe(
+      z
+        .string()
+        .regex(/^https:\/\/[^/\s]+\/?$/, 'PUBLIC_URL must be https://<host> (no path)')
+        .optional(),
+    ),
     TZ_STUDY: z.preprocess((v) => (v === '' ? undefined : v), z.string().default(DEFAULT_TZ_STUDY)),
     DAY_START_HOUR: intWithDefault(DEFAULT_DAY_START_HOUR).pipe(z.number().min(0).max(23)),
     DATA_DIR: z.preprocess((v) => (v === '' ? undefined : v), z.string().default('./data')),
     BACKUP_DIR: optionalString,
+    /** content/ folder "Duyệt nội dung" writes to (default: content/ of the repo; e2e uses a copy). */
+    CONTENT_DIR: optionalString,
 
     AI_ENABLED: booleanFlag,
     ANTHROPIC_API_KEY: optionalString,
@@ -53,6 +67,14 @@ export const configSchema = z
         code: 'custom',
         path: ['ACCESS_PIN'],
         message: `HOST=${config.HOST} exposes the app to the network – set ACCESS_PIN (architecture.md R2)`,
+      });
+    }
+    // R18: on the internet a 4-digit PIN falls to guessing within days – at least 8 characters.
+    if (config.PUBLIC_URL && (config.ACCESS_PIN?.length ?? 0) < PUBLIC_PIN_MIN) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['ACCESS_PIN'],
+        message: `PUBLIC_URL is set – ACCESS_PIN needs at least ${PUBLIC_PIN_MIN} characters (architecture.md R18)`,
       });
     }
     try {

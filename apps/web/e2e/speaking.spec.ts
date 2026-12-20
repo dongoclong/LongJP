@@ -58,16 +58,17 @@ test('shadowing: g n, the two sentences, grade with keys, session done, new sess
   await expect(page.getByText('1/2')).toBeVisible();
   await expect(page.getByText(/Câu của bạn · Họp với khách/)).toBeVisible();
 
-  // keys attach after the render: press until the first grade is saved
-  await expect(async () => {
-    await page.keyboard.press('1');
-    await expect(page.getByText('2/2')).toBeVisible({ timeout: 300 });
-  }).toPass();
+  // first grade by click (a repeated key press could grade the next sentence too), then a key –
+  // the panel's keys are attached by now
+  await page.getByRole('button', { name: /Tốt/ }).click();
+  await expect(page.getByText('2/2')).toBeVisible();
   await page.keyboard.press('3');
   await expect(page.getByText('Xong phiên: 2 câu.')).toBeVisible();
   await expect(page.getByText('Hôm nay đã luyện 2 câu')).toBeVisible();
 
-  // a new session: "Chưa" comes first
-  await page.keyboard.press('Enter');
-  await expect(page.getByText(/Lần trước: Chưa/)).toBeVisible();
+  // a new session: "Chưa" comes first (Enter until the end screen's key is attached)
+  await expect(async () => {
+    await page.keyboard.press('Enter');
+    await expect(page.getByText(/Lần trước: Chưa/)).toBeVisible({ timeout: 500 });
+  }).toPass();
 });

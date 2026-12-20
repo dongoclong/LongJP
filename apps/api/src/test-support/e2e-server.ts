@@ -4,10 +4,10 @@
  * settings.kanjiTest = { minKanji: 1 }: the fixture has only 2 kanji (S12 lets the value change).
  * Lessons: CURRICULUM_LESSONS. Writing exercises: WRITING_CONTENT (AI off). Reading: READING_CONTENT. Never touches data/. Usage: node --import tsx apps/api/src/test-support/e2e-server.ts
  */
-import { mkdirSync, rmSync } from 'node:fs';
+import { cpSync, mkdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { migrateUserDb, openUserDb, userDbPath, userSchema } from '@nihongo/db';
+import { migrateUserDb, openUserDb, repoRoot, userDbPath, userSchema } from '@nihongo/db';
 import {
   CURRICULUM_LESSONS,
   createContentDb,
@@ -40,6 +40,14 @@ user.db
   .run();
 user.sqlite.close();
 
+// "Duyệt nội dung" writes YAML: give it a copy, never the repo's content/ (S19)
+const contentDir = path.join(dataDir, 'content');
+mkdirSync(path.join(contentDir, 'exercises'), { recursive: true });
+cpSync(
+  path.join(repoRoot, 'content', '_examples', 'exercises.yaml'),
+  path.join(contentDir, 'exercises', 'examples.yaml'),
+);
+process.env.CONTENT_DIR = contentDir;
 process.env.DATA_DIR = dataDir;
 process.env.PORT = process.env.E2E_PORT ?? '3199';
 process.env.HOST = '127.0.0.1';

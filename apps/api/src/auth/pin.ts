@@ -81,6 +81,8 @@ export function createPinAuth(config: Config, options: PinAuthOptions = {}) {
       await setSignedCookie(c, SESSION_COOKIE, String(now()), cookieSecret, {
         httpOnly: true,
         sameSite: 'Strict',
+        // on the internet the app is only served over HTTPS (R18): never send the cookie in clear
+        secure: Boolean(config.PUBLIC_URL),
         path: '/',
         maxAge: SESSION_MAX_AGE_SECONDS,
       });

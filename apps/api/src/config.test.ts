@@ -36,6 +36,17 @@ describe('loadConfig', () => {
     expect(() => loadConfig({ ACCESS_PIN: '123' })).toThrow(/at least 4/);
   });
 
+  it('PUBLIC_URL (ADR 011) needs https and a PIN of at least 8 characters (R18)', () => {
+    const url = 'https://longjp.japaneast.cloudapp.azure.com';
+    expect(() => loadConfig({ PUBLIC_URL: url })).toThrow(/at least 8/);
+    expect(() => loadConfig({ PUBLIC_URL: url, ACCESS_PIN: '482913' })).toThrow(/at least 8/);
+    expect(loadConfig({ PUBLIC_URL: url, ACCESS_PIN: 'kanji-2026' }).PUBLIC_URL).toBe(url);
+    expect(() =>
+      loadConfig({ PUBLIC_URL: 'http://longjp.example.com', ACCESS_PIN: 'kanji-2026' }),
+    ).toThrow(/https/);
+    expect(loadConfig({ PUBLIC_URL: '' }).PUBLIC_URL).toBeUndefined();
+  });
+
   it('rejects an invalid port, start hour or time zone', () => {
     expect(() => loadConfig({ PORT: 'abc' })).toThrow(ConfigError);
     expect(() => loadConfig({ DAY_START_HOUR: '24' })).toThrow(ConfigError);

@@ -1,0 +1,19 @@
+# The app (API + built web + Telegram bot) – ADR 011. Installed by deploy/setup-ubuntu.sh.
+[Unit]
+Description=nihongo-app
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=@APP_USER@
+WorkingDirectory=@APP_DIR@
+# settings come from @APP_DIR@/.env (HOST must stay 127.0.0.1: only Caddy talks to the app)
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/pnpm start
+Restart=always
+RestartSec=5
+# kuromoji + content.db need some memory; keep the VM alive if it grows
+MemoryMax=900M
+
+[Install]
+WantedBy=multi-user.target

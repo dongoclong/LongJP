@@ -92,6 +92,17 @@ describe('PIN auth – ACCESS_PIN set', () => {
     expect(res.status).toBe(404);
   });
 
+  it('marks the cookie Secure when the app is on the internet (PUBLIC_URL, R18)', async () => {
+    const local = await postPin(createApp(config), PIN);
+    expect(local.headers.get('set-cookie')).not.toMatch(/Secure/i);
+    const pub = createApp(
+      loadConfig({ ACCESS_PIN: 'kanji-2026', PUBLIC_URL: 'https://longjp.example.com' }),
+    );
+    const login = await postPin(pub, 'kanji-2026');
+    expect(login.status).toBe(204);
+    expect(login.headers.get('set-cookie')).toMatch(/Secure/i);
+  });
+
   it('rejects a cookie signed for a different PIN', async () => {
     const other = createApp(loadConfig({ ACCESS_PIN: '111111' }));
     const cookie = sessionCookie(await postPin(other, '111111'));

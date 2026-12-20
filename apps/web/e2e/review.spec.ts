@@ -29,8 +29,11 @@ test('review session: × then Z, ○, other, △ then ○ – keyboard only, no 
 
   await page.goto('/');
   await expect(page.getByText('cần ôn')).toBeVisible();
-  await page.keyboard.press('Enter'); // the primary action is "Bắt đầu ôn"
-  await expect(page).toHaveURL(/\/review$/);
+  // the primary action is "Bắt đầu ôn"; keys attach after the render – press until it opens
+  await expect(async () => {
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/\/review$/, { timeout: 300 });
+  }).toPass();
   const result = page.getByTestId('result');
 
   // 1. 晴 → meaning: wrong ×, then Z "Tôi đúng"

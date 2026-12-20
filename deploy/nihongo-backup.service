@@ -1,0 +1,10 @@
+# Daily user.db backup (architecture.md §4.6, R18): BACKUP_DIR from .env; keeps 30 days.
+[Unit]
+Description=nihongo-app user.db backup
+
+[Service]
+Type=oneshot
+User=@APP_USER@
+WorkingDirectory=@APP_DIR@
+ExecStart=/usr/bin/pnpm db:backup
+ExecStartPost=/usr/bin/find @APP_DIR@/backups -name 'user-*.db' -mtime +30 -delete
