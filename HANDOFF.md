@@ -8,8 +8,8 @@
 
 - **Milestone:** **M7 – Nội dung N4, N3, BrSE + thi thử**, phần 2: track BrSE (mẫu câu). Phần 1 (màn Duyệt nội dung) chờ PR `m7-content-review`; M6c chờ PR `m6c-deploy-azure`.
 - **Branch:** `m7-brse` (tách từ `m7-content-review` – merge theo thứ tự m6c → m7-content-review → m7-brse)
-- **Bước đang làm:** P2 – nháp mẫu câu BrSE `content/phrases/brse.yaml`.
-- **Bước tiếp theo:** P3 – README, roadmap; Long mở PR.
+- **Bước đang làm:** – (M7 phần 2 – mẫu câu BrSE xong, chờ Long mở PR `m7-brse` sau `m7-content-review`).
+- **Bước tiếp theo:** M7 phần 3 – từ IT theo giai đoạn (danh sách từ BrSE tra JMdict, tag giai đoạn) hoặc ngân hàng câu hỏi + thi thử N4 – theo thứ tự S19 (BrSE → mẹo N4/N3 → câu hỏi → thi thử → Culture).
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -17,8 +17,8 @@ M7 phần 2 – track BrSE (specs S19 "Chi tiết track BrSE – phần 1", Long
 
 - [x] P0 Docs: specs S19, roadmap, HANDOFF
 - [x] P1 `phrase-recall` cho `content/phrases/` (đề = tình huống + nghĩa, chấm server theo S4.4), trang mục hiện nghĩa + văn phong khác, tab Mẫu câu ở màn duyệt; test `apps/api/src/phrases.test.ts`
-- [ ] P2 Nháp mẫu câu BrSE theo chủ đề (`content/phrases/brse.yaml`), validate + build
-- [ ] P3 README, roadmap; Long mở PR
+- [x] P2 37 mẫu câu BrSE nháp (`content/phrases/brse.yaml`: 報連相, họp, email, chat/điện thoại, xin lỗi, kính ngữ)
+- [x] P3 README, roadmap. **Long mở PR**: https://github.com/dongoclong/LongJP/pull/new/m7-brse (sau m6c → m7-content-review)
 
 ## Trạng thái code
 
@@ -37,6 +37,7 @@ M7 phần 2 – track BrSE (specs S19 "Chi tiết track BrSE – phần 1", Long
 - Kích hoạt **Azure for Students** (Partner offers trong GitHub Education) rồi tạo máy ảo theo `docs/deploy.md` (khi D2 xong).
 - Duyệt đề dịch Nhật → Việt nháp `content/exercises/translate-ja.yaml` (8 đoạn: tiếng Nhật, bản dịch mẫu, thuật ngữ) → `reviewed: true` mới hiện ở Luyện viết. 978 câu Tatoeba Nhật → Việt dùng được ngay.
 - Duyệt bài đọc nháp `content/passages/{n5,n4}.yaml` (12 bài) → `reviewed: true` thì mới hiện ở màn Đọc hiểu; 12 ID `rd:` mới **chưa** `--accept-ids` (chờ Long duyệt).
+- Duyệt 37 mẫu câu BrSE nháp (`content/phrases/brse.yaml`, tab **Mẫu câu** ở màn Duyệt nội dung) – duyệt xong mới thành thẻ học; 37 ID `p:` mới chờ `--accept-ids`.
 - Duyệt nháp: `content/grammar/n5.yaml` (124 điểm), `content/grammar/n4.yaml` (86 điểm), `content/rules/n5.yaml` (18 mẹo; bài của mẹo ở `rules:` trong `content/curriculum/n5.yaml`) → đổi `reviewed: true` (từng điểm + từng câu hỏi). Chưa duyệt thì không vào Lesson. ID đã ghi vào snapshot (Long đồng ý `--accept-ids` 228 ID ngày 2026-12-07) – sau này đổi/xóa ID phải qua migration (S6).
 - Duyệt nháp đề luyện viết: `content/exercises/register.yaml` (12), `email.yaml` (6), `roleplay.yaml` (5) → `reviewed: true` → `pnpm content:build`. Chưa duyệt thì màn Luyện viết chỉ có 978 đề dịch Tatoeba.
 - (Khi có `ANTHROPIC_API_KEY`) chạy `pnpm content:draft-vi -- --level N5 --limit 100` xem ước tính, rồi thêm `--yes`; duyệt ở Cài đặt → Duyệt nghĩa tiếng Việt; commit `content/overrides/meanings-vi/n5.yaml` + `pnpm content:build`.

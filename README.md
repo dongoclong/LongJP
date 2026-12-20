@@ -77,6 +77,8 @@ pnpm build && pnpm start   # một tiến trình ở http://localhost:3000 (web 
 
 **Cài đặt → Duyệt nội dung**: từng mục nháp (mẹo, ngữ pháp, bài đọc, đề viết) hiện đủ giải thích, ví dụ, câu hỏi và đáp án. `Enter` duyệt · `E` sửa YAML (`Ctrl+Enter` lưu và duyệt) · `→` bỏ qua. App ghi `reviewed: true` vào đúng file trong `content/` (chỉ đổi đúng mục đó). Xong thì commit file và chạy `pnpm content:build` (bài đọc mới cần `--accept-ids`). Chỉ dùng trên máy có repo (không chạy trên máy ảo).
 
+**Mẫu câu BrSE (từ M7):** 37 câu nháp theo chủ đề 報連相, họp, email, chat/điện thoại, xin lỗi, kính ngữ (`content/phrases/brse.yaml`). Duyệt ở tab **Mẫu câu** → thành thẻ: đọc tình huống + nghĩa, gõ lại câu tiếng Nhật (gõ đúng ý nhưng sai văn phong → gần đúng).
+
 ## Chạy 24/7 trên máy ảo (từ M6c)
 
 Muốn dùng khi Mac tắt (điện thoại + bot Telegram): máy ảo Azure for Students + HTTPS, làm theo [`docs/deploy.md`](docs/deploy.md). Trên máy ảo đặt `PUBLIC_URL` và `ACCESS_PIN` ≥ 8 ký tự; cập nhật bằng `bash deploy/update.sh`.
