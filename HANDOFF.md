@@ -8,7 +8,7 @@
 
 - **Milestone:** **M7 – Nội dung N4, N3, BrSE + thi thử**, phần 3: từ IT theo giai đoạn (PR #17–#19 đã merge 2026-12-20).
 - **Branch:** `m7-vi-meanings` (tách từ `m7-it-vocab` – merge sau PR đó)
-- **Bước đang làm:** – (nghĩa nháp N5 xong: 654/662 từ trong `content/overrides/meanings-vi/n5.yaml`; 8 từ bị ghép nhầm JMdict để lại – roadmap Đề xuất). Chờ Long mở PR `m7-vi-meanings` (sau `m7-it-vocab`).
+- **Bước đang làm:** dịch nháp nghĩa N4 (626 từ) rồi N3 (1646 từ) trong phiên agent → `content/overrides/meanings-vi/n4.yaml`, `n3.yaml`. Cách làm: lấy từ theo `sort_key` chưa có nháp (như `pickCandidates`), dịch chỉ từ nghĩa tiếng Anh JMdict (quy tắc `SYSTEM_PROMPT`), ghi bằng `appendDrafts` (`scripts/lib/meanings-vi.ts`). Từ ghép nhầm mục JMdict (nghĩa tiếng Anh lạc đề với từ JLPT) → bỏ qua, ghi vào roadmap Đề xuất. Mỗi vài đợt commit + push; xem số mục đã có bằng `grep -c '^- form' content/overrides/meanings-vi/n4.yaml`.
 - **Bước tiếp theo:** M7 – bài "dùng ngữ pháp trong tình huống" cho mỗi điểm ngữ pháp (business nguyên tắc 8, specs S19) → gắn mẫu câu vào bài giáo trình → Nói với AI → mẹo N4/N3 → câu hỏi + thi thử → Culture.
 
 ## Kế hoạch của bước/task hiện tại
