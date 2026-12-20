@@ -16,6 +16,19 @@ export const vi = {
     more: 'Thêm',
     settings: 'Cài đặt',
     streak: 'Chuỗi ngày học',
+    /** Japanese name under each Vietnamese label (Long 2026-12-20). */
+    ja: {
+      today: '今日',
+      review: '復習',
+      lesson: '学習',
+      speaking: '話す',
+      stats: '統計',
+      writing: '書く',
+      reading: '読む',
+      mining: '単語集め',
+      settings: '設定',
+      more: 'その他',
+    } as Record<string, string>,
   },
   notFound: {
     title: 'Không tìm thấy trang',

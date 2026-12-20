@@ -58,7 +58,7 @@ const ICONS: Record<string, ReactNode> = {
 /** `phone`: one of the 4 destinations of the phone bar (design.md §5.1); the rest go under "Thêm". */
 const ESC = 'Escape';
 const ITEM =
-  'flex min-h-11 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] whitespace-nowrap sm:text-xs transition-colors duration-[var(--dur-fast)] lg:h-12 lg:flex-none';
+  'flex min-h-11 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 py-1 leading-tight transition-colors duration-[var(--dur-fast)] lg:flex-none lg:py-2';
 
 const NAV = [
   { key: 'today', to: ROUTES.dashboard, label: vi.nav.today, hotkey: 'g d', phone: true },
@@ -74,6 +74,20 @@ const NAV = [
 ] as const;
 const MORE = NAV.filter((n) => !n.phone);
 
+/** Vietnamese name with the Japanese one under it (Long 2026-12-20: icons alone are not enough). */
+function NavLabel({ vi: label, ja }: { vi: string; ja: string | undefined }) {
+  return (
+    <span className="flex flex-col items-center whitespace-nowrap">
+      <span className="text-[11px] sm:text-xs">{label}</span>
+      {ja && (
+        <span lang="ja" className="font-ja text-[10px] opacity-70">
+          {ja}
+        </span>
+      )}
+    </span>
+  );
+}
+
 export function AppLayout() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
@@ -86,10 +100,10 @@ export function AppLayout() {
   const inMore = MORE.some((n) => pathname.startsWith(n.to));
 
   return (
-    <div className="min-h-dvh lg:pl-16">
+    <div className="min-h-dvh lg:pl-20">
       <nav
         aria-label={vi.nav.label}
-        className="fixed inset-x-0 bottom-0 z-10 flex h-14 border-t bg-card lg:inset-y-0 lg:right-auto lg:h-auto lg:w-16 lg:flex-col lg:gap-1 lg:border-t-0 lg:border-r lg:py-4"
+        className="fixed inset-x-0 bottom-0 z-10 flex h-16 border-t bg-card lg:inset-y-0 lg:right-auto lg:h-auto lg:w-20 lg:flex-col lg:gap-1 lg:overflow-y-auto lg:border-t-0 lg:border-r lg:py-3"
       >
         {NAV.map((n) => (
           <NavLink
@@ -105,10 +119,10 @@ export function AppLayout() {
               )
             }
           >
-            <svg viewBox="0 0 24 24" className="size-6" aria-hidden="true">
+            <svg viewBox="0 0 24 24" className="size-6 shrink-0" aria-hidden="true">
               {ICONS[n.key]}
             </svg>
-            <span className="lg:sr-only">{n.label}</span>
+            <NavLabel vi={n.label} ja={vi.nav.ja[n.key]} />
           </NavLink>
         ))}
         {/* phones: the other destinations under "Thêm" (design.md §5.1) */}
@@ -123,16 +137,16 @@ export function AppLayout() {
             moreOpen || inMore ? 'text-primary' : 'text-muted-foreground hover:text-foreground',
           )}
         >
-          <svg viewBox="0 0 24 24" className="size-6" aria-hidden="true">
+          <svg viewBox="0 0 24 24" className="size-6 shrink-0" aria-hidden="true">
             {ICONS.more}
           </svg>
-          <span>{vi.nav.more}</span>
+          <NavLabel vi={vi.nav.more} ja={vi.nav.ja.more} />
         </button>
       </nav>
       {moreOpen && (
         <div
           id="nav-more"
-          className="fixed inset-x-0 bottom-14 z-10 border-t bg-card px-2 py-2 shadow-lg sm:hidden"
+          className="fixed inset-x-0 bottom-16 z-10 border-t bg-card px-2 py-2 shadow-lg sm:hidden"
         >
           <ul className="flex flex-col">
             {MORE.map((n) => (
@@ -149,7 +163,12 @@ export function AppLayout() {
                   <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true">
                     {ICONS[n.key]}
                   </svg>
-                  <span className="flex-1">{n.label}</span>
+                  <span className="flex-1">
+                    {n.label}{' '}
+                    <span lang="ja" className="font-ja text-xs text-muted-foreground">
+                      {vi.nav.ja[n.key]}
+                    </span>
+                  </span>
                   <Kbd>{n.hotkey}</Kbd>
                 </NavLink>
               </li>

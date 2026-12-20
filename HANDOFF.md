@@ -7,8 +7,8 @@
 ## Đang làm
 
 - **Milestone:** **M6b – Lấp khoảng trống BrSE** (M6 phần 2 merge PR #11, 2026-12-07)
-- **Branch:** `m6b-brse-gaps`
-- **Bước đang làm:** – (M6b phần 1 xong, chờ Long mở PR `m6b-brse-gaps` → `main`).
+- **Branch:** `m6b-nav-labels` (sửa nhỏ sau PR #15: tên tiếng Việt + tiếng Nhật dưới icon điều hướng – Long yêu cầu 2026-12-20)
+- **Bước đang làm:** – (M6b phần 1 merge PR #15; nhãn điều hướng xong, chờ Long mở PR `m6b-nav-labels`).
 - **Bước tiếp theo:** sau khi merge: chờ Long chọn milestone tiếp (M7 nội dung N4/N3 + thi thử, hoặc M6b phần 2 khi vào N3: G8b Nói với AI, G8d Read-aloud, G4–G6).
 
 ## Kế hoạch của bước/task hiện tại
@@ -33,7 +33,7 @@ Long chốt 2026-12-07 (specs S18): G1 nháp đủ 86 điểm ngữ pháp N4; G2
 
 ## Trạng thái code
 
-- **Commit cuối:** xem `git log -1`. `main` = merge PR #14 (M6b B4–B6).
+- **Commit cuối:** xem `git log -1`. `main` = merge PR #15 (M6b phần 1).
 - **Remote:** `origin` = `https://github.com/dongoclong/LongJP.git`. Mỗi bước xong → commit + `git push`.
 - **Thay đổi chưa commit:** không có.
 - `scripts/` giờ là package `@nihongo/scripts` trong workspace (có typecheck + vitest riêng); `@nihongo/shared/content` = zod schema YAML.
