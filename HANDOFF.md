@@ -8,8 +8,8 @@
 
 - **Milestone:** **M6b – Lấp khoảng trống BrSE** (M6 phần 2 merge PR #11, 2026-12-07)
 - **Branch:** `m6b-brse-gaps`
-- **Bước đang làm:** – (B11c xong).
-- **Bước tiếp theo:** B11d – Real-talk API: `apps/api/src/services/real-talk.ts`, `routes/real-talk.ts` (ghi buổi → `real_talk_logs`; thêm từng câu → `user_items` origin `real-talk` `u:<uuid>`; sửa câu đúng; danh sách chờ bổ sung) + test, kể cả test S11 (không ra AI/Telegram).
+- **Bước đang làm:** – (B11d xong).
+- **Bước tiếp theo:** B11e – tab "Buổi nói thật" trong màn Nói (form ghi buổi, đề xuất → thêm từng câu, chờ bổ sung câu đúng) gọi `/api/real-talk`.
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -25,9 +25,9 @@ Long chốt 2026-12-07 (specs S18): G1 nháp đủ 86 điểm ngữ pháp N4; G2
 - [x] B11a Hỏi Long G8 (2026-12-20): M6b làm Shadowing + Real-talk; Nói với AI + Read-aloud PR sau; Chrome trên Mac. Mặc định ở specs S18 "Chi tiết G8a/G8c"
 - [x] B11b Shadowing API (`GET /api/shadowing/session`, `POST /api/shadowing/logs`) + `apps/api/src/shadowing.test.ts`
 - [x] B11c Màn Nói (`/speaking`, `g n`) – tab Shadowing (`features/speaking/*`) + e2e `speaking.spec.ts`; điện thoại: thanh dưới 5 mục + menu "Thêm" (design.md §5.1) vì 9 mục bị tràn chữ
-- [ ] B11d Real-talk API (buổi, đề xuất → `user_items` real-talk, sửa câu đúng) + test (S11: không ra AI/Telegram)
+- [x] B11d Real-talk API: `GET/POST /api/real-talk`, `POST /api/real-talk/:id/phrases/:index/add`, `PUT /api/real-talk/items/:itemId/correct`; test `apps/api/src/real-talk.test.ts` (gồm S11: bot/, providers/ai/ không import)
 - [ ] B11e Tab Buổi nói thật
-- [ ] B11f Thẻ `phrase-recall` cho item `u:` có câu đúng (Lesson/Review, server chấm – S4, S13)
+- [ ] B11f Thẻ `phrase-recall` cho item `u:` có câu đúng (Lesson/Review, server chấm – S4, S13); bot `/review` phải bỏ qua thẻ của item `origin = 'real-talk'` (S11, S13)
 - [ ] B12 Hỏi Long G4–G6 (nghe họp nhiều giọng, 議事録, template) → làm
 - [ ] B13 e2e, README, roadmap; Long mở PR
 

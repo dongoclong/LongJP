@@ -255,7 +255,8 @@ export const realTalkLogs = sqliteTable('real_talk_logs', {
   id: integer('id').primaryKey({ autoIncrement: true }),
   date: text('date').notNull(),
   context: text('context').notNull(),
-  missedPhrases: json<string[]>('missed_phrases').notNull(),
+  /** Phrases of the session: kind, what Long noted, right sentence, item made from it (S18 G8c). */
+  missedPhrases: json<unknown[]>('missed_phrases').notNull(),
   notes: text('notes'),
 });
 
