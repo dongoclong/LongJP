@@ -672,6 +672,7 @@ Long chốt 2026-12-07 (brse-competency mục 6):
 Long chốt 2026-12-20:
 - **Thứ tự:** (1) **màn Duyệt nội dung** trong app, (2) **track BrSE** (từ IT theo giai đoạn, email mẫu, câu họp, 報連相, kính ngữ), rồi mẹo N4/N3, ngân hàng câu hỏi dạng JLPT, thi thử, Culture. Mỗi phần một PR.
 - **Culture:** agent soạn nháp tình huống chung (tên hư cấu, `ai-draft`, `reviewed: false`); Long thêm chuyện thật (đã ẩn danh) sau.
+- **Học để giao tiếp (business.md nguyên tắc 8, Long đồng ý 2026-12-20):** trước ngân hàng câu hỏi/thi thử làm ba việc: (a) mỗi điểm ngữ pháp có thêm bài **dùng trong tình huống** (đọc tình huống tiếng Việt → gõ cả câu dùng mẫu đó, chấm như `phrase-recall` S4.4), (b) **gắn mẫu câu vào bài giáo trình** để học xong ngữ pháp của bài có ngay câu giao tiếp dùng nó, (c) **Nói với AI** (G8b) đưa lên trước thi thử – thay quyết định hoãn tới N3 (S18) cho riêng phần này; Read-aloud và G4–G6 vẫn hoãn. Chi tiết từng việc chốt khi làm tới.
 
 **Chi tiết màn Duyệt nội dung** (mặc định agent chọn 2026-12-20, Long đổi được):
 - Mở từ **Cài đặt → Duyệt nội dung** (như Duyệt nghĩa), route `/content-review`. Liệt kê mục **nháp** (`reviewed: false`, không `deprecated`) trong `content/` theo loại: Mẹo (`rules/`), Ngữ pháp (`grammar/`, theo thứ tự `syllabusOrder`), Bài đọc (`passages/`), Đề viết (`exercises/`); loại mới (câu hỏi JLPT, culture, phrase) thêm vào khi có.

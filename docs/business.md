@@ -47,6 +47,7 @@ Lưu ý visa: từ 15/4/2026, hồ sơ visa 技人国 ở công ty nhóm 3–4 m
 5. **Ra câu hỏi đúng dạng đề JLPT.** Ôn bằng chính dạng câu hỏi sẽ gặp khi thi.
 6. **Đo điểm yếu theo mẹo.** Không chỉ "sai từ X", mà "sai 60% câu biến âm" để biết cần ôn mẹo nào.
 7. **Dùng tài liệu thật.** Email/ticket/spec thật từ công việc có thể đưa vào app để đào từ mới.
+8. **Học để giao tiếp, giao tiếp phải chuẩn ngữ pháp** (Long bổ sung 2026-12-20). Mục tiêu là dùng được tiếng Nhật trong tình huống thật (công việc BrSE, đời sống), không học ngữ pháp để thi. Mỗi điểm ngữ pháp phải gắn với tình huống dùng nó và văn phong phù hợp. Bài luyện ưu tiên "nói/viết được câu đúng trong tình huống" hơn "chọn đúng đáp án". Chấm vẫn khắt khe về ngữ pháp và văn phong: đúng ý nhưng sai ngữ pháp/văn phong chỉ là gần đúng.
 
 ---
 

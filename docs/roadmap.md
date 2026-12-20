@@ -198,6 +198,9 @@ Long chốt 2026-12-20 (specs S19): làm **màn Duyệt nội dung** trước, r
 - [x] Màn Duyệt nội dung (`/content-review`): duyệt mẹo, ngữ pháp, bài đọc, đề viết nháp ngay trong app (PR `m7-content-review`, 2026-12-20)
 - [x] Track BrSE phần 1 (2026-12-20): mẫu câu học được (`phrase-recall` cho `content/phrases/`), nháp mẫu câu BrSE theo chủ đề, tab Mẫu câu ở màn duyệt (PR `m7-brse`) – 37 mẫu câu nháp chờ Long duyệt
 - [ ] Track BrSE phần 2: danh sách từ IT theo giai đoạn (JMdict, tag giai đoạn), email/template
+- [ ] Học để giao tiếp (business.md nguyên tắc 8, 2026-12-20): bài "dùng ngữ pháp trong tình huống" cho mỗi điểm ngữ pháp (nháp chờ duyệt)
+- [ ] Gắn mẫu câu vào bài giáo trình (`content/curriculum/*.yaml` thêm `phrases:`)
+- [ ] Nói với AI (G8b) – đưa lên trước thi thử (thay hoãn tới N3 ở S18)
 - [ ] Danh sách + rule + checklist N4, rồi N3 (`complete: true` khi đủ)
 - [ ] Track BrSE: từ IT theo giai đoạn, email mẫu, câu họp, 報連相, kính ngữ
 - [ ] Culture: màn Culture + 15–20 câu chuyện (vài câu chuyện thật đã ẩn danh)
@@ -211,7 +214,7 @@ Long chốt 2026-12-20 (specs S19): làm **màn Duyệt nội dung** trước, r
 
 ## Đề xuất (agent ghi vào đây thay vì tự làm)
 
-- (M7, 2026-12-20) Cho phép gắn mẫu câu BrSE (`p:`) vào từng bài giáo trình (`content/curriculum/*.yaml` thêm `phrases:`) để học sớm theo bài, thay vì sau bài cuối của cấp (S17).
+- ~~(M7, 2026-12-20) Gắn mẫu câu BrSE vào từng bài giáo trình~~ → đã đưa vào kế hoạch M7 (business.md nguyên tắc 8).
 
 - (M2) **25 từ kana có nhiều entry JMdict** (ví dụ はし) đang được chọn tự động (entry common, `ent_seq` nhỏ nhất). Cần Long xem `data/content-build-report.json` → `listAmbiguous`, từ nào sai thì thêm override `form` + `reading` (có kanji) để chỉ đúng entry. Có thể cần thêm trường chọn entry khi form chỉ có kana.
 - (M2) **16 dòng list N5 không vào checklist** (ghi ở đầu `content/syllabus/n5.yaml`, ví dụ 伯父【おじさん】, ゆっくりと): lỗi ghép cột của nguồn. Long quyết từng từ: thêm tay vào syllabus/overrides hay bỏ.
