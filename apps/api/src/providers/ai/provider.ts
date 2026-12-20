@@ -43,6 +43,8 @@ export interface WritingTask {
   sourceJa: SafeText | null;
   checklist: SafeText[];
   modelAnswers: SafeText[];
+  /** translate-ja: key terms that must be translated right (S18 G3). */
+  terms: { ja: SafeText; vi: SafeText }[];
 }
 
 /** A role-play scenario (content/exercises, reviewed) and the conversation so far. */
@@ -65,7 +67,7 @@ export interface AiProvider {
   readonly model: string;
   /** A Japanese sentence explained for a Vietnamese learner (Mining, after redaction). */
   explainSentence(sentence: SafeText): Promise<AiResult<SentenceExplanation>>;
-  /** Grades a free answer: translation, register transform, email (S7.1 JSON). */
+  /** Grades a free answer: translation (either way), register transform, email (S7.1 JSON). */
   gradeWriting(task: WritingTask, answer: SafeText): Promise<AiResult<AiGrade>>;
   /** The AI's next line in a role-play. */
   roleplayReply(

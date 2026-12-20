@@ -433,3 +433,32 @@ export const READING_CONTENT: ContentFixture = (() => {
   });
   return { items, passages };
 })();
+
+/**
+ * Nhật → Việt exercises (specs.md S18 G3). The Japanese line is from content/_examples/passages.yaml;
+ * the Vietnamese model answers and terms are placeholders ("vi:…"), not real translations.
+ */
+export const TRANSLATE_JA_CONTENT: ContentFixture = {
+  exercises: [
+    exercise({
+      id: 'x:tatoeba-ja:1',
+      kind: 'translate-ja',
+      register: 'neutral',
+      promptVi: '',
+      sourceJa: 'リリースの日は変わりません。',
+      modelAnswers: ['vi:mẫu một', 'vi:mẫu hai'],
+      sortKey: '1-a-000001',
+      source: 'tatoeba:1',
+    }),
+    exercise({
+      id: 'x:example-translate-ja',
+      kind: 'translate-ja',
+      title: 'Email',
+      promptVi: '',
+      sourceJa: 'ボタンの場所は、ログインボタンの下でお願いします。\nリリースの日は変わりません。',
+      modelAnswers: ['vi:mẫu đoạn'],
+      data: { terms: [{ ja: 'リリース', vi: 'vi:thuật ngữ' }] },
+      sortKey: '1-a-000002',
+    }),
+  ],
+};

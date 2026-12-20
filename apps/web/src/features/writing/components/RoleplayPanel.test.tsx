@@ -38,6 +38,7 @@ const base: WritingAttempt = {
   aiNotice: 'disabled',
   grade: null,
   modelAnswers: [],
+  terms: [],
   rating: null,
   nextDue: null,
   turns: [{ role: 'ai', text: OPENING }],

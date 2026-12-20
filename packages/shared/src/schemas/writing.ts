@@ -97,6 +97,8 @@ export const writingAttemptSchema = z.object({
   grade: aiGradeSchema.nullable(),
   /** Shown once the answer is in (never on `retry`). */
   modelAnswers: z.array(z.string()),
+  /** translate-ja: key terms and their Vietnamese, shown with the model answers. */
+  terms: z.array(z.object({ ja: z.string(), vi: z.string() })),
   rating: z.enum(RATINGS).nullable(),
   nextDue: z.string().nullable(),
   // role-play

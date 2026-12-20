@@ -639,3 +639,11 @@ Long chốt 2026-12-07 (brse-competency mục 6):
 - **Đồng hồ** đếm lên từ lúc mở bài tới lúc nộp (gồm cả thời gian trả lời); FE gửi số giây (1–7200). **Thời gian gợi ý** = số chữ (bỏ khoảng trắng) ÷ tốc độ gợi ý theo cấp × 60 + 30 giây mỗi câu hỏi, làm tròn lên bội số 30 giây. Tốc độ gợi ý (chữ/phút): N5 100, N4 150, N3 200, N2 300, N1 400; passage không có cấp dùng mức N3.
 - **Tốc độ đọc** = số chữ ÷ số phút làm bài (làm tròn số nguyên). **Xu hướng** = 10 lần làm gần nhất (ngày học, chữ/phút, đúng/tổng) + trung bình chữ/phút của 5 lần gần nhất.
 - Đọc hiểu **không** tính là ngày học streak (như Luyện viết); mọi lần làm được lưu ở `reading_attempts`.
+
+**Chi tiết G3 – Dịch Nhật → Việt** (mặc định agent chọn 2026-12-20, Long đổi được):
+- Loại đề `translate-ja` trong màn Luyện viết (tab riêng "Dịch Nhật → Việt"). Dùng chung lịch FSRS (`exercise_cards`), quota đề mới/ngày và cách chấm/rating của S16 phần 2.
+- **Câu ngắn:** cùng các cặp Tatoeba jpn–vie như đề Việt → Nhật (cùng bộ lọc độ dài, cấp, văn phong), ID `x:tatoeba-ja:<id câu Nhật>`. Đề = câu Nhật; bản dịch mẫu = **mọi** bản dịch Việt của câu. Dữ liệu import → phục vụ được ngay (S8.2).
+- **Đoạn dài:** `content/exercises/*.yaml`, `kind: translate-ja`: `sourceJa` (được nhiều dòng), `modelAnswers` ≥ 1 (tiếng Việt), `terms` tùy chọn (`{ ja, vi }` – thuật ngữ phải dịch đúng, AI dùng khi chấm và hiện sau khi chấm). Agent soạn nháp `reviewed: false`.
+- **Ô trả lời** tiếng Việt: một dòng (Enter) cho câu ngắn; nhiều dòng (Ctrl+Enter) khi đề có xuống dòng hoặc dài hơn 40 chữ.
+- **AI chấm** (JSON S7.1, giữ nguyên các trường): `correct` = đủ ý chính, đúng thuật ngữ, tiếng Việt tự nhiên (diễn đạt khác bản mẫu vẫn đúng); `near` = một lỗi nhỏ sửa được (một ý hơi lệch, một thuật ngữ sai); `wrong` = thiếu/sai ý chính hoặc nhiều lỗi. Loại lỗi thêm `terminology`. "Câu sửa" = bản dịch tiếng Việt đã sửa, gần lời Long. `register_ok` = giọng văn tiếng Việt hợp loại văn bản (email khách hàng không viết như chat bạn bè).
+- **AI tắt / hết lượt / lỗi:** hiện bản dịch mẫu (+ thuật ngữ) → tự chấm Tốt/Tạm/Chưa.

@@ -59,6 +59,11 @@ const roleplayData = (x: ExerciseRow) =>
   x.kind === 'roleplay' ? (x.data as unknown as RoleplayData | null) : null;
 const checklist = (x: ExerciseRow) =>
   x.kind === 'email' ? ((x.data as { checklist?: string[] } | null)?.checklist ?? []) : [];
+/** translate-ja key terms (S18 G3). */
+const terms = (x: ExerciseRow) =>
+  x.kind === 'translate-ja'
+    ? ((x.data as { terms?: { ja: string; vi: string }[] } | null)?.terms ?? [])
+    : [];
 /** Something to grade against without AI (S7.1): model answers, or model turns of a role-play. */
 const selfGradable = (x: ExerciseRow) =>
   x.modelAnswers.length > 0 || (roleplayData(x)?.turns.length ?? 0) > 0;
@@ -308,6 +313,7 @@ function view(
     aiNotice: extra.aiNotice ?? null,
     grade: aiGrade && a.status === 'retry' ? { ...aiGrade, suggestion_ja: '' } : aiGrade,
     modelAnswers: showModel && !isRoleplay ? x.modelAnswers : [],
+    terms: showModel ? terms(x) : [],
     rating: a.rating ?? null,
     nextDue: extra.nextDue ?? null,
     turns: isRoleplay ? turns.map((t) => ({ role: t.role, text: t.text })) : null,
@@ -336,9 +342,10 @@ const writingTask = (x: ExerciseRow) => ({
   sourceJa: x.sourceJa ? fromContent(x.sourceJa) : null,
   checklist: checklist(x).map(fromContent),
   modelAnswers: x.modelAnswers.map(fromContent),
+  terms: terms(x).map((term) => ({ ja: fromContent(term.ja), vi: fromContent(term.vi) })),
 });
 
-/** First answer to a translate/register/email exercise. */
+/** First answer to a translate (either way) / register / email exercise. */
 export async function answerExercise(
   ctx: ServiceContext,
   ai: WritingAi,

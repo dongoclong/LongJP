@@ -8,8 +8,8 @@
 
 - **Milestone:** **M6b – Lấp khoảng trống BrSE** (M6 phần 2 merge PR #11, 2026-12-07)
 - **Branch:** `m6b-brse-gaps`
-- **Bước đang làm:** – (B8 xong).
-- **Bước tiếp theo:** B9 – G3 dịch Nhật → Việt.
+- **Bước đang làm:** – (B9 xong).
+- **Bước tiếp theo:** B10 – đoạn spec/email/ticket nháp để dịch (`content/exercises/translate-ja.yaml`).
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -20,7 +20,7 @@ Long chốt 2026-12-07 (specs S18): G1 nháp đủ 86 điểm ngữ pháp N4; G2
 - [x] B6 G2 backend: `services/reading.ts`, `routes/reading.ts` (`GET /summary`, `GET /next`, `POST /answer`), bảng `reading_cards`/`reading_attempts` (migration 0004), test `apps/api/src/reading.test.ts`
 - [x] B7 G2 màn Đọc hiểu `/reading` (`g o`, mục "Đọc" trên thanh điều hướng): `apps/web/src/features/reading/*`, e2e `apps/web/e2e/reading.spec.ts`
 - [x] B8 G2 nội dung: 12 passage nháp (`content/passages/n5.yaml` 5 bài, `n4.yaml` 7 bài – email, spec, ticket, thông báo)
-- [ ] B9 G3: đề `translate-ja` (Tatoeba đổi chiều + YAML), prompt chấm ý chính/thuật ngữ, ô nhập tiếng Việt
+- [x] B9 G3: kind `translate-ja` (978 đề Tatoeba đổi chiều `x:tatoeba-ja:<id>` + YAML có `terms`), prompt chấm riêng (`GRADE_JA_VI_SYSTEM`), ô nhập tiếng Việt, tab "Dịch Nhật → Việt"; test `apps/api/src/writing-ja.test.ts`
 - [ ] B10 G3 nội dung: đoạn spec/email/ticket nháp để dịch
 - [ ] B11 Hỏi Long G8 (Shadowing, Nói với AI, Real-talk, Read-aloud) → làm
 - [ ] B12 Hỏi Long G4–G6 (nghe họp nhiều giọng, 議事録, template) → làm

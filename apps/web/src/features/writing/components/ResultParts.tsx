@@ -40,7 +40,35 @@ export function IssueList({ issues }: { issues: AiGrade['issues'] }) {
   );
 }
 
-export function GradeDetails({ grade, retry }: { grade: AiGrade; retry: boolean }) {
+/** Text of an answer: Japanese, or Vietnamese for translate-ja (S18 G3). */
+function AnswerText({
+  vi: isVi,
+  className,
+  children,
+}: {
+  vi: boolean;
+  className: string;
+  children: string;
+}) {
+  return isVi ? (
+    <p lang="vi" className={className}>
+      {children}
+    </p>
+  ) : (
+    <JapaneseText className={className}>{children}</JapaneseText>
+  );
+}
+
+export function GradeDetails({
+  grade,
+  retry,
+  vi: isVi = false,
+}: {
+  grade: AiGrade;
+  retry: boolean;
+  /** The answer is Vietnamese (translate-ja): the suggestion is too. */
+  vi?: boolean;
+}) {
   return (
     <div className="flex flex-col gap-3">
       <IssueList issues={grade.issues} />
@@ -48,28 +76,55 @@ export function GradeDetails({ grade, retry }: { grade: AiGrade; retry: boolean 
       {!retry && grade.suggestion_ja && (
         <div className="flex flex-col gap-1">
           <h3 className="text-xs text-muted-foreground">{t.suggestion}</h3>
-          <JapaneseText className="text-base whitespace-pre-wrap">
+          <AnswerText vi={isVi} className="text-base whitespace-pre-wrap">
             {grade.suggestion_ja}
-          </JapaneseText>
+          </AnswerText>
         </div>
       )}
     </div>
   );
 }
 
-export function ModelAnswers({ answers }: { answers: string[] }) {
-  if (answers.length === 0) return null;
+export function ModelAnswers({
+  answers,
+  terms = [],
+  vi: isVi = false,
+}: {
+  answers: string[];
+  terms?: WritingAttempt['terms'];
+  vi?: boolean;
+}) {
+  if (answers.length === 0 && terms.length === 0) return null;
   return (
-    <div className="flex flex-col gap-1">
-      <h3 className="text-xs text-muted-foreground">{t.modelAnswers}</h3>
-      {answers.map((a) => (
-        <JapaneseText
-          key={a}
-          className="rounded-md border-l-2 border-primary bg-muted px-3 py-2 text-base whitespace-pre-wrap"
-        >
-          {a}
-        </JapaneseText>
-      ))}
+    <div className="flex flex-col gap-3">
+      {answers.length > 0 && (
+        <div className="flex flex-col gap-1">
+          <h3 className="text-xs text-muted-foreground">
+            {isVi ? t.modelTranslations : t.modelAnswers}
+          </h3>
+          {answers.map((a) => (
+            <AnswerText
+              key={a}
+              vi={isVi}
+              className="rounded-md border-l-2 border-primary bg-muted px-3 py-2 text-base whitespace-pre-wrap"
+            >
+              {a}
+            </AnswerText>
+          ))}
+        </div>
+      )}
+      {terms.length > 0 && (
+        <div className="flex flex-col gap-1">
+          <h3 className="text-xs text-muted-foreground">{t.terms}</h3>
+          <ul className="flex flex-col gap-0.5 text-sm">
+            {terms.map((term) => (
+              <li key={term.ja}>
+                <JapaneseText>{term.ja}</JapaneseText> → {term.vi}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   );
 }
