@@ -2,6 +2,8 @@
  * One translate / register / email exercise (specs.md S16 phần 2, S7.1, S4.2).
  * Answer → AI grade (near → one retry, nothing given away) or model answer + Tốt/Tạm/Chưa.
  * Email is a multi-line box (Ctrl+Enter submits); the others use the IME answer box (Enter).
+ * Nhật → Việt (S18 G3): a Vietnamese box – one line for a short sentence, multi-line when the
+ * Japanese has line breaks or more than 40 characters.
  */
 import type { SelfRating, WritingAttempt, WritingExercise } from '@nihongo/shared';
 import { useEffect, useRef, useState } from 'react';
@@ -13,6 +15,7 @@ import { JlptBadge, RegisterTag } from '@/components/common/RegisterTag';
 import { Button } from '@/components/ui/button';
 import { vi } from '@/i18n/vi';
 import { ApiError } from '@/lib/api-client';
+import { cn } from '@/lib/utils';
 import { writingApi } from '../api';
 import {
   DoneLine,
@@ -25,6 +28,8 @@ import {
 } from './ResultParts';
 
 const t = vi.writing;
+/** S18 G3: a Japanese text with line breaks or over 40 characters gets a multi-line answer box. */
+export const isLongText = (ja: string) => ja.includes('\n') || [...ja].length > 40;
 export const errorText = (err: unknown) => (err instanceof ApiError ? err.message : t.error);
 
 export function ExercisePanel({
@@ -43,7 +48,9 @@ export function ExercisePanel({
   const [nudge, setNudge] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const areaRef = useRef<HTMLTextAreaElement>(null);
-  const multiline = exercise.kind === 'email';
+  const toVi = exercise.kind === 'translate-ja';
+  const multiline = exercise.kind === 'email' || (toVi && isLongText(exercise.sourceJa ?? ''));
+  const label = toVi ? t.answerLabelVi : t.answerLabel;
   const retry = attempt?.status === 'retry';
   const locked = attempt !== null && !retry;
 
@@ -92,8 +99,14 @@ export function ExercisePanel({
         {exercise.isNew && <span>{t.isNew}</span>}
       </ExerciseHeader>
 
-      <p className="text-lg whitespace-pre-wrap">{exercise.promptVi}</p>
-      {exercise.sourceJa && <JapaneseText className="text-2xl">{exercise.sourceJa}</JapaneseText>}
+      {exercise.promptVi && <p className="text-lg whitespace-pre-wrap">{exercise.promptVi}</p>}
+      {exercise.sourceJa && (
+        <JapaneseText
+          className={cn('whitespace-pre-wrap', multiline ? 'text-lg leading-loose' : 'text-2xl')}
+        >
+          {exercise.sourceJa}
+        </JapaneseText>
+      )}
       {exercise.checklist.length > 0 && (
         <div className="flex flex-col gap-1">
           <h3 className="text-xs text-muted-foreground">{t.checklist}</h3>
@@ -109,8 +122,8 @@ export function ExercisePanel({
         <div className="relative">
           <textarea
             ref={areaRef}
-            lang="ja"
-            aria-label={t.answerLabel}
+            lang={toVi ? 'vi' : 'ja'}
+            aria-label={label}
             value={text}
             readOnly={locked || busy}
             rows={8}
@@ -122,7 +135,10 @@ export function ExercisePanel({
                 submit(text);
               }
             }}
-            className="w-full rounded-md border bg-card px-3 py-2 font-ja text-base leading-relaxed outline-none focus-visible:ring-2 focus-visible:ring-ring read-only:cursor-default"
+            className={cn(
+              'w-full rounded-md border bg-card px-3 py-2 text-base leading-relaxed outline-none focus-visible:ring-2 focus-visible:ring-ring read-only:cursor-default',
+              !toVi && 'font-ja',
+            )}
           />
           <span className="pointer-events-none absolute top-2 right-2 size-11">
             {(retry || verdict) && (
@@ -136,14 +152,14 @@ export function ExercisePanel({
         </div>
       ) : (
         <AnswerInput
-          mode="ime"
+          mode={toVi ? 'vi' : 'ime'}
           value={text}
           onChange={setText}
           onSubmit={submit}
           state={state}
           readOnly={locked || busy}
           nudgeKey={nudge}
-          label={t.answerLabel}
+          label={label}
           inputRef={inputRef}
         />
       )}
@@ -169,8 +185,8 @@ export function ExercisePanel({
             </Button>
           </div>
         )}
-        {attempt?.grade && <GradeDetails grade={attempt.grade} retry={retry} />}
-        {attempt && <ModelAnswers answers={attempt.modelAnswers} />}
+        {attempt?.grade && <GradeDetails grade={attempt.grade} retry={retry} vi={toVi} />}
+        {attempt && <ModelAnswers answers={attempt.modelAnswers} terms={attempt.terms} vi={toVi} />}
         {attempt?.mode === 'self' && attempt.status === 'open' && (
           <SelfGrade onGrade={selfGrade} busy={busy} />
         )}

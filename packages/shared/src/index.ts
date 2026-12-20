@@ -8,6 +8,8 @@ export * from './schemas/learning';
 export * from './schemas/meanings';
 export * from './schemas/mining';
 export * from './schemas/reading';
+export * from './schemas/real-talk';
+export * from './schemas/shadowing';
 export * from './schemas/streak';
 export * from './schemas/telegram';
 export * from './schemas/tests';

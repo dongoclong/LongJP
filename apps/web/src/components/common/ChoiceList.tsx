@@ -16,6 +16,8 @@ export function ChoiceList({
   disabled = false,
   label,
   lang,
+  hotkeys = true,
+  className,
 }: {
   choices: string[];
   chosen: number | null;
@@ -26,13 +28,19 @@ export function ChoiceList({
   label: string;
   /** "ja" when the options are Japanese (design.md §3.1). */
   lang?: string;
+  /** Keys 1–4 – off when several lists share a screen and only one may listen. */
+  hotkeys?: boolean;
+  className?: string;
 }) {
   useHotkeys(Object.fromEntries(choices.map((_, i) => [String(i + 1), () => onChoose(i)])), {
-    enabled: !disabled,
+    enabled: !disabled && hotkeys,
   });
 
   return (
-    <ol aria-label={label} className="mx-auto flex w-full max-w-[480px] flex-col gap-2">
+    <ol
+      aria-label={label}
+      className={cn('mx-auto flex w-full max-w-[480px] flex-col gap-2', className)}
+    >
       {choices.map((choice, i) => {
         const mark =
           correct === null ? null : i === correct ? 'correct' : i === chosen ? 'wrong' : null;

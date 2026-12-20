@@ -304,6 +304,8 @@ export type PassageContent = z.infer<typeof passageSchema>;
 /**
  * Authored writing exercises (Việt → Nhật ones come from Tatoeba at build time):
  * - register: rewrite `sourceJa` in the target `register`; `modelAnswers` ≥ 1.
+ * - translate-ja (S18 G3): translate `sourceJa` (may span lines) into Vietnamese; `modelAnswers` ≥ 1
+ *   (Vietnamese); `terms` = key terms that must be translated right.
  * - email: write an email for the situation in `promptVi`; `checklist` = what it must say;
  *   `modelAnswers` optional (none → the exercise needs AI, S7.1).
  * - roleplay: a typed conversation; AI plays `roleplay.aiRole` and opens with `opening`;
@@ -312,7 +314,7 @@ export type PassageContent = z.infer<typeof passageSchema>;
 export const exerciseSchema = z
   .strictObject({
     id: exerciseId,
-    kind: z.enum(['register', 'email', 'roleplay']),
+    kind: z.enum(['translate-ja', 'register', 'email', 'roleplay']),
     jlptLevel: nullableJlptLevel,
     tracks,
     /** Target register: what Long's answer should be written in. */
@@ -322,6 +324,7 @@ export const exerciseSchema = z
     sourceJa: nonEmpty.optional(),
     modelAnswers: z.array(nonEmpty).optional(),
     checklist: z.array(nonEmpty).optional(),
+    terms: z.array(z.strictObject({ ja: nonEmpty, vi: nonEmpty })).optional(),
     roleplay: z
       .strictObject({
         aiRole: nonEmpty,
@@ -341,13 +344,15 @@ export const exerciseSchema = z
     const need = (ok: boolean, path: string, message: string) => {
       if (!ok) ctx.addIssue({ code: 'custom', path: [path], message });
     };
-    need(x.kind === 'register' || x.sourceJa === undefined, 'sourceJa', 'only for kind register');
-    need(x.kind !== 'register' || x.sourceJa !== undefined, 'sourceJa', 'required for register');
+    const withSource = x.kind === 'register' || x.kind === 'translate-ja';
+    need(withSource || x.sourceJa === undefined, 'sourceJa', 'only for register / translate-ja');
+    need(!withSource || x.sourceJa !== undefined, 'sourceJa', `required for ${x.kind}`);
     need(
-      x.kind !== 'register' || (x.modelAnswers?.length ?? 0) > 0,
+      !withSource || (x.modelAnswers?.length ?? 0) > 0,
       'modelAnswers',
-      'register needs at least one model answer',
+      `${x.kind} needs at least one model answer`,
     );
+    need(x.kind === 'translate-ja' || x.terms === undefined, 'terms', 'only for kind translate-ja');
     need(x.kind === 'email' || x.checklist === undefined, 'checklist', 'only for kind email');
     need(x.kind !== 'email' || (x.checklist?.length ?? 0) > 0, 'checklist', 'required for email');
     need(x.kind === 'roleplay' || x.roleplay === undefined, 'roleplay', 'only for kind roleplay');

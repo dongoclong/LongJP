@@ -1,7 +1,8 @@
 /**
  * Writing exercises (specs.md S16 phần 2) – rows of content.db `exercises`.
- * translationExercises: Việt → Nhật from Tatoeba jpn–vie pairs. The Japanese sentence is the model
- * answer (self-grading when AI is off, S7.1). Level = the hardest JLPT level among the sentence's
+ * translationExercises: from Tatoeba jpn–vie pairs, one Việt → Nhật (`translate`, the Japanese sentence
+ * is the model answer) and one Nhật → Việt (`translate-ja`, S18 G3: every Vietnamese translation is a
+ * model answer) per sentence. Model answers allow self-grading (self-grading when AI is off, S7.1). Level = the hardest JLPT level among the sentence's
  * words (jpn_indices headwords matched to built vocab, one-kana particles skipped); a sentence with a kanji word outside the
  * built levels, or without an index line, is left out.
  */
@@ -60,12 +61,13 @@ export function translationExercises(
   vie: ReadonlyMap<number, string[]>,
   levels: ReadonlyMap<string, JlptLevel>,
 ): ExerciseRow[] {
-  const rows = new Map<number, ExerciseRow>();
+  const rows = new Map<number, ExerciseRow[]>();
   for (const line of indexLines) {
     const parsed = parseIndexLine(line);
     if (!parsed || rows.has(parsed.sentenceId)) continue;
     const ja = sentenceText.get(parsed.sentenceId);
-    const vi = vie.get(parsed.sentenceId)?.[0];
+    const vis = vie.get(parsed.sentenceId) ?? [];
+    const vi = vis[0];
     if (!ja || !vi) continue;
     const chars = [...ja].length;
     if (chars < SENTENCE_LIMITS.minChars || chars > SENTENCE_LIMITS.maxChars) continue;
@@ -80,23 +82,38 @@ export function translationExercises(
     }
     if (outside || hardest < 0) continue;
     const level = LEVEL_ORDER[hardest] as JlptLevel;
-    rows.set(parsed.sentenceId, {
-      id: `x:tatoeba:${parsed.sentenceId}`,
-      kind: 'translate',
+    const common = {
       jlptLevel: level,
-      register: POLITE_END.test(ja) ? 'neutral' : 'casual',
-      tracks: ['jlpt'],
+      register: (POLITE_END.test(ja) ? 'neutral' : 'casual') as Register,
+      tracks: ['jlpt'] as Track[],
       title: null,
-      promptVi: vi,
-      sourceJa: null,
-      modelAnswers: [ja],
       data: null,
       sortKey: `${levelRank(level)}-${pad(chars)}-${pad(parsed.sentenceId, 9)}`,
       reviewed: true, // imported pair, like example sentences (S8.2)
       source: `tatoeba:${parsed.sentenceId}`,
-    });
+    };
+    rows.set(parsed.sentenceId, [
+      {
+        ...common,
+        id: `x:tatoeba:${parsed.sentenceId}`,
+        kind: 'translate',
+        promptVi: vi,
+        sourceJa: null,
+        modelAnswers: [ja],
+      },
+      {
+        ...common,
+        id: `x:tatoeba-ja:${parsed.sentenceId}`,
+        kind: 'translate-ja',
+        promptVi: '',
+        sourceJa: ja,
+        modelAnswers: [...new Set(vis)],
+      },
+    ]);
   }
-  return [...rows.values()].sort((a, b) => a.sortKey.localeCompare(b.sortKey));
+  return [...rows.values()]
+    .flat()
+    .sort((a, b) => a.sortKey.localeCompare(b.sortKey) || a.id.localeCompare(b.id));
 }
 
 /**
@@ -119,9 +136,11 @@ export function authoredExercises(list: ExerciseContent[]): ExerciseRow[] {
       data:
         x.kind === 'email'
           ? { checklist: x.checklist ?? [] }
-          : x.kind === 'roleplay' && x.roleplay
-            ? { ...x.roleplay }
-            : null,
+          : x.kind === 'translate-ja' && x.terms
+            ? { terms: x.terms }
+            : x.kind === 'roleplay' && x.roleplay
+              ? { ...x.roleplay }
+              : null,
       sortKey: `${levelRank(x.jlptLevel)}-a-${pad(i)}`,
       reviewed: x.reviewed,
       source: x.source,

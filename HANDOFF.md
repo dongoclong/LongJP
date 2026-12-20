@@ -8,8 +8,8 @@
 
 - **Milestone:** **M6b – Lấp khoảng trống BrSE** (M6 phần 2 merge PR #11, 2026-12-07)
 - **Branch:** `m6b-brse-gaps`
-- **Bước đang làm:** – (B6 xong).
-- **Bước tiếp theo:** B7 – màn Đọc hiểu (`apps/web`, gọi `/api/reading/summary|next|answer`; đồng hồ đếm lên, thời gian gợi ý, kết quả + tốc độ, xu hướng 10 lần). Mặc định ở specs S18 "Chi tiết G2".
+- **Bước đang làm:** – (M6b phần 1 xong, chờ Long mở PR `m6b-brse-gaps` → `main`).
+- **Bước tiếp theo:** sau khi merge: chờ Long chọn milestone tiếp (M7 nội dung N4/N3 + thi thử, hoặc M6b phần 2 khi vào N3: G8b Nói với AI, G8d Read-aloud, G4–G6).
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -18,26 +18,33 @@ Long chốt 2026-12-07 (specs S18): G1 nháp đủ 86 điểm ngữ pháp N4; G2
 - [x] B0 Docs: specs S18, roadmap, HANDOFF
 - [x] B1–B5 G1: `content/grammar/n4.yaml` đủ 86 điểm nháp (bài 26–50)
 - [x] B6 G2 backend: `services/reading.ts`, `routes/reading.ts` (`GET /summary`, `GET /next`, `POST /answer`), bảng `reading_cards`/`reading_attempts` (migration 0004), test `apps/api/src/reading.test.ts`
-- [ ] B7 G2 màn Đọc hiểu (đồng hồ, tốc độ đọc, xu hướng)
-- [ ] B8 G2 nội dung: passage nháp N5/N4 (email, spec, thông báo)
-- [ ] B9 G3: đề `translate-ja` (Tatoeba đổi chiều + YAML), prompt chấm ý chính/thuật ngữ, ô nhập tiếng Việt
-- [ ] B10 G3 nội dung: đoạn spec/email/ticket nháp để dịch
-- [ ] B11 Hỏi Long G8 (Shadowing, Nói với AI, Real-talk, Read-aloud) → làm
-- [ ] B12 Hỏi Long G4–G6 (nghe họp nhiều giọng, 議事録, template) → làm
-- [ ] B13 e2e, README, roadmap; Long mở PR
+- [x] B7 G2 màn Đọc hiểu `/reading` (`g o`, mục "Đọc" trên thanh điều hướng): `apps/web/src/features/reading/*`, e2e `apps/web/e2e/reading.spec.ts`
+- [x] B8 G2 nội dung: 12 passage nháp (`content/passages/n5.yaml` 5 bài, `n4.yaml` 7 bài – email, spec, ticket, thông báo)
+- [x] B9 G3: kind `translate-ja` (978 đề Tatoeba đổi chiều `x:tatoeba-ja:<id>` + YAML có `terms`), prompt chấm riêng (`GRADE_JA_VI_SYSTEM`), ô nhập tiếng Việt, tab "Dịch Nhật → Việt"; test `apps/api/src/writing-ja.test.ts`
+- [x] B10 G3 nội dung: 8 đoạn nháp `content/exercises/translate-ja.yaml` (spec, email, ticket, chat, 議事録, báo cáo sự cố; N4 ×4, N3 ×4)
+- [x] B11a Hỏi Long G8 (2026-12-20): M6b làm Shadowing + Real-talk; Nói với AI + Read-aloud PR sau; Chrome trên Mac. Mặc định ở specs S18 "Chi tiết G8a/G8c"
+- [x] B11b Shadowing API (`GET /api/shadowing/session`, `POST /api/shadowing/logs`) + `apps/api/src/shadowing.test.ts`
+- [x] B11c Màn Nói (`/speaking`, `g n`) – tab Shadowing (`features/speaking/*`) + e2e `speaking.spec.ts`; điện thoại: thanh dưới 5 mục + menu "Thêm" (design.md §5.1) vì 9 mục bị tràn chữ
+- [x] B11d Real-talk API: `GET/POST /api/real-talk`, `POST /api/real-talk/:id/phrases/:index/add`, `PUT /api/real-talk/items/:itemId/correct`; test `apps/api/src/real-talk.test.ts` (gồm S11: bot/, providers/ai/ không import)
+- [x] B11e Tab "Buổi nói thật" (`features/speaking/components/RealTalkPanel.tsx`) + e2e trong `speaking.spec.ts`
+- [x] B11f Thẻ `phrase-recall` cho item `u:` có câu đúng: vào index (`personalPhrases`, type `phrase`, đầu hàng Học mới), câu hỏi = câu ghi lại + bối cảnh, server chấm trên cách đọc kuromoji (`ctx.sentenceReading`, nạp nền lúc khởi động), bot `/review` bỏ item real-talk; trang mục hiện câu cá nhân. Test trong `real-talk.test.ts`
+- [x] B12 Hỏi Long G4–G6 (2026-12-20): hoãn tới N3 cùng G8b/G8d; G4 dùng giọng macOS (specs S18)
+- [x] B13 e2e (8 luồng), README, roadmap. **Long mở PR**: https://github.com/dongoclong/LongJP/pull/new/m6b-brse-gaps
 
 ## Trạng thái code
 
-- **Commit cuối:** xem `git log -1`. `main` = merge PR #11 (M6 phần 2).
+- **Commit cuối:** xem `git log -1`. `main` = merge PR #14 (M6b B4–B6).
 - **Remote:** `origin` = `https://github.com/dongoclong/LongJP.git`. Mỗi bước xong → commit + `git push`.
 - **Thay đổi chưa commit:** không có.
 - `scripts/` giờ là package `@nihongo/scripts` trong workspace (có typecheck + vitest riêng); `@nihongo/shared/content` = zod schema YAML.
 - `packages/db`: migration user.db ở `packages/db/migrations/0000_user_db.sql` (**đã commit → không sửa**, đổi schema thì `pnpm db:generate` sinh file mới); `content-sql/schema.sql` sinh lại được. `better-sqlite3` được phép build trong `pnpm-workspace.yaml`.
 - `pnpm content:build` hiện ~1 phút (vacuum chiếm phần lớn), `content.db` ~145 MB. Tra tiếng Anh (FTS trên gloss) xếp hạng còn kém – để M6 (Mining).
-- **Kiểm tra lần cuối:** 2026-12-07 trên macOS, `main` = 3cfb00f (merge PR #12): `content:download` (thêm 2 file Tatoeba jpn–vie) + `content:build` (201 ID mới chờ duyệt), lint/typecheck xanh, 334 test, 23 file nội dung hợp lệ.
+- **Kiểm tra lần cuối:** 2026-12-20 trên macOS, nhánh `m6b-brse-gaps`: lint/typecheck xanh, 368 test (shared 68, db 12, web 42, api 186, scripts 60), e2e 8 luồng xanh, `content:validate` 26 file, `content:build` (12 ID `rd:` mới chờ duyệt). Sau khi pull nhánh này chạy `pnpm db:migrate` (migration 0004: `reading_cards`, `reading_attempts`) và `pnpm content:build`.
 
 ## Đang chờ Long
 
+- Duyệt đề dịch Nhật → Việt nháp `content/exercises/translate-ja.yaml` (8 đoạn: tiếng Nhật, bản dịch mẫu, thuật ngữ) → `reviewed: true` mới hiện ở Luyện viết. 978 câu Tatoeba Nhật → Việt dùng được ngay.
+- Duyệt bài đọc nháp `content/passages/{n5,n4}.yaml` (12 bài) → `reviewed: true` thì mới hiện ở màn Đọc hiểu; 12 ID `rd:` mới **chưa** `--accept-ids` (chờ Long duyệt).
 - Duyệt nháp: `content/grammar/n5.yaml` (124 điểm), `content/grammar/n4.yaml` (86 điểm), `content/rules/n5.yaml` (18 mẹo; bài của mẹo ở `rules:` trong `content/curriculum/n5.yaml`) → đổi `reviewed: true` (từng điểm + từng câu hỏi). Chưa duyệt thì không vào Lesson. ID đã ghi vào snapshot (Long đồng ý `--accept-ids` 228 ID ngày 2026-12-07) – sau này đổi/xóa ID phải qua migration (S6).
 - Duyệt nháp đề luyện viết: `content/exercises/register.yaml` (12), `email.yaml` (6), `roleplay.yaml` (5) → `reviewed: true` → `pnpm content:build`. Chưa duyệt thì màn Luyện viết chỉ có 978 đề dịch Tatoeba.
 - (Khi có `ANTHROPIC_API_KEY`) chạy `pnpm content:draft-vi -- --level N5 --limit 100` xem ước tính, rồi thêm `--yes`; duyệt ở Cài đặt → Duyệt nghĩa tiếng Việt; commit `content/overrides/meanings-vi/n5.yaml` + `pnpm content:build`.
@@ -48,6 +55,10 @@ Long chốt 2026-12-07 (specs S18): G1 nháp đủ 86 điểm ngữ pháp N4; G2
 - Mục "Đề xuất" trong `docs/roadmap.md` (quota 30 vs lô 20 thẻ, Hán Việt Nôm 年/二, các mục M2/M4). Không chặn.
 
 ## Ghi chú bàn giao (chưa có trong docs)
+
+- Câu cá nhân `u:` có câu đúng nằm **đầu hàng Học mới** (S13, cũ nhất trước) – e2e dùng chung server nên `speaking.spec.ts` (tạo câu) phải chạy sau `mining.spec.ts` (kiểm tra đầu hàng). Đừng seed `u:` trong `e2e-server.ts`.
+
+- e2e: phím tắt gắn trong `useEffect` sau khi render → bấm phím ngay sau `goto`/đổi màn có thể bị mất. Chờ một phần tử của màn mới (heading, nút) trước khi bấm, hoặc `expect(...).toPass()` bấm tới khi thấy hiệu lực (xem `e2e/reading.spec.ts`).
 
 - M6.2 W3: migration `0003_user_db.sql` = `exercise_cards` (FSRS riêng của đề) + `exercise_attempts` (bài làm, `mode` ai/self, `status` open/retry/done, `turns` của nhập vai). `AiProvider` thêm `gradeWriting`, `roleplayReply`, `reviewRoleplay` (JSON zod trong `packages/shared/src/schemas/ai.ts`). Test dùng `test-support/fake-ai.ts`.
 - M6.2 W2: `content/exercises/{register,email,roleplay}.yaml` = 12 + 6 + 5 đề nháp (ai-draft, chờ Long duyệt; tên người/công ty giả định). Đề chưa duyệt vẫn vào content.db với `reviewed: false` – service phải lọc (S8.2).
@@ -99,6 +110,7 @@ Long chốt 2026-12-07 (specs S18): G1 nháp đủ 86 điểm ngữ pháp N4; G2
 
 ## Nhật ký phiên (mới nhất trên cùng, tối đa 10 dòng)
 
+- 2026-12-20 · M6b phần 1 code xong trên `m6b-brse-gaps` (G1 ngữ pháp N4, G2 Đọc hiểu, G3 dịch Nhật → Việt, G8a Shadowing, G8c Real-talk; macOS). Long chốt G8 + G4–G6 (specs S18). Dừng ở: chờ Long mở PR, duyệt nháp.
 - 2026-12-07 · M6 phần 2 merge (PR #11). Long chốt G1–G3 (specs S18). Bắt đầu M6b trên `m6b-brse-gaps`.
 - 2026-12-07 · M6 phần 2 code xong trên `m6-2-writing-ai` (W0–W8, Windows). Dừng ở: chờ Long mở PR; duyệt `content/exercises/*.yaml`; thử AI thật khi có key.
 - 2026-12-07 · M6.5 code xong trên `m65-curriculum` (K0–K7, Windows). Dừng ở: chờ Long mở PR, duyệt ngữ pháp/mẹo N5 nháp, `--accept-ids`.
@@ -108,6 +120,3 @@ Long chốt 2026-12-07 (specs S18): G1 nháp đủ 86 điểm ngữ pháp N4; G2
 - 2026-12-05 · M5c code xong trên `m5c-telegram` (G0–G6). Dừng ở: chờ Long mở PR + merge, tạo bot thật.
 - 2026-12-05 · M5b merge (PR #7), kiểm tra trên main xanh. Bắt đầu M5c trên `m5c-telegram`.
 - 2026-12-05 · M5b code xong trên `m5b-streak` (F0–F5). Dừng ở: chờ Long mở PR + merge.
-- 2026-12-05 · M5 merge (PR #6), kiểm tra trên main xanh. Bắt đầu M5b trên `m5b-streak`.
-- 2026-12-04 · M5 code xong trên `m5-listening-stats-tests` (E0–E6). Dừng ở: chờ Long mở PR + merge.
-- 2026-12-03 · Máy Mac: `./dev.sh setup` + kiểm tra xanh. `deploy` đã merge (PR #5). Bắt đầu M5 trên `m5-listening-stats-tests`.

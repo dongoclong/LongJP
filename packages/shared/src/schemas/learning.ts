@@ -95,6 +95,17 @@ export const itemDetailSchema = z.object({
   labels: z.record(z.string(), z.string()),
   /** Learning status of the item; null = no progress row yet. */
   status: itemStatus.nullable(),
+  /** Personal phrase (specs.md S13): what Long noted and the right sentence. */
+  phrase: z
+    .object({
+      origin: z.string(),
+      situation: z.string().nullable(),
+      recorded: z.string().nullable(),
+      correct: z.string(),
+      kind: z.string().nullable(),
+      aiSuggested: z.boolean(),
+    })
+    .optional(),
   kanji: z
     .object({
       char: z.string(),

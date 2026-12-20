@@ -87,7 +87,14 @@ export type RuleType = (typeof RULE_TYPES)[number];
  * pairs), register transform, email by situation, role-play by typing. Each has its own FSRS
  * schedule, outside the Review session.
  */
-export const EXERCISE_KINDS = ['translate', 'register', 'email', 'roleplay'] as const;
+/** translate = Việt → Nhật; translate-ja = Nhật → Việt (specs.md S18 G3). */
+export const EXERCISE_KINDS = [
+  'translate',
+  'translate-ja',
+  'register',
+  'email',
+  'roleplay',
+] as const;
 export type ExerciseKind = (typeof EXERCISE_KINDS)[number];
 
 /** specs.md S5 – `core` cards decide when an item is solid (S1.2). */

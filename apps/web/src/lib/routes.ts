@@ -11,6 +11,8 @@ export const ROUTES = {
   stats: '/stats',
   mining: '/mining',
   writing: '/writing',
+  reading: '/reading',
+  speaking: '/speaking',
   meanings: '/meanings',
   streak: '/streak',
   test: (id: number) => `/tests/${id}`,

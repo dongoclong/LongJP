@@ -1,4 +1,4 @@
-/** Việt → Nhật exercises from Tatoeba pairs (specs.md S16 phần 2). Words and sentences are synthetic placeholders. */
+/** Translation exercises from Tatoeba pairs, both ways (specs.md S16 phần 2, S18 G3). Words and sentences are synthetic placeholders. */
 import { exerciseSchema } from '@nihongo/shared/content';
 import { describe, expect, it } from 'vitest';
 import { authoredExercises, levelIndex, translationExercises } from './exercises';
@@ -42,12 +42,26 @@ describe('translationExercises', () => {
   ];
 
   it('builds one exercise per sentence with a translation, level = hardest word', () => {
-    const rows = translationExercises(lines, text, vie, levels);
+    const rows = translationExercises(lines, text, vie, levels).filter(
+      (r) => r.kind === 'translate',
+    );
     expect(rows.map((r) => [r.id, r.jlptLevel, r.register, r.promptVi, r.modelAnswers])).toEqual([
       ['x:tatoeba:3', 'N5', 'neutral', 'câu ba', ['甲ぬ甲ぬ甲です。']], // one-kana ぬ does not count
       ['x:tatoeba:1', 'N4', 'neutral', 'câu một', ['甲は乙ですね。']],
     ]);
     expect(rows[0]).toMatchObject({ kind: 'translate', reviewed: true, source: 'tatoeba:3' });
+  });
+
+  it('also builds Nhật → Việt from the same pairs: the Japanese is the task, every translation a model (S18 G3)', () => {
+    const rows = translationExercises(lines, text, vie, levels);
+    const reverse = rows.filter((r) => r.kind === 'translate-ja');
+    expect(reverse.map((r) => [r.id, r.jlptLevel, r.sourceJa, r.modelAnswers])).toEqual([
+      ['x:tatoeba-ja:3', 'N5', '甲ぬ甲ぬ甲です。', ['câu ba']],
+      ['x:tatoeba-ja:1', 'N4', '甲は乙ですね。', ['câu một', 'bản dịch khác']],
+    ]);
+    expect(reverse[0]).toMatchObject({ promptVi: '', reviewed: true, source: 'tatoeba:3' });
+    // each pair of one sentence stays together in the order
+    expect(rows.map((r) => r.id.replace(/^x:tatoeba(-ja)?:/, ''))).toEqual(['3', '3', '1', '1']);
   });
 });
 
@@ -79,11 +93,27 @@ describe('authored exercises', () => {
     expect(ok({ id: 'x:a', kind: 'roleplay', roleplay })).toBe(true);
     expect(ok({ id: 'x:a', kind: 'roleplay', roleplay, modelAnswers: ['甲'] })).toBe(false);
     expect(ok({ id: 'x:tatoeba:1', kind: 'email', checklist: ['c'] })).toBe(false); // slug IDs only
+    const ja = { kind: 'translate-ja', sourceJa: '甲\n乙', modelAnswers: ['bản mẫu'] };
+    expect(ok({ id: 'x:a', ...ja })).toBe(true);
+    expect(ok({ id: 'x:a', ...ja, terms: [{ ja: '甲', vi: 'giáp' }] })).toBe(true);
+    expect(ok({ id: 'x:a', ...ja, modelAnswers: undefined })).toBe(false); // needs a model
+    expect(ok({ id: 'x:a', ...ja, sourceJa: undefined })).toBe(false);
+    expect(ok({ id: 'x:a', kind: 'email', checklist: ['c'], terms: [{ ja: '甲', vi: 'g' }] })).toBe(
+      false,
+    );
   });
 
   it('turns them into rows with kind data, keeps reviewed, drops deprecated', () => {
     const rows = authoredExercises([
       exerciseSchema.parse({ ...base, id: 'x:a', kind: 'email', checklist: ['c'] }),
+      exerciseSchema.parse({
+        ...base,
+        id: 'x:c',
+        kind: 'translate-ja',
+        sourceJa: '甲',
+        modelAnswers: ['bản mẫu'],
+        terms: [{ ja: '甲', vi: 'giáp' }],
+      }),
       exerciseSchema.parse({
         ...base,
         id: 'x:b',
@@ -100,6 +130,12 @@ describe('authored exercises', () => {
         data: { checklist: ['c'] },
         modelAnswers: [],
         reviewed: false,
+      }),
+      expect.objectContaining({
+        id: 'x:c',
+        kind: 'translate-ja',
+        sourceJa: '甲',
+        data: { terms: [{ ja: '甲', vi: 'giáp' }] },
       }),
     ]);
   });

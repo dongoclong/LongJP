@@ -30,7 +30,10 @@ import { T } from './texts';
 const botSessionSize = (ctx: ServiceContext) => getTelegramSettings(ctx, true).botSessionSize;
 
 /** Cards that need sound cannot be asked in a chat. */
-const askable = (q: Question) => q.cardType !== 'listening-dictation';
+/** No dictation by chat; never a real-talk phrase – sensitive, it stays on the web (S11, S13). */
+const askable = (ctx: ServiceContext) => (q: Question) =>
+  q.cardType !== 'listening-dictation' &&
+  ctx.index.personalPhrases.get(q.itemId)?.origin !== 'real-talk';
 
 const chatOf = (c: Context) => String(c.chat?.id ?? '');
 
@@ -56,7 +59,7 @@ function label(q: Question): string {
 async function ask(c: Context, ctx: ServiceContext, s: BotSession<ReviewData>): Promise<boolean> {
   while (s.current) {
     const q = questionOf(ctx, s.current);
-    if (q && askable(q)) {
+    if (q && askable(ctx)(q)) {
       s.data.lastReview = cardRow(ctx, q.cardId)?.lastReview ?? null;
       s.data.choices = q.inputMode === 'choice' ? q.choices : undefined;
       s.data.firstAttempt = undefined;
@@ -195,7 +198,7 @@ export function registerReview(bot: Bot, ctx: ServiceContext): void {
     if (live) deleteSession(ctx, live.chatId); // a quiz in progress gives way
     const due = dueReviews(ctx, botSessionSize(ctx) + 10);
     const ids = due.questions
-      .filter(askable)
+      .filter(askable(ctx))
       .map((q) => q.cardId)
       .slice(0, botSessionSize(ctx));
     if (ids.length === 0) {

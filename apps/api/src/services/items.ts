@@ -255,6 +255,7 @@ export function getItemDetail(ctx: ServiceContext, id: string): ItemDetail | und
   const vocab = indexed.type === 'vocab' ? getVocab(ctx, id) : undefined;
   const grammar = indexed.type === 'grammar' ? getGrammar(ctx, id) : undefined;
   const rule = indexed.type === 'rule' ? getRuleDetail(ctx, id) : undefined;
+  const phrase = ctx.index.personalPhrases.get(id);
   const requires = ctx.index.requires.get(id) ?? [];
   const confusable = ctx.index.confusable.get(id) ?? [];
   const rules = [...ruleNotes.keys()];
@@ -288,5 +289,6 @@ export function getItemDetail(ctx: ServiceContext, id: string): ItemDetail | und
     ...(vocab && { vocab }),
     ...(grammar && { grammar }),
     ...(rule && { rule }),
+    ...(phrase && { phrase }),
   };
 }

@@ -5,6 +5,18 @@
 import { type ContentDb, contentSchema } from '@nihongo/db';
 import { CARD_TYPES, type ItemType, type JlptLevel } from '@nihongo/shared';
 
+/** A personal phrase (S13): what Long noted and the right sentence his card asks for. */
+export interface PersonalPhrase {
+  origin: 'speaking' | 'read-aloud' | 'real-talk' | 'manual';
+  situation: string | null;
+  /** What Long noted (Japanese heard, or the Vietnamese idea he wanted to say). */
+  recorded: string | null;
+  correct: string;
+  kind: string | null;
+  /** The right sentence was suggested by AI (label kept for the card's life, S13). */
+  aiSuggested: boolean;
+}
+
 export interface IndexedItem {
   id: string;
   type: ItemType;
@@ -41,6 +53,8 @@ export class ContentIndex {
   readonly lessonOf = new Map<string, string>();
   /** Word data of personal items, built from dict_entries (services/personal.ts). */
   readonly personalVocab = new Map<string, unknown>();
+  /** Personal phrases (`u:` items with a right sentence, specs.md S13) – services/personal.ts. */
+  readonly personalPhrases = new Map<string, PersonalPhrase>();
 
   constructor(db: ContentDb) {
     for (const row of db.select().from(contentSchema.items).all()) {

@@ -9,6 +9,7 @@ import { startBot } from './bot';
 import { ConfigError, loadConfig } from './config';
 import { openServiceContext, type ServiceContext } from './context';
 import { createAnthropicProvider } from './providers/ai/anthropic';
+import { getTokenizer } from './providers/tokenizer';
 import { onServerStart } from './services/startup';
 import { startStreakTimer } from './services/streak';
 
@@ -40,6 +41,13 @@ let services: ServiceContext | undefined;
 if (existsSync(contentDbPath({ DATA_DIR: config.DATA_DIR }))) {
   services = openServiceContext(config);
   const start = onServerStart(services);
+  // phrase-recall is graded on readings (S4.4): load the tokenizer in the background
+  const ctx = services;
+  getTokenizer()
+    .then((t) => {
+      ctx.sentenceReading = t.reading;
+    })
+    .catch((err: Error) => console.error('tokenizer not loaded:', err.message));
   console.log(
     `Content ready: ${services.index.items.size} items; unlocked ${start.unlocked.length}, ` +
       `learned ${start.learned.length}, suspended ${start.suspended.length} card(s)`,

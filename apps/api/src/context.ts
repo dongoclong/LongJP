@@ -27,6 +27,11 @@ export interface ServiceContext {
   studyDay: (at: Date) => StudyDay;
   /** 0 ≤ x < 1 – shuffling test papers; tests replace it with a seeded generator. */
   random: () => number;
+  /**
+   * Hiragana reading of a whole sentence (kuromoji), set once the tokenizer has loaded – grades
+   * phrase-recall (S4.4). Until then sentences are compared as written.
+   */
+  sentenceReading?: (text: string) => string;
 }
 
 export function createServiceContext(

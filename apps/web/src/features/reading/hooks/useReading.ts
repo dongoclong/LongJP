@@ -1,0 +1,16 @@
+import { useQuery } from '@tanstack/react-query';
+import { readingApi } from '../api';
+
+export function useReadingSummaryQuery() {
+  return useQuery({ queryKey: ['reading', 'summary'], queryFn: readingApi.summary, retry: false });
+}
+
+/** The passage to read now; refetched (invalidated) when Long moves on after the result. */
+export function useNextPassageQuery() {
+  return useQuery({
+    queryKey: ['reading', 'next'],
+    queryFn: readingApi.next,
+    retry: false,
+    staleTime: Number.POSITIVE_INFINITY,
+  });
+}

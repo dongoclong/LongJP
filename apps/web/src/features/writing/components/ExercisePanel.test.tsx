@@ -32,6 +32,7 @@ const attempt = (over: Partial<WritingAttempt>): WritingAttempt => ({
   aiNotice: null,
   grade: null,
   modelAnswers: [],
+  terms: [],
   rating: null,
   nextDue: null,
   turns: null,
@@ -105,5 +106,57 @@ describe('ExercisePanel', () => {
     answer(MODEL);
     await waitFor(() => expect(writingApi.retry).toHaveBeenCalledWith(1, MODEL));
     expect(await screen.findByText(/^Tạm/)).toBeInTheDocument();
+  });
+});
+
+describe('ExercisePanel – Nhật → Việt (S18 G3)', () => {
+  beforeEach(() => vi.mocked(writingApi.answer).mockReset());
+  // Japanese from content/_examples/passages.yaml; the Vietnamese is a placeholder
+  const SHORT: WritingExercise = {
+    ...EXERCISE,
+    id: 'x:tatoeba-ja:1',
+    kind: 'translate-ja',
+    title: null,
+    promptVi: '',
+    sourceJa: 'リリースの日は変わりません。',
+  };
+
+  it('a short sentence: one-line Vietnamese box, Enter submits', async () => {
+    vi.mocked(writingApi.answer).mockResolvedValue(
+      attempt({ kind: 'translate-ja', aiNotice: 'disabled', modelAnswers: ['vi:mẫu'] }),
+    );
+    render(<ExercisePanel exercise={SHORT} onGraded={vi.fn()} onNext={vi.fn()} />);
+    const input = screen.getByRole('textbox', { name: 'Bản dịch tiếng Việt' });
+    expect(input).toHaveAttribute('lang', 'vi');
+    expect(input.tagName).toBe('INPUT');
+    fireEvent.change(input, { target: { value: 'vi:bản dịch' } });
+    fireEvent.keyDown(input, { key: 'Enter' });
+    await waitFor(() =>
+      expect(writingApi.answer).toHaveBeenCalledWith('x:tatoeba-ja:1', 'vi:bản dịch'),
+    );
+    expect(await screen.findByText('Bản dịch mẫu')).toBeInTheDocument();
+    expect(screen.getByText('vi:mẫu')).toHaveAttribute('lang', 'vi');
+  });
+
+  it('a text with line breaks: multi-line box; the terms come with the model', async () => {
+    vi.mocked(writingApi.answer).mockResolvedValue(
+      attempt({
+        kind: 'translate-ja',
+        aiNotice: 'disabled',
+        modelAnswers: ['vi:mẫu đoạn'],
+        terms: [{ ja: 'リリース', vi: 'vi:thuật ngữ' }],
+      }),
+    );
+    const long = {
+      ...SHORT,
+      sourceJa: 'ボタンの場所は、ログインボタンの下でお願いします。\nリリースの日は変わりません。',
+    };
+    render(<ExercisePanel exercise={long} onGraded={vi.fn()} onNext={vi.fn()} />);
+    const area = screen.getByRole('textbox', { name: 'Bản dịch tiếng Việt' });
+    expect(area.tagName).toBe('TEXTAREA');
+    fireEvent.change(area, { target: { value: 'vi:đoạn dịch' } });
+    fireEvent.keyDown(area, { key: 'Enter', ctrlKey: true });
+    expect(await screen.findByText('Thuật ngữ')).toBeInTheDocument();
+    expect(screen.getByText('リリース')).toHaveAttribute('lang', 'ja');
   });
 });

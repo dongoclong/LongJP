@@ -2,7 +2,7 @@
  * API + built web app for the Playwright e2e (apps/web/e2e). A fresh data dir in the OS temp
  * folder: content.db from the test fixture (content/_examples data), empty user.db – except
  * settings.kanjiTest = { minKanji: 1 }: the fixture has only 2 kanji (S12 lets the value change).
- * Lessons: CURRICULUM_LESSONS. Writing exercises: WRITING_CONTENT (AI off). Never touches data/. Usage: node --import tsx apps/api/src/test-support/e2e-server.ts
+ * Lessons: CURRICULUM_LESSONS. Writing exercises: WRITING_CONTENT (AI off). Reading: READING_CONTENT. Never touches data/. Usage: node --import tsx apps/api/src/test-support/e2e-server.ts
  */
 import { mkdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -12,6 +12,7 @@ import {
   CURRICULUM_LESSONS,
   createContentDb,
   MINING_DICT,
+  READING_CONTENT,
   RULE_CONTENT,
   WRITING_CONTENT,
 } from './fixture';
@@ -20,7 +21,14 @@ const dataDir = path.join(tmpdir(), 'nihongo-app-e2e');
 rmSync(dataDir, { recursive: true, force: true });
 mkdirSync(dataDir, { recursive: true });
 const content = createContentDb(
-  { ...RULE_CONTENT, ...MINING_DICT, ...CURRICULUM_LESSONS, ...WRITING_CONTENT },
+  {
+    ...RULE_CONTENT,
+    ...MINING_DICT,
+    ...CURRICULUM_LESSONS,
+    ...WRITING_CONTENT,
+    ...READING_CONTENT,
+    items: [...(RULE_CONTENT.items ?? []), ...(READING_CONTENT.items ?? [])],
+  },
   path.join(dataDir, 'content.db'),
 );
 content.sqlite.close();

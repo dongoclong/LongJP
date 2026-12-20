@@ -43,6 +43,13 @@ const REGISTER_EN: Record<Register, string> = {
   neutral: 'standard です/ます Japanese',
 };
 
+const EXERCISE_EN: Record<WritingTask['kind'], string> = {
+  translate: 'translate Vietnamese into Japanese',
+  'translate-ja': 'translate Japanese into Vietnamese',
+  register: 'rewrite the Japanese sentence in the target register',
+  email: 'write an email/message for the situation',
+};
+
 const GRADE_SYSTEM = [
   `You grade a free written answer in a Japanese writing exercise. ${LEARNER}`,
   'Verdict: "correct" = meaning complete, grammar right, register right (small stylistic',
@@ -52,6 +59,20 @@ const GRADE_SYSTEM = [
   'issues: each problem, `type` one of grammar | vocabulary | register | meaning | missing-point |',
   'spelling, `text_vi` explained briefly in Vietnamese. suggestion_ja: a natural corrected version',
   "close to the learner's own words. register_ok: whether the register fits the target.",
+].join(' ');
+
+/** S18 G3: the answer is Vietnamese – graded on meaning and terms, not on Japanese. */
+const GRADE_JA_VI_SYSTEM = [
+  `You grade a Vietnamese translation of a Japanese text, written by the learner. ${LEARNER}`,
+  'Verdict: "correct" = every main point is there, the key terms (IT/business) are translated',
+  'right and the Vietnamese reads naturally (wording may differ from the model translations –',
+  'they are only examples); "near" = one small, fixable mistake (one point slightly off, one',
+  'term wrong); "wrong" = a main point missing or wrong, or several mistakes.',
+  'issues: each problem, `type` one of meaning | missing-point | terminology | vocabulary |',
+  'grammar | spelling, `text_vi` explained briefly in Vietnamese (quote the Japanese part).',
+  "suggestion_ja: despite its name, the corrected VIETNAMESE translation, close to the learner's",
+  'own words. register_ok: whether the Vietnamese tone fits the kind of text (a client email is',
+  'not written like a chat with friends).',
 ].join(' ');
 
 const ROLEPLAY_SYSTEM = (s: RoleplayScenario) =>
@@ -132,10 +153,17 @@ export function createAnthropicProvider(options: {
 
   const taskText = (t: WritingTask) =>
     [
-      `Exercise type: ${t.kind === 'translate' ? 'translate Vietnamese into Japanese' : t.kind === 'register' ? 'rewrite the Japanese sentence in the target register' : 'write an email/message for the situation'}.`,
-      `Target register: ${REGISTER_EN[t.register]}.`,
-      `Task (Vietnamese): ${t.promptVi}`,
-      t.sourceJa ? `Sentence to rewrite: ${t.sourceJa}` : '',
+      `Exercise type: ${EXERCISE_EN[t.kind]}.`,
+      t.kind === 'translate-ja'
+        ? `Register of the Japanese text: ${REGISTER_EN[t.register]}.`
+        : `Target register: ${REGISTER_EN[t.register]}.`,
+      t.promptVi ? `Task (Vietnamese): ${t.promptVi}` : '',
+      t.sourceJa
+        ? `${t.kind === 'translate-ja' ? 'Japanese text to translate' : 'Sentence to rewrite'}:\n${t.sourceJa}`
+        : '',
+      t.terms.length > 0
+        ? `Key terms (Japanese → Vietnamese):\n- ${t.terms.map((x) => `${x.ja} → ${x.vi}`).join('\n- ')}`
+        : '',
       t.checklist.length > 0 ? `Points the answer must cover:\n- ${t.checklist.join('\n- ')}` : '',
       t.modelAnswers.length > 0
         ? `Model answers (examples only):\n- ${t.modelAnswers.join('\n- ')}`
@@ -148,7 +176,11 @@ export function createAnthropicProvider(options: {
     model,
     explainSentence: (sentence) => ask(EXPLAIN_SYSTEM, sentence, sentenceExplanationSchema, 4000),
     gradeWriting: (task, answer) =>
-      ask(GRADE_SYSTEM, `${taskText(task)}\n\nLearner answer:\n${answer}`, aiGradeSchema),
+      ask(
+        task.kind === 'translate-ja' ? GRADE_JA_VI_SYSTEM : GRADE_SYSTEM,
+        `${taskText(task)}\n\nLearner answer:\n${answer}`,
+        aiGradeSchema,
+      ),
     roleplayReply: (scenario, turns) =>
       ask(
         ROLEPLAY_SYSTEM(scenario),

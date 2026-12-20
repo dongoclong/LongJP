@@ -131,6 +131,7 @@ export function readingSummary(ctx: ServiceContext): ReadingSummary {
     newPerDay: perDay,
     total: passages.length,
     trend: recent.reverse().map((a) => ({
+      attemptId: a.id,
       studyDay: ctx.studyDay(new Date(a.createdAt)),
       passageId: a.passageId,
       cpm: a.cpm,

@@ -78,7 +78,7 @@ if (!sentenceBuild) {
     'Tatoeba not downloaded – no example sentences (run pnpm content:download)',
   );
 }
-// Việt → Nhật exercises from Tatoeba jpn–vie pairs (specs.md S16 phần 2)
+// Việt → Nhật and Nhật → Việt exercises from Tatoeba jpn–vie pairs (specs.md S16 phần 2, S18 G3)
 const vie = time('load Tatoeba jpn–vie', () => loadTatoebaVie());
 const exercises: ExerciseRow[] =
   tatoeba && vie
@@ -203,7 +203,9 @@ if (exercises.length > 0) {
   for (const e of exercises)
     counts.set(e.jlptLevel ?? '–', (counts.get(e.jlptLevel ?? '–') ?? 0) + 1);
   const byLevel = [...counts].map(([level, n]) => `${level} ${n}`);
-  console.log(`  translation exercises (Việt → Nhật): ${exercises.length} (${byLevel.join(', ')})`);
+  console.log(
+    `  translation exercises (Việt → Nhật + Nhật → Việt): ${exercises.length} (${byLevel.join(', ')})`,
+  );
 }
 console.log(`  full report: ${reportFile}`);
 
