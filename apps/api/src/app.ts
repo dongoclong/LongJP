@@ -6,6 +6,7 @@ import { AppError, handleError } from './errors';
 import { miningRoutes } from './mining/routes';
 import type { AiProvider } from './providers/ai/provider';
 import { aiRoutes } from './routes/ai';
+import { contentReviewRoutes } from './routes/content-review';
 import { curriculumRoutes } from './routes/curriculum';
 import { dashboardRoutes, statsRoutes } from './routes/dashboard';
 import { healthRoutes } from './routes/health';
@@ -29,6 +30,8 @@ export interface AppOptions {
   ai?: AiProvider | null;
   /** content/overrides/meanings-vi of the repo ("Duyệt nghĩa" writes there); null = none. */
   meaningsDir?: string | null;
+  /** content/ of the repo ("Duyệt nội dung" writes there, specs S19); null = not on this server. */
+  contentDir?: string | null;
 }
 
 const LEARNING_PATHS = [
@@ -84,7 +87,8 @@ export function createApp(config: Config, options: AppOptions = {}) {
   const api = new Hono()
     .use(pinAuth.middleware)
     .route('/health', healthRoutes(config))
-    .route('/auth', pinAuth.routes);
+    .route('/auth', pinAuth.routes)
+    .route('/content-review', contentReviewRoutes(options.contentDir ?? null));
 
   if (options.services) {
     api.route(

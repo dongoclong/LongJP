@@ -8,15 +8,15 @@
 
 - **Milestone:** **M7 – Nội dung N4, N3, BrSE + thi thử**, phần 1: màn Duyệt nội dung (specs S19). M6c (`m6c-deploy-azure`) code xong, chờ Long mở PR + thử máy ảo.
 - **Branch:** `m7-content-review` (tách từ `m6c-deploy-azure` để HANDOFF không xung đột – merge PR M6c trước)
-- **Bước đang làm:** R1 – API `apps/api/src/services/content-review.ts` + `routes/content-review.ts` (liệt kê nháp, duyệt/sửa YAML giữ comment) + test.
-- **Bước tiếp theo:** R2 – màn `/content-review` (web) + e2e.
+- **Bước đang làm:** R2 – màn `/content-review` (`apps/web/src/features/content-review/*`), link từ Cài đặt, e2e.
+- **Bước tiếp theo:** R3 – README, roadmap; Long mở PR.
 
 ## Kế hoạch của bước/task hiện tại
 
 M7 – Long chốt 2026-12-20 (specs S19): màn Duyệt nội dung → track BrSE → mẹo N4/N3, câu hỏi JLPT, thi thử, Culture (agent nháp chung).
 
 - [x] R0 Docs: specs S19, roadmap M7, HANDOFF
-- [ ] R1 API duyệt nội dung (list/approve, YAML giữ comment, validate schema, không đụng mục đã duyệt) + test
+- [x] R1 API `GET /api/content-review?kind=`, `POST /api/content-review/approve` – sửa đúng đoạn chữ của mục trong file (comment, dòng trống, kiểu `[a, b]` giữ nguyên), validate schema cả file, không đụng mục đã duyệt; tắt khi `PUBLIC_URL` (máy ảo). Test `apps/api/src/content-review.test.ts`
 - [ ] R2 Màn `/content-review` (Cài đặt → Duyệt nội dung) + e2e
 - [ ] R3 README, roadmap; Long mở PR
 
