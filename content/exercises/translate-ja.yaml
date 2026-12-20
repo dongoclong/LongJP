@@ -1,0 +1,209 @@
+# Đề dịch Nhật → Việt, đoạn dài (specs.md S18 G3, roadmap M6b B10): trích spec / email / ticket / biên bản.
+# Toàn bộ là NHÁP do agent soạn (source: ai-draft, reviewed: false): đoạn Nhật, bản dịch mẫu, thuật ngữ đều tự
+# soạn, không lấy từ tài liệu khách hàng. Tên người, công ty, sản phẩm là hư cấu.
+# Long đọc lại (tiếng Nhật tự nhiên chưa, bản dịch mẫu có đủ ý không, thuật ngữ dịch đúng cách team hay dùng
+# không) rồi đổi reviewed: true – chưa duyệt thì không hiện ở Luyện viết (S8.2).
+# register = văn phong của đoạn tiếng Nhật; terms = thuật ngữ phải dịch đúng (AI dùng khi chấm).
+
+- id: x:ja-vi-login-lock-spec
+  kind: translate-ja
+  jlptLevel: N4
+  tracks: [brse]
+  register: formal-written
+  title: "Spec: khóa tài khoản"
+  promptVi: "Đoạn spec gửi cho team dev ở Việt Nam."
+  sourceJa: |
+    パスワードを5回続けて間違えた場合、アカウントを30分ロックします。
+    ロック中は、正しいパスワードを入力してもログインできません。
+    ロックされたときは、画面にメッセージを表示してください。
+  modelAnswers:
+    - |
+      Nếu nhập sai mật khẩu 5 lần liên tiếp thì khóa tài khoản 30 phút.
+      Trong thời gian bị khóa, dù nhập đúng mật khẩu cũng không đăng nhập được.
+      Khi tài khoản bị khóa, hãy hiển thị thông báo trên màn hình.
+  terms:
+    - { ja: "ロック", vi: "khóa (tài khoản)" }
+    - { ja: "ログイン", vi: "đăng nhập" }
+    - { ja: "メッセージを表示", vi: "hiển thị thông báo" }
+  source: ai-draft
+  reviewed: false
+
+- id: x:ja-vi-schedule-mail
+  kind: translate-ja
+  jlptLevel: N4
+  tracks: [brse]
+  register: formal-written
+  title: "Email: đổi lịch phát hành"
+  promptVi: "Email khách hàng gửi; dịch để báo cho team."
+  sourceJa: |
+    いつもお世話になっております。
+    先日ご相談したリリース日ですが、社内の確認に時間がかかっているため、
+    1週間後の12月20日に変更させていただけないでしょうか。
+    ご都合が悪い場合は、ご連絡ください。
+  modelAnswers:
+    - |
+      Cảm ơn anh/chị đã luôn hỗ trợ.
+      Về ngày phát hành mà chúng tôi đã trao đổi hôm trước, do việc xác nhận nội bộ đang mất thời gian
+      nên cho phép chúng tôi lùi sang ngày 20/12, tức một tuần sau, được không ạ?
+      Nếu không tiện, xin anh/chị liên hệ lại.
+  terms:
+    - { ja: "リリース日", vi: "ngày phát hành (release)" }
+    - { ja: "社内の確認", vi: "xác nhận nội bộ" }
+  source: ai-draft
+  reviewed: false
+
+- id: x:ja-vi-bug-ticket
+  kind: translate-ja
+  jlptLevel: N4
+  tracks: [brse]
+  register: formal-written
+  title: "Ticket: lỗi CSV"
+  promptVi: "Ticket khách hàng mở trên hệ thống quản lý lỗi."
+  sourceJa: |
+    【不具合】CSVをダウンロードすると、日本語が文字化けする。
+    再現手順：注文一覧画面で「CSV出力」ボタンを押し、Excelでファイルを開く。
+    期待する結果：日本語が正しく表示される。
+  modelAnswers:
+    - |
+      [Lỗi] Khi tải file CSV xuống, tiếng Nhật bị lỗi font (mojibake).
+      Các bước tái hiện: ở màn hình danh sách đơn hàng, bấm nút "Xuất CSV" rồi mở file bằng Excel.
+      Kết quả mong muốn: tiếng Nhật hiển thị đúng.
+  terms:
+    - { ja: "不具合", vi: "lỗi (bug)" }
+    - { ja: "文字化け", vi: "lỗi hiển thị ký tự (mojibake)" }
+    - { ja: "再現手順", vi: "các bước tái hiện" }
+    - { ja: "期待する結果", vi: "kết quả mong muốn" }
+  source: ai-draft
+  reviewed: false
+
+- id: x:ja-vi-chat-review
+  kind: translate-ja
+  jlptLevel: N4
+  tracks: [brse]
+  register: business-chat
+  title: "Chat: nhờ review"
+  promptVi: "Tin nhắn Slack của leader phía Nhật."
+  sourceJa: |
+    お疲れ様です。昨日のプルリクエスト、確認しました。
+    2点だけコメントしたので、修正をお願いします。
+    今日中に直せそうなら、マージまで進めてください。
+  modelAnswers:
+    - |
+      Chào em/anh. Anh đã xem pull request hôm qua rồi.
+      Anh có để lại 2 comment, nhờ sửa giúp.
+      Nếu sửa được trong hôm nay thì cứ làm tới bước merge luôn nhé.
+  terms:
+    - { ja: "プルリクエスト", vi: "pull request" }
+    - { ja: "マージ", vi: "merge" }
+    - { ja: "修正", vi: "sửa" }
+  source: ai-draft
+  reviewed: false
+
+- id: x:ja-vi-minutes
+  kind: translate-ja
+  jlptLevel: N3
+  tracks: [brse]
+  register: formal-written
+  title: "Biên bản họp (議事録)"
+  promptVi: "Trích biên bản họp định kỳ với khách hàng."
+  sourceJa: |
+    【決定事項】
+    ・検索機能の改善は、次のリリースに含める。
+    ・管理画面のデザイン変更は、見積もりを確認してから判断する。
+    【宿題】
+    ・こだまシステム：12月15日までに見積もりを提出する。
+    ・あおば商事：テスト環境のアカウントを発行する。
+  modelAnswers:
+    - |
+      [Nội dung đã quyết định]
+      - Cải thiện chức năng tìm kiếm sẽ được đưa vào bản phát hành tiếp theo.
+      - Việc thay đổi thiết kế màn hình quản trị sẽ quyết định sau khi xem báo giá.
+      [Việc cần làm (homework)]
+      - Kodama System: nộp báo giá trước ngày 15/12.
+      - Aoba Shoji: cấp tài khoản cho môi trường test.
+  terms:
+    - { ja: "決定事項", vi: "nội dung đã quyết định" }
+    - { ja: "宿題", vi: "việc cần làm sau họp (homework)" }
+    - { ja: "見積もり", vi: "báo giá (estimate)" }
+    - { ja: "テスト環境", vi: "môi trường test" }
+  source: ai-draft
+  reviewed: false
+
+- id: x:ja-vi-change-request
+  kind: translate-ja
+  jlptLevel: N3
+  tracks: [brse]
+  register: formal-written
+  title: "Email: yêu cầu thay đổi spec"
+  promptVi: "Email khách hàng yêu cầu thay đổi; dịch để team ước lượng."
+  sourceJa: |
+    先日の打ち合わせを受けて、仕様を一部変更したいと考えております。
+    会員登録の際、メールアドレスに加えて電話番号でも登録できるようにしてください。
+    なお、既存の会員データへの影響がある場合は、事前にご相談ください。
+    対応可能かどうか、また概算の工数を今週中にご回答いただけますと幸いです。
+  modelAnswers:
+    - |
+      Sau buổi họp hôm trước, chúng tôi muốn thay đổi một phần spec.
+      Khi đăng ký thành viên, ngoài địa chỉ email, hãy cho phép đăng ký bằng cả số điện thoại.
+      Ngoài ra, nếu có ảnh hưởng tới dữ liệu thành viên hiện có thì xin hãy trao đổi trước.
+      Mong anh/chị trả lời trong tuần này là có làm được không và công số ước tính sơ bộ.
+  terms:
+    - { ja: "仕様", vi: "spec (đặc tả)" }
+    - { ja: "既存の会員データ", vi: "dữ liệu thành viên hiện có" }
+    - { ja: "概算の工数", vi: "công số (effort) ước tính sơ bộ" }
+    - { ja: "対応可能", vi: "có thể xử lý / làm được" }
+  source: ai-draft
+  reviewed: false
+
+- id: x:ja-vi-incident-report
+  kind: translate-ja
+  jlptLevel: N3
+  tracks: [brse]
+  register: formal-written
+  title: "Báo cáo sự cố"
+  promptVi: "Báo cáo sự cố gửi khách hàng; dịch để team nắm."
+  sourceJa: |
+    12月10日の午前9時ごろから約40分間、決済画面にアクセスできない障害が発生しました。
+    原因は、前日に行った設定変更の誤りです。
+    設定を元に戻したところ、9時42分に復旧しました。
+    再発防止のため、今後は設定変更の前に必ず2名で確認します。
+  modelAnswers:
+    - |
+      Từ khoảng 9 giờ sáng ngày 10/12, trong khoảng 40 phút đã xảy ra sự cố không truy cập được màn hình
+      thanh toán.
+      Nguyên nhân là sai sót trong việc thay đổi cấu hình thực hiện hôm trước.
+      Sau khi trả cấu hình về như cũ thì hệ thống đã phục hồi lúc 9 giờ 42.
+      Để phòng tái phát, từ nay trước khi thay đổi cấu hình nhất định sẽ có 2 người kiểm tra.
+  terms:
+    - { ja: "障害", vi: "sự cố" }
+    - { ja: "復旧", vi: "phục hồi (hệ thống)" }
+    - { ja: "再発防止", vi: "phòng tái phát" }
+    - { ja: "設定変更", vi: "thay đổi cấu hình (setting)" }
+  source: ai-draft
+  reviewed: false
+
+- id: x:ja-vi-test-policy
+  kind: translate-ja
+  jlptLevel: N3
+  tracks: [brse]
+  register: formal-written
+  title: "Spec: phạm vi test"
+  promptVi: "Trích tài liệu kế hoạch test."
+  sourceJa: |
+    今回の改修範囲は、注文確定処理と在庫の引当処理とする。
+    結合テストでは、在庫が不足している場合にエラーとなることを必ず確認すること。
+    性能テストは対象外とするが、本番相当のデータ量で一度動作を確認する。
+  modelAnswers:
+    - |
+      Phạm vi sửa đổi lần này là xử lý xác nhận đơn hàng và xử lý giữ (phân bổ) tồn kho.
+      Trong test tích hợp, nhất định phải kiểm tra việc báo lỗi khi tồn kho không đủ.
+      Test hiệu năng nằm ngoài phạm vi, nhưng sẽ kiểm tra hoạt động một lần với lượng dữ liệu tương đương
+      môi trường production.
+  terms:
+    - { ja: "改修範囲", vi: "phạm vi sửa đổi" }
+    - { ja: "引当", vi: "giữ / phân bổ (tồn kho)" }
+    - { ja: "結合テスト", vi: "test tích hợp (integration test)" }
+    - { ja: "性能テスト", vi: "test hiệu năng" }
+    - { ja: "本番", vi: "môi trường production (thật)" }
+  source: ai-draft
+  reviewed: false

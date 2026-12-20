@@ -170,7 +170,7 @@ Long chốt 2026-12-07 (specs S18): G1 = nháp đủ 86 điểm ngữ pháp N4 (
 
 - [x] G1: checklist ngữ pháp N4 đầy đủ theo khung giáo trình; độ phủ N4 – 2026-12-07: `content/grammar/n4.yaml` đủ 86/86 điểm (bài 26–50, có câu hỏi + nearMiss), tất cả `ai-draft`; vào Lesson sau khi Long duyệt
 - [x] G2: module Reading (passage, đồng hồ, tốc độ đọc) – 2026-12-07: màn `/reading` (`g o`), API `/api/reading/*`, lịch FSRS riêng (`reading_cards`), tốc độ + xu hướng; 12 bài nháp N5/N4 trong `content/passages/` chờ Long duyệt
-- [ ] G3: bài dịch Nhật → Việt có AI chấm
+- [x] G3: bài dịch Nhật → Việt có AI chấm – 2026-12-20: loại đề `translate-ja` trong Luyện viết, 978 câu Tatoeba đổi chiều + 8 đoạn spec/email/ticket nháp (`content/exercises/translate-ja.yaml`, chờ Long duyệt); AI chấm ý chính + thuật ngữ, AI tắt → bản dịch mẫu + tự chấm
 - [ ] G8a: Shadowing · G8b: Nói với AI (`SttProvider`, fallback S7.2) · G8c: Real-talk log · G8d: Read-aloud cấp 1 → 2–3; câu đề xuất → item cá nhân theo specs.md S13
 - [ ] G4/G5: hội thoại họp nhiều giọng + nghe họp → viết 議事録 · G6: `template` + bài viết theo template (khi Long vào N3)
 - [ ] (Tùy chọn) HTTPS cho LAN (R9)

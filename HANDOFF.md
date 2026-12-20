@@ -8,8 +8,8 @@
 
 - **Milestone:** **M6b – Lấp khoảng trống BrSE** (M6 phần 2 merge PR #11, 2026-12-07)
 - **Branch:** `m6b-brse-gaps`
-- **Bước đang làm:** – (B9 xong).
-- **Bước tiếp theo:** B10 – đoạn spec/email/ticket nháp để dịch (`content/exercises/translate-ja.yaml`).
+- **Bước đang làm:** – (B10 xong).
+- **Bước tiếp theo:** B11 – hỏi Long về G8 (Shadowing, Nói với AI, Real-talk log, Read-aloud) rồi mới làm.
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -21,7 +21,7 @@ Long chốt 2026-12-07 (specs S18): G1 nháp đủ 86 điểm ngữ pháp N4; G2
 - [x] B7 G2 màn Đọc hiểu `/reading` (`g o`, mục "Đọc" trên thanh điều hướng): `apps/web/src/features/reading/*`, e2e `apps/web/e2e/reading.spec.ts`
 - [x] B8 G2 nội dung: 12 passage nháp (`content/passages/n5.yaml` 5 bài, `n4.yaml` 7 bài – email, spec, ticket, thông báo)
 - [x] B9 G3: kind `translate-ja` (978 đề Tatoeba đổi chiều `x:tatoeba-ja:<id>` + YAML có `terms`), prompt chấm riêng (`GRADE_JA_VI_SYSTEM`), ô nhập tiếng Việt, tab "Dịch Nhật → Việt"; test `apps/api/src/writing-ja.test.ts`
-- [ ] B10 G3 nội dung: đoạn spec/email/ticket nháp để dịch
+- [x] B10 G3 nội dung: 8 đoạn nháp `content/exercises/translate-ja.yaml` (spec, email, ticket, chat, 議事録, báo cáo sự cố; N4 ×4, N3 ×4)
 - [ ] B11 Hỏi Long G8 (Shadowing, Nói với AI, Real-talk, Read-aloud) → làm
 - [ ] B12 Hỏi Long G4–G6 (nghe họp nhiều giọng, 議事録, template) → làm
 - [ ] B13 e2e, README, roadmap; Long mở PR
@@ -38,6 +38,7 @@ Long chốt 2026-12-07 (specs S18): G1 nháp đủ 86 điểm ngữ pháp N4; G2
 
 ## Đang chờ Long
 
+- Duyệt đề dịch Nhật → Việt nháp `content/exercises/translate-ja.yaml` (8 đoạn: tiếng Nhật, bản dịch mẫu, thuật ngữ) → `reviewed: true` mới hiện ở Luyện viết. 978 câu Tatoeba Nhật → Việt dùng được ngay.
 - Duyệt bài đọc nháp `content/passages/{n5,n4}.yaml` (12 bài) → `reviewed: true` thì mới hiện ở màn Đọc hiểu; 12 ID `rd:` mới **chưa** `--accept-ids` (chờ Long duyệt).
 - Duyệt nháp: `content/grammar/n5.yaml` (124 điểm), `content/grammar/n4.yaml` (86 điểm), `content/rules/n5.yaml` (18 mẹo; bài của mẹo ở `rules:` trong `content/curriculum/n5.yaml`) → đổi `reviewed: true` (từng điểm + từng câu hỏi). Chưa duyệt thì không vào Lesson. ID đã ghi vào snapshot (Long đồng ý `--accept-ids` 228 ID ngày 2026-12-07) – sau này đổi/xóa ID phải qua migration (S6).
 - Duyệt nháp đề luyện viết: `content/exercises/register.yaml` (12), `email.yaml` (6), `roleplay.yaml` (5) → `reviewed: true` → `pnpm content:build`. Chưa duyệt thì màn Luyện viết chỉ có 978 đề dịch Tatoeba.
