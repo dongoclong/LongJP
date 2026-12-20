@@ -183,8 +183,8 @@ Long chốt 2026-12-07 (specs S18): G1 = nháp đủ 86 điểm ngữ pháp N4 (
 
 Long chốt 2026-12-20: muốn dùng khi Mac tắt; nền tảng **máy ảo Azure for Students** (credit sinh viên); dữ liệu nhạy cảm **được nằm trên máy ảo riêng** với HTTPS + PIN mạnh (ADR 011, specs S11, architecture R18).
 
-- [ ] Docs: ADR 011, R18, S11, roadmap, HANDOFF
-- [ ] Code: `PUBLIC_URL` → bắt buộc `ACCESS_PIN` ≥ 8 ký tự, cookie `Secure`; test
+- [x] Docs: ADR 011, R18, S11, roadmap, HANDOFF
+- [x] Code: `PUBLIC_URL` → bắt buộc `ACCESS_PIN` ≥ 8 ký tự, cookie `Secure`; test
 - [ ] `deploy/`: script cài Ubuntu (Node, pnpm, swap, Caddy), service systemd, Caddyfile, backup hằng ngày; `docs/deploy.md` từng bước (tạo máy ảo, DNS `*.cloudapp.azure.com`, chép `content.db` + `.env`, cập nhật code, kéo backup về Mac)
 - [ ] Long tạo máy ảo theo hướng dẫn và thử thật
 

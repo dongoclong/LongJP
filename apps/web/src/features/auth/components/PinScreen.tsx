@@ -32,7 +32,8 @@ export function PinScreen() {
         <Input
           id="pin"
           type="password"
-          inputMode="numeric"
+          // a PIN for the internet has letters too (R18): the normal keyboard, not digits only
+          autoCapitalize="off"
           autoComplete="current-password"
           autoFocus
           value={pin}

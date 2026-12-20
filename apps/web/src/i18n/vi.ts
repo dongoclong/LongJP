@@ -731,7 +731,7 @@ export const vi = {
   },
   auth: {
     title: 'Nhập mã PIN',
-    description: 'Ứng dụng đang mở qua mạng LAN, cần mã PIN để tiếp tục.',
+    description: 'Ứng dụng đang mở qua mạng (Wi-Fi hoặc internet), cần mã PIN để tiếp tục.',
     pinLabel: 'Mã PIN',
     submit: 'Vào',
     submitting: 'Đang kiểm tra…',

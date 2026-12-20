@@ -8,15 +8,15 @@
 
 - **Milestone:** **M6c – Chạy 24/7 trên máy ảo (Azure for Students)** (M6b phần 1 merge PR #15, nhãn điều hướng PR #16, 2026-12-20)
 - **Branch:** `m6c-deploy-azure`
-- **Bước đang làm:** D1 – code `PUBLIC_URL` (bắt buộc PIN ≥ 8, cookie Secure): `apps/api/src/config.ts`, `apps/api/src/auth/pin.ts`, test.
-- **Bước tiếp theo:** D2 – `deploy/` (setup Ubuntu, systemd, Caddyfile, backup) + `docs/deploy.md`.
+- **Bước đang làm:** D2 – `deploy/` (setup Ubuntu, systemd, Caddyfile, backup) + `docs/deploy.md`.
+- **Bước tiếp theo:** D3 – Long tạo máy ảo và làm theo `docs/deploy.md`.
 
 ## Kế hoạch của bước/task hiện tại
 
 Long chốt 2026-12-20: chạy 24/7 trên máy ảo Azure for Students; cho phép dữ liệu nhạy cảm trên máy ảo riêng (HTTPS + PIN mạnh). ADR 011, R18, specs S11. Gói sinh viên GitHub của Long hết hạn 26/02/2028.
 
 - [x] D0 Docs: ADR 011, R15/R18, S11, roadmap M6c, HANDOFF
-- [ ] D1 Code: `PUBLIC_URL` → `ACCESS_PIN` ≥ 8 ký tự bắt buộc, cookie `Secure`; test
+- [x] D1 Code: `PUBLIC_URL` → `ACCESS_PIN` ≥ 8 ký tự bắt buộc, cookie `Secure`; màn PIN dùng bàn phím thường; test config/app
 - [ ] D2 `deploy/` + `docs/deploy.md`; README trỏ tới
 - [ ] D3 Long tạo máy ảo, làm theo `docs/deploy.md`, báo lỗi để sửa
 
