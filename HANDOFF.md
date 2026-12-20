@@ -9,7 +9,7 @@
 - **Milestone:** **M7 – Nội dung N4, N3, BrSE + thi thử**, phần 2: track BrSE (mẫu câu). Phần 1 (màn Duyệt nội dung) chờ PR `m7-content-review`; M6c chờ PR `m6c-deploy-azure`.
 - **Branch:** `m7-brse` (tách từ `m7-content-review` – merge theo thứ tự m6c → m7-content-review → m7-brse)
 - **Bước đang làm:** – (M7 phần 2 – mẫu câu BrSE xong, chờ Long mở PR `m7-brse` sau `m7-content-review`).
-- **Bước tiếp theo:** M7 phần 3 – từ IT theo giai đoạn (danh sách từ BrSE tra JMdict, tag giai đoạn) hoặc ngân hàng câu hỏi + thi thử N4 – theo thứ tự S19 (BrSE → mẹo N4/N3 → câu hỏi → thi thử → Culture).
+- **Bước tiếp theo:** theo roadmap M7 (thứ tự mới, specs S19): từ IT theo giai đoạn → bài "dùng ngữ pháp trong tình huống" → gắn mẫu câu vào bài giáo trình → Nói với AI → mẹo N4/N3 → câu hỏi + thi thử → Culture.
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -48,6 +48,8 @@ M7 phần 2 – track BrSE (specs S19 "Chi tiết track BrSE – phần 1", Long
 - Mục "Đề xuất" trong `docs/roadmap.md` (quota 30 vs lô 20 thẻ, Hán Việt Nôm 年/二, các mục M2/M4). Không chặn.
 
 ## Ghi chú bàn giao (chưa có trong docs)
+
+- Long bổ sung business.md nguyên tắc 8 "Học để giao tiếp, giao tiếp phải chuẩn ngữ pháp" (2026-12-20) – mọi tính năng mới nên ưu tiên bài "nói/viết câu đúng trong tình huống" hơn trắc nghiệm.
 
 - Câu cá nhân `u:` có câu đúng nằm **đầu hàng Học mới** (S13, cũ nhất trước) – e2e dùng chung server nên `speaking.spec.ts` (tạo câu) phải chạy sau `mining.spec.ts` (kiểm tra đầu hàng). Đừng seed `u:` trong `e2e-server.ts`.
 
