@@ -104,6 +104,9 @@ export const itemDetailSchema = z.object({
       correct: z.string(),
       kind: z.string().nullable(),
       aiSuggested: z.boolean(),
+      /** Content phrases (`origin: content`): the Vietnamese meaning and the other registers. */
+      vi: z.string().nullable(),
+      altRegisters: z.array(z.object({ register: z.string(), ja: z.string() })),
     })
     .optional(),
   kanji: z

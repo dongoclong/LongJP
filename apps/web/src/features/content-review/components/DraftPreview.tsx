@@ -37,16 +37,53 @@ export function DraftPreview({ draft }: { draft: ContentDraft }) {
   const exceptions = list(d.exceptions);
   const questions = list(d.questions);
   const ruleQuestion = typeof d.question === 'object' && d.question ? (d.question as Json) : null;
-  const passage = str(d.ja);
+  // phrases also have `ja` (one sentence) – shown as the sentence below, not as a passage
+  const passage = d.situation ? null : str(d.ja);
   const summary = str(d.vi);
   const prompt = str(d.promptVi);
   const source = str(d.sourceJa);
   const models = strings(d.modelAnswers);
   const terms = list(d.terms);
   const checklist = strings(d.checklist);
+  const situation = str(d.situation);
+  const sentence = typeof d.ja === 'string' && situation ? d.ja : null;
+  const accepted = strings(d.accepted);
+  const altRegisters = list(d.altRegisters);
 
   return (
     <div className="flex flex-col gap-3">
+      {situation && (
+        <Section title={t.situation}>
+          <p>{situation}</p>
+        </Section>
+      )}
+      {sentence && (
+        <Section title={t.sentence}>
+          <JapaneseText className="text-xl">{sentence}</JapaneseText>
+          {accepted.length > 0 && (
+            <p className="text-sm text-muted-foreground">
+              {t.accepted}: <Ja>{accepted.join(' / ')}</Ja>
+            </p>
+          )}
+        </Section>
+      )}
+      {sentence && summary && (
+        <Section title={t.meaning}>
+          <p>{summary}</p>
+        </Section>
+      )}
+      {altRegisters.length > 0 && (
+        <Section title={t.altRegisters}>
+          <ul className="flex flex-col gap-0.5">
+            {altRegisters.map((a) => (
+              <li key={String(a.ja)}>
+                <span className="text-xs text-muted-foreground">{String(a.register)}</span>{' '}
+                <Ja>{String(a.ja)}</Ja>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
       {structure && (
         <Section title={t.structure}>
           <Ja>{structure}</Ja>
@@ -74,7 +111,7 @@ export function DraftPreview({ draft }: { draft: ContentDraft }) {
           </JapaneseText>
         </Section>
       )}
-      {summary && (
+      {summary && !sentence && (
         <Section title={t.summary}>
           <p>{summary}</p>
         </Section>

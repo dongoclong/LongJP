@@ -14,7 +14,7 @@ import {
 } from '@nihongo/shared';
 import { and, eq, inArray, ne } from 'drizzle-orm';
 import type { ServiceContext } from '../context';
-import { getGrammar, getKanji, getRule, getVocab } from './items';
+import { getGrammar, getKanji, getPhrase, getRule, getVocab } from './items';
 
 export interface QuestionPrompt {
   /** Main thing shown: kanji, word, sentence with a blank, meaning, or the rule question. */
@@ -262,6 +262,21 @@ function questionBody(ctx: ServiceContext, card: CardRef): Omit<Question, 'rules
   }
 
   if (t === 'phrase-recall') {
+    // content phrases (S19, S4.4): the situation + meaning → type the sentence
+    const c = ctx.index.personalPhrases.has(card.itemId) ? undefined : getPhrase(ctx, card.itemId);
+    if (c) {
+      return {
+        ...base,
+        inputMode: 'ime',
+        prompt: { text: c.situation, sub: c.vi },
+        check: {
+          cardType: t,
+          inputMode: 'ime',
+          accepted: [c.ja, ...c.accepted],
+          altRegisters: c.altRegisters,
+        },
+      };
+    }
     // personal phrases (S13): the situation and what Long noted → type the right sentence
     const p = ctx.index.personalPhrases.get(card.itemId);
     if (!p) return null;

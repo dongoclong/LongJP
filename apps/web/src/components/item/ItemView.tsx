@@ -95,7 +95,7 @@ export function ItemHeading({ item, children }: { item: ItemDetailDto; children?
         <JlptBadge level={item.jlptLevel} />
         <RegisterTag register={item.register} />
         {item.status && <span>· {t.status[item.status]}</span>}
-        {item.phrase && (
+        {item.phrase && item.phrase.origin !== 'content' && (
           <span>
             · {t.phrase.personal} ({t.phrase.origin[item.phrase.origin] ?? item.phrase.origin})
             {item.phrase.aiSuggested && ` · ${t.phrase.aiSuggested}`}
@@ -132,6 +132,24 @@ export function ItemBody({
             <>
               <dt className="text-muted-foreground">{t.phrase.recorded}</dt>
               <dd>{phrase.recorded}</dd>
+            </>
+          )}
+          {phrase.vi && (
+            <>
+              <dt className="text-muted-foreground">{t.phrase.meaning}</dt>
+              <dd>{phrase.vi}</dd>
+            </>
+          )}
+          {phrase.altRegisters.length > 0 && (
+            <>
+              <dt className="text-muted-foreground">{t.phrase.otherRegisters}</dt>
+              <dd className="flex flex-col gap-0.5">
+                {phrase.altRegisters.map((a) => (
+                  <span key={a.ja}>
+                    <RegisterTag register={a.register} /> <JapaneseText>{a.ja}</JapaneseText>
+                  </span>
+                ))}
+              </dd>
             </>
           )}
         </dl>

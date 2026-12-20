@@ -150,6 +150,8 @@ export const vi = {
       personal: 'Câu của bạn',
       situation: 'Bối cảnh',
       recorded: 'Bạn đã ghi',
+      meaning: 'Nghĩa',
+      otherRegisters: 'Văn phong khác',
       aiSuggested: 'AI gợi ý',
       origin: {
         'real-talk': 'Buổi nói thật',
@@ -705,8 +707,14 @@ export const vi = {
     title: 'Duyệt nội dung',
     intro:
       'Nháp do agent/AI soạn chỉ vào Học, Ôn, Đọc, Viết sau khi bạn duyệt. Đọc kỹ, sửa nếu cần rồi duyệt – app ghi reviewed: true vào file YAML trong content/.',
-    settingsLink: 'Duyệt nội dung nháp (mẹo, ngữ pháp, bài đọc, đề viết)',
-    kinds: { rules: 'Mẹo', grammar: 'Ngữ pháp', passages: 'Bài đọc', exercises: 'Đề viết' },
+    settingsLink: 'Duyệt nội dung nháp (mẹo, ngữ pháp, mẫu câu, bài đọc, đề viết)',
+    kinds: {
+      rules: 'Mẹo',
+      grammar: 'Ngữ pháp',
+      phrases: 'Mẫu câu',
+      passages: 'Bài đọc',
+      exercises: 'Đề viết',
+    },
     counts: (n: number) => `${n} nháp`,
     empty: 'Không còn nháp nào của mục này.',
     allSkipped: 'Đã bỏ qua hết nháp còn lại – mở lại trang để xem lại.',
@@ -734,6 +742,11 @@ export const vi = {
       terms: 'Thuật ngữ',
       checklist: 'Cần có',
       prompt: 'Đề',
+      situation: 'Tình huống',
+      sentence: 'Câu',
+      meaning: 'Nghĩa',
+      accepted: 'Cách nói khác cũng đúng',
+      altRegisters: 'Văn phong khác (tính gần đúng)',
     },
     done: (n: number) =>
       `Đã duyệt ${n} mục. Commit file trong content/ rồi chạy pnpm content:build để dùng.`,

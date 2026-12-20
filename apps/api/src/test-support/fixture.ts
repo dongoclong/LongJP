@@ -6,7 +6,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { contentSchema, contentSchemaSqlFile, migrateUserDb, openUserDb } from '@nihongo/db';
-import { passageSchema } from '@nihongo/shared/content';
+import { passageSchema, phraseSchema } from '@nihongo/shared/content';
 import Database from 'better-sqlite3';
 import { drizzle } from 'drizzle-orm/better-sqlite3';
 import { parse as parseYaml } from 'yaml';
@@ -33,6 +33,7 @@ export interface ContentFixture {
   lessonItems?: Row[];
   exercises?: Row[];
   passages?: Row[];
+  phrases?: Row[];
 }
 
 const TABLES: Record<keyof ContentFixture, string> = {
@@ -55,6 +56,7 @@ const TABLES: Record<keyof ContentFixture, string> = {
   lessonItems: 'lesson_items',
   exercises: 'exercises',
   passages: 'passages',
+  phrases: 'phrases',
 };
 
 const snake = (s: string) => s.replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`);
@@ -462,3 +464,29 @@ export const TRANSLATE_JA_CONTENT: ContentFixture = {
     }),
   ],
 };
+
+/** Phrases of content/_examples/phrases.yaml (reviewed by Long) – content phrase-recall (S19). */
+export const PHRASE_CONTENT: ContentFixture = (() => {
+  const raw = parseYaml(
+    readFileSync(new URL('../../../../content/_examples/phrases.yaml', import.meta.url), 'utf8'),
+  ) as unknown[];
+  const phrases = raw.map((r) => phraseSchema.parse(r));
+  return {
+    items: phrases.map((p, n) =>
+      item(p.id, 'phrase', `9-1-${n}`, {
+        jlptLevel: p.jlptLevel,
+        tracks: p.tracks,
+        register: p.register,
+        source: 'own',
+      }),
+    ),
+    phrases: phrases.map((p) => ({
+      itemId: p.id,
+      ja: p.ja,
+      vi: p.vi,
+      situation: p.situation,
+      accepted: p.accepted ?? [],
+      altRegisters: p.altRegisters ?? [],
+    })),
+  };
+})();
