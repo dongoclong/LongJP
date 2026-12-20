@@ -6,7 +6,7 @@ Chạy local trên macOS (Windows cũng chạy được), CI trên GitHub Action
 
 ## Trạng thái
 
-Xong **M6.5 – Giáo trình theo bài + dữ liệu N5–N3** (chờ review): N5 Bài 1–25, N4 Bài 26–50, N3 30 bài, mỗi bài có mẹo, kanji, từ, ngữ pháp; ngữ pháp N5 (124 điểm) và 18 mẹo N5 là **nháp chờ duyệt**. Trước đó **M6 phần 1 – Mining + nền AI**: đào từ từ tài liệu thật, AI tuỳ chọn có che dữ liệu. Trước đó **M5c – Telegram bot**: ôn `/review`, quiz `/quiz`, nhắc buổi sáng / giữ streak 21:00 / lên chức / kết quả test qua Telegram. Trước đó: **M5b – Streak dễ thương**: ngoài học/ôn bằng bàn phím (M4), nghe, thống kê, test kanji và quiz cuối buổi (M5), giờ có chuỗi ngày học với Ryū-chan lớn dần, vé 有給休暇, cấp bậc 新入社員 → 会長, thẻ tem hanko tháng, kỳ nghỉ dài và màn chúc mừng cuối phiên. Chưa có Mining + AI (M6). Chi tiết: [`docs/roadmap.md`](docs/roadmap.md).
+Xong **M6b phần 1 – Lấp khoảng trống BrSE** (chờ review): ngữ pháp N4 đủ 86 điểm (nháp chờ duyệt), **Đọc hiểu** có đồng hồ và tốc độ đọc, **dịch Nhật → Việt** trong Luyện viết, màn **Nói** với Shadowing và Buổi nói thật (real-talk). Trước đó **M6.5 – Giáo trình theo bài + dữ liệu N5–N3**: N5 Bài 1–25, N4 Bài 26–50, N3 30 bài, mỗi bài có mẹo, kanji, từ, ngữ pháp; ngữ pháp N5 (124 điểm) và 18 mẹo N5 là **nháp chờ duyệt**. Trước đó **M6 phần 1 – Mining + nền AI**: đào từ từ tài liệu thật, AI tuỳ chọn có che dữ liệu. Trước đó **M5c – Telegram bot**: ôn `/review`, quiz `/quiz`, nhắc buổi sáng / giữ streak 21:00 / lên chức / kết quả test qua Telegram. Trước đó: **M5b – Streak dễ thương**: ngoài học/ôn bằng bàn phím (M4), nghe, thống kê, test kanji và quiz cuối buổi (M5), giờ có chuỗi ngày học với Ryū-chan lớn dần, vé 有給休暇, cấp bậc 新入社員 → 会長, thẻ tem hanko tháng, kỳ nghỉ dài và màn chúc mừng cuối phiên. Chưa có Mining + AI (M6). Chi tiết: [`docs/roadmap.md`](docs/roadmap.md).
 
 ## Tài liệu
 
@@ -94,7 +94,11 @@ Dữ liệu bài: `content/curriculum/<cấp>.yaml` (tên bài, ngữ pháp, m�
 **Mining + AI (từ M6 phần 1):** mục **Đào từ** (`g m`): dán email/ticket/spec tiếng Nhật → tách từ ngay trên máy (kuromoji, lần đầu mất vài giây để nạp từ điển) → tích từ chưa biết → **Thêm vào hàng học** (lên đầu hàng đợi Học mới). Văn bản chỉ nằm trong `data/user.db`, không gửi đi đâu.
 AI là tuỳ chọn: đặt `AI_ENABLED=true`, `ANTHROPIC_API_KEY=…` trong `.env` (model mặc định `claude-haiku-5-5`, giới hạn `AI_DAILY_LIMIT` lượt/ngày). Khi bật, mỗi từ trong Mining có nút **Giải thích câu (AI)**: app che email/số điện thoại/URL/dãy số/từ trong danh sách che (Cài đặt → AI) → hiện đúng nội dung sẽ gửi → bạn bấm **Gửi** mới gửi.
 
-**Luyện viết + nhập vai (từ M6 phần 2):** mục **Viết** (`g w`): dịch Việt → Nhật (978 câu Tatoeba), đổi văn phong, viết email, nhập vai bằng gõ. Gõ bằng IME, `Enter` nộp (email: `Ctrl+Enter`). Bật AI → AI chấm (gần đúng thì sửa và nộp lại 1 lần); tắt AI → xem đáp án mẫu rồi tự chấm `1` Tốt / `2` Tạm / `3` Chưa. Mỗi đề có lịch ôn riêng, tối đa 5 đề mới/ngày. Đề do agent soạn (`content/exercises/*.yaml`) chỉ hiện khi đã `reviewed: true`.
+**Luyện viết + nhập vai (từ M6 phần 2):** mục **Viết** (`g w`): dịch Việt → Nhật và **Nhật → Việt** (mỗi chiều 978 câu Tatoeba; Nhật → Việt có thêm đoạn spec/email/ticket nháp, ô nhập tiếng Việt), đổi văn phong, viết email, nhập vai bằng gõ. Gõ bằng IME, `Enter` nộp (email: `Ctrl+Enter`). Bật AI → AI chấm (gần đúng thì sửa và nộp lại 1 lần); tắt AI → xem đáp án mẫu rồi tự chấm `1` Tốt / `2` Tạm / `3` Chưa. Mỗi đề có lịch ôn riêng, tối đa 5 đề mới/ngày. Đề do agent soạn (`content/exercises/*.yaml`) chỉ hiện khi đã `reviewed: true`.
+
+**Đọc hiểu (từ M6b):** mục **Đọc** (`g o`): đoạn văn N5/N4 (email, spec, thông báo) + câu hỏi trắc nghiệm, đồng hồ đếm lên với thời gian gợi ý, `1–4` chọn đáp án, `←/→` đổi câu, `Enter` nộp. Kết quả có tốc độ đọc (chữ/phút) và xu hướng 10 lần gần nhất. Mỗi bài có lịch ôn riêng, tối đa 2 bài mới/ngày. Bài nháp (`content/passages/*.yaml`) chỉ hiện khi đã `reviewed: true`.
+
+**Nói (từ M6b):** mục **Nói** (`g n`; điện thoại: thanh dưới 5 mục, các mục khác trong **Thêm**). Tab **Shadowing**: nghe câu (ví dụ của từ đã học + câu của bạn) → nói theo → tự đánh giá `1` Tốt / `2` Tạm / `3` Chưa; `R` nghe lại, `S` đổi tốc độ, không cần micro. Tab **Buổi nói thật**: sau buổi họp/nói chuyện thật ghi câu không nghe kịp / không nói được → thêm từng câu vào hàng ôn (câu chưa có câu đúng chờ bổ sung). Câu có câu đúng thành thẻ gõ lại câu (`phrase-recall`) ở đầu hàng Học mới. Chỉ lưu trên máy – không gửi AI, không gửi Telegram.
 
 **Nghĩa tiếng Việt do AI dịch nháp (từ M6 phần 2):** `pnpm content:draft-vi -- --level N5 --limit 100` in số từ + ước tính token (không gửi gì); thêm `--yes` để gửi (cần `ANTHROPIC_API_KEY`). Nháp ghi vào `content/overrides/meanings-vi/n5.yaml` (`reviewed: false`, bỏ qua từ đã có). Duyệt ở **Cài đặt → Duyệt nghĩa tiếng Việt**: sửa nếu cần, `Enter` chấp nhận (ghi `reviewed: true` vào file), **Xoá nháp** nếu sai. Xong thì commit file và chạy `pnpm content:build`.
 
@@ -115,7 +119,7 @@ Bot chỉ trả lời đúng chat id trên (người khác nhắn không nhận 
 
 ```bash
 pnpm --filter @nihongo/web exec playwright install chromium   # lần đầu
-pnpm --filter @nihongo/web test:e2e                           # build web + luồng ôn ○ / △ / × / âm khác / Z, test kanji, Mining
+pnpm --filter @nihongo/web test:e2e                           # build web + luồng ôn ○ / △ / × / âm khác / Z, test kanji, Mining, Đọc hiểu, Nói
 ```
 
 **Thử API bằng curl (từ M3):** sau `pnpm content:build`, chạy `pnpm dev` rồi:

@@ -631,6 +631,7 @@ Long chốt 2026-12-07 (brse-competency mục 6):
 - **G2 – Đọc hiểu:** đoạn văn `passage` (kind `reading`: email, spec, thông báo…) với câu hỏi trắc nghiệm. Mỗi bài có **lịch FSRS riêng** như Luyện viết (S16 phần 2): đúng hết → `Good`, sai câu nào → `Again`; bài quay lại khi đến hạn; có quota bài mới/ngày. Đồng hồ đếm lên, có thời gian gợi ý theo độ dài; hiện **tốc độ đọc** (chữ/phút) và xu hướng.
 - **G3 – Dịch Nhật → Việt:** loại đề mới trong màn Luyện viết. AI chấm **đủ ý chính + đúng thuật ngữ**; AI tắt → bản dịch mẫu + tự chấm Tốt/Tạm/Chưa. Nguồn: câu ngắn = cặp Tatoeba jpn–vie đổi chiều (dữ liệu import); đoạn dài = trích spec/email/ticket do agent soạn nháp (`reviewed: false`, tên người/công ty hư cấu).
 - G8 (nói), G4–G6 (nghe họp, 議事録, template): hỏi Long khi tới lượt.
+- **G4–G6 – Long chốt 2026-12-20:** hoãn tới khi Long vào N3 (cùng Nói với AI, Read-aloud – PR sau); PR M6b này đóng với G1, G2, G3, G8a, G8c. Khi làm G4: mỗi nhân vật dùng **giọng có sẵn của macOS** (Web Speech, không VOICEVOX).
 - **G8 – Long chốt 2026-12-20:** M6b làm **Shadowing + Real-talk log** (không cần micro/AI). **Nói với AI** và **Read-aloud** tách sang PR sau; trình duyệt luyện nói là **Chrome trên Mac** (localhost – micro dùng được không cần HTTPS; điện thoại/HTTPS LAN R9 chưa làm).
 
 **Chi tiết G2 – Đọc hiểu** (mặc định agent chọn 2026-12-07, Long đổi được):

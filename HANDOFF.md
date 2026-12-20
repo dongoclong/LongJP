@@ -8,8 +8,8 @@
 
 - **Milestone:** **M6b – Lấp khoảng trống BrSE** (M6 phần 2 merge PR #11, 2026-12-07)
 - **Branch:** `m6b-brse-gaps`
-- **Bước đang làm:** – (B11 xong: Shadowing + Real-talk).
-- **Bước tiếp theo:** B12 – hỏi Long về G4–G6 (nghe họp nhiều giọng, 議事録, template) rồi mới làm.
+- **Bước đang làm:** – (M6b phần 1 xong, chờ Long mở PR `m6b-brse-gaps` → `main`).
+- **Bước tiếp theo:** sau khi merge: chờ Long chọn milestone tiếp (M7 nội dung N4/N3 + thi thử, hoặc M6b phần 2 khi vào N3: G8b Nói với AI, G8d Read-aloud, G4–G6).
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -28,18 +28,18 @@ Long chốt 2026-12-07 (specs S18): G1 nháp đủ 86 điểm ngữ pháp N4; G2
 - [x] B11d Real-talk API: `GET/POST /api/real-talk`, `POST /api/real-talk/:id/phrases/:index/add`, `PUT /api/real-talk/items/:itemId/correct`; test `apps/api/src/real-talk.test.ts` (gồm S11: bot/, providers/ai/ không import)
 - [x] B11e Tab "Buổi nói thật" (`features/speaking/components/RealTalkPanel.tsx`) + e2e trong `speaking.spec.ts`
 - [x] B11f Thẻ `phrase-recall` cho item `u:` có câu đúng: vào index (`personalPhrases`, type `phrase`, đầu hàng Học mới), câu hỏi = câu ghi lại + bối cảnh, server chấm trên cách đọc kuromoji (`ctx.sentenceReading`, nạp nền lúc khởi động), bot `/review` bỏ item real-talk; trang mục hiện câu cá nhân. Test trong `real-talk.test.ts`
-- [ ] B12 Hỏi Long G4–G6 (nghe họp nhiều giọng, 議事録, template) → làm
-- [ ] B13 e2e, README, roadmap; Long mở PR
+- [x] B12 Hỏi Long G4–G6 (2026-12-20): hoãn tới N3 cùng G8b/G8d; G4 dùng giọng macOS (specs S18)
+- [x] B13 e2e (8 luồng), README, roadmap. **Long mở PR**: https://github.com/dongoclong/LongJP/pull/new/m6b-brse-gaps
 
 ## Trạng thái code
 
-- **Commit cuối:** xem `git log -1`. `main` = merge PR #11 (M6 phần 2).
+- **Commit cuối:** xem `git log -1`. `main` = merge PR #14 (M6b B4–B6).
 - **Remote:** `origin` = `https://github.com/dongoclong/LongJP.git`. Mỗi bước xong → commit + `git push`.
 - **Thay đổi chưa commit:** không có.
 - `scripts/` giờ là package `@nihongo/scripts` trong workspace (có typecheck + vitest riêng); `@nihongo/shared/content` = zod schema YAML.
 - `packages/db`: migration user.db ở `packages/db/migrations/0000_user_db.sql` (**đã commit → không sửa**, đổi schema thì `pnpm db:generate` sinh file mới); `content-sql/schema.sql` sinh lại được. `better-sqlite3` được phép build trong `pnpm-workspace.yaml`.
 - `pnpm content:build` hiện ~1 phút (vacuum chiếm phần lớn), `content.db` ~145 MB. Tra tiếng Anh (FTS trên gloss) xếp hạng còn kém – để M6 (Mining).
-- **Kiểm tra lần cuối:** 2026-12-07 trên macOS, `main` = 3cfb00f (merge PR #12): `content:download` (thêm 2 file Tatoeba jpn–vie) + `content:build` (201 ID mới chờ duyệt), lint/typecheck xanh, 334 test, 23 file nội dung hợp lệ.
+- **Kiểm tra lần cuối:** 2026-12-20 trên macOS, nhánh `m6b-brse-gaps`: lint/typecheck xanh, 368 test (shared 68, db 12, web 42, api 186, scripts 60), e2e 8 luồng xanh, `content:validate` 26 file, `content:build` (12 ID `rd:` mới chờ duyệt). Sau khi pull nhánh này chạy `pnpm db:migrate` (migration 0004: `reading_cards`, `reading_attempts`) và `pnpm content:build`.
 
 ## Đang chờ Long
 
@@ -110,6 +110,7 @@ Long chốt 2026-12-07 (specs S18): G1 nháp đủ 86 điểm ngữ pháp N4; G2
 
 ## Nhật ký phiên (mới nhất trên cùng, tối đa 10 dòng)
 
+- 2026-12-20 · M6b phần 1 code xong trên `m6b-brse-gaps` (G1 ngữ pháp N4, G2 Đọc hiểu, G3 dịch Nhật → Việt, G8a Shadowing, G8c Real-talk; macOS). Long chốt G8 + G4–G6 (specs S18). Dừng ở: chờ Long mở PR, duyệt nháp.
 - 2026-12-07 · M6 phần 2 merge (PR #11). Long chốt G1–G3 (specs S18). Bắt đầu M6b trên `m6b-brse-gaps`.
 - 2026-12-07 · M6 phần 2 code xong trên `m6-2-writing-ai` (W0–W8, Windows). Dừng ở: chờ Long mở PR; duyệt `content/exercises/*.yaml`; thử AI thật khi có key.
 - 2026-12-07 · M6.5 code xong trên `m65-curriculum` (K0–K7, Windows). Dừng ở: chờ Long mở PR, duyệt ngữ pháp/mẹo N5 nháp, `--accept-ids`.
@@ -119,6 +120,3 @@ Long chốt 2026-12-07 (specs S18): G1 nháp đủ 86 điểm ngữ pháp N4; G2
 - 2026-12-05 · M5c code xong trên `m5c-telegram` (G0–G6). Dừng ở: chờ Long mở PR + merge, tạo bot thật.
 - 2026-12-05 · M5b merge (PR #7), kiểm tra trên main xanh. Bắt đầu M5c trên `m5c-telegram`.
 - 2026-12-05 · M5b code xong trên `m5b-streak` (F0–F5). Dừng ở: chờ Long mở PR + merge.
-- 2026-12-05 · M5 merge (PR #6), kiểm tra trên main xanh. Bắt đầu M5b trên `m5b-streak`.
-- 2026-12-04 · M5 code xong trên `m5-listening-stats-tests` (E0–E6). Dừng ở: chờ Long mở PR + merge.
-- 2026-12-03 · Máy Mac: `./dev.sh setup` + kiểm tra xanh. `deploy` đã merge (PR #5). Bắt đầu M5 trên `m5-listening-stats-tests`.
