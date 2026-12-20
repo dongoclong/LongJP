@@ -8,8 +8,8 @@
 
 - **Milestone:** **M6b – Lấp khoảng trống BrSE** (M6 phần 2 merge PR #11, 2026-12-07)
 - **Branch:** `m6b-brse-gaps`
-- **Bước đang làm:** – (B11e xong).
-- **Bước tiếp theo:** B11f – thẻ `phrase-recall` cho item `u:` có câu đúng: sinh thẻ khi học (Lesson), câu hỏi = bối cảnh + câu ghi lại, đáp án = câu đúng, server chấm (`checkAnswer` phrase-recall + `toReading` kuromoji), FE hiện "đang chấm"; bot `/review` bỏ qua item real-talk (S11).
+- **Bước đang làm:** – (B11 xong: Shadowing + Real-talk).
+- **Bước tiếp theo:** B12 – hỏi Long về G4–G6 (nghe họp nhiều giọng, 議事録, template) rồi mới làm.
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -27,7 +27,7 @@ Long chốt 2026-12-07 (specs S18): G1 nháp đủ 86 điểm ngữ pháp N4; G2
 - [x] B11c Màn Nói (`/speaking`, `g n`) – tab Shadowing (`features/speaking/*`) + e2e `speaking.spec.ts`; điện thoại: thanh dưới 5 mục + menu "Thêm" (design.md §5.1) vì 9 mục bị tràn chữ
 - [x] B11d Real-talk API: `GET/POST /api/real-talk`, `POST /api/real-talk/:id/phrases/:index/add`, `PUT /api/real-talk/items/:itemId/correct`; test `apps/api/src/real-talk.test.ts` (gồm S11: bot/, providers/ai/ không import)
 - [x] B11e Tab "Buổi nói thật" (`features/speaking/components/RealTalkPanel.tsx`) + e2e trong `speaking.spec.ts`
-- [ ] B11f Thẻ `phrase-recall` cho item `u:` có câu đúng (Lesson/Review, server chấm – S4, S13); bot `/review` phải bỏ qua thẻ của item `origin = 'real-talk'` (S11, S13)
+- [x] B11f Thẻ `phrase-recall` cho item `u:` có câu đúng: vào index (`personalPhrases`, type `phrase`, đầu hàng Học mới), câu hỏi = câu ghi lại + bối cảnh, server chấm trên cách đọc kuromoji (`ctx.sentenceReading`, nạp nền lúc khởi động), bot `/review` bỏ item real-talk; trang mục hiện câu cá nhân. Test trong `real-talk.test.ts`
 - [ ] B12 Hỏi Long G4–G6 (nghe họp nhiều giọng, 議事録, template) → làm
 - [ ] B13 e2e, README, roadmap; Long mở PR
 
@@ -55,6 +55,8 @@ Long chốt 2026-12-07 (specs S18): G1 nháp đủ 86 điểm ngữ pháp N4; G2
 - Mục "Đề xuất" trong `docs/roadmap.md` (quota 30 vs lô 20 thẻ, Hán Việt Nôm 年/二, các mục M2/M4). Không chặn.
 
 ## Ghi chú bàn giao (chưa có trong docs)
+
+- Câu cá nhân `u:` có câu đúng nằm **đầu hàng Học mới** (S13, cũ nhất trước) – e2e dùng chung server nên `speaking.spec.ts` (tạo câu) phải chạy sau `mining.spec.ts` (kiểm tra đầu hàng). Đừng seed `u:` trong `e2e-server.ts`.
 
 - e2e: phím tắt gắn trong `useEffect` sau khi render → bấm phím ngay sau `goto`/đổi màn có thể bị mất. Chờ một phần tử của màn mới (heading, nút) trước khi bấm, hoặc `expect(...).toPass()` bấm tới khi thấy hiệu lực (xem `e2e/reading.spec.ts`).
 

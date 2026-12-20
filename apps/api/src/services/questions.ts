@@ -261,7 +261,19 @@ function questionBody(ctx: ServiceContext, card: CardRef): Omit<Question, 'rules
     };
   }
 
-  // phrase-recall, phrase-register, culture-quiz, radical-meaning: no such content before M7
+  if (t === 'phrase-recall') {
+    // personal phrases (S13): the situation and what Long noted → type the right sentence
+    const p = ctx.index.personalPhrases.get(card.itemId);
+    if (!p) return null;
+    return {
+      ...base,
+      inputMode: 'ime',
+      prompt: { text: p.recorded ?? p.situation ?? '', ...(p.situation && { sub: p.situation }) },
+      check: { cardType: t, inputMode: 'ime', accepted: [p.correct] },
+    };
+  }
+
+  // phrase-register, culture-quiz, radical-meaning, content phrases: no such content before M7
   return null;
 }
 
@@ -271,6 +283,10 @@ function questionBody(ctx: ServiceContext, card: CardRef): Omit<Question, 'rules
  */
 export function checkContextFor(ctx: ServiceContext, card: CardRef): CheckContext {
   const item = ctx.index.items.get(card.itemId);
+  if (item?.type === 'phrase') {
+    // whole-sentence reading from kuromoji once loaded; before that, as written (S4.4)
+    return { toReading: ctx.sentenceReading ?? ((text) => normalizeKana(text)) };
+  }
   if (item?.type !== 'vocab') return {};
   const v = getVocab(ctx, card.itemId);
   if (!v) return {};

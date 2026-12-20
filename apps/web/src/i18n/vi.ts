@@ -133,6 +133,18 @@ export const vi = {
       passage: 'đoạn văn',
       template: 'mẫu tài liệu',
     } as Record<string, string>,
+    phrase: {
+      personal: 'Câu của bạn',
+      situation: 'Bối cảnh',
+      recorded: 'Bạn đã ghi',
+      aiSuggested: 'AI gợi ý',
+      origin: {
+        'real-talk': 'Buổi nói thật',
+        speaking: 'Nói với AI',
+        'read-aloud': 'Read-aloud',
+        manual: 'Tự thêm',
+      } as Record<string, string>,
+    },
     status: {
       locked: 'Chưa mở',
       available: 'Chờ học',

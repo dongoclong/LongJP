@@ -85,6 +85,8 @@ export function ItemHeading({ item, children }: { item: ItemDetailDto; children?
     main = <JapaneseText className="text-2xl font-semibold">{item.grammar.pattern}</JapaneseText>;
   } else if (item.rule) {
     main = <span className="text-xl font-semibold">{item.rule.title}</span>;
+  } else if (item.phrase) {
+    main = <JapaneseText className="text-2xl">{item.phrase.correct}</JapaneseText>;
   }
   return (
     <header className="flex flex-col gap-3">
@@ -93,6 +95,12 @@ export function ItemHeading({ item, children }: { item: ItemDetailDto; children?
         <JlptBadge level={item.jlptLevel} />
         <RegisterTag register={item.register} />
         {item.status && <span>· {t.status[item.status]}</span>}
+        {item.phrase && (
+          <span>
+            · {t.phrase.personal} ({t.phrase.origin[item.phrase.origin] ?? item.phrase.origin})
+            {item.phrase.aiSuggested && ` · ${t.phrase.aiSuggested}`}
+          </span>
+        )}
         {children}
       </div>
       <div>{main}</div>
@@ -109,9 +117,25 @@ export function ItemBody({
   /** Rule members being learned right now (lesson) – drawn in Ai. */
   highlight?: string[];
 }) {
-  const { kanji, vocab, grammar, rule } = item;
+  const { kanji, vocab, grammar, rule, phrase } = item;
   return (
     <div className="flex flex-col gap-4">
+      {phrase && (
+        <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
+          {phrase.situation && (
+            <>
+              <dt className="text-muted-foreground">{t.phrase.situation}</dt>
+              <dd>{phrase.situation}</dd>
+            </>
+          )}
+          {phrase.recorded && (
+            <>
+              <dt className="text-muted-foreground">{t.phrase.recorded}</dt>
+              <dd>{phrase.recorded}</dd>
+            </>
+          )}
+        </dl>
+      )}
       {kanji && (
         <>
           <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">

@@ -10,7 +10,11 @@ import { realTalkListSchema, realTalkLogSchema, shadowingSessionSchema } from '@
 import { describe, expect, it } from 'vitest';
 import { createApp } from './app';
 import { loadConfig } from './config';
+import { completeLesson, lessonQueue } from './services/lessons';
+import { loadPersonalItems } from './services/personal';
+import { answerCard, dueReviews, questionsForCards } from './services/reviews';
 import { createTestContext } from './test-support/fixture';
+import { fakeBot } from './test-support/telegram';
 
 const HEARD = 'リリースの日は変わりません。';
 const SAY = 'よろしくお願いいたします。';
@@ -145,5 +149,72 @@ describe('S11 – real-talk data never leaves the machine', () => {
         expect(source, `${dir}/${file}`).not.toMatch(/from ['"][^'"]*real-talk[^'"]*['"]/i);
       }
     }
+  });
+});
+
+describe('phrase-recall card of a real-talk phrase (S13)', () => {
+  async function addedWithCorrect() {
+    const t = setup();
+    const log = await t.create();
+    const r = await t.call('POST', `/real-talk/${log.id}/phrases/0/add`, {
+      recorded: HEARD,
+      correct: HEARD,
+    });
+    const itemId = realTalkLogSchema.parse(r.body).phrases[0]?.itemId as string;
+    return { ...t, itemId };
+  }
+
+  it('heads the lesson queue; learning it makes one phrase-recall card', async () => {
+    const { ctx, itemId, call } = await addedWithCorrect();
+    expect(lessonQueue(ctx)[0]).toBe(itemId);
+    completeLesson(ctx, [itemId]);
+    const cards = ctx.user.select().from(userSchema.cards).all();
+    expect(cards.map((c) => c.id)).toEqual([`${itemId}#phrase-recall`]);
+    const detail = (await call('GET', `/items/${encodeURIComponent(itemId)}`)).body as {
+      type: string;
+      phrase?: { situation: string; recorded: string; correct: string; origin: string };
+    };
+    expect(detail.type).toBe('phrase');
+    expect(detail.phrase).toMatchObject({
+      origin: 'real-talk',
+      situation: 'Họp với khách',
+      recorded: HEARD,
+      correct: HEARD,
+    });
+  });
+
+  it('the question shows what Long noted; the server grades on the sentence reading', async () => {
+    const { ctx, itemId } = await addedWithCorrect();
+    completeLesson(ctx, [itemId]);
+    const card = `${itemId}#phrase-recall`;
+    const [q] = questionsForCards(ctx, [card]);
+    expect(q).toMatchObject({
+      inputMode: 'ime',
+      prompt: { text: HEARD, sub: 'Họp với khách' },
+      check: { cardType: 'phrase-recall', accepted: [HEARD] },
+    });
+    // a stand-in for kuromoji: the kanji of this sentence read in kana
+    ctx.sentenceReading = (text) => text.replace('日', 'ひ').replace('変', 'か');
+    expect(
+      answerCard(ctx, card, { answer: 'リリースのひはかわりません。', mode: 'review' }).result,
+    ).toBe('correct');
+  });
+
+  it('is never asked by the Telegram bot (S11)', async () => {
+    const { ctx, itemId } = await addedWithCorrect();
+    completeLesson(ctx, [itemId]);
+    // due on the web …
+    expect(dueReviews(ctx).questions.map((q) => q.itemId)).toContain(itemId);
+    // … but not by chat
+    const bot = fakeBot(ctx);
+    expect((await bot.say('/review'))[0]).toContain('Không có thẻ nào đến hạn');
+  });
+
+  it('comes back after a restart (loaded from user.db)', async () => {
+    const { ctx, itemId } = await addedWithCorrect();
+    ctx.index.personalPhrases.clear();
+    ctx.index.items.delete(itemId);
+    loadPersonalItems(ctx);
+    expect(ctx.index.items.get(itemId)?.type).toBe('phrase');
   });
 });

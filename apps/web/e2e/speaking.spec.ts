@@ -1,33 +1,9 @@
 /**
- * Roadmap M6b G8a (specs.md S18): Nói → Shadowing – g n, the sentence, self-grade with a key,
- * the end of the session. The e2e server has one personal sentence (u:e2e-shadowing).
+ * Roadmap M6b G8a + G8c (specs.md S18, S13): Nói – note a real-talk session, add its phrases one by
+ * one, fill in a right sentence; then shadow those sentences (g n, grade with keys). The phrases
+ * also head the lesson queue (S13), so this file runs after mining.spec (shared e2e server).
  */
 import { expect, test } from '@playwright/test';
-
-test('shadowing: g n, grade with 1, session done, new session', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.getByRole('heading', { name: /^Hôm nay/ })).toBeVisible();
-  await page.keyboard.press('g');
-  await page.keyboard.press('n');
-  await expect(page).toHaveURL(/\/speaking$/);
-  await expect(page.getByRole('heading', { name: 'Nói' })).toBeVisible();
-  await expect(page.getByRole('tab', { name: 'Shadowing' })).toHaveAttribute(
-    'aria-selected',
-    'true',
-  );
-  await expect(page.getByText('リリースの日は変わりません。')).toBeVisible();
-  await expect(page.getByText(/Câu của bạn · Họp với khách/)).toBeVisible();
-
-  // keys attach after the render: press until the grade is saved
-  await expect(async () => {
-    await page.keyboard.press('1');
-    await expect(page.getByText('Xong phiên: 1 câu.')).toBeVisible({ timeout: 300 });
-  }).toPass();
-  await expect(page.getByText('Hôm nay đã luyện 1 câu')).toBeVisible();
-
-  await page.keyboard.press('Enter');
-  await expect(page.getByText(/Lần trước: Tốt/)).toBeVisible();
-});
 
 test('real-talk: note a session, add phrases one by one, fill in a right sentence', async ({
   page,
@@ -64,8 +40,34 @@ test('real-talk: note a session, add phrases one by one, fill in a right sentenc
 
   await page.getByRole('button', { name: 'Thêm vào hàng ôn' }).click();
   await expect(page.getByText('✓ Đã thêm')).toHaveCount(2);
+});
 
-  // both now have a right sentence → they can be shadowed
-  await page.getByRole('tab', { name: 'Shadowing' }).click();
-  await expect(page.getByText(/^1\/\d+$/)).toBeVisible();
+test('shadowing: g n, the two sentences, grade with keys, session done, new session', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: /^Hôm nay/ })).toBeVisible();
+  await page.keyboard.press('g');
+  await page.keyboard.press('n');
+  await expect(page).toHaveURL(/\/speaking$/);
+  await expect(page.getByRole('heading', { name: 'Nói' })).toBeVisible();
+  await expect(page.getByRole('tab', { name: 'Shadowing' })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  );
+  await expect(page.getByText('1/2')).toBeVisible();
+  await expect(page.getByText(/Câu của bạn · Họp với khách/)).toBeVisible();
+
+  // keys attach after the render: press until the first grade is saved
+  await expect(async () => {
+    await page.keyboard.press('1');
+    await expect(page.getByText('2/2')).toBeVisible({ timeout: 300 });
+  }).toPass();
+  await page.keyboard.press('3');
+  await expect(page.getByText('Xong phiên: 2 câu.')).toBeVisible();
+  await expect(page.getByText('Hôm nay đã luyện 2 câu')).toBeVisible();
+
+  // a new session: "Chưa" comes first
+  await page.keyboard.press('Enter');
+  await expect(page.getByText(/Lần trước: Chưa/)).toBeVisible();
 });

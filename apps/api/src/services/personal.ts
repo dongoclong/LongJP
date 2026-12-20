@@ -77,15 +77,61 @@ function register(ctx: ServiceContext, itemId: string, data: MiningWordData, cre
   );
 }
 
-/** At startup: personal Mining words join the index (before item progress is synced). */
+/** A `u:` item with a right sentence joins the index as a phrase (S13); without one it waits. */
+function registerPhrase(
+  ctx: ServiceContext,
+  row: typeof userSchema.userItems.$inferSelect,
+): boolean {
+  if (row.origin === 'mining' || !row.itemId.startsWith('u:')) return false;
+  const d = row.data;
+  const str = (v: unknown) => (typeof v === 'string' && v.trim() ? v.trim() : null);
+  const correct = str(d.correct);
+  if (!correct) return false;
+  ctx.index.personalPhrases.set(row.itemId, {
+    origin: row.origin,
+    situation: str(d.situation),
+    recorded: str(d.recorded),
+    correct,
+    kind: str(d.kind),
+    aiSuggested: d.aiSuggested === true,
+  });
+  ctx.index.putItem(
+    {
+      id: row.itemId,
+      type: 'phrase',
+      jlptLevel: null,
+      sortKey: headKey(row.createdAt),
+      reviewed: true, // Long added it himself – that click is the review (S13)
+      deprecated: false,
+    },
+    true,
+  );
+  return true;
+}
+
+/** At startup: personal Mining words and phrases join the index (before progress is synced). */
 export function loadPersonalItems(ctx: ServiceContext): number {
-  const rows = ctx.user
+  const rows = ctx.user.select().from(userSchema.userItems).all();
+  let n = 0;
+  for (const r of rows) {
+    if (r.origin === 'mining') {
+      register(ctx, r.itemId, r.data as unknown as MiningWordData, r.createdAt);
+      n++;
+    } else if (registerPhrase(ctx, r)) n++;
+  }
+  return n;
+}
+
+/** A phrase just added or given its right sentence: into the index and the lesson queue (S13). */
+export function registerPersonalPhrase(ctx: ServiceContext, itemId: string): boolean {
+  const row = ctx.user
     .select()
     .from(userSchema.userItems)
-    .where(eq(userSchema.userItems.origin, 'mining'))
-    .all();
-  for (const r of rows) register(ctx, r.itemId, r.data as unknown as MiningWordData, r.createdAt);
-  return rows.length;
+    .where(eq(userSchema.userItems.itemId, itemId))
+    .get();
+  if (!row || !registerPhrase(ctx, row)) return false;
+  syncItemProgress(ctx);
+  return true;
 }
 
 export type AddWordResult = 'added' | 'moved-up' | 'already-learning';

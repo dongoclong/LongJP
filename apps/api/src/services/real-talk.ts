@@ -20,6 +20,7 @@ import type {
 import { desc, eq } from 'drizzle-orm';
 import type { ServiceContext } from '../context';
 import { AppError } from '../errors';
+import { registerPersonalPhrase } from './personal';
 
 /** How many sessions the list shows (newest first). */
 const LIST_SIZE = 20;
@@ -150,6 +151,8 @@ export function addRealTalkPhrase(
       .where(eq(userSchema.realTalkLogs.id, logId))
       .run();
   });
+  // with its right sentence it is learnable now: head of the lesson queue (S13)
+  registerPersonalPhrase(ctx, itemId);
   return toLog(getLog(ctx, logId));
 }
 
@@ -175,4 +178,5 @@ export function setRealTalkCorrect(ctx: ServiceContext, itemId: string, correct:
       .where(eq(userSchema.realTalkLogs.id, log.id))
       .run();
   });
+  registerPersonalPhrase(ctx, itemId);
 }
