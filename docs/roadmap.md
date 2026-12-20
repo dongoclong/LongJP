@@ -197,7 +197,7 @@ Long chốt 2026-12-20 (specs S19): làm **màn Duyệt nội dung** trước, r
 
 - [x] Màn Duyệt nội dung (`/content-review`): duyệt mẹo, ngữ pháp, bài đọc, đề viết nháp ngay trong app (PR `m7-content-review`, 2026-12-20)
 - [x] Track BrSE phần 1 (2026-12-20): mẫu câu học được (`phrase-recall` cho `content/phrases/`), nháp mẫu câu BrSE theo chủ đề, tab Mẫu câu ở màn duyệt (PR `m7-brse`) – 37 mẫu câu nháp chờ Long duyệt
-- [ ] Track BrSE phần 2: danh sách từ IT theo giai đoạn (JMdict, tag giai đoạn), email/template
+- [x] Track BrSE phần 2 (2026-12-20): từ IT theo giai đoạn (`content/brse/terms.yaml` → JMdict, 34 từ mới + gắn tag từ JLPT có sẵn; 11 từ không có trong JMdict được báo) – PR `m7-it-vocab`. Email/template: theo G6 (hoãn tới N3)
 - [ ] Học để giao tiếp (business.md nguyên tắc 8, 2026-12-20): bài "dùng ngữ pháp trong tình huống" cho mỗi điểm ngữ pháp (nháp chờ duyệt)
 - [ ] Gắn mẫu câu vào bài giáo trình (`content/curriculum/*.yaml` thêm `phrases:`)
 - [ ] Nói với AI (G8b) – đưa lên trước thi thử (thay hoãn tới N3 ở S18)
@@ -213,6 +213,8 @@ Long chốt 2026-12-20 (specs S19): làm **màn Duyệt nội dung** trước, r
 ---
 
 ## Đề xuất (agent ghi vào đây thay vì tự làm)
+
+- (M7, 2026-12-20) Trang "Từ BrSE" theo giai đoạn với nút "Học nhóm này" (như "Học bài này" S17) – hiện từ IT nằm cuối hàng Học mới. 11 từ ghép không có trong JMdict cần vocab override có cách đọc (Long duyệt).
 
 - ~~(M7, 2026-12-20) Gắn mẫu câu BrSE vào từng bài giáo trình~~ → đã đưa vào kế hoạch M7 (business.md nguyên tắc 8).
 

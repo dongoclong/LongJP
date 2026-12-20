@@ -16,6 +16,9 @@ export interface VocabCandidate {
   /** Position in the source list – lesson-order fallback when no rule applies (no frequency data). */
   listOrder: number;
   entSeq: number;
+  /** BrSE terms (S19): tracks/tags of the word when no override sets them. */
+  tracks?: Track[];
+  tags?: string[];
 }
 
 export interface ResolvedOverride {
@@ -94,10 +97,10 @@ export function addVocabItems(
         id,
         type: 'vocab',
         jlptLevel: c.level,
-        tracks: (override?.tracks as Track[] | undefined) ?? ['jlpt'],
+        tracks: (override?.tracks as Track[] | undefined) ?? c.tracks ?? ['jlpt'],
         register: (override?.register as Register | undefined) ?? 'neutral',
         skills: ['reading', 'writing', 'listening'],
-        tags: override?.tags ?? [],
+        tags: override?.tags ?? c.tags ?? [],
         sortKey,
         reviewed: true, // imported item (specs.md S8.2)
         deprecated: false,

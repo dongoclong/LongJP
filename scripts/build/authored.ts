@@ -4,6 +4,7 @@
  * overrides for imported items with reviewed:false are dropped here.
  */
 import type {
+  BrseTermsContent,
   CultureContent,
   CurriculumContent,
   ExerciseContent,
@@ -35,6 +36,8 @@ export interface AuthoredContent {
   syllabus: SyllabusContent[];
   curriculum: CurriculumContent[];
   migrations: MigrationContent[];
+  /** content/brse/terms.yaml – at most one file. */
+  brseTerms: BrseTermsContent | null;
 }
 
 /** Throws with every validation problem – the build never runs on invalid content. */
@@ -53,6 +56,7 @@ export function loadAuthoredContent(contentDir: string): AuthoredContent {
     syllabus: [],
     curriculum: [],
     migrations: [],
+    brseTerms: null,
   };
   const problems: string[] = [];
   for (const rel of listYamlFiles(contentDir, { includeUnderscoreDirs: false })) {
@@ -100,6 +104,9 @@ export function loadAuthoredContent(contentDir: string): AuthoredContent {
         break;
       case 'migration':
         out.migrations.push(parsed.data);
+        break;
+      case 'brse-terms':
+        out.brseTerms = parsed.data;
         break;
     }
   }
