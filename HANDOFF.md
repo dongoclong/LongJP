@@ -14,7 +14,7 @@
   - Long hỏi 2026-12-23 phần "thao tác mượt" có áp dụng không → **có, áp dụng cho bản D**: (1) tải trước dữ liệu trang khi rê chuột/focus link nav (`queryClient.prefetchQuery`) – chưa có; (2) skeleton đúng kích thước thay "đang tải" – chưa có; (3) chuyển câu mờ + trượt 8px và dấu ○ tự vẽ – **đã có** (`question-in`, `draw-mark`), giữ nguyên; (4) nav trái cao hết trang (sticky) – sửa ở U3; (5) mobile: nút chính to, ô nhập dính trên bàn phím – làm ở U4.
   - **Long đồng ý 5 ý "dễ học hơn" 2026-12-23** ("5 ý oke, triển khai đi") → ghi `docs/specs.md` S20: (1) Hán Việt từng chữ trên thẻ từ vựng, (2) câu ví dụ Tatoeba (ưu tiên có tiếng Việt), (3) sắp lại thẻ + nghĩa EN gọn, (4) Dashboard số to = cỡ lô, (5) dòng "Chờ duyệt" trên Dashboard. Câu "đặt API key để AI dịch nháp nghĩa Việt" Long chưa trả lời.
 - **Bước đang làm:** U5 – tải trước khi rê chuột/focus nav, skeleton, chuyển trang mờ dần 180ms, e2e + checklist design §12. U4c các tab (khối đầu trang PageHead + tab con dạng viên) xong 2026-12-23. U4b Ôn/Học xong 2026-12-23. U4a Dashboard xong 2026-12-23. U3 xong 2026-12-23 (token mới trong `tokens.css`/`index.css`, màu theo tab qua `data-tone` trong `AppLayout`, nav 96px, Button có gờ, Panel/Pill/Progress/Skeleton trong `components/common`; đã chụp màn hình light/dark/mobile). U2 xong 2026-12-23 (`docs/design.md` viết lại theo bản D: bảng màu Washi + 5 vị Matcha/Sakura/Fuji/Kihada/Sora, màu theo tab, bo 14/20/24, bóng mềm, nút có gờ, nav 96px dính cao hết trang; màu tối là agent đề xuất, chờ Long xem).
-- **Bước tiếp theo:** U4 – vẽ lại từng nhóm màn bằng Panel/Pill/Progress theo design.md §5 (Dashboard trước: khối Matcha, test Kihada, mẹo + luyện thêm, thẻ tiến độ, sửa gãy dòng "0日" trên mobile) → U5.
+- **Bước tiếp theo:** U5 – (1) prefetch khi rê/focus link nav; (2) dùng Skeleton thay khoảng trống lúc tải; (3) chuyển trang mờ dần 180ms; (4) mobile: ô trả lời + nút chính dính trên bàn phím; (5) e2e + checklist design.md §12, chụp light/dark/375px → báo Long mở PR.
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -29,7 +29,7 @@ Hiện trạng (chụp 2026-12-23): gần như chỉ trắng/xám; nav trái ch�
 - [x] U1 Canvas: 3 hướng màu (Dashboard + Review/Lesson + Giáo trình, desktop + mobile) → Long chọn
 - [x] U2 `docs/design.md`: token màu/thành phần mới theo hướng đã chọn (+ cập nhật mockup cũ)
 - [x] U3 Code: `styles/tokens.css`, khung app (nav), component chung
-- [ ] U4 Code: từng nhóm màn (Dashboard, Giáo trình, Lesson/Review, Đọc/Viết/Nói, Thống kê/Streak/Cài đặt)
+- [x] U4 Code: từng nhóm màn (Dashboard, Giáo trình, Lesson/Review, Đọc/Viết/Nói, Thống kê/Streak/Cài đặt)
 - [ ] U5 Độ mượt: chuyển trang, skeleton, prefetch; e2e + checklist design.md §12; Long mở PR
 
 ## Trạng thái code
