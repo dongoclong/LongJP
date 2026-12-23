@@ -6,18 +6,22 @@
 
 ## Đang làm
 
-- **Milestone:** **M7 – Nội dung N4, N3, BrSE + thi thử**, phần 3: từ IT theo giai đoạn (PR #17–#19 đã merge 2026-12-20).
-- **Branch:** `m7-it-vocab`
-- **Bước đang làm:** – (từ IT xong, chờ Long mở PR `m7-it-vocab`).
-- **Bước tiếp theo:** M7 – bài "dùng ngữ pháp trong tình huống" cho mỗi điểm ngữ pháp (business nguyên tắc 8, specs S19) → gắn mẫu câu vào bài giáo trình → Nói với AI → mẹo N4/N3 → câu hỏi + thi thử → Culture.
+- **Milestone:** chen ngang M7 – **làm mới giao diện toàn app** (Long yêu cầu 2026-12-23). PR #20 `m7-it-vocab` đã merge.
+- **Branch:** `m7-ui-refresh`
+- **Bước đang làm:** U1 – mockup 3 hướng màu trên Claude Design canvas cho Long chọn (chưa đụng code).
+- **Bước tiếp theo:** Long chọn hướng → U2 sửa `docs/design.md` → code. Sau đó quay lại M7: bài "dùng ngữ pháp trong tình huống" (specs S19) → mẫu câu vào bài → Nói với AI → mẹo N4/N3 → thi thử → Culture.
 
 ## Kế hoạch của bước/task hiện tại
 
-M7 phần 3 – từ IT theo giai đoạn (specs S19), Long bảo làm tiếp 2026-12-20; Long cũng bảo agent sửa CLAUDE.md (hosting = máy ảo riêng, ADR 011).
+Long 2026-12-23: "cải thiện design toàn bộ web – thao tác mượt, màn hình đẹp có màu sắc, giao diện đẹp hơn hiện tại". Mâu thuẫn với `docs/design.md` §1 (hướng "yên tĩnh, gần như không màu") → vẽ phương án để Long chọn trước, rồi mới sửa design.md.
 
-- [x] CLAUDE.md: hosting máy ảo riêng (ADR 011), "học để giao tiếp"
-- [x] Loại nội dung `brse-terms` (`content/brse/terms.yaml`, chỉ chữ viết) + build tra JMdict (`scripts/build/brse.ts`), test `scripts/build/brse.test.ts`
-- [x] Docs: specs S19, roadmap. **Long mở PR**: https://github.com/dongoclong/LongJP/pull/new/m7-it-vocab
+Hiện trạng (chụp 2026-12-23): gần như chỉ trắng/xám; nav trái chỉ cao 100vh (trang dài bị hở); mobile tiêu đề Dashboard gãy dòng ("0 / 日"), khung test kanji chật; thẻ Lesson nghĩa tiếng Anh to ngang chữ học.
+
+- [ ] U1 Canvas: 3 hướng màu (Dashboard + Review/Lesson + Giáo trình, desktop + mobile) → Long chọn
+- [ ] U2 `docs/design.md`: token màu/thành phần mới theo hướng đã chọn (+ cập nhật mockup cũ)
+- [ ] U3 Code: `styles/tokens.css`, khung app (nav), component chung
+- [ ] U4 Code: từng nhóm màn (Dashboard, Giáo trình, Lesson/Review, Đọc/Viết/Nói, Thống kê/Streak/Cài đặt)
+- [ ] U5 Độ mượt: chuyển trang, skeleton, prefetch; e2e + checklist design.md §12; Long mở PR
 
 ## Trạng thái code
 
