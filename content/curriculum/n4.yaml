@@ -135,7 +135,7 @@ lessons:
       - { id: "g:te-iru-result", pattern: "V て います（trạng thái kết quả, tự động từ）" }
       - { id: "g:te-shimau", pattern: "V て しまいました／しまいます" }
       - { id: "g:arimashita-found", pattern: "ありました（phát hiện）" }
-    rules: []
+    rules: ["r:radical-walk"]
     kanji: ["k:動", "k:京", "k:目", "k:通", "k:言", "k:理", "k:体"]
     vocab:
       - { form: "動く", reading: "うごく" }
@@ -172,7 +172,7 @@ lessons:
       - { id: "g:te-oku", pattern: "V て おきます" }
       - { id: "g:mada-te-imasen", pattern: "まだ V て いません" }
       - { id: "g:toka", pattern: "N とか N" }
-    rules: []
+    rules: ["r:radical-heart"]
     kanji: ["k:田", "k:主", "k:題", "k:意", "k:不", "k:作", "k:用"]
     vocab:
       - { form: "意見", reading: "いけん" }
@@ -209,7 +209,7 @@ lessons:
       - { id: "g:you-to-omotte-iru", pattern: "意向形 と 思って います" }
       - { id: "g:tsumori", pattern: "V る／V ない つもりです" }
       - { id: "g:yotei", pattern: "V る／N の 予定です" }
-    rules: []
+    rules: ["r:phonetic-ji-tera"]
     kanji: ["k:度", "k:強", "k:公", "k:持", "k:野", "k:以"]
     vocab:
       - { form: "以下", reading: "いか" }
@@ -321,7 +321,7 @@ lessons:
       - { id: "g:toori-ni", pattern: "V た／N の とおりに" }
       - { id: "g:ato-de", pattern: "V た／N の あとで" }
       - { id: "g:te-naide", pattern: "V1 て／V1 ないで V2" }
-    rules: []
+    rules: ["r:radical-water"]
     kanji: ["k:考", "k:画", "k:海", "k:売", "k:知", "k:道"]
     vocab:
       - { form: "売り場", reading: "うりば" }
@@ -360,7 +360,7 @@ lessons:
       - { id: "g:nara", pattern: "N なら、～" }
       - { id: "g:ba-ii-desuka", pattern: "疑問詞 V ば いいですか" }
       - { id: "g:ba-hodo", pattern: "～ば ～ほど" }
-    rules: []
+    rules: ["r:grammar-conditionals"]
     kanji: ["k:集", "k:別", "k:物", "k:使", "k:品", "k:計", "k:死"]
     vocab:
       - { form: "集る", reading: "あつまる" }
@@ -399,7 +399,7 @@ lessons:
       - { id: "g:you-ni-naru", pattern: "V る ように なります" }
       - { id: "g:you-ni-suru", pattern: "V る／V ない ように します" }
       - { id: "g:adverb-form", pattern: "いA → く／なA → に（trạng từ）" }
-    rules: []
+    rules: ["r:radical-thread"]
     kanji: ["k:特", "k:私", "k:始", "k:朝", "k:運", "k:終", "k:台"]
     vocab:
       - { form: "運動", reading: "うんどう" }
@@ -577,7 +577,7 @@ lessons:
     grammar:
       - { id: "g:itadaku", pattern: "いただきます／くださいます／やります" }
       - { id: "g:te-itadaku", pattern: "V て いただきます／くださいます／やります" }
-    rules: []
+    rules: ["r:grammar-giving"]
     kanji: ["k:試", "k:族", "k:銀", "k:早", "k:映", "k:親", "k:験"]
     vocab:
       - { form: "親", reading: "おや" }
@@ -610,7 +610,7 @@ lessons:
       - { id: "g:tame-ni", pattern: "V る／N の ために、～" }
       - { id: "g:no-ni-use", pattern: "V る の に／N に（dùng cho）" }
       - { id: "g:quantity-wa-mo", pattern: "Số lượng は／も" }
-    rules: []
+    rules: ["r:grammar-tame-you-ni"]
     kanji: ["k:英", "k:医", "k:仕", "k:去", "k:味", "k:写"]
     vocab:
       - { form: "味", reading: "あじ" }
@@ -740,7 +740,7 @@ lessons:
       - { id: "g:tokoro", pattern: "V る／V て いる／V た ところです" }
       - { id: "g:ta-bakari", pattern: "V た ばかりです" }
       - { id: "g:hazu", pattern: "～はずです" }
-    rules: []
+    rules: ["r:phonetic-sei"]
     kanji: ["k:青", "k:館", "k:屋", "k:色", "k:走", "k:秋", "k:夏"]
     vocab:
       - { form: "屋上", reading: "おくじょう" }
@@ -771,7 +771,7 @@ lessons:
       - { id: "g:sou-hearsay", pattern: "普通形 そうです（nghe nói）" }
       - { id: "g:you-desu", pattern: "～ようです" }
       - { id: "g:ga-suru-sense", pattern: "声／音／におい／味 が します" }
-    rules: []
+    rules: ["r:grammar-sou"]
     kanji: ["k:習", "k:駅", "k:洋", "k:旅", "k:服", "k:夕", "k:借"]
     vocab:
       - { form: "習慣", reading: "しゅうかん" }
@@ -832,7 +832,7 @@ lessons:
       - { id: "g:sonkeigo", pattern: "Tôn kính ngữ（尊敬語）" }
       - { id: "g:o-ni-naru", pattern: "お V ます-stem に なります" }
       - { id: "g:special-sonkeigo", pattern: "Động từ tôn kính đặc biệt（いらっしゃる・召し上がる…）" }
-    rules: []
+    rules: ["r:grammar-rareru"]
     kanji: ["k:飯", "k:勉", "k:冬", "k:昼", "k:茶", "k:弟", "k:牛"]
     vocab:
       - { form: "昼間", reading: "ひるま" }

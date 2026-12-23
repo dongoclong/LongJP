@@ -1,0 +1,266 @@
+# Mẹo N4 (specs.md S19 "Chi tiết (d)"). Nháp do agent soạn – chờ Long duyệt (reviewed: false → chưa vào Lesson).
+# Mẹo Hán Việt → On của N5 đã tự áp cho kanji mọi cấp nên không lặp lại ở đây. Thành viên bộ thủ: build tự tìm
+# theo `match.kanji.component` (KRADFILE: 氵 = 汁, 辶 = 込); chữ chỉ trùng nét mà không mang nghĩa bộ → exceptions.
+# Âm On trong ghi chú chép từ content.db (KANJIDIC2). Bài của mỗi mẹo: `rules:` trong content/curriculum/n4.yaml
+# (bài sớm nhất có thành viên; mẹo ngữ pháp dễ nhầm: bài có điểm ngữ pháp muộn nhất trong nhóm).
+
+# --- Bộ thủ chỉ nghĩa (business §5.1) ---------------------------------------------------------------------
+
+- id: r:radical-water
+  ruleType: semantic-radical
+  jlptLevel: N4
+  tracks: [jlpt]
+  register: neutral
+  title: "Bộ 氵 (ba chấm thủy) – chữ về nước, chất lỏng"
+  explanationVi: >
+    Ba chấm bên trái là dạng thu gọn của 水 (nước). Chữ có 氵 thường nói về nước, sông biển, chất
+    lỏng: 海 (biển), 洋 (đại dương), 注 (rót, đổ vào). Ở N3 gặp tiếp 泳 (bơi), 流 (chảy), 洗 (rửa),
+    酒 (rượu), 港 (cảng).
+  match:
+    kanji: { component: "汁" }
+  examples:
+    - { item: "k:海", note: "biển" }
+    - { item: "k:洋", note: "đại dương" }
+    - { item: "k:注", note: "rót, đổ vào" }
+  exceptions: []
+  question:
+    promptVi: "Ba chấm 氵 bên trái chữ 海 chỉ gì?"
+    input: vi
+    accepted: ["nước"]
+  source: ai-draft
+  reviewed: false
+
+- id: r:radical-heart
+  ruleType: semantic-radical
+  jlptLevel: N4
+  tracks: [jlpt]
+  register: neutral
+  title: "Bộ 心 (tâm) – chữ về suy nghĩ, cảm xúc"
+  explanationVi: >
+    心 (tim, lòng) nằm dưới chữ thường báo nghĩa về suy nghĩ, cảm xúc: 思 (nghĩ), 意 (ý), 急 (gấp, vội),
+    悪 (xấu). Ở N3: 感 (cảm), 想 (tưởng), 忘 (quên), 悲 (buồn), 愛 (yêu). Đứng bên trái thì viết
+    thành 忄 (忙, 情, 性 – mẹo N3).
+  match:
+    kanji: { component: "心" }
+  examples:
+    - { item: "k:思", note: "nghĩ" }
+    - { item: "k:意", note: "ý, ý nghĩ" }
+    - { item: "k:急", note: "gấp, vội (trong lòng)" }
+  exceptions:
+    - { item: "k:窓", note: "cửa sổ – phần 心 ở đây chỉ là hình, không mang nghĩa" }
+    - { item: "k:必", note: "tất (nhất định) – trông giống 心 nhưng là chữ riêng" }
+  question:
+    promptVi: "Phần 心 dưới chữ 思, 意 báo nghĩa gì?"
+    input: vi
+    accepted: ["suy nghĩ", "cảm xúc", "lòng", "tâm"]
+  source: ai-draft
+  reviewed: false
+
+- id: r:radical-walk
+  ruleType: semantic-radical
+  jlptLevel: N4
+  tracks: [jlpt]
+  register: neutral
+  title: "Bộ 辶 (sước) – chữ về đi lại, di chuyển"
+  explanationVi: >
+    Nét 辶 ôm bên trái và dưới chữ là "bước đi". Chữ có 辶 thường nói về đi lại, chuyển động, đường:
+    通 (đi qua), 道 (đường), 近 (gần), 送 (gửi đi), 運 (vận chuyển), 週 (vòng tuần). Ở N3 rất nhiều:
+    進 (tiến), 返 (trả lại), 遅 (muộn), 連 (liên), 遊 (chơi).
+  match:
+    kanji: { component: "込" }
+  examples:
+    - { item: "k:通", note: "đi qua, thông" }
+    - { item: "k:道", note: "đường" }
+    - { item: "k:送", note: "gửi đi" }
+  exceptions: []
+  question:
+    promptVi: "Chữ có nét 辶 (通, 道, 送) thường nói về việc gì?"
+    input: vi
+    accepted: ["đi lại", "di chuyển", "đi"]
+  source: ai-draft
+  reviewed: false
+
+- id: r:radical-thread
+  ruleType: semantic-radical
+  jlptLevel: N4
+  tracks: [jlpt]
+  register: neutral
+  title: "Bộ 糸 (mịch) – chữ về sợi, nối, kết"
+  explanationVi: >
+    糸 là sợi tơ. Chữ có 糸 bên trái thường nói về sợi, giấy, sự nối liền hay kết thúc: 紙 (giấy làm
+    từ sợi), 終 (kết thúc – buộc nút cuối). Ở N3: 続 (tiếp tục), 組 (tổ, nhóm), 約 (ước, hẹn),
+    経 (kinh, trải qua), 給 (cấp, lương).
+  match:
+    kanji: { component: "糸" }
+  examples:
+    - { item: "k:紙", note: "giấy" }
+    - { item: "k:終", note: "kết thúc" }
+  exceptions: []
+  question:
+    promptVi: "Bộ 糸 bên trái chữ 紙 là gì?"
+    input: vi
+    accepted: ["sợi", "sợi tơ", "tơ", "chỉ"]
+  source: ai-draft
+  reviewed: false
+
+# --- Thành phần chỉ âm (business §5.1) -----------------------------------------------------------------
+
+- id: r:phonetic-sei
+  ruleType: phonetic-component
+  jlptLevel: N4
+  tracks: [jlpt]
+  register: neutral
+  title: "Thành phần 青 → âm On セイ"
+  explanationVi: >
+    Chữ có phần 青 thường đọc âm On là セイ, nghĩa do phần còn lại quyết định: 晴 (日 trời → tạnh),
+    情 (忄 lòng → tình), 精 (米 gạo → tinh), 静 (tĩnh). Gặp chữ mới có 青, đoán セイ trước.
+  component: "k:青"
+  match:
+    kanji: { component: "青" }
+  examples:
+    - { item: "k:青", note: "セイ, ショウ" }
+    - { item: "k:晴", note: "セイ" }
+    - { item: "k:情", note: "ジョウ, セイ" }
+    - { item: "k:静", note: "セイ, ジョウ" }
+  exceptions: []
+  question:
+    promptVi: "晴, 情, 静 đều có phần 青 – âm On chung thường gặp là gì?"
+    input: kana
+    accepted: ["せい"]
+  source: ai-draft
+  reviewed: false
+
+- id: r:phonetic-ji-tera
+  ruleType: phonetic-component
+  jlptLevel: N4
+  tracks: [jlpt]
+  register: neutral
+  title: "Thành phần 寺 → âm On ジ (có ngoại lệ)"
+  explanationVi: >
+    時 (日 + 寺) và 持 (扌 + 寺) cùng đọc ジ theo phần 寺. Nhưng thành phần chỉ âm không phải lúc nào
+    cũng giữ âm: 待 đọc タイ, 特 đọc トク – học kèm ngoại lệ để không đoán sai.
+  examples:
+    - { item: "k:時", note: "ジ" }
+    - { item: "k:持", note: "ジ" }
+  exceptions:
+    - { item: "k:待", note: "タイ" }
+    - { item: "k:特", note: "トク" }
+  question:
+    promptVi: "時 và 持 có chung phần 寺 – âm On chung là gì?"
+    input: kana
+    accepted: ["じ"]
+  source: ai-draft
+  reviewed: false
+
+# --- Ngữ pháp dễ nhầm (business §5.3) --------------------------------------------------------------------
+
+- id: r:grammar-conditionals
+  ruleType: grammar-confusable
+  jlptLevel: N4
+  tracks: [jlpt, brse]
+  register: neutral
+  title: "Bốn cách nói \"nếu\": たら・ば・と・なら"
+  explanationVi: >
+    と: hễ A là B (tự nhiên, máy móc, chỉ đường) – vế sau không là ý muốn/nhờ vả. ば: nếu A thì B,
+    nhấn vào điều kiện (～ばいい = chỉ cần). たら: dùng được gần như mọi lúc, kể cả "sau khi A thì
+    (làm) B" và vế sau là nhờ vả – khi phân vân chọn たら. なら: nhận lời người kia nói rồi khuyên/ý
+    kiến ("nếu là chuyện đó thì…"). Ở chỗ làm: 終わったら連絡してください (たら, không dùng と).
+  examples:
+    - { item: "g:to-conditional", note: "と: hễ… là" }
+    - { item: "g:ba-form", note: "ば: nếu… thì" }
+    - { item: "g:tara", note: "たら: nếu/sau khi – dùng rộng nhất" }
+    - { item: "g:nara", note: "なら: nếu là (chuyện đó) thì" }
+  exceptions: []
+  question:
+    promptVi: "Đồng nghiệp nói muốn hỏi về spec. Bạn khuyên \"nếu là spec thì hỏi anh Tanaka\" – dùng mẫu nào trong たら・ば・と・なら?"
+    input: kana
+    accepted: ["なら"]
+  source: ai-draft
+  reviewed: false
+
+- id: r:grammar-giving
+  ruleType: grammar-confusable
+  jlptLevel: N4
+  tracks: [jlpt, life, brse]
+  register: neutral
+  title: "Cho – nhận: あげる・くれる・もらう・いただく"
+  explanationVi: >
+    Nhìn hướng đi của vật/việc so với "phía mình". あげる: mình (phía mình) → người khác. くれる: người
+    khác → mình (người ta làm cho mình – không dùng あげる). もらう: mình nhận từ người khác (người cho
+    đi với に/から). いただく là もらう khiêm nhường – nhận từ cấp trên, khách: ～ていただけますか.
+  examples:
+    - { item: "g:te-ageru", note: "あげる: mình → người khác" }
+    - { item: "g:te-kureru", note: "くれる: người khác → mình" }
+    - { item: "g:te-morau", note: "もらう: mình nhận" }
+    - { item: "g:te-itadaku", note: "いただく: nhận (khiêm nhường)" }
+  exceptions: []
+  question:
+    promptVi: "Đồng nghiệp chỉ cho mình cách dùng tool. Nói \"đồng nghiệp đã chỉ cho tôi\": 同僚が 教えて ＿＿＿＿。"
+    input: kana
+    accepted: ["くれました", "くれた"]
+  source: ai-draft
+  reviewed: false
+
+- id: r:grammar-tame-you-ni
+  ruleType: grammar-confusable
+  jlptLevel: N4
+  tracks: [jlpt]
+  register: neutral
+  title: "Để mà: ために và ように"
+  explanationVi: >
+    ために: mục đích của chính mình, gắn sau động từ ý chí (hành động mình chủ động làm): 日本で 働く
+    ために. ように: mục đích là một trạng thái/khả năng, gắn sau động từ không ý chí, thể khả năng hoặc
+    thể ない: 聞こえるように, 忘れないように. Mẹo: trước ように hay là ～える／～ない.
+  examples:
+    - { item: "g:tame-ni", note: "ために: sau động từ ý chí" }
+    - { item: "g:you-ni-purpose", note: "ように: sau khả năng / ない" }
+  exceptions: []
+  question:
+    promptVi: "\"Ghi lại để không quên\": 忘れない ＿＿＿＿ メモします。"
+    input: kana
+    accepted: ["ように"]
+  source: ai-draft
+  reviewed: false
+
+- id: r:grammar-sou
+  ruleType: grammar-confusable
+  jlptLevel: N4
+  tracks: [jlpt]
+  register: neutral
+  title: "Hai そうだ: trông có vẻ và nghe nói"
+  explanationVi: >
+    Trông có vẻ (tự mình nhìn thấy): gốc ます / gốc tính từ ＋ そうだ – 雨が 降りそうです, おいしそうです.
+    Nghe nói (truyền lại tin): thể thông thường ＋ そうだ – 雨が 降るそうです. Nhìn chữ ngay trước そう:
+    gốc (降り, おいし) là "trông có vẻ"; nguyên thể (降る, おいしい) là "nghe nói".
+  examples:
+    - { item: "g:sou-looks", note: "trông có vẻ: gốc ＋ そう" }
+    - { item: "g:sou-hearsay", note: "nghe nói: thể thông thường ＋ そう" }
+  exceptions: []
+  question:
+    promptVi: "雨が 降るそうです – nghĩa là trông có vẻ sắp mưa hay nghe nói sẽ mưa?"
+    input: vi
+    accepted: ["nghe nói", "nghe nói sẽ mưa"]
+  source: ai-draft
+  reviewed: false
+
+- id: r:grammar-rareru
+  ruleType: grammar-confusable
+  jlptLevel: N4
+  tracks: [jlpt, brse]
+  register: neutral
+  title: "～られる có ba nghĩa: khả năng, bị động, tôn kính"
+  explanationVi: >
+    Cùng một hình ～られる (động từ nhóm 2, 来る): 食べられる có thể là "ăn được" (khả năng – thường đi
+    với が), "bị ăn" (bị động – người làm đi với に), hay tôn kính khi chủ ngữ là cấp trên/khách
+    (部長が 来られました = trưởng phòng đã đến). Đoán theo chủ ngữ và trợ từ đi kèm.
+  examples:
+    - { item: "g:potential", note: "khả năng: ～が 食べられる" }
+    - { item: "g:passive", note: "bị động: ～に 食べられる" }
+    - { item: "g:sonkeigo", note: "tôn kính: 部長が 来られる" }
+  exceptions: []
+  question:
+    promptVi: "部長が 会議に 来られました – られる ở đây là khả năng, bị động hay tôn kính?"
+    input: vi
+    accepted: ["tôn kính", "kính ngữ"]
+  source: ai-draft
+  reviewed: false
