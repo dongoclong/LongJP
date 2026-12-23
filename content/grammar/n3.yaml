@@ -973,3 +973,477 @@
       reviewed: false
   source: ai-draft
   reviewed: false
+
+# --- Bài 11 – Giữ nguyên trạng thái -----------------------------------------------------------------------
+
+- id: g:mama
+  jlptLevel: N3
+  syllabusOrder: 41
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "～まま"
+  structure: "Vた形／Vない形／い形／な形：な／N：の ＋ まま"
+  explanationVi: >
+    Để nguyên trạng thái (lẽ ra phải đổi mà không đổi): "cứ để nguyên…", "vẫn cứ…". Vたまま + V: làm việc
+    sau trong khi trạng thái trước vẫn giữ.
+  confusableWith: ["g:ppanashi"]
+  examples:
+    - { ja: "電気をつけたまま寝てしまった。", vi: "Tôi lỡ ngủ mà vẫn để đèn sáng.", register: neutral }
+    - { ja: "靴を履いたまま入らないでください。", vi: "Xin đừng đi nguyên giày vào.", register: neutral }
+  questions:
+    - id: g:mama#q1
+      sentence: "窓を開けた＿＿＿出かけてしまった。"
+      vi: "Tôi lỡ ra ngoài mà vẫn để cửa sổ mở."
+      accepted: ["まま"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:ppanashi
+  jlptLevel: N3
+  syllabusOrder: 42
+  tracks: [jlpt]
+  register: casual
+  pattern: "～っぱなし"
+  structure: "Vます形（bỏ ます）＋ っぱなし"
+  explanationVi: >
+    Bỏ mặc (làm xong không dọn, không tắt) – mang ý chê: "để nguyên đó". Cũng nghĩa là "liên tục suốt"
+    (立ちっぱなし = đứng suốt).
+  confusableWith: ["g:mama"]
+  examples:
+    - { ja: "水を出しっぱなしにしないで。", vi: "Đừng để nước chảy hoài thế.", register: casual }
+    - { ja: "今日は一日中立ちっぱなしで疲れた。", vi: "Hôm nay đứng suốt cả ngày, mệt quá.", register: casual }
+  questions:
+    - id: g:ppanashi#q1
+      sentence: "テレビをつけ＿＿＿＿＿で寝ている。"
+      vi: "Để tivi bật đó mà ngủ."
+      accepted: ["っぱなし"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:doori
+  jlptLevel: N3
+  syllabusOrder: 43
+  tracks: [jlpt, brse]
+  register: neutral
+  pattern: "～通り／～どおり"
+  structure: "Vた形／V辞書形／N：の ＋ 通り（に）／N ＋ どおり（に）"
+  explanationVi: >
+    Đúng như, theo đúng: làm đúng như đã nói/thấy/kế hoạch. Sau danh từ đọc どおり (予定どおり, 仕様どおり).
+  examples:
+    - { ja: "仕様書どおりに実装しました。", vi: "Tôi đã cài đặt đúng theo bản spec.", register: business-spoken }
+    - { ja: "先生が言った通りにやってみてください。", vi: "Hãy thử làm đúng như thầy nói.", register: neutral }
+  questions:
+    - id: g:doori#q1
+      sentence: "プロジェクトは予定＿＿＿＿進んでいます。"
+      vi: "Dự án đang tiến triển đúng như dự kiến."
+      accepted: ["どおりに", "どおり", "通りに", "通り"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:you-ni-as
+  jlptLevel: N3
+  syllabusOrder: 44
+  tracks: [jlpt, brse]
+  register: neutral
+  pattern: "～ように（như là）"
+  structure: "V辞書形／Vた形／N：の ＋ ように"
+  explanationVi: >
+    Như, giống như (dẫn lại điều đã biết/đã nói): 前にお伝えしたように = như tôi đã báo trước đây. Khác ように chỉ
+    mục đích (N4).
+  examples:
+    - { ja: "先ほど説明したように、この画面は管理者だけが使えます。", vi: "Như tôi vừa giải thích, màn hình này chỉ admin dùng được.", register: business-spoken }
+    - { ja: "ご存じのように、来週は祝日があります。", vi: "Như anh đã biết, tuần sau có ngày lễ.", register: business-spoken }
+  questions:
+    - id: g:you-ni-as#q1
+      sentence: "メールに書いた＿＿＿＿、締め切りは金曜日です。"
+      vi: "Như tôi đã viết trong mail, hạn chót là thứ Sáu."
+      accepted: ["ように"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+# --- Bài 12 – Có vẻ giống ---------------------------------------------------------------------------------
+
+- id: g:ppoi
+  jlptLevel: N3
+  syllabusOrder: 45
+  tracks: [jlpt]
+  register: casual
+  pattern: "～っぽい"
+  structure: "N／Vます形（bỏ ます）／い形（bỏ い）＋ っぽい"
+  explanationVi: >
+    (1) Có vẻ, giống như (nhưng không thật): 子供っぽい = trẻ con. (2) Hay, dễ (khuynh hướng): 忘れっぽい = hay
+    quên. Văn nói, hơi chê.
+  confusableWith: ["g:rashii-typical"]
+  examples:
+    - { ja: "彼は大人なのに、考え方が子供っぽい。", vi: "Anh ta là người lớn mà cách nghĩ trẻ con.", register: casual }
+    - { ja: "最近、忘れっぽくなった。", vi: "Dạo này tôi hay quên.", register: casual }
+  questions:
+    - id: g:ppoi#q1
+      sentence: "この服はちょっと安＿＿＿＿見える。"
+      vi: "Bộ đồ này trông hơi rẻ tiền."
+      accepted: ["っぽく"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:rashii-typical
+  jlptLevel: N3
+  syllabusOrder: 46
+  tracks: [jlpt]
+  register: neutral
+  pattern: "～らしい（đúng chất）"
+  structure: "N ＋ らしい（＋ N）"
+  explanationVi: >
+    Đúng chất, ra dáng (có đầy đủ tính chất tiêu biểu của N): 男らしい, 春らしい. Khác っぽい (giống mà không phải)
+    và らしい "nghe nói".
+  confusableWith: ["g:ppoi", "g:rashii-hearsay"]
+  examples:
+    - { ja: "今日は春らしい暖かい日だ。", vi: "Hôm nay là ngày ấm áp đúng chất mùa xuân.", register: neutral }
+    - { ja: "あの人は本当にプロらしい仕事をする。", vi: "Người đó làm việc đúng chất dân chuyên.", register: neutral }
+  questions:
+    - id: g:rashii-typical#q1
+      sentence: "もっと学生＿＿＿＿服を着なさい。"
+      vi: "Hãy mặc quần áo cho ra dáng học sinh hơn."
+      accepted: ["らしい"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:mitai-like
+  jlptLevel: N3
+  syllabusOrder: 47
+  tracks: [jlpt]
+  register: casual
+  pattern: "～みたいだ（giống như）"
+  structure: "普通形（N・な形 không cần だ）＋ みたいだ／みたいな N／みたいに"
+  explanationVi: >
+    Giống như, như thể (so sánh, ví von) – văn nói của ようだ. みたいな N, みたいに V. Trong mail công việc đổi
+    sang ような／ように.
+  confusableWith: ["g:you-da-guess"]
+  examples:
+    - { ja: "今日は夏みたいに暑い。", vi: "Hôm nay nóng như mùa hè.", register: casual }
+    - { ja: "夢みたいな話だね。", vi: "Chuyện như mơ vậy.", register: casual }
+  questions:
+    - id: g:mitai-like#q1
+      sentence: "彼女は日本人＿＿＿＿＿日本語を話す。"
+      vi: "Cô ấy nói tiếng Nhật như người Nhật."
+      accepted: ["みたいに", "のように"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:you-ni-mieru
+  jlptLevel: N3
+  syllabusOrder: 48
+  tracks: [jlpt]
+  register: neutral
+  pattern: "～ように見える"
+  structure: "普通形（な形：な／N：の）＋ ように見える"
+  explanationVi: >
+    Trông như là, nhìn có vẻ (theo vẻ bề ngoài, có thể không đúng thật). Gần みたいに見える (văn nói).
+  examples:
+    - { ja: "彼は疲れているように見える。", vi: "Anh ấy trông có vẻ mệt.", register: neutral }
+    - { ja: "この問題は簡単なように見えるが、実は難しい。", vi: "Vấn đề này trông thì đơn giản nhưng thực ra khó.", register: neutral }
+  questions:
+    - id: g:you-ni-mieru#q1
+      sentence: "田中さんは怒っている＿＿＿＿＿＿。"
+      vi: "Anh Tanaka trông như đang giận."
+      accepted: ["ように見える", "ように見えます"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+# --- Bài 13 – Nhân tiện, thay vì --------------------------------------------------------------------------
+
+- id: g:tsuide-ni
+  jlptLevel: N3
+  syllabusOrder: 49
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "～ついでに"
+  structure: "V辞書形／Vた形／N：の ＋ ついでに"
+  explanationVi: >
+    Nhân tiện (làm việc chính thì làm thêm việc phụ): "tiện thể…". Vế trước là việc chính.
+  examples:
+    - { ja: "コンビニに行くついでに、手紙を出してきます。", vi: "Tiện đi cửa hàng tiện lợi tôi gửi thư luôn.", register: neutral }
+    - { ja: "出張のついでに、昔の友達に会った。", vi: "Nhân chuyến công tác tôi gặp lại bạn cũ.", register: neutral }
+  questions:
+    - id: g:tsuide-ni#q1
+      sentence: "郵便局へ行く＿＿＿＿＿、銀行にも寄った。"
+      vi: "Tiện đi bưu điện tôi ghé ngân hàng luôn."
+      accepted: ["ついでに"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:kawari-ni
+  jlptLevel: N3
+  syllabusOrder: 50
+  tracks: [jlpt, brse]
+  register: neutral
+  pattern: "～かわりに"
+  structure: "V辞書形／N：の ＋ かわりに"
+  explanationVi: >
+    (1) Thay cho, thay vì (người/vật khác): 部長のかわりに. (2) Bù lại, đổi lại: 手伝うかわりに… (giúp, đổi lại thì…).
+  examples:
+    - { ja: "部長のかわりに、私が会議に出ます。", vi: "Tôi sẽ dự họp thay trưởng phòng.", register: business-spoken }
+    - { ja: "英語を教えるかわりに、日本語を教えてもらった。", vi: "Đổi lại việc dạy tiếng Anh, tôi được dạy tiếng Nhật.", register: neutral }
+  questions:
+    - id: g:kawari-ni#q1
+      sentence: "今日は田中さんの＿＿＿＿＿、私が説明します。"
+      vi: "Hôm nay tôi sẽ giải thích thay anh Tanaka."
+      accepted: ["かわりに", "代わりに"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:ippou-de
+  jlptLevel: N3
+  syllabusOrder: 51
+  tracks: [jlpt]
+  register: formal-written
+  pattern: "～一方で"
+  structure: "普通形（な形：な／である、N：である）＋ 一方で"
+  explanationVi: >
+    Mặt khác, trong khi đó: nêu hai mặt song song/đối lập của một sự việc. Văn viết.
+  confusableWith: ["g:hanmen"]
+  examples:
+    - { ja: "リモートワークは便利な一方で、コミュニケーションが難しい。", vi: "Làm việc từ xa thì tiện, mặt khác giao tiếp lại khó.", register: formal-written }
+    - { ja: "給料が上がる一方で、仕事も増えた。", vi: "Lương tăng, trong khi đó công việc cũng nhiều lên.", register: formal-written }
+  questions:
+    - id: g:ippou-de#q1
+      sentence: "都会は便利な＿＿＿＿、物価が高い。"
+      vi: "Thành phố thì tiện, mặt khác vật giá cao."
+      accepted: ["一方で", "いっぽうで", "反面"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:hanmen
+  jlptLevel: N3
+  syllabusOrder: 52
+  tracks: [jlpt]
+  register: formal-written
+  pattern: "～反面"
+  structure: "普通形（な形：な／である、N：である）＋ 反面"
+  explanationVi: >
+    Ngược lại, mặt trái: một sự vật có hai tính chất trái ngược (tốt – xấu). Khác 一方で (có thể là hai sự
+    vật).
+  confusableWith: ["g:ippou-de"]
+  examples:
+    - { ja: "この仕事は楽しい反面、責任が重い。", vi: "Công việc này vui, nhưng mặt khác trách nhiệm nặng.", register: formal-written }
+    - { ja: "スマホは便利な反面、使いすぎると目に悪い。", vi: "Điện thoại tiện, nhưng dùng quá nhiều thì hại mắt.", register: formal-written }
+  questions:
+    - id: g:hanmen#q1
+      sentence: "一人暮らしは自由な＿＿＿、寂しいこともある。"
+      vi: "Sống một mình thì tự do, nhưng ngược lại cũng có lúc cô đơn."
+      accepted: ["反面", "はんめん", "一方で"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+# --- Bài 14 – Ngay cả -------------------------------------------------------------------------------------
+
+- id: g:sae
+  jlptLevel: N3
+  syllabusOrder: 53
+  tracks: [jlpt]
+  register: neutral
+  pattern: "～さえ"
+  structure: "N（＋ 助詞）＋ さえ"
+  explanationVi: >
+    Ngay cả, đến cả (ví dụ cực đoan, huống chi cái khác): 子供でさえ分かる. Đi với phủ định nhiều: 名前さえ書けない.
+  confusableWith: ["g:de-sae", "g:sae-ba"]
+  examples:
+    - { ja: "忙しくて、昼ご飯を食べる時間さえない。", vi: "Bận đến mức ngay cả thời gian ăn trưa cũng không có.", register: neutral }
+    - { ja: "ひらがなさえ読めなかったのに、今は日本で働いている。", vi: "Ngày xưa đến hiragana còn không đọc được, giờ đã làm việc ở Nhật.", register: neutral }
+  questions:
+    - id: g:sae#q1
+      sentence: "疲れて、立つこと＿＿＿できない。"
+      vi: "Mệt đến mức ngay cả đứng cũng không nổi."
+      accepted: ["さえ", "すら"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:sae-ba
+  jlptLevel: N3
+  syllabusOrder: 54
+  tracks: [jlpt, brse]
+  register: neutral
+  pattern: "～さえ～ば"
+  structure: "N ＋ さえ ＋ ～ば／Vます形 ＋ さえすれば"
+  explanationVi: >
+    Chỉ cần… là (đủ, sẽ được): điều kiện tối thiểu. Mẫu Vさえすれば: chỉ cần làm V là được.
+  confusableWith: ["g:sae"]
+  examples:
+    - { ja: "このボタンを押しさえすれば、自動で終わります。", vi: "Chỉ cần bấm nút này là tự động xong.", register: neutral }
+    - { ja: "天気さえよければ、山に行けるのに。", vi: "Chỉ cần trời đẹp là đi núi được, vậy mà…", register: neutral }
+  questions:
+    - id: g:sae-ba#q1
+      sentence: "パスワード＿＿＿分かれば、ログインできる。"
+      vi: "Chỉ cần biết mật khẩu là đăng nhập được."
+      accepted: ["さえ"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:koso
+  jlptLevel: N3
+  syllabusOrder: 55
+  tracks: [jlpt, brse]
+  register: neutral
+  pattern: "～こそ"
+  structure: "N（＋ 助詞）＋ こそ"
+  explanationVi: >
+    Chính là (nhấn mạnh, không phải cái khác): 今度こそ = lần này nhất định. こちらこそ (chính tôi mới phải…) là
+    câu xã giao quen thuộc.
+  examples:
+    - { ja: "今度こそ、試験に合格したい。", vi: "Lần này nhất định tôi muốn đỗ.", register: neutral }
+    - { ja: "こちらこそ、よろしくお願いいたします。", vi: "Chính tôi mới phải nhờ anh giúp đỡ.", register: business-spoken }
+  questions:
+    - id: g:koso#q1
+      sentence: "A：ありがとうございました。B：いえ、こちら＿＿、ありがとうございました。"
+      vi: "A: Cảm ơn anh. B: Không, chính tôi mới phải cảm ơn."
+      accepted: ["こそ"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:de-sae
+  jlptLevel: N3
+  syllabusOrder: 56
+  tracks: [jlpt]
+  register: neutral
+  pattern: "～でさえ"
+  structure: "N ＋ でさえ"
+  explanationVi: >
+    Ngay cả (người/vật đáng lẽ giỏi nhất cũng…): 専門家でさえ分からない. Như さえ, gắn sau danh từ chỉ chủ thể.
+  confusableWith: ["g:sae"]
+  examples:
+    - { ja: "この問題は先生でさえ解けなかった。", vi: "Bài này ngay cả thầy giáo cũng không giải được.", register: neutral }
+    - { ja: "日本人でさえ、この敬語は難しいと言う。", vi: "Ngay cả người Nhật cũng nói kính ngữ này khó.", register: neutral }
+  questions:
+    - id: g:de-sae#q1
+      sentence: "ベテラン＿＿＿、このバグの原因が分からなかった。"
+      vi: "Ngay cả người kỳ cựu cũng không biết nguyên nhân bug này."
+      accepted: ["でさえ", "でも"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+# --- Bài 15 – Mức độ --------------------------------------------------------------------------------------
+
+- id: g:hodo
+  jlptLevel: N3
+  syllabusOrder: 57
+  tracks: [jlpt]
+  register: neutral
+  pattern: "～ほど"
+  structure: "V辞書形／Vない形／い形／な形：な／N ＋ ほど"
+  explanationVi: >
+    (1) Đến mức, tới độ (mức độ của trạng thái): 泣きたいほど嬉しい. (2) Khoảng (số lượng): 10分ほど.
+  confusableWith: ["g:kurai"]
+  examples:
+    - { ja: "死ぬほど疲れた。", vi: "Mệt muốn chết.", register: casual }
+    - { ja: "10分ほどお待ちください。", vi: "Xin đợi khoảng 10 phút.", register: business-spoken }
+  questions:
+    - id: g:hodo#q1
+      sentence: "足が痛くて歩けない＿＿＿だ。"
+      vi: "Chân đau đến mức không đi được."
+      accepted: ["ほど", "くらい", "ぐらい"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:hodo-nai
+  jlptLevel: N3
+  syllabusOrder: 58
+  tracks: [jlpt]
+  register: neutral
+  pattern: "～ほど～ない"
+  structure: "N ＋ ほど ～ない"
+  explanationVi: >
+    Không… bằng (so sánh, A không bằng B): 今年は去年ほど寒くない = năm nay không lạnh bằng năm ngoái.
+  confusableWith: ["g:hodo-wa-nai"]
+  examples:
+    - { ja: "今年の夏は去年ほど暑くない。", vi: "Mùa hè năm nay không nóng bằng năm ngoái.", register: neutral }
+    - { ja: "このテストは思ったほど難しくなかった。", vi: "Bài kiểm tra này không khó như tôi nghĩ.", register: neutral }
+  questions:
+    - id: g:hodo-nai#q1
+      sentence: "大阪は東京＿＿＿人が多くない。"
+      vi: "Osaka không đông người bằng Tokyo."
+      accepted: ["ほど"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:kurai
+  jlptLevel: N3
+  syllabusOrder: 59
+  tracks: [jlpt, life]
+  register: neutral
+  pattern: "～くらい／ぐらい"
+  structure: "普通形（な形：な／N）＋ くらい／ぐらい"
+  explanationVi: >
+    (1) Đến mức (như ほど, văn nói hơn). (2) Ít nhất, chỉ… thôi (đánh giá thấp): 挨拶ぐらいしなさい = ít ra cũng
+    chào hỏi đi.
+  confusableWith: ["g:hodo"]
+  examples:
+    - { ja: "自分の部屋ぐらい、自分で掃除しなさい。", vi: "Ít ra phòng mình thì tự dọn đi.", register: casual }
+    - { ja: "涙が出るくらい笑った。", vi: "Cười đến chảy nước mắt.", register: neutral }
+  questions:
+    - id: g:kurai#q1
+      sentence: "連絡＿＿＿＿してください。"
+      vi: "Ít nhất thì hãy liên lạc chứ."
+      accepted: ["ぐらい", "くらい"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:hodo-wa-nai
+  jlptLevel: N3
+  syllabusOrder: 60
+  tracks: [jlpt]
+  register: neutral
+  pattern: "～ほど～はない"
+  structure: "N ＋ ほど ～ はない"
+  explanationVi: >
+    Không có gì… bằng (nhất): 健康ほど大切なものはない = không gì quan trọng bằng sức khỏe. Cách nói so sánh nhất
+    theo cảm nhận.
+  confusableWith: ["g:hodo-nai"]
+  examples:
+    - { ja: "健康ほど大切なものはない。", vi: "Không gì quan trọng bằng sức khỏe.", register: neutral }
+    - { ja: "仕事の後のビールほどおいしいものはない。", vi: "Không gì ngon bằng cốc bia sau giờ làm.", register: neutral }
+  questions:
+    - id: g:hodo-wa-nai#q1
+      sentence: "家族と過ごす時間＿＿＿楽しい時間はない。"
+      vi: "Không có thời gian nào vui bằng thời gian ở bên gia đình."
+      accepted: ["ほど"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
