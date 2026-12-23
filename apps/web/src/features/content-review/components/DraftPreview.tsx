@@ -7,6 +7,7 @@ import type { ContentDraft } from '@nihongo/shared';
 import type { ReactNode } from 'react';
 import { JapaneseText } from '@/components/common/JapaneseText';
 import { vi } from '@/i18n/vi';
+import { QuestionPreview } from './QuestionPreview';
 
 const t = vi.contentReview.fields;
 type Json = Record<string, unknown>;
@@ -30,6 +31,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 const Ja = ({ children }: { children: string }) => <JapaneseText>{children}</JapaneseText>;
 
 export function DraftPreview({ draft }: { draft: ContentDraft }) {
+  if (draft.kind === 'questions') return <QuestionPreview data={draft.data} />;
   const d = draft.data;
   const explanation = str(d.explanationVi);
   const structure = str(d.structure);

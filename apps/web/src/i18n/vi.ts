@@ -793,7 +793,8 @@ export const vi = {
     title: 'Duyệt nội dung',
     intro:
       'Nháp do agent/AI soạn chỉ vào Học, Ôn, Đọc, Viết sau khi bạn duyệt. Đọc kỹ, sửa nếu cần rồi duyệt – app ghi reviewed: true vào file YAML trong content/.',
-    settingsLink: 'Duyệt nội dung nháp (mẹo, ngữ pháp, mẫu câu, bài đọc, đề viết)',
+    settingsLink:
+      'Duyệt nội dung nháp (mẹo, ngữ pháp, mẫu câu, bài đọc, đề viết, văn hóa, câu hỏi JLPT)',
     kinds: {
       rules: 'Mẹo',
       grammar: 'Ngữ pháp',
@@ -801,6 +802,7 @@ export const vi = {
       passages: 'Bài đọc',
       exercises: 'Đề viết',
       culture: 'Văn hóa',
+      questions: 'Câu hỏi JLPT',
     },
     counts: (n: number) => `${n} nháp`,
     empty: 'Không còn nháp nào của mục này.',
@@ -841,6 +843,10 @@ export const vi = {
       dos: 'Nên',
       donts: 'Không nên',
       quiz: 'Quiz',
+      target: 'Từ / mẫu đích',
+      script: 'Kịch bản nghe',
+      choices: 'Lựa chọn',
+      order: 'Thứ tự đúng',
     },
     done: (n: number) =>
       `Đã duyệt ${n} mục. Commit file trong content/ rồi chạy pnpm content:build để dùng.`,

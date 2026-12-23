@@ -12,6 +12,7 @@ export const REVIEW_KINDS = [
   'passages',
   'exercises',
   'culture',
+  'questions',
 ] as const;
 export type ReviewKind = (typeof REVIEW_KINDS)[number];
 

@@ -221,6 +221,35 @@ export const exercises = sqliteTable(
   (t) => [index('exercises_kind').on(t.kind, t.sortKey)],
 );
 
+/**
+ * JLPT-style question bank (specs.md S10, S19 "Chi tiết (g)") from content/questions – not items.
+ * Tests only take reviewed rows; a test keeps its own copy of each question (test_answers.question).
+ */
+export const jlptQuestions = sqliteTable(
+  'jlpt_questions',
+  {
+    id: text('id').primaryKey(),
+    /** 文脈規定 | 言い換え類義 | 用法 | 文法形式の判断 | 文の組み立て | 文章の文法 | 聴解 */
+    type: text('type').notNull(),
+    /** 聴解 only: 課題理解 | ポイント理解 | 概要理解 | 発話表現 | 即時応答. */
+    section: text('section'),
+    jlptLevel: text('jlpt_level').$type<JlptLevel>().notNull(),
+    register: text('register').$type<Register>().notNull(),
+    tracks: json<Track[]>('tracks').notNull(),
+    /** Card owner for S10.1 (v:<ent_seq> from word, or g:<slug>); null = no card to make due. */
+    itemId: text('item_id'),
+    /** The question body as written: sentenceJa / targetJa / passageJa, choices, blanks, script. */
+    data: json<Record<string, unknown>>('data').notNull(),
+    /** Right choice, 1-based (文の組み立て: the ★ one); null for 文章の文法 (answer per blank). */
+    answer: integer('answer'),
+    explanationVi: text('explanation_vi').notNull(),
+    sortKey: text('sort_key').notNull(),
+    reviewed: bool('reviewed').notNull(),
+    source: text('source').notNull(),
+  },
+  (t) => [index('jlpt_questions_level_type').on(t.jlptLevel, t.type, t.sortKey)],
+);
+
 export const sentences = sqliteTable('sentences', {
   itemId: text('item_id').primaryKey(),
   ja: text('ja').notNull(),

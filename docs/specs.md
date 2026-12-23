@@ -712,6 +712,20 @@ Long chốt 2026-12-20:
 - **Thẻ `culture-quiz`** (S5.3): truyện đã duyệt là item như mọi item tự soạn (vào Lesson theo S8.2, cuối cấp – không thuộc bài nào); câu hỏi = tình huống của quiz, chọn 1 trong các lựa chọn (thứ tự xáo theo thẻ), chấm như trắc nghiệm. Màn bài học hiện tiêu đề + bài học + câu nói mẫu.
 - **Chưa làm** (Đề xuất): dòng "câu chuyện văn hóa chưa đọc" trên Dashboard và thông báo (business mục 8, 10) – cần lưu "đã đọc" trong user.db.
 
+**Chi tiết (g) – ngân hàng câu hỏi JLPT cần duyệt (S10)** (mặc định agent chọn 2026-12-23; Long cho làm liên tục, đổi được):
+- **Nơi lưu:** `content/questions/<cấp>-<phần>.yaml` (schema `questions`), ID `q:<slug>`. Câu hỏi **không phải item** (không có thẻ, không vào `ids.snapshot.txt`) – như câu Tatoeba (S10.2); bài thi lưu bản chụp câu hỏi trong `test_answers.question`, nên đổi/xóa câu hỏi không làm hỏng bài đã làm. Build ghi bảng `jlpt_questions` của content.db; **chỉ câu `reviewed: true` vào bài thi** (S10). Duyệt ở màn Duyệt nội dung, tab **Câu hỏi JLPT** (xem câu, lựa chọn, đáp án, giải thích; câu nghe xem kịch bản).
+- **Mọi câu** có `type`, `jlptLevel`, `register`, `tracks`, `explanationVi` (vì sao đáp án đúng, nhiễu sai ở đâu), `answer` (số thứ tự lựa chọn, từ 1), `source: ai-draft`, `reviewed: false`. Tùy chọn `word: { form, reading }` (từ vựng đích – build tra JMdict như từ trong giáo trình; không tìm thấy → cảnh báo, câu vẫn dùng được) hoặc `grammar: g:<slug>` (ID phải có trong build) → dùng cho S10.1 (câu sai thì thẻ của từ/ngữ pháp đó đến hạn).
+- **Dạng và cách soạn** – khác bảng S10 ở chỗ: ở M7 mọi dạng "cần duyệt" đều **soạn sẵn đủ 4 lựa chọn** trong YAML (agent nháp, Long duyệt từng câu) thay cho sinh nhiễu tự động/AI kiểm tra; sinh tự động (nhiễu cùng loại từ, ★ tách cụm bằng kuromoji) để sau (Đề xuất). Cùng điều kiện "chỉ câu đã duyệt mới vào bài":
+  - **文脈規定**, **文法形式の判断:** `sentenceJa` có đúng một chỗ trống `（　）`; 4 lựa chọn.
+  - **言い換え類義:** `sentenceJa` có đúng một đoạn gạch chân viết `[[…]]`; 4 lựa chọn là cách nói gần nghĩa nhất.
+  - **用法:** `targetJa` (từ đích); 4 lựa chọn là 4 câu dùng từ đó, đúng một câu dùng đúng.
+  - **文の組み立て (★):** `sentenceJa` có 4 ô `[_]`, đúng một ô là `[★]` (ô thứ 3 như đề thật, không bắt buộc); 4 lựa chọn là 4 cụm; `order` = thứ tự đúng của các lựa chọn trong 4 ô → đáp án là cụm ở ô ★ (không ghi `answer`).
+  - **文章の文法:** `passageJa` có các chỗ trống `（1）`…`（n）`; `blanks` = n câu (mỗi câu 4 lựa chọn + `answer`).
+  - **聴解:** `section` ∈ 課題理解 · ポイント理解 · 概要理解 · 発話表現 · 即時応答; `speakers` + `lines` (như passage hội thoại, có người dẫn `narrator`), `questionJa` (câu hỏi đọc lên). 課題理解/ポイント理解/概要理解: 4 lựa chọn **in ra**; 発話表現/即時応答: **3 lựa chọn chỉ đọc lên** (như đề thật). Mỗi người một giọng TTS (S10).
+  - **読解:** dùng **bài đọc `content/passages/` đã duyệt** (`reading`, có câu hỏi) – không soạn lại trong `questions/`.
+- **漢字読み, 表記** sinh tự động như S10.2, không cần duyệt.
+- **Lượng nháp M7:** đủ cho **một đề N4 đầy đủ** + dư vài câu mỗi dạng (để thi thử rút gọn không lặp ngay). N5, N3 thêm sau (Đề xuất).
+
 **Chi tiết track BrSE – phần 1** (mặc định agent chọn 2026-12-20; Long bảo "cứ làm", đổi được):
 - **Mẫu câu (`phrase`) học được:** thẻ `phrase-recall` cho mẫu câu trong `content/phrases/*.yaml` – đề = tình huống (tiếng Việt) + nghĩa; gõ câu tiếng Nhật qua IME; chấm theo S4.4 (đúng `ja`/`accepted`; cùng cách đọc → đúng; trùng một bản `altRegisters` → gần đúng `wrong-register`; CER ≤ 10% → gần đúng). Chỉ server chấm (S4.7). Sau khi chấm luôn hiện câu mẫu.
 - **Nội dung:** mẫu câu BrSE theo chủ đề (tag `horenso`, `meeting`, `email`, `chat-phone`, `apology`, `keigo`), `jlptLevel` = cấp ngữ pháp khó nhất trong câu, `register` đúng tình huống, có `altRegisters` khi hay nhầm văn phong. Agent soạn nháp `ai-draft`, `reviewed: false` → duyệt ở màn Duyệt nội dung (tab **Mẫu câu**).

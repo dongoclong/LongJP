@@ -18,9 +18,16 @@ import {
   translationExercises,
   type VocabForLevels,
 } from './build/exercises';
-import { writeExercises, writeKanjiRef, writeSentences, writeState } from './build/insert';
+import {
+  writeExercises,
+  writeJlptQuestions,
+  writeKanjiRef,
+  writeSentences,
+  writeState,
+} from './build/insert';
 import { resolveHanViet } from './build/kanji';
-import { loadJlptLists } from './build/lists';
+import { loadJlptLists, resolveListRow } from './build/lists';
+import { bankQuestionRows } from './build/questions';
 import {
   linkSentences,
   loadTatoeba,
@@ -103,6 +110,14 @@ if (!vie) {
   );
 }
 
+// JLPT question bank (specs.md S19 "Chi tiết (g)") – not items, so outside the ID snapshot
+const jlptQuestions = bankQuestionRows(authored.questions, {
+  resolveWord: (form, reading) => resolveListRow(index, { form, reading, note: '' }).entSeq,
+  isBuilt: (id) => state.items.has(id),
+  warn: (m) => state.report.warnings.push(m),
+  error: (m) => state.report.errors.push(m),
+});
+
 const previousIds = existsSync(snapshotFile)
   ? parseSnapshot(readFileSync(snapshotFile, 'utf8'))
   : null;
@@ -133,6 +148,7 @@ if (sentenceBuild) time('sentence tables', () => writeSentences(sqlite, sentence
 time('exercises', () =>
   writeExercises(sqlite, [...exercises, ...authoredExercises(authored.exercises)]),
 );
+time('JLPT questions', () => writeJlptQuestions(sqlite, jlptQuestions));
 time('kanji reference', () => {
   const learnable = new Set(
     [...state.items.values()].filter((i) => i.type === 'kanji').map((i) => i.id.slice(2)),

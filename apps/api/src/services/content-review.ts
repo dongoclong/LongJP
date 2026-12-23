@@ -1,6 +1,6 @@
 /**
  * Reviewing authored drafts in the app (specs.md S19). Reads content/{rules,grammar,phrases,
- * passages,exercises}/*.yaml and, on approval, writes `reviewed: true` for the entry and every question of
+ * passages,exercises,culture,questions}/*.yaml and, on approval, writes `reviewed: true` for the entry and every question of
  * it into the same file – only the text of that entry changes (comments, blank lines kept). An edited entry is checked
  * with the schema of its file kind before anything is written; its ID cannot change. Entries
  * already reviewed are never touched (CLAUDE.md). Long commits the file and runs content:build.
@@ -63,6 +63,12 @@ function label(kind: ReviewKind, d: Json): string {
   const s = (v: unknown) => (typeof v === 'string' && v ? v : null);
   if (kind === 'grammar') return s(d.pattern) ?? String(d.id);
   if (kind === 'phrases') return s(d.situation) ?? String(d.id);
+  if (kind === 'questions')
+    return (
+      [s(d.type), s(d.section), s(d.sentenceJa) ?? s(d.targetJa) ?? s(d.title)]
+        .filter(Boolean)
+        .join(' · ') || String(d.id)
+    );
   return s(d.title) ?? s(d.titleVi) ?? String(d.id);
 }
 
@@ -181,7 +187,9 @@ export function approveDraft(
         throw new AppError(400, 'VALIDATION_ERROR', `${where}: ${issue?.message ?? 'invalid'}`);
       }
       writeFileSync(path.join(contentDir, e.file), next, 'utf8');
-      return { id, file: e.file, newId: !snapshotIds(contentDir).has(id) };
+      // JLPT questions are not items: they are never in the ID snapshot (S19 "Chi tiết (g)")
+      const newId = kind !== 'questions' && !snapshotIds(contentDir).has(id);
+      return { id, file: e.file, newId };
     }
   }
   throw new AppError(404, 'DRAFT_NOT_FOUND', `No draft ${id}`);

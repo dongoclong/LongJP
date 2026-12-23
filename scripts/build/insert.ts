@@ -2,6 +2,7 @@
 import type Database from 'better-sqlite3';
 import type { ExerciseRow } from './exercises';
 import type { BuildState } from './model';
+import type { JlptQuestionRow } from './questions';
 import type { SentenceBuild } from './sentences';
 
 const toSql = (v: unknown) =>
@@ -67,6 +68,13 @@ export function writeState(sqlite: Database.Database, state: BuildState): void {
 export function writeExercises(sqlite: Database.Database, rows: ExerciseRow[]): void {
   sqlite.transaction(() =>
     insertRows(sqlite, 'exercises', rows as unknown as Record<string, unknown>[]),
+  )();
+}
+
+/** JLPT question bank (specs.md S19 "Chi tiết (g)"). */
+export function writeJlptQuestions(sqlite: Database.Database, rows: JlptQuestionRow[]): void {
+  sqlite.transaction(() =>
+    insertRows(sqlite, 'jlpt_questions', rows as unknown as Record<string, unknown>[]),
   )();
 }
 

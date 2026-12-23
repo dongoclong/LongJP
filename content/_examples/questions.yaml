@@ -1,0 +1,104 @@
+# Mẫu ngân hàng câu hỏi dạng JLPT (specs.md S10, S19 "Chi tiết (g)") – mỗi dạng một câu.
+# answer: số thứ tự lựa chọn đúng, từ 1. 文の組み立て dùng `order` (thứ tự đúng của lựa chọn trong 4 ô).
+
+- id: q:example-bunmyaku
+  type: 文脈規定
+  jlptLevel: N4
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "予約", reading: "よやく" }
+  sentenceJa: "レストランは　人が　多いので、電話で　（　）を　しておきました。"
+  choices: ["予約", "予定", "用意", "相談"]
+  answer: 1
+  explanationVi: "予約 = đặt chỗ trước (nhà hàng, phòng). 予定 = dự định, 用意 = chuẩn bị đồ, 相談 = bàn bạc – không đi với 'gọi điện để giữ chỗ'."
+  source: ai-draft
+  reviewed: false
+
+- id: q:example-iikae
+  type: 言い換え類義
+  jlptLevel: N4
+  register: neutral
+  tracks: [jlpt]
+  sentenceJa: "この　部屋は　[[せまい]]です。"
+  choices: ["ひろくないです", "あかるくないです", "きれいじゃないです", "しずかじゃないです"]
+  answer: 1
+  explanationVi: "せまい (hẹp) = ひろくない (không rộng)."
+  source: ai-draft
+  reviewed: false
+
+- id: q:example-youhou
+  type: 用法
+  jlptLevel: N4
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "都合", reading: "つごう" }
+  targetJa: "都合"
+  choices:
+    - "あしたは　都合が　悪いので、あさって　会いませんか。"
+    - "この　りんごは　都合が　いいです。"
+    - "都合を　もって　学校へ　行きます。"
+    - "かれは　都合な　人です。"
+  answer: 1
+  explanationVi: "都合が いい／悪い = tiện / không tiện (về thời gian, hoàn cảnh). Các câu khác dùng 都合 như đồ vật hay tính từ – sai."
+  source: ai-draft
+  reviewed: false
+
+- id: q:example-bunpou
+  type: 文法形式の判断
+  jlptLevel: N4
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:te-oku
+  sentenceJa: "会議の　前に　資料を　コピーして　（　）。"
+  choices: ["おきます", "あります", "います", "みます"]
+  answer: 1
+  explanationVi: "～ておきます = làm sẵn trước để chuẩn bị. ～てあります tả trạng thái (資料が コピーしてあります), ～ています là đang làm, ～てみます là thử."
+  source: ai-draft
+  reviewed: false
+
+- id: q:example-kumitate
+  type: 文の組み立て
+  jlptLevel: N4
+  register: neutral
+  tracks: [jlpt]
+  sentenceJa: "わたしは　[_]　[_]　[★]　[_]　つもりです。"
+  choices: ["日本で", "大学を", "はたらく", "出たら"]
+  order: [2, 4, 1, 3]
+  explanationVi: "Câu đúng: わたしは 大学を 出たら 日本で はたらく つもりです。Ô ★ là 日本で."
+  source: ai-draft
+  reviewed: false
+
+- id: q:example-bunshou
+  type: 文章の文法
+  jlptLevel: N4
+  register: neutral
+  tracks: [jlpt]
+  title: "わたしの　しゅみ"
+  passageJa: |
+    わたしの　しゅみは　りょうりです。休みの　日は　いつも　ばんごはんを　（1）。
+    先週は　友だちが　来たので、カレーを　作って　（2）。
+  blanks:
+    - choices: ["作ります", "作りました", "作りましょう", "作って　ください"]
+      answer: 1
+    - choices: ["あげました", "くれました", "もらいました", "いただきました"]
+      answer: 1
+  explanationVi: "（1）いつも + thói quen → 作ります. （2）mình nấu cho bạn → ～て あげました."
+  source: ai-draft
+  reviewed: false
+
+- id: q:example-choukai
+  type: 聴解
+  section: 即時応答
+  jlptLevel: N4
+  register: neutral
+  tracks: [jlpt]
+  speakers:
+    - { id: m, name: "男の人" }
+  lines:
+    - { speaker: m, ja: "すみません、この　いす、使っても　いいですか。" }
+  questionJa: "女の人は　何と　言いますか。"
+  choices: ["ええ、どうぞ。", "いいえ、使いません。", "はい、使って　います。"]
+  answer: 1
+  explanationVi: "Được hỏi xin phép (～ても いいですか) → đáp ええ、どうぞ。"
+  source: ai-draft
+  reviewed: false
