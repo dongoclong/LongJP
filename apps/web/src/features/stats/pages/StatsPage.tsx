@@ -7,7 +7,10 @@ import { useState } from 'react';
 import { Link } from 'react-router';
 import { AccuracyRow } from '@/components/common/AccuracyRow';
 import { JapaneseText } from '@/components/common/JapaneseText';
+import { PageHead } from '@/components/common/PageHead';
 import { ProgressRule } from '@/components/common/ProgressRule';
+import { Skeleton, SkeletonGroup } from '@/components/common/Skeleton';
+import { TYPE_FLAVOR } from '@/components/common/tone';
 import { Button } from '@/components/ui/button';
 import { vi } from '@/i18n/vi';
 import { ROUTES } from '@/lib/routes';
@@ -48,37 +51,33 @@ export function StatsPage() {
 
   return (
     <div className="flex max-w-2xl flex-col gap-8">
-      <div className="flex flex-wrap items-baseline justify-between gap-4">
-        <h1 className="text-xl font-semibold">
-          {t.title}
-          <span className="font-normal text-muted-foreground">
-            {s ? ` · ${t.range(s.from, s.to)}` : ''}
-          </span>
-        </h1>
-        <fieldset className="inline-flex rounded-md border">
-          <legend className="sr-only">{t.window}</legend>
-          {WINDOWS.map((w) => (
-            <label
-              key={w}
-              className={cn(
-                'flex min-h-11 cursor-pointer items-center px-4 text-sm has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-ring',
-                days === w
-                  ? 'bg-muted font-semibold text-primary'
-                  : 'text-muted-foreground hover:bg-muted',
-              )}
-            >
-              <input
-                type="radio"
-                name="stats-window"
-                checked={days === w}
-                onChange={() => setDays(w)}
-                className="sr-only"
-              />
-              {t.days(w)}
-            </label>
-          ))}
-        </fieldset>
-      </div>
+      <PageHead
+        title={t.title}
+        intro={s ? t.range(s.from, s.to) : ' '}
+        aside={
+          <fieldset className="inline-flex rounded-full bg-card/50 p-1">
+            <legend className="sr-only">{t.window}</legend>
+            {WINDOWS.map((w) => (
+              <label
+                key={w}
+                className={cn(
+                  'flex min-h-10 cursor-pointer items-center rounded-full px-4 text-sm font-semibold has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-ring',
+                  days === w ? 'bg-card text-tab-ink shadow-small' : 'hover:bg-card/60',
+                )}
+              >
+                <input
+                  type="radio"
+                  name="stats-window"
+                  checked={days === w}
+                  onChange={() => setDays(w)}
+                  className="sr-only"
+                />
+                {t.days(w)}
+              </label>
+            ))}
+          </fieldset>
+        }
+      />
 
       {stats.isError && (
         <div className="flex items-center gap-3">
@@ -88,7 +87,12 @@ export function StatsPage() {
           </Button>
         </div>
       )}
-      {stats.isPending && <div className="min-h-64" aria-busy="true" />}
+      {stats.isPending && (
+        <SkeletonGroup className="flex min-h-64 flex-col gap-4">
+          <Skeleton className="h-28 rounded-lg" />
+          <Skeleton className="h-32 rounded-lg" />
+        </SkeletonGroup>
+      )}
 
       {s && s.cardTypes.length === 0 && s.rules.length === 0 && (
         <p className="text-muted-foreground">{t.empty}</p>
@@ -203,6 +207,7 @@ export function StatsPage() {
                 solid={level[part].solid}
                 learned={level[part].learned}
                 total={level[part].total}
+                tone={TYPE_FLAVOR[part]}
               />
             ) : null,
           )}

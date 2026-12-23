@@ -6,8 +6,8 @@
 import { EXERCISE_KINDS, type ExerciseKind } from '@nihongo/shared';
 import { useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
+import { PageHead, TABLIST_CLASS, tabClass } from '@/components/common/PageHead';
 import { vi } from '@/i18n/vi';
-import { cn } from '@/lib/utils';
 import { ExercisePanel } from '../components/ExercisePanel';
 import { RoleplayPanel } from '../components/RoleplayPanel';
 import { useNextExerciseQuery, useWritingSummaryQuery } from '../hooks/useWriting';
@@ -46,39 +46,32 @@ export function WritingPage() {
 
   return (
     <div className="flex max-w-2xl flex-col gap-6">
-      <div className="flex flex-col gap-1">
-        <h1 className="text-xl font-semibold">{t.title}</h1>
-        <p className="text-sm text-muted-foreground">{t.intro}</p>
+      <PageHead title={t.title} intro={t.intro}>
         {s && (
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm font-semibold">
             {s.mode === 'ai' ? t.aiOn : s.aiNotice && t.notice[s.aiNotice]}{' '}
             {t.newQuota(s.newToday, s.newPerDay)}
           </p>
         )}
-      </div>
 
-      <div role="tablist" aria-label={t.title} className="flex flex-wrap gap-x-1 gap-y-2 border-b">
-        {tabs.map((tab) => (
-          <button
-            key={tab.kind ?? 'all'}
-            type="button"
-            role="tab"
-            aria-selected={kind === tab.kind}
-            onClick={() => setKind(tab.kind)}
-            className={cn(
-              '-mb-px flex min-h-11 flex-col items-start border-b-2 px-3 py-1 text-left text-sm transition-colors duration-[var(--dur-fast)]',
-              kind === tab.kind
-                ? 'border-primary text-foreground'
-                : 'border-transparent text-muted-foreground hover:text-foreground',
-            )}
-          >
-            <span>{tab.label}</span>
-            <span className="text-xs tabular-nums text-muted-foreground">
-              {t.counts(tab.due, tab.fresh)}
-            </span>
-          </button>
-        ))}
-      </div>
+        <div role="tablist" aria-label={t.title} className={TABLIST_CLASS}>
+          {tabs.map((tab) => (
+            <button
+              key={tab.kind ?? 'all'}
+              type="button"
+              role="tab"
+              aria-selected={kind === tab.kind}
+              onClick={() => setKind(tab.kind)}
+              className={tabClass(kind === tab.kind)}
+            >
+              <span>{tab.label}</span>
+              <span className="text-xs font-normal tabular-nums opacity-80">
+                {t.counts(tab.due, tab.fresh)}
+              </span>
+            </button>
+          ))}
+        </div>
+      </PageHead>
       {hiddenForAi ? (
         <p className="text-sm text-muted-foreground">{t.needsAi(hiddenForAi)}</p>
       ) : null}

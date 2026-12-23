@@ -127,9 +127,10 @@ export function AnswerInput({
         spellCheck={false}
         data-state={state}
         className={cn(
-          'h-14 w-full rounded-md border bg-card px-14 text-center text-xl outline-none transition-colors duration-[var(--dur-fast)] focus-visible:border-ring',
+          'h-16 w-full rounded-[16px] border-2 border-input bg-card px-14 text-center text-[26px] font-semibold outline-none transition-colors duration-[var(--dur-fast)] focus-visible:border-ring',
           japanese ? 'font-ja' : 'font-sans',
-          state === 'near' && 'border-caution bg-caution/10',
+          state === 'correct' && 'border-matcha',
+          state === 'near' && 'border-kihada bg-kihada-bg',
           readOnly && 'cursor-default',
         )}
         onChange={(e) => onChange(convert(e.target.value, e.target))}

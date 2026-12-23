@@ -1,15 +1,19 @@
 /**
- * App shell (design.md §5.1): 64px icon rail on the left from 1024px, bottom bar below.
+ * App shell (design.md §5.1): a 96px rail on the left from 1024px, full height, bottom bar below.
+ * The open tab's flavor (§2.3) colors its nav item and is passed down as data-tone (--tab-*).
  * Every destination has a visible shortcut ("g d", "g r"…), shown in the tooltip.
  */
+import { useQueryClient } from '@tanstack/react-query';
 import { type ReactNode, useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import { Kbd } from '@/components/common/Kbd';
+import type { Tone } from '@/components/common/tone';
 import { CelebrationHost } from '@/components/streak/CelebrationHost';
 import { vi } from '@/i18n/vi';
 import { useHotkeys } from '@/lib/hotkeys';
 import { ROUTES } from '@/lib/routes';
 import { cn } from '@/lib/utils';
+import { prefetchRoute } from './prefetch';
 
 const stroke = {
   fill: 'none',
@@ -58,27 +62,109 @@ const ICONS: Record<string, ReactNode> = {
 /** `phone`: one of the 4 destinations of the phone bar (design.md §5.1); the rest go under "Thêm". */
 const ESC = 'Escape';
 const ITEM =
-  'flex min-h-11 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 py-1 leading-tight transition-colors duration-[var(--dur-fast)] lg:flex-none lg:py-2';
+  'flex min-h-11 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-md py-1 leading-tight transition-colors duration-[var(--dur-fast)] lg:flex-none lg:py-2.5';
 
 const NAV = [
-  { key: 'today', to: ROUTES.dashboard, label: vi.nav.today, hotkey: 'g d', phone: true },
-  { key: 'review', to: ROUTES.review, label: vi.nav.review, hotkey: 'g r', phone: true },
+  {
+    key: 'today',
+    to: ROUTES.dashboard,
+    label: vi.nav.today,
+    hotkey: 'g d',
+    phone: true,
+    tone: 'matcha',
+  },
+  {
+    key: 'review',
+    to: ROUTES.review,
+    label: vi.nav.review,
+    hotkey: 'g r',
+    phone: true,
+    tone: 'matcha',
+  },
   // "Học" opens the curriculum (specs.md S17); "Học mới" on Today still takes the head of the queue
-  { key: 'lesson', to: ROUTES.curriculum, label: vi.nav.lesson, hotkey: 'g l', phone: true },
-  { key: 'speaking', to: ROUTES.speaking, label: vi.nav.speaking, hotkey: 'g n', phone: true },
-  { key: 'stats', to: ROUTES.stats, label: vi.nav.stats, hotkey: 'g t', phone: false },
-  { key: 'writing', to: ROUTES.writing, label: vi.nav.writing, hotkey: 'g w', phone: false },
-  { key: 'reading', to: ROUTES.reading, label: vi.nav.reading, hotkey: 'g o', phone: false },
-  { key: 'mining', to: ROUTES.mining, label: vi.nav.mining, hotkey: 'g m', phone: false },
-  { key: 'settings', to: ROUTES.settings, label: vi.nav.settings, hotkey: 'g s', phone: false },
+  {
+    key: 'lesson',
+    to: ROUTES.curriculum,
+    label: vi.nav.lesson,
+    hotkey: 'g l',
+    phone: true,
+    tone: 'matcha',
+  },
+  {
+    key: 'speaking',
+    to: ROUTES.speaking,
+    label: vi.nav.speaking,
+    hotkey: 'g n',
+    phone: true,
+    tone: 'sakura',
+  },
+  {
+    key: 'stats',
+    to: ROUTES.stats,
+    label: vi.nav.stats,
+    hotkey: 'g t',
+    phone: false,
+    tone: 'kihada',
+  },
+  {
+    key: 'writing',
+    to: ROUTES.writing,
+    label: vi.nav.writing,
+    hotkey: 'g w',
+    phone: false,
+    tone: 'matcha',
+  },
+  {
+    key: 'reading',
+    to: ROUTES.reading,
+    label: vi.nav.reading,
+    hotkey: 'g o',
+    phone: false,
+    tone: 'fuji',
+  },
+  {
+    key: 'mining',
+    to: ROUTES.mining,
+    label: vi.nav.mining,
+    hotkey: 'g m',
+    phone: false,
+    tone: 'sora',
+  },
+  {
+    key: 'settings',
+    to: ROUTES.settings,
+    label: vi.nav.settings,
+    hotkey: 'g s',
+    phone: false,
+    tone: 'plain',
+  },
 ] as const;
 const MORE = NAV.filter((n) => !n.phone);
+
+/** Screens outside the nav that still belong to a flavor (design.md §2.3). */
+const EXTRA_TONES: readonly [string, Tone][] = [
+  ['/tests', 'kihada'],
+  [ROUTES.streak, 'kihada'],
+  [ROUTES.meanings, 'plain'],
+  [ROUTES.contentReview, 'plain'],
+];
+
+const isUnder = (pathname: string, to: string) =>
+  to === '/' ? pathname === '/' : pathname === to || pathname.startsWith(`${to}/`);
+
+export function toneOf(pathname: string): Tone {
+  return (
+    NAV.find((n) => isUnder(pathname, n.to))?.tone ??
+    EXTRA_TONES.find(([to]) => isUnder(pathname, to))?.[1] ??
+    'matcha'
+  );
+}
 
 /** Vietnamese name with the Japanese one under it (Long 2026-12-20: icons alone are not enough). */
 function NavLabel({ vi: label, ja }: { vi: string; ja: string | undefined }) {
   return (
     <span className="flex flex-col items-center whitespace-nowrap">
-      <span className="text-[11px] sm:text-xs">{label}</span>
+      <span className="text-[11px] font-semibold sm:text-xs">{label}</span>
       {ja && (
         <span lang="ja" className="font-ja text-[10px] opacity-70">
           {ja}
@@ -92,6 +178,7 @@ export function AppLayout() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const [moreOpen, setMoreOpen] = useState(false);
+  const queryClient = useQueryClient();
   useHotkeys(Object.fromEntries(NAV.map((n) => [n.hotkey, () => navigate(n.to)])));
   useHotkeys({ [ESC]: () => setMoreOpen(false) }, { enabled: moreOpen });
   // the menu closes once a destination is chosen
@@ -100,10 +187,10 @@ export function AppLayout() {
   const inMore = MORE.some((n) => pathname.startsWith(n.to));
 
   return (
-    <div className="min-h-dvh lg:pl-20">
+    <div data-tone={toneOf(pathname)} className="min-h-dvh lg:pl-24">
       <nav
         aria-label={vi.nav.label}
-        className="fixed inset-x-0 bottom-0 z-10 flex h-16 border-t bg-card lg:inset-y-0 lg:right-auto lg:h-auto lg:w-20 lg:flex-col lg:gap-1 lg:overflow-y-auto lg:border-t-0 lg:border-r lg:py-3"
+        className="fixed inset-x-0 bottom-0 z-10 flex h-16 gap-1 border-t bg-card px-1.5 py-1 lg:inset-y-0 lg:right-auto lg:h-auto lg:w-24 lg:flex-col lg:overflow-y-auto lg:border-t-0 lg:border-r lg:px-2 lg:py-4"
       >
         {NAV.map((n) => (
           <NavLink
@@ -111,11 +198,13 @@ export function AppLayout() {
             to={n.to}
             end={n.to === '/'}
             title={`${n.label} (${n.hotkey})`}
+            onPointerEnter={() => prefetchRoute(queryClient, n.to)}
+            onFocus={() => prefetchRoute(queryClient, n.to)}
             className={({ isActive }) =>
               cn(
                 ITEM,
                 !n.phone && 'max-sm:hidden',
-                isActive ? 'text-primary' : 'text-muted-foreground hover:text-foreground',
+                isActive ? 'bg-tab-bg text-tab-ink' : 'text-muted-foreground hover:text-foreground',
               )
             }
           >
@@ -134,7 +223,9 @@ export function AppLayout() {
           className={cn(
             ITEM,
             'sm:hidden',
-            moreOpen || inMore ? 'text-primary' : 'text-muted-foreground hover:text-foreground',
+            moreOpen || inMore
+              ? 'bg-tab-bg text-tab-ink'
+              : 'text-muted-foreground hover:text-foreground',
           )}
         >
           <svg viewBox="0 0 24 24" className="size-6 shrink-0" aria-hidden="true">
@@ -153,10 +244,11 @@ export function AppLayout() {
               <li key={n.key}>
                 <NavLink
                   to={n.to}
+                  onFocus={() => prefetchRoute(queryClient, n.to)}
                   className={({ isActive }) =>
                     cn(
                       'flex min-h-11 items-center gap-3 rounded-md px-3 text-sm',
-                      isActive ? 'text-primary' : 'text-foreground hover:bg-muted',
+                      isActive ? 'bg-tab-bg text-tab-ink' : 'text-foreground hover:bg-muted',
                     )
                   }
                 >
@@ -176,8 +268,11 @@ export function AppLayout() {
           </ul>
         </div>
       )}
-      <main className="mx-auto max-w-[960px] px-4 pt-6 pb-24 sm:px-6 lg:pb-12">
-        <Outlet />
+      <main className="mx-auto max-w-[1040px] px-4 pt-6 pb-24 sm:px-6 lg:px-10 lg:pt-8 lg:pb-12">
+        {/* each page fades in (design.md §7.1); only opacity, nothing moves */}
+        <div key={pathname} className="page-in">
+          <Outlet />
+        </div>
       </main>
       {/* a session left with Esc celebrates here (specs.md S3.7) */}
       <CelebrationHost />

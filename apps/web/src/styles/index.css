@@ -11,16 +11,36 @@
   --color-popover: var(--popover);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-edge: var(--primary-edge);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
-  --color-hint: var(--gray-46);
+  --color-hint: var(--hint);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-destructive: var(--destructive);
   --color-mark: var(--mark);
-  --color-growth: var(--growth);
-  --color-caution: var(--caution);
+  --color-matcha: var(--matcha-strong);
+  --color-matcha-bg: var(--matcha-bg);
+  --color-matcha-ink: var(--matcha-ink);
+  --color-sakura: var(--sakura-strong);
+  --color-sakura-bg: var(--sakura-bg);
+  --color-sakura-ink: var(--sakura-ink);
+  --color-fuji: var(--fuji-strong);
+  --color-fuji-bg: var(--fuji-bg);
+  --color-fuji-ink: var(--fuji-ink);
+  --color-kihada: var(--kihada-strong);
+  --color-kihada-bg: var(--kihada-bg);
+  --color-kihada-ink: var(--kihada-ink);
+  --color-sora: var(--sora-strong);
+  --color-sora-bg: var(--sora-bg);
+  --color-sora-ink: var(--sora-ink);
+  --color-matcha-soft: var(--matcha-soft);
+  --color-fuji-soft: var(--fuji-soft);
+  --color-plain-bg: var(--plain-bg);
+  --color-tab-bg: var(--tab-bg);
+  --color-tab-ink: var(--tab-ink);
+  --color-tab: var(--tab-strong);
 
   --font-sans: var(--font-ui);
   --font-ja: var(--font-ja);
@@ -29,16 +49,20 @@
   --text-xs: 13px;
   --text-sm: 14px;
   --text-base: 16px;
-  --text-lg: 20px;
-  --text-xl: 25px;
-  --text-2xl: 31px;
-  --text-hero: 56px;
-  --text-study: clamp(72px, 14vw, 128px);
+  --text-lg: 18px;
+  --text-xl: 22px;
+  --text-2xl: 28px;
+  --text-hero: clamp(48px, 9vw, 64px);
+  --text-study: clamp(72px, 14vw, 140px);
   --text-study-word: clamp(40px, 8vw, 64px);
 
-  --radius-sm: 4px;
+  --radius-sm: 6px;
   --radius-md: var(--radius);
-  --radius-lg: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+
+  --shadow-soft: var(--shadow-soft);
+  --shadow-small: var(--shadow-small);
 }
 
 @layer base {
@@ -56,14 +80,14 @@
     font-family: var(--font-ja);
     line-height: 1.8;
   }
-  /* visible keyboard focus: Ai 2px, 2px away (design.md §9) */
+  /* visible keyboard focus: Matcha 2px, 2px away (design.md §9) */
   :focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 2px;
   }
   rt {
     font-size: 50%;
-    color: var(--gray-64);
+    color: var(--hai);
   }
 }
 
@@ -90,6 +114,17 @@
   to {
     stroke-dashoffset: 0;
   }
+}
+
+/* page change: the new page fades in over --dur-base (§7.1) */
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.page-in {
+  animation: page-in var(--dur-base) var(--ease-standard) both;
 }
 
 /* question change: old fades up 8px, new fades in (§7.1) */
@@ -145,6 +180,21 @@
 @media (prefers-reduced-motion: reduce) {
   .celebrate-stamp,
   .celebrate-pop {
+    animation: none;
+  }
+}
+
+/* skeleton breathes on opacity only (design.md §6 Skeleton), still when motion is reduced */
+@keyframes skeleton-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+.skeleton {
+  animation: skeleton-pulse 1.2s var(--ease-standard) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
     animation: none;
   }
 }

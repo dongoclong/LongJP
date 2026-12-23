@@ -1,12 +1,13 @@
 /**
- * Dashboard top-right (design.md §5.2): small Ryū-chan + "7日" + today's hanko, linking to the
- * streak page. Fixed size so the heading never moves when it loads.
+ * Dashboard top-right chip (design.md §5.2, §6 StreakChip): today's hanko + "7日" on a white
+ * rounded chip, linking to the streak page (Ryū-chan sits in the Matcha block). Fixed height and
+ * no wrapping, so the heading never moves when it loads.
  */
 import { Link } from 'react-router';
 import { vi } from '@/i18n/vi';
 import { ROUTES } from '@/lib/routes';
 import { useStreakQuery } from './api';
-import { HankoStamp, RyuChan } from './Stickers';
+import { HankoStamp } from './Stickers';
 
 export function StreakCorner() {
   const { data } = useStreakQuery();
@@ -14,17 +15,14 @@ export function StreakCorner() {
     <Link
       to={ROUTES.streak}
       title={vi.nav.streak}
-      className="flex h-14 min-w-32 items-center justify-end gap-2 rounded-md px-1 hover:bg-muted"
+      className="flex h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-card px-4 shadow-soft transition-colors duration-[var(--dur-fast)] hover:bg-muted"
     >
       {data && (
         <>
-          <span className="flex w-8 justify-center">
-            {data.todayCompleted && <HankoStamp size={28} />}
-          </span>
-          <span lang="ja" className="text-lg font-semibold tabular-nums">
+          {data.todayCompleted && <HankoStamp size={26} />}
+          <span lang="ja" className="text-lg font-bold tabular-nums">
             {vi.streak.days(data.current)}
           </span>
-          <RyuChan stage={data.stage} size={56} />
         </>
       )}
     </Link>

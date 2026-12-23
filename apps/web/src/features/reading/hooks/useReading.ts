@@ -1,8 +1,11 @@
-import { useQuery } from '@tanstack/react-query';
+import { queryOptions, useQuery } from '@tanstack/react-query';
 import { readingApi } from '../api';
 
+export const readingSummaryQuery = () =>
+  queryOptions({ queryKey: ['reading', 'summary'], queryFn: readingApi.summary, retry: false });
+
 export function useReadingSummaryQuery() {
-  return useQuery({ queryKey: ['reading', 'summary'], queryFn: readingApi.summary, retry: false });
+  return useQuery(readingSummaryQuery());
 }
 
 /** The passage to read now; refetched (invalidated) when Long moves on after the result. */

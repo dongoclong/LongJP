@@ -30,7 +30,7 @@ export function RegisterTag({ register }: { register: string }) {
 export function JlptBadge({ level }: { level: string | null }) {
   if (!level) return null;
   return (
-    <span className="inline-flex items-center rounded-sm border px-1 text-xs text-muted-foreground tabular-nums">
+    <span className="inline-flex items-center rounded-full border border-input px-2.5 py-1 text-xs leading-none font-semibold text-muted-foreground tabular-nums">
       {level}
     </span>
   );

@@ -176,7 +176,7 @@ function TestRunner({ paper, onDone }: { paper: TestPaper; onDone: (r: TestRespo
         </button>
         <div className="h-1 flex-1 overflow-hidden rounded-sm bg-border" aria-hidden="true">
           <div
-            className="h-full origin-left bg-growth transition-transform duration-[var(--dur-base)]"
+            className="h-full origin-left bg-matcha transition-transform duration-[var(--dur-base)]"
             style={{ transform: `scaleX(${(total - unanswered) / total})` }}
           />
         </div>
@@ -187,7 +187,7 @@ function TestRunner({ paper, onDone }: { paper: TestPaper; onDone: (r: TestRespo
           <span
             className={cn(
               'w-14 text-right text-sm tabular-nums',
-              caution ? 'font-semibold text-caution' : 'text-muted-foreground',
+              caution ? 'font-semibold text-kihada-ink' : 'text-muted-foreground',
             )}
             role="timer"
             aria-label={t.timeLeft}
@@ -306,8 +306,8 @@ function TestResultView({ result }: { result: TestResult }) {
 
   return (
     <main className="mx-auto flex min-h-dvh max-w-2xl flex-col gap-8 px-4 py-10 sm:px-6">
-      <header className="flex flex-col gap-2">
-        <h1 className="text-xl font-semibold">
+      <header className="flex flex-col gap-2 rounded-xl bg-kihada-bg p-5 text-kihada-ink sm:p-8">
+        <h1 className="text-xl font-bold">
           {t.kind[result.kind]} · {r.title}
         </h1>
         <p className="text-hero font-semibold tabular-nums leading-none" aria-live="polite">
@@ -315,7 +315,7 @@ function TestResultView({ result }: { result: TestResult }) {
         </p>
       </header>
 
-      <section className="flex flex-col">
+      <section className="flex flex-col rounded-lg bg-card px-5 py-2 shadow-soft">
         {result.score.parts.map((p) => (
           <AccuracyRow
             key={p.questionType}

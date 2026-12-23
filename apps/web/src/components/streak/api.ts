@@ -1,6 +1,6 @@
 /** Streak API (specs.md S3.7) – Dashboard corner, streak page, Settings, end of a session. */
 import type { CompleteStreakResponse, StreakResponse, Vacation } from '@nihongo/shared';
-import { useQuery } from '@tanstack/react-query';
+import { queryOptions, useQuery } from '@tanstack/react-query';
 import { apiFetch } from '@/lib/api-client';
 
 export const streakApi = {
@@ -11,10 +11,13 @@ export const streakApi = {
   cancelVacation: () => apiFetch<StreakResponse>('/api/streak/vacation', { method: 'DELETE' }),
 };
 
-export function useStreakQuery(month?: string) {
-  return useQuery({
+export const streakQuery = (month?: string) =>
+  queryOptions({
     queryKey: ['streak', month ?? 'current'],
     queryFn: () => streakApi.get(month),
     retry: false,
   });
+
+export function useStreakQuery(month?: string) {
+  return useQuery(streakQuery(month));
 }

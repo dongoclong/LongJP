@@ -52,8 +52,8 @@ export function ChoiceList({
               aria-pressed={chosen === i}
               onClick={() => onChoose(i)}
               className={cn(
-                'flex min-h-12 w-full items-center gap-3 rounded-md border bg-card px-3 text-left transition-colors duration-[var(--dur-fast)] hover:border-ring disabled:cursor-default disabled:hover:border-border',
-                chosen === i && 'border-ring',
+                'flex min-h-12 w-full items-center gap-3 rounded-md border-2 border-transparent bg-card px-3 text-left shadow-small transition-colors duration-[var(--dur-fast)] hover:border-matcha-bg disabled:cursor-default disabled:hover:border-transparent',
+                chosen === i && 'border-matcha disabled:hover:border-matcha',
               )}
             >
               <Kbd>{i + 1}</Kbd>

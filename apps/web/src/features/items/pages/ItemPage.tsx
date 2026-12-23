@@ -1,5 +1,6 @@
 /** Item detail (business 11): readings, meaning, related rules, foundations, confusables, history. */
 import { useParams } from 'react-router';
+import { DetailSkeleton } from '@/components/common/Skeleton';
 import { ItemProgress } from '@/components/item/ItemProgress';
 import { ItemBody, ItemHeading, ItemLink, Section } from '@/components/item/ItemView';
 import { vi } from '@/i18n/vi';
@@ -11,7 +12,7 @@ export function ItemPage() {
   const { id = '' } = useParams();
   const item = useItemQuery(id);
 
-  if (item.isPending) return <div className="min-h-[60dvh]" />;
+  if (item.isPending) return <DetailSkeleton />;
   if (item.isError) return <p className="text-destructive">⚠ {t.notFound}</p>;
   const d = item.data;
 

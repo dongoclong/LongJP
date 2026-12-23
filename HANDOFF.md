@@ -7,14 +7,14 @@
 ## Đang làm
 
 - **Milestone:** chen ngang M7 – **làm mới giao diện toàn app** (Long yêu cầu 2026-12-23). PR #20 `m7-it-vocab` đã merge.
-- **Branch:** `m7-ui-refresh`
-- **Bước đang làm:** U1 – mockup 3 hướng màu đã vẽ, **chờ Long chọn**: https://claude.ai/artifact/AvAbGd2SoNrYBV8DRvRcVc (chỉ chủ tài khoản mở được). A = 藍 Ai tươi (giữ chàm + vở, thêm màu theo kỹ năng), B = 桜×抹茶 pastel ấm bo tròn, C = 夜 Yoru nền tối màu nổi. Mỗi hướng: Dashboard desktop + Ôn trên điện thoại (bấm Play để thử).
+- **Branch:** `m7-ui-refresh-2` (PR #23 `m7-ui-refresh` đã merge 2026-12-23: S20 thẻ học dễ đọc, ADR 012 Gemini, nghĩa Việt nháp N5–N3, sửa build override/cách viết trên thẻ)
+- **U1 (xong 2026-12-23):** canvas mockup https://claude.ai/artifact/AvAbGd2SoNrYBV8DRvRcVc (chỉ chủ tài khoản mở được). A = 藍 Ai tươi (giữ chàm + vở, thêm màu theo kỹ năng), B = 桜×抹茶 pastel ấm bo tròn, C = 夜 Yoru nền tối màu nổi. Mỗi hướng: Dashboard desktop + Ôn trên điện thoại (bấm Play để thử).
   - **Long chốt 2026-12-23: bố cục A + màu B** → vẽ hàng "D" trên canvas (Dashboard desktop + mobile, Ôn mobile) cho Long duyệt. Dark mode: Long chưa trả lời → tạm giữ như design.md (theo hệ điều hành, có bản tối).
   - **Long duyệt bản D ("ok") 2026-12-23**; dark mode không trả lời → giữ theo hệ điều hành. Long bảo vẽ lại các tab khác trong menu (Ôn, Học, Nói, Đọc, Viết, Thống kê, Đào từ, Cài đặt) theo bản D → hàng E/F trên canvas, giữ nguyên nội dung/chức năng hiện có. **Đã vẽ xong 8 tab, chờ Long xem.** Mỗi tab có màu riêng ở nav + điểm nhấn: Hôm nay/Học/Viết matcha, Nói hồng, Đọc tím oải hương, Thống kê vàng bơ, Đào từ xanh trời, Cài đặt trung tính. Trang trống dùng sticker `ryu-sleeping`.
   - Long hỏi 2026-12-23 phần "thao tác mượt" có áp dụng không → **có, áp dụng cho bản D**: (1) tải trước dữ liệu trang khi rê chuột/focus link nav (`queryClient.prefetchQuery`) – chưa có; (2) skeleton đúng kích thước thay "đang tải" – chưa có; (3) chuyển câu mờ + trượt 8px và dấu ○ tự vẽ – **đã có** (`question-in`, `draw-mark`), giữ nguyên; (4) nav trái cao hết trang (sticky) – sửa ở U3; (5) mobile: nút chính to, ô nhập dính trên bàn phím – làm ở U4.
   - **Long đồng ý 5 ý "dễ học hơn" 2026-12-23** ("5 ý oke, triển khai đi") → ghi `docs/specs.md` S20: (1) Hán Việt từng chữ trên thẻ từ vựng, (2) câu ví dụ Tatoeba (ưu tiên có tiếng Việt), (3) sắp lại thẻ + nghĩa EN gọn, (4) Dashboard số to = cỡ lô, (5) dòng "Chờ duyệt" trên Dashboard. Câu "đặt API key để AI dịch nháp nghĩa Việt" Long chưa trả lời.
-- **Bước đang làm:** không – L1–L4 (S20) xong 2026-12-23, đã xem trên bản sao dữ liệu (content.db build lại vào thư mục tạm): 暑い có chip 暑 THỬ, 案内 có 案 AN/ÁN/YÊN + 内 NỘI, câu ví dụ có tiếng Việt khi Tatoeba có; Dashboard "10 mục mới · lô tiếp theo", "còn 1589 mục chờ học", "Chờ duyệt: 18 mẹo · 210 ngữ pháp · 37 mẫu câu · 12 bài đọc · 31 đề viết".
-- **Bước tiếp theo:** U2 sửa `docs/design.md` theo bản D (+ ghi S20 vào design) → code U3–U5. Long cần chạy `pnpm content:build` sau khi pull (cột mới `kanji_ref.han_viet`). Sau đó quay lại M7: bài "dùng ngữ pháp trong tình huống" (specs S19) → mẫu câu vào bài → Nói với AI → mẹo N4/N3 → thi thử → Culture.
+- **Bước đang làm:** không có – UI refresh xong, chờ Long mở PR. U5b xong 2026-12-23 (mobile: hàng nút + "Câu tiếp" 56px dính đáy sau khi chấm, `interactive-widget=resizes-content` để nằm trên bàn phím ảo Android; Dashboard mobile chỉ thẻ tiến độ của cấp đang học; e2e 9/9; checklist §12 đạt ở 375/1024/1440, light/dark). U5a xong 2026-12-23 (`app/prefetch.ts` tải trước khi rê/focus nav, `DetailSkeleton`/SkeletonGroup thay khoảng trống, `.page-in` mờ dần 180ms). U4c các tab (khối đầu trang PageHead + tab con dạng viên) xong 2026-12-23. U4b Ôn/Học xong 2026-12-23. U4a Dashboard xong 2026-12-23. U3 xong 2026-12-23 (token mới trong `tokens.css`/`index.css`, màu theo tab qua `data-tone` trong `AppLayout`, nav 96px, Button có gờ, Panel/Pill/Progress/Skeleton trong `components/common`; đã chụp màn hình light/dark/mobile). U2 xong 2026-12-23 (`docs/design.md` viết lại theo bản D: bảng màu Washi + 5 vị Matcha/Sakura/Fuji/Kihada/Sora, màu theo tab, bo 14/20/24, bóng mềm, nút có gờ, nav 96px dính cao hết trang; màu tối là agent đề xuất, chờ Long xem).
+- **Bước tiếp theo:** Long mở + merge PR `m7-ui-refresh-2`; sau đó quay lại M7 S19 (xem roadmap).
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -27,14 +27,14 @@ Hiện trạng (chụp 2026-12-23): gần như chỉ trắng/xám; nav trái ch�
 - [x] L3 Web
 - [x] L4 Hán Việt cho kanji ngoài bộ học: cột mới `kanji_ref.han_viet` (Unihan, build) → **cần `pnpm content:build`**; content.db cũ vẫn chạy (chỉ thiếu chip của chữ ngoài bộ học) Dashboard: số to = cỡ lô, dòng "Chờ duyệt" (S20 ý 4–5)
 - [x] U1 Canvas: 3 hướng màu (Dashboard + Review/Lesson + Giáo trình, desktop + mobile) → Long chọn
-- [ ] U2 `docs/design.md`: token màu/thành phần mới theo hướng đã chọn (+ cập nhật mockup cũ)
-- [ ] U3 Code: `styles/tokens.css`, khung app (nav), component chung
-- [ ] U4 Code: từng nhóm màn (Dashboard, Giáo trình, Lesson/Review, Đọc/Viết/Nói, Thống kê/Streak/Cài đặt)
-- [ ] U5 Độ mượt: chuyển trang, skeleton, prefetch; e2e + checklist design.md §12; Long mở PR
+- [x] U2 `docs/design.md`: token màu/thành phần mới theo hướng đã chọn (+ cập nhật mockup cũ)
+- [x] U3 Code: `styles/tokens.css`, khung app (nav), component chung
+- [x] U4 Code: từng nhóm màn (Dashboard, Giáo trình, Lesson/Review, Đọc/Viết/Nói, Thống kê/Streak/Cài đặt)
+- [x] U5 Độ mượt: chuyển trang, skeleton, prefetch; e2e + checklist design.md §12 (xong 2026-12-23) → **Long mở PR** `m7-ui-refresh-2` → `main`
 
 ## Trạng thái code
 
-- **Commit cuối:** xem `git log -1`. `main` = merge PR #15 (M6b phần 1).
+- **Commit cuối:** xem `git log -1`. `main` = merge PR #23 (`m7-ui-refresh`).
 - **Remote:** `origin` = `https://github.com/dongoclong/LongJP.git`. Mỗi bước xong → commit + `git push`.
 - **Thay đổi chưa commit:** không có.
 - `scripts/` giờ là package `@nihongo/scripts` trong workspace (có typecheck + vitest riêng); `@nihongo/shared/content` = zod schema YAML.
@@ -61,6 +61,7 @@ Hiện trạng (chụp 2026-12-23): gần như chỉ trắng/xám; nav trái ch�
 - Mục "Đề xuất" trong `docs/roadmap.md` (quota 30 vs lô 20 thẻ, Hán Việt Nôm 年/二, các mục M2/M4). Không chặn.
 
 ## Ghi chú bàn giao (chưa có trong docs)
+- Long 2026-12-23: "tự động làm tiếp, không cần confirm, làm liên tục" → agent làm hết U5 không dừng hỏi từng bước; đã chạy `pnpm content:build --accept-ids` (83 ID mới: 37 `p:`, 12 `rd:` nháp AI, 34 từ IT import; không ID nào mất). Vẫn giữ: chỉ Long đổi `reviewed: true` (duyệt nghĩa, màu tối), xong U5 dừng báo Long mở PR.
 
 - 2026-12-23: nhánh `m7-vi-meanings` (phiên khác, 2026-12-20, dịch N5+N4 song song, chưa xong N3, chưa từ nào duyệt) bị thay bằng `m7-ui-refresh` – đã lấy sang phần mkdir + ghi chú specs; PR của nhánh đó nên **đóng, không merge** (sẽ conflict cả `meanings-vi/*.yaml`).
 - 2026-12-23: build gắn override nghĩa Việt của từ trong danh sách JLPT vào đúng entry mà danh sách đã chọn (từ kana như はい khớp nhiều entry – trước đó `pnpm content:build` lỗi 126 dòng sau khi thêm nháp N5–N3), và thẻ hiện cách viết common của JMdict (明い → 明るい, 散歩【さんぽする】 → 散歩【さんぽ】; 29 từ, ID không đổi) – `displayForm` trong `scripts/build/vocab.ts`, ghi ở architecture.md.

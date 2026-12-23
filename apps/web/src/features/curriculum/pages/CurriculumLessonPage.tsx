@@ -8,6 +8,7 @@ import { Link, useNavigate, useParams } from 'react-router';
 import { JapaneseText } from '@/components/common/JapaneseText';
 import { Kbd, Shortcut } from '@/components/common/Kbd';
 import { JlptBadge } from '@/components/common/RegisterTag';
+import { DetailSkeleton } from '@/components/common/Skeleton';
 import { Button } from '@/components/ui/button';
 import { vi } from '@/i18n/vi';
 import { useHotkeys } from '@/lib/hotkeys';
@@ -36,7 +37,7 @@ function StatusTag({ status, itemId }: Pick<Entry, 'status' | 'itemId'>) {
   return (
     <span
       className={cn(
-        status === 'learned' && 'text-growth',
+        status === 'learned' && 'text-matcha-ink',
         status === 'learning' && 'text-foreground',
         status === 'available' && 'text-primary',
         status === 'locked' && 'text-muted-foreground',
@@ -117,7 +118,7 @@ export function CurriculumLessonPage() {
     },
   });
 
-  if (lesson.isPending) return <div className="min-h-[60dvh]" />;
+  if (lesson.isPending) return <DetailSkeleton />;
   if (lesson.isError || !d) {
     return (
       <div className="flex flex-col items-start gap-3">
@@ -149,14 +150,14 @@ export function CurriculumLessonPage() {
         </span>
       </nav>
 
-      <header className="flex flex-col gap-2">
-        <div className="flex items-center gap-2 text-xs text-muted-foreground">
-          <span>{t.lesson(d.number)}</span>
+      <header className="flex flex-col gap-2 rounded-xl bg-tab-bg p-5 text-tab-ink sm:p-8">
+        <div className="flex items-center gap-2 text-xs">
+          <span className="font-semibold">{t.lesson(d.number)}</span>
           <JlptBadge level={d.level} />
           {!d.reviewed && <span>· {t.draft}</span>}
         </div>
-        <h1 className="text-2xl font-semibold">{d.title}</h1>
-        <p className="text-sm text-muted-foreground">
+        <h1 className="text-2xl font-bold">{d.title}</h1>
+        <p className="text-sm opacity-85">
           {[
             t.summary.learned(c.learned),
             t.summary.available(c.available),

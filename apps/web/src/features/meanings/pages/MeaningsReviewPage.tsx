@@ -7,11 +7,11 @@ import type { JlptLevel, MeaningDraft } from '@nihongo/shared';
 import { useState } from 'react';
 import { JapaneseText } from '@/components/common/JapaneseText';
 import { Kbd } from '@/components/common/Kbd';
+import { PageHead, TABLIST_CLASS, tabClass } from '@/components/common/PageHead';
 import { JlptBadge } from '@/components/common/RegisterTag';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { vi } from '@/i18n/vi';
-import { cn } from '@/lib/utils';
 import { useMeaningDraftsQuery, useMeaningMutations } from '../api';
 
 const t = vi.meanings;
@@ -39,38 +39,30 @@ export function MeaningsReviewPage() {
 
   return (
     <div className="flex max-w-2xl flex-col gap-6">
-      <div className="flex flex-col gap-1">
-        <h1 className="text-xl font-semibold">{t.title}</h1>
-        <p className="text-sm text-muted-foreground">{t.intro}</p>
+      <PageHead title={t.title} intro={t.intro}>
         {drafts.data && (
-          <p className="text-sm text-muted-foreground">{t.left(total, drafts.data.reviewed)}</p>
+          <p className="text-sm font-semibold">{t.left(total, drafts.data.reviewed)}</p>
         )}
-      </div>
-
-      {levels.length > 0 && (
-        <div role="tablist" aria-label={t.title} className="flex gap-1 border-b">
-          {[undefined, ...levels].map((l) => (
-            <button
-              key={l ?? 'all'}
-              type="button"
-              role="tab"
-              aria-selected={level === l}
-              onClick={() => {
-                setLevel(l);
-                setSkipped(new Set());
-              }}
-              className={cn(
-                '-mb-px min-h-11 border-b-2 px-3 text-sm transition-colors duration-[var(--dur-fast)]',
-                level === l
-                  ? 'border-primary text-foreground'
-                  : 'border-transparent text-muted-foreground hover:text-foreground',
-              )}
-            >
-              {l ?? t.all}
-            </button>
-          ))}
-        </div>
-      )}
+        {levels.length > 0 && (
+          <div role="tablist" aria-label={t.title} className={TABLIST_CLASS}>
+            {[undefined, ...levels].map((l) => (
+              <button
+                key={l ?? 'all'}
+                type="button"
+                role="tab"
+                aria-selected={level === l}
+                onClick={() => {
+                  setLevel(l);
+                  setSkipped(new Set());
+                }}
+                className={tabClass(level === l)}
+              >
+                {l ?? t.all}
+              </button>
+            ))}
+          </div>
+        )}
+      </PageHead>
 
       {drafts.isError && <p className="text-sm text-destructive">⚠ {t.error}</p>}
       {drafts.data && !current && <p className="text-sm text-muted-foreground">{t.empty}</p>}

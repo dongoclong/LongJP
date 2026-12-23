@@ -9,6 +9,7 @@ import { useMemo, useState } from 'react';
 import { useAiStatusQuery } from '@/components/ai/api';
 import { JapaneseText } from '@/components/common/JapaneseText';
 import { Kbd } from '@/components/common/Kbd';
+import { PageHead } from '@/components/common/PageHead';
 import { JlptBadge } from '@/components/common/RegisterTag';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -78,10 +79,7 @@ export function MiningPage() {
 
   return (
     <div className="flex max-w-2xl flex-col gap-6">
-      <div className="flex flex-col gap-1">
-        <h1 className="text-xl font-semibold">{t.title}</h1>
-        <p className="text-sm text-muted-foreground">{t.privacy}</p>
-      </div>
+      <PageHead title={t.title} intro={t.privacy} />
 
       <form
         className="flex flex-col gap-3"

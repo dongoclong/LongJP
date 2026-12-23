@@ -3,6 +3,7 @@
  * ones first, then new ones within today's quota. One reading column, left-aligned (design.md §5.5).
  */
 import { useQueryClient } from '@tanstack/react-query';
+import { PageHead } from '@/components/common/PageHead';
 import { vi } from '@/i18n/vi';
 import { ReadingPanel } from '../components/ReadingPanel';
 import { ReadingTrend } from '../components/ReadingTrend';
@@ -23,13 +24,11 @@ export function ReadingPage() {
 
   return (
     <div className="flex max-w-2xl flex-col gap-6">
-      <div className="flex flex-col gap-1">
-        <h1 className="text-xl font-semibold">{t.title}</h1>
-        <p className="text-sm text-muted-foreground">{t.intro}</p>
-        <p className="min-h-5 text-sm text-muted-foreground">
+      <PageHead title={t.title} intro={t.intro}>
+        <p className="min-h-5 text-sm font-semibold">
           {s && `${t.summary(s.due, s.fresh)} · ${t.newQuota(s.newToday, s.newPerDay)}`}
         </p>
-      </div>
+      </PageHead>
 
       {s && <ReadingTrend summary={s} />}
 

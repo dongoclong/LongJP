@@ -8,13 +8,13 @@ import { type ContentDraft, REVIEW_KINDS, type ReviewKind } from '@nihongo/share
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Kbd, Shortcut } from '@/components/common/Kbd';
+import { PageHead, TABLIST_CLASS, tabClass } from '@/components/common/PageHead';
 import { JlptBadge } from '@/components/common/RegisterTag';
 import { Button } from '@/components/ui/button';
 import { vi } from '@/i18n/vi';
 import { ApiError } from '@/lib/api-client';
 import { useHotkeys } from '@/lib/hotkeys';
 import { ROUTES } from '@/lib/routes';
-import { cn } from '@/lib/utils';
 import { useApproveDraft, useDraftsQuery } from '../api';
 import { DraftPreview } from '../components/DraftPreview';
 
@@ -35,33 +35,25 @@ export function ContentReviewPage() {
 
   return (
     <div className="flex max-w-2xl flex-col gap-6">
-      <div className="flex flex-col gap-1">
-        <h1 className="text-xl font-semibold">{t.title}</h1>
-        <p className="text-sm text-muted-foreground">{t.intro}</p>
-      </div>
-
-      <div role="tablist" aria-label={t.title} className="flex flex-wrap gap-x-1 border-b">
-        {REVIEW_KINDS.map((k) => (
-          <button
-            key={k}
-            type="button"
-            role="tab"
-            aria-selected={kind === k}
-            onClick={() => setKind(k)}
-            className={cn(
-              '-mb-px flex min-h-11 flex-col items-start border-b-2 px-3 py-1 text-left text-sm transition-colors duration-[var(--dur-fast)]',
-              kind === k
-                ? 'border-primary text-foreground'
-                : 'border-transparent text-muted-foreground hover:text-foreground',
-            )}
-          >
-            <span>{t.kinds[k]}</span>
-            <span className="text-xs tabular-nums text-muted-foreground">
-              {data ? t.counts(data.counts[k]) : ' '}
-            </span>
-          </button>
-        ))}
-      </div>
+      <PageHead title={t.title} intro={t.intro}>
+        <div role="tablist" aria-label={t.title} className={TABLIST_CLASS}>
+          {REVIEW_KINDS.map((k) => (
+            <button
+              key={k}
+              type="button"
+              role="tab"
+              aria-selected={kind === k}
+              onClick={() => setKind(k)}
+              className={tabClass(kind === k)}
+            >
+              <span>{t.kinds[k]}</span>
+              <span className="text-xs font-normal tabular-nums opacity-80">
+                {data ? t.counts(data.counts[k]) : ' '}
+              </span>
+            </button>
+          ))}
+        </div>
+      </PageHead>
 
       {drafts.isError && <p className="text-sm text-destructive">⚠ {t.error}</p>}
       {data && !data.available && <p className="text-sm text-muted-foreground">{t.unavailable}</p>}

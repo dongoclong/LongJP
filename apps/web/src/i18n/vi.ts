@@ -3,6 +3,9 @@ export const vi = {
   app: {
     name: 'nihongo',
   },
+  common: {
+    loading: 'Đang tải…',
+  },
   nav: {
     label: 'Điều hướng chính',
     today: 'Hôm nay',
@@ -103,6 +106,14 @@ export const vi = {
       'phrase-minor': 'sai vài chữ',
       'wrong-register': 'đúng ý nhưng sai văn phong',
     } as Record<string, string>,
+    /** Phone buttons after grading (design.md §5.3); desktop uses the keys below. */
+    buttons: {
+      next: 'Câu tiếp',
+      replay: 'Nghe lại',
+      rule: 'Xem mẹo',
+      easy: 'Dễ',
+      override: 'Tôi đúng',
+    },
     keys: {
       submit: 'nộp',
       next: 'câu tiếp',
@@ -211,7 +222,15 @@ export const vi = {
     learnNew: 'Học mới',
     quotaReached: 'Đã đủ thẻ mới hôm nay – nâng giới hạn trong Cài đặt nếu muốn học thêm.',
     nothingNew: 'Không còn mục mới để học lúc này.',
-    progress: (level: string) => `Tiến độ ${level} · vững / đã học / tổng`,
+    progressTitle: 'Tiến độ JLPT',
+    progressLegend: 'vững / đã học / tổng',
+    practice: {
+      title: 'Luyện thêm',
+      reading: { label: 'Đọc hiểu', sub: 'email, spec' },
+      writing: { label: 'Viết', sub: 'dịch, email' },
+      speaking: { label: 'Nói', sub: 'shadowing' },
+      curriculum: { label: 'Giáo trình', sub: 'theo bài' },
+    },
     part: { kanji: 'Kanji', vocab: 'Từ vựng', grammar: 'Ngữ pháp' } as Record<string, string>,
     incomplete: 'giáo trình chưa nhập đủ',
     error: 'Không tải được dữ liệu hôm nay.',

@@ -93,7 +93,7 @@ export function ReadingPanel({
           aria-label={t.timer}
           className={cn(
             'shrink-0 text-sm tabular-nums',
-            over ? 'text-caution' : 'text-muted-foreground',
+            over ? 'text-kihada-ink' : 'text-muted-foreground',
           )}
         >
           <span className="text-base text-foreground">{clock(seconds)}</span>

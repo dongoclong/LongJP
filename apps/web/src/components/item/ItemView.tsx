@@ -7,7 +7,9 @@ import { type ReactNode, useState } from 'react';
 import { Link } from 'react-router';
 import { Furigana } from '@/components/common/Furigana';
 import { JapaneseText } from '@/components/common/JapaneseText';
+import { Pill } from '@/components/common/Pill';
 import { JlptBadge, RegisterTag } from '@/components/common/RegisterTag';
+import { TYPE_FLAVOR } from '@/components/common/tone';
 import { vi } from '@/i18n/vi';
 import { ROUTES } from '@/lib/routes';
 import { tts } from '@/lib/tts';
@@ -66,7 +68,7 @@ function Meaning({ vi: viMeanings, en }: { vi: string[] | null; en: string[] }) 
     <p className="leading-relaxed">
       <span
         title={t.meaningEn}
-        className="mr-2 rounded-sm border px-1.5 py-px align-[2px] text-xs font-medium text-muted-foreground"
+        className="mr-2 rounded-full border border-input px-2 py-px align-[2px] text-xs font-semibold text-muted-foreground"
       >
         <span aria-hidden="true">EN</span>
         <span className="sr-only">{t.meaningEn}</span>
@@ -93,7 +95,7 @@ function KanjiHanViet({ list }: { list: { char: string; hanViet: string[] }[] })
       {list.map((k) => (
         <li
           key={k.char}
-          className="inline-flex items-baseline gap-1.5 rounded-md bg-muted px-2.5 py-1"
+          className="inline-flex items-baseline gap-1.5 rounded-full bg-sakura-bg px-3 py-1 text-sakura-ink"
         >
           <JapaneseText className="text-lg">{k.char}</JapaneseText>
           <span className="text-sm font-semibold tracking-wide">{hanVietText(k.hanViet, '/')}</span>
@@ -118,7 +120,7 @@ function WordExamples({
             <p className="flex items-baseline gap-2">
               <JapaneseText className="text-lg">
                 {ex.ja.slice(0, ex.start)}
-                <span className="underline decoration-primary decoration-2 underline-offset-4">
+                <span className="underline decoration-matcha decoration-2 underline-offset-4">
                   {ex.ja.slice(ex.start, ex.start + ex.length)}
                 </span>
                 {ex.ja.slice(ex.start + ex.length)}
@@ -168,7 +170,7 @@ export function ItemHeading({ item, children }: { item: ItemDetailDto; children?
   return (
     <header className="flex flex-col gap-3">
       <div className="flex items-center gap-2 text-xs text-muted-foreground">
-        <span>{t.type[item.type] ?? item.type}</span>
+        <Pill tone={TYPE_FLAVOR[item.type]}>{t.type[item.type] ?? item.type}</Pill>
         <JlptBadge level={item.jlptLevel} />
         <RegisterTag register={item.register} />
         {item.status && <span>· {t.status[item.status]}</span>}

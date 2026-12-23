@@ -31,7 +31,7 @@ export function AccuracyRow({
       <span className="min-w-0 truncate text-sm">{label}</span>
       <div className="relative h-1 overflow-hidden rounded-sm bg-border" aria-hidden="true">
         <div
-          className={cn('absolute inset-y-0 left-0', muted ? 'bg-growth/40' : 'bg-growth')}
+          className={cn('absolute inset-y-0 left-0', muted ? 'bg-matcha/40' : 'bg-matcha')}
           style={{ width: `${pct}%` }}
         />
       </div>
