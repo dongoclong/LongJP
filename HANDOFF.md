@@ -8,7 +8,7 @@
 
 - **Milestone:** M7 – Nội dung N4, N3, BrSE + thi thử. PR #25 `m7-grammar-usage` đã merge 2026-12-23.
 - **Branch:** `m7-content` – **Long chốt 2026-12-23: phần còn lại của M7 làm hết trên branch này, một PR, mỗi mục một commit** (không tách PR nhỏ; Long bảo làm liên tục, không cần confirm từng bước – chi tiết agent chọn mặc định, ghi vào specs).
-- **Bước đang làm:** B3b – mẹo N3: `content/rules/n3.yaml` + `rules:` trong `content/curriculum/n3.yaml`.
+- **Bước đang làm:** B3c – ngữ pháp N3 nháp `content/grammar/n3.yaml` theo thứ tự `content/syllabus/n3.yaml` (120 điểm), mỗi nhóm ~20 điểm một commit; dạng như `content/grammar/n4.yaml`.
 - **Bước tiếp theo:** B4.
 
 ## Kế hoạch của bước/task hiện tại
@@ -19,7 +19,7 @@ Thứ tự theo roadmap M7; mỗi mục: specs (nếu cần chốt chi tiết) �
 - [x] B2 Nói với AI (G8b)
 - [ ] B3 Danh sách + rule + checklist N4, rồi N3 (specs S19 "Chi tiết (d)")
   - [x] B3a mẹo N4 (11 mẹo: 4 bộ thủ, 2 thành phần chỉ âm, 5 ngữ pháp dễ nhầm) (`content/rules/n4.yaml`) + gắn vào `content/curriculum/n4.yaml`
-  - [ ] B3b mẹo N3 (`content/rules/n3.yaml`) + gắn vào giáo trình N3
+  - [x] B3b mẹo N3 (12 mẹo: 5 bộ thủ, 3 thành phần chỉ âm, 4 ngữ pháp dễ nhầm) (`content/rules/n3.yaml`) + gắn vào giáo trình N3
   - [ ] B3c ngữ pháp N3 nháp (`content/grammar/n3.yaml`, 120 điểm, theo nhóm bài)
   - [ ] B3d mẫu câu tình huống N3 (`content/phrases/usage-n3.yaml`)
 - [ ] B4 Track BrSE còn lại: email mẫu, câu họp, 報連相, kính ngữ

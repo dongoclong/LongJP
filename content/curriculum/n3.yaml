@@ -13,7 +13,7 @@ lessons:
       - { id: "g:koto-ni-naru", pattern: "～ことになる" }
       - { id: "g:koto-ni-shite-iru", pattern: "～ことにしている" }
       - { id: "g:koto-ni-natte-iru", pattern: "～ことになっている" }
-    rules: []
+    rules: ["r:radical-strike", "r:grammar-suru-naru"]
     kanji: ["k:政", "k:議", "k:民", "k:連", "k:対", "k:部", "k:合", "k:市", "k:内", "k:相", "k:定", "k:回", "k:選"]
     vocab:
       - { form: "合図", reading: "あいず" }
@@ -186,7 +186,7 @@ lessons:
       - { id: "g:beki-dewa-nai", pattern: "～べきではない" }
       - { id: "g:hazu-ga-nai", pattern: "～はずがない" }
       - { id: "g:mono-da", pattern: "～ものだ" }
-    rules: []
+    rules: ["r:radical-heart-side", "r:grammar-wake-hazu"]
     kanji: ["k:当", "k:約", "k:首", "k:法", "k:性", "k:要", "k:制", "k:治", "k:務", "k:成", "k:期", "k:取"]
     vocab:
       - { form: "当たる", reading: "あたる" }
@@ -269,7 +269,7 @@ lessons:
       - { id: "g:te-bakari-iru", pattern: "～てばかりいる" }
       - { id: "g:bakari-de-naku", pattern: "～ばかりでなく" }
       - { id: "g:dake-de-naku", pattern: "～だけでなく" }
-    rules: []
+    rules: ["r:radical-hand"]
     kanji: ["k:都", "k:和", "k:機", "k:平", "k:加", "k:受", "k:続", "k:進", "k:数", "k:記", "k:初", "k:指"]
     vocab:
       - { form: "受け取る", reading: "うけとる" }
@@ -424,7 +424,7 @@ lessons:
       - { id: "g:tokoro-wo", pattern: "～ところを" }
       - { id: "g:saichuu-ni", pattern: "～最中に" }
       - { id: "g:totan-ni", pattern: "～たとたん（に）" }
-    rules: []
+    rules: ["r:radical-hill", "r:phonetic-han"]
     kanji: ["k:予", "k:向", "k:際", "k:勝", "k:面", "k:告", "k:反", "k:判", "k:認", "k:参", "k:利", "k:組"]
     vocab:
       - { form: "勝ち", reading: "かち" }
@@ -732,7 +732,7 @@ lessons:
       - { id: "g:ni-totte", pattern: "～にとって" }
       - { id: "g:ni-shite-wa", pattern: "～にしては" }
       - { id: "g:wari-ni", pattern: "～わりに" }
-    rules: []
+    rules: ["r:phonetic-hou"]
     kanji: ["k:過", "k:局", "k:放", "k:常", "k:状", "k:球", "k:職", "k:与", "k:供", "k:役", "k:構", "k:割"]
     vocab:
       - { form: "与える", reading: "あたえる" }
@@ -878,7 +878,7 @@ lessons:
       - { id: "g:rashii-typical", pattern: "～らしい（đúng chất）" }
       - { id: "g:mitai-like", pattern: "～みたいだ（giống như）" }
       - { id: "g:you-ni-mieru", pattern: "～ように見える" }
-    rules: []
+    rules: ["r:radical-altar"]
     kanji: ["k:神", "k:番", "k:規", "k:術", "k:備", "k:宅", "k:害", "k:配", "k:警", "k:育", "k:席", "k:訪"]
     vocab:
       - { form: "一番", reading: "いちばん" }
@@ -1214,7 +1214,7 @@ lessons:
       - { id: "g:sasete-morau", pattern: "～させてもらう" }
       - { id: "g:sasete-kudasai", pattern: "～させてください" }
       - { id: "g:sasete-oku", pattern: "～させておく" }
-    rules: []
+    rules: ["r:phonetic-seki"]
     kanji: ["k:満", "k:敗", "k:値", "k:突", "k:光", "k:路", "k:科", "k:積", "k:他", "k:処", "k:太", "k:客"]
     vocab:
       - { form: "価値", reading: "かち" }
@@ -1420,7 +1420,7 @@ lessons:
       - { id: "g:you-da-guess", pattern: "～ようだ／みたいだ（suy đoán）" }
       - { id: "g:ni-chigainai", pattern: "～に違いない" }
       - { id: "g:to-wa-kagiranai", pattern: "～とは限らない" }
-    rules: []
+    rules: ["r:grammar-guess", "r:grammar-hearsay"]
     kanji: ["k:馬", "k:愛", "k:富", "k:彼", "k:未", "k:舞", "k:亡", "k:冷", "k:適", "k:婦", "k:寄", "k:込"]
     vocab:
       - { form: "愛", reading: "あい" }
