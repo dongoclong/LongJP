@@ -33,7 +33,7 @@
   source: ai-draft
   reviewed: false
 
-- form: 上る
+- form: 上がる
   reading: あがる
   meaningsVi: [ đi lên, vào (nhà), lên lớp ]
   source: ai-draft
@@ -83,7 +83,7 @@
 
 - form: 謝る
   reading: あやまる
-  meaningsVi: [ xin lỗi, từ chối ]
+  meaningsVi: [ xin lỗi ]
   source: ai-draft
   reviewed: false
 
@@ -275,7 +275,7 @@
 
 - form: 受ける
   reading: うける
-  meaningsVi: [ nhận, đón (bóng), chịu (tác động) ]
+  meaningsVi: [ nhận, dự (thi), chịu (tác động) ]
   source: ai-draft
   reviewed: false
 
@@ -561,7 +561,7 @@
   source: ai-draft
   reviewed: false
 
-- form: 落る
+- form: 落ちる
   reading: おちる
   meaningsVi: [ rơi, rớt, giảm ]
   source: ai-draft
@@ -585,7 +585,7 @@
   source: ai-draft
   reviewed: false
 
-- form: 落す
+- form: 落とす
   reading: おとす
   meaningsVi: [ đánh rơi, làm mất, tẩy (bẩn) ]
   source: ai-draft
@@ -785,7 +785,7 @@
 
 - form: 課長
   reading: かちょう
-  meaningsVi: [ trưởng phòng, trưởng bộ phận ]
+  meaningsVi: [ trưởng phòng ]
   source: ai-draft
   reviewed: false
 
@@ -795,7 +795,7 @@
   source: ai-draft
   reviewed: false
 
-- form: 御主人
+- form: ご主人
   reading: ごしゅじん
   meaningsVi: [ chồng (của chị/bà), ông nhà ]
   source: ai-draft
@@ -833,7 +833,7 @@
 
 - form: 以下
   reading: いか
-  meaningsVi: [ dưới, trở xuống, sau đây ]
+  meaningsVi: [ trở xuống, không quá, sau đây ]
   source: ai-draft
   reviewed: false
 
@@ -845,7 +845,7 @@
 
 - form: 以上
   reading: いじょう
-  meaningsVi: [ trên, trở lên, trên đây ]
+  meaningsVi: [ trở lên, từ … trở lên, trên đây ]
   source: ai-draft
   reviewed: false
 
@@ -1031,7 +1031,7 @@
 
 - form: 季節
   reading: きせつ
-  meaningsVi: [ mùa, thời tiết trong năm ]
+  meaningsVi: [ mùa, mùa trong năm ]
   source: ai-draft
   reviewed: false
 
@@ -1065,7 +1065,7 @@
   source: ai-draft
   reviewed: false
 
-- form: 決る
+- form: 決まる
   reading: きまる
   meaningsVi: [ được quyết định, cố định, đã định ]
   source: ai-draft
@@ -1485,7 +1485,7 @@
   source: ai-draft
   reviewed: false
 
-- form: 集る
+- form: 集まる
   reading: あつまる
   meaningsVi: [ tập trung, tụ tập ]
   source: ai-draft
@@ -1563,7 +1563,7 @@
   source: ai-draft
   reviewed: false
 
-- form: 下る
+- form: 下がる
   reading: さがる
   meaningsVi: [ xuống, giảm, lùi lại ]
   source: ai-draft
@@ -1599,7 +1599,7 @@
   source: ai-draft
   reviewed: false
 
-- form: さ来月
+- form: 再来月
   reading: さらいげつ
   meaningsVi: [ tháng sau nữa ]
   source: ai-draft
@@ -2079,12 +2079,6 @@
   source: ai-draft
   reviewed: false
 
-- form: そう
-  reading: そう
-  meaningsVi: [ trông có vẻ, hình như ]
-  source: ai-draft
-  reviewed: false
-
 - form: 建てる
   reading: たてる
   meaningsVi: [ xây, xây dựng ]
@@ -2271,7 +2265,7 @@
   source: ai-draft
   reviewed: false
 
-- form: 起す
+- form: 起こす
   reading: おこす
   meaningsVi: [ dựng dậy, đánh thức, gây ra ]
   source: ai-draft
@@ -2331,7 +2325,7 @@
   source: ai-draft
   reviewed: false
 
-- form: 楽む
+- form: 楽しむ
   reading: たのしむ
   meaningsVi: [ tận hưởng, vui, mong chờ ]
   source: ai-draft
@@ -2423,7 +2417,7 @@
 
 - form: 親
   reading: おや
-  meaningsVi: [ bố mẹ, cha mẹ, nhà cái ]
+  meaningsVi: [ bố mẹ, cha mẹ ]
   source: ai-draft
   reviewed: false
 
@@ -2883,7 +2877,7 @@
   source: ai-draft
   reviewed: false
 
-- form: さ来週
+- form: 再来週
   reading: さらいしゅう
   meaningsVi: [ tuần sau nữa ]
   source: ai-draft
@@ -3173,7 +3167,7 @@
 
 - form: 部長
   reading: ぶちょう
-  meaningsVi: [ trưởng phòng, trưởng ban, trưởng câu lạc bộ ]
+  meaningsVi: [ trưởng bộ phận, trưởng ban, trưởng câu lạc bộ ]
   source: ai-draft
   reviewed: false
 
@@ -3189,7 +3183,7 @@
   source: ai-draft
   reviewed: false
 
-- form: 舟
+- form: 船
   reading: ふね
   meaningsVi: [ thuyền, tàu ]
   source: ai-draft

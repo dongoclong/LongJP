@@ -45,7 +45,7 @@ Hiện trạng (chụp 2026-12-23): gần như chỉ trắng/xám; nav trái ch�
 ## Đang chờ Long
 
 - Sau khi pull `m7-ui-refresh`: `pnpm content:build` (cột `kanji_ref.han_viet` cho chip Hán Việt của kanji ngoài bộ học; content.db cũ vẫn chạy, chỉ thiếu chip đó).
-- **Duyệt nghĩa Việt nháp N5 (654) + N4 (621) + N3 (1640)** (`content/overrides/meanings-vi/n5|n4|n3.yaml`, Claude soạn trong phiên chat 2026-12-23 theo yêu cầu Long – không cần API key): Cài đặt → Duyệt nghĩa tiếng Việt → commit file + `pnpm content:build`. 19 từ kana ghép nhầm mục JMdict bị bỏ trống (N5 8, N4 5, N3 6 – roadmap Đề xuất). Bảng xem nhanh cả 2 915 từ để đánh dấu từ sai rồi dán lại cho Claude sửa: https://claude.ai/artifact/HDHKS2PKtPxDtgcb9RrkhS (chỉ chủ tài khoản mở được).
+- **Duyệt nghĩa Việt nháp N5 (653) + N4 (620) + N3 (1638)** (`content/overrides/meanings-vi/n5|n4|n3.yaml`, Claude soạn trong phiên chat 2026-12-23, đã sửa theo góp ý Long cùng ngày: 以下/以上, 部長/課長, 障害, bỏ nghĩa hiếm…): Cài đặt → Duyệt nghĩa tiếng Việt → commit file + `pnpm content:build`. 23 từ kana ghép nhầm mục JMdict để trống (roadmap Đề xuất). Bảng xem nhanh để đánh dấu từ sai rồi dán lại cho Claude: https://claude.ai/artifact/HDHKS2PKtPxDtgcb9RrkhS (chỉ chủ tài khoản mở được).
 - **Long chốt 2026-12-23 (ADR 012):** dịch nháp nghĩa Việt dùng **Gemini**, AI trong app vẫn Anthropic → đã code (`scripts/lib/gemini.ts`, `--provider`). Long: lấy key ở Google AI Studio → `.env` `GEMINI_API_KEY=...` → `pnpm content:draft-vi -- --level N5 --limit 100` (xem ước tính) → thêm `--yes` → duyệt ở Cài đặt → Duyệt nghĩa tiếng Việt → commit `content/overrides/meanings-vi/n5.yaml` + `pnpm content:build`. **Chưa thử với Gemini thật** (máy này không có key); model mặc định `gemini-flash-latest` – lỗi 404 model thì đặt `GEMINI_MODEL`.
 - Duyệt nháp bằng **Cài đặt → Duyệt nội dung** (thay cho sửa YAML tay): xong thì commit `content/**` + `pnpm content:build` (bài đọc `rd:` mới → `--accept-ids`).
 - Kích hoạt **Azure for Students** (Partner offers trong GitHub Education) rồi tạo máy ảo theo `docs/deploy.md` (khi D2 xong).
@@ -62,6 +62,7 @@ Hiện trạng (chụp 2026-12-23): gần như chỉ trắng/xám; nav trái ch�
 
 ## Ghi chú bàn giao (chưa có trong docs)
 
+- 2026-12-23: build gắn override nghĩa Việt của từ trong danh sách JLPT vào đúng entry mà danh sách đã chọn (từ kana như はい khớp nhiều entry – trước đó `pnpm content:build` lỗi 126 dòng sau khi thêm nháp N5–N3), và thẻ hiện cách viết common của JMdict (明い → 明るい, 散歩【さんぽする】 → 散歩【さんぽ】; 29 từ, ID không đổi) – `displayForm` trong `scripts/build/vocab.ts`, ghi ở architecture.md.
 - Long bổ sung business.md nguyên tắc 8 "Học để giao tiếp, giao tiếp phải chuẩn ngữ pháp" (2026-12-20) – mọi tính năng mới nên ưu tiên bài "nói/viết câu đúng trong tình huống" hơn trắc nghiệm.
 
 - Câu cá nhân `u:` có câu đúng nằm **đầu hàng Học mới** (S13, cũ nhất trước) – e2e dùng chung server nên `speaking.spec.ts` (tạo câu) phải chạy sau `mining.spec.ts` (kiểm tra đầu hàng). Đừng seed `u:` trong `e2e-server.ts`.

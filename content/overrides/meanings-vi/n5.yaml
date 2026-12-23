@@ -33,7 +33,7 @@
   source: ai-draft
   reviewed: false
 
-- form: 明い
+- form: 明るい
   reading: あかるい
   meaningsVi: [ sáng, sáng sủa, vui tươi ]
   source: ai-draft
@@ -63,7 +63,7 @@
   source: ai-draft
   reviewed: false
 
-- form: 朝御飯
+- form: 朝ごはん
   reading: あさごはん
   meaningsVi: [ bữa sáng, cơm sáng ]
   source: ai-draft
@@ -239,7 +239,7 @@
 
 - form: アパート
   reading: アパート
-  meaningsVi: [ chung cư, căn hộ ]
+  meaningsVi: [ nhà trọ, căn hộ cho thuê, khu căn hộ ]
   source: ai-draft
   reviewed: false
 
@@ -467,7 +467,7 @@
 
 - form: 犬
   reading: いぬ
-  meaningsVi: [ con chó, kẻ chỉ điểm ]
+  meaningsVi: [ con chó ]
   source: ai-draft
   reviewed: false
 
@@ -773,7 +773,7 @@
 
 - form: 弟
   reading: おとうと
-  meaningsVi: [ em trai, em rể, đệ tử ]
+  meaningsVi: [ em trai ]
   source: ai-draft
   reviewed: false
 
@@ -909,7 +909,7 @@
   source: ai-draft
   reviewed: false
 
-- form: 終る
+- form: 終わる
   reading: おわる
   meaningsVi: [ kết thúc, xong, hoàn thành ]
   source: ai-draft
@@ -983,13 +983,13 @@
 
 - form: 貸す
   reading: かす
-  meaningsVi: [ cho mượn, cho thuê ]
+  meaningsVi: [ cho mượn, cho vay, cho thuê ]
   source: ai-draft
   reviewed: false
 
 - form: 風
   reading: かぜ
-  meaningsVi: [ gió, phong cách, cảm cúm ]
+  meaningsVi: [ gió ]
   source: ai-draft
   reviewed: false
 
@@ -1121,7 +1121,7 @@
 
 - form: 借りる
   reading: かりる
-  meaningsVi: [ mượn, thuê, nhờ (giúp đỡ) ]
+  meaningsVi: [ mượn, vay, thuê ]
   source: ai-draft
   reviewed: false
 
@@ -1605,8 +1605,8 @@
   source: ai-draft
   reviewed: false
 
-- form: コピーする
-  reading: コピーする
+- form: コピー
+  reading: コピー
   meaningsVi: [ sao chép, phô-tô, bản sao ]
   source: ai-draft
   reviewed: false
@@ -1726,7 +1726,7 @@
   reviewed: false
 
 - form: 散歩
-  reading: さんぽする
+  reading: さんぽ
   meaningsVi: [ đi dạo, tản bộ ]
   source: ai-draft
   reviewed: false
@@ -1851,7 +1851,7 @@
   source: ai-draft
   reviewed: false
 
-- form: さ来年
+- form: 再来年
   reading: さらいねん
   meaningsVi: [ năm sau nữa ]
   source: ai-draft
@@ -2110,7 +2110,7 @@
   reviewed: false
 
 - form: 掃除
-  reading: そうじする
+  reading: そうじ
   meaningsVi: [ dọn dẹp, quét dọn ]
   source: ai-draft
   reviewed: false
@@ -2142,12 +2142,6 @@
 - form: その
   reading: その
   meaningsVi: [ đó, ấy, ờ… ]
-  source: ai-draft
-  reviewed: false
-
-- form: そば
-  reading: そば
-  meaningsVi: [ mì soba, kiều mạch ]
   source: ai-draft
   reviewed: false
 
@@ -2357,7 +2351,7 @@
 
 - form: 辞書
   reading: じしょ
-  meaningsVi: [ từ điển, đơn xin nghỉ việc ]
+  meaningsVi: [ từ điển ]
   source: ai-draft
   reviewed: false
 
@@ -2709,7 +2703,7 @@
   source: ai-draft
   reviewed: false
 
-- form: とり肉
+- form: 鶏肉
   reading: とりにく
   meaningsVi: [ thịt gà, thịt gia cầm ]
   source: ai-draft
@@ -3047,7 +3041,7 @@
 
 - form: 早い
   reading: はやい
-  meaningsVi: [ nhanh, sớm, quá sớm ]
+  meaningsVi: [ sớm, nhanh ]
   source: ai-draft
   reviewed: false
 
@@ -3201,7 +3195,7 @@
   source: ai-draft
   reviewed: false
 
-- form: 昼御飯
+- form: 昼ご飯
   reading: ひるごはん
   meaningsVi: [ bữa trưa, cơm trưa ]
   source: ai-draft
@@ -3269,7 +3263,7 @@
 
 - form: 太い
   reading: ふとい
-  meaningsVi: [ béo, dày, (giọng) trầm ]
+  meaningsVi: [ to, mập, đậm (nét), (giọng) trầm ]
   source: ai-draft
   reviewed: false
 
@@ -3317,7 +3311,7 @@
 
 - form: ペット
   reading: ペット
-  meaningsVi: [ thú cưng, kèn trumpet ]
+  meaningsVi: [ thú cưng ]
   source: ai-draft
   reviewed: false
 
@@ -3340,8 +3334,8 @@
   reviewed: false
 
 - form: 勉強
-  reading: べんきょうする
-  meaningsVi: [ học, học tập, giảm giá ]
+  reading: べんきょう
+  meaningsVi: [ học, học tập ]
   source: ai-draft
   reviewed: false
 
@@ -3471,7 +3465,7 @@
   source: ai-draft
   reviewed: false
 
-- form: 曲る
+- form: 曲がる
   reading: まがる
   meaningsVi: [ cong, rẽ, bị lệch ]
   source: ai-draft
@@ -3862,7 +3856,7 @@
   reviewed: false
 
 - form: 練習
-  reading: れんしゅうする
+  reading: れんしゅう
   meaningsVi: [ luyện tập, tập luyện ]
   source: ai-draft
   reviewed: false

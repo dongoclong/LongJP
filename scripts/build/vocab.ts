@@ -26,15 +26,27 @@ export interface ResolvedOverride {
   entSeq: number;
 }
 
-/** Overrides must resolve to exactly one entry (content/_examples/README.md); failures are build errors. */
+/** `form|reading` key of a JLPT list word, as written in the list or as shown on the card. */
+export const listedKey = (form: string, reading: string) => `${form}|${reading}`;
+
+/**
+ * An override for a JLPT list word (by the list's or the card's form + reading) belongs to the
+ * entry that word resolved to – kana words like はい match many entries. Any other override must
+ * resolve to exactly one entry (content/_examples/README.md); failures are build errors.
+ */
 export function resolveVocabOverrides(
   state: BuildState,
   overrides: VocabOverride[],
   index: WordIndex,
+  listed: ReadonlyMap<string, number> = new Map(),
 ): Map<number, ResolvedOverride> {
   const out = new Map<number, ResolvedOverride>();
   for (const override of overrides) {
-    const res = index.resolve(override.form, override.reading, { strict: true });
+    const seq = listed.get(listedKey(override.form, override.reading));
+    const res =
+      seq !== undefined
+        ? { entSeq: seq, status: 'unique' as const, candidates: [seq] }
+        : index.resolve(override.form, override.reading, { strict: true });
     if (res.entSeq === null) {
       const detail =
         res.status === 'ambiguous'
@@ -62,6 +74,38 @@ export function resolveVocabOverrides(
 
 const KANJI = /\p{Script=Han}/u;
 
+const SURU = 'する';
+
+/**
+ * Spelling and reading shown on cards. tanos writes suru-verbs as 散歩【さんぽする】 and some words
+ * with old okurigana (明い, 終る); JMdict has the noun and marks which spelling is common, so the
+ * card uses that – the typed-reading answer must not require する.
+ */
+export function displayForm(
+  listed: { form: string; reading: string },
+  word: Pick<JmdictWord, 'kanji' | 'kana'>,
+): { form: string; reading: string } {
+  const kana = word.kana.map((k) => k.text);
+  const spellings = [...word.kanji.map((k) => k.text), ...kana];
+  const stripSuru = (s: string, known: string[]) =>
+    s.endsWith(SURU) && !known.includes(s) && known.includes(s.slice(0, -SURU.length))
+      ? s.slice(0, -SURU.length)
+      : s;
+
+  const reading = stripSuru(listed.reading, kana);
+  let form = stripSuru(listed.form, spellings);
+  const applies = (kanji: string) => {
+    const entry = word.kana.find((k) => k.text === reading);
+    return !entry || entry.appliesToKanji.includes('*') || entry.appliesToKanji.includes(kanji);
+  };
+  const own = word.kanji.find((k) => k.text === form);
+  if (own && !own.common) {
+    const common = word.kanji.find((k) => k.common && applies(k.text));
+    if (common) form = common.text;
+  }
+  return { form, reading };
+}
+
 export function addVocabItems(
   state: BuildState,
   input: {
@@ -77,7 +121,11 @@ export function addVocabItems(
     const word = input.words.get(c.entSeq);
     if (!word) continue;
     const override = input.overrides.get(c.entSeq)?.override;
-    const reading = c.reading || word.kana[0]?.text || c.form;
+    const shown = displayForm(
+      { form: c.form, reading: c.reading || word.kana[0]?.text || c.form },
+      word,
+    );
+    const reading = shown.reading;
 
     const ruleIds = override?.rules ?? [];
     const firstRule = ruleIds
@@ -109,7 +157,7 @@ export function addVocabItems(
       'vocab',
       {
         entSeq: c.entSeq,
-        form: c.form,
+        form: shown.form,
         reading,
         forms: word.kanji.map((k) => k.text),
         readings: word.kana.map((k) => k.text),
@@ -121,7 +169,7 @@ export function addVocabItems(
       },
     );
 
-    for (const ch of new Set([...c.form].filter((x) => KANJI.test(x)))) {
+    for (const ch of new Set([...shown.form].filter((x) => KANJI.test(x)))) {
       if (state.items.has(`k:${ch}`)) state.addLink(id, `k:${ch}`, 'requires');
     }
     for (const req of override?.requires ?? []) state.addLink(id, req, 'requires');

@@ -1761,7 +1761,7 @@
   source: ai-draft
   reviewed: false
 
-- form: 下す
+- form: 下ろす
   reading: おろす
   meaningsVi: [ hạ xuống, cho xuống (xe), rút (tiền) ]
   source: ai-draft
@@ -3275,7 +3275,7 @@
 
 - form: 位
   reading: くらい
-  meaningsVi: [ ngôi vua, cấp bậc, địa vị ]
+  meaningsVi: [ cấp bậc, địa vị, ngôi vua ]
   source: ai-draft
   reviewed: false
 
@@ -3288,12 +3288,6 @@
 - form: グラス
   reading: グラス
   meaningsVi: [ cốc thủy tinh, thủy tinh, kính (đeo mắt) ]
-  source: ai-draft
-  reviewed: false
-
-- form: グランド
-  reading: グランド
-  meaningsVi: [ lớn, hoành tráng ]
   source: ai-draft
   reviewed: false
 
@@ -4139,7 +4133,7 @@
 
 - form: 付ける
   reading: つける
-  meaningsVi: [ gắn, đính, mặc/đeo ]
+  meaningsVi: [ gắn, đính kèm, mặc/đeo ]
   source: ai-draft
   reviewed: false
 
@@ -4301,7 +4295,7 @@
 
 - form: さっぱり
   reading: さっぱり
-  meaningsVi: [ sảng khoái, gọn gàng, thẳng thắn ]
+  meaningsVi: [ sảng khoái, gọn gàng, hoàn toàn (không) ]
   source: ai-draft
   reviewed: false
 
@@ -4457,7 +4451,7 @@
 
 - form: 障害
   reading: しょうがい
-  meaningsVi: [ trở ngại, khuyết tật, rối loạn ]
+  meaningsVi: [ sự cố (hệ thống), trở ngại, khuyết tật ]
   source: ai-draft
   reviewed: false
 
@@ -5897,7 +5891,7 @@
 
 - form: 台
   reading: だい
-  meaningsVi: [ bệ, giá, đế ]
+  meaningsVi: [ "chiếc (đếm máy, xe)", bệ, giá đỡ ]
   source: ai-draft
   reviewed: false
 
@@ -6174,12 +6168,6 @@
 - form: たっぷり
   reading: たっぷり
   meaningsVi: [ đầy ắp, dư dả, rộng rãi ]
-  source: ai-draft
-  reviewed: false
-
-- form: たとえ
-  reading: たとえ
-  meaningsVi: [ ví dụ, phép so sánh, ngụ ngôn ]
   source: ai-draft
   reviewed: false
 
@@ -6711,9 +6699,9 @@
   source: ai-draft
   reviewed: false
 
-- form: 釣
+- form: 釣り
   reading: つり
-  meaningsVi: [ câu cá, tiền thối, câu view ]
+  meaningsVi: [ câu cá, tiền thối ]
   source: ai-draft
   reviewed: false
 
@@ -6999,7 +6987,7 @@
   source: ai-draft
   reviewed: false
 
-- form: 年寄
+- form: 年寄り
   reading: としより
   meaningsVi: [ người già, người cao tuổi ]
   source: ai-draft
@@ -7011,7 +6999,7 @@
   source: ai-draft
   reviewed: false
 
-- form: 人込み
+- form: 人ごみ
   reading: ひとごみ
   meaningsVi: [ đám đông, chỗ đông người ]
   source: ai-draft
@@ -7259,7 +7247,7 @@
 
 - form: 虎
   reading: とら
-  meaningsVi: [ con hổ, kẻ say rượu ]
+  meaningsVi: [ con hổ ]
   source: ai-draft
   reviewed: false
 
@@ -7607,7 +7595,7 @@
 
 - form: 入場
   reading: にゅうじょう
-  meaningsVi: [ vào cửa, vào sân, nhập trường ]
+  meaningsVi: [ vào cửa, vào sân, vào hội trường ]
   source: ai-draft
   reviewed: false
 
@@ -9027,7 +9015,7 @@
   source: ai-draft
   reviewed: false
 
-- form: 濠
+- form: 堀
   reading: ほり
   meaningsVi: [ hào (quanh thành), kênh ]
   source: ai-draft

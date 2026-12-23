@@ -23,6 +23,6 @@ Quy tắc chung (chi tiết: `docs/specs.md` S6, `CLAUDE.md` mục "Dữ liệu 
 - Rule có thể có `match` (bộ lọc thành viên từ dữ liệu import – specs.md S17) và ví dụ từ vựng dạng `{ form, reading, note }`.
 - Câu hỏi ngữ pháp có thể có `contrastWith: "g:<slug>"` → dùng cho thẻ `grammar-contrast` (specs.md S4.4, S5). Phrase có thể có `accepted: [...]` (biến thể tự nhiên cùng văn phong) cho `phrase-recall`.
 - Trường `source`: `own` (Long tự viết), `ai-draft` (AI nháp), `tatoeba:<id>`, `import` (sinh từ JMdict/KANJIDIC2).
-- **Từ vựng không tham chiếu bằng `ent_seq` viết tay.** Override từ vựng dùng cặp `form` + `reading`; build tự tra ra `ent_seq`. Tra ra 0 hoặc > 1 entry → build lỗi.
+- **Từ vựng không tham chiếu bằng `ent_seq` viết tay.** Override từ vựng dùng cặp `form` + `reading`; build tự tra ra `ent_seq`. Tra ra 0 hoặc > 1 entry → build lỗi – trừ khi `form` + `reading` trùng một từ trong `content/lists/` (theo cách viết của danh sách hoặc cách viết trên thẻ): khi đó override gắn vào đúng entry mà từ đó đã được chọn (từ kana như はい, もう khớp nhiều entry).
 - Kanji tham chiếu bằng chính ký tự (`k:晴`).
 - Mẫu có thể trỏ tới ID không có trong thư mục mẫu (ví dụ `r:cushion-words`). Với mẫu chỉ kiểm tra **schema**; kiểm tra tham chiếu chéo chỉ chạy trên nội dung thật.

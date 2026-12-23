@@ -233,7 +233,7 @@ Không bao giờ dùng ID tự tăng của SQLite cho nội dung. Đổi slug = 
 - Tạo bảng cho `content.db`: dùng drizzle-kit **generate** từ `content-schema.ts` ra một file SQL (`packages/db/content-sql/schema.sql`, commit), script build chạy file đó trên DB trống. Không dùng migration tăng dần cho content.
 - JMdict thỉnh thoảng gộp/xóa entry → `ent_seq` cũ có thể biến mất. Build so với danh sách ID của lần build trước (`content/ids.snapshot.txt`, commit) và **báo lỗi** nếu có ID biến mất; card ở `user.db` trỏ tới ID không còn → tự `suspended`, không làm vỡ app.
 - Build kiểm tra đồ thị `requires`: không có vòng, không trỏ tới item ngoài bộ nội dung.
-- Từ vựng trong `content/lists/` tra JMdict theo `form` + `reading`; nhiều entry khớp → chọn entry common có `ent_seq` nhỏ nhất và ghi vào báo cáo (override thì phải khớp đúng một entry, không thì build lỗi). Báo cáo đầy đủ: `data/content-build-report.json`.
+- Từ vựng trong `content/lists/` tra JMdict theo `form` + `reading`; nhiều entry khớp → chọn entry common có `ent_seq` nhỏ nhất và ghi vào báo cáo (override thì phải khớp đúng một entry, không thì build lỗi – trừ override trùng `form` + `reading` của một từ trong danh sách: gắn vào entry đã chọn cho từ đó). Thẻ hiện cách viết common của JMdict khi danh sách dùng cách viết hiếm (明い → 明るい, 終る → 終わる) và bỏ する thừa của tanos (散歩【さんぽする】 → 散歩【さんぽ】); ID vẫn là `v:<ent_seq>`. Báo cáo đầy đủ: `data/content-build-report.json`.
 - `content/syllabus/<cấp>.yaml` sinh lần đầu từ `content/lists/` bằng `pnpm --filter @nihongo/scripts run generate-syllabus <cấp>` (kanji + từ, ngữ pháp trống, `complete: false`), sau đó sửa tay.
 
 ---
