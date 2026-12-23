@@ -2382,3 +2382,478 @@
       reviewed: false
   source: ai-draft
   reviewed: false
+
+# --- Bài 26 – Kính ngữ trong công việc --------------------------------------------------------------------
+
+- id: g:sasete-itadaku
+  jlptLevel: N3
+  syllabusOrder: 101
+  tracks: [jlpt, brse]
+  register: business-spoken
+  pattern: "～させていただく"
+  structure: "V使役て形 ＋ いただく（～させていただきます）"
+  explanationVi: >
+    Khiêm nhường khi xin phép / thông báo việc mình làm: "xin phép được…". Rất hay dùng ở chỗ làm
+    (説明させていただきます). Dùng quá nhiều nghe rườm rà – việc không cần xin phép thì dùng ～いたします.
+  confusableWith: ["g:sasete-morau", "g:go-itashimasu"]
+  examples:
+    - { ja: "それでは、資料について説明させていただきます。", vi: "Sau đây tôi xin phép giải thích về tài liệu.", register: business-spoken }
+    - { ja: "本日は体調不良のため、休ませていただきます。", vi: "Hôm nay tôi xin phép nghỉ vì không khỏe.", register: formal-written }
+  questions:
+    - id: g:sasete-itadaku#q1
+      sentence: "明日の会議は欠席さ＿＿＿＿＿＿＿＿＿。"
+      vi: "Tôi xin phép vắng mặt cuộc họp ngày mai."
+      accepted: ["せていただきます"]
+      nearMiss:
+        - { answer: "せてもらいます", hint: "Với cấp trên/khách → させていただきます" }
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:o-kudasai
+  jlptLevel: N3
+  syllabusOrder: 102
+  tracks: [jlpt, brse]
+  register: business-spoken
+  pattern: "お～ください"
+  structure: "お ＋ Vます形（bỏ ます）＋ ください／ご ＋ N（漢語）＋ ください"
+  explanationVi: >
+    Tôn kính khi nhờ/mời khách làm gì: お待ちください, ご確認ください. Lịch sự hơn ～てください. Động từ gốc Hán dùng ご
+    (ご連絡ください).
+  confusableWith: ["g:go-itashimasu"]
+  examples:
+    - { ja: "少々お待ちください。", vi: "Xin vui lòng đợi một chút.", register: business-spoken }
+    - { ja: "添付ファイルをご確認ください。", vi: "Xin vui lòng kiểm tra file đính kèm.", register: formal-written }
+  questions:
+    - id: g:o-kudasai#q1
+      sentence: "こちらの席にお座り＿＿＿＿＿。"
+      vi: "Mời anh ngồi ghế này."
+      accepted: ["ください"]
+      source: ai-draft
+      reviewed: false
+    - id: g:o-kudasai#q2
+      sentence: "ご不明な点があれば、ご連絡＿＿＿＿＿。"
+      vi: "Nếu có điểm nào chưa rõ xin vui lòng liên lạc."
+      accepted: ["ください"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:go-itashimasu
+  jlptLevel: N3
+  syllabusOrder: 103
+  tracks: [jlpt, brse]
+  register: business-spoken
+  pattern: "ご～いたします"
+  structure: "お ＋ Vます形（bỏ ます）／ご ＋ N（漢語）＋ いたします"
+  explanationVi: >
+    Khiêm nhường ngữ mạnh cho việc mình làm cho khách/cấp trên: ご案内いたします, お送りいたします. Khiêm hơn お～します
+    (N4).
+  confusableWith: ["g:o-kudasai", "g:sasete-itadaku"]
+  examples:
+    - { ja: "会議室までご案内いたします。", vi: "Tôi xin dẫn anh đến phòng họp.", register: business-spoken }
+    - { ja: "詳細は改めてご連絡いたします。", vi: "Chi tiết tôi sẽ liên lạc lại sau ạ.", register: formal-written }
+  questions:
+    - id: g:go-itashimasu#q1
+      sentence: "資料は後ほどメールでお送り＿＿＿＿＿。"
+      vi: "Tài liệu lát nữa tôi xin gửi qua mail."
+      accepted: ["いたします"]
+      nearMiss:
+        - { answer: "します", hint: "Gửi cho khách → khiêm nhường mạnh: お送りいたします" }
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:de-gozaimasu
+  jlptLevel: N3
+  syllabusOrder: 104
+  tracks: [jlpt, brse]
+  register: business-spoken
+  pattern: "～でございます"
+  structure: "N／な形 ＋ でございます"
+  explanationVi: >
+    Dạng lịch sự cao của です (thể lịch sự trang trọng – 丁重語): dùng khi tiếp khách, nghe điện thoại:
+    ABC社でございます. Không dùng cho hành động của khách.
+  examples:
+    - { ja: "はい、ABC株式会社でございます。", vi: "Vâng, công ty ABC xin nghe.", register: business-spoken }
+    - { ja: "お手洗いはあちらでございます。", vi: "Nhà vệ sinh ở phía kia ạ.", register: business-spoken }
+  questions:
+    - id: g:de-gozaimasu#q1
+      sentence: "担当の田中＿＿＿＿＿＿＿。"
+      vi: "Tôi là Tanaka, người phụ trách ạ."
+      accepted: ["でございます"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+# --- Bài 27 – Văn viết trang trọng ------------------------------------------------------------------------
+
+- id: g:de-aru
+  jlptLevel: N3
+  syllabusOrder: 105
+  tracks: [jlpt, brse]
+  register: formal-written
+  pattern: "～である"
+  structure: "N／な形 ＋ である"
+  explanationVi: >
+    Thể "である" của văn viết (luận văn, báo cáo, spec): thay cho だ／です. Không dùng trong nói chuyện hay
+    mail lịch sự.
+  examples:
+    - { ja: "本システムの目的は、業務の効率化である。", vi: "Mục đích của hệ thống này là hiệu quả hóa nghiệp vụ.", register: formal-written }
+    - { ja: "この方法は安全であるが、時間がかかる。", vi: "Phương pháp này an toàn nhưng tốn thời gian.", register: formal-written }
+  questions:
+    - id: g:de-aru#q1
+      sentence: "入力値のチェックは必須＿＿＿＿。"
+      vi: "Việc kiểm tra giá trị nhập là bắt buộc."
+      accepted: ["である"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:zu-ni
+  jlptLevel: N3
+  syllabusOrder: 106
+  tracks: [jlpt, brse]
+  register: neutral
+  pattern: "～ずに"
+  structure: "Vない形（bỏ ない）＋ ずに（する → せずに）"
+  explanationVi: >
+    Không… mà (làm việc khác) – văn viết của ～ないで. する thành せずに.
+  examples:
+    - { ja: "朝ご飯を食べずに会社へ行った。", vi: "Tôi đi làm mà không ăn sáng.", register: neutral }
+    - { ja: "確認せずにリリースしてはいけない。", vi: "Không được release mà không kiểm tra.", register: formal-written }
+  questions:
+    - id: g:zu-ni#q1
+      sentence: "辞書を使わ＿＿＿、この文を読んでください。"
+      vi: "Hãy đọc câu này mà không dùng từ điển."
+      accepted: ["ずに", "ないで"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:ni-tsuki
+  jlptLevel: N3
+  syllabusOrder: 107
+  tracks: [jlpt, brse]
+  register: formal-written
+  pattern: "～につき"
+  structure: "N ＋ につき"
+  explanationVi: >
+    Văn bản thông báo: (1) vì, do (lý do): 工事中につき = vì đang thi công. (2) cho mỗi (đơn vị): 一人につき二枚.
+  examples:
+    - { ja: "本日は定休日につき、お休みです。", vi: "Hôm nay là ngày nghỉ định kỳ nên cửa hàng nghỉ.", register: formal-written }
+    - { ja: "参加費は一人につき千円です。", vi: "Phí tham gia là 1.000 yên mỗi người.", register: formal-written }
+  questions:
+    - id: g:ni-tsuki#q1
+      sentence: "メンテナンス中＿＿＿、ご利用いただけません。"
+      vi: "Vì đang bảo trì nên không thể sử dụng."
+      accepted: ["につき", "のため"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:tame-reason
+  jlptLevel: N3
+  syllabusOrder: 108
+  tracks: [jlpt, brse]
+  register: formal-written
+  pattern: "～ため（nguyên nhân, văn viết）"
+  structure: "普通形（な形：な／N：の）＋ ため（に）"
+  explanationVi: >
+    Vì, do (nguyên nhân – văn viết, trang trọng, thông báo, báo cáo sự cố). Khác ために chỉ mục đích (N4):
+    ở đây vế trước là nguyên nhân.
+  confusableWith: ["g:tame-ni"]
+  examples:
+    - { ja: "大雪のため、電車が遅れています。", vi: "Do tuyết lớn, tàu đang chậm.", register: formal-written }
+    - { ja: "サーバー障害のため、サービスを一時停止しております。", vi: "Do sự cố server, dịch vụ tạm dừng.", register: formal-written }
+  questions:
+    - id: g:tame-reason#q1
+      sentence: "システム更新の＿＿＿、明日は利用できません。"
+      vi: "Do cập nhật hệ thống, ngày mai không thể sử dụng."
+      accepted: ["ため", "ために"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+# --- Bài 28 – Từ nối trong văn bản ------------------------------------------------------------------------
+
+- id: g:sono-tame
+  jlptLevel: N3
+  syllabusOrder: 109
+  tracks: [jlpt, brse]
+  register: formal-written
+  pattern: "そのため"
+  structure: "文。そのため、文。"
+  explanationVi: >
+    Vì vậy, do đó (từ nối đầu câu, văn viết, báo cáo): câu trước là nguyên nhân, câu sau là kết quả.
+    Trang trọng hơn だから.
+  examples:
+    - { ja: "昨夜サーバーが停止しました。そのため、データの一部が失われました。", vi: "Đêm qua server dừng. Vì vậy một phần dữ liệu đã bị mất.", register: formal-written }
+    - { ja: "担当者が不在です。そのため、回答は明日になります。", vi: "Người phụ trách vắng mặt. Do đó câu trả lời sẽ là ngày mai.", register: formal-written }
+  questions:
+    - id: g:sono-tame#q1
+      sentence: "仕様が変更されました。＿＿＿＿、スケジュールを見直します。"
+      vi: "Spec đã thay đổi. Vì vậy chúng tôi sẽ xem lại lịch."
+      accepted: ["そのため", "したがって"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:sore-nanoni
+  jlptLevel: N3
+  syllabusOrder: 110
+  tracks: [jlpt]
+  register: neutral
+  pattern: "それなのに"
+  structure: "文。それなのに、文。"
+  explanationVi: >
+    Vậy mà, thế mà (từ nối, ngạc nhiên/bất mãn vì kết quả trái mong đợi).
+  examples:
+    - { ja: "一生懸命勉強した。それなのに、試験に落ちた。", vi: "Đã học hết sức. Vậy mà vẫn trượt.", register: neutral }
+    - { ja: "何度も説明した。それなのに、まだ分かってもらえない。", vi: "Đã giải thích nhiều lần. Thế mà vẫn chưa được hiểu.", register: neutral }
+  questions:
+    - id: g:sore-nanoni#q1
+      sentence: "約束の時間に行った。＿＿＿＿＿、誰も来なかった。"
+      vi: "Tôi đến đúng giờ hẹn. Vậy mà không ai đến."
+      accepted: ["それなのに", "なのに"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:tokoroga
+  jlptLevel: N3
+  syllabusOrder: 111
+  tracks: [jlpt]
+  register: neutral
+  pattern: "ところが"
+  structure: "文。ところが、文。"
+  explanationVi: >
+    Thế nhưng, nhưng rồi (kết quả bất ngờ, trái với dự đoán – kể chuyện). Vế sau không dùng ý chí của
+    người nói.
+  examples:
+    - { ja: "天気予報では晴れだった。ところが、午後から雨が降り出した。", vi: "Dự báo là trời nắng. Thế nhưng từ chiều lại đổ mưa.", register: neutral }
+    - { ja: "簡単な修正だと思った。ところが、三日もかかった。", vi: "Tưởng là sửa đơn giản. Thế nhưng mất tận ba ngày.", register: neutral }
+  questions:
+    - id: g:tokoroga#q1
+      sentence: "すぐ終わると思っていた。＿＿＿＿、問題が次々に出てきた。"
+      vi: "Tưởng là xong ngay. Thế nhưng vấn đề cứ lần lượt xuất hiện."
+      accepted: ["ところが"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:soretomo
+  jlptLevel: N3
+  syllabusOrder: 112
+  tracks: [jlpt, brse]
+  register: neutral
+  pattern: "それとも"
+  structure: "文か。それとも、文か。"
+  explanationVi: >
+    Hay là (hỏi lựa chọn giữa hai khả năng). Dùng trong câu hỏi, không dùng cho câu kể (câu kể dùng
+    または).
+  examples:
+    - { ja: "会議は対面にしますか。それとも、オンラインにしますか。", vi: "Cuộc họp làm trực tiếp, hay là online ạ?", register: business-spoken }
+    - { ja: "コーヒーにする？それとも紅茶？", vi: "Uống cà phê nhé? Hay là trà?", register: casual }
+  questions:
+    - id: g:soretomo#q1
+      sentence: "今日送りますか。＿＿＿＿、明日でもいいですか。"
+      vi: "Hôm nay gửi ạ? Hay là ngày mai cũng được?"
+      accepted: ["それとも"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+# --- Bài 29 – Văn nói tự nhiên ----------------------------------------------------------------------------
+
+- id: g:kana
+  jlptLevel: N3
+  syllabusOrder: 113
+  tracks: [jlpt]
+  register: casual
+  pattern: "～かな"
+  structure: "普通形 ＋ かな"
+  explanationVi: >
+    Tự hỏi, phân vân (nói một mình hoặc với người thân): "…nhỉ?". ～ないかな = mong là… Lịch sự hơn: ～でしょうか.
+  examples:
+    - { ja: "明日は晴れるかな。", vi: "Mai trời có nắng không nhỉ.", register: casual }
+    - { ja: "早くバスが来ないかな。", vi: "Mong xe buýt đến nhanh.", register: casual }
+  questions:
+    - id: g:kana#q1
+      sentence: "この答えで合っている＿＿。"
+      vi: "Câu trả lời này đúng không nhỉ."
+      accepted: ["かな"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:ja-nai-ka
+  jlptLevel: N3
+  syllabusOrder: 114
+  tracks: [jlpt]
+  register: casual
+  pattern: "～じゃないか"
+  structure: "普通形 ＋ じゃないか／ではないか"
+  explanationVi: >
+    (1) Chẳng phải là… sao (nhắc, trách nhẹ, ngạc nhiên): 言ったじゃないか. (2) V意向形 + じゃないか: rủ rê mạnh
+    (やろうじゃないか).
+  examples:
+    - { ja: "だから言ったじゃないか。", vi: "Đã bảo rồi còn gì.", register: casual }
+    - { ja: "なんだ、田中じゃないか。久しぶり。", vi: "Ơ, Tanaka đấy à. Lâu quá.", register: casual }
+  questions:
+    - id: g:ja-nai-ka#q1
+      sentence: "昨日、ちゃんと説明した＿＿＿＿＿＿。"
+      vi: "Hôm qua tôi đã giải thích rõ rồi còn gì."
+      accepted: ["じゃないか", "ではないか", "じゃない"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:kke
+  jlptLevel: N3
+  syllabusOrder: 115
+  tracks: [jlpt]
+  register: casual
+  pattern: "～っけ"
+  structure: "普通形（Vた／だった）＋ っけ"
+  explanationVi: >
+    Hỏi lại điều mình quên/không chắc: "…nhỉ?", "…phải không ta?". Lịch sự: ～でしたっけ.
+  examples:
+    - { ja: "会議は何時からだっけ。", vi: "Họp mấy giờ ấy nhỉ?", register: casual }
+    - { ja: "あの人の名前、何でしたっけ。", vi: "Người đó tên gì nhỉ?", register: neutral }
+  questions:
+    - id: g:kke#q1
+      sentence: "締め切りは金曜日だった＿＿。"
+      vi: "Hạn chót là thứ Sáu nhỉ?"
+      accepted: ["っけ"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:n-ja-nai
+  jlptLevel: N3
+  syllabusOrder: 116
+  tracks: [jlpt]
+  register: casual
+  pattern: "～んじゃない"
+  structure: "普通形（な形・N：な）＋ んじゃない（か）"
+  explanationVi: >
+    Đưa ý kiến/phỏng đoán mềm: "chắc là… đấy nhỉ?", "chẳng phải là… sao?". Lịch sự:
+    ～んじゃないでしょうか／～のではないでしょうか.
+  examples:
+    - { ja: "その方法の方がいいんじゃない？", vi: "Cách đó tốt hơn đấy chứ nhỉ?", register: casual }
+    - { ja: "原因は設定ファイルなんじゃないでしょうか。", vi: "Nguyên nhân chẳng phải là file cấu hình sao ạ?", register: business-spoken }
+  questions:
+    - id: g:n-ja-nai#q1
+      sentence: "もう少し待った方がいい＿＿＿＿＿＿？"
+      vi: "Chờ thêm chút nữa thì hơn đấy nhỉ?"
+      accepted: ["んじゃない", "んじゃないか", "のではないか"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+# --- Bài 30 – Ngữ pháp văn bản spec (BrSE) ----------------------------------------------------------------
+
+- id: g:ni-motozuite
+  jlptLevel: N3
+  syllabusOrder: 117
+  tracks: [jlpt, brse]
+  register: formal-written
+  pattern: "～に基づいて"
+  structure: "N ＋ に基づいて／に基づくN"
+  explanationVi: >
+    Dựa trên, căn cứ vào (tài liệu, dữ liệu, quy định). Rất hay gặp trong spec, báo cáo: 仕様書に基づいて実装する.
+  examples:
+    - { ja: "要件定義書に基づいて、設計を進めます。", vi: "Chúng tôi sẽ tiến hành thiết kế dựa trên bản định nghĩa yêu cầu.", register: formal-written }
+    - { ja: "調査結果に基づく提案をまとめました。", vi: "Tôi đã tổng hợp đề xuất dựa trên kết quả khảo sát.", register: formal-written }
+  questions:
+    - id: g:ni-motozuite#q1
+      sentence: "テストケースは仕様書＿＿＿＿＿作成してください。"
+      vi: "Hãy tạo test case dựa trên bản spec."
+      accepted: ["に基づいて", "にもとづいて"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:ni-tomonai
+  jlptLevel: N3
+  syllabusOrder: 118
+  tracks: [jlpt, brse]
+  register: formal-written
+  pattern: "～に伴い"
+  structure: "N／V辞書形 ＋ の ＋ に伴い（伴って）"
+  explanationVi: >
+    Cùng với, kéo theo (một thay đổi kéo theo thay đổi khác) – thông báo, văn bản công việc: システム移行に伴い….
+  examples:
+    - { ja: "システム移行に伴い、ログイン方法が変わります。", vi: "Cùng với việc chuyển đổi hệ thống, cách đăng nhập sẽ thay đổi.", register: formal-written }
+    - { ja: "利用者の増加に伴って、サーバーを増やした。", vi: "Cùng với số người dùng tăng, chúng tôi đã tăng server.", register: formal-written }
+  questions:
+    - id: g:ni-tomonai#q1
+      sentence: "仕様変更＿＿＿＿、スケジュールを調整します。"
+      vi: "Kéo theo việc thay đổi spec, chúng tôi sẽ điều chỉnh lịch."
+      accepted: ["に伴い", "に伴って", "にともない", "にともなって"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:ni-oite
+  jlptLevel: N3
+  syllabusOrder: 119
+  tracks: [jlpt, brse]
+  register: formal-written
+  pattern: "～において"
+  structure: "N ＋ において／における N"
+  explanationVi: >
+    Tại, trong (địa điểm, lĩnh vực, thời điểm) – văn viết trang trọng của で. Bổ nghĩa danh từ: ～におけるN.
+  examples:
+    - { ja: "本番環境において、エラーが発生しました。", vi: "Đã xảy ra lỗi trên môi trường production.", register: formal-written }
+    - { ja: "IT業界における人材不足が問題になっている。", vi: "Thiếu nhân lực trong ngành IT đang là vấn đề.", register: formal-written }
+  questions:
+    - id: g:ni-oite#q1
+      sentence: "会議は本社＿＿＿＿＿行われる。"
+      vi: "Cuộc họp sẽ được tổ chức tại trụ sở chính."
+      accepted: ["において", "で"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
+
+- id: g:mono-to-suru
+  jlptLevel: N3
+  syllabusOrder: 120
+  tracks: [jlpt, brse]
+  register: formal-written
+  pattern: "～ものとする"
+  structure: "V辞書形 ＋ ものとする"
+  explanationVi: >
+    Quy định là, xem như là (văn bản hợp đồng, spec, nội quy): 入力がない場合は0とみなすものとする.
+  examples:
+    - { ja: "入力が空の場合は、エラーとして扱うものとする。", vi: "Trường hợp nhập trống thì quy định xử lý như lỗi.", register: formal-written }
+    - { ja: "本契約は一年間有効であるものとする。", vi: "Hợp đồng này có hiệu lực một năm.", register: formal-written }
+  questions:
+    - id: g:mono-to-suru#q1
+      sentence: "パスワードは8文字以上で設定する＿＿＿＿＿。"
+      vi: "Quy định mật khẩu đặt từ 8 ký tự trở lên."
+      accepted: ["ものとする"]
+      source: ai-draft
+      reviewed: false
+  source: ai-draft
+  reviewed: false
