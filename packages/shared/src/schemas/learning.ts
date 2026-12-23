@@ -134,6 +134,18 @@ export const itemDetailSchema = z.object({
       synonymsVi: strings.nullable(),
       meaningsEn: strings,
       pos: strings,
+      /** Hán Việt of each kanji of the word that the kanji table has (specs.md S20). */
+      kanjiHanViet: z.array(z.object({ char: z.string(), hanViet: strings })),
+      /** Up to 2 Tatoeba sentences, ones with Vietnamese first; word at `start`/`length` of `ja`. */
+      examples: z.array(
+        z.object({
+          id: z.string(),
+          ja: z.string(),
+          vi: z.string().nullable(),
+          start: z.number(),
+          length: z.number(),
+        }),
+      ),
     })
     .optional(),
   grammar: z
