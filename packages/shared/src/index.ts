@@ -3,6 +3,7 @@ export * from './constants';
 export * from './schemas/ai';
 export * from './schemas/auth';
 export * from './schemas/content-review';
+export * from './schemas/culture';
 export * from './schemas/curriculum';
 export * from './schemas/health';
 export * from './schemas/learning';

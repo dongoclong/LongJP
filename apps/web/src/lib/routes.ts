@@ -13,6 +13,8 @@ export const ROUTES = {
   writing: '/writing',
   reading: '/reading',
   speaking: '/speaking',
+  culture: '/culture',
+  cultureStory: (id: string) => `/culture/${encodeURIComponent(id)}`,
   meanings: '/meanings',
   contentReview: '/content-review',
   streak: '/streak',

@@ -203,7 +203,7 @@ Long chốt 2026-12-20 (specs S19): làm **màn Duyệt nội dung** trước, r
 - [x] Nói với AI (G8b) – đưa lên trước thi thử (thay hoãn tới N3 ở S18) – 2026-12-23: tab "Nói với AI" ở màn Nói, dùng máy nhập vai của Luyện viết; micro = SpeechRecognition ja-JP của trình duyệt (Space), chữ sửa được trước khi gửi, AI đọc câu bằng TTS; câu AI gợi ý → item cá nhân từng câu (specs S19 "Chi tiết (c)")
 - [x] Danh sách + rule + checklist N4, rồi N3 (`complete: true` khi đủ) – 2026-12-23 (specs S19 "Chi tiết (d)"): danh sách + checklist có từ M6.5; nháp 11 mẹo N4 + 12 mẹo N3 (bộ thủ, thành phần chỉ âm, ngữ pháp dễ nhầm – gắn vào bài), **ngữ pháp N3 đủ 120 điểm** (`content/grammar/n3.yaml`), 120 mẫu câu tình huống N3 (`usage-n3.yaml`). `complete: true` để Long đặt khi duyệt khung ngữ pháp
 - [x] Track BrSE: từ IT theo giai đoạn, email mẫu, câu họp, 報連相, kính ngữ – 2026-12-23 (specs S19 "Chi tiết (e)"): +40 mẫu câu nháp (`brse-2.yaml`, gắn vào bài), +6 đề email nháp; template tài liệu G6 vẫn hoãn
-- [ ] Culture: màn Culture + 15–20 câu chuyện (vài câu chuyện thật đã ẩn danh)
+- [x] Culture: màn Culture + 15–20 câu chuyện (vài câu chuyện thật đã ẩn danh) – 2026-12-23 (specs S19 "Chi tiết (f)"): màn `/culture` (mở từ Đọc), trang truyện + quiz tự kiểm tra, thẻ `culture-quiz`, tab Văn hóa ở Duyệt nội dung; 19 truyện nháp hư cấu. Chuyện thật: Long thêm sau
 - [ ] Ngân hàng câu hỏi cần duyệt (文脈規定, 言い換え, 用法, 文法, ★, 読解, 聴解) theo specs.md S10
 - [ ] Thi thử rút gọn 2 tuần + thi thử đầy đủ theo mốc (S9), màn kết quả so điểm sàn/điểm đỗ
 
@@ -213,6 +213,8 @@ Long chốt 2026-12-20 (specs S19): làm **màn Duyệt nội dung** trước, r
 ---
 
 ## Đề xuất (agent ghi vào đây thay vì tự làm)
+
+- (M7, 2026-12-23) Dòng "câu chuyện văn hóa chưa đọc / đọc đã lâu" trên Dashboard + thông báo (business mục 8, 10): cần lưu "đã đọc" trong user.db (migration mới).
 
 - (UI refresh, 2026-12-23) **Từ kana ghép nhầm mục JMdict** (N5 8 từ, N4 5 từ, N3 6 từ) – lộ ra khi dịch nghĩa Việt: よい → 宵 (chập tối), つける → 漬ける, どの → 殿, はく → 掃く, ほんとう → 本島, また → 股, よく → 欲, ほう → 報. N4 thêm 5: あ → 吾 (tôi), いっぱい → 一敗, かっこう → 滑降, こと → 琴, ぶどう → 武道. N3 thêm 6: しまい → 姉妹, で → 出 (sự ra), どうか → 同化, とん → 貪, ね → 根, バン → búi tóc. Long soát thêm 2026-12-23 (đã xóa nháp): N5 そば → 蕎麦 (cần 側 bên cạnh), N4 そう → 様 "trông có vẻ" (cần "như vậy"), N3 グランド → grand (cần sân vận động), たとえ → 例え (cần "dù cho"). Nghĩa thuộc entry khác nên không thêm vào nháp: コード "dây điện" (entry cord riêng), 付ける "bật đèn" (là 点ける). Thẻ học đang dạy sai nghĩa; không dịch các từ này. Long quyết: thêm override `form` + `reading` chỉ đúng mục (cùng việc "25 từ kana nhiều entry" bên dưới).
 - (UI refresh, 2026-12-23) **Từ cơ bản thiếu thẻ riêng** (Long soát): 枚, 冊 không có trong danh sách tanos N5 (chỉ có trong mẫu ngữ pháp g:counters); 速い cùng entry JMdict với 早い nên chỉ hiện ở "Cách viết khác" của 早い; おじさん xem mục "16 dòng list N5". Long quyết: thêm tay vào syllabus hay để vậy.

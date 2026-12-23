@@ -6,7 +6,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { contentSchema, contentSchemaSqlFile, migrateUserDb, openUserDb } from '@nihongo/db';
-import { passageSchema, phraseSchema } from '@nihongo/shared/content';
+import { cultureSchema, passageSchema, phraseSchema } from '@nihongo/shared/content';
 import Database from 'better-sqlite3';
 import { drizzle } from 'drizzle-orm/better-sqlite3';
 import { parse as parseYaml } from 'yaml';
@@ -34,6 +34,7 @@ export interface ContentFixture {
   exercises?: Row[];
   passages?: Row[];
   phrases?: Row[];
+  cultureStories?: Row[];
 }
 
 const TABLES: Record<keyof ContentFixture, string> = {
@@ -57,6 +58,7 @@ const TABLES: Record<keyof ContentFixture, string> = {
   exercises: 'exercises',
   passages: 'passages',
   phrases: 'phrases',
+  cultureStories: 'culture_stories',
 };
 
 const snake = (s: string) => s.replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`);
@@ -487,6 +489,38 @@ export const PHRASE_CONTENT: ContentFixture = (() => {
       situation: p.situation,
       accepted: p.accepted ?? [],
       altRegisters: p.altRegisters ?? [],
+    })),
+  };
+})();
+
+/** Culture stories of content/_examples/culture.yaml (reviewed by Long) – Culture screen (S19 f). */
+export const CULTURE_CONTENT: ContentFixture = (() => {
+  const raw = parseYaml(
+    readFileSync(new URL('../../../../content/_examples/culture.yaml', import.meta.url), 'utf8'),
+  ) as unknown[];
+  const stories = raw.map((r) => cultureSchema.parse(r));
+  return {
+    items: stories.map((c, n) =>
+      item(c.id, 'culture', `9-1-${n}`, {
+        jlptLevel: c.jlptLevel ?? null,
+        tracks: c.tracks,
+        register: c.register ?? 'neutral',
+        source: 'own',
+      }),
+    ),
+    cultureStories: stories.map((c) => ({
+      itemId: c.id,
+      topic: c.topic,
+      title: c.title,
+      titleJa: c.titleJa ?? null,
+      storyVi: c.storyVi,
+      outcomeVi: c.outcomeVi ?? null,
+      lessonVi: c.lessonVi,
+      dialogue: c.phrases,
+      dos: c.dos,
+      donts: c.donts,
+      phraseIds: c.phraseIds ?? [],
+      quiz: c.quiz,
     })),
   };
 })();

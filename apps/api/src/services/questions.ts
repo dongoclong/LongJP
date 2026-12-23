@@ -14,7 +14,7 @@ import {
 } from '@nihongo/shared';
 import { and, eq, inArray, ne } from 'drizzle-orm';
 import type { ServiceContext } from '../context';
-import { getGrammar, getKanji, getPhrase, getRule, getVocab } from './items';
+import { getCulture, getGrammar, getKanji, getPhrase, getRule, getVocab } from './items';
 
 export interface QuestionPrompt {
   /** Main thing shown: kanji, word, sentence with a blank, meaning, or the rule question. */
@@ -288,7 +288,25 @@ function questionBody(ctx: ServiceContext, card: CardRef): Omit<Question, 'rules
     };
   }
 
-  // phrase-register, culture-quiz, radical-meaning, content phrases: no such content before M7
+  if (t === 'culture-quiz') {
+    // business 7.1, specs.md S19 f: the quiz situation → pick the right way to handle it
+    const story = getCulture(ctx, card.itemId);
+    const quiz = story?.quiz as
+      | { situationVi: string; choices: string[]; answer: number }
+      | undefined;
+    const right = quiz?.choices[quiz.answer - 1];
+    if (!story || !quiz || !right) return null;
+    const random = seededRandom(`${card.id}|${card.reps}`);
+    return {
+      ...base,
+      inputMode: 'choice',
+      prompt: { text: quiz.situationVi, sub: story.title },
+      choices: shuffle([...quiz.choices], random),
+      check: { cardType: t, inputMode: 'choice', accepted: [right] },
+    };
+  }
+
+  // phrase-register, radical-meaning: no such content yet
   return null;
 }
 

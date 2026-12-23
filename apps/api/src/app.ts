@@ -7,6 +7,7 @@ import { miningRoutes } from './mining/routes';
 import type { AiProvider } from './providers/ai/provider';
 import { aiRoutes } from './routes/ai';
 import { contentReviewRoutes } from './routes/content-review';
+import { cultureRoutes } from './routes/culture';
 import { curriculumRoutes } from './routes/curriculum';
 import { dashboardRoutes, statsRoutes } from './routes/dashboard';
 import { healthRoutes } from './routes/health';
@@ -75,6 +76,7 @@ function learningRoutes(
     .route('/settings', settingsRoutes(ctx, config.TELEGRAM_ENABLED))
     .route('/writing', writingRoutes(ctx, config, ai))
     .route('/reading', readingRoutes(ctx))
+    .route('/culture', cultureRoutes(ctx))
     .route('/shadowing', shadowingRoutes(ctx))
     .route('/real-talk', realTalkRoutes(ctx))
     .route('/meanings', meaningRoutes(ctx, meaningsDir));

@@ -26,6 +26,9 @@ vi.mock('@/lib/stt', () => ({
   stt: { start: vi.fn(), stop: vi.fn(), isAvailable: vi.fn(() => true) },
 }));
 
+// generous waits: the whole monorepo runs its tests in parallel
+const WAIT = { timeout: 5000 };
+
 const SCENARIOS: SpeakingScenarios = {
   aiNotice: null,
   scenarios: [
@@ -83,7 +86,7 @@ describe('TalkPanel', () => {
   it('AI off → points to typed role-play instead', async () => {
     vi.mocked(talkApi.scenarios).mockResolvedValue({ aiNotice: 'disabled', scenarios: [] });
     renderPanel();
-    expect(await screen.findByText(/cần bật AI/)).toBeTruthy();
+    expect(await screen.findByText(/cần bật AI/, {}, WAIT)).toBeTruthy();
     expect(screen.getByRole('link', { name: /Luyện viết/ })).toBeTruthy();
   });
 
@@ -123,30 +126,35 @@ describe('TalkPanel', () => {
     });
 
     renderPanel();
-    fireEvent.click(await screen.findByText('Gọi đồ uống ở quán cà phê'));
+    fireEvent.click(await screen.findByText('Gọi đồ uống ở quán cà phê', {}, WAIT));
     fireEvent.keyDown(window, { key: 'Enter' });
-    await screen.findByText('いらっしゃいませ。ご注文は？');
+    await screen.findByText('いらっしゃいませ。ご注文は？', {}, WAIT);
     expect(tts.speak).toHaveBeenCalledWith('いらっしゃいませ。ご注文は？');
 
     fireEvent.keyDown(window, { key: ' ' });
     const input = screen.getByLabelText(/Câu bạn nói/) as HTMLInputElement;
     expect(input.value).toBe('コーヒーください');
     fireEvent.keyDown(input, { key: 'Enter' });
-    await waitFor(() => expect(talkApi.turn).toHaveBeenCalledWith(7, 'コーヒーください'));
-    await screen.findByText('はい、少々お待ちください。');
+    await waitFor(() => expect(talkApi.turn).toHaveBeenCalledWith(7, 'コーヒーください'), WAIT);
+    await screen.findByText('はい、少々お待ちください。', {}, WAIT);
 
     fireEvent.click(screen.getByRole('button', { name: 'Kết thúc' }));
-    expect(await screen.findByText('Gọi món được.')).toBeTruthy();
+    expect(await screen.findByText('Gọi món được.', {}, WAIT)).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Thêm vào hàng ôn' }));
-    await waitFor(() =>
-      expect(talkApi.addPhrase).toHaveBeenCalledWith(7, {
-        index: 0,
-        recorded: 'コーヒーください',
-        correct: 'コーヒーを一つください。',
-      }),
+    await waitFor(
+      () =>
+        expect(talkApi.addPhrase).toHaveBeenCalledWith(7, {
+          index: 0,
+          recorded: 'コーヒーください',
+          correct: 'コーヒーを一つください。',
+        }),
+      WAIT,
     );
-    expect(await screen.findByRole('button', { name: 'Đã thêm' })).toHaveProperty('disabled', true);
-  });
+    expect(await screen.findByRole('button', { name: 'Đã thêm' }, WAIT)).toHaveProperty(
+      'disabled',
+      true,
+    );
+  }, 30_000);
 
   it('no speech recognition → says so, typing still works', async () => {
     vi.mocked(stt.isAvailable).mockReturnValue(false);
@@ -154,12 +162,12 @@ describe('TalkPanel', () => {
     vi.mocked(talkApi.start).mockResolvedValue(base);
     vi.mocked(talkApi.turn).mockResolvedValue({ ...base, turnsLeft: 7 });
     renderPanel();
-    fireEvent.click(await screen.findByText('Gọi đồ uống ở quán cà phê'));
+    fireEvent.click(await screen.findByText('Gọi đồ uống ở quán cà phê', {}, WAIT));
     expect(screen.getByText(/không nhận dạng giọng nói/)).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: /Bắt đầu/ }));
-    const input = await screen.findByLabelText(/Câu bạn nói/);
+    const input = await screen.findByLabelText(/Câu bạn nói/, {}, WAIT);
     fireEvent.change(input, { target: { value: 'コーヒーください' } });
     fireEvent.keyDown(input, { key: 'Enter' });
-    await waitFor(() => expect(talkApi.turn).toHaveBeenCalledWith(7, 'コーヒーください'));
-  });
+    await waitFor(() => expect(talkApi.turn).toHaveBeenCalledWith(7, 'コーヒーください'), WAIT);
+  }, 30_000);
 });
