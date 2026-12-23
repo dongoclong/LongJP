@@ -1,0 +1,627 @@
+# Câu chuyện văn hóa công sở (business.md 7.1, specs.md S19 "Chi tiết (f)").
+# Toàn bộ là NHÁP do agent soạn (source: ai-draft, reviewed: false): tình huống chung, nhân vật hư cấu (Minh, Lan,
+# Hùng, Tuấn, Vy; 田中, 佐藤, 鈴木, 山田), không lấy từ tài liệu thật hay chuyện của ai. Long duyệt ở
+# Cài đặt → Duyệt nội dung → tab Văn hóa; chuyện thật của Long phải ẩn danh hoàn toàn trước khi thêm vào đây.
+# quiz.answer = số thứ tự (từ 1) của lựa chọn đúng.
+
+# --- 報連相 -------------------------------------------------------------------------------------------------
+
+- id: c:horenso-small-change
+  topic: horenso
+  tracks: [brse]
+  title: "Thay đổi nhỏ cũng phải báo"
+  titleJa: "小さな変更も連絡する"
+  storyVi: >
+    Khi làm màn đăng ký, Hùng thấy nút "Gửi" đặt ở góc phải khó bấm trên điện thoại nên tự chuyển xuống
+    giữa màn hình. Thay đổi nhỏ, code sửa mất năm phút, Hùng nghĩ không cần báo ai. Tuần sau, khách hàng
+    kiểm tra bản test và hỏi: 「このボタンの位置、誰が変えたんですか。」
+  outcomeVi: >
+    Vị trí nút đã được thống nhất trong tài liệu thiết kế giữa khách và bộ phận kinh doanh. Khách phải giải
+    thích lại với nội bộ, và bắt đầu nghi ngờ "còn chỗ nào bị đổi mà mình không biết".
+  lessonVi: >
+    Với khách Nhật, điều quan trọng không phải thay đổi to hay nhỏ, mà là "không có bất ngờ". Mọi chỗ khác
+    với tài liệu đều phải 連絡 (báo) trước – kể cả khi mình nghĩ là tốt hơn. Đề xuất thì được, tự quyết thì
+    không.
+  phrases:
+    - { ja: "仕様書と異なる点がありますので、ご連絡いたします。", vi: "Có điểm khác với spec nên tôi xin báo.", register: business-spoken }
+    - { ja: "ボタンの位置を変更したほうが使いやすいと思うのですが、いかがでしょうか。", vi: "Tôi nghĩ đổi vị trí nút thì dễ dùng hơn, anh thấy thế nào ạ?", register: business-spoken }
+  dos: ["Báo mọi chỗ khác tài liệu, dù nhỏ", "Đưa đề xuất kèm lý do, chờ khách đồng ý"]
+  donts: ["Tự sửa vì nghĩ là tốt hơn", "Đợi khách tự phát hiện"]
+  quiz:
+    situationVi: "Bạn thấy màu chữ cảnh báo trong spec khó đọc, đổi sang màu đậm hơn thì rõ hơn hẳn. Bạn làm gì?"
+    choices:
+      - "Đổi luôn, việc nhỏ không cần báo"
+      - "Giữ đúng spec, đồng thời đề xuất đổi màu kèm ảnh so sánh và chờ khách trả lời"
+      - "Đổi rồi ghi chú trong commit message"
+      - "Không làm gì, nói với team Việt Nam là spec chưa tốt"
+    answer: 2
+    explanationVi: "Đề xuất được hoan nghênh, nhưng quyết định là của khách. Ghi trong commit hay tự đổi đều tạo bất ngờ cho khách."
+  anonymized: true
+  source: ai-draft
+  reviewed: false
+
+- id: c:horenso-soudan-early
+  topic: horenso
+  tracks: [brse]
+  title: "Hỏi ý kiến trước khi bế tắc"
+  titleJa: "早めに相談する"
+  storyVi: >
+    Lan được giao tích hợp API thanh toán. Ngày thứ hai, Lan thấy tài liệu API không khớp với thực tế
+    nhưng ngại hỏi vì sợ bị đánh giá kém. Lan thử đủ cách suốt ba ngày. Đến buổi họp tiến độ, 田中さん hỏi:
+    「進捗はいかがですか。」 Lan mới nói là chưa chạy được.
+  outcomeVi: >
+    田中さん chỉ mất mười phút để hỏi bên cung cấp API và có câu trả lời. Ba ngày của Lan coi như mất, lịch
+    của cả team phải dời.
+  lessonVi: >
+    相談 (hỏi ý kiến) sớm không bị coi là kém, mà là biết quản lý rủi ro. Người Nhật thường mong được
+    hỏi khi mình đã thử mà vẫn kẹt khoảng nửa ngày – kèm "đã thử gì" để người kia giúp nhanh.
+  phrases:
+    - { ja: "ご相談したいことがあるのですが、少しお時間よろしいでしょうか。", vi: "Tôi có việc muốn hỏi ý kiến, anh có chút thời gian không ạ?", register: business-spoken }
+    - { ja: "ドキュメントどおりに試しましたが、エラーが出てしまいます。", vi: "Tôi đã thử đúng theo tài liệu nhưng vẫn báo lỗi.", register: business-spoken }
+  dos: ["Kẹt khoảng nửa ngày thì hỏi", "Nói rõ đã thử gì, kết quả ra sao"]
+  donts: ["Giấu đến buổi họp tiến độ", "Hỏi mà không nói mình đã thử gì"]
+  quiz:
+    situationVi: "Bạn kẹt một lỗi môi trường từ sáng, đã thử ba cách. Giờ là 2 giờ chiều. Bạn làm gì?"
+    choices:
+      - "Thử tiếp đến tối, mai mới hỏi"
+      - "Hỏi leader ngay: mô tả lỗi, ba cách đã thử, kết quả"
+      - "Chuyển sang task khác, không nói gì"
+      - "Hỏi leader 'không chạy được, làm sao ạ?'"
+    answer: 2
+    explanationVi: "Đã kẹt nửa ngày là lúc nên 相談. Kèm những gì đã thử để người kia không phải hỏi lại từ đầu."
+  anonymized: true
+  source: ai-draft
+  reviewed: false
+
+- id: c:chat-reply-close-loop
+  topic: horenso
+  tracks: [brse]
+  title: "Nhận việc qua chat phải 'đóng vòng'"
+  titleJa: "依頼には必ず返事を"
+  storyVi: >
+    佐藤さん nhắn trên chat nhờ Tuấn sửa câu thông báo lỗi. Tuấn đọc, sửa xong trong một tiếng, push code,
+    nhưng không trả lời tin nhắn. Hai ngày sau 佐藤さん nhắn lại: 「先日の件、どうなりましたか。」
+  outcomeVi: >
+    佐藤さん không biết Tuấn đã thấy tin nhắn chưa, đã làm chưa, nên phải hỏi lại và báo trễ cho khách.
+  lessonVi: >
+    Ở Nhật, nhận một yêu cầu thì trả lời hai lần: lúc nhận (承知しました – biết là đã thấy và khi nào xong)
+    và lúc xong (対応しました). Im lặng làm cho người nhờ không yên tâm, dù việc đã xong.
+  phrases:
+    - { ja: "承知しました。本日中に対応します。", vi: "Tôi đã rõ. Trong hôm nay tôi sẽ xử lý.", register: business-chat }
+    - { ja: "先ほどの件、対応が完了しました。ご確認お願いします。", vi: "Việc lúc nãy tôi đã xử lý xong. Nhờ anh kiểm tra.", register: business-chat }
+  dos: ["Trả lời ngay khi nhận, nói khi nào xong", "Báo khi xong việc"]
+  donts: ["Làm xong mà không nói", "Chỉ thả biểu tượng cảm xúc rồi im lặng"]
+  quiz:
+    situationVi: "Khách nhờ qua chat: 'Nhờ cập nhật tài liệu test trước thứ Năm.' Bạn đọc lúc thứ Ba. Bạn làm gì?"
+    choices:
+      - "Không trả lời, thứ Năm gửi tài liệu luôn"
+      - "Trả lời ngay: đã rõ, sẽ gửi trước thứ Năm; gửi xong thì báo"
+      - "Trả lời 'OK'"
+      - "Đợi họp tuần rồi nói"
+    answer: 2
+    explanationVi: "Hai lần trả lời (nhận việc và xong việc) giúp người nhờ yên tâm. 'OK' cụt lủn nghe thiếu lịch sự với khách."
+  anonymized: true
+  source: ai-draft
+  reviewed: false
+
+# --- 障害報告 ---------------------------------------------------------------------------------------------
+
+- id: c:incident-prevention
+  topic: incident
+  tracks: [brse]
+  title: "Báo cáo sự cố phải có biện pháp chống tái diễn"
+  titleJa: "再発防止策まで書く"
+  storyVi: >
+    Hệ thống gửi mail của khách bị dừng nửa ngày vì chứng chỉ hết hạn. Minh gia hạn chứng chỉ, mọi thứ chạy
+    lại, rồi gửi báo cáo: "Đã gia hạn chứng chỉ, hệ thống bình thường." 鈴木さん trả lời:
+    「では、今後同じことが起きないようにするには、どうしますか。」
+  outcomeVi: >
+    Khách không hài lòng: báo cáo chỉ nói đã sửa, không nói vì sao xảy ra và làm gì để không lặp lại.
+  lessonVi: >
+    障害報告書 (báo cáo sự cố) ở Nhật luôn có: hiện tượng, ảnh hưởng, nguyên nhân, cách xử lý tạm thời, và
+    再発防止策 (biện pháp chống tái diễn). Khách cần phần cuối để giải thích với cấp trên của họ.
+  phrases:
+    - { ja: "原因は、証明書の有効期限切れでした。", vi: "Nguyên nhân là chứng chỉ đã hết hạn.", register: formal-written }
+    - { ja: "再発防止策として、期限の30日前に通知が届くよう設定しました。", vi: "Biện pháp chống tái diễn: đã cài đặt để thông báo đến trước hạn 30 ngày.", register: formal-written }
+  dos: ["Viết đủ: hiện tượng, ảnh hưởng, nguyên nhân, xử lý, chống tái diễn", "Biện pháp cụ thể, kiểm tra được"]
+  donts: ["Chỉ báo 'đã sửa xong'", "Biện pháp chung chung như 'sẽ chú ý hơn'"]
+  quiz:
+    situationVi: "Bạn viết báo cáo sự cố do deploy nhầm file cấu hình. Câu nào nên có ở mục 再発防止策?"
+    choices:
+      - "Từ nay team sẽ cẩn thận hơn"
+      - "Thêm bước kiểm tra file cấu hình tự động trước khi deploy"
+      - "Người deploy nhầm đã được nhắc nhở"
+      - "Sự cố đã được khắc phục hoàn toàn"
+    answer: 2
+    explanationVi: "Biện pháp phải là thay đổi quy trình/công cụ kiểm tra được. 'Cẩn thận hơn' hay 'nhắc nhở' không ngăn được lần sau."
+  anonymized: true
+  source: ai-draft
+  reviewed: false
+
+- id: c:incident-apology-first
+  topic: incident
+  tracks: [brse]
+  title: "Xin lỗi trước, giải thích sau"
+  titleJa: "まずお詫び"
+  storyVi: >
+    Màn báo cáo của khách hiển thị sai số liệu. Trong cuộc gọi, Hùng mở đầu: 「それは、お客様のデータの形式が
+    違っていたからです。」 rồi giải thích dài về định dạng dữ liệu. Phía khách im lặng.
+  outcomeVi: >
+    Dù lý do có phần đúng, khách cảm thấy bị đổ lỗi. Cuộc gọi căng thẳng, 山田さん yêu cầu báo cáo bằng văn
+    bản và gửi cho cả trưởng phòng.
+  lessonVi: >
+    Khi có sự cố, người Nhật mở đầu bằng lời xin lỗi vì đã gây phiền hà (ご迷惑をおかけして申し訳ございません),
+    rồi mới nói tình hình và nguyên nhân. Xin lỗi ở đây là tôn trọng cảm giác của khách, không có nghĩa là
+    nhận hết lỗi.
+  phrases:
+    - { ja: "ご迷惑をおかけして、大変申し訳ございません。", vi: "Thành thật xin lỗi vì đã gây phiền hà.", register: business-spoken }
+    - { ja: "現在の状況と原因について、ご説明させていただきます。", vi: "Cho phép tôi giải thích tình hình hiện tại và nguyên nhân.", register: business-spoken }
+  dos: ["Mở đầu bằng lời xin lỗi vì phiền hà", "Nói sự thật, rồi phương án"]
+  donts: ["Mở đầu bằng lý do", "Nói ngay 'lỗi do phía khách'"]
+  quiz:
+    situationVi: "Khách gọi báo: màn hình không mở được từ sáng. Câu đầu tiên bạn nói là gì?"
+    choices:
+      - "それはサーバーの問題です。"
+      - "ご迷惑をおかけして申し訳ございません。すぐに確認いたします。"
+      - "こちらでは問題ありませんでした。"
+      - "いつからですか。"
+    answer: 2
+    explanationVi: "Xin lỗi vì phiền hà và cho khách thấy mình đang xử lý ngay. Các câu khác nghe như né trách nhiệm hoặc hỏi dồn."
+  anonymized: true
+  source: ai-draft
+  reviewed: false
+
+# --- ウチ・ソト --------------------------------------------------------------------------------------------
+
+- id: c:uchi-soto-boss-name
+  topic: uchi-soto
+  tracks: [brse]
+  title: "Nói về sếp mình với khách: bỏ さん"
+  titleJa: "社外には「田中は」"
+  storyVi: >
+    Khách gọi đến hỏi trưởng phòng 田中. Vy lễ phép trả lời: 「田中部長さんは、今会議中でいらっしゃいます。」
+    Khách khựng lại một chút rồi nói sẽ gọi lại.
+  outcomeVi: >
+    Vy dùng kính ngữ cho sếp của mình trước mặt người ngoài công ty – với người Nhật nghe như đề cao người
+    nhà trước khách, là thất lễ với khách.
+  lessonVi: >
+    ウチ (người trong) – ソト (người ngoài): khi nói với khách, người công ty mình (kể cả giám đốc) là "phía
+    mình" – bỏ さん, bỏ chức danh kính trọng, dùng khiêm nhường ngữ: 「田中は、ただいま会議中でございます。」
+  phrases:
+    - { ja: "田中は、ただいま席を外しております。", vi: "Tanaka hiện không có ở chỗ ạ.", register: business-spoken }
+    - { ja: "部長の田中に申し伝えます。", vi: "Tôi sẽ chuyển lời cho trưởng phòng Tanaka.", register: business-spoken }
+  dos: ["Gọi người công ty mình bằng họ trơn khi nói với khách", "Dùng khiêm nhường ngữ cho hành động của họ"]
+  donts: ["Thêm さん/様 cho đồng nghiệp trước mặt khách", "Dùng いらっしゃる cho sếp mình với khách"]
+  quiz:
+    situationVi: "Khách hỏi giám đốc công ty bạn (山田) có ở đó không. Ông ấy đang ra ngoài. Bạn nói gì?"
+    choices:
+      - "山田社長は外出していらっしゃいます。"
+      - "山田さんは出かけています。"
+      - "山田は、ただいま外出しております。"
+      - "社長はいません。"
+    answer: 3
+    explanationVi: "Với khách, giám đốc mình cũng là 'phía mình': gọi 山田 trơn và dùng おります (khiêm nhường)."
+  anonymized: true
+  source: ai-draft
+  reviewed: false
+
+# --- 本音と建前・空気 -------------------------------------------------------------------------------------
+
+- id: c:kentou-shimasu
+  topic: honne-tatemae
+  tracks: [brse]
+  title: "「検討します」 thường là lời từ chối"
+  titleJa: "「検討します」の意味"
+  storyVi: >
+    Tuấn đề xuất với khách thêm chức năng thông báo đẩy. 鈴木さん nghe xong, cười và nói:
+    「なるほど、社内で検討します。」 Tuấn vui vẻ báo team chuẩn bị, hai tuần sau hỏi lại thì khách nói chưa
+    có kế hoạch.
+  outcomeVi: >
+    Team đã mất thời gian chuẩn bị cho một chức năng khách không định làm.
+  lessonVi: >
+    建前 (lời xã giao) khác 本音 (ý thật). 「検討します」「前向きに考えます」 nhiều khi là cách từ chối mềm để giữ
+    hòa khí. Đừng coi là đồng ý: hỏi nhẹ thời điểm có kết quả để biết khách có thật sự quan tâm không.
+  phrases:
+    - { ja: "ご検討の結果は、いつ頃お伺いできますでしょうか。", vi: "Khoảng khi nào tôi có thể biết kết quả xem xét ạ?", register: business-spoken }
+    - { ja: "もし難しいようでしたら、遠慮なくおっしゃってください。", vi: "Nếu khó thì xin anh cứ nói thẳng ạ.", register: business-spoken }
+  dos: ["Hỏi thời điểm có kết quả", "Chuẩn bị khi đã có xác nhận rõ ràng"]
+  donts: ["Coi 検討します là đồng ý", "Ép khách trả lời ngay"]
+  quiz:
+    situationVi: "Bạn đề xuất đổi framework. Khách nói 「前向きに検討します。」 Bạn nên làm gì tiếp?"
+    choices:
+      - "Bắt đầu chuyển framework ngay"
+      - "Cảm ơn và hỏi khoảng khi nào có thể biết kết quả; chưa làm gì thêm"
+      - "Hỏi 'Vậy là đồng ý phải không ạ?'"
+      - "Gửi mail nhắc mỗi ngày"
+    answer: 2
+    explanationVi: "Chưa có quyết định thì chưa làm. Hỏi thời điểm vừa lịch sự vừa giúp biết khách có quan tâm thật không."
+  anonymized: true
+  source: ai-draft
+  reviewed: false
+
+- id: c:silence-not-agreement
+  topic: honne-tatemae
+  tracks: [brse]
+  title: "Im lặng trong họp không phải là đồng ý"
+  titleJa: "沈黙は同意ではない"
+  storyVi: >
+    Trong buổi họp online, Minh trình bày lịch release mới. Hỏi 「何かご質問はありますか。」 thì không ai nói gì.
+    Minh kết luận 「では、この日程で進めます。」 Hôm sau, 佐藤さん gửi mail dài phản đối lịch đó.
+  outcomeVi: >
+    Phía khách có người không đồng ý nhưng không muốn phản bác trước mặt mọi người. Minh tưởng đã chốt, thực
+    ra chưa.
+  lessonVi: >
+    空気を読む: người Nhật ít phản đối trực tiếp trong họp đông người. Im lặng có thể là đang cân nhắc hoặc
+    không đồng ý. Hỏi riêng người liên quan, hoặc gửi mail xác nhận sau họp để mọi người có chỗ góp ý.
+  phrases:
+    - { ja: "後ほどメールでも確認させていただきます。ご意見があれば、そちらでお知らせください。", vi: "Tôi sẽ xác nhận lại qua mail. Nếu có ý kiến xin cho biết ở đó.", register: business-spoken }
+    - { ja: "佐藤さん、この日程で問題ないでしょうか。", vi: "Anh Sato, lịch này có vấn đề gì không ạ?", register: business-spoken }
+  dos: ["Gửi mail xác nhận sau họp", "Hỏi riêng người bị ảnh hưởng nhiều nhất"]
+  donts: ["Coi 'không ai hỏi' là đã thống nhất", "Ép trả lời ngay trong họp"]
+  quiz:
+    situationVi: "Hỏi cả phòng họp có ý kiến gì không, không ai nói. Bạn làm gì?"
+    choices:
+      - "Chốt luôn và bắt đầu làm"
+      - "Sau họp gửi mail tóm tắt kết luận, nhờ góp ý đến một hạn cụ thể"
+      - "Hỏi lại lớn tiếng 'Thật sự không ai có ý kiến à?'"
+      - "Kết luận là mọi người không quan tâm"
+    answer: 2
+    explanationVi: "Mail xác nhận cho mọi người cơ hội nói ý thật mà không phải phản bác trước đám đông."
+  anonymized: true
+  source: ai-draft
+  reviewed: false
+
+# --- 根回し --------------------------------------------------------------------------------------------------
+
+- id: c:nemawashi
+  topic: nemawashi
+  tracks: [brse]
+  title: "Thống nhất trước cuộc họp"
+  titleJa: "根回し"
+  storyVi: >
+    Lan muốn đề xuất đổi công cụ quản lý task trong buổi họp lớn với khách. Lan chuẩn bị slide kỹ nhưng không
+    nói trước với ai. Trong họp, 山田さん (người chọn công cụ cũ) nói: 「急に言われても、判断できません。」
+    Đề xuất bị gác lại.
+  outcomeVi: >
+    Đề xuất có lý nhưng làm người liên quan bất ngờ trước đám đông, nên bị từ chối để giữ thể diện.
+  lessonVi: >
+    根回し: trước cuộc họp quyết định, nói riêng với từng người liên quan để nghe ý kiến và chỉnh đề xuất.
+    Cuộc họp ở Nhật thường là nơi xác nhận điều đã gần thống nhất, không phải nơi tranh luận lần đầu.
+  phrases:
+    - { ja: "来週の会議の前に、少しご意見を伺えればと思いまして。", vi: "Trước buổi họp tuần sau, tôi muốn xin ý kiến anh một chút.", register: business-spoken }
+    - { ja: "事前に資料をお送りしますので、ご確認いただけますか。", vi: "Tôi sẽ gửi tài liệu trước, anh xem giúp được không ạ?", register: business-spoken }
+  dos: ["Nói trước với người ra quyết định và người bị ảnh hưởng", "Gửi tài liệu trước họp"]
+  donts: ["Đưa đề xuất lớn lần đầu trong họp đông người", "Bỏ qua người đã chọn cách làm cũ"]
+  quiz:
+    situationVi: "Bạn muốn đề xuất đổi quy trình review code trong họp tháng. Việc nên làm trước là gì?"
+    choices:
+      - "Không cần gì, chuẩn bị slide thật đẹp"
+      - "Gặp riêng leader phía khách và người phụ trách quy trình cũ để nghe ý kiến trước"
+      - "Gửi đề xuất cho giám đốc phía khách"
+      - "Áp dụng thử luôn rồi báo kết quả"
+    answer: 2
+    explanationVi: "根回し giúp đề xuất không làm ai bất ngờ và được chỉnh trước khi đưa ra họp."
+  anonymized: true
+  source: ai-draft
+  reviewed: false
+
+# --- Spec, ước lượng, deadline -----------------------------------------------------------------------------
+
+- id: c:muzukashii-desu
+  topic: spec-estimate
+  tracks: [brse]
+  title: "Nói 'khó' mà không làm mất lòng"
+  titleJa: "「できません」と言わない"
+  storyVi: >
+    Khách muốn thêm chức năng xuất Excel vào bản release tuần sau. Hùng thấy không kịp, trả lời thẳng:
+    「できません。」 鈴木さん nhíu mày: 「では、どうすればできますか。」
+  outcomeVi: >
+    Câu trả lời cụt làm khách thấy bị từ chối, không có phương án. Không khí cuộc họp nặng nề.
+  lessonVi: >
+    Người Nhật ít nói thẳng "không được". Nói 「難しい」 kèm lý do và **phương án thay thế** (dời sang bản sau,
+    làm phần cốt lõi trước) – khách được chọn, quan hệ được giữ.
+  phrases:
+    - { ja: "来週のリリースに含めるのは、正直なところ難しいです。", vi: "Thật lòng mà nói, đưa vào bản release tuần sau thì khó ạ.", register: business-spoken }
+    - { ja: "次回のリリースでしたら対応可能ですが、いかがでしょうか。", vi: "Nếu là bản release sau thì chúng tôi làm được, anh thấy thế nào ạ?", register: business-spoken }
+  dos: ["Nói 'khó' kèm lý do", "Luôn đưa ít nhất một phương án"]
+  donts: ["Trả lời cụt 'không được'", "Nhận lời rồi trễ hạn"]
+  quiz:
+    situationVi: "Khách muốn rút hạn từ 10 ngày xuống 5 ngày. Bạn biết là không thể làm đủ. Bạn trả lời thế nào?"
+    choices:
+      - "無理です。"
+      - "Đồng ý cho khách vui, rồi tính sau"
+      - "5日ですと難しいですが、主要な機能だけでしたら可能です。いかがでしょうか。"
+      - "Im lặng, sau họp gửi mail từ chối"
+    answer: 3
+    explanationVi: "Nói khó + phương án thay thế. Nhận lời rồi trễ là tệ nhất; 無理です nghe như đóng cửa."
+  anonymized: true
+  source: ai-draft
+  reviewed: false
+
+- id: c:estimate-buffer
+  topic: spec-estimate
+  tracks: [brse]
+  title: "Ước lượng thì nói rõ giả định"
+  titleJa: "見積もりの前提を伝える"
+  storyVi: >
+    Khách hỏi chức năng tìm kiếm mất bao lâu. Tuấn nhẩm nhanh và nói 「3日でできます。」 Khi làm mới biết
+    phải tìm cả trong file đính kèm. Hết ba ngày mới xong một nửa.
+  outcomeVi: >
+    Khách đã báo cấp trên con số 3 ngày. Khi trễ, khách mất uy tín với nội bộ, và từ đó hay hỏi lại mọi con
+    số Tuấn đưa ra.
+  lessonVi: >
+    見積もり (ước lượng) với khách Nhật là một lời hứa. Nói kèm 前提 (giả định – phạm vi tính vào) và xin
+    thời gian nếu chưa chắc. Con số hơi dư mà giữ được tốt hơn con số đẹp mà trễ.
+  phrases:
+    - { ja: "検索対象がタイトルと本文のみという前提で、3日程度と見積もっております。", vi: "Với giả định chỉ tìm trong tiêu đề và nội dung, ước lượng khoảng 3 ngày.", register: business-spoken }
+    - { ja: "正確なお見積もりは、明日までにお送りしてもよろしいでしょうか。", vi: "Báo giá chính xác tôi gửi trước ngày mai có được không ạ?", register: business-spoken }
+  dos: ["Nói giả định đi kèm con số", "Xin thời gian khi chưa rõ phạm vi"]
+  donts: ["Trả lời con số ngay khi chưa hiểu yêu cầu", "Bớt con số cho khách vui"]
+  quiz:
+    situationVi: "Trong họp, khách hỏi ngay 'Chức năng này mất mấy ngày?' Bạn chưa rõ phạm vi. Bạn nói gì?"
+    choices:
+      - "Khoảng 2 ngày ạ (cho nhanh)"
+      - "Xin xác nhận phạm vi, rồi gửi ước lượng kèm giả định trước ngày mai"
+      - "Không biết ạ"
+      - "Tùy khách muốn mấy ngày"
+    answer: 2
+    explanationVi: "Hẹn thời điểm gửi con số có căn cứ. Con số nói vội sẽ thành lời hứa khách báo lên trên."
+  anonymized: true
+  source: ai-draft
+  reviewed: false
+
+# --- Email --------------------------------------------------------------------------------------------------
+
+- id: c:email-structure
+  topic: email
+  tracks: [brse]
+  title: "Email công việc có 'khung' riêng"
+  titleJa: "ビジネスメールの型"
+  storyVi: >
+    Vy gửi khách mail chỉ một dòng: 「資料を送ります。確認してください。」 không có tên người nhận, không lời
+    chào, không ký tên. Leader người Nhật xem bản gửi đi và nhắc Vy ngay.
+  outcomeVi: >
+    Mail đúng nội dung nhưng với khách Nhật nghe cộc lốc, như ra lệnh.
+  lessonVi: >
+    Mail công việc ở Nhật theo khung cố định: tên người nhận (田中様) → câu mở (いつもお世話になっております。
+    ABC社の〇〇です。) → nội dung → câu đóng (よろしくお願いいたします。) → chữ ký. Khung này là phép lịch sự
+    tối thiểu, không phải rườm rà.
+  phrases:
+    - { ja: "いつもお世話になっております。ABC社の〇〇です。", vi: "Cảm ơn anh luôn giúp đỡ. Tôi là 〇〇 của công ty ABC.", register: formal-written }
+    - { ja: "資料を添付いたしましたので、ご確認のほどよろしくお願いいたします。", vi: "Tôi đã đính kèm tài liệu, nhờ anh kiểm tra giúp.", register: formal-written }
+  dos: ["Đủ khung: người nhận, câu mở, nội dung, câu đóng, chữ ký", "Tiêu đề nói rõ việc"]
+  donts: ["Mail một dòng không chào", "Dùng thể ra lệnh ～てください trơn với khách"]
+  quiz:
+    situationVi: "Câu mở đầu nào hợp với mail gửi khách hàng đang làm việc cùng?"
+    choices:
+      - "こんにちは！"
+      - "いつもお世話になっております。"
+      - "お疲れ様です。"
+      - "はじめまして。"
+    answer: 2
+    explanationVi: "いつもお世話になっております là câu mở chuẩn với khách. お疲れ様です dùng trong nội bộ; はじめまして chỉ cho lần đầu."
+  anonymized: true
+  source: ai-draft
+  reviewed: false
+
+- id: c:email-reply-same-day
+  topic: email
+  tracks: [brse]
+  title: "Chưa trả lời được cũng phải báo đã nhận"
+  titleJa: "受領の返信"
+  storyVi: >
+    Khách hỏi một câu khó về hiệu năng. Minh muốn điều tra kỹ rồi mới trả lời đầy đủ. Ba ngày sau Minh gửi
+    câu trả lời rất chi tiết, nhưng khách đã gửi thêm hai mail nhắc.
+  outcomeVi: >
+    Khách không biết mail của mình đã được đọc chưa, nên lo và nhắc liên tục. Câu trả lời hay nhưng ấn tượng
+    để lại là "chậm".
+  lessonVi: >
+    Nguyên tắc ngầm: trả lời trong ngày. Chưa có câu trả lời thì gửi mail ngắn báo đã nhận và **khi nào** sẽ
+    trả lời. Khách Nhật coi trọng việc biết trước hơn là nhận câu trả lời ngay.
+  phrases:
+    - { ja: "ご質問いただき、ありがとうございます。確認のうえ、明日中にご回答いたします。", vi: "Cảm ơn anh đã hỏi. Tôi sẽ kiểm tra và trả lời trong ngày mai.", register: formal-written }
+    - { ja: "調査に時間がかかっており、ご回答は金曜日になる見込みです。", vi: "Việc điều tra đang mất thời gian, dự kiến thứ Sáu tôi sẽ trả lời.", register: formal-written }
+  dos: ["Trả lời trong ngày, dù chỉ báo đã nhận", "Nói rõ khi nào trả lời đầy đủ"]
+  donts: ["Im lặng đến khi có câu trả lời hoàn hảo", "Hứa 'sớm nhất có thể' mà không có ngày"]
+  quiz:
+    situationVi: "4 giờ chiều khách hỏi một vấn đề cần điều tra 2 ngày. Bạn làm gì hôm nay?"
+    choices:
+      - "Chưa trả lời, điều tra xong rồi gửi"
+      - "Gửi mail ngắn: cảm ơn, đã nhận, sẽ trả lời trước thứ Năm"
+      - "Gọi điện hỏi khách có gấp không"
+      - "Nhờ đồng nghiệp trả lời thay"
+    answer: 2
+    explanationVi: "Báo đã nhận + ngày trả lời giúp khách yên tâm và lên kế hoạch được."
+  anonymized: true
+  source: ai-draft
+  reviewed: false
+
+# --- Đời sống công sở -------------------------------------------------------------------------------------
+
+- id: c:meishi-koukan
+  topic: office-life
+  tracks: [brse, life]
+  title: "Trao đổi danh thiếp"
+  titleJa: "名刺交換"
+  storyVi: >
+    Lần đầu gặp khách ở Tokyo, Tuấn nhận danh thiếp bằng một tay, liếc qua rồi bỏ vào túi quần. Trong buổi
+    họp, Tuấn đặt điện thoại lên trên danh thiếp của 山田さん để ghi chú.
+  outcomeVi: >
+    山田さん không nói gì, nhưng sau buổi họp leader Nhật nhắc Tuấn: cách đối xử với danh thiếp bị xem là
+    cách đối xử với chính người đó.
+  lessonVi: >
+    名刺 là "bộ mặt" của người đưa. Nhận bằng hai tay, đọc tên và chức vụ, nói 「頂戴いたします」. Trong họp, đặt
+    danh thiếp trên bàn theo vị trí ngồi của khách; sau họp cất vào hộp danh thiếp, không bỏ túi quần.
+  phrases:
+    - { ja: "頂戴いたします。", vi: "Tôi xin nhận ạ.", register: business-spoken }
+    - { ja: "ABC社の〇〇と申します。よろしくお願いいたします。", vi: "Tôi là 〇〇 của công ty ABC. Rất mong được giúp đỡ.", register: business-spoken }
+  dos: ["Nhận và đưa bằng hai tay", "Đặt danh thiếp trên bàn trong lúc họp"]
+  donts: ["Bỏ vào túi quần", "Viết hay đặt đồ lên danh thiếp"]
+  quiz:
+    situationVi: "Nhận danh thiếp của khách trước buổi họp. Bạn làm gì với nó trong lúc họp?"
+    choices:
+      - "Cất ngay vào ví"
+      - "Đặt lên bàn trước mặt, theo vị trí ngồi của khách"
+      - "Dùng mặt sau để ghi chú"
+      - "Đưa cho đồng nghiệp giữ"
+    answer: 2
+    explanationVi: "Để danh thiếp trên bàn giúp nhớ tên và là cách tôn trọng người đưa."
+  anonymized: true
+  source: ai-draft
+  reviewed: false
+
+- id: c:nomikai-bureikou
+  topic: office-life
+  tracks: [brse, life]
+  title: "無礼講 không có nghĩa là bỏ hết phép lịch sự"
+  titleJa: "無礼講の本当の意味"
+  storyVi: >
+    Ở buổi liên hoan cuối năm, trưởng phòng nói 「今日は無礼講で！」. Hùng tin là hôm nay được thoải mái, gọi
+    trưởng phòng bằng tên, rót bia cho mình trước, và góp ý thẳng về cách quản lý dự án.
+  outcomeVi: >
+    Không ai trách ngay, nhưng sau đó Hùng thấy các anh chị người Nhật hơi giữ khoảng cách.
+  lessonVi: >
+    無礼講 là "bớt khách sáo", không phải "bỏ hết thứ bậc". Vẫn rót cho người khác trước, vẫn dùng kính ngữ
+    cơ bản, không phê bình cấp trên. Hôm sau đến công ty nhớ cảm ơn: 「昨日はありがとうございました。」
+  phrases:
+    - { ja: "昨日はごちそうさまでした。", vi: "Cảm ơn anh đã đãi hôm qua ạ.", register: business-spoken }
+    - { ja: "お注ぎします。", vi: "Để tôi rót cho anh.", register: business-spoken }
+  dos: ["Rót cho người khác trước", "Hôm sau cảm ơn người tổ chức/người trả tiền"]
+  donts: ["Gọi cấp trên bằng tên trống", "Góp ý thẳng chuyện công việc lúc say"]
+  quiz:
+    situationVi: "Sáng hôm sau buổi liên hoan do trưởng phòng mời, gặp trưởng phòng ở thang máy. Bạn nói gì?"
+    choices:
+      - "おはようございます。昨日はごちそうさまでした。"
+      - "昨日は楽しかったね！"
+      - "Không nhắc đến chuyện hôm qua"
+      - "二日酔いです…"
+    answer: 1
+    explanationVi: "Cảm ơn lần nữa vào hôm sau là phép lịch sự rất được coi trọng."
+  anonymized: true
+  source: ai-draft
+  reviewed: false
+
+- id: c:omiyage
+  topic: office-life
+  tracks: [life, brse]
+  title: "Quà sau chuyến đi"
+  titleJa: "お土産"
+  storyVi: >
+    Lan về Việt Nam nghỉ Tết một tuần. Quay lại, Lan thấy đồng nghiệp người Nhật đi du lịch về thường đặt
+    một hộp bánh nhỏ ở bàn chung, mỗi người một chiếc. Lan đi tay không và hơi ngại.
+  outcomeVi: >
+    Không ai nói gì, nhưng Lan bỏ lỡ một dịp nhỏ để cảm ơn mọi người đã làm thay phần việc khi mình nghỉ.
+  lessonVi: >
+    お土産 ở công sở không cần đắt: hộp bánh chia từng chiếc, để ở chỗ chung, kèm câu 「休みの間、ありがとう
+    ございました。」 Ý nghĩa là cảm ơn người đã gánh việc khi mình vắng.
+  phrases:
+    - { ja: "ベトナムのお土産です。よかったらどうぞ。", vi: "Quà từ Việt Nam, mời mọi người dùng ạ.", register: business-spoken }
+    - { ja: "休みの間、ありがとうございました。", vi: "Cảm ơn mọi người trong lúc tôi nghỉ.", register: business-spoken }
+  dos: ["Chọn đồ chia được từng phần", "Kèm lời cảm ơn vì đã làm thay"]
+  donts: ["Quà đắt tiền (người nhận khó xử)", "Đồ phải chia cắt, khó ăn ở bàn làm việc"]
+  quiz:
+    situationVi: "Bạn nghỉ phép một tuần về quê. Quà nào hợp nhất cho cả phòng?"
+    choices:
+      - "Một chai rượu đắt cho trưởng phòng"
+      - "Một hộp bánh gói riêng từng chiếc, để ở bàn chung"
+      - "Không mang gì, công việc không cần"
+      - "Một quả sầu riêng"
+    answer: 2
+    explanationVi: "Đồ gói riêng, dễ chia cho mọi người là kiểu お土産 công sở phổ biến nhất."
+  anonymized: true
+  source: ai-draft
+  reviewed: false
+
+- id: c:late-notice
+  topic: office-life
+  tracks: [brse, life]
+  title: "Trễ 5 phút cũng phải báo trước"
+  titleJa: "遅れる時は事前に連絡"
+  storyVi: >
+    Tàu bị dừng, Minh đến buổi họp online với khách trễ 7 phút. Minh vào họp, xin lỗi một câu rồi trình bày
+    luôn. Leader người Nhật hỏi sau họp: 「どうして事前に連絡しなかったんですか。」
+  outcomeVi: >
+    Khách đã chờ mà không biết có chuyện gì. Trễ không phải lỗi lớn, nhưng không báo trước bị xem là thiếu
+    tôn trọng thời gian của người khác.
+  lessonVi: >
+    Ở Nhật, đúng giờ nghĩa là có mặt trước vài phút. Biết sẽ trễ, dù 5 phút, phải báo **trước** giờ hẹn kèm
+    thời gian dự kiến đến. Tàu trễ có giấy chứng nhận (遅延証明書) nhưng vẫn phải báo.
+  phrases:
+    - { ja: "申し訳ありません。電車が遅れておりまして、10分ほど遅れます。", vi: "Xin lỗi, tàu bị trễ nên tôi sẽ đến muộn khoảng 10 phút.", register: business-spoken }
+    - { ja: "お待たせして申し訳ございませんでした。", vi: "Xin lỗi đã để anh chờ.", register: business-spoken }
+  dos: ["Báo trước giờ hẹn, kèm giờ đến dự kiến", "Xin lỗi khi vào họp"]
+  donts: ["Đến rồi mới giải thích", "Nghĩ trễ vài phút thì không sao"]
+  quiz:
+    situationVi: "Còn 10 phút đến giờ họp, bạn biết mình sẽ trễ khoảng 5 phút. Bạn làm gì?"
+    choices:
+      - "Cố chạy, đến nơi rồi xin lỗi"
+      - "Nhắn ngay cho người tổ chức: xin lỗi, sẽ trễ khoảng 5 phút"
+      - "Không báo, 5 phút không đáng kể"
+      - "Bỏ buổi họp, xin biên bản sau"
+    answer: 2
+    explanationVi: "Báo trước để mọi người quyết định chờ hay bắt đầu – đó là tôn trọng thời gian của họ."
+  anonymized: true
+  source: ai-draft
+  reviewed: false
+
+- id: c:yuukyuu-request
+  topic: office-life
+  tracks: [brse, life]
+  title: "Xin nghỉ phép: báo sớm, bàn giao rõ"
+  titleJa: "有給休暇の取り方"
+  storyVi: >
+    Vy muốn nghỉ ba ngày để về quê. Thứ Năm, Vy nhắn leader: 「来週月曜日から休みます。」 rồi nghỉ, không nói
+    ai lo các việc đang dở.
+  outcomeVi: >
+    Leader đồng ý vì đó là quyền của Vy, nhưng tuần sau khách hỏi việc của Vy thì không ai biết trả lời.
+  lessonVi: >
+    Nghỉ phép có lương (有給) là quyền, nhưng cách xin cũng quan trọng: báo sớm (vài tuần nếu nghỉ dài), dùng
+    thể xin phép, nói rõ ai phụ trách việc gì khi mình vắng, và đặt thông báo vắng mặt trên mail/chat.
+  phrases:
+    - { ja: "来月の10日から3日間、有給休暇をいただきたいのですが、よろしいでしょうか。", vi: "Tôi muốn xin nghỉ phép 3 ngày từ ngày 10 tháng sau, có được không ạ?", register: business-spoken }
+    - { ja: "不在の間は、佐藤さんに対応をお願いしております。", vi: "Trong thời gian tôi vắng, tôi đã nhờ anh Sato xử lý.", register: business-spoken }
+  dos: ["Báo sớm, dùng thể xin phép", "Bàn giao và báo cho khách người phụ trách thay"]
+  donts: ["Thông báo kiểu 'tôi sẽ nghỉ'", "Nghỉ mà không ai biết việc đang dở"]
+  quiz:
+    situationVi: "Bạn muốn nghỉ phép 1 tuần vào tháng sau. Việc nào nên làm trước tiên?"
+    choices:
+      - "Tuần trước khi nghỉ mới báo leader"
+      - "Xin phép leader ngay từ bây giờ, sau đó lên kế hoạch bàn giao"
+      - "Chỉ đặt lịch nghỉ trên hệ thống, không nói ai"
+      - "Báo khách trước, leader sau"
+    answer: 2
+    explanationVi: "Xin phép sớm với cấp trên trực tiếp trước, rồi bàn giao. Khách được báo sau khi nội bộ đã sắp xếp."
+  anonymized: true
+  source: ai-draft
+  reviewed: false
+
+- id: c:greeting-otsukaresama
+  topic: office-life
+  tracks: [brse, life]
+  title: "お疲れ様です – câu chào đa năng trong nội bộ"
+  titleJa: "「お疲れ様です」の使い方"
+  storyVi: >
+    Tuần đầu ở công ty Nhật, Hùng thấy mọi người nói 「お疲れ様です」 cả sáng lẫn chiều, ở hành lang, đầu mỗi tin
+    nhắn chat. Hùng dùng thử với khách khi mở đầu cuộc gọi, và 鈴木さん hơi ngạc nhiên.
+  outcomeVi: >
+    お疲れ様です là câu chào trong nội bộ (cùng công ty). Với khách, mở đầu bằng お世話になっております mới đúng.
+  lessonVi: >
+    お疲れ様です dùng khi gặp đồng nghiệp, đầu tin nhắn nội bộ, khi ai đó về. Với khách hàng dùng
+    お世話になっております. Với cấp trên, tránh ご苦労様 (người trên nói với người dưới).
+  phrases:
+    - { ja: "お疲れ様です。少しよろしいでしょうか。", vi: "Chào anh. Anh có chút thời gian không ạ?", register: business-spoken }
+    - { ja: "お先に失礼します。", vi: "Tôi xin phép về trước.", register: business-spoken }
+  dos: ["Dùng お疲れ様です trong nội bộ", "Dùng お世話になっております với khách"]
+  donts: ["Nói ご苦労様です với cấp trên", "Mở đầu cuộc gọi với khách bằng お疲れ様です"]
+  quiz:
+    situationVi: "Trưởng phòng ra về lúc bạn còn làm việc. Bạn nói gì?"
+    choices:
+      - "ご苦労様でした。"
+      - "お疲れ様でした。"
+      - "さようなら。"
+      - "お世話になっております。"
+    answer: 2
+    explanationVi: "お疲れ様でした là câu chào khi người khác về. ご苦労様 dùng từ trên xuống, không dùng với cấp trên."
+  anonymized: true
+  source: ai-draft
+  reviewed: false
