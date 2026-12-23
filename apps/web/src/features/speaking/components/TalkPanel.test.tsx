@@ -104,7 +104,7 @@ describe('TalkPanel', () => {
       ...base,
       status: 'done',
       finished: true,
-      rating: 'good',
+      rating: 'Good',
       review: {
         verdict: 'near',
         summary_vi: 'Gọi món được.',
