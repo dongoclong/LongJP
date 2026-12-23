@@ -7,7 +7,7 @@
 ## Đang làm
 
 - **Milestone:** chen ngang M7 – **làm mới giao diện toàn app** (Long yêu cầu 2026-12-23). PR #20 `m7-it-vocab` đã merge.
-- **Branch:** `m7-ui-refresh`
+- **Branch:** `m7-ui-refresh-2` (PR #23 `m7-ui-refresh` đã merge 2026-12-23: S20 thẻ học dễ đọc, ADR 012 Gemini, nghĩa Việt nháp N5–N3, sửa build override/cách viết trên thẻ)
 - **Bước đang làm:** U1 – mockup 3 hướng màu đã vẽ, **chờ Long chọn**: https://claude.ai/artifact/AvAbGd2SoNrYBV8DRvRcVc (chỉ chủ tài khoản mở được). A = 藍 Ai tươi (giữ chàm + vở, thêm màu theo kỹ năng), B = 桜×抹茶 pastel ấm bo tròn, C = 夜 Yoru nền tối màu nổi. Mỗi hướng: Dashboard desktop + Ôn trên điện thoại (bấm Play để thử).
   - **Long chốt 2026-12-23: bố cục A + màu B** → vẽ hàng "D" trên canvas (Dashboard desktop + mobile, Ôn mobile) cho Long duyệt. Dark mode: Long chưa trả lời → tạm giữ như design.md (theo hệ điều hành, có bản tối).
   - **Long duyệt bản D ("ok") 2026-12-23**; dark mode không trả lời → giữ theo hệ điều hành. Long bảo vẽ lại các tab khác trong menu (Ôn, Học, Nói, Đọc, Viết, Thống kê, Đào từ, Cài đặt) theo bản D → hàng E/F trên canvas, giữ nguyên nội dung/chức năng hiện có. **Đã vẽ xong 8 tab, chờ Long xem.** Mỗi tab có màu riêng ở nav + điểm nhấn: Hôm nay/Học/Viết matcha, Nói hồng, Đọc tím oải hương, Thống kê vàng bơ, Đào từ xanh trời, Cài đặt trung tính. Trang trống dùng sticker `ryu-sleeping`.
@@ -34,7 +34,7 @@ Hiện trạng (chụp 2026-12-23): gần như chỉ trắng/xám; nav trái ch�
 
 ## Trạng thái code
 
-- **Commit cuối:** xem `git log -1`. `main` = merge PR #15 (M6b phần 1).
+- **Commit cuối:** xem `git log -1`. `main` = merge PR #23 (`m7-ui-refresh`).
 - **Remote:** `origin` = `https://github.com/dongoclong/LongJP.git`. Mỗi bước xong → commit + `git push`.
 - **Thay đổi chưa commit:** không có.
 - `scripts/` giờ là package `@nihongo/scripts` trong workspace (có typecheck + vitest riêng); `@nihongo/shared/content` = zod schema YAML.
