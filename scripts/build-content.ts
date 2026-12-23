@@ -197,6 +197,9 @@ console.log(`\n✓ ${target}`);
 console.log(
   `  items: ${state.items.size} (kanji ${countBy('kanji')}, vocab ${countBy('vocab')}, rule ${countBy('rule')}, grammar ${countBy('grammar')}, other ${state.items.size - countBy('kanji') - countBy('vocab') - countBy('rule') - countBy('grammar')})`,
 );
+console.log(
+  `  JLPT questions: ${jlptQuestions.length} (reviewed ${jlptQuestions.filter((q) => q.reviewed).length})`,
+);
 console.log(`  Hán Việt sources: ${JSON.stringify(r.hanVietSources)}`);
 console.log(
   `  kanji missing Hán Việt: ${r.kanjiMissingHanViet.length}${r.kanjiMissingHanViet.length ? ` (${r.kanjiMissingHanViet.join(' ')})` : ''}`,

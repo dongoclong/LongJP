@@ -8,8 +8,8 @@
 
 - **Milestone:** M7 – Nội dung N4, N3, BrSE + thi thử. PR #25 `m7-grammar-usage` đã merge 2026-12-23.
 - **Branch:** `m7-content` – **Long chốt 2026-12-23: phần còn lại của M7 làm hết trên branch này, một PR, mỗi mục một commit** (không tách PR nhỏ; Long bảo làm liên tục, không cần confirm từng bước – chi tiết agent chọn mặc định, ghi vào specs).
-- **Bước đang làm:** B6d – nháp câu hỏi N4 聴解 (`content/questions/n4-listening.yaml`).
-- **Bước tiếp theo:** B7.
+- **Bước đang làm:** B7 – thi thử rút gọn + đầy đủ (S9): chốt cấu trúc đề N4 + điểm vào specs "Chi tiết (h)" trước.
+- **Bước tiếp theo:** B8 (kiểm tra toàn bộ, báo Long mở PR).
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -24,11 +24,11 @@ Thứ tự theo roadmap M7; mỗi mục: specs (nếu cần chốt chi tiết) �
   - [x] B3d mẫu câu tình huống N3 (`content/phrases/usage-n3.yaml`)
 - [x] B4 Track BrSE còn lại: email mẫu, câu họp, 報連相, kính ngữ
 - [x] B5 Culture: màn + 15–20 câu chuyện nháp
-- [ ] B6 Ngân hàng câu hỏi JLPT (S10) nháp (specs S19 "Chi tiết (g)")
+- [x] B6 Ngân hàng câu hỏi JLPT (S10) nháp (specs S19 "Chi tiết (g)")
   - [x] B6a schema `questions` + bảng `jlpt_questions` + tab Câu hỏi JLPT ở màn duyệt
   - [x] B6b nháp N4 文字・語彙 (12 文脈規定, 6 言い換え, 6 用法) (文脈規定, 言い換え, 用法) – `content/questions/n4-vocab.yaml`
   - [x] B6c nháp N4 文法 (18 文法形式, 6 ★, 2 文章の文法 × 4 chỗ trống) – `n4-grammar.yaml`
-  - [ ] B6d nháp N4 聴解 – `n4-listening.yaml`
+  - [x] B6d nháp N4 聴解 (9 課題理解, 8 ポイント理解, 6 発話表現, 9 即時応答) – `n4-listening.yaml`
 - [ ] B7 Thi thử rút gọn + đầy đủ (S9), màn kết quả
 - [ ] B8 Kiểm tra toàn bộ, roadmap → Long mở PR `m7-content`
 
@@ -44,7 +44,7 @@ Thứ tự theo roadmap M7; mỗi mục: specs (nếu cần chốt chi tiết) �
 
 ## Đang chờ Long
 
-- **Duyệt nháp M7 `m7-content` (agent soạn 2026-12-23):** mẹo `content/rules/n4.yaml` (11) + `n3.yaml` (12); **ngữ pháp N3** `content/grammar/n3.yaml` (120 điểm); mẫu câu tình huống N3 `content/phrases/usage-n3.yaml` (120); BrSE phần 2 `content/phrases/brse-2.yaml` (40) + 6 đề email mới trong `content/exercises/email.yaml`; 19 truyện văn hóa `content/culture/stories.yaml` (tab Văn hóa). Duyệt ở Cài đặt → Duyệt nội dung. Đặt `complete: true` trong `content/syllabus/n4|n3.yaml` khi thấy khung ngữ pháp đủ (S19 d). ID mới chưa `--accept-ids` (473 tính cả usage N5/N4).
+- **Duyệt nháp M7 `m7-content` (agent soạn 2026-12-23):** mẹo `content/rules/n4.yaml` (11) + `n3.yaml` (12); **ngữ pháp N3** `content/grammar/n3.yaml` (120 điểm); mẫu câu tình huống N3 `content/phrases/usage-n3.yaml` (120); BrSE phần 2 `content/phrases/brse-2.yaml` (40) + 6 đề email mới trong `content/exercises/email.yaml`; 19 truyện văn hóa `content/culture/stories.yaml` (tab Văn hóa); 82 câu hỏi JLPT N4 `content/questions/n4-*.yaml` (tab Câu hỏi JLPT – không cần --accept-ids). Duyệt ở Cài đặt → Duyệt nội dung. Đặt `complete: true` trong `content/syllabus/n4|n3.yaml` khi thấy khung ngữ pháp đủ (S19 d). ID mới chưa `--accept-ids` (473 tính cả usage N5/N4).
 - **Duyệt 210 mẫu câu "dùng ngữ pháp trong tình huống"** (`content/phrases/usage-n5.yaml` 124, `usage-n4.yaml` 86 – agent soạn 2026-12-23): Cài đặt → Duyệt nội dung → tab **Mẫu câu** (ID `p:use-…`). Xem câu có tự nhiên, đúng mẫu, đúng văn phong không. Bấm duyệt = đồng ý ghi ID → commit + `pnpm content:build --accept-ids`. Mẫu câu chỉ học được khi điểm ngữ pháp của nó cũng đã duyệt.
 - **Duyệt nghĩa Việt nháp N5 (653) + N4 (620) + N3 (1638)** (`content/overrides/meanings-vi/n5|n4|n3.yaml`, Claude soạn trong phiên chat 2026-12-23, đã sửa theo góp ý Long cùng ngày: 以下/以上, 部長/課長, 障害, bỏ nghĩa hiếm…): Cài đặt → Duyệt nghĩa tiếng Việt → commit file + `pnpm content:build`. 23 từ kana ghép nhầm mục JMdict để trống (roadmap Đề xuất). Bảng xem nhanh để đánh dấu từ sai rồi dán lại cho Claude: https://claude.ai/artifact/HDHKS2PKtPxDtgcb9RrkhS (chỉ chủ tài khoản mở được).
 - **Long chốt 2026-12-23 (ADR 012):** dịch nháp nghĩa Việt dùng **Gemini**, AI trong app vẫn Anthropic → đã code (`scripts/lib/gemini.ts`, `--provider`). Long: lấy key ở Google AI Studio → `.env` `GEMINI_API_KEY=...` → `pnpm content:draft-vi -- --level N5 --limit 100` (xem ước tính) → thêm `--yes` → duyệt ở Cài đặt → Duyệt nghĩa tiếng Việt → commit `content/overrides/meanings-vi/n5.yaml` + `pnpm content:build`. **Chưa thử với Gemini thật** (máy này không có key); model mặc định `gemini-flash-latest` – lỗi 404 model thì đặt `GEMINI_MODEL`.

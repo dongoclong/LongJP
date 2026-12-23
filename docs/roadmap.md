@@ -204,7 +204,7 @@ Long chốt 2026-12-20 (specs S19): làm **màn Duyệt nội dung** trước, r
 - [x] Danh sách + rule + checklist N4, rồi N3 (`complete: true` khi đủ) – 2026-12-23 (specs S19 "Chi tiết (d)"): danh sách + checklist có từ M6.5; nháp 11 mẹo N4 + 12 mẹo N3 (bộ thủ, thành phần chỉ âm, ngữ pháp dễ nhầm – gắn vào bài), **ngữ pháp N3 đủ 120 điểm** (`content/grammar/n3.yaml`), 120 mẫu câu tình huống N3 (`usage-n3.yaml`). `complete: true` để Long đặt khi duyệt khung ngữ pháp
 - [x] Track BrSE: từ IT theo giai đoạn, email mẫu, câu họp, 報連相, kính ngữ – 2026-12-23 (specs S19 "Chi tiết (e)"): +40 mẫu câu nháp (`brse-2.yaml`, gắn vào bài), +6 đề email nháp; template tài liệu G6 vẫn hoãn
 - [x] Culture: màn Culture + 15–20 câu chuyện (vài câu chuyện thật đã ẩn danh) – 2026-12-23 (specs S19 "Chi tiết (f)"): màn `/culture` (mở từ Đọc), trang truyện + quiz tự kiểm tra, thẻ `culture-quiz`, tab Văn hóa ở Duyệt nội dung; 19 truyện nháp hư cấu. Chuyện thật: Long thêm sau
-- [ ] Ngân hàng câu hỏi cần duyệt (文脈規定, 言い換え, 用法, 文法, ★, 読解, 聴解) theo specs.md S10
+- [x] Ngân hàng câu hỏi cần duyệt (文脈規定, 言い換え, 用法, 文法, ★, 読解, 聴解) theo specs.md S10 – 2026-12-23 (specs S19 "Chi tiết (g)"): loại nội dung `content/questions/` (không phải item, bảng `jlpt_questions`), tab Câu hỏi JLPT ở Duyệt nội dung; 82 câu nháp N4 (24 文字・語彙, 26 文法 gồm 2 bài 文章の文法, 32 聴解 có kịch bản nhiều giọng). 読解 dùng bài đọc đã duyệt
 - [ ] Thi thử rút gọn 2 tuần + thi thử đầy đủ theo mốc (S9), màn kết quả so điểm sàn/điểm đỗ
 
 **Xong khi:** làm được một đề thi thử N4 đầy đủ chỉ từ câu hỏi `reviewed: true`.
@@ -213,6 +213,8 @@ Long chốt 2026-12-20 (specs S19): làm **màn Duyệt nội dung** trước, r
 ---
 
 ## Đề xuất (agent ghi vào đây thay vì tự làm)
+
+- (M7, 2026-12-23) Ngân hàng câu hỏi: sinh nhiễu tự động (文脈規定 cùng loại từ/cấp, 文法 từ nhóm dễ nhầm), ★ tách cụm bằng kuromoji + AI kiểm tra một thứ tự đúng (bảng S10) – M7 soạn sẵn đủ lựa chọn; nháp ngân hàng N5 và N3; bài đọc 情報検索 (bảng, thông báo) riêng cho thi thử.
 
 - (M7, 2026-12-23) Dòng "câu chuyện văn hóa chưa đọc / đọc đã lâu" trên Dashboard + thông báo (business mục 8, 10): cần lưu "đã đọc" trong user.db (migration mới).
 

@@ -1,0 +1,662 @@
+# Câu hỏi JLPT N4 – 聴解 cần duyệt (specs.md S10, S19 "Chi tiết (g)"): 課題理解, ポイント理解, 発話表現, 即時応答.
+# Toàn bộ là NHÁP do agent soạn (source: ai-draft, reviewed: false) – không chép đề thi, sách hay website luyện thi.
+# Tên người, công ty là hư cấu. Mỗi người nói một giọng TTS; `n` là người dẫn (đọc tình huống + câu hỏi).
+# 課題理解 / ポイント理解: 4 lựa chọn in ra. 発話表現 / 即時応答: 3 lựa chọn chỉ đọc lên (như đề thật).
+# Long kiểm: nghe một lần có đủ thông tin, đúng một đáp án, từ/ngữ pháp không vượt N4.
+
+# --- 課題理解 (nghe xong, người đó phải làm gì) ------------------------------------------------------
+
+- id: q:n4-kadai-meeting-prep
+  type: 聴解
+  section: 課題理解
+  jlptLevel: N4
+  register: neutral
+  tracks: [jlpt]
+  speakers:
+    - { id: n, name: "ナレーター" }
+    - { id: m, name: "男の人" }
+    - { id: f, name: "女の人" }
+  lines:
+    - { speaker: n, ja: "会社で　男の人と　女の人が　話して　います。男の人は　このあと　まず　何を　しますか。" }
+    - { speaker: f, ja: "山田さん、あしたの　会議の　準備、お願いできますか。" }
+    - { speaker: m, ja: "はい。資料を　コピーすれば　いいですか。" }
+    - { speaker: f, ja: "資料は　わたしが　もう　コピーしました。会議室の　予約を　して　ください。" }
+    - { speaker: m, ja: "わかりました。プロジェクターも　用意しましょうか。" }
+    - { speaker: f, ja: "それは　あしたの　朝で　いいです。予約を　先に　お願いします。" }
+    - { speaker: m, ja: "はい、すぐ　します。" }
+  questionJa: "男の人は　このあと　まず　何を　しますか。"
+  choices: ["資料を　コピーする", "会議室を　予約する", "プロジェクターを　用意する", "女の人に　資料を　送る"]
+  answer: 2
+  explanationVi: "Tài liệu chị đã photo rồi; máy chiếu để sáng mai; việc cần làm trước là đặt phòng họp (予約を先にお願いします)."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n4-kadai-party-shopping
+  type: 聴解
+  section: 課題理解
+  jlptLevel: N4
+  register: casual
+  tracks: [jlpt]
+  speakers:
+    - { id: n, name: "ナレーター" }
+    - { id: m, name: "男の人" }
+    - { id: f, name: "女の人" }
+  lines:
+    - { speaker: n, ja: "男の人と　女の人が　話して　います。女の人は　何を　買って　いきますか。" }
+    - { speaker: m, ja: "土曜日の　パーティー、飲み物は　ぼくが　買って　いくよ。" }
+    - { speaker: f, ja: "ありがとう。じゃあ、わたしは　ケーキを　買って　いくね。" }
+    - { speaker: m, ja: "あ、ケーキは　田中さんが　作って　くれるって。" }
+    - { speaker: f, ja: "そう。じゃ、くだものに　する。" }
+    - { speaker: m, ja: "うん、お願い。" }
+  questionJa: "女の人は　何を　買って　いきますか。"
+  choices: ["飲み物", "ケーキ", "くだもの", "飲み物と　くだもの"]
+  answer: 3
+  explanationVi: "Đồ uống anh mua, bánh Tanaka làm → chị đổi sang hoa quả (くだものにする)."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n4-kadai-hospital
+  type: 聴解
+  section: 課題理解
+  jlptLevel: N4
+  register: neutral
+  tracks: [jlpt]
+  speakers:
+    - { id: n, name: "ナレーター" }
+    - { id: f, name: "受付の人" }
+    - { id: m, name: "男の人" }
+  lines:
+    - { speaker: n, ja: "病院で　受付の　人と　男の人が　話して　います。男の人は　このあと　まず　何を　しますか。" }
+    - { speaker: f, ja: "はじめてですか。" }
+    - { speaker: m, ja: "はい。" }
+    - { speaker: f, ja: "では、この　紙に　名前と　住所を　書いて　ください。保険証は　ありますか。" }
+    - { speaker: m, ja: "はい、これです。" }
+    - { speaker: f, ja: "ありがとうございます。書いたら、あちらで　熱を　はかって　ください。" }
+  questionJa: "男の人は　このあと　まず　何を　しますか。"
+  choices: ["保険証を　出す", "熱を　はかる", "医者に　会う", "紙に　名前と　住所を　書く"]
+  answer: 4
+  explanationVi: "Thẻ bảo hiểm đã đưa rồi; đo nhiệt độ là sau khi viết (書いたら). Việc đầu tiên: viết tên và địa chỉ vào giấy."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n4-kadai-train-line
+  type: 聴解
+  section: 課題理解
+  jlptLevel: N4
+  register: neutral
+  tracks: [jlpt]
+  speakers:
+    - { id: n, name: "ナレーター" }
+    - { id: f, name: "女の人" }
+    - { id: m, name: "駅員" }
+  lines:
+    - { speaker: n, ja: "駅で　女の人が　駅員と　話して　います。女の人は　はじめに　何番線の　電車に　乗りますか。" }
+    - { speaker: f, ja: "すみません、さくら駅へ　行きたいんですが。" }
+    - { speaker: m, ja: "さくら駅ですね。3番線の　急行に　乗って、みどり駅で　降りて　ください。そこで　5番線の　電車に　乗りかえです。" }
+    - { speaker: f, ja: "3番線ですね。" }
+    - { speaker: m, ja: "あ、すみません。今の　時間は　急行が　ないので、2番線の　普通に　乗って　ください。乗りかえは　同じです。" }
+  questionJa: "女の人は　はじめに　何番線の　電車に　乗りますか。"
+  choices: ["2番線", "3番線", "4番線", "5番線"]
+  answer: 1
+  explanationVi: "Nhân viên sửa lại: giờ này không có tàu nhanh → đi tàu thường ở đường số 2; đường số 5 là chỗ đổi tàu sau đó."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n4-kadai-login-error
+  type: 聴解
+  section: 課題理解
+  jlptLevel: N4
+  register: business-spoken
+  tracks: [jlpt, brse]
+  speakers:
+    - { id: n, name: "ナレーター" }
+    - { id: f, name: "女の人" }
+    - { id: m, name: "男の人" }
+  lines:
+    - { speaker: n, ja: "会社で　女の人と　男の人が　話して　います。男の人は　このあと　まず　何を　しますか。" }
+    - { speaker: f, ja: "グエンさん、お客さんから　ログインできないと　メールが　来ました。" }
+    - { speaker: m, ja: "えっ、すぐ　調べます。お客さんに　返事を　しましょうか。" }
+    - { speaker: f, ja: "返事は　わたしが　します。まず　どの　画面で　エラーが　出るか　確認して　ください。" }
+    - { speaker: m, ja: "わかりました。直す　前に　部長に　報告しますか。" }
+    - { speaker: f, ja: "原因が　わかってからで　いいです。" }
+  questionJa: "男の人は　このあと　まず　何を　しますか。"
+  choices: ["お客さんに　返事を　する", "エラーが　出る　画面を　確認する", "部長に　報告する", "プログラムを　直す"]
+  answer: 2
+  explanationVi: "Chị sẽ trả lời khách; báo trưởng phòng để sau khi biết nguyên nhân. Việc đầu tiên của anh: kiểm tra màn hình nào báo lỗi."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n4-kadai-presentation
+  type: 聴解
+  section: 課題理解
+  jlptLevel: N4
+  register: neutral
+  tracks: [jlpt]
+  speakers:
+    - { id: n, name: "ナレーター" }
+    - { id: f, name: "先生" }
+  lines:
+    - { speaker: n, ja: "学校で　先生が　話して　います。学生は　来週の　月曜日までに　何を　しますか。" }
+    - { speaker: f, ja: "来週の　授業では、自分の　国の　料理に　ついて　発表して　もらいます。発表は　3分ぐらいです。写真を　見せても　いいですよ。作文は　発表の　あとで　書きますから、月曜日までには、発表で　話す　ことを　考えて　きて　ください。" }
+  questionJa: "学生は　来週の　月曜日までに　何を　しますか。"
+  choices: ["国の　料理を　作る", "作文を　書く", "発表で　話す　ことを　考える", "料理の　写真を　とる"]
+  answer: 3
+  explanationVi: "Bài văn viết sau buổi thuyết trình; ảnh thì 'được phép' chứ không bắt buộc. Trước thứ Hai: nghĩ nội dung sẽ nói."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n4-kadai-moving-help
+  type: 聴解
+  section: 課題理解
+  jlptLevel: N4
+  register: casual
+  tracks: [jlpt]
+  speakers:
+    - { id: n, name: "ナレーター" }
+    - { id: f, name: "女の人" }
+    - { id: m, name: "男の人" }
+  lines:
+    - { speaker: n, ja: "男の人と　女の人が　ひっこしの　話を　して　います。男の人は　何曜日に　手伝いに　行きますか。" }
+    - { speaker: f, ja: "来週　ひっこしを　するんだけど、手伝って　もらえない？" }
+    - { speaker: m, ja: "いいよ。いつ？" }
+    - { speaker: f, ja: "土曜日に　荷物を　運んで、日曜日に　片付ける　つもり。" }
+    - { speaker: m, ja: "土曜日は　アルバイトが　あるんだ。日曜日なら　大丈夫だよ。" }
+    - { speaker: f, ja: "ありがとう。じゃ、片付けを　お願い。" }
+  questionJa: "男の人は　何曜日に　手伝いに　行きますか。"
+  choices: ["金曜日", "土曜日", "日曜日", "土曜日と　日曜日"]
+  answer: 3
+  explanationVi: "Thứ Bảy anh đi làm thêm; Chủ nhật được → giúp dọn dẹp ngày Chủ nhật."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n4-kadai-library-card
+  type: 聴解
+  section: 課題理解
+  jlptLevel: N4
+  register: neutral
+  tracks: [jlpt]
+  speakers:
+    - { id: n, name: "ナレーター" }
+    - { id: m, name: "男の人" }
+    - { id: f, name: "図書館の人" }
+  lines:
+    - { speaker: n, ja: "図書館で　男の人と　図書館の　人が　話して　います。男の人は　このあと　まず　何を　しますか。" }
+    - { speaker: m, ja: "すみません、この　本を　借りたいんですが。" }
+    - { speaker: f, ja: "カードは　お持ちですか。" }
+    - { speaker: m, ja: "いいえ、まだ　作って　いません。" }
+    - { speaker: f, ja: "では、まず　あちらの　カウンターで　カードを　作って　ください。そのとき、住所が　わかる　ものが　必要です。" }
+    - { speaker: m, ja: "学生証で　いいですか。" }
+    - { speaker: f, ja: "はい、大丈夫です。" }
+  questionJa: "男の人は　このあと　まず　何を　しますか。"
+  choices: ["本を　借りる", "学生証を　取りに　帰る", "カードを　作る", "住所を　紙に　書く"]
+  answer: 3
+  explanationVi: "Chưa có thẻ → trước hết làm thẻ ở quầy kia; thẻ sinh viên mang theo là được, không cần về lấy."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n4-kadai-dinner-booking
+  type: 聴解
+  section: 課題理解
+  jlptLevel: N4
+  register: neutral
+  tracks: [jlpt, brse]
+  speakers:
+    - { id: n, name: "ナレーター" }
+    - { id: m, name: "男の人" }
+    - { id: f, name: "女の人" }
+  lines:
+    - { speaker: n, ja: "会社で　男の人と　女の人が　話して　います。女の人は　何人で　店を　予約しますか。" }
+    - { speaker: m, ja: "金曜日の　食事会、何人　来る？" }
+    - { speaker: f, ja: "営業部が　5人と、開発部が　4人です。" }
+    - { speaker: m, ja: "あ、開発部の　佐藤さんは　出張で　来られないそうだよ。" }
+    - { speaker: f, ja: "そうですか。じゃあ、部長も　入れて……。" }
+    - { speaker: m, ja: "部長は　もう　入ってるよ。営業部の　5人に。" }
+    - { speaker: f, ja: "わかりました。では、その　人数で　予約します。" }
+  questionJa: "女の人は　何人で　店を　予約しますか。"
+  choices: ["8人", "9人", "10人", "4人"]
+  answer: 1
+  explanationVi: "5 + 4 = 9, Sato đi công tác không đến → 8; trưởng phòng đã tính trong 5 người của phòng kinh doanh."
+  source: ai-draft
+  reviewed: false
+
+# --- ポイント理解 (nghe để tìm một điểm: lý do, thời gian…) -----------------------------------------
+
+- id: q:n4-point-late-reason
+  type: 聴解
+  section: ポイント理解
+  jlptLevel: N4
+  register: casual
+  tracks: [jlpt]
+  speakers:
+    - { id: n, name: "ナレーター" }
+    - { id: f, name: "女の人" }
+    - { id: m, name: "男の人" }
+  lines:
+    - { speaker: n, ja: "男の人と　女の人が　話して　います。男の人は　どうして　遅れましたか。" }
+    - { speaker: f, ja: "遅かったね。どうしたの？" }
+    - { speaker: m, ja: "ごめん。電車は　時間どおりだったんだけど、駅で　さいふを　落として……。" }
+    - { speaker: f, ja: "えっ、見つかった？" }
+    - { speaker: m, ja: "うん、駅員さんが　見つけて　くれた。でも、それで　30分　遅れちゃった。" }
+  questionJa: "男の人は　どうして　遅れましたか。"
+  choices: ["電車が　遅れたから", "さいふを　落としたから", "道に　迷ったから", "寝坊したから"]
+  answer: 2
+  explanationVi: "Tàu đúng giờ (時間どおり); trễ 30 phút vì đánh rơi ví ở ga."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n4-point-lessons
+  type: 聴解
+  section: ポイント理解
+  jlptLevel: N4
+  register: neutral
+  tracks: [jlpt]
+  speakers:
+    - { id: n, name: "ナレーター" }
+    - { id: m, name: "男の人" }
+    - { id: f, name: "女の人" }
+  lines:
+    - { speaker: n, ja: "女の人と　男の人が　話して　います。女の人は　今　何を　習って　いますか。" }
+    - { speaker: m, ja: "鈴木さん、まだ　ピアノを　習って　いるんですか。" }
+    - { speaker: f, ja: "ピアノは　去年　やめました。今は　週に　1回　料理教室に　行って　います。" }
+    - { speaker: m, ja: "いいですね。ぼくも　何か　始めたいです。" }
+    - { speaker: f, ja: "来月から　テニスも　始めようと　思って　いるんですよ。" }
+  questionJa: "女の人は　今　何を　習って　いますか。"
+  choices: ["ピアノ", "料理", "テニス", "料理と　テニス"]
+  answer: 2
+  explanationVi: "Piano đã bỏ năm ngoái; tennis là dự định từ tháng sau. Hiện tại: lớp nấu ăn."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n4-point-meeting-day
+  type: 聴解
+  section: ポイント理解
+  jlptLevel: N4
+  register: neutral
+  tracks: [jlpt, brse]
+  speakers:
+    - { id: n, name: "ナレーター" }
+    - { id: m, name: "男の人" }
+    - { id: f, name: "女の人" }
+  lines:
+    - { speaker: n, ja: "会社で　男の人と　女の人が　話して　います。会議は　いつに　なりましたか。" }
+    - { speaker: m, ja: "木曜日の　会議、お客さんの　都合で　変わったそうですね。" }
+    - { speaker: f, ja: "ええ。はじめは　金曜日の　午前と　聞きましたが、結局　来週の　月曜日の　午後に　なりました。" }
+    - { speaker: m, ja: "月曜日の　午後ですね。わかりました。" }
+  questionJa: "会議は　いつに　なりましたか。"
+  choices: ["木曜日の　午後", "金曜日の　午前", "月曜日の　午前", "月曜日の　午後"]
+  answer: 4
+  explanationVi: "Thứ Năm là lịch cũ, sáng thứ Sáu là tin ban đầu; cuối cùng (結局) là chiều thứ Hai tuần sau."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n4-point-apartment
+  type: 聴解
+  section: ポイント理解
+  jlptLevel: N4
+  register: casual
+  tracks: [jlpt]
+  speakers:
+    - { id: n, name: "ナレーター" }
+    - { id: m, name: "男の人" }
+    - { id: f, name: "女の人" }
+  lines:
+    - { speaker: n, ja: "女の人と　男の人が　新しい　アパートに　ついて　話して　います。女の人は　アパートの　何が　よくないと　言って　いますか。" }
+    - { speaker: m, ja: "新しい　アパートは　どう？" }
+    - { speaker: f, ja: "駅から　近いし、部屋も　広くて　いいよ。" }
+    - { speaker: m, ja: "家賃は？" }
+    - { speaker: f, ja: "前の　アパートと　同じぐらい。ただ、となりの　部屋の　人が　夜　遅くまで　うるさいの。" }
+  questionJa: "女の人は　アパートの　何が　よくないと　言って　いますか。"
+  choices: ["駅から　遠い　こと", "部屋が　せまい　こと", "家賃が　高い　こと", "となりの　人が　うるさい　こと"]
+  answer: 4
+  explanationVi: "Gần ga, phòng rộng, giá thuê như cũ – điểm không tốt duy nhất (ただ…): hàng xóm ồn đến khuya."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n4-point-commute
+  type: 聴解
+  section: ポイント理解
+  jlptLevel: N4
+  register: neutral
+  tracks: [jlpt]
+  speakers:
+    - { id: n, name: "ナレーター" }
+    - { id: f, name: "女の人" }
+    - { id: m, name: "男の人" }
+  lines:
+    - { speaker: n, ja: "男の人と　女の人が　話して　います。男の人は　今　何で　会社へ　来て　いますか。" }
+    - { speaker: f, ja: "田中さん、最近　自転車で　来て　いないですね。" }
+    - { speaker: m, ja: "ええ、先月　自転車が　壊れて　しまって。はじめは　バスで　来て　いましたが、今は　歩いて　来て　います。" }
+    - { speaker: f, ja: "歩いて！　どのぐらい　かかりますか。" }
+    - { speaker: m, ja: "30分ぐらいです。いい　運動に　なりますよ。" }
+  questionJa: "男の人は　今　何で　会社へ　来て　いますか。"
+  choices: ["自転車", "バス", "電車", "歩いて"]
+  answer: 4
+  explanationVi: "Xe đạp hỏng tháng trước, lúc đầu đi xe buýt, bây giờ (今は) đi bộ."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n4-point-release-delay
+  type: 聴解
+  section: ポイント理解
+  jlptLevel: N4
+  register: business-spoken
+  tracks: [jlpt, brse]
+  speakers:
+    - { id: n, name: "ナレーター" }
+    - { id: m, name: "男の人" }
+    - { id: f, name: "課長" }
+  lines:
+    - { speaker: n, ja: "会社で　男の人と　女の人が　話して　います。リリースが　遅れる　いちばんの　理由は　何ですか。" }
+    - { speaker: m, ja: "課長、来週の　リリースですが、二日　遅れそうです。" }
+    - { speaker: f, ja: "どうしてですか。テストは　終わったんでしょう？" }
+    - { speaker: m, ja: "はい、テストは　終わりました。でも、お客さんから　画面の　仕様を　変えて　ほしいと　連絡が　ありまして。" }
+    - { speaker: f, ja: "そうですか。人が　足りないなら、手伝いますよ。" }
+    - { speaker: m, ja: "ありがとうございます。人は　大丈夫です。" }
+  questionJa: "リリースが　遅れる　いちばんの　理由は　何ですか。"
+  choices: ["テストが　終わって　いないから", "お客さんが　仕様を　変えて　ほしいと　言ったから", "人が　足りないから", "バグが　たくさん　見つかったから"]
+  answer: 2
+  explanationVi: "Test đã xong, người đủ; lý do là khách muốn đổi đặc tả màn hình (仕様を変えてほしい)."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n4-point-meet-time
+  type: 聴解
+  section: ポイント理解
+  jlptLevel: N4
+  register: casual
+  tracks: [jlpt]
+  speakers:
+    - { id: n, name: "ナレーター" }
+    - { id: m, name: "男の人" }
+    - { id: f, name: "女の人" }
+  lines:
+    - { speaker: n, ja: "男の人と　女の人が　電話で　話して　います。二人は　何時に　会いますか。" }
+    - { speaker: m, ja: "あしたの　映画、何時からだっけ？" }
+    - { speaker: f, ja: "2時から。でも、その　前に　ごはんを　食べたいから、12時半に　駅で　会わない？" }
+    - { speaker: m, ja: "ごめん、午前中は　用事が　あって、1時ごろまで　かかるんだ。" }
+    - { speaker: f, ja: "じゃあ、ごはんは　やめて、映画の　30分前に　しよう。" }
+    - { speaker: m, ja: "うん、そう　しよう。" }
+  questionJa: "二人は　何時に　会いますか。"
+  choices: ["12時半", "1時", "1時半", "2時"]
+  answer: 3
+  explanationVi: "Phim lúc 2 giờ, hẹn trước phim 30 phút → 1 giờ rưỡi. 12 giờ rưỡi là đề nghị đầu bị từ chối."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n4-point-hiking-items
+  type: 聴解
+  section: ポイント理解
+  jlptLevel: N4
+  register: neutral
+  tracks: [jlpt]
+  speakers:
+    - { id: n, name: "ナレーター" }
+    - { id: f, name: "先生" }
+  lines:
+    - { speaker: n, ja: "先生が　学生に　話して　います。学生は　あした　何を　持って　こなければ　なりませんか。" }
+    - { speaker: f, ja: "あしたは　山に　登ります。お弁当は　学校が　用意しますから、持って　こなくても　いいです。飲み物は　山の　上では　買えません。ですから、自分で　持って　きて　ください。雨の　予報は　ありませんが、山の　上は　寒いので、上着も　忘れないで　くださいね。" }
+  questionJa: "学生は　あした　何を　持って　こなければ　なりませんか。"
+  choices: ["お弁当と　飲み物", "飲み物と　上着", "お弁当と　かさ", "上着と　かさ"]
+  answer: 2
+  explanationVi: "Cơm hộp trường lo; không có mưa nên không cần ô. Phải mang: đồ uống (trên núi không mua được) và áo khoác (trên núi lạnh)."
+  source: ai-draft
+  reviewed: false
+
+# --- 発話表現 (tình huống → nói gì; 3 lựa chọn chỉ đọc lên) --------------------------------------------
+
+- id: q:n4-hatsuwa-leave-friend-house
+  type: 聴解
+  section: 発話表現
+  jlptLevel: N4
+  register: neutral
+  tracks: [jlpt]
+  speakers:
+    - { id: n, name: "ナレーター" }
+  lines:
+    - { speaker: n, ja: "友だちの　家から　帰ります。何と　言いますか。" }
+  questionJa: "何と　言いますか。"
+  choices: ["おじゃましました。", "いってきます。", "おかえりなさい。"]
+  answer: 1
+  explanationVi: "Rời nhà người khác: おじゃましました. いってきます là khi rời nhà mình; おかえりなさい là đón người về."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n4-hatsuwa-ask-teacher
+  type: 聴解
+  section: 発話表現
+  jlptLevel: N4
+  register: neutral
+  tracks: [jlpt]
+  speakers:
+    - { id: n, name: "ナレーター" }
+  lines:
+    - { speaker: n, ja: "先生に　質問が　あります。何と　言いますか。" }
+  questionJa: "何と　言いますか。"
+  choices: ["先生、ちょっと　質問して　ください。", "先生、ちょっと　聞いて　あげます。", "先生、ちょっと　よろしいですか。"]
+  answer: 3
+  explanationVi: "Xin phép làm phiền người trên: ちょっとよろしいですか. 質問してください là nhờ thầy hỏi mình; 聞いてあげます là ban ơn – thất lễ."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n4-hatsuwa-leave-office
+  type: 聴解
+  section: 発話表現
+  jlptLevel: N4
+  register: business-spoken
+  tracks: [jlpt, brse]
+  speakers:
+    - { id: n, name: "ナレーター" }
+  lines:
+    - { speaker: n, ja: "会社で、みんなより　先に　帰ります。何と　言いますか。" }
+  questionJa: "何と　言いますか。"
+  choices: ["お疲れさまでした。", "お先に　失礼します。", "いってらっしゃい。"]
+  answer: 2
+  explanationVi: "Mình về trước: お先に失礼します. お疲れさまでした là câu người ở lại nói với người về."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n4-hatsuwa-bigger-size
+  type: 聴解
+  section: 発話表現
+  jlptLevel: N4
+  register: neutral
+  tracks: [jlpt]
+  speakers:
+    - { id: n, name: "ナレーター" }
+  lines:
+    - { speaker: n, ja: "店で　くつを　はきました。少し　小さいです。店の　人に　何と　言いますか。" }
+  questionJa: "何と　言いますか。"
+  choices: ["もう　少し　大きく　なりましたか。", "もう　少し　大きいのは　ありますか。", "もう　少し　大きいのを　あげましょうか。"]
+  answer: 2
+  explanationVi: "Hỏi cỡ lớn hơn: もう少し大きいのはありますか. Hai câu còn lại là hỏi 'đã to lên chưa' và 'tôi cho anh cái to hơn nhé'."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n4-hatsuwa-offer-help
+  type: 聴解
+  section: 発話表現
+  jlptLevel: N4
+  register: neutral
+  tracks: [jlpt]
+  speakers:
+    - { id: n, name: "ナレーター" }
+  lines:
+    - { speaker: n, ja: "友だちが　重い　荷物を　持って　います。手伝いたいです。何と　言いますか。" }
+  questionJa: "何と　言いますか。"
+  choices: ["持って　もらいましょうか。", "持って　いましたか。", "持ちましょうか。"]
+  answer: 3
+  explanationVi: "Đề nghị giúp: V ましょうか → 持ちましょうか. 持ってもらいましょうか là nhờ người khác cầm."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n4-hatsuwa-phone-voice
+  type: 聴解
+  section: 発話表現
+  jlptLevel: N4
+  register: business-spoken
+  tracks: [jlpt, brse]
+  speakers:
+    - { id: n, name: "ナレーター" }
+  lines:
+    - { speaker: n, ja: "電話で　話して　いますが、相手の　声が　小さくて　よく　聞こえません。何と　言いますか。" }
+  questionJa: "何と　言いますか。"
+  choices: ["すみません、もう　少し　大きい　声で　お願いします。", "すみません、もう　少し　小さい　声で　話します。", "すみません、よく　聞いて　ください。"]
+  answer: 1
+  explanationVi: "Nhờ đối phương nói to hơn: もう少し大きい声でお願いします."
+  source: ai-draft
+  reviewed: false
+
+# --- 即時応答 (nghe một câu → chọn câu đáp; 3 lựa chọn chỉ đọc lên) ------------------------------------
+
+- id: q:n4-sokuji-borrow-pen
+  type: 聴解
+  section: 即時応答
+  jlptLevel: N4
+  register: casual
+  tracks: [jlpt]
+  speakers:
+    - { id: f, name: "女の人" }
+  lines:
+    - { speaker: f, ja: "この　ペン、ちょっと　借りても　いい？" }
+  questionJa: "返事を　選んで　ください。"
+  choices: ["うん、いいよ。", "うん、借りたよ。", "ううん、貸して。"]
+  answer: 1
+  explanationVi: "Được hỏi mượn bút (～てもいい？) → đồng ý: うん、いいよ。"
+  source: ai-draft
+  reviewed: false
+
+- id: q:n4-sokuji-lunch-yet
+  type: 聴解
+  section: 即時応答
+  jlptLevel: N4
+  register: neutral
+  tracks: [jlpt]
+  speakers:
+    - { id: f, name: "女の人" }
+  lines:
+    - { speaker: f, ja: "田中さん、お昼ごはん、もう　食べましたか。" }
+  questionJa: "返事を　選んで　ください。"
+  choices: ["はい、食べましょう。", "いいえ、まだです。", "はい、食べに　行きます。"]
+  answer: 2
+  explanationVi: "もう～ましたか → chưa thì đáp いいえ、まだです. 食べましょう / 食べに行きます không trả lời câu 'đã ăn chưa'."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n4-sokuji-cold-today
+  type: 聴解
+  section: 即時応答
+  jlptLevel: N4
+  register: neutral
+  tracks: [jlpt]
+  speakers:
+    - { id: m, name: "男の人" }
+  lines:
+    - { speaker: m, ja: "今日は　寒いですね。" }
+  questionJa: "返事を　選んで　ください。"
+  choices: ["ええ、本当に。", "いいえ、寒く　なります。", "はい、寒く　して　ください。"]
+  answer: 1
+  explanationVi: "Câu chuyện xã giao về thời tiết → đồng tình: ええ、本当に。"
+  source: ai-draft
+  reviewed: false
+
+- id: q:n4-sokuji-sent-material
+  type: 聴解
+  section: 即時応答
+  jlptLevel: N4
+  register: business-spoken
+  tracks: [jlpt, brse]
+  speakers:
+    - { id: f, name: "女の人" }
+  lines:
+    - { speaker: f, ja: "会議の　資料、もう　送って　くれましたか。" }
+  questionJa: "返事を　選んで　ください。"
+  choices: ["はい、送って　もらいました。", "いいえ、送られました。", "はい、さっき　送りました。"]
+  answer: 3
+  explanationVi: "Được hỏi 'đã gửi cho tôi chưa' (送ってくれましたか) → mình là người gửi: はい、さっき送りました。"
+  source: ai-draft
+  reviewed: false
+
+- id: q:n4-sokuji-cake
+  type: 聴解
+  section: 即時応答
+  jlptLevel: N4
+  register: neutral
+  tracks: [jlpt]
+  speakers:
+    - { id: m, name: "男の人" }
+  lines:
+    - { speaker: m, ja: "わあ、おいしそうな　ケーキですね。" }
+  questionJa: "返事を　選んで　ください。"
+  choices: ["はい、おいしそうに　なりました。", "ありがとう。わたしが　作ったんです。", "いいえ、どういたしまして。"]
+  answer: 2
+  explanationVi: "Được khen bánh trông ngon → cảm ơn và nói thêm: ありがとう。わたしが作ったんです。"
+  source: ai-draft
+  reviewed: false
+
+- id: q:n4-sokuji-party-come
+  type: 聴解
+  section: 即時応答
+  jlptLevel: N4
+  register: casual
+  tracks: [jlpt]
+  speakers:
+    - { id: f, name: "女の人" }
+  lines:
+    - { speaker: f, ja: "あしたの　パーティー、来られる？" }
+  questionJa: "返事を　選んで　ください。"
+  choices: ["うん、来てね。", "うん、来られたよ。", "うん、行けるよ。"]
+  answer: 3
+  explanationVi: "Được hỏi 'đến được không' → mình đi đến chỗ người hỏi: 行けるよ (dùng 行く, thể khả năng)."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n4-sokuji-kachou-phone
+  type: 聴解
+  section: 即時応答
+  jlptLevel: N4
+  register: business-spoken
+  tracks: [jlpt, brse]
+  speakers:
+    - { id: m, name: "お客さん" }
+  lines:
+    - { speaker: m, ja: "もしもし、ABCシステムの　木村ですが、山田課長は　いらっしゃいますか。" }
+  questionJa: "返事を　選んで　ください。"
+  choices: ["申し訳ありません。山田は　ただいま　席を　はずして　おります。", "はい、山田課長は　いらっしゃいました。", "いいえ、山田課長を　いらっしゃいません。"]
+  answer: 1
+  explanationVi: "Khách hỏi sếp phía mình → nói về người trong công ty mình bằng khiêm nhường, bỏ chức danh: 山田は…おります. Không dùng いらっしゃる cho người phía mình."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n4-sokuji-open-window
+  type: 聴解
+  section: 即時応答
+  jlptLevel: N4
+  register: neutral
+  tracks: [jlpt]
+  speakers:
+    - { id: m, name: "男の人" }
+  lines:
+    - { speaker: m, ja: "暑いですね。窓を　開けましょうか。" }
+  questionJa: "返事を　選んで　ください。"
+  choices: ["ええ、開けて　あります。", "ええ、お願いします。", "いいえ、開けましょう。"]
+  answer: 2
+  explanationVi: "Được đề nghị giúp (～ましょうか) → nhận lời: ええ、お願いします。"
+  source: ai-draft
+  reviewed: false
+
+- id: q:n4-sokuji-how-long-station
+  type: 聴解
+  section: 即時応答
+  jlptLevel: N4
+  register: neutral
+  tracks: [jlpt]
+  speakers:
+    - { id: f, name: "女の人" }
+  lines:
+    - { speaker: f, ja: "ここから　駅まで　どのぐらい　かかりますか。" }
+  questionJa: "返事を　選んで　ください。"
+  choices: ["駅の　前に　あります。", "3時ごろ　着きます。", "歩いて　10分ぐらいです。"]
+  answer: 3
+  explanationVi: "どのぐらいかかりますか hỏi mất bao lâu → 歩いて10分ぐらいです. Hai câu còn lại trả lời 'ở đâu' và 'lúc mấy giờ'."
+  source: ai-draft
+  reviewed: false
