@@ -120,7 +120,7 @@ export function LessonPage() {
           type="button"
           onClick={leave}
           aria-label={`${vi.session.exit} (Esc)`}
-          className="flex min-h-11 items-center gap-2 rounded-md px-2 text-muted-foreground hover:text-foreground"
+          className="flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-md bg-card px-3 text-muted-foreground shadow-small hover:text-foreground"
         >
           <span aria-hidden="true">✕</span>
           <Kbd className="hidden sm:inline-flex">Esc</Kbd>
@@ -136,7 +136,7 @@ export function LessonPage() {
       <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-4 pt-6 sm:pt-10">
         <article
           key={item.id}
-          className="flex flex-col gap-6 rounded-lg border bg-card p-6 sm:p-8"
+          className="flex flex-col gap-6 rounded-xl bg-card p-6 shadow-soft sm:p-8"
           style={{ animation: 'question-in var(--dur-base) var(--ease-standard) both' }}
         >
           <ItemHeading item={item} />

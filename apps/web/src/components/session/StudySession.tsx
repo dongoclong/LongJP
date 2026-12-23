@@ -263,7 +263,7 @@ export function StudySession({
           japanese={japanesePrompt}
           study={japanesePrompt && [...q.prompt.text].length <= 6}
         />
-        <p className="h-5 text-sm text-muted-foreground">{cardTypeLabel(q)}</p>
+        <p className="h-6 font-semibold text-matcha-ink">{cardTypeLabel(q)}</p>
         <p className="min-h-7 text-center text-base">
           {q.prompt.sub &&
             (isJapanese(q.prompt.sub) ? <JapaneseText>{q.prompt.sub}</JapaneseText> : q.prompt.sub)}
@@ -331,18 +331,20 @@ function SessionFrame({
           type="button"
           onClick={onExit}
           aria-label={`${t.exit} (Esc)`}
-          className="flex min-h-11 items-center gap-2 rounded-md px-2 text-muted-foreground hover:text-foreground"
+          className="flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-md bg-card px-3 text-muted-foreground shadow-small hover:text-foreground"
         >
           <span aria-hidden="true">✕</span>
           <Kbd className="hidden sm:inline-flex">Esc</Kbd>
         </button>
-        <div className="h-1 flex-1 overflow-hidden rounded-sm bg-border" aria-hidden="true">
+        <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-muted" aria-hidden="true">
           <div
-            className="h-full origin-left bg-matcha transition-transform duration-[var(--dur-base)]"
+            className="h-full origin-left rounded-full bg-matcha transition-transform duration-[var(--dur-base)]"
             style={{ transform: `scaleX(${Math.min(1, progress)})` }}
           />
         </div>
-        <span className="w-16 text-right text-sm tabular-nums text-muted-foreground">{label}</span>
+        <span className="w-16 text-right text-sm font-semibold tabular-nums text-matcha-ink">
+          {label}
+        </span>
       </header>
       <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col items-center px-4 pt-4 sm:pt-10">
         {children}
@@ -360,7 +362,7 @@ function PlayButton({ onPlay }: { onPlay: () => void }) {
       <button
         type="button"
         onClick={onPlay}
-        className="flex min-h-11 items-center gap-2 rounded-md border px-4 text-base text-primary"
+        className="flex min-h-11 items-center gap-2 rounded-md bg-card px-5 text-base font-semibold text-matcha-ink shadow-small"
       >
         ▶ {t.play} <Kbd>R</Kbd>
       </button>
@@ -376,7 +378,7 @@ function PlayButton({ onPlay }: { onPlay: () => void }) {
             }}
             className={cn(
               'min-h-11 w-14 rounded-md tabular-nums',
-              r === rate ? 'bg-muted font-semibold text-foreground' : 'text-muted-foreground',
+              r === rate ? 'bg-matcha-bg font-semibold text-matcha-ink' : 'text-muted-foreground',
             )}
           >
             {formatRate(r)}
@@ -550,7 +552,7 @@ function Overlay({
     <section
       aria-label={label}
       className={cn(
-        'fixed inset-x-0 bottom-0 z-20 mx-auto max-h-[60dvh] w-full max-w-2xl overflow-y-auto rounded-t-lg border bg-card p-6',
+        'fixed inset-x-0 bottom-0 z-20 mx-auto max-h-[60dvh] w-full max-w-2xl overflow-y-auto rounded-t-xl bg-card p-6 shadow-[0_-6px_24px_rgb(120_80_60/0.12)]',
       )}
       style={{ animation: 'question-in var(--dur-base) var(--ease-standard) both' }}
     >
