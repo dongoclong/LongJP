@@ -149,14 +149,14 @@ export function CurriculumLessonPage() {
         </span>
       </nav>
 
-      <header className="flex flex-col gap-2">
-        <div className="flex items-center gap-2 text-xs text-muted-foreground">
-          <span>{t.lesson(d.number)}</span>
+      <header className="flex flex-col gap-2 rounded-xl bg-tab-bg p-5 text-tab-ink sm:p-8">
+        <div className="flex items-center gap-2 text-xs">
+          <span className="font-semibold">{t.lesson(d.number)}</span>
           <JlptBadge level={d.level} />
           {!d.reviewed && <span>· {t.draft}</span>}
         </div>
-        <h1 className="text-2xl font-semibold">{d.title}</h1>
-        <p className="text-sm text-muted-foreground">
+        <h1 className="text-2xl font-bold">{d.title}</h1>
+        <p className="text-sm opacity-85">
           {[
             t.summary.learned(c.learned),
             t.summary.available(c.available),

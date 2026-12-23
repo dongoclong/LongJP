@@ -5,6 +5,7 @@
 import { JLPT_LEVELS, type JlptLevel } from '@nihongo/shared';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import { Kbd, Shortcut } from '@/components/common/Kbd';
+import { PageHead } from '@/components/common/PageHead';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { vi } from '@/i18n/vi';
 import { useHotkeys } from '@/lib/hotkeys';
@@ -42,35 +43,36 @@ export function CurriculumPage() {
 
   return (
     <div className="flex max-w-2xl flex-col gap-6">
-      <div className="flex flex-wrap items-baseline justify-between gap-4">
-        <h1 className="text-xl font-semibold">{t.title}</h1>
-        {data && data.levels.length > 1 && (
-          <fieldset className="inline-flex rounded-md border">
-            <legend className="sr-only">{t.levels}</legend>
-            {data.levels.map((level, i) => (
-              <label
-                key={level}
-                className={cn(
-                  'flex min-h-11 cursor-pointer items-center gap-2 px-4 text-sm has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-ring',
-                  data.level === level
-                    ? 'bg-muted font-semibold text-primary'
-                    : 'text-muted-foreground hover:bg-muted',
-                )}
-              >
-                <input
-                  type="radio"
-                  name="curriculum-level"
-                  checked={data.level === level}
-                  onChange={() => chooseLevel(level)}
-                  className="sr-only"
-                />
-                {level}
-                <Kbd className="hidden sm:inline-flex">{i + 1}</Kbd>
-              </label>
-            ))}
-          </fieldset>
-        )}
-      </div>
+      <PageHead
+        title={t.title}
+        aside={
+          data &&
+          data.levels.length > 1 && (
+            <fieldset className="inline-flex rounded-full bg-card/50 p-1">
+              <legend className="sr-only">{t.levels}</legend>
+              {data.levels.map((level, i) => (
+                <label
+                  key={level}
+                  className={cn(
+                    'flex min-h-10 cursor-pointer items-center gap-2 rounded-full px-4 text-sm font-semibold has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-ring',
+                    data.level === level ? 'bg-card text-tab-ink shadow-small' : 'hover:bg-card/60',
+                  )}
+                >
+                  <input
+                    type="radio"
+                    name="curriculum-level"
+                    checked={data.level === level}
+                    onChange={() => chooseLevel(level)}
+                    className="sr-only"
+                  />
+                  {level}
+                  <Kbd className="hidden sm:inline-flex">{i + 1}</Kbd>
+                </label>
+              ))}
+            </fieldset>
+          )
+        }
+      />
 
       {curriculum.isError && (
         <div className="flex items-center gap-3">
@@ -98,21 +100,21 @@ export function CurriculumPage() {
             <p className="text-muted-foreground">{t.allDone}</p>
           )}
 
-          <ol className="flex flex-col border-t">
+          <ol className="flex flex-col overflow-hidden rounded-lg bg-card shadow-soft">
             {data.lessons.map((l) => {
               const learnable = l.counts.total - l.counts.pending;
               const pct = learnable === 0 ? 0 : (l.counts.learned / learnable) * 100;
               return (
-                <li key={l.id} className="border-b">
+                <li key={l.id} className="border-b last:border-b-0">
                   <Link
                     {...{ [ROW]: '' }}
                     to={ROUTES.curriculumLesson(l.id)}
                     className={cn(
-                      'grid grid-cols-[3.5rem_1fr_auto] items-center gap-x-3 sm:grid-cols-[4.5rem_1fr_auto] sm:gap-x-4 gap-y-1 px-2 py-3 hover:bg-muted focus-visible:bg-muted',
-                      l.id === current?.id && 'bg-muted/50',
+                      'grid grid-cols-[3.5rem_1fr_auto] items-center gap-x-3 sm:grid-cols-[4.5rem_1fr_auto] sm:gap-x-4 gap-y-1 px-4 py-3 hover:bg-tab-bg/50 focus-visible:bg-tab-bg/50',
+                      l.id === current?.id && 'bg-tab-bg/60',
                     )}
                   >
-                    <span className="text-sm tabular-nums text-muted-foreground">
+                    <span className="text-sm font-semibold tabular-nums text-tab-ink">
                       {t.lesson(l.number)}
                     </span>
                     <span className="min-w-0">{l.title}</span>
@@ -122,11 +124,11 @@ export function CurriculumPage() {
                     <span />
                     {/* the numbers carry the information; the bar is decoration */}
                     <span
-                      className="relative h-1 overflow-hidden rounded-sm bg-border"
+                      className="relative h-1.5 overflow-hidden rounded-full bg-muted"
                       aria-hidden="true"
                     >
                       <span
-                        className="absolute inset-y-0 left-0 bg-matcha"
+                        className="absolute inset-y-0 left-0 rounded-full bg-matcha"
                         style={{ width: `${pct}%` }}
                       />
                     </span>

@@ -4,6 +4,7 @@
  */
 import { MAX_LEAVE_TICKETS, RANKS, SECRET_TITLE, type StreakResponse } from '@nihongo/shared';
 import { useState } from 'react';
+import { PageHead } from '@/components/common/PageHead';
 import { useStreakQuery } from '@/components/streak/api';
 import {
   HankoStamp,
@@ -50,23 +51,23 @@ export function StreakPage() {
   const shown = s.month;
   return (
     <div className="flex max-w-2xl flex-col gap-8">
-      <h1 className="text-xl font-semibold">{t.title}</h1>
-
-      <section className="flex flex-wrap items-center gap-6">
-        <RyuChan stage={s.stage} size={140} />
-        <div className="flex flex-col gap-1">
-          <p className="text-sm text-muted-foreground">{t.stage[s.stage]}</p>
-          <p className="flex items-baseline gap-3">
-            <span lang="ja" className="text-hero font-semibold tabular-nums leading-none">
-              {t.days(s.current)}
-            </span>
-            <span className="text-muted-foreground">{t.current}</span>
-          </p>
-          <p className="text-sm text-muted-foreground">
-            {t.best}: {t.dayUnit(s.best)} · {s.todayCompleted ? t.todayDone : t.todayNot}
-          </p>
+      <PageHead title={t.title}>
+        <div className="flex flex-wrap items-center gap-6">
+          <RyuChan stage={s.stage} size={140} />
+          <div className="flex flex-col gap-1">
+            <p className="text-sm font-semibold">{t.stage[s.stage]}</p>
+            <p className="flex items-baseline gap-3">
+              <span lang="ja" className="text-hero font-semibold tabular-nums leading-none">
+                {t.days(s.current)}
+              </span>
+              <span>{t.current}</span>
+            </p>
+            <p className="text-sm">
+              {t.best}: {t.dayUnit(s.best)} · {s.todayCompleted ? t.todayDone : t.todayNot}
+            </p>
+          </div>
         </div>
-      </section>
+      </PageHead>
 
       <Notice notice={s.notice} />
 

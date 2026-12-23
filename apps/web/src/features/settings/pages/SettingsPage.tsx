@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { PageHead } from '@/components/common/PageHead';
 import { Button } from '@/components/ui/button';
 import { vi } from '@/i18n/vi';
 import { ROUTES } from '@/lib/routes';
@@ -15,7 +16,7 @@ export function SettingsPage() {
 
   return (
     <div className="flex max-w-xl flex-col gap-8">
-      <h1 className="text-xl font-semibold">{vi.settings.title}</h1>
+      <PageHead title={vi.settings.title} />
       <LearningSettings />
       <VacationSettings />
       <TelegramSettingsForm />
