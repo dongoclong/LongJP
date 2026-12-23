@@ -676,8 +676,42 @@ export const vi = {
   },
   speaking: {
     title: 'Nói',
-    intro: 'Luyện nói không cần micro. Không tính vào chuỗi ngày học.',
-    tabs: { shadowing: 'Shadowing', realTalk: 'Buổi nói thật' },
+    intro: 'Luyện nói thành tiếng. Không tính vào chuỗi ngày học.',
+    tabs: { shadowing: 'Shadowing', realTalk: 'Buổi nói thật', ai: 'Nói với AI' },
+    ai: {
+      intro:
+        'Chọn kịch bản, AI đóng vai người Nhật. Bấm micro (Space) nói, sửa chữ nếu nhận sai rồi Enter gửi. Hết buổi AI nhận xét.',
+      needsAi:
+        'Nói với AI cần bật AI (Cài đặt). Không có AI thì luyện nhập vai bằng gõ ở Luyện viết – có câu mẫu để tự chấm.',
+      limit: 'Hôm nay đã hết lượt gọi AI. Mai luyện tiếp, hoặc nhập vai bằng gõ ở Luyện viết.',
+      toWriting: 'Sang Luyện viết',
+      empty:
+        'Chưa có kịch bản nhập vai đã duyệt (content/exercises/roleplay.yaml → Duyệt nội dung, tab Đề viết).',
+      pick: 'Chọn kịch bản',
+      aiRole: 'AI đóng vai',
+      userRole: 'Bạn là',
+      goal: 'Mục tiêu',
+      start: 'Bắt đầu',
+      noMic:
+        'Trình duyệt này không nhận dạng giọng nói được (cần Chrome, mở qua localhost hoặc HTTPS) – vẫn gõ được.',
+      mic: 'Nói',
+      listening: 'Đang nghe…',
+      inputLabel: 'Câu bạn nói (sửa được trước khi gửi)',
+      send: 'Gửi',
+      replay: 'Nghe lại',
+      finish: 'Kết thúc',
+      turnsLeft: (n: number) => `Còn ${n} lượt`,
+      thinking: 'AI đang trả lời…',
+      selfMode: 'AI không trả lời được – buổi này tự chấm.',
+      review: 'Nhận xét của AI',
+      better: 'Câu tự nhiên hơn',
+      add: 'Thêm vào hàng ôn',
+      added: 'Đã thêm',
+      addError: 'Không thêm được – thử lại.',
+      again: 'Kịch bản khác',
+      error: 'Lỗi kết nối – thử lại.',
+      keys: { mic: 'micro', send: 'gửi', replay: 'nghe lại', finish: 'kết thúc' },
+    },
     shadowing: {
       intro:
         'Nghe câu, nói theo thành tiếng, rồi tự đánh giá. Câu lấy từ từ đã học và câu của bạn.',
