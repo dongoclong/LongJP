@@ -8,7 +8,7 @@
 
 - **Milestone:** M7 – Nội dung N4, N3, BrSE + thi thử. UI refresh xong (PR #23, #24 đã merge 2026-12-23).
 - **Branch:** `m7-grammar-usage` – việc (a) "dùng ngữ pháp trong tình huống" (specs S19 "Chi tiết (a)", agent chọn mặc định 2026-12-23, Long cho làm liên tục).
-- **Bước đang làm:** A4 – soạn `content/phrases/usage-n4.yaml` (86 mẫu câu nháp theo `content/grammar/n4.yaml`), cùng định dạng usage-n5.
+- **Bước đang làm:** A4 – soạn `content/phrases/usage-n4.yaml` (86 mẫu câu nháp theo `content/grammar/n4.yaml`), cùng định dạng usage-n5. Đã có: 1–43.
 - **Bước tiếp theo:** A5.
 
 ## Kế hoạch của bước/task hiện tại
