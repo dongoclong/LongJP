@@ -30,7 +30,7 @@ export type CurriculumResponse = z.infer<typeof curriculumResponseSchema>;
 
 export const curriculumQuerySchema = z.object({ level: level.optional() });
 
-export const LESSON_ENTRY_KINDS = ['rule', 'kanji', 'vocab', 'grammar'] as const;
+export const LESSON_ENTRY_KINDS = ['rule', 'kanji', 'vocab', 'grammar', 'phrase'] as const;
 
 export const curriculumLessonSchema = z.object({
   id: z.string(),

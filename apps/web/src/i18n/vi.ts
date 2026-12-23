@@ -475,6 +475,7 @@ export const vi = {
       kanji: 'Kanji',
       vocab: 'Từ vựng',
       grammar: 'Ngữ pháp',
+      phrase: 'Mẫu câu',
     } as Record<string, string>,
     pending: 'chờ nội dung',
     unlock: 'Học vượt',

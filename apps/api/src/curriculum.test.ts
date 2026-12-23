@@ -12,7 +12,12 @@ import { describe, expect, it } from 'vitest';
 import { createApp } from './app';
 import { loadConfig } from './config';
 import { completeLesson } from './services/lessons';
-import { type ContentFixture, createTestContext, EXAMPLE_CONTENT } from './test-support/fixture';
+import {
+  type ContentFixture,
+  createTestContext,
+  EXAMPLE_CONTENT,
+  PHRASE_CONTENT,
+} from './test-support/fixture';
 
 const lesson = (n: number, title: string) => ({
   id: `l:n5-0${n}`,
@@ -35,6 +40,7 @@ const entry = (
   label,
   order,
 });
+const PHRASE = PHRASE_CONTENT.phrases?.[0] as { itemId: string; ja: string; vi: string };
 const FIXTURE: ContentFixture = {
   ...EXAMPLE_CONTENT,
   lessons: [lesson(1, 'Bài một'), lesson(2, 'Bài hai')],
@@ -46,9 +52,19 @@ const FIXTURE: ContentFixture = {
     entry('l:n5-02', 2, 'grammar', null, '～ている'),
   ],
 };
+// S19 (a): a phrase using the lesson's grammar, placed after it by the build
+const WITH_PHRASE: ContentFixture = {
+  ...FIXTURE,
+  items: [...(FIXTURE.items ?? []), ...(PHRASE_CONTENT.items ?? []).slice(0, 1)],
+  phrases: [PHRASE],
+  lessonItems: [
+    ...(FIXTURE.lessonItems ?? []),
+    entry('l:n5-02', 3, 'phrase', PHRASE.itemId, PHRASE.ja),
+  ],
+};
 
-function setup() {
-  const ctx = createTestContext(FIXTURE);
+function setup(fixture = FIXTURE) {
+  const ctx = createTestContext(fixture);
   const app = createApp(loadConfig({}), { services: ctx });
   const get = async (path: string) => {
     const res = await app.request(`/api${path}`);
@@ -69,16 +85,18 @@ describe('GET /api/curriculum', () => {
     ]);
   });
 
-  it('lesson detail: entries with status, pending grammar, neighbours', async () => {
-    const { get } = setup();
+  it('lesson detail: entries with status, pending grammar, phrases, neighbours', async () => {
+    const { get } = setup(WITH_PHRASE);
     const res = curriculumLessonSchema.parse((await get('/curriculum/lessons/l:n5-02')).body);
     expect(res).toMatchObject({ number: 2, prevId: 'l:n5-01', nextId: null });
     expect(res.entries.map((e) => [e.kind, e.label, e.status])).toEqual([
       ['kanji', '晴', 'available'],
       ['vocab', '晴れ', 'locked'],
       ['grammar', '～ている', null],
+      ['phrase', PHRASE.ja, 'available'],
     ]);
     expect(res.entries[0]?.meaning).toContain('trời nắng');
+    expect(res.entries[3]?.meaning).toBe(PHRASE.vi);
     expect((await get('/curriculum/lessons/l:n5-99')).status).toBe(404);
   });
 });
