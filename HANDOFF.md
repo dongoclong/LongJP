@@ -62,6 +62,7 @@ Hiện trạng (chụp 2026-12-23): gần như chỉ trắng/xám; nav trái ch�
 
 ## Ghi chú bàn giao (chưa có trong docs)
 
+- 2026-12-23: nhánh `m7-vi-meanings` (phiên khác, 2026-12-20, dịch N5+N4 song song, chưa xong N3, chưa từ nào duyệt) bị thay bằng `m7-ui-refresh` – đã lấy sang phần mkdir + ghi chú specs; PR của nhánh đó nên **đóng, không merge** (sẽ conflict cả `meanings-vi/*.yaml`).
 - 2026-12-23: build gắn override nghĩa Việt của từ trong danh sách JLPT vào đúng entry mà danh sách đã chọn (từ kana như はい khớp nhiều entry – trước đó `pnpm content:build` lỗi 126 dòng sau khi thêm nháp N5–N3), và thẻ hiện cách viết common của JMdict (明い → 明るい, 散歩【さんぽする】 → 散歩【さんぽ】; 29 từ, ID không đổi) – `displayForm` trong `scripts/build/vocab.ts`, ghi ở architecture.md.
 - Long bổ sung business.md nguyên tắc 8 "Học để giao tiếp, giao tiếp phải chuẩn ngữ pháp" (2026-12-20) – mọi tính năng mới nên ưu tiên bài "nói/viết câu đúng trong tình huống" hơn trắc nghiệm.
 
