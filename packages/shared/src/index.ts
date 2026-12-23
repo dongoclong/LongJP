@@ -9,6 +9,7 @@ export * from './schemas/health';
 export * from './schemas/learning';
 export * from './schemas/meanings';
 export * from './schemas/mining';
+export * from './schemas/mock';
 export * from './schemas/reading';
 export * from './schemas/real-talk';
 export * from './schemas/shadowing';

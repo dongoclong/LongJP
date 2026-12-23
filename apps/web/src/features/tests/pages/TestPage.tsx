@@ -263,6 +263,7 @@ function TestRunner({ paper, onDone }: { paper: TestPaper; onDone: (r: TestRespo
 
 /** Sentence with the asked word underlined, or the word alone (no sentence). */
 function Prompt({ question, small = false }: { question: TestQuestion; small?: boolean }) {
+  if (!question.prompt) return null;
   const { before, target, after, sentenceId } = question.prompt;
   const underline = <span className="underline decoration-2 underline-offset-[6px]">{target}</span>;
   if (!sentenceId) {
@@ -370,20 +371,24 @@ function TestResultView({ result }: { result: TestResult }) {
                   {q.choices[q.answer]}
                 </dd>
               </dl>
-              <p className="text-sm">
-                <Link to={ROUTES.item(q.item.id)} className="hover:underline">
-                  <JapaneseText className="text-lg">{q.item.label}</JapaneseText>
-                </Link>
-                {q.item.reading && (
-                  <>
-                    {' '}
-                    <JapaneseText className="text-muted-foreground">{q.item.reading}</JapaneseText>
-                  </>
-                )}
-                {q.item.meaning && (
-                  <span className="text-muted-foreground"> · {q.item.meaning}</span>
-                )}
-              </p>
+              {q.item && (
+                <p className="text-sm">
+                  <Link to={ROUTES.item(q.item.id)} className="hover:underline">
+                    <JapaneseText className="text-lg">{q.item.label}</JapaneseText>
+                  </Link>
+                  {q.item.reading && (
+                    <>
+                      {' '}
+                      <JapaneseText className="text-muted-foreground">
+                        {q.item.reading}
+                      </JapaneseText>
+                    </>
+                  )}
+                  {q.item.meaning && (
+                    <span className="text-muted-foreground"> · {q.item.meaning}</span>
+                  )}
+                </p>
+              )}
             </article>
           ))}
         </section>

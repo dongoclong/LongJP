@@ -106,9 +106,9 @@ describe('session quiz', () => {
       expect(q).not.toHaveProperty('answer');
     }
     // 晴れ is asked in its sentence, underlined
-    const hare = paper.questions.find((q) => q.prompt.sentenceId === 's:tatoeba:1');
+    const hare = paper.questions.find((q) => q.prompt?.sentenceId === 's:tatoeba:1');
     expect(hare?.prompt).toMatchObject({ before: '今日は', after: 'ています。' });
-    expect(['晴れ', 'はれ']).toContain(hare?.prompt.target);
+    expect(['晴れ', 'はれ']).toContain(hare?.prompt?.target);
     // asking again returns the same open paper
     expect(paperOf((await call('POST', '/tests', { kind: 'session_quiz' })).body).id).toBe(
       paper.id,
@@ -146,13 +146,13 @@ describe('session quiz', () => {
     expect(result.madeDue).toBe(1);
     const first = result.questions[0];
     expect(first).toMatchObject({ correct: false, choice: null, flagged: true });
-    expect(first?.item.reading).not.toBeNull();
+    expect(first?.item?.reading).not.toBeNull();
 
-    const wrongItem = first?.item.id as string;
+    const wrongItem = first?.item?.id as string;
     // 漢字読み → vocab-reading; 表記 → vocab-writing, which these words do not have yet → vocab-reading
     const card = `${wrongItem}#vocab-reading`;
     expect(cardDue(ctx, card)).toBe(ctx.now().toISOString());
-    const others = result.questions.slice(1).map((q) => `${q.item.id}#vocab-reading`);
+    const others = result.questions.slice(1).map((q) => `${q.item?.id}#vocab-reading`);
     for (const id of others) expect(cardDue(ctx, id)).toBe(later);
 
     // handed in: answering again fails, finishing again returns the same result
@@ -204,7 +204,7 @@ describe('kanji test', () => {
     const paper = paperOf((await call('POST', '/tests', { kind: 'kanji' })).body);
     expect(paper.deadline).toBe(new Date(ctx.now().getTime() + 12 * MINUTE).toISOString());
     expect(paper.questions).toHaveLength(2);
-    const targets = paper.questions.map((q) => q.prompt.target).sort();
+    const targets = paper.questions.map((q) => q.prompt?.target).sort();
     // 晴 → its learned word 晴れ (read or written); 学 has no learned word → the kanji alone
     expect(targets).toContain('学');
     expect(targets.some((x) => x === '晴れ' || x === 'はれ')).toBe(true);

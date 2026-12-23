@@ -12,7 +12,16 @@ import { userSchema } from '@nihongo/db';
 import {
   type AnswerTestRequest,
   addStudyDays,
+  estimateMockScore,
+  isMockKind,
   KANJI_TEST,
+  MINI_MOCK_INTERVAL_DAYS,
+  MOCK_LEVELS,
+  type MockKind,
+  type MockLevel,
+  type MocksResponse,
+  mockMinutes,
+  mockPlan,
   SESSION_QUIZ,
   type StudyDay,
   TEST_QUESTION_TYPES,
@@ -27,8 +36,10 @@ import {
 import { and, asc, desc, eq, gte, inArray, isNotNull, isNull } from 'drizzle-orm';
 import type { ServiceContext } from '../context';
 import { AppError } from '../errors';
-import { getKanji, getVocab, itemLabels } from './items';
+import { getGrammar, getKanji, getVocab, itemLabels } from './items';
+import { buildMockPaper, mockShortages, type PaperQuestion } from './mock-tests';
 import { deleteSetting, getSetting, setSetting } from './settings';
+import { getCoverage } from './stats';
 import { shuffle } from './test-distractors';
 import {
   hasKanji,
@@ -102,21 +113,23 @@ function learnedItems(ctx: ServiceContext, type: 'kanji' | 'vocab'): LearnedItem
 
 const charOf = (kanjiId: string) => kanjiId.slice(2);
 
-function lastFinished(ctx: ServiceContext, kind: TestKind) {
+function lastFinished(ctx: ServiceContext, kind: TestKind, level?: MockLevel) {
   return ctx.user
     .select()
     .from(t)
-    .where(and(eq(t.kind, kind), isNotNull(t.finishedAt)))
+    .where(
+      and(eq(t.kind, kind), isNotNull(t.finishedAt), level ? eq(t.jlptLevel, level) : undefined),
+    )
     .orderBy(desc(t.finishedAt))
     .limit(1)
     .get();
 }
 
-function openTest(ctx: ServiceContext, kind: TestKind) {
+function openTest(ctx: ServiceContext, kind: TestKind, level?: MockLevel) {
   return ctx.user
     .select()
     .from(t)
-    .where(and(eq(t.kind, kind), isNull(t.finishedAt)))
+    .where(and(eq(t.kind, kind), isNull(t.finishedAt), level ? eq(t.jlptLevel, level) : undefined))
     .orderBy(desc(t.id))
     .limit(1)
     .get();
@@ -191,11 +204,6 @@ function weakOrder(ctx: ServiceContext, ids: string[]): string[] {
 const typeFor = (i: number): TestQuestionType => TEST_QUESTION_TYPES[i % 2] as TestQuestionType;
 const other = (type: TestQuestionType): TestQuestionType =>
   type === '漢字読み' ? '表記' : '漢字読み';
-
-interface PaperQuestion {
-  itemId: string;
-  question: StoredQuestion;
-}
 
 function kanjiPaper(ctx: ServiceContext): PaperQuestion[] {
   const chosen = pickKanji(ctx);
@@ -322,8 +330,9 @@ export function postponeKanjiTest(ctx: ServiceContext): TestsDueResponse {
 
 // --- paper lifecycle ---------------------------------------------------------------------------
 
-export function createTest(ctx: ServiceContext, kind: TestKind): TestResponse {
+export function createTest(ctx: ServiceContext, kind: TestKind, level?: MockLevel): TestResponse {
   finishExpired(ctx);
+  if (isMockKind(kind)) return createMock(ctx, kind, level ?? 'N4');
   const open = openTest(ctx, kind);
   if (
     open &&
@@ -351,18 +360,33 @@ export function createTest(ctx: ServiceContext, kind: TestKind): TestResponse {
     throw new AppError(409, 'TEST_NOT_ENOUGH_ITEMS', 'Not enough questions could be made');
   }
 
+  const id = insertPaper(
+    ctx,
+    kind,
+    null,
+    kind === 'kanji' ? kanjiTest(ctx).timeLimitMinutes : null,
+    paper,
+  );
+  return getTest(ctx, id);
+}
+
+function insertPaper(
+  ctx: ServiceContext,
+  kind: TestKind,
+  level: MockLevel | null,
+  minutes: number | null,
+  paper: PaperQuestion[],
+): number {
   const now = ctx.now();
-  const id = ctx.userSqlite.transaction(() => {
+  return ctx.userSqlite.transaction(() => {
     const row = ctx.user
       .insert(t)
       .values({
         kind,
-        jlptLevel: null,
+        jlptLevel: level,
         startedAt: now.toISOString(),
         deadline:
-          kind === 'kanji'
-            ? new Date(now.getTime() + kanjiTest(ctx).timeLimitMinutes * 60_000).toISOString()
-            : null,
+          minutes === null ? null : new Date(now.getTime() + minutes * 60_000).toISOString(),
       })
       .returning({ id: t.id })
       .get();
@@ -374,7 +398,7 @@ export function createTest(ctx: ServiceContext, kind: TestKind): TestResponse {
           position,
           itemId: p.itemId,
           questionType: p.question.questionType,
-          ruleIds: ctx.index.rulesOfItem.get(p.itemId) ?? [],
+          ruleIds: p.itemId ? (ctx.index.rulesOfItem.get(p.itemId) ?? []) : [],
           question: p.question as unknown as Record<string, unknown>,
         })
         .run();
@@ -382,7 +406,68 @@ export function createTest(ctx: ServiceContext, kind: TestKind): TestResponse {
     if (kind === 'kanji') deleteSetting(ctx, POSTPONE_KEY);
     return row.id;
   })();
-  return getTest(ctx, id);
+}
+
+// --- mock tests (specs.md S9, S19 "Chi tiết (h)") ---------------------------------------------
+
+/** An open mock of the same kind and level is resumed; a part the bank cannot fill → 409. */
+function createMock(ctx: ServiceContext, kind: MockKind, level: MockLevel): TestResponse {
+  const open = openTest(ctx, kind, level);
+  if (open) return getTest(ctx, open.id);
+  const { questions, shortages } = buildMockPaper(ctx, level, kind);
+  if (shortages.length > 0) {
+    const list = shortages
+      .map((x) => `${x.listening ?? x.questionType} ${x.available}/${x.needed}`)
+      .join(', ');
+    throw new AppError(
+      409,
+      'MOCK_NOT_ENOUGH_QUESTIONS',
+      `Not enough reviewed questions for a ${level} ${kind}: ${list}`,
+    );
+  }
+  return getTest(ctx, insertPaper(ctx, kind, level, mockMinutes(level, kind), questions));
+}
+
+/** The Mock screen: per level, what can start, what is missing, the last result. */
+export function mocksOverview(ctx: ServiceContext): MocksResponse {
+  finishExpired(ctx);
+  const coverage = new Map(getCoverage(ctx).levels.map((l) => [l.level, l.fullMockReady]));
+  const since = new Date(ctx.now().getTime() - MINI_MOCK_INTERVAL_DAYS * 86_400_000).toISOString();
+  const offer = (level: MockLevel, kind: MockKind) => {
+    const shortages = mockShortages(ctx, level, kind);
+    const last = lastFinished(ctx, kind, level);
+    const estimate = (last?.scoreJson as TestScore | null)?.jlpt;
+    return {
+      canStart: shortages.length === 0,
+      shortages,
+      questionCount: mockPlan(level, kind)
+        .flatMap((p) => p.parts)
+        .reduce((sum, p) => sum + p.count, 0),
+      minutes: mockMinutes(level, kind),
+      openTestId: openTest(ctx, kind, level)?.id ?? null,
+      last:
+        last?.finishedAt && estimate
+          ? {
+              id: last.id,
+              finishedAt: last.finishedAt,
+              score: estimate.score,
+              max: estimate.max,
+              passed: estimate.passed,
+            }
+          : null,
+    };
+  };
+  return {
+    levels: MOCK_LEVELS.map((level) => {
+      const mini = offer(level, 'mini_mock');
+      const lastMini = lastFinished(ctx, 'mini_mock', level);
+      return {
+        level,
+        mini: { ...mini, due: !lastMini?.finishedAt || lastMini.finishedAt < since },
+        full: { ...offer(level, 'full_mock'), ready: coverage.get(level) ?? false },
+      };
+    }),
+  };
 }
 
 function loadTest(ctx: ServiceContext, id: number) {
@@ -395,6 +480,21 @@ function loadTest(ctx: ServiceContext, id: number) {
 const chosenIndex = (row: { choice: string | null }) =>
   row.choice === null ? null : Number(row.choice);
 
+/** What the paper shows of a stored question – never the answer or the explanation. */
+function paperFields(q: StoredQuestion) {
+  return {
+    questionType: q.questionType,
+    prompt: q.prompt ?? null,
+    choices: q.choices,
+    ...(q.section && { section: q.section }),
+    ...(q.listening && { listening: q.listening }),
+    ...(q.textJa !== undefined && { textJa: q.textJa }),
+    ...(q.passage && { passage: q.passage }),
+    ...(q.script && { script: q.script }),
+    ...(q.spokenChoices !== undefined && { spokenChoices: q.spokenChoices }),
+  };
+}
+
 export function getTest(ctx: ServiceContext, id: number): TestResponse {
   const expired = finishExpired(ctx, id);
   const { test, answers } = loadTest(ctx, id);
@@ -403,15 +503,14 @@ export function getTest(ctx: ServiceContext, id: number): TestResponse {
   const paper: TestPaper = {
     id: test.id,
     kind: test.kind as TestKind,
+    jlptLevel: test.jlptLevel ?? null,
     startedAt: test.startedAt,
     deadline: test.deadline,
     questions: answers.map((row) => {
       const q = row.question as unknown as StoredQuestion;
       return {
         position: row.position,
-        questionType: q.questionType,
-        prompt: q.prompt,
-        choices: q.choices,
+        ...paperFields(q),
         choice: chosenIndex(row),
         flagged: row.flagged,
       };
@@ -460,7 +559,12 @@ export function finishTest(ctx: ServiceContext, id: number): TestResponse {
       const q = row.question as unknown as StoredQuestion;
       const correct = chosenIndex(row) === q.answer;
       ctx.user.update(a).set({ isCorrect: correct }).where(eq(a.id, row.id)).run();
-      if (!correct && row.itemId && makeDue(ctx, row.itemId, q.dueCardTypes, now)) madeDue += 1;
+      if (!correct && row.itemId) {
+        const itemId = row.itemId;
+        // grammar: grammar-cloze and grammar-contrast if there is one (S10.1)
+        const lists = q.dueEach ? q.dueCardTypes.map((c) => [c]) : [q.dueCardTypes];
+        for (const types of lists) if (makeDue(ctx, itemId, types, now)) madeDue += 1;
+      }
     }
     const graded = answers.map((row) => ({
       type: (row.question as unknown as StoredQuestion).questionType,
@@ -475,6 +579,13 @@ export function finishTest(ctx: ServiceContext, id: number): TestResponse {
       correct: graded.filter((g) => g.correct).length,
       total: graded.length,
     };
+    if (
+      isMockKind(test.kind) &&
+      test.jlptLevel &&
+      (MOCK_LEVELS as readonly string[]).includes(test.jlptLevel)
+    ) {
+      score.jlpt = estimateMockScore(test.jlptLevel as MockLevel, test.kind, graded);
+    }
     ctx.user
       .update(t)
       .set({ finishedAt, scoreJson: { ...score, madeDue } })
@@ -539,23 +650,30 @@ function buildResult(
   return {
     id: test.id,
     kind: test.kind as TestKind,
+    jlptLevel: test.jlptLevel ?? null,
     startedAt: test.startedAt,
     finishedAt: test.finishedAt as string,
-    score: { parts: stored.parts ?? [], correct: stored.correct ?? 0, total: stored.total ?? 0 },
+    score: {
+      parts: stored.parts ?? [],
+      correct: stored.correct ?? 0,
+      total: stored.total ?? 0,
+      ...(stored.jlpt && { jlpt: stored.jlpt }),
+    },
     madeDue: stored.madeDue ?? 0,
     questions: answers.map((row) => {
       const q = row.question as unknown as StoredQuestion;
-      const itemId = row.itemId ?? '';
+      const itemId = row.itemId;
       return {
         position: row.position,
-        questionType: q.questionType,
-        prompt: q.prompt,
-        choices: q.choices,
+        ...paperFields(q),
         choice: chosenIndex(row),
         flagged: row.flagged,
         answer: q.answer,
         correct: row.isCorrect === true,
-        item: { id: itemId, label: labels[itemId] ?? itemId, ...readingAndMeaning(ctx, itemId) },
+        item: itemId
+          ? { id: itemId, label: labels[itemId] ?? itemId, ...readingAndMeaning(ctx, itemId) }
+          : null,
+        explanationVi: q.explanationVi ?? null,
       };
     }),
   };
@@ -565,6 +683,8 @@ function readingAndMeaning(ctx: ServiceContext, itemId: string) {
   const v = getVocab(ctx, itemId);
   if (v)
     return { reading: v.reading, meaning: (v.meaningsVi ?? v.meaningsEn).slice(0, 2).join('; ') };
+  const g = getGrammar(ctx, itemId);
+  if (g) return { reading: null, meaning: g.explanationVi.split('\n')[0]?.slice(0, 80) ?? null };
   const k = getKanji(ctx, itemId);
   if (k) {
     return {

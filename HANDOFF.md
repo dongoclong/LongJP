@@ -8,7 +8,7 @@
 
 - **Milestone:** M7 – Nội dung N4, N3, BrSE + thi thử. PR #25 `m7-grammar-usage` đã merge 2026-12-23.
 - **Branch:** `m7-content` – **Long chốt 2026-12-23: phần còn lại của M7 làm hết trên branch này, một PR, mỗi mục một commit** (không tách PR nhỏ; Long bảo làm liên tục, không cần confirm từng bước – chi tiết agent chọn mặc định, ghi vào specs).
-- **Bước đang làm:** B7 – thi thử rút gọn + đầy đủ (S9): chốt cấu trúc đề N4 + điểm vào specs "Chi tiết (h)" trước.
+- **Bước đang làm:** B7c – web thi thử (`features/mock`, `features/tests/pages/TestPage.tsx`).
 - **Bước tiếp theo:** B8 (kiểm tra toàn bộ, báo Long mở PR).
 
 ## Kế hoạch của bước/task hiện tại
@@ -29,7 +29,10 @@ Thứ tự theo roadmap M7; mỗi mục: specs (nếu cần chốt chi tiết) �
   - [x] B6b nháp N4 文字・語彙 (12 文脈規定, 6 言い換え, 6 用法) (文脈規定, 言い換え, 用法) – `content/questions/n4-vocab.yaml`
   - [x] B6c nháp N4 文法 (18 文法形式, 6 ★, 2 文章の文法 × 4 chỗ trống) – `n4-grammar.yaml`
   - [x] B6d nháp N4 聴解 (9 課題理解, 8 ポイント理解, 6 発話表現, 9 即時応答) – `n4-listening.yaml`
-- [ ] B7 Thi thử rút gọn + đầy đủ (S9), màn kết quả
+- [ ] B7 Thi thử rút gọn + đầy đủ (S9), màn kết quả (specs S19 "Chi tiết (h)")
+  - [x] B7a shared: cấu trúc đề + điểm ước tính (`schemas/mock.ts`), mở rộng schema bài test
+  - [x] B7b API: ghép đề từ ngân hàng đã duyệt (`services/mock-tests.ts`), `POST /api/tests {kind, level}`, `GET /api/tests/mocks`, chấm + S10.1
+  - [ ] B7c web: màn `/mock`, câu dạng JLPT + nghe TTS trong màn test, màn kết quả điểm ước tính
 - [ ] B8 Kiểm tra toàn bộ, roadmap → Long mở PR `m7-content`
 
 ## Trạng thái code
