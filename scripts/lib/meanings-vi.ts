@@ -3,7 +3,7 @@
  * token estimate, and appending drafts to content/overrides/meanings-vi/<level>.yaml as
  * `source: ai-draft`, `reviewed: false` – only Long turns them into reviewed meanings.
  */
-import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { Document, isSeq, parse, parseDocument, YAMLSeq } from 'yaml';
 
@@ -123,5 +123,7 @@ export function appendDrafts(file: string, drafts: MeaningDraft[]): void {
     if (seq.items.length > 0) node.spaceBefore = true;
     seq.items.push(node);
   }
+  // the first draft of a fresh clone: content/overrides/meanings-vi/ does not exist yet
+  mkdirSync(path.dirname(file), { recursive: true });
   writeFileSync(file, doc.toString({ lineWidth: 0 }), 'utf8');
 }

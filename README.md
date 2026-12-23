@@ -110,7 +110,7 @@ AI là tuỳ chọn: đặt `AI_ENABLED=true`, `ANTHROPIC_API_KEY=…` trong `.e
 
 **Nói (từ M6b):** mục **Nói** (`g n`; điện thoại: thanh dưới 5 mục, các mục khác trong **Thêm**). Tab **Shadowing**: nghe câu (ví dụ của từ đã học + câu của bạn) → nói theo → tự đánh giá `1` Tốt / `2` Tạm / `3` Chưa; `R` nghe lại, `S` đổi tốc độ, không cần micro. Tab **Buổi nói thật**: sau buổi họp/nói chuyện thật ghi câu không nghe kịp / không nói được → thêm từng câu vào hàng ôn (câu chưa có câu đúng chờ bổ sung). Câu có câu đúng thành thẻ gõ lại câu (`phrase-recall`) ở đầu hàng Học mới. Chỉ lưu trên máy – không gửi AI, không gửi Telegram.
 
-**Nghĩa tiếng Việt do AI dịch nháp (từ M6 phần 2):** `pnpm content:draft-vi -- --level N5 --limit 100` in số từ + ước tính token (không gửi gì); thêm `--yes` để gửi (cần `ANTHROPIC_API_KEY`). Nháp ghi vào `content/overrides/meanings-vi/n5.yaml` (`reviewed: false`, bỏ qua từ đã có). Duyệt ở **Cài đặt → Duyệt nghĩa tiếng Việt**: sửa nếu cần, `Enter` chấp nhận (ghi `reviewed: true` vào file), **Xoá nháp** nếu sai. Xong thì commit file và chạy `pnpm content:build`.
+**Nghĩa tiếng Việt do AI dịch nháp (từ M6 phần 2):** `pnpm content:draft-vi -- --level N5 --limit 100` in số từ + ước tính token (không gửi gì); thêm `--yes` để gửi (cần `GEMINI_API_KEY` – lấy miễn phí ở Google AI Studio, ưu tiên dùng – hoặc `ANTHROPIC_API_KEY`; ADR 012). Nháp ghi vào `content/overrides/meanings-vi/n5.yaml` (`reviewed: false`, bỏ qua từ đã có). Duyệt ở **Cài đặt → Duyệt nghĩa tiếng Việt**: sửa nếu cần, `Enter` chấp nhận (ghi `reviewed: true` vào file), **Xoá nháp** nếu sai. Xong thì commit file và chạy `pnpm content:build`.
 
 **Telegram bot (từ M5c):** ôn và nhận nhắc qua Telegram khi máy tính ở nhà đang bật (bot chạy cùng server, không cần mở port).
 

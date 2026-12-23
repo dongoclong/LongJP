@@ -214,6 +214,9 @@ Long chốt 2026-12-20 (specs S19): làm **màn Duyệt nội dung** trước, r
 
 ## Đề xuất (agent ghi vào đây thay vì tự làm)
 
+- (UI refresh, 2026-12-23) **Từ kana ghép nhầm mục JMdict** (N5 8 từ, N4 5 từ, N3 6 từ) – lộ ra khi dịch nghĩa Việt: よい → 宵 (chập tối), つける → 漬ける, どの → 殿, はく → 掃く, ほんとう → 本島, また → 股, よく → 欲, ほう → 報. N4 thêm 5: あ → 吾 (tôi), いっぱい → 一敗, かっこう → 滑降, こと → 琴, ぶどう → 武道. N3 thêm 6: しまい → 姉妹, で → 出 (sự ra), どうか → 同化, とん → 貪, ね → 根, バン → búi tóc. Long soát thêm 2026-12-23 (đã xóa nháp): N5 そば → 蕎麦 (cần 側 bên cạnh), N4 そう → 様 "trông có vẻ" (cần "như vậy"), N3 グランド → grand (cần sân vận động), たとえ → 例え (cần "dù cho"). Nghĩa thuộc entry khác nên không thêm vào nháp: コード "dây điện" (entry cord riêng), 付ける "bật đèn" (là 点ける). Thẻ học đang dạy sai nghĩa; không dịch các từ này. Long quyết: thêm override `form` + `reading` chỉ đúng mục (cùng việc "25 từ kana nhiều entry" bên dưới).
+- (UI refresh, 2026-12-23) **Từ cơ bản thiếu thẻ riêng** (Long soát): 枚, 冊 không có trong danh sách tanos N5 (chỉ có trong mẫu ngữ pháp g:counters); 速い cùng entry JMdict với 早い nên chỉ hiện ở "Cách viết khác" của 早い; おじさん xem mục "16 dòng list N5". Long quyết: thêm tay vào syllabus hay để vậy.
+
 - (M7, 2026-12-20) Trang "Từ BrSE" theo giai đoạn với nút "Học nhóm này" (như "Học bài này" S17) – hiện từ IT nằm cuối hàng Học mới. 11 từ ghép không có trong JMdict cần vocab override có cách đọc (Long duyệt).
 
 - ~~(M7, 2026-12-20) Gắn mẫu câu BrSE vào từng bài giáo trình~~ → đã đưa vào kế hoạch M7 (business.md nguyên tắc 8).

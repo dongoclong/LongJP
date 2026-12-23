@@ -17,7 +17,13 @@ import { BuildState } from './model';
 import { addRuleMatches, resolveRuleWords } from './rule-match';
 import type { JmdictWord, KanjidicChar, UnihanData } from './sources';
 import { addSyllabus } from './syllabus';
-import { addVocabItems, resolveVocabOverrides, type VocabCandidate } from './vocab';
+import {
+  addVocabItems,
+  displayForm,
+  listedKey,
+  resolveVocabOverrides,
+  type VocabCandidate,
+} from './vocab';
 import type { WordIndex } from './word-index';
 
 export const BUILD_ITEM_LEVELS: readonly JlptLevel[] = ['N5', 'N4', 'N3'];
@@ -74,7 +80,21 @@ export function assembleContent(authored: AuthoredContent, src: LoadedSources): 
   });
 
   // --- vocab --------------------------------------------------------------------------------
-  const vocabOverrides = resolveVocabOverrides(state, authored.vocabOverrides, src.index);
+  const listed = new Map<string, number>();
+  for (const rows of src.lists.vocabByLevel.values()) {
+    for (const row of rows) {
+      const seq = row.resolution.entSeq;
+      const word = seq === null ? undefined : src.words.get(seq);
+      if (seq === null || !word) continue;
+      const shown = displayForm(
+        { form: row.form, reading: row.reading || word.kana[0]?.text || row.form },
+        word,
+      );
+      for (const key of [listedKey(row.form, row.reading), listedKey(shown.form, shown.reading)])
+        if (!listed.has(key)) listed.set(key, seq);
+    }
+  }
+  const vocabOverrides = resolveVocabOverrides(state, authored.vocabOverrides, src.index, listed);
   const candidates: VocabCandidate[] = [];
   for (const level of BUILD_ITEM_LEVELS) {
     const rows = src.lists.vocabByLevel.get(level) ?? [];
