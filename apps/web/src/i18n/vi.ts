@@ -311,8 +311,48 @@ export const vi = {
     },
   },
   tests: {
-    kind: { kanji: 'Test kanji', session_quiz: 'Quiz cuối buổi' } as Record<string, string>,
-    questionType: { 漢字読み: 'Chọn cách đọc', 表記: 'Chọn cách viết' } as Record<string, string>,
+    kind: {
+      kanji: 'Test kanji',
+      session_quiz: 'Quiz cuối buổi',
+      mini_mock: 'Thi thử rút gọn',
+      full_mock: 'Thi thử đầy đủ',
+    } as Record<string, string>,
+    questionType: {
+      漢字読み: 'Chọn cách đọc',
+      表記: 'Chọn cách viết',
+      文脈規定: 'Chọn từ điền vào （　）',
+      言い換え類義: 'Chọn cách nói gần nghĩa nhất với phần gạch chân',
+      用法: 'Chọn câu dùng từ này đúng nhất',
+      文法形式の判断: 'Chọn mẫu điền vào （　）',
+      文の組み立て: 'Xếp 4 cụm vào 4 ô, chọn cụm ở ô ★',
+      文章の文法: 'Chọn từ cho chỗ trống trong đoạn văn',
+      読解: 'Đọc đoạn văn rồi trả lời',
+      聴解: 'Nghe rồi chọn',
+    } as Record<string, string>,
+    /** JLPT mock questions inside the test screen (specs.md S19 "Chi tiết (h)"). */
+    jlpt: {
+      blank: (label: string) => `Chỗ ${label}`,
+      listen: 'Nghe',
+      listening: 'Đang đọc…',
+      played: 'Đã nghe – mỗi câu nghe một lần, như thi thật',
+      noVoice: 'Máy không có giọng đọc tiếng Nhật (xem Cài đặt) – đọc kịch bản thay vì nghe:',
+      spokenChoice: (n: number) => `Lựa chọn ${n} (đọc lên)`,
+      script: 'Kịch bản',
+      explanation: 'Giải thích',
+      estimate: {
+        title: (level: string) => `Điểm ước tính ${level}`,
+        note: 'Quy tỉ lệ số câu đúng – JLPT thật dùng thang điểm cân bằng, đây chỉ để tham khảo.',
+        mini: 'Đề rút gọn: ít câu, điểm dao động nhiều.',
+        section: (score: number, max: number, minimum: number) =>
+          `${score} / ${max} · điểm sàn ${minimum}`,
+        total: (score: number, max: number, pass: number) => `${score} / ${max} · điểm đỗ ${pass}`,
+        passed: 'Đỗ (ước tính)',
+        failed: 'Chưa đỗ (ước tính)',
+        belowMinimum: 'dưới điểm sàn',
+        back: 'Về Thi thử',
+        noCards: 'Không có thẻ nào phải ôn thêm (từ/ngữ pháp chưa học hoặc thẻ đã đến hạn sẵn).',
+      },
+    },
     due: {
       kanji: (questions: number, minutes: number) =>
         `Test kanji đến hạn · ${questions} câu · ${minutes} phút`,
@@ -357,6 +397,27 @@ export const vi = {
     },
     loadError: 'Không tải được bài test.',
     startError: 'Chưa tạo được đề: chưa đủ mục đã học.',
+  },
+  mock: {
+    title: 'Thi thử JLPT',
+    intro:
+      'Đề dạng JLPT ghép từ câu hỏi đã duyệt (漢字読み/表記 sinh từ từ vựng của cấp). Rút gọn ~35 phút mỗi 2 tuần; đầy đủ theo đúng số câu và thời gian của cấp.',
+    statsLink: 'Thi thử JLPT →',
+    mini: 'Thi thử rút gọn',
+    full: 'Thi thử đầy đủ',
+    meta: (questions: number, minutes: number) => `${questions} câu · ${minutes} phút`,
+    start: 'Bắt đầu',
+    resume: 'Làm tiếp',
+    due: 'đến hạn',
+    ready: 'đủ điều kiện (độ phủ ≥ 80%)',
+    notReady: 'độ phủ < 80% – vẫn làm được',
+    last: (score: number, max: number, passed: boolean) =>
+      `Lần trước: ${score} / ${max} · ${passed ? 'đỗ' : 'chưa đỗ'} (ước tính)`,
+    needs: 'Cần duyệt thêm câu hỏi:',
+    shortage: (needed: number, available: number) => `cần ${needed}, có ${available}`,
+    review: 'Duyệt câu hỏi JLPT',
+    startError: 'Chưa tạo được đề – thử lại.',
+    loadError: 'Không tải được thông tin thi thử.',
   },
   mining: {
     title: 'Đào từ (Mining)',

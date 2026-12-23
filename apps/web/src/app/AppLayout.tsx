@@ -144,6 +144,7 @@ const MORE = NAV.filter((n) => !n.phone);
 /** Screens outside the nav that still belong to a flavor (design.md §2.3). */
 const EXTRA_TONES: readonly [string, Tone][] = [
   ['/tests', 'kihada'],
+  [ROUTES.mock, 'kihada'],
   [ROUTES.streak, 'kihada'],
   [ROUTES.meanings, 'plain'],
   [ROUTES.contentReview, 'plain'],

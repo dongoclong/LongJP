@@ -49,6 +49,9 @@ const WritingPage = lazy(() =>
 const ReadingPage = lazy(() =>
   import('@/features/reading/pages/ReadingPage').then((m) => ({ default: m.ReadingPage })),
 );
+const MockPage = lazy(() =>
+  import('@/features/mock/pages/MockPage').then((m) => ({ default: m.MockPage })),
+);
 const CulturePage = lazy(() =>
   import('@/features/culture/pages/CulturePage').then((m) => ({ default: m.CulturePage })),
 );
@@ -95,6 +98,7 @@ export function createAppRouter() {
         { path: ROUTES.reading, element: page(<ReadingPage />) },
         { path: ROUTES.speaking, element: page(<SpeakingPage />) },
         { path: ROUTES.culture, element: page(<CulturePage />) },
+        { path: ROUTES.mock, element: page(<MockPage />) },
         { path: '/culture/:id', element: page(<CultureStoryPage />) },
         { path: ROUTES.meanings, element: page(<MeaningsReviewPage />) },
         { path: ROUTES.contentReview, element: page(<ContentReviewPage />) },

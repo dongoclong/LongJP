@@ -19,6 +19,7 @@ export const ROUTES = {
   contentReview: '/content-review',
   streak: '/streak',
   test: (id: number) => `/tests/${id}`,
+  mock: '/mock',
   settings: '/settings',
   item: (id: string) => `/items/${encodeURIComponent(id)}`,
   rule: (id: string) => `/rules/${encodeURIComponent(id)}`,

@@ -205,7 +205,7 @@ Long chốt 2026-12-20 (specs S19): làm **màn Duyệt nội dung** trước, r
 - [x] Track BrSE: từ IT theo giai đoạn, email mẫu, câu họp, 報連相, kính ngữ – 2026-12-23 (specs S19 "Chi tiết (e)"): +40 mẫu câu nháp (`brse-2.yaml`, gắn vào bài), +6 đề email nháp; template tài liệu G6 vẫn hoãn
 - [x] Culture: màn Culture + 15–20 câu chuyện (vài câu chuyện thật đã ẩn danh) – 2026-12-23 (specs S19 "Chi tiết (f)"): màn `/culture` (mở từ Đọc), trang truyện + quiz tự kiểm tra, thẻ `culture-quiz`, tab Văn hóa ở Duyệt nội dung; 19 truyện nháp hư cấu. Chuyện thật: Long thêm sau
 - [x] Ngân hàng câu hỏi cần duyệt (文脈規定, 言い換え, 用法, 文法, ★, 読解, 聴解) theo specs.md S10 – 2026-12-23 (specs S19 "Chi tiết (g)"): loại nội dung `content/questions/` (không phải item, bảng `jlpt_questions`), tab Câu hỏi JLPT ở Duyệt nội dung; 82 câu nháp N4 (24 文字・語彙, 26 文法 gồm 2 bài 文章の文法, 32 聴解 có kịch bản nhiều giọng). 読解 dùng bài đọc đã duyệt
-- [ ] Thi thử rút gọn 2 tuần + thi thử đầy đủ theo mốc (S9), màn kết quả so điểm sàn/điểm đỗ
+- [x] Thi thử rút gọn 2 tuần + thi thử đầy đủ theo mốc (S9), màn kết quả so điểm sàn/điểm đỗ – 2026-12-23 (specs S19 "Chi tiết (h)"): màn `/mock` (từ Thống kê), đề N5/N4/N3 theo cấu trúc jlpt.jp ghép từ câu đã duyệt (漢字読み/表記 sinh tự động, 読解 từ bài đọc đã duyệt), nghe TTS nhiều giọng một lần/câu, điểm ước tính từng phần so điểm sàn + tổng so điểm đỗ. Kiểm tra trên bản sao db (mọi câu N4 coi như đã duyệt): đề N4 đầy đủ 86 câu làm và nộp được. **Còn chờ:** Long duyệt câu hỏi thì mới thi thật
 
 **Xong khi:** làm được một đề thi thử N4 đầy đủ chỉ từ câu hỏi `reviewed: true`.
 **Không làm:** nội dung N2/N1 ngoài tag `spec`/`brse` (specs.md S8).
@@ -213,6 +213,8 @@ Long chốt 2026-12-20 (specs S19): làm **màn Duyệt nội dung** trước, r
 ---
 
 ## Đề xuất (agent ghi vào đây thay vì tự làm)
+
+- (M7, 2026-12-23) Thi thử: ô **ngày thi** trong Cài đặt để mở thi thử đầy đủ hằng tuần 6 tuần trước kỳ thi (S9); dòng "thi thử rút gọn đến hạn" trên Dashboard + thông báo; đồng hồ riêng từng phần như thi thật (hiện một đồng hồ chung).
 
 - (M7, 2026-12-23) Ngân hàng câu hỏi: sinh nhiễu tự động (文脈規定 cùng loại từ/cấp, 文法 từ nhóm dễ nhầm), ★ tách cụm bằng kuromoji + AI kiểm tra một thứ tự đúng (bảng S10) – M7 soạn sẵn đủ lựa chọn; nháp ngân hàng N5 và N3; bài đọc 情報検索 (bảng, thông báo) riêng cho thi thử.
 

@@ -5,6 +5,8 @@
  *
  * Keys: 1–4 choose · ← → / Enter move · M mark for review · N hand in · Esc leave (the paper stays
  * open and can be resumed). In the hand-in dialog: Enter hand in, Esc keep going.
+ * JLPT mocks (specs.md S19 "Chi tiết (h)"): passage above the question, R plays a listening script
+ * once; the result adds the score estimate against the sectional minimums and the pass mark.
  */
 import type { TestPaper, TestQuestion, TestResponse, TestResult } from '@nihongo/shared';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -19,7 +21,16 @@ import { Button } from '@/components/ui/button';
 import { vi } from '@/i18n/vi';
 import { useHotkeys } from '@/lib/hotkeys';
 import { ROUTES } from '@/lib/routes';
+import { tts } from '@/lib/tts';
 import { cn } from '@/lib/utils';
+import {
+  choiceLabels,
+  ListeningPanel,
+  PassageBlock,
+  playScript,
+  QuestionLine,
+  ScriptText,
+} from '../components/JlptQuestion';
 
 const t = vi.tests;
 const CAUTION_SHARE = 0.2;
@@ -103,6 +114,11 @@ function TestRunner({ paper, onDone }: { paper: TestPaper; onDone: (r: TestRespo
   });
   const [confirming, setConfirming] = useState(false);
   const [handingIn, setHandingIn] = useState(false);
+  // listening scripts are played once each, like the real test
+  const [played, setPlayed] = useState<ReadonlySet<number>>(new Set());
+  const [playing, setPlaying] = useState<number | null>(null);
+  const exitTo =
+    paper.kind === 'mini_mock' || paper.kind === 'full_mock' ? ROUTES.mock : ROUTES.dashboard;
   const shownAt = useRef(Date.now());
   const pending = useRef<Promise<unknown>[]>([]);
 
@@ -131,8 +147,20 @@ function TestRunner({ paper, onDone }: { paper: TestPaper; onDone: (r: TestRespo
 
   const go = (to: number) => {
     shownAt.current = Date.now();
+    if (playing !== null) {
+      tts.stop();
+      setPlaying(null);
+    }
     setIndex(Math.min(total - 1, Math.max(0, to)));
   };
+
+  function play() {
+    if (!q.script || played.has(q.position) || playing !== null) return;
+    const position = q.position;
+    setPlayed((set) => new Set(set).add(position));
+    setPlaying(position);
+    playScript(q, () => setPlaying((p) => (p === position ? null : p)));
+  }
 
   async function handIn() {
     if (handingIn) return;
@@ -152,12 +180,13 @@ function TestRunner({ paper, onDone }: { paper: TestPaper; onDone: (r: TestRespo
     confirming
       ? { [ENTER]: () => void handIn(), [ESC]: () => setConfirming(false) }
       : {
-          [ESC]: () => navigate(ROUTES.dashboard),
+          [ESC]: () => navigate(exitTo),
           [LEFT]: () => go(index - 1),
           [RIGHT]: () => go(index + 1),
           [ENTER]: () => (index < total - 1 ? go(index + 1) : setConfirming(true)),
           m: toggleFlag,
           n: () => setConfirming(true),
+          r: play,
         },
     { enabled: !handingIn },
   );
@@ -167,7 +196,7 @@ function TestRunner({ paper, onDone }: { paper: TestPaper; onDone: (r: TestRespo
       <header className="flex items-center gap-4 px-4 py-3 sm:px-6">
         <button
           type="button"
-          onClick={() => navigate(ROUTES.dashboard)}
+          onClick={() => navigate(exitTo)}
           aria-label={`${t.exit} (Esc)`}
           className="flex min-h-11 items-center gap-2 rounded-md px-2 text-muted-foreground hover:text-foreground"
         >
@@ -198,20 +227,29 @@ function TestRunner({ paper, onDone }: { paper: TestPaper; onDone: (r: TestRespo
       </header>
 
       <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col items-center gap-6 px-4 pt-6 sm:pt-12">
-        <p className="h-5 text-sm text-muted-foreground">
+        <p className="min-h-5 text-center text-sm text-muted-foreground">
+          {q.section && <span lang="ja">{q.section} · </span>}
+          {q.listening && <span lang="ja">{q.listening} · </span>}
           {t.questionType[q.questionType]}
           {q.flagged && ` · ⚑ ${t.flagged}`}
         </p>
-        <Prompt question={q} />
+        {q.passage && <PassageBlock passage={q.passage} className="max-h-[45vh]" />}
+        {q.prompt ? <Prompt question={q} /> : <QuestionLine question={q} />}
+        <ListeningPanel
+          question={q}
+          played={played.has(q.position)}
+          playing={playing === q.position}
+          onPlay={play}
+        />
         <ChoiceList
           key={q.position}
-          choices={q.choices}
+          choices={choiceLabels(q)}
           chosen={q.choice}
           correct={null}
           onChoose={choose}
           disabled={handingIn || confirming}
           label={t.choicesLabel}
-          lang="ja"
+          lang={q.spokenChoices ? undefined : 'ja'}
         />
         <div className="flex gap-2">
           <Button variant="ghost" size="sm" onClick={toggleFlag}>
@@ -229,6 +267,7 @@ function TestRunner({ paper, onDone }: { paper: TestPaper; onDone: (r: TestRespo
         <Shortcut keys="→ ↵" label={t.next} />
         <Shortcut keys="M" label={t.flag} />
         <Shortcut keys="N" label={t.finish} />
+        {paper.questions.some((x) => x.script) && <Shortcut keys="R" label={t.jlpt.listen} />}
         <Shortcut keys="Esc" label={t.exit} />
       </footer>
 
@@ -293,34 +332,74 @@ function Prompt({ question, small = false }: { question: TestQuestion; small?: b
 
 // --- result ------------------------------------------------------------------------------------
 
+/** Mocks: estimated score per scored section vs its minimum, total vs the pass mark. */
+function EstimateCard({ estimate }: { estimate: NonNullable<TestResult['score']['jlpt']> }) {
+  const e = t.jlpt.estimate;
+  return (
+    <section className="flex flex-col gap-3 rounded-lg bg-card px-5 py-4 shadow-soft">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 className="font-semibold">{e.title(estimate.level)}</h2>
+        <span className="text-lg font-bold">{estimate.passed ? e.passed : e.failed}</span>
+      </div>
+      <dl className="grid grid-cols-1 gap-x-4 gap-y-1 text-sm sm:grid-cols-[1fr_auto]">
+        {estimate.sections.map((s) => (
+          <div key={s.key} className="contents">
+            <dt lang="ja">{s.label}</dt>
+            <dd className="tabular-nums sm:text-right">
+              {e.section(s.score, s.max, s.minimum)}
+              {!s.passed && <span className="text-kihada-ink"> · {e.belowMinimum}</span>}
+            </dd>
+          </div>
+        ))}
+        <dt className="font-semibold">∑</dt>
+        <dd className="font-semibold tabular-nums sm:text-right">
+          {e.total(estimate.score, estimate.max, estimate.pass)}
+        </dd>
+      </dl>
+      <p className="text-xs text-muted-foreground">
+        {e.note}
+        {estimate.mini && ` ${e.mini}`}
+      </p>
+    </section>
+  );
+}
+
 function TestResultView({ result }: { result: TestResult }) {
   const navigate = useNavigate();
   const r = t.result;
+  const isMock = result.kind === 'mini_mock' || result.kind === 'full_mock';
   // any wrong answer means something to review – its card may already have been due (S10.1)
-  const toReview = result.score.correct < result.score.total;
+  // mocks ask words not learned yet: only cards actually made due are worth a review session
+  const toReview = isMock ? result.madeDue > 0 : result.score.correct < result.score.total;
   const shown = result.questions.filter((q) => !q.correct || q.flagged);
 
+  const backTo = isMock ? ROUTES.mock : ROUTES.dashboard;
   useHotkeys({
-    [ENTER]: () => navigate(toReview ? ROUTES.review : ROUTES.dashboard),
-    [ESC]: () => navigate(ROUTES.dashboard),
+    [ENTER]: () => navigate(toReview ? ROUTES.review : backTo),
+    [ESC]: () => navigate(backTo),
   });
 
   return (
     <main className="mx-auto flex min-h-dvh max-w-2xl flex-col gap-8 px-4 py-10 sm:px-6">
       <header className="flex flex-col gap-2 rounded-xl bg-kihada-bg p-5 text-kihada-ink sm:p-8">
         <h1 className="text-xl font-bold">
-          {t.kind[result.kind]} · {r.title}
+          {t.kind[result.kind]}
+          {result.jlptLevel && ` ${result.jlptLevel}`} · {r.title}
         </h1>
         <p className="text-hero font-semibold tabular-nums leading-none" aria-live="polite">
           {r.total(result.score.correct, result.score.total)}
         </p>
       </header>
 
+      {result.score.jlpt && <EstimateCard estimate={result.score.jlpt} />}
+
       <section className="flex flex-col rounded-lg bg-card px-5 py-2 shadow-soft">
         {result.score.parts.map((p) => (
           <AccuracyRow
             key={p.questionType}
-            label={`${p.questionType} · ${t.questionType[p.questionType]}`}
+            label={
+              isMock ? p.questionType : `${p.questionType} · ${t.questionType[p.questionType]}`
+            }
             correct={p.correct}
             answers={p.total}
           />
@@ -329,7 +408,15 @@ function TestResultView({ result }: { result: TestResult }) {
 
       <div className="flex flex-col gap-3">
         <p className="text-sm text-muted-foreground">
-          {!toReview ? r.allRight : result.madeDue > 0 ? r.madeDue(result.madeDue) : r.alreadyDue}
+          {isMock
+            ? result.madeDue > 0
+              ? r.madeDue(result.madeDue)
+              : t.jlpt.estimate.noCards
+            : !toReview
+              ? r.allRight
+              : result.madeDue > 0
+                ? r.madeDue(result.madeDue)
+                : r.alreadyDue}
         </p>
         <div className="flex flex-wrap gap-3">
           {toReview && (
@@ -343,9 +430,9 @@ function TestResultView({ result }: { result: TestResult }) {
           <Button
             size="lg"
             variant={toReview ? 'ghost' : 'default'}
-            onClick={() => navigate(ROUTES.dashboard)}
+            onClick={() => navigate(backTo)}
           >
-            {r.back} <Kbd>{toReview ? 'Esc' : '↵'}</Kbd>
+            {isMock ? t.jlpt.estimate.back : r.back} <Kbd>{toReview ? 'Esc' : '↵'}</Kbd>
           </Button>
         </div>
       </div>
@@ -362,7 +449,25 @@ function TestResultView({ result }: { result: TestResult }) {
                 </span>
                 <span className="text-sm">{q.correct ? vi.grade.correct : vi.grade.wrong}</span>
               </div>
-              <Prompt question={q} small />
+              {q.passage && (
+                <details className="text-sm">
+                  <summary className="cursor-pointer text-muted-foreground">
+                    {q.passage.title ?? vi.contentReview.fields.text}
+                  </summary>
+                  <PassageBlock passage={q.passage} className="mt-2 shadow-none" />
+                </details>
+              )}
+              {q.prompt ? <Prompt question={q} small /> : <QuestionLine question={q} small />}
+              {q.script && (
+                <details className="text-sm">
+                  <summary className="cursor-pointer text-muted-foreground">
+                    {t.jlpt.script}
+                  </summary>
+                  <div className="mt-2">
+                    <ScriptText question={q} />
+                  </div>
+                </details>
+              )}
               <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
                 <dt className="text-muted-foreground">{r.yours}</dt>
                 <dd lang="ja">{q.choice === null ? r.none : q.choices[q.choice]}</dd>
@@ -371,6 +476,12 @@ function TestResultView({ result }: { result: TestResult }) {
                   {q.choices[q.answer]}
                 </dd>
               </dl>
+              {q.explanationVi && (
+                <p className="text-sm">
+                  <span className="text-muted-foreground">{t.jlpt.explanation}: </span>
+                  {q.explanationVi}
+                </p>
+              )}
               {q.item && (
                 <p className="text-sm">
                   <Link to={ROUTES.item(q.item.id)} className="hover:underline">
