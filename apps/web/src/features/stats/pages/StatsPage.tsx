@@ -9,6 +9,7 @@ import { AccuracyRow } from '@/components/common/AccuracyRow';
 import { JapaneseText } from '@/components/common/JapaneseText';
 import { PageHead } from '@/components/common/PageHead';
 import { ProgressRule } from '@/components/common/ProgressRule';
+import { Skeleton, SkeletonGroup } from '@/components/common/Skeleton';
 import { TYPE_FLAVOR } from '@/components/common/tone';
 import { Button } from '@/components/ui/button';
 import { vi } from '@/i18n/vi';
@@ -86,7 +87,12 @@ export function StatsPage() {
           </Button>
         </div>
       )}
-      {stats.isPending && <div className="min-h-64" aria-busy="true" />}
+      {stats.isPending && (
+        <SkeletonGroup className="flex min-h-64 flex-col gap-4">
+          <Skeleton className="h-28 rounded-lg" />
+          <Skeleton className="h-32 rounded-lg" />
+        </SkeletonGroup>
+      )}
 
       {s && s.cardTypes.length === 0 && s.rules.length === 0 && (
         <p className="text-muted-foreground">{t.empty}</p>

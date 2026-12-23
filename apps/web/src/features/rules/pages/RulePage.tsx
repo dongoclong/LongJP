@@ -1,6 +1,7 @@
 /** Rule detail (business 11): explanation, examples, exceptions, its items, accuracy. */
 import { Link, useParams } from 'react-router';
 import { JapaneseText } from '@/components/common/JapaneseText';
+import { DetailSkeleton } from '@/components/common/Skeleton';
 import { ItemProgress } from '@/components/item/ItemProgress';
 import { ItemBody, ItemHeading, Section } from '@/components/item/ItemView';
 import { vi } from '@/i18n/vi';
@@ -13,7 +14,7 @@ export function RulePage() {
   const { id = '' } = useParams();
   const rule = useRuleQuery(id);
 
-  if (rule.isPending) return <div className="min-h-[60dvh]" />;
+  if (rule.isPending) return <DetailSkeleton />;
   if (rule.isError || !rule.data.rule) return <p className="text-destructive">⚠ {t.notFound}</p>;
   const d = rule.data;
   const r = d.rule;

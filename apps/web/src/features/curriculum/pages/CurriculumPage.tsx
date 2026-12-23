@@ -6,6 +6,7 @@ import { JLPT_LEVELS, type JlptLevel } from '@nihongo/shared';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import { Kbd, Shortcut } from '@/components/common/Kbd';
 import { PageHead } from '@/components/common/PageHead';
+import { Skeleton, SkeletonGroup } from '@/components/common/Skeleton';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { vi } from '@/i18n/vi';
 import { useHotkeys } from '@/lib/hotkeys';
@@ -82,7 +83,12 @@ export function CurriculumPage() {
           </Button>
         </div>
       )}
-      {curriculum.isPending && <div className="min-h-96" aria-busy="true" />}
+      {curriculum.isPending && (
+        <SkeletonGroup className="flex min-h-96 flex-col gap-3">
+          <Skeleton className="h-12 w-72 rounded-md" />
+          <Skeleton className="h-80 rounded-lg" />
+        </SkeletonGroup>
+      )}
 
       {data && (
         <>

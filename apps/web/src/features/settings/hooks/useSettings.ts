@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { queryOptions, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   getHealth,
   getSettings,
@@ -11,8 +11,11 @@ export function useHealthQuery() {
   return useQuery({ queryKey: ['settings', 'health'], queryFn: getHealth, retry: false });
 }
 
+export const settingsQuery = () =>
+  queryOptions({ queryKey: ['settings', 'learning'], queryFn: getSettings, retry: false });
+
 export function useSettingsQuery() {
-  return useQuery({ queryKey: ['settings', 'learning'], queryFn: getSettings, retry: false });
+  return useQuery(settingsQuery());
 }
 
 export function useSaveSettingsMutation() {

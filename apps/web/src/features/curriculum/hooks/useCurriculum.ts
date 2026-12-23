@@ -1,14 +1,23 @@
 import type { JlptLevel } from '@nihongo/shared';
-import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import {
+  keepPreviousData,
+  queryOptions,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from '@tanstack/react-query';
 import { getCurriculum, getCurriculumLesson, unlockItem } from '../api';
 
-export function useCurriculumQuery(level?: JlptLevel) {
-  return useQuery({
+export const curriculumQuery = (level?: JlptLevel) =>
+  queryOptions({
     queryKey: ['curriculum', 'levels', level ?? null],
     queryFn: () => getCurriculum(level),
     placeholderData: keepPreviousData,
     retry: false,
   });
+
+export function useCurriculumQuery(level?: JlptLevel) {
+  return useQuery(curriculumQuery(level));
 }
 
 export function useCurriculumLessonQuery(id: string) {

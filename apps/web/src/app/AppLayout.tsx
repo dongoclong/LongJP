@@ -3,6 +3,7 @@
  * The open tab's flavor (§2.3) colors its nav item and is passed down as data-tone (--tab-*).
  * Every destination has a visible shortcut ("g d", "g r"…), shown in the tooltip.
  */
+import { useQueryClient } from '@tanstack/react-query';
 import { type ReactNode, useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import { Kbd } from '@/components/common/Kbd';
@@ -12,6 +13,7 @@ import { vi } from '@/i18n/vi';
 import { useHotkeys } from '@/lib/hotkeys';
 import { ROUTES } from '@/lib/routes';
 import { cn } from '@/lib/utils';
+import { prefetchRoute } from './prefetch';
 
 const stroke = {
   fill: 'none',
@@ -176,6 +178,7 @@ export function AppLayout() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const [moreOpen, setMoreOpen] = useState(false);
+  const queryClient = useQueryClient();
   useHotkeys(Object.fromEntries(NAV.map((n) => [n.hotkey, () => navigate(n.to)])));
   useHotkeys({ [ESC]: () => setMoreOpen(false) }, { enabled: moreOpen });
   // the menu closes once a destination is chosen
@@ -195,6 +198,8 @@ export function AppLayout() {
             to={n.to}
             end={n.to === '/'}
             title={`${n.label} (${n.hotkey})`}
+            onPointerEnter={() => prefetchRoute(queryClient, n.to)}
+            onFocus={() => prefetchRoute(queryClient, n.to)}
             className={({ isActive }) =>
               cn(
                 ITEM,
@@ -239,6 +244,7 @@ export function AppLayout() {
               <li key={n.key}>
                 <NavLink
                   to={n.to}
+                  onFocus={() => prefetchRoute(queryClient, n.to)}
                   className={({ isActive }) =>
                     cn(
                       'flex min-h-11 items-center gap-3 rounded-md px-3 text-sm',
@@ -263,7 +269,10 @@ export function AppLayout() {
         </div>
       )}
       <main className="mx-auto max-w-[1040px] px-4 pt-6 pb-24 sm:px-6 lg:px-10 lg:pt-8 lg:pb-12">
-        <Outlet />
+        {/* each page fades in (design.md §7.1); only opacity, nothing moves */}
+        <div key={pathname} className="page-in">
+          <Outlet />
+        </div>
       </main>
       {/* a session left with Esc celebrates here (specs.md S3.7) */}
       <CelebrationHost />

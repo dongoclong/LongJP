@@ -25,3 +25,15 @@ export function SkeletonGroup({
     </div>
   );
 }
+
+/** An item / rule / lesson page loading: the head block and a few lines, at their real size. */
+export function DetailSkeleton() {
+  return (
+    <SkeletonGroup className="flex min-h-[60dvh] flex-col gap-6">
+      <Skeleton className="h-36 rounded-xl" />
+      <Skeleton className="h-5 w-2/3" />
+      <Skeleton className="h-5 w-1/2" />
+      <Skeleton className="h-24 rounded-lg" />
+    </SkeletonGroup>
+  );
+}
