@@ -6,31 +6,18 @@
 
 ## Đang làm
 
-- **Milestone:** chen ngang M7 – **làm mới giao diện toàn app** (Long yêu cầu 2026-12-23). PR #20 `m7-it-vocab` đã merge.
-- **Branch:** `m7-ui-refresh-2` (PR #23 `m7-ui-refresh` đã merge 2026-12-23: S20 thẻ học dễ đọc, ADR 012 Gemini, nghĩa Việt nháp N5–N3, sửa build override/cách viết trên thẻ)
-- **U1 (xong 2026-12-23):** canvas mockup https://claude.ai/artifact/AvAbGd2SoNrYBV8DRvRcVc (chỉ chủ tài khoản mở được). A = 藍 Ai tươi (giữ chàm + vở, thêm màu theo kỹ năng), B = 桜×抹茶 pastel ấm bo tròn, C = 夜 Yoru nền tối màu nổi. Mỗi hướng: Dashboard desktop + Ôn trên điện thoại (bấm Play để thử).
-  - **Long chốt 2026-12-23: bố cục A + màu B** → vẽ hàng "D" trên canvas (Dashboard desktop + mobile, Ôn mobile) cho Long duyệt. Dark mode: Long chưa trả lời → tạm giữ như design.md (theo hệ điều hành, có bản tối).
-  - **Long duyệt bản D ("ok") 2026-12-23**; dark mode không trả lời → giữ theo hệ điều hành. Long bảo vẽ lại các tab khác trong menu (Ôn, Học, Nói, Đọc, Viết, Thống kê, Đào từ, Cài đặt) theo bản D → hàng E/F trên canvas, giữ nguyên nội dung/chức năng hiện có. **Đã vẽ xong 8 tab, chờ Long xem.** Mỗi tab có màu riêng ở nav + điểm nhấn: Hôm nay/Học/Viết matcha, Nói hồng, Đọc tím oải hương, Thống kê vàng bơ, Đào từ xanh trời, Cài đặt trung tính. Trang trống dùng sticker `ryu-sleeping`.
-  - Long hỏi 2026-12-23 phần "thao tác mượt" có áp dụng không → **có, áp dụng cho bản D**: (1) tải trước dữ liệu trang khi rê chuột/focus link nav (`queryClient.prefetchQuery`) – chưa có; (2) skeleton đúng kích thước thay "đang tải" – chưa có; (3) chuyển câu mờ + trượt 8px và dấu ○ tự vẽ – **đã có** (`question-in`, `draw-mark`), giữ nguyên; (4) nav trái cao hết trang (sticky) – sửa ở U3; (5) mobile: nút chính to, ô nhập dính trên bàn phím – làm ở U4.
-  - **Long đồng ý 5 ý "dễ học hơn" 2026-12-23** ("5 ý oke, triển khai đi") → ghi `docs/specs.md` S20: (1) Hán Việt từng chữ trên thẻ từ vựng, (2) câu ví dụ Tatoeba (ưu tiên có tiếng Việt), (3) sắp lại thẻ + nghĩa EN gọn, (4) Dashboard số to = cỡ lô, (5) dòng "Chờ duyệt" trên Dashboard. Câu "đặt API key để AI dịch nháp nghĩa Việt" Long chưa trả lời.
-- **Bước đang làm:** không có – UI refresh xong, chờ Long mở PR. U5b xong 2026-12-23 (mobile: hàng nút + "Câu tiếp" 56px dính đáy sau khi chấm, `interactive-widget=resizes-content` để nằm trên bàn phím ảo Android; Dashboard mobile chỉ thẻ tiến độ của cấp đang học; e2e 9/9; checklist §12 đạt ở 375/1024/1440, light/dark). U5a xong 2026-12-23 (`app/prefetch.ts` tải trước khi rê/focus nav, `DetailSkeleton`/SkeletonGroup thay khoảng trống, `.page-in` mờ dần 180ms). U4c các tab (khối đầu trang PageHead + tab con dạng viên) xong 2026-12-23. U4b Ôn/Học xong 2026-12-23. U4a Dashboard xong 2026-12-23. U3 xong 2026-12-23 (token mới trong `tokens.css`/`index.css`, màu theo tab qua `data-tone` trong `AppLayout`, nav 96px, Button có gờ, Panel/Pill/Progress/Skeleton trong `components/common`; đã chụp màn hình light/dark/mobile). U2 xong 2026-12-23 (`docs/design.md` viết lại theo bản D: bảng màu Washi + 5 vị Matcha/Sakura/Fuji/Kihada/Sora, màu theo tab, bo 14/20/24, bóng mềm, nút có gờ, nav 96px dính cao hết trang; màu tối là agent đề xuất, chờ Long xem).
-- **Bước tiếp theo:** Long mở + merge PR `m7-ui-refresh-2`; sau đó quay lại M7 S19 (xem roadmap).
+- **Milestone:** M7 – Nội dung N4, N3, BrSE + thi thử. UI refresh xong (PR #23, #24 đã merge 2026-12-23).
+- **Branch:** `m7-grammar-usage` – việc (a) "dùng ngữ pháp trong tình huống" (specs S19 "Chi tiết (a)", agent chọn mặc định 2026-12-23, Long cho làm liên tục).
+- **Bước đang làm:** không có – (a) xong 2026-12-23, chờ Long mở PR `m7-grammar-usage` → `main` (mô tả gợi ý: tóm tắt specs S19 "Chi tiết (a)" + kiểm tra bên dưới).
+- **Bước tiếp theo:** sau khi merge: (b) gắn mẫu câu BrSE vào bài giáo trình (`phrases:`), rồi Nói với AI (G8b) – theo roadmap M7.
 
 ## Kế hoạch của bước/task hiện tại
 
-Long 2026-12-23: "cải thiện design toàn bộ web – thao tác mượt, màn hình đẹp có màu sắc, giao diện đẹp hơn hiện tại". Mâu thuẫn với `docs/design.md` §1 (hướng "yên tĩnh, gần như không màu") → vẽ phương án để Long chọn trước, rồi mới sửa design.md.
-
-Hiện trạng (chụp 2026-12-23): gần như chỉ trắng/xám; nav trái chỉ cao 100vh (trang dài bị hở); mobile tiêu đề Dashboard gãy dòng ("0 / 日"), khung test kanji chật; thẻ Lesson nghĩa tiếng Anh to ngang chữ học.
-
-- [x] L1 API: `vocab.kanjiHanViet` + `vocab.examples` trong item detail (S20 ý 1–2) + test
-- [x] L2 Web thẻ học: thứ tự mới, chip Hán Việt, câu ví dụ + nghe, nghĩa EN 3 nghĩa + "xem thêm", chip EN, "Cách viết khác" thu gọn (S20 ý 1–3)
-- [x] L3 Web
-- [x] L4 Hán Việt cho kanji ngoài bộ học: cột mới `kanji_ref.han_viet` (Unihan, build) → **cần `pnpm content:build`**; content.db cũ vẫn chạy (chỉ thiếu chip của chữ ngoài bộ học) Dashboard: số to = cỡ lô, dòng "Chờ duyệt" (S20 ý 4–5)
-- [x] U1 Canvas: 3 hướng màu (Dashboard + Review/Lesson + Giáo trình, desktop + mobile) → Long chọn
-- [x] U2 `docs/design.md`: token màu/thành phần mới theo hướng đã chọn (+ cập nhật mockup cũ)
-- [x] U3 Code: `styles/tokens.css`, khung app (nav), component chung
-- [x] U4 Code: từng nhóm màn (Dashboard, Giáo trình, Lesson/Review, Đọc/Viết/Nói, Thống kê/Streak/Cài đặt)
-- [x] U5 Độ mượt: chuyển trang, skeleton, prefetch; e2e + checklist design.md §12 (xong 2026-12-23) → **Long mở PR** `m7-ui-refresh-2` → `main`
+- [x] A1 Build: phrase có `requires` ngữ pháp → `lesson_items` kind `phrase` trong bài muộn nhất của các ngữ pháp đó, sau ngữ pháp; sort key theo bài; test
+- [x] A2 API + web: bài học trả/hiện nhóm "Mẫu câu" (i18n), trang mục phrase; test
+- [x] A3 Nội dung: `content/phrases/usage-n5.yaml` – 124 mẫu câu nháp (một commit mỗi ~25 điểm)
+- [x] A4 Nội dung: `content/phrases/usage-n4.yaml` – 86 mẫu câu nháp
+- [x] A5 validate + build + lint/typecheck/test/e2e, roadmap, HANDOFF → Long mở PR
 
 ## Trạng thái code
 
@@ -44,14 +31,14 @@ Hiện trạng (chụp 2026-12-23): gần như chỉ trắng/xám; nav trái ch�
 
 ## Đang chờ Long
 
-- Sau khi pull `m7-ui-refresh`: `pnpm content:build` (cột `kanji_ref.han_viet` cho chip Hán Việt của kanji ngoài bộ học; content.db cũ vẫn chạy, chỉ thiếu chip đó).
+- **Duyệt 210 mẫu câu "dùng ngữ pháp trong tình huống"** (`content/phrases/usage-n5.yaml` 124, `usage-n4.yaml` 86 – agent soạn 2026-12-23): Cài đặt → Duyệt nội dung → tab **Mẫu câu** (ID `p:use-…`). Xem câu có tự nhiên, đúng mẫu, đúng văn phong không. Bấm duyệt = đồng ý ghi ID → commit + `pnpm content:build --accept-ids`. Mẫu câu chỉ học được khi điểm ngữ pháp của nó cũng đã duyệt.
 - **Duyệt nghĩa Việt nháp N5 (653) + N4 (620) + N3 (1638)** (`content/overrides/meanings-vi/n5|n4|n3.yaml`, Claude soạn trong phiên chat 2026-12-23, đã sửa theo góp ý Long cùng ngày: 以下/以上, 部長/課長, 障害, bỏ nghĩa hiếm…): Cài đặt → Duyệt nghĩa tiếng Việt → commit file + `pnpm content:build`. 23 từ kana ghép nhầm mục JMdict để trống (roadmap Đề xuất). Bảng xem nhanh để đánh dấu từ sai rồi dán lại cho Claude: https://claude.ai/artifact/HDHKS2PKtPxDtgcb9RrkhS (chỉ chủ tài khoản mở được).
 - **Long chốt 2026-12-23 (ADR 012):** dịch nháp nghĩa Việt dùng **Gemini**, AI trong app vẫn Anthropic → đã code (`scripts/lib/gemini.ts`, `--provider`). Long: lấy key ở Google AI Studio → `.env` `GEMINI_API_KEY=...` → `pnpm content:draft-vi -- --level N5 --limit 100` (xem ước tính) → thêm `--yes` → duyệt ở Cài đặt → Duyệt nghĩa tiếng Việt → commit `content/overrides/meanings-vi/n5.yaml` + `pnpm content:build`. **Chưa thử với Gemini thật** (máy này không có key); model mặc định `gemini-flash-latest` – lỗi 404 model thì đặt `GEMINI_MODEL`.
 - Duyệt nháp bằng **Cài đặt → Duyệt nội dung** (thay cho sửa YAML tay): xong thì commit `content/**` + `pnpm content:build` (bài đọc `rd:` mới → `--accept-ids`).
 - Kích hoạt **Azure for Students** (Partner offers trong GitHub Education) rồi tạo máy ảo theo `docs/deploy.md` (khi D2 xong).
 - Duyệt đề dịch Nhật → Việt nháp `content/exercises/translate-ja.yaml` (8 đoạn: tiếng Nhật, bản dịch mẫu, thuật ngữ) → `reviewed: true` mới hiện ở Luyện viết. 978 câu Tatoeba Nhật → Việt dùng được ngay.
-- Duyệt bài đọc nháp `content/passages/{n5,n4}.yaml` (12 bài) → `reviewed: true` thì mới hiện ở màn Đọc hiểu; 12 ID `rd:` mới **chưa** `--accept-ids` (chờ Long duyệt).
-- Duyệt 37 mẫu câu BrSE nháp (`content/phrases/brse.yaml`, tab **Mẫu câu** ở màn Duyệt nội dung) – duyệt xong mới thành thẻ học; 37 ID `p:` mới chờ `--accept-ids`. Thêm 34 từ IT (`v:`, dữ liệu JMdict) – tổng 83 ID mới; `--accept-ids` khi Long duyệt xong bài đọc/mẫu câu.
+- Duyệt bài đọc nháp `content/passages/{n5,n4}.yaml` (12 bài) → `reviewed: true` thì mới hiện ở màn Đọc hiểu.
+- Duyệt 37 mẫu câu BrSE nháp (`content/phrases/brse.yaml`, tab **Mẫu câu** ở màn Duyệt nội dung) – duyệt xong mới thành thẻ học. 83 ID mới (37 `p:`, 12 `rd:`, 34 từ IT) đã `--accept-ids` 2026-12-23 (Long cho làm).
 - Duyệt nháp: `content/grammar/n5.yaml` (124 điểm), `content/grammar/n4.yaml` (86 điểm), `content/rules/n5.yaml` (18 mẹo; bài của mẹo ở `rules:` trong `content/curriculum/n5.yaml`) → đổi `reviewed: true` (từng điểm + từng câu hỏi). Chưa duyệt thì không vào Lesson. ID đã ghi vào snapshot (Long đồng ý `--accept-ids` 228 ID ngày 2026-12-07) – sau này đổi/xóa ID phải qua migration (S6).
 - Duyệt nháp đề luyện viết: `content/exercises/register.yaml` (12), `email.yaml` (6), `roleplay.yaml` (5) → `reviewed: true` → `pnpm content:build`. Chưa duyệt thì màn Luyện viết chỉ có 978 đề dịch Tatoeba.
 - (Tuỳ chọn) đặt `ANTHROPIC_API_KEY` + `AI_ENABLED=true` để thử "Giải thích câu" thật.
@@ -121,6 +108,7 @@ Hiện trạng (chụp 2026-12-23): gần như chỉ trắng/xám; nav trái ch�
 
 ## Nhật ký phiên (mới nhất trên cùng, tối đa 10 dòng)
 
+- 2026-12-23 · UI refresh 桜×抹茶 merge (PR #23, #24; Windows). M7 (a) "dùng ngữ pháp trong tình huống" xong trên `m7-grammar-usage`: build xếp mẫu câu vào bài, 210 mẫu câu nháp. Dừng ở: chờ Long mở PR, duyệt mẫu câu.
 - 2026-12-20 · M6b phần 1 code xong trên `m6b-brse-gaps` (G1 ngữ pháp N4, G2 Đọc hiểu, G3 dịch Nhật → Việt, G8a Shadowing, G8c Real-talk; macOS). Long chốt G8 + G4–G6 (specs S18). Dừng ở: chờ Long mở PR, duyệt nháp.
 - 2026-12-07 · M6 phần 2 merge (PR #11). Long chốt G1–G3 (specs S18). Bắt đầu M6b trên `m6b-brse-gaps`.
 - 2026-12-07 · M6 phần 2 code xong trên `m6-2-writing-ai` (W0–W8, Windows). Dừng ở: chờ Long mở PR; duyệt `content/exercises/*.yaml`; thử AI thật khi có key.
@@ -130,4 +118,3 @@ Hiện trạng (chụp 2026-12-23): gần như chỉ trắng/xám; nav trái ch�
 - 2026-12-05 · M5c merge (PR #8). Long chốt 3 câu M6 (nguồn đề, model, chia 2 PR). Bắt đầu M6 phần 1 trên `m6-1-mining-ai-core`.
 - 2026-12-05 · M5c code xong trên `m5c-telegram` (G0–G6). Dừng ở: chờ Long mở PR + merge, tạo bot thật.
 - 2026-12-05 · M5b merge (PR #7), kiểm tra trên main xanh. Bắt đầu M5c trên `m5c-telegram`.
-- 2026-12-05 · M5b code xong trên `m5b-streak` (F0–F5). Dừng ở: chờ Long mở PR + merge.

@@ -68,4 +68,50 @@ describe('addCurriculum', () => {
       [null, 'r:missing'],
     ]);
   });
+
+  it('puts a phrase into the lesson of the last grammar point it requires, after the grammar', () => {
+    const state = new BuildState();
+    const base = {
+      jlptLevel: 'N5' as const,
+      tracks: ['jlpt' as const],
+      register: 'neutral' as const,
+      skills: [],
+      tags: [],
+      sortKey: '0-1-x',
+      reviewed: false,
+      deprecated: false,
+      source: 'ai-draft',
+    };
+    for (const id of ['g:a', 'g:b']) state.addItem({ ...base, id, type: 'grammar' }, 'grammar', {});
+    for (const id of ['p:one', 'p:both', 'p:none'])
+      state.addItem({ ...base, id, type: 'phrase' }, 'phrases', { ja: `${id} ja` });
+    state.addLink('p:one', 'g:a', 'requires');
+    state.addLink('p:both', 'g:a', 'requires');
+    state.addLink('p:both', 'g:b', 'requires');
+    const lesson = (number: number, grammar: string[]) => ({
+      number,
+      title: 'Bài',
+      grammar: grammar.map((id) => ({ id, pattern: id })),
+      rules: [],
+      kanji: [],
+      vocab: [],
+    });
+    const file = {
+      level: 'N5',
+      frame: 'f',
+      source: 'ai-draft',
+      reviewed: false,
+      lessons: [lesson(1, ['g:a']), lesson(2, ['g:b'])],
+    } as unknown as CurriculumContent;
+    addCurriculum(state, [file], {} as WordIndex);
+    expect(state.lessonItems.map((e) => [e.lessonId, e.kind, e.itemId, e.label])).toEqual([
+      ['l:n5-01', 'grammar', 'g:a', 'g:a'],
+      ['l:n5-01', 'phrase', 'p:one', 'p:one ja'],
+      ['l:n5-02', 'grammar', 'g:b', 'g:b'],
+      ['l:n5-02', 'phrase', 'p:both', 'p:both ja'],
+    ]);
+    const key = (id: string) => state.items.get(id)?.sortKey ?? '';
+    expect(key('p:one') > key('g:a') && key('p:one') < key('g:b')).toBe(true);
+    expect(key('p:none')).toMatch(/^0-Z-/); // no grammar link: after the last lesson, as before
+  });
 });

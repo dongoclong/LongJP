@@ -98,8 +98,34 @@ export function formatCurriculumYaml(c: CurriculumContent, header: string[]): st
   return `${lines.join('\n')}\n`;
 }
 
-/** Item kinds inside a lesson, in learning order (S17: rules → kanji → words → grammar). */
-const KIND_ORDER = { rule: 0, kanji: 1, vocab: 2, grammar: 3 } as const;
+/**
+ * Item kinds inside a lesson, in learning order (S17: rules → kanji → words → grammar; S19 (a):
+ * the phrases that use the lesson's grammar come last).
+ */
+const KIND_ORDER = { rule: 0, kanji: 1, vocab: 2, grammar: 3, phrase: 4 } as const;
+
+/**
+ * S19 (a): a phrase that requires grammar points goes into the lesson of the last of them (in
+ * curriculum order). Phrases requiring no grammar of the curriculum are not placed.
+ */
+function phrasesByLesson(state: BuildState, ordered: { lessonId: string; grammar: string[] }[]) {
+  const position = new Map<string, number>();
+  ordered.forEach((l, i) => {
+    for (const g of l.grammar) if (!position.has(g)) position.set(g, i);
+  });
+  const last = new Map<string, number>();
+  for (const link of state.links.values()) {
+    if (link.kind !== 'requires' || state.items.get(link.fromId)?.type !== 'phrase') continue;
+    const at = position.get(link.toId);
+    if (at !== undefined) last.set(link.fromId, Math.max(at, last.get(link.fromId) ?? -1));
+  }
+  const out = new Map<string, string[]>();
+  for (const [phrase, at] of last) {
+    const lessonId = ordered[at]?.lessonId;
+    if (lessonId) out.set(lessonId, [...(out.get(lessonId) ?? []), phrase]);
+  }
+  return out;
+}
 
 export function addCurriculum(
   state: BuildState,
@@ -108,9 +134,21 @@ export function addCurriculum(
 ): void {
   const levelRank = (level: JlptLevel) => ['N5', 'N4', 'N3', 'N2', 'N1'].indexOf(level);
   const inLesson = new Set<string>();
-  for (const file of [...files].sort((a, b) => levelRank(a.level) - levelRank(b.level))) {
+  const sorted = [...files].sort((a, b) => levelRank(a.level) - levelRank(b.level));
+  const idOf = (level: JlptLevel, n: number) =>
+    `l:${level.toLowerCase()}-${String(n).padStart(2, '0')}`;
+  const phrases = phrasesByLesson(
+    state,
+    sorted.flatMap((file) =>
+      file.lessons.map((l) => ({
+        lessonId: idOf(file.level, l.number),
+        grammar: l.grammar.map((g) => g.id),
+      })),
+    ),
+  );
+  for (const file of sorted) {
     for (const lesson of file.lessons) {
-      const lessonId = `l:${file.level.toLowerCase()}-${String(lesson.number).padStart(2, '0')}`;
+      const lessonId = idOf(file.level, lesson.number);
       state.lessons.push({
         id: lessonId,
         jlptLevel: file.level,
@@ -138,6 +176,11 @@ export function addCurriculum(
           itemId: g.id,
           kind: 'grammar' as const,
           label: g.pattern,
+        })),
+        ...(phrases.get(lessonId) ?? []).map((id) => ({
+          itemId: id,
+          kind: 'phrase' as const,
+          label: String(state.rows.get('phrases')?.get(id)?.ja ?? id),
         })),
       ];
       entries.forEach((e, order) => {

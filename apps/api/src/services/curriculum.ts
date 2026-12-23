@@ -10,7 +10,7 @@ import {
 import { asc, eq } from 'drizzle-orm';
 import type { ServiceContext } from '../context';
 import { AppError } from '../errors';
-import { getKanji, getVocab } from './items';
+import { getKanji, getPhrase, getVocab } from './items';
 import { syncItemProgress } from './unlock';
 
 type Entry = typeof contentSchema.lessonItems.$inferSelect;
@@ -106,6 +106,7 @@ export function getCurriculumLesson(ctx: ServiceContext, lessonId: string): Curr
       const ok = learnable(ctx, e);
       const v = e.kind === 'vocab' && e.itemId ? getVocab(ctx, e.itemId) : undefined;
       const k = e.kind === 'kanji' && e.itemId ? getKanji(ctx, e.itemId) : undefined;
+      const p = e.kind === 'phrase' && e.itemId ? getPhrase(ctx, e.itemId) : undefined;
       return {
         kind: e.kind,
         label: e.label,
@@ -120,7 +121,7 @@ export function getCurriculumLesson(ctx: ServiceContext, lessonId: string): Curr
           ? (v.meaningsVi ?? v.meaningsEn).slice(0, 2).join('; ')
           : k
             ? (k.meaningsVi ?? k.meaningsEn).slice(0, 2).join('; ')
-            : null,
+            : (p?.vi ?? null),
       };
     }),
   };

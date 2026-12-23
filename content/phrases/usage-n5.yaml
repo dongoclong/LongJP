@@ -1,0 +1,1579 @@
+# Mẫu câu "dùng ngữ pháp trong tình huống" N5 (specs.md S19 "Chi tiết (a)").
+# Mỗi điểm ngữ pháp trong content/grammar/n5.yaml có một mẫu câu: đọc tình huống tiếng Việt → gõ cả câu
+# tiếng Nhật dùng mẫu đó (thẻ phrase-recall, chấm như S4.4). requires = điểm ngữ pháp → học xong ngữ pháp mới mở,
+# và mẫu câu tự vào cùng bài giáo trình, sau ngữ pháp.
+# Toàn bộ là NHÁP do agent soạn (source: ai-draft, reviewed: false): câu, tình huống, nghĩa đều tự soạn, không chép
+# sách. Long duyệt ở Cài đặt → Duyệt nội dung → tab Mẫu câu: câu có tự nhiên không, có dùng đúng mẫu không,
+# văn phong, nghĩa tiếng Việt. `accepted` = cách nói khác cũng đúng (dấu câu, khoảng trắng, kanji/kana đã được
+# bỏ qua khi chấm); `altRegisters` = bản khác văn phong (gõ bản này → gần đúng, sai văn phong).
+
+# --- Bài 1 – Tự giới thiệu ở công ty -------------------------------------------------------------------
+
+- id: p:use-n-wa-n-desu
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Khách hỏi quốc tịch – nói mình là người Việt Nam (dùng N1 は N2 です)"
+  ja: "わたしはベトナム人です。"
+  vi: "Tôi là người Việt Nam."
+  requires: [g:n-wa-n-desu]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-ja-arimasen
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Người ta tưởng bạn là trưởng nhóm – nói mình không phải (dùng N1 は N2 じゃ（では）ありません)"
+  ja: "わたしはリーダーじゃありません。"
+  vi: "Tôi không phải là trưởng nhóm."
+  accepted: ["わたしはリーダーではありません。", "わたしはリーダーじゃないです。"]
+  requires: [g:ja-arimasen]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-ka-question
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Gặp người lạ ở sảnh – hỏi có phải anh Tanaka không (dùng S か（câu hỏi）)"
+  ja: "田中さんですか。"
+  vi: "Anh có phải là anh Tanaka không ạ?"
+  accepted: ["あなたは田中さんですか。"]
+  requires: [g:ka-question]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-mo-also
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Anh Tanaka là kỹ sư – nói chị Lan cũng là kỹ sư (dùng N も)"
+  ja: "ランさんもエンジニアです。"
+  vi: "Chị Lan cũng là kỹ sư."
+  requires: [g:mo-also]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-no-belonging
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Giới thiệu chị Mai là trưởng nhóm của dự án A (dùng N1 の N2（thuộc về）)"
+  ja: "マイさんはAプロジェクトのリーダーです。"
+  vi: "Chị Mai là trưởng nhóm của dự án A."
+  requires: [g:no-belonging]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-san-suffix
+  tracks: [jlpt, brse, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Giới thiệu với khách: anh Suzuki là kỹ sư (gọi tên lịch sự) (dùng ～さん)"
+  ja: "鈴木さんはエンジニアです。"
+  vi: "Anh Suzuki là kỹ sư."
+  requires: [g:san-suffix]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+# --- Bài 2 – Đồ vật trên bàn làm việc ------------------------------------------------------------------
+
+- id: p:use-kore-sore-are
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Cầm tập giấy trên tay – nói đây là bản đặc tả (dùng これ／それ／あれ)"
+  ja: "これは仕様書です。"
+  vi: "Đây là bản đặc tả."
+  requires: [g:kore-sore-are]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-kono-sono-ano
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Chỉ cái máy tính ở đằng xa – hỏi của ai (dùng この／その／あの N)"
+  ja: "あのパソコンはだれのですか。"
+  vi: "Cái máy tính kia là của ai?"
+  requires: [g:kono-sono-ano]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-sou-desu
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Được hỏi \"Anh là người Việt à?\" – trả lời đúng vậy (dùng そうです／そうじゃありません)"
+  ja: "はい、そうです。"
+  vi: "Vâng, đúng vậy."
+  accepted: ["ええ、そうです。"]
+  requires: [g:sou-desu]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-ka-choice
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Không nghe rõ phòng họp ở tầng mấy – hỏi lại tầng 3 hay tầng 4 (dùng S1 か、S2 か)"
+  ja: "3階ですか、4階ですか。"
+  vi: "Tầng 3 hay tầng 4 ạ?"
+  requires: [g:ka-choice]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-no-content
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Giới thiệu cuốn sách trên bàn là sách về Java (dùng N1 の N2（nội dung, loại）)"
+  ja: "これはJavaの本です。"
+  vi: "Đây là sách về Java."
+  requires: [g:no-content]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+# --- Bài 3 – Phòng ban ở đâu ---------------------------------------------------------------------------
+
+- id: p:use-koko-soko-asoko
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Dẫn người mới đi một vòng – chỉ chỗ đằng kia là chỗ ngồi của anh Tanaka (dùng ここ／そこ／あそこ／こちら)"
+  ja: "あそこは田中さんの席です。"
+  vi: "Đằng kia là chỗ ngồi của anh Tanaka."
+  requires: [g:koko-soko-asoko]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-place-desu
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Khách hỏi nhà vệ sinh – nói ở tầng 2 (dùng N は 場所 です)"
+  ja: "トイレは2階です。"
+  vi: "Nhà vệ sinh ở tầng 2."
+  requires: [g:place-desu]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-doko-dochira
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Lần đầu đến văn phòng khách – hỏi phòng họp ở đâu (dùng どこ／どちら)"
+  ja: "会議室はどこですか。"
+  vi: "Phòng họp ở đâu ạ?"
+  accepted: ["会議室はどちらですか。"]
+  requires: [g:doko-dochira]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-no-origin
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Tặng quà cho đồng nghiệp Nhật – nói đây là trà Việt Nam (dùng N1 の N2（xuất xứ）)"
+  ja: "これはベトナムのお茶です。"
+  vi: "Đây là trà của Việt Nam."
+  requires: [g:no-origin]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-ikura
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Ở cửa hàng tiện lợi – hỏi hộp cơm này bao nhiêu tiền (dùng いくら)"
+  ja: "この弁当はいくらですか。"
+  vi: "Hộp cơm này bao nhiêu tiền?"
+  requires: [g:ikura]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+# --- Bài 4 – Giờ làm việc ------------------------------------------------------------------------------
+
+- id: p:use-ji-fun
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Đồng nghiệp hỏi mấy giờ rồi – nói 10 giờ 15 (dùng ～時～分)"
+  ja: "今10時15分です。"
+  vi: "Bây giờ là 10 giờ 15 phút."
+  requires: [g:ji-fun]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-masu-tenses
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Leader hỏi hôm qua có làm thêm giờ không – nói không (dùng V ます／ません／ました／ませんでした)"
+  ja: "昨日は残業しませんでした。"
+  vi: "Hôm qua tôi đã không làm thêm giờ."
+  requires: [g:masu-tenses]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-ni-time
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Thông báo giờ bắt đầu cuộc họp chiều nay (dùng N（thời điểm）に V)"
+  ja: "会議は3時に始まります。"
+  vi: "Cuộc họp bắt đầu lúc 3 giờ."
+  requires: [g:ni-time]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-kara-made
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Xin nghỉ – nói sẽ nghỉ từ thứ Hai đến thứ Tư (dùng N1 から N2 まで)"
+  ja: "月曜日から水曜日まで休みます。"
+  vi: "Tôi nghỉ từ thứ Hai đến thứ Tư."
+  requires: [g:kara-made]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-to-and
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Khách hỏi thành viên dự án – nói là anh Tanaka và chị Lan (dùng N1 と N2)"
+  ja: "メンバーは田中さんとランさんです。"
+  vi: "Thành viên là anh Tanaka và chị Lan."
+  requires: [g:to-and]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-ne-particle
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Đầu buổi họp nói chuyện thời tiết – hôm nay mưa nhỉ (dùng S ね)"
+  ja: "今日は雨ですね。"
+  vi: "Hôm nay trời mưa nhỉ."
+  requires: [g:ne-particle]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+# --- Bài 5 – Đi công tác -------------------------------------------------------------------------------
+
+- id: p:use-e-iku
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Báo leader: ngày mai bạn sẽ đến công ty khách hàng (dùng N（nơi）へ 行きます／来ます／帰ります)"
+  ja: "明日お客さんの会社へ行きます。"
+  vi: "Ngày mai tôi sẽ đến công ty khách hàng."
+  accepted: ["明日お客さんの会社に行きます。"]
+  requires: [g:e-iku]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-mo-negative
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Được hỏi kỳ nghỉ vừa rồi đi đâu – nói không đi đâu cả (dùng どこ［へ］も 行きません)"
+  ja: "どこも行きませんでした。"
+  vi: "Tôi đã không đi đâu cả."
+  accepted: ["どこへも行きませんでした。", "どこにも行きませんでした。"]
+  requires: [g:mo-negative]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-de-means
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Đồng nghiệp hỏi bạn đi làm bằng gì – nói bằng xe máy (dùng N（phương tiện）で)"
+  ja: "バイクで会社へ行きます。"
+  vi: "Tôi đi làm bằng xe máy."
+  accepted: ["バイクで会社に行きます。"]
+  requires: [g:de-means]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-to-with
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Hết giờ làm – nói bạn về cùng anh Nam (dùng N（người）と V)"
+  ja: "ナムさんと帰ります。"
+  vi: "Tôi về cùng anh Nam."
+  requires: [g:to-with]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-itsu
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Hỏi khách hàng khi nào sang Việt Nam (dùng いつ)"
+  ja: "いつベトナムへ来ますか。"
+  vi: "Khi nào anh sang Việt Nam ạ?"
+  accepted: ["いつベトナムに来ますか。"]
+  requires: [g:itsu]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-yo-particle
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Đồng nghiệp tưởng họp hôm nay – nhắc là ngày mai đấy (dùng S よ)"
+  ja: "会議は明日ですよ。"
+  vi: "Cuộc họp là ngày mai đấy."
+  requires: [g:yo-particle]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+# --- Bài 6 – Rủ đồng nghiệp ----------------------------------------------------------------------------
+
+- id: p:use-wo-object
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Kể thói quen buổi sáng ở công ty: đọc email (dùng N を V)"
+  ja: "毎朝メールを読みます。"
+  vi: "Sáng nào tôi cũng đọc email."
+  requires: [g:wo-object]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-wo-shimasu
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Báo kế hoạch: chiều nay bạn sẽ làm test (dùng N を します)"
+  ja: "午後テストをします。"
+  vi: "Chiều nay tôi sẽ làm test."
+  requires: [g:wo-shimasu]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-nani-wo
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Hỏi đồng nghiệp ngày mai sẽ làm gì (dùng 何を しますか)"
+  ja: "明日何をしますか。"
+  vi: "Ngày mai anh sẽ làm gì?"
+  requires: [g:nani-wo]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-de-place
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Báo leader: hôm nay bạn làm việc ở nhà (dùng N（nơi）で V)"
+  ja: "今日は家で仕事をします。"
+  vi: "Hôm nay tôi làm việc ở nhà."
+  requires: [g:de-place]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-masenka
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Rủ đồng nghiệp người Nhật đi uống cà phê (dùng V ませんか)"
+  ja: "いっしょにコーヒーを飲みませんか。"
+  vi: "Anh đi uống cà phê cùng tôi không?"
+  requires: [g:masenka]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-mashou
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Mọi người đã đến đủ – đề nghị bắt đầu họp (dùng V ましょう)"
+  ja: "会議を始めましょう。"
+  vi: "Chúng ta bắt đầu họp thôi."
+  requires: [g:mashou]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+# --- Bài 7 – Tặng quà, cho mượn ------------------------------------------------------------------------
+
+- id: p:use-de-tool
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Nói sẽ gửi file qua chat (dùng N（dụng cụ）で V)"
+  ja: "チャットでファイルを送ります。"
+  vi: "Tôi sẽ gửi file qua chat."
+  requires: [g:de-tool]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-go-de
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Hỏi đồng nghiệp người Nhật: từ \"spec\" tiếng Nhật nói thế nào (dùng 「từ」は ～語で 何ですか)"
+  ja: "specは日本語で何ですか。"
+  vi: "\"Spec\" tiếng Nhật là gì ạ?"
+  accepted: ["スペックは日本語で何ですか。"]
+  requires: [g:go-de]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-ni-agemasu
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Kể chuyện đã dạy tiếng Việt cho anh Tanaka (dùng N（người）に あげます／貸します／教えます)"
+  ja: "田中さんにベトナム語を教えました。"
+  vi: "Tôi đã dạy tiếng Việt cho anh Tanaka."
+  requires: [g:ni-agemasu]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-ni-moraimasu
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Kể chuyện đã học tiếng Nhật với cô Sato (dùng N（người）に もらいます／借ります／習います)"
+  ja: "佐藤先生に日本語を習いました。"
+  vi: "Tôi đã học tiếng Nhật với cô Sato."
+  accepted: ["佐藤先生から日本語を習いました。"]
+  requires: [g:ni-moraimasu]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-mou-mashita
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Leader hỏi đã gửi email cho khách chưa – nói gửi rồi (dùng もう V ました)"
+  ja: "もうメールを送りました。"
+  vi: "Tôi đã gửi email rồi."
+  requires: [g:mou-mashita]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+# --- Bài 8 – Miêu tả công ty, đồng nghiệp --------------------------------------------------------------
+
+- id: p:use-adjectives
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Nhận xét hệ thống mới chạy nhanh (dùng Tính từ い／な)"
+  ja: "新しいシステムは速いです。"
+  vi: "Hệ thống mới nhanh."
+  requires: [g:adjectives]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-adj-desu
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Phòng họp ồn – nói phòng này không yên tĩnh (dùng N は なA［な］です／いA です)"
+  ja: "この会議室は静かじゃありません。"
+  vi: "Phòng họp này không yên tĩnh."
+  accepted: ["この会議室は静かではありません。", "この会議室は静かじゃないです。"]
+  requires: [g:adj-desu]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-adj-noun
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Lần đầu đến văn phòng khách – khen văn phòng đẹp (dùng なA な N／いA N)"
+  ja: "きれいなオフィスですね。"
+  vi: "Văn phòng đẹp nhỉ."
+  requires: [g:adj-noun]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-totemo-amari
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Được hỏi bản đặc tả có dài không – nói không dài lắm (dùng とても／あまり)"
+  ja: "この仕様書はあまり長くないです。"
+  vi: "Bản đặc tả này không dài lắm."
+  accepted: ["この仕様書はあまり長くありません。"]
+  requires: [g:totemo-amari]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-dou-desuka
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Hỏi thăm đồng nghiệp mới vào: công việc thế nào (dùng N は どうですか)"
+  ja: "仕事はどうですか。"
+  vi: "Công việc thế nào?"
+  requires: [g:dou-desuka]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-donna
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Hỏi leader dự án mới là dự án như thế nào (dùng N1 は どんな N2 ですか)"
+  ja: "新しいプロジェクトはどんなプロジェクトですか。"
+  vi: "Dự án mới là dự án như thế nào ạ?"
+  requires: [g:donna]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-ga-but
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Được hỏi về tiếng Nhật – nói khó nhưng thú vị (dùng S1 が、S2（nhưng）)"
+  ja: "日本語は難しいですが、おもしろいです。"
+  vi: "Tiếng Nhật khó nhưng thú vị."
+  requires: [g:ga-but]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-dore
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Trong thư mục có nhiều file – hỏi file của anh Tanaka là cái nào (dùng どれ)"
+  ja: "田中さんのファイルはどれですか。"
+  vi: "File của anh Tanaka là cái nào?"
+  requires: [g:dore]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+# --- Bài 9 – Sở thích và khả năng ----------------------------------------------------------------------
+
+- id: p:use-ga-suki
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Tự giới thiệu – nói mình thích lập trình (dùng N が 好きです／嫌いです／上手です／下手です)"
+  ja: "わたしはプログラミングが好きです。"
+  vi: "Tôi thích lập trình."
+  requires: [g:ga-suki]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-ga-arimasu-have
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Từ chối lời rủ đi ăn tối – nói hôm nay có hẹn (dùng N が あります（có, sở hữu）)"
+  ja: "今日は約束があります。"
+  vi: "Hôm nay tôi có hẹn."
+  requires: [g:ga-arimasu-have]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-ga-wakarimasu
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Đọc spec mà chỗ này không hiểu – nói với leader (dùng N が わかります)"
+  ja: "ここがわかりません。"
+  vi: "Tôi không hiểu chỗ này."
+  requires: [g:ga-wakarimasu]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-degree-adverbs
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Leader hỏi có hiểu bản đặc tả không – nói hiểu đại khái (dùng よく／だいたい／たくさん／少し／あまり／全然)"
+  ja: "仕様書はだいたいわかります。"
+  vi: "Bản đặc tả thì tôi hiểu đại khái."
+  requires: [g:degree-adverbs]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-kara-reason
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Từ chối đi nhậu – nói vì bận nên không đi (dùng S1 から、S2（lý do）)"
+  ja: "今日は忙しいですから、飲み会へ行きません。"
+  vi: "Hôm nay tôi bận nên không đi nhậu."
+  accepted: ["今日は忙しいですから、飲み会に行きません。"]
+  requires: [g:kara-reason]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-doushite
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Test bị lỗi mà không rõ nguyên nhân – hỏi tại sao (dùng どうして)"
+  ja: "どうしてエラーが出ましたか。"
+  vi: "Tại sao lại ra lỗi vậy?"
+  requires: [g:doushite]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+# --- Bài 10 – Ở đâu, có gì ------------------------------------------------------------------------------
+
+- id: p:use-arimasu-imasu
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Gọi điện sang phòng bên – hỏi anh Tanaka có ở đó không (dùng N が あります／います)"
+  ja: "田中さんはいますか。"
+  vi: "Anh Tanaka có ở đó không ạ?"
+  requires: [g:arimasu-imasu]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-place-ni-ga
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Chỉ cho khách: tầng 5 có phòng họp (dùng 場所 に N が あります／います)"
+  ja: "5階に会議室があります。"
+  vi: "Ở tầng 5 có phòng họp."
+  requires: [g:place-ni-ga]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-n-wa-place-ni
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Khách hỏi anh Tanaka – nói anh ấy đang ở Osaka (dùng N は 場所 に あります／います)"
+  ja: "田中さんは大阪にいます。"
+  vi: "Anh Tanaka đang ở Osaka."
+  requires: [g:n-wa-place-ni]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-position
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Đồng nghiệp tìm chìa khóa phòng – nói ở trên bàn (dùng N1 の N2（vị trí: 上・下・前・後ろ…）)"
+  ja: "かぎは机の上にあります。"
+  vi: "Chìa khóa ở trên bàn."
+  requires: [g:position]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-ya-nado
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Giới thiệu phòng họp: có máy chiếu, bảng trắng v.v. (dùng N1 や N2［など］)"
+  ja: "会議室にはプロジェクターやホワイトボードなどがあります。"
+  vi: "Phòng họp có máy chiếu, bảng trắng v.v."
+  accepted: ["会議室にプロジェクターやホワイトボードなどがあります。"]
+  requires: [g:ya-nado]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+# --- Bài 11 – Đếm số lượng ------------------------------------------------------------------------------
+
+- id: p:use-counters
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Khách hỏi đội có bao nhiêu kỹ sư – nói 3 người (dùng Số đếm ～つ／～人／～台／～枚／～回)"
+  ja: "チームにエンジニアが3人います。"
+  vi: "Đội có 3 kỹ sư."
+  requires: [g:counters]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-quantity-verb
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Chuẩn bị môi trường test – nói cần 2 cái máy tính (dùng Số lượng + V)"
+  ja: "パソコンが2台要ります。"
+  vi: "Cần 2 cái máy tính."
+  requires: [g:quantity-verb]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-period-ni-times
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Giải thích lịch họp: một tuần họp với khách 2 lần (dùng Khoảng thời gian に ～回 V)"
+  ja: "1週間に2回お客さんと会議をします。"
+  vi: "Một tuần chúng tôi họp với khách hàng 2 lần."
+  requires: [g:period-ni-times]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-dake
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Sắp hết giờ họp – nhắc chỉ còn 10 phút (dùng Số lượng／N だけ)"
+  ja: "あと10分だけです。"
+  vi: "Chỉ còn 10 phút thôi."
+  requires: [g:dake]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+# --- Bài 12 – So sánh phương án -------------------------------------------------------------------------
+
+- id: p:use-past-noun-adj
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Kể với đồng nghiệp: buổi họp hôm qua dài (dùng Quá khứ của danh từ／tính từ（でした／かったです）)"
+  ja: "昨日の会議は長かったです。"
+  vi: "Cuộc họp hôm qua dài thật."
+  requires: [g:past-noun-adj]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-yori
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Người mới hỏi nên học ngôn ngữ nào – nói Python dễ hơn Java (dùng N1 は N2 より Adj です)"
+  ja: "PythonはJavaより簡単です。"
+  vi: "Python dễ hơn Java."
+  requires: [g:yori]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-dochira-ga
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Hẹn lịch họp với khách – hỏi thứ Hai hay thứ Ba tiện hơn (dùng N1 と N2 と どちらが Adj ですか)"
+  ja: "月曜日と火曜日と、どちらがいいですか。"
+  vi: "Thứ Hai và thứ Ba, ngày nào tiện hơn ạ?"
+  requires: [g:dochira-ga]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-ichiban
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Hỏi khách: trong năm, lúc nào bận nhất (dùng N［の 中］で 何／どこ／だれ／いつ が いちばん Adj ですか)"
+  ja: "1年でいつがいちばん忙しいですか。"
+  vi: "Trong một năm, lúc nào bận nhất ạ?"
+  accepted: ["1年の中でいつがいちばん忙しいですか。"]
+  requires: [g:ichiban]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+# --- Bài 13 – Mong muốn ---------------------------------------------------------------------------------
+
+- id: p:use-ga-hoshii
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Deadline gấp – nói với leader bạn muốn có thêm thời gian (dùng N が 欲しいです)"
+  ja: "もっと時間が欲しいです。"
+  vi: "Tôi muốn có thêm thời gian."
+  requires: [g:ga-hoshii]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-tai
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Nói về mục tiêu: muốn học tiếng Nhật nhiều hơn (dùng V ます-stem たいです)"
+  ja: "もっと日本語を勉強したいです。"
+  vi: "Tôi muốn học tiếng Nhật nhiều hơn."
+  requires: [g:tai]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-ni-iku-purpose
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Rời chỗ ngồi – nói với đồng nghiệp bạn đi mua cà phê (dùng N（nơi）へ V ます-stem／N に 行きます（mục đích）)"
+  ja: "コーヒーを買いに行きます。"
+  vi: "Tôi đi mua cà phê."
+  requires: [g:ni-iku-purpose]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-dokoka-nanika
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Cuối buổi thuyết trình – hỏi mọi người có câu hỏi gì không (dùng どこか／何か)"
+  ja: "何か質問がありますか。"
+  vi: "Có câu hỏi gì không ạ?"
+  requires: [g:dokoka-nanika]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-go-o-prefix
+  tracks: [jlpt, brse, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Khách đến văn phòng – mời khách dùng trà (dùng ご～／お～)"
+  ja: "お茶をどうぞ。"
+  vi: "Mời anh dùng trà."
+  requires: [g:go-o-prefix]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+# --- Bài 14 – Nhờ vả lịch sự ----------------------------------------------------------------------------
+
+- id: p:use-te-form
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: casual
+  situation: "Bạn thân gọi – bảo bạn đợi một chút (thân mật) (dùng Thể て)"
+  ja: "ちょっと待って。"
+  vi: "Đợi chút nhé."
+  altRegisters:
+    - { register: neutral, ja: "ちょっと待ってください。" }
+  requires: [g:te-form]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-te-kudasai
+  tracks: [jlpt, brse, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Gửi file cho khách – nhờ khách kiểm tra (dùng V て ください)"
+  ja: "ファイルを確認してください。"
+  vi: "Anh kiểm tra file giúp tôi."
+  requires: [g:te-kudasai]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-te-iru-progress
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Leader hỏi đang làm gì – nói đang sửa bug (dùng V て います（đang làm）)"
+  ja: "今バグを直しています。"
+  vi: "Bây giờ tôi đang sửa bug."
+  requires: [g:te-iru-progress]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-mashouka
+  tracks: [jlpt, brse, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Khách cần tài liệu – đề nghị gửi cho khách (dùng V ましょうか)"
+  ja: "資料を送りましょうか。"
+  vi: "Tôi gửi tài liệu cho anh nhé?"
+  requires: [g:mashouka]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-ga-observe
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Nhìn màn hình thấy lỗi – báo cho đồng nghiệp (dùng N が V（hiện tượng quan sát được）)"
+  ja: "エラーが出ています。"
+  vi: "Đang có lỗi hiện ra."
+  requires: [g:ga-observe]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-ga-intro
+  tracks: [jlpt, brse, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Hỏi đường người lạ – mở lời lịch sự trước (dùng S1 が、S2（mở đầu câu）)"
+  ja: "すみませんが、駅はどこですか。"
+  vi: "Xin lỗi, nhà ga ở đâu ạ?"
+  requires: [g:ga-intro]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+# --- Bài 15 – Được phép và bị cấm -----------------------------------------------------------------------
+
+- id: p:use-te-mo-ii
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Xin phép leader hôm nay về sớm (dùng V て も いいですか)"
+  ja: "今日は早く帰ってもいいですか。"
+  vi: "Hôm nay tôi về sớm có được không ạ?"
+  requires: [g:te-mo-ii]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-te-wa-ikenai
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Phổ biến quy định bảo mật cho thành viên mới (dùng V て は いけません)"
+  ja: "パスワードを教えてはいけません。"
+  vi: "Không được nói mật khẩu cho người khác."
+  requires: [g:te-wa-ikenai]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-te-iru-state
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Đồng nghiệp hỏi về anh Tanaka – nói anh ấy đã lập gia đình (dùng V て います（trạng thái, nghề nghiệp）)"
+  ja: "田中さんは結婚しています。"
+  vi: "Anh Tanaka đã lập gia đình rồi."
+  requires: [g:te-iru-state]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-shitte-imasu
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Cần liên lạc anh Suzuki – hỏi đồng nghiệp có biết email không (dùng 知って います／住んで います)"
+  ja: "鈴木さんのメールアドレスを知っていますか。"
+  vi: "Anh có biết địa chỉ email của anh Suzuki không?"
+  requires: [g:shitte-imasu]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+# --- Bài 16 – Trình tự công việc ------------------------------------------------------------------------
+
+- id: p:use-te-te
+  tracks: [jlpt, brse, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Hướng dẫn thao tác: mở file, ghi tên rồi gửi đi (dùng V1 て、V2 て、V3（liệt kê hành động）)"
+  ja: "ファイルを開けて、名前を書いて、送ります。"
+  vi: "Mở file, ghi tên rồi gửi đi."
+  accepted: ["ファイルを開いて、名前を書いて、送ります。"]
+  requires: [g:te-te]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-kute-de
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Nhận xét văn phòng mới: rộng và sáng (dùng いA → くて／N・なA → で)"
+  ja: "新しいオフィスは広くて、明るいです。"
+  vi: "Văn phòng mới rộng và sáng."
+  requires: [g:kute-de]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-te-kara
+  tracks: [jlpt, brse, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Báo lịch: ăn trưa xong mới vào họp (dùng V1 て から V2)"
+  ja: "昼ご飯を食べてから、会議に出ます。"
+  vi: "Tôi ăn trưa xong rồi sẽ vào họp."
+  requires: [g:te-kara]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-n-wa-n-ga-adj
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Khách hỏi về Hà Nội – nói Hà Nội đồ ăn ngon (dùng N1 は N2 が Adj)"
+  ja: "ハノイは食べ物がおいしいです。"
+  vi: "Hà Nội đồ ăn ngon."
+  requires: [g:n-wa-n-ga-adj]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-douyatte
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Nhận công cụ mới – hỏi cách dùng (dùng どうやって)"
+  ja: "このツールはどうやって使いますか。"
+  vi: "Công cụ này dùng như thế nào ạ?"
+  requires: [g:douyatte]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-dono
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Đến văn phòng khách – hỏi phòng nào là phòng họp (dùng どれ／どの N)"
+  ja: "どの部屋が会議室ですか。"
+  vi: "Phòng nào là phòng họp ạ?"
+  requires: [g:dono]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+# --- Bài 17 – Quy định ở công ty ------------------------------------------------------------------------
+
+- id: p:use-nai-form
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: casual
+  situation: "Bạn thân rủ đi chơi – nói hôm nay không đi (thân mật) (dùng Thể ない)"
+  ja: "今日は行かない。"
+  vi: "Hôm nay tôi không đi."
+  altRegisters:
+    - { register: neutral, ja: "今日は行きません。" }
+  requires: [g:nai-form]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-naide-kudasai
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Đang chạy test qua đêm – nhắc mọi người đừng tắt máy (dùng V ないで ください)"
+  ja: "パソコンを消さないでください。"
+  vi: "Đừng tắt máy tính nhé."
+  requires: [g:naide-kudasai]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-nakereba
+  tracks: [jlpt, brse, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Từ chối lời rủ đi nhậu – mai phải đến công ty sớm (dùng V なければ なりません)"
+  ja: "明日は早く会社へ行かなければなりません。"
+  vi: "Mai tôi phải đến công ty sớm."
+  accepted: ["明日は早く会社に行かなければなりません。"]
+  requires: [g:nakereba]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-nakutemo
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Đồng nghiệp định photo tài liệu – nói không cần đâu (dùng V なくても いいです)"
+  ja: "コピーしなくてもいいです。"
+  vi: "Không cần photo đâu."
+  requires: [g:nakutemo]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-topic-object
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Leader hỏi về báo cáo – nói báo cáo thì đã gửi rồi (dùng N（tân ngữ）は（chủ đề hóa）)"
+  ja: "報告書はもう送りました。"
+  vi: "Báo cáo thì tôi gửi rồi."
+  requires: [g:topic-object]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-made-ni
+  tracks: [jlpt, brse, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Hứa với khách: sẽ gửi trước 5 giờ (dùng N（thời hạn）までに V)"
+  ja: "5時までに送ります。"
+  vi: "Tôi sẽ gửi trước 5 giờ."
+  requires: [g:made-ni]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+# --- Bài 18 – Kỹ năng của tôi ---------------------------------------------------------------------------
+
+- id: p:use-dictionary-form
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: casual
+  situation: "Nói với bạn thân (thân mật): mai tôi cũng đi làm (dùng Thể từ điển)"
+  ja: "明日も会社に行く。"
+  vi: "Mai tôi cũng đi làm."
+  accepted: ["明日も会社へ行く。"]
+  altRegisters:
+    - { register: neutral, ja: "明日も会社に行きます。" }
+  requires: [g:dictionary-form]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-koto-ga-dekiru
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Phỏng vấn – nói mình nói được tiếng Anh (dùng N／V る こと が できます)"
+  ja: "わたしは英語を話すことができます。"
+  vi: "Tôi nói được tiếng Anh."
+  requires: [g:koto-ga-dekiru]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-shumi-koto
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Tự giới thiệu – nói sở thích là đọc sách (dùng 趣味は N／V る こと です)"
+  ja: "趣味は本を読むことです。"
+  vi: "Sở thích của tôi là đọc sách."
+  requires: [g:shumi-koto]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-mae-ni
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Nhắc cả nhóm: trước khi release hãy test (dùng V る／N の／Số lượng まえに)"
+  ja: "リリースのまえにテストしてください。"
+  vi: "Trước khi release hãy test nhé."
+  accepted: ["リリースのまえにテストをしてください。"]
+  requires: [g:mae-ni]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-nakanaka
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Than với đồng nghiệp: tiếng Nhật mãi không giỏi lên (dùng なかなか)"
+  ja: "日本語がなかなか上手になりません。"
+  vi: "Tiếng Nhật của tôi mãi không giỏi lên được."
+  requires: [g:nakanaka]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-zehi
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Tiễn khách về – mời nhất định quay lại (dùng ぜひ)"
+  ja: "ぜひまた来てください。"
+  vi: "Nhất định anh hãy đến nữa nhé."
+  requires: [g:zehi]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+# --- Bài 19 – Kinh nghiệm làm việc ----------------------------------------------------------------------
+
+- id: p:use-ta-form
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: casual
+  situation: "Bạn thân hỏi ăn trưa chưa – nói ăn rồi (thân mật) (dùng Thể た)"
+  ja: "もう食べた。"
+  vi: "Ăn rồi."
+  altRegisters:
+    - { register: neutral, ja: "もう食べました。" }
+  requires: [g:ta-form]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-ta-koto-ga-aru
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Khách hỏi đã đến Nhật chưa – nói đã từng đến Tokyo (dùng V た こと が あります)"
+  ja: "東京へ行ったことがあります。"
+  vi: "Tôi đã từng đến Tokyo."
+  accepted: ["東京に行ったことがあります。"]
+  requires: [g:ta-koto-ga-aru]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-tari-tari
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Được hỏi ngày nghỉ làm gì – nói khi thì xem phim, khi thì dọn nhà (dùng V1 たり、V2 たり します)"
+  ja: "休みの日は映画を見たり、掃除をしたりします。"
+  vi: "Ngày nghỉ tôi xem phim, dọn dẹp nhà cửa."
+  requires: [g:tari-tari]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-naru
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Nói chuyện thời tiết đầu cuộc họp: dạo này lạnh lên (dùng いA → く なります／N・なA に なります)"
+  ja: "最近寒くなりました。"
+  vi: "Dạo này trời lạnh lên rồi."
+  requires: [g:naru]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+# --- Bài 20 – Nói chuyện thân mật -----------------------------------------------------------------------
+
+- id: p:use-plain-form
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: casual
+  situation: "Hỏi bạn thân hôm nay có bận không (thân mật) (dùng Thể thông thường（普通形）)"
+  ja: "今日、忙しい？"
+  vi: "Hôm nay bận không?"
+  altRegisters:
+    - { register: neutral, ja: "今日は忙しいですか。" }
+  requires: [g:plain-form]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-plain-speech
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: casual
+  situation: "Rủ bạn thân đi ăn cơm (thân mật) (dùng Câu văn nói thân mật（dùng 普通形）)"
+  ja: "ご飯、食べに行かない？"
+  vi: "Đi ăn cơm không?"
+  altRegisters:
+    - { register: neutral, ja: "ご飯を食べに行きませんか。" }
+  requires: [g:plain-speech]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+# --- Bài 21 – Nêu ý kiến trong cuộc họp -----------------------------------------------------------------
+
+- id: p:use-to-omou
+  tracks: [jlpt, brse, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Họp lên kế hoạch – nêu ý kiến: lịch này khó (dùng 普通形 と 思います)"
+  ja: "このスケジュールは難しいと思います。"
+  vi: "Tôi nghĩ lịch này khó."
+  requires: [g:to-omou]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-to-iu
+  tracks: [jlpt, brse, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Truyền lời: khách nói sẽ đến lúc 3 giờ (dùng 「S」／普通形 と 言います)"
+  ja: "お客さんは3時に来ると言いました。"
+  vi: "Khách hàng nói là sẽ đến lúc 3 giờ."
+  requires: [g:to-iu]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-deshou-confirm
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Xác nhận với đồng nghiệp: mai có họp đúng không (dùng 普通形 でしょう？（xác nhận）)"
+  ja: "明日、会議があるでしょう？"
+  vi: "Mai có họp đúng không?"
+  requires: [g:deshou-confirm]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-de-event
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Báo tin: tháng sau ở Tokyo có sự kiện IT (dùng N1（nơi）で N2 が あります（sự kiện）)"
+  ja: "来月東京でITのイベントがあります。"
+  vi: "Tháng sau ở Tokyo có sự kiện IT."
+  requires: [g:de-event]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-n-de-situation
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Kể lại: ở bữa tiệc đã nói chuyện với trưởng phòng (dùng N（tình huống）で)"
+  ja: "パーティーで部長と話しました。"
+  vi: "Tôi đã nói chuyện với trưởng phòng ở bữa tiệc."
+  requires: [g:n-de-situation]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-demo-suggest
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Tan làm – rủ đồng nghiệp đi uống bia hay gì đó (dùng N でも V)"
+  ja: "ビールでも飲みませんか。"
+  vi: "Đi uống bia hay gì đó không?"
+  requires: [g:demo-suggest]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+# --- Bài 22 – Mệnh đề bổ nghĩa --------------------------------------------------------------------------
+
+- id: p:use-noun-modifier
+  tracks: [jlpt, brse, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Demo – giới thiệu đây là chương trình tôi đã làm (dùng Mệnh đề bổ nghĩa danh từ（V／A／N 普通形 + N）)"
+  ja: "これはわたしが作ったプログラムです。"
+  vi: "Đây là chương trình tôi đã làm."
+  requires: [g:noun-modifier]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-jikan-yakusoku
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Leader hỏi đã đọc spec chưa – nói không có thời gian đọc (dùng V る 時間／約束／用事)"
+  ja: "仕様書を読む時間がありません。"
+  vi: "Tôi không có thời gian đọc bản đặc tả."
+  requires: [g:jikan-yakusoku]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+# --- Bài 23 – Hỏi đường, khi nào ------------------------------------------------------------------------
+
+- id: p:use-toki
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Dặn thành viên mới: khi có vấn đề thì liên lạc (dùng V る／V た／Adj／N の とき、～)"
+  ja: "問題があるとき、連絡してください。"
+  vi: "Khi có vấn đề thì hãy liên lạc nhé."
+  requires: [g:toki]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-to-conditional
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Hướng dẫn khách: bấm nút này thì màn hình đổi (dùng V る と、～（điều kiện tất yếu）)"
+  ja: "このボタンを押すと、画面が変わります。"
+  vi: "Bấm nút này thì màn hình sẽ đổi."
+  requires: [g:to-conditional]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-wo-movement
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Chỉ đường cho khách: đi qua cây cầu kia (dùng N（nơi）を V（di chuyển: 渡る・曲がる）)"
+  ja: "あの橋を渡ってください。"
+  vi: "Anh đi qua cây cầu kia nhé."
+  requires: [g:wo-movement]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+# --- Bài 24 – Giúp đỡ lẫn nhau --------------------------------------------------------------------------
+
+- id: p:use-kuremasu
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Kể chuyện: chị Lan đã cho tôi bánh kẹo (dùng くれます)"
+  ja: "ランさんがわたしにお菓子をくれました。"
+  vi: "Chị Lan đã cho tôi bánh kẹo."
+  accepted: ["ランさんがお菓子をくれました。"]
+  requires: [g:kuremasu]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-te-ageru
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Kể chuyện: đã kiểm tra code giúp đồng nghiệp (dùng V て あげます)"
+  ja: "同僚のコードをチェックしてあげました。"
+  vi: "Tôi đã kiểm tra code giúp đồng nghiệp."
+  requires: [g:te-ageru]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-te-morau
+  tracks: [jlpt, brse, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Báo leader: đã nhờ anh Tanaka xem tài liệu (dùng V て もらいます)"
+  ja: "田中さんに資料を見てもらいました。"
+  vi: "Tôi đã nhờ anh Tanaka xem tài liệu giúp."
+  requires: [g:te-morau]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-te-kureru
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Kể chuyện: trưởng phòng đã chỉ cho tôi cách làm (dùng V て くれます)"
+  ja: "部長がやり方を教えてくれました。"
+  vi: "Trưởng phòng đã chỉ cho tôi cách làm."
+  requires: [g:te-kureru]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+# --- Bài 25 – Giả định ----------------------------------------------------------------------------------
+
+- id: p:use-tara
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Đồng nghiệp đang bận – nói nếu có thời gian tôi sẽ giúp (dùng 普通形 quá khứ ら（～たら）)"
+  ja: "時間があったら、手伝います。"
+  vi: "Nếu có thời gian, tôi sẽ giúp."
+  requires: [g:tara]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-tara-when
+  tracks: [jlpt, brse, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Hứa với leader: xong việc sẽ báo (dùng V たら、～（khi đã…）)"
+  ja: "終わったら、連絡します。"
+  vi: "Xong việc tôi sẽ liên lạc."
+  requires: [g:tara-when]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-temo
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Được hỏi có tham gia họp không – nói dù bận cũng sẽ tham gia (dùng V て も／A くても／N でも)"
+  ja: "忙しくても、会議に出ます。"
+  vi: "Dù bận tôi cũng sẽ tham gia họp."
+  requires: [g:temo]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false
+
+- id: p:use-moshi-ikura
+  tracks: [jlpt, life]
+  jlptLevel: N5
+  register: neutral
+  situation: "Báo leader: gọi mấy lần khách cũng không nghe máy (dùng もし／いくら)"
+  ja: "いくら電話しても、お客さんは出ません。"
+  vi: "Gọi bao nhiêu lần khách cũng không nghe máy."
+  requires: [g:moshi-ikura]
+  tags: [usage]
+  source: ai-draft
+  reviewed: false

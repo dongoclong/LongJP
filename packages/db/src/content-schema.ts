@@ -162,7 +162,7 @@ export const lessonItems = sqliteTable(
     itemId: text('item_id'),
     /** The entry as written in the curriculum (item ID or label). */
     entry: text('entry').notNull(),
-    kind: text('kind').$type<'rule' | 'kanji' | 'vocab' | 'grammar'>().notNull(),
+    kind: text('kind').$type<'rule' | 'kanji' | 'vocab' | 'grammar' | 'phrase'>().notNull(),
     label: text('label').notNull(),
     order: integer('order').notNull(),
   },
