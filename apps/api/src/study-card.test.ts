@@ -25,11 +25,7 @@ const FIXTURE: ContentFixture = {
     { itemId: 's:tatoeba:2', ja: 'placeholder 晴れ', vi: 'vi:placeholder' },
     { itemId: 's:tatoeba:3', ja: 'placeholder 2 晴れ' },
   ],
-  sentenceWords: [
-    word(0, 's:tatoeba:1'),
-    word(1, 's:tatoeba:3', 14),
-    word(2, 's:tatoeba:2', 12),
-  ],
+  sentenceWords: [word(0, 's:tatoeba:1'), word(1, 's:tatoeba:3', 14), word(2, 's:tatoeba:2', 12)],
 };
 
 async function detail(id: string) {
