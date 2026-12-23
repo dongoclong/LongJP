@@ -63,10 +63,10 @@ function Meaning({ vi: viMeanings, en }: { vi: string[] | null; en: string[] }) 
     return <p className="text-lg">{viMeanings.join(', ')}</p>;
   const shown = all ? en : en.slice(0, EN_SHOWN);
   return (
-    <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+    <p className="leading-relaxed">
       <span
         title={t.meaningEn}
-        className="rounded-sm border px-1.5 text-xs font-medium text-muted-foreground"
+        className="mr-2 rounded-sm border px-1.5 py-px align-[2px] text-xs font-medium text-muted-foreground"
       >
         <span aria-hidden="true">EN</span>
         <span className="sr-only">{t.meaningEn}</span>
@@ -76,7 +76,7 @@ function Meaning({ vi: viMeanings, en }: { vi: string[] | null; en: string[] }) 
         <button
           type="button"
           onClick={() => setAll(!all)}
-          className="text-sm text-primary underline-offset-4 hover:underline"
+          className="ml-2 text-sm text-primary underline-offset-4 hover:underline"
         >
           {all ? t.showLess : t.showMore(en.length - EN_SHOWN)}
         </button>
