@@ -20,6 +20,11 @@ const word = (rank: number, id: string, start = 3) => ({
 });
 const FIXTURE: ContentFixture = {
   ...EXAMPLE_CONTENT,
+  // 校 / 会 as common kanji: Hán Việt is a placeholder, not Unihan data
+  kanjiRef: [
+    { char: '校', onReadings: [], kunReadings: [], components: [], hanViet: ['hv:校'] },
+    { char: '会', onReadings: [], kunReadings: [], components: [], hanViet: null },
+  ],
   sentences: [
     { itemId: 's:tatoeba:1', ja: '今日は晴れています。' },
     { itemId: 's:tatoeba:2', ja: 'placeholder 晴れ', vi: 'vi:placeholder' },
@@ -35,10 +40,13 @@ async function detail(id: string) {
 }
 
 describe('word study card (S20)', () => {
-  it('Hán Việt of each kanji the kanji table has; other characters are left out', async () => {
+  it('Hán Việt of each kanji: kanji item, else common kanji; none → left out', async () => {
     expect((await detail(HARE))?.kanjiHanViet).toEqual([{ char: '晴', hanViet: ['tình'] }]);
-    // 校 is not in the kanji table
-    expect((await detail('v:9000002'))?.kanjiHanViet).toEqual([{ char: '学', hanViet: ['học'] }]);
+    expect((await detail('v:9000002'))?.kanjiHanViet).toEqual([
+      { char: '学', hanViet: ['học'] },
+      { char: '校', hanViet: ['hv:校'] },
+    ]);
+    // 会: common kanji without Hán Việt; 議: in neither table
     expect((await detail('v:9000003'))?.kanjiHanViet).toEqual([]);
   });
 

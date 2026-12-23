@@ -80,6 +80,7 @@ export function writeKanjiRef(
     components: string[];
     strokeCount: number | null;
     frequency: number | null;
+    hanViet: string[] | null;
   }[],
 ): void {
   sqlite.transaction(() => insertRows(sqlite, 'kanji_ref', rows))();

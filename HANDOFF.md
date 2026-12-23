@@ -24,7 +24,8 @@ Hiện trạng (chụp 2026-12-23): gần như chỉ trắng/xám; nav trái ch�
 
 - [x] L1 API: `vocab.kanjiHanViet` + `vocab.examples` trong item detail (S20 ý 1–2) + test
 - [x] L2 Web thẻ học: thứ tự mới, chip Hán Việt, câu ví dụ + nghe, nghĩa EN 3 nghĩa + "xem thêm", chip EN, "Cách viết khác" thu gọn (S20 ý 1–3)
-- [x] L3 Web Dashboard: số to = cỡ lô, dòng "Chờ duyệt" (S20 ý 4–5)
+- [x] L3 Web
+- [x] L4 Hán Việt cho kanji ngoài bộ học: cột mới `kanji_ref.han_viet` (Unihan, build) → **cần `pnpm content:build`**; content.db cũ vẫn chạy (chỉ thiếu chip của chữ ngoài bộ học) Dashboard: số to = cỡ lô, dòng "Chờ duyệt" (S20 ý 4–5)
 - [x] U1 Canvas: 3 hướng màu (Dashboard + Review/Lesson + Giáo trình, desktop + mobile) → Long chọn
 - [ ] U2 `docs/design.md`: token màu/thành phần mới theo hướng đã chọn (+ cập nhật mockup cũ)
 - [ ] U3 Code: `styles/tokens.css`, khung app (nav), component chung

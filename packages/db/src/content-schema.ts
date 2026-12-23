@@ -177,7 +177,8 @@ export const syllabusLevels = sqliteTable('syllabus_levels', {
 
 /**
  * Common kanji beyond the learning set (KANJIDIC2 frequency rank ≤ 2500 + every learnable kanji)
- * with KRADFILE components – source of 表記 wrong options: look-alike or same-On kanji (S10).
+ * with KRADFILE components – source of 表記 wrong options: look-alike or same-On kanji (S10) – and
+ * Hán Việt of kanji in words beyond the learning set (study card, S20).
  */
 export const kanjiRef = sqliteTable('kanji_ref', {
   char: text('char').primaryKey(),
@@ -186,6 +187,8 @@ export const kanjiRef = sqliteTable('kanji_ref', {
   components: json<string[]>('components').notNull(),
   strokeCount: integer('stroke_count'),
   frequency: integer('frequency'),
+  /** Hán Việt by the same rule as kanji items (Unihan → variant → KANJIDIC2), no overrides; null → none (S20). */
+  hanViet: json<string[]>('han_viet'),
 });
 
 /** Example sentences. Tatoeba sentences (s:tatoeba:<id>) are not learnable items (specs.md S10.2). */

@@ -121,11 +121,14 @@ export function getVocab(ctx: ServiceContext, itemId: string): VocabData | undef
 const EXAMPLES_PER_WORD = 2;
 const HAN = /\p{Script=Han}/u;
 
-/** Hán Việt of every kanji of `form` that the kanji table has; others are left out (S20). */
+/**
+ * Hán Việt of every kanji of `form` (S20): the kanji item (Unihan / reviewed override) first, else
+ * the common-kanji table (Unihan); a kanji with none is left out.
+ */
 export function kanjiHanViet(ctx: ServiceContext, form: string): CharHanViet[] {
   const chars = [...new Set([...form].filter((c) => HAN.test(c)))];
   if (chars.length === 0) return [];
-  const rows = new Map(
+  const items = new Map(
     ctx.content
       .select({ char: s.kanji.char, hanViet: s.kanji.hanViet })
       .from(s.kanji)
@@ -133,10 +136,26 @@ export function kanjiHanViet(ctx: ServiceContext, form: string): CharHanViet[] {
       .all()
       .map((r) => [r.char, r.hanViet]),
   );
+  const rest = chars.filter((c) => !items.has(c));
+  const common = new Map(rest.length === 0 ? [] : commonHanViet(ctx, rest));
   return chars.flatMap((char) => {
-    const hanViet = rows.get(char) ?? [];
+    const hanViet = items.get(char) ?? common.get(char) ?? [];
     return hanViet.length > 0 ? [{ char, hanViet }] : [];
   });
+}
+
+function commonHanViet(ctx: ServiceContext, chars: string[]): [string, string[]][] {
+  try {
+    return ctx.content
+      .select({ char: s.kanjiRef.char, hanViet: s.kanjiRef.hanViet })
+      .from(s.kanjiRef)
+      .where(inArray(s.kanjiRef.char, chars))
+      .all()
+      .map((r) => [r.char, r.hanViet ?? []]);
+  } catch {
+    // content.db built before kanji_ref.han_viet existed: only kanji items until the next build
+    return [];
+  }
 }
 
 /** Up to 2 example sentences of a word: ones with a Vietnamese translation first, then by rank (S20). */

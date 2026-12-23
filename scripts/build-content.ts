@@ -19,6 +19,7 @@ import {
   type VocabForLevels,
 } from './build/exercises';
 import { writeExercises, writeKanjiRef, writeSentences, writeState } from './build/insert';
+import { resolveHanViet } from './build/kanji';
 import { loadJlptLists } from './build/lists';
 import {
   linkSentences,
@@ -115,6 +116,8 @@ if (r.errors.length > 0) {
   process.exit(1);
 }
 
+const nonEmpty = (list: string[]) => (list.length > 0 ? list : null);
+
 // --- write content.db ---------------------------------------------------------------------------
 const target = contentDbPath();
 const temp = `${target}.building`;
@@ -145,6 +148,8 @@ time('kanji reference', () => {
         components: kradfile.get(k.char) ?? [],
         strokeCount: k.strokeCount,
         frequency: k.frequency,
+        // study card Hán Việt for kanji outside the learning set (specs.md S20); no overrides here
+        hanViet: nonEmpty(resolveHanViet(k.char, { unihan, kanjidic: k }).values),
       })),
   );
 });
