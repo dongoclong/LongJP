@@ -45,7 +45,7 @@ Hiện trạng (chụp 2026-12-23): gần như chỉ trắng/xám; nav trái ch�
 ## Đang chờ Long
 
 - Sau khi pull `m7-ui-refresh`: `pnpm content:build` (cột `kanji_ref.han_viet` cho chip Hán Việt của kanji ngoài bộ học; content.db cũ vẫn chạy, chỉ thiếu chip đó).
-- Trả lời: có đặt `ANTHROPIC_API_KEY` để AI dịch nháp nghĩa tiếng Việt không (hiện 2968 từ chỉ có nghĩa tiếng Anh)? Long hỏi 2026-12-23 dùng key Google AI Studio (Gemini) được không → app hiện chỉ có provider Anthropic; dùng Gemini = thêm provider mới + ADR, **chờ Long quyết**.
+- Trả lời: có đặt `ANTHROPIC_API_KEY` để AI dịch nháp nghĩa tiếng Việt không (hiện 2968 từ chỉ có nghĩa tiếng Anh)? Long hỏi 2026-12-23 dùng key Google AI Studio (Gemini) được không → app hiện chỉ có provider Anthropic; dùng Gemini = thêm provider mới + ADR, **chờ Long quyết**. Long đề xuất 2026-12-23: Nói với AI dùng Anthropic, **dịch nháp nghĩa Việt (`content:draft-vi`) dùng Gemini** → khả thi (script riêng, chỉ gửi dữ liệu từ điển), chờ Long xác nhận để viết ADR 012 + code.
 - Duyệt nháp bằng **Cài đặt → Duyệt nội dung** (thay cho sửa YAML tay): xong thì commit `content/**` + `pnpm content:build` (bài đọc `rd:` mới → `--accept-ids`).
 - Kích hoạt **Azure for Students** (Partner offers trong GitHub Education) rồi tạo máy ảo theo `docs/deploy.md` (khi D2 xong).
 - Duyệt đề dịch Nhật → Việt nháp `content/exercises/translate-ja.yaml` (8 đoạn: tiếng Nhật, bản dịch mẫu, thuật ngữ) → `reviewed: true` mới hiện ở Luyện viết. 978 câu Tatoeba Nhật → Việt dùng được ngay.
