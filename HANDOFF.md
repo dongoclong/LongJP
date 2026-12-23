@@ -8,7 +8,7 @@
 
 - **Milestone:** M7 – Nội dung N4, N3, BrSE + thi thử. PR #25 `m7-grammar-usage` đã merge 2026-12-23.
 - **Branch:** `m7-content` – **Long chốt 2026-12-23: phần còn lại của M7 làm hết trên branch này, một PR, mỗi mục một commit** (không tách PR nhỏ; Long bảo làm liên tục, không cần confirm từng bước – chi tiết agent chọn mặc định, ghi vào specs).
-- **Bước đang làm:** B2 – Nói với AI (G8b): đọc specs S18/S19 + business, chốt chi tiết mặc định vào specs trước khi code.
+- **Bước đang làm:** B2 – Nói với AI (G8b, specs S19 "Chi tiết (c)"): API xong (`GET /api/writing/roleplay/scenarios`, `POST /roleplay/:id/phrases`); còn web: `lib/stt.ts`, tab "Nói với AI" ở `features/speaking`, i18n, test.
 - **Bước tiếp theo:** B3.
 
 ## Kế hoạch của bước/task hiện tại
