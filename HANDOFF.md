@@ -8,7 +8,7 @@
 
 - **Milestone:** M7 – Nội dung N4, N3, BrSE + thi thử. PR #25 `m7-grammar-usage` đã merge 2026-12-23.
 - **Branch:** `m7-content` – **Long chốt 2026-12-23: phần còn lại của M7 làm hết trên branch này, một PR, mỗi mục một commit** (không tách PR nhỏ; Long bảo làm liên tục, không cần confirm từng bước – chi tiết agent chọn mặc định, ghi vào specs).
-- **Bước đang làm:** B6c – nháp câu hỏi N4 文法 (`content/questions/n4-grammar.yaml`).
+- **Bước đang làm:** B6d – nháp câu hỏi N4 聴解 (`content/questions/n4-listening.yaml`).
 - **Bước tiếp theo:** B7.
 
 ## Kế hoạch của bước/task hiện tại
@@ -27,7 +27,7 @@ Thứ tự theo roadmap M7; mỗi mục: specs (nếu cần chốt chi tiết) �
 - [ ] B6 Ngân hàng câu hỏi JLPT (S10) nháp (specs S19 "Chi tiết (g)")
   - [x] B6a schema `questions` + bảng `jlpt_questions` + tab Câu hỏi JLPT ở màn duyệt
   - [x] B6b nháp N4 文字・語彙 (12 文脈規定, 6 言い換え, 6 用法) (文脈規定, 言い換え, 用法) – `content/questions/n4-vocab.yaml`
-  - [ ] B6c nháp N4 文法 (文法形式, ★, 文章の文法) – `n4-grammar.yaml`
+  - [x] B6c nháp N4 文法 (18 文法形式, 6 ★, 2 文章の文法 × 4 chỗ trống) – `n4-grammar.yaml`
   - [ ] B6d nháp N4 聴解 – `n4-listening.yaml`
 - [ ] B7 Thi thử rút gọn + đầy đủ (S9), màn kết quả
 - [ ] B8 Kiểm tra toàn bộ, roadmap → Long mở PR `m7-content`
