@@ -8,14 +8,14 @@
 
 - **Milestone:** M7 – Nội dung N4, N3, BrSE + thi thử. PR #25 `m7-grammar-usage` đã merge 2026-12-23.
 - **Branch:** `m7-content` – **Long chốt 2026-12-23: phần còn lại của M7 làm hết trên branch này, một PR, mỗi mục một commit** (không tách PR nhỏ; Long bảo làm liên tục, không cần confirm từng bước – chi tiết agent chọn mặc định, ghi vào specs).
-- **Bước đang làm:** B1 – (b) gắn mẫu câu BrSE vào bài giáo trình: `phrases:` trong `content/curriculum/*.yaml` (schema `packages/shared/src/schemas/content`, build `scripts/build/curriculum.ts`, test).
-- **Bước tiếp theo:** B2.
+- **Bước đang làm:** B2 – Nói với AI (G8b): đọc specs S18/S19 + business, chốt chi tiết mặc định vào specs trước khi code.
+- **Bước tiếp theo:** B3.
 
 ## Kế hoạch của bước/task hiện tại
 
 Thứ tự theo roadmap M7; mỗi mục: specs (nếu cần chốt chi tiết) → code/nội dung → test → commit → HANDOFF.
 
-- [ ] B1 (b) `phrases:` trong giáo trình + gắn 37 mẫu câu BrSE vào bài
+- [x] B1 (b) `phrases:` trong giáo trình + gắn 37 mẫu câu BrSE vào bài
 - [ ] B2 Nói với AI (G8b)
 - [ ] B3 Danh sách + rule + checklist N4, rồi N3
 - [ ] B4 Track BrSE còn lại: email mẫu, câu họp, 報連相, kính ngữ

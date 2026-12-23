@@ -1,5 +1,14 @@
 import { z } from 'zod';
-import { authored, grammarId, itemId, jlptLevel, kanjiId, nonEmpty, ruleId } from './common';
+import {
+  authored,
+  grammarId,
+  itemId,
+  jlptLevel,
+  kanjiId,
+  nonEmpty,
+  phraseId,
+  ruleId,
+} from './common';
 
 /** content/syllabus/<level>.yaml – denominator of coverage (specs.md S9). */
 export const syllabusSchema = z.strictObject({
@@ -42,6 +51,11 @@ export const curriculumSchema = z
           rules: z.array(ruleId),
           kanji: z.array(kanjiId),
           vocab: z.array(z.strictObject({ form: nonEmpty, reading: nonEmpty })),
+          /**
+           * Phrases placed in this lesson by hand (specs.md S19 (b)), after its grammar. A phrase that
+           * requires grammar of the curriculum is placed by itself and need not be listed.
+           */
+          phrases: z.array(phraseId).optional(),
         }),
       )
       .min(1),
@@ -58,6 +72,7 @@ export const curriculumSchema = z
         ...l.kanji,
         ...l.grammar.map((g) => g.id),
         ...l.vocab.map((v) => `${v.form}|${v.reading}`),
+        ...(l.phrases ?? []),
       ]) {
         if (seen.has(id)) ctx.addIssue({ code: 'custom', message: `${id} is in two lessons` });
         seen.add(id);

@@ -199,7 +199,7 @@ Long chốt 2026-12-20 (specs S19): làm **màn Duyệt nội dung** trước, r
 - [x] Track BrSE phần 1 (2026-12-20): mẫu câu học được (`phrase-recall` cho `content/phrases/`), nháp mẫu câu BrSE theo chủ đề, tab Mẫu câu ở màn duyệt (PR `m7-brse`) – 37 mẫu câu nháp chờ Long duyệt
 - [x] Track BrSE phần 2 (2026-12-20): từ IT theo giai đoạn (`content/brse/terms.yaml` → JMdict, 34 từ mới + gắn tag từ JLPT có sẵn; 11 từ không có trong JMdict được báo) – PR `m7-it-vocab`. Email/template: theo G6 (hoãn tới N3)
 - [x] Học để giao tiếp (business.md nguyên tắc 8, 2026-12-20): bài "dùng ngữ pháp trong tình huống" cho mỗi điểm ngữ pháp (2026-12-23, PR `m7-grammar-usage`): 210 mẫu câu nháp `p:use-<slug>` (`content/phrases/usage-n5|n4.yaml`, thẻ `phrase-recall`, `requires` ngữ pháp) – tự vào bài của ngữ pháp, nhóm "Mẫu câu" ở màn bài học; chờ Long duyệt ở tab Mẫu câu
-- [ ] Gắn mẫu câu vào bài giáo trình (`content/curriculum/*.yaml` thêm `phrases:`) – mẫu câu có `requires` ngữ pháp đã tự vào bài (S19 a); còn mẫu câu BrSE
+- [x] Gắn mẫu câu vào bài giáo trình (`content/curriculum/*.yaml` thêm `phrases:`) – mẫu câu có `requires` ngữ pháp tự vào bài (S19 a); 37 mẫu câu BrSE gắn tay theo ngữ pháp khó nhất (2026-12-23, branch `m7-content`)
 - [ ] Nói với AI (G8b) – đưa lên trước thi thử (thay hoãn tới N3 ở S18)
 - [ ] Danh sách + rule + checklist N4, rồi N3 (`complete: true` khi đủ)
 - [ ] Track BrSE: từ IT theo giai đoạn, email mẫu, câu họp, 報連相, kính ngữ
