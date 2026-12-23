@@ -4,6 +4,7 @@
  * Order (§5.2): today's work → tip of the day → weak rules → progress (specs.md S14).
  * Ryū-chan + streak sit small in the top-right corner (§5.2). Culture story comes in M7.
  */
+import { REVIEW_KINDS } from '@nihongo/shared';
 import { Link, useNavigate } from 'react-router';
 import { AccuracyRow } from '@/components/common/AccuracyRow';
 import { Kbd } from '@/components/common/Kbd';
@@ -14,6 +15,7 @@ import { StreakCorner } from '@/components/streak/StreakCorner';
 import { StreakNotice } from '@/components/streak/StreakNotice';
 import { KanjiTestDue } from '@/components/tests/KanjiTestDue';
 import { Button } from '@/components/ui/button';
+import { useDraftsQuery } from '@/features/content-review/api';
 import { vi } from '@/i18n/vi';
 import { ApiError } from '@/lib/api-client';
 import { useHotkeys } from '@/lib/hotkeys';
@@ -22,6 +24,26 @@ import { useCoverageQuery, useDashboardQuery } from '../hooks/useDashboard';
 
 const t = vi.dashboard;
 const ENTER = 'Enter';
+
+/** "Chờ duyệt: 124 ngữ pháp · 18 mẹo" – only on a machine with content/ and drafts left (S20). */
+function PendingReview() {
+  // any kind returns the counts of every kind; mẹo is the smallest file to send
+  const drafts = useDraftsQuery('rules');
+  const counts = drafts.data?.available ? drafts.data.counts : null;
+  const parts = counts ? REVIEW_KINDS.filter((k) => counts[k] > 0) : [];
+  if (!counts || parts.length === 0) return null;
+  return (
+    <Link
+      to={ROUTES.contentReview}
+      className="w-fit text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+    >
+      {t.pendingReview}:{' '}
+      {parts
+        .map((k) => `${counts[k]} ${vi.contentReview.kinds[k].toLocaleLowerCase('vi')}`)
+        .join(' · ')}
+    </Link>
+  );
+}
 
 function BigNumber({ value, label }: { value: number | undefined; label: string }) {
   return (
@@ -74,7 +96,7 @@ export function DashboardPage() {
       : d?.lessons.reason === 'empty'
         ? t.nothingNew
         : d && canLearn
-          ? t.nextBatch(d.lessons.nextBatchSize)
+          ? t.waiting(d.lessons.available)
           : '';
 
   const levels = (coverage.data?.levels ?? []).filter(
@@ -98,7 +120,7 @@ export function DashboardPage() {
       <section className="flex flex-col gap-4">
         <div className="flex flex-wrap gap-x-16 gap-y-4">
           <BigNumber value={d?.reviews.dueNow} label={t.due} />
-          <BigNumber value={d?.lessons.available} label={t.newItems} />
+          <BigNumber value={d?.lessons.nextBatchSize} label={t.newItems} />
         </div>
         {/* fixed-height notes: no shift when the data arrives (design.md §7.2) */}
         <p className="min-h-6 text-sm text-muted-foreground">
@@ -138,6 +160,7 @@ export function DashboardPage() {
         </div>
         <p className="min-h-5 text-sm text-muted-foreground">{lessonNote}</p>
         <KanjiTestDue />
+        <PendingReview />
       </section>
 
       {d?.tipOfDay && (
