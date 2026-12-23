@@ -214,7 +214,7 @@ Long chốt 2026-12-20 (specs S19): làm **màn Duyệt nội dung** trước, r
 
 ## Đề xuất (agent ghi vào đây thay vì tự làm)
 
-- (UI refresh, 2026-12-23) **Từ kana ghép nhầm mục JMdict** (N5 8 từ, N4 5 từ) – lộ ra khi dịch nghĩa Việt: よい → 宵 (chập tối), つける → 漬ける, どの → 殿, はく → 掃く, ほんとう → 本島, また → 股, よく → 欲, ほう → 報. N4 thêm 5: あ → 吾 (tôi), いっぱい → 一敗, かっこう → 滑降, こと → 琴, ぶどう → 武道. Thẻ học đang dạy sai nghĩa; không dịch các từ này. Long quyết: thêm override `form` + `reading` chỉ đúng mục (cùng việc "25 từ kana nhiều entry" bên dưới).
+- (UI refresh, 2026-12-23) **Từ kana ghép nhầm mục JMdict** (N5 8 từ, N4 5 từ, N3 6 từ) – lộ ra khi dịch nghĩa Việt: よい → 宵 (chập tối), つける → 漬ける, どの → 殿, はく → 掃く, ほんとう → 本島, また → 股, よく → 欲, ほう → 報. N4 thêm 5: あ → 吾 (tôi), いっぱい → 一敗, かっこう → 滑降, こと → 琴, ぶどう → 武道. N3 thêm 6: しまい → 姉妹, で → 出 (sự ra), どうか → 同化, とん → 貪, ね → 根, バン → búi tóc. Thẻ học đang dạy sai nghĩa; không dịch các từ này. Long quyết: thêm override `form` + `reading` chỉ đúng mục (cùng việc "25 từ kana nhiều entry" bên dưới).
 
 - (M7, 2026-12-20) Trang "Từ BrSE" theo giai đoạn với nút "Học nhóm này" (như "Học bài này" S17) – hiện từ IT nằm cuối hàng Học mới. 11 từ ghép không có trong JMdict cần vocab override có cách đọc (Long duyệt).
 
