@@ -1,0 +1,3928 @@
+# Nghĩa tiếng Việt NHÁP do AI dịch từ nghĩa tiếng Anh JMdict – N5 do Claude soạn trong phiên chat 2026-12-23
+# (cùng quy tắc với scripts/draft-vi-meanings.ts). Bỏ trống 8 từ có mục JMdict ghép sai nghĩa: よい つける どの はく
+# ほんとう また よく ほう – cần sửa ghép trong danh sách JLPT, không dịch.
+# Duyệt ở màn "Duyệt nghĩa" của app (Enter = chấp nhận) – chỉ mục reviewed: true mới vào build.
+
+- form: 会う
+  reading: あう
+  meaningsVi: [ gặp, gặp gỡ, gặp phải ]
+  source: ai-draft
+  reviewed: false
+
+- form: 青
+  reading: あお
+  meaningsVi: [ màu xanh dương, màu xanh lá, đèn xanh ]
+  source: ai-draft
+  reviewed: false
+
+- form: 青い
+  reading: あおい
+  meaningsVi: [ xanh dương, xanh lá, xanh xao ]
+  source: ai-draft
+  reviewed: false
+
+- form: 赤
+  reading: あか
+  meaningsVi: [ màu đỏ, đèn đỏ ]
+  source: ai-draft
+  reviewed: false
+
+- form: 赤い
+  reading: あかい
+  meaningsVi: [ đỏ, màu đỏ ]
+  source: ai-draft
+  reviewed: false
+
+- form: 明い
+  reading: あかるい
+  meaningsVi: [ sáng, sáng sủa, vui tươi ]
+  source: ai-draft
+  reviewed: false
+
+- form: 秋
+  reading: あき
+  meaningsVi: [ mùa thu ]
+  source: ai-draft
+  reviewed: false
+
+- form: 開く
+  reading: あく
+  meaningsVi: [ mở (cửa), mở cửa (kinh doanh), trống ]
+  source: ai-draft
+  reviewed: false
+
+- form: 開ける
+  reading: あける
+  meaningsVi: [ "mở (cửa, gói…)", mở cửa (kinh doanh), làm trống ]
+  source: ai-draft
+  reviewed: false
+
+- form: 朝
+  reading: あさ
+  meaningsVi: [ buổi sáng, bữa sáng ]
+  source: ai-draft
+  reviewed: false
+
+- form: 朝御飯
+  reading: あさごはん
+  meaningsVi: [ bữa sáng, cơm sáng ]
+  source: ai-draft
+  reviewed: false
+
+- form: あさって
+  reading: あさって
+  meaningsVi: [ ngày kia ]
+  source: ai-draft
+  reviewed: false
+
+- form: 足
+  reading: あし
+  meaningsVi: [ chân, bàn chân ]
+  source: ai-draft
+  reviewed: false
+
+- form: 明日
+  reading: あした
+  meaningsVi: [ ngày mai ]
+  source: ai-draft
+  reviewed: false
+
+- form: あそこ
+  reading: あそこ
+  meaningsVi: [ chỗ kia, đằng kia ]
+  source: ai-draft
+  reviewed: false
+
+- form: 遊ぶ
+  reading: あそぶ
+  meaningsVi: [ chơi, vui chơi, đi chơi (với bạn) ]
+  source: ai-draft
+  reviewed: false
+
+- form: 暖かい
+  reading: あたたかい
+  meaningsVi: [ ấm, ấm áp, ân cần ]
+  source: ai-draft
+  reviewed: false
+
+- form: 頭
+  reading: あたま
+  meaningsVi: [ đầu, tóc, đầu óc ]
+  source: ai-draft
+  reviewed: false
+
+- form: 新しい
+  reading: あたらしい
+  meaningsVi: [ mới, mới mẻ, tươi ]
+  source: ai-draft
+  reviewed: false
+
+- form: あちら
+  reading: あちら
+  meaningsVi: [ phía kia, cái kia, người kia ]
+  source: ai-draft
+  reviewed: false
+
+- form: 一
+  reading: いち
+  meaningsVi: [ một, số một, đầu tiên ]
+  source: ai-draft
+  reviewed: false
+
+- form: 一日
+  reading: いちにち
+  meaningsVi: [ một ngày, cả ngày, ngày mùng một ]
+  source: ai-draft
+  reviewed: false
+
+- form: 一緒
+  reading: いっしょ
+  meaningsVi: [ cùng nhau, giống nhau, cùng lúc ]
+  source: ai-draft
+  reviewed: false
+
+- form: 一昨日
+  reading: おととい
+  meaningsVi: [ hôm kia ]
+  source: ai-draft
+  reviewed: false
+
+- form: 昨日
+  reading: きのう
+  meaningsVi: [ hôm qua ]
+  source: ai-draft
+  reviewed: false
+
+- form: 国
+  reading: くに
+  meaningsVi: [ đất nước, quốc gia, quê hương ]
+  source: ai-draft
+  reviewed: false
+
+- form: 一日
+  reading: ついたち
+  meaningsVi: [ ngày mùng một ]
+  source: ai-draft
+  reviewed: false
+
+- form: 日曜日
+  reading: にちようび
+  meaningsVi: [ chủ nhật ]
+  source: ai-draft
+  reviewed: false
+
+- form: 人
+  reading: ひと
+  meaningsVi: [ người, con người, người khác ]
+  source: ai-draft
+  reviewed: false
+
+- form: 一つ
+  reading: ひとつ
+  meaningsVi: [ một (cái), một thứ ]
+  source: ai-draft
+  reviewed: false
+
+- form: 一人
+  reading: ひとり
+  meaningsVi: [ một người, một mình, độc thân ]
+  source: ai-draft
+  reviewed: false
+
+- form: もう一度
+  reading: もういちど
+  meaningsVi: [ một lần nữa ]
+  source: ai-draft
+  reviewed: false
+
+- form: 暑い
+  reading: あつい
+  meaningsVi: [ nóng (thời tiết), oi bức ]
+  source: ai-draft
+  reviewed: false
+
+- form: 熱い
+  reading: あつい
+  meaningsVi: [ nóng (khi chạm), nồng nhiệt, hăng hái ]
+  source: ai-draft
+  reviewed: false
+
+- form: 厚い
+  reading: あつい
+  meaningsVi: [ dày, nồng hậu ]
+  source: ai-draft
+  reviewed: false
+
+- form: あなた
+  reading: あなた
+  meaningsVi: [ bạn, anh/chị (ngôi thứ hai), anh yêu/em yêu ]
+  source: ai-draft
+  reviewed: false
+
+- form: 兄
+  reading: あに
+  meaningsVi: [ anh trai, anh rể ]
+  source: ai-draft
+  reviewed: false
+
+- form: 姉
+  reading: あね
+  meaningsVi: [ chị gái ]
+  source: ai-draft
+  reviewed: false
+
+- form: あの
+  reading: あの
+  meaningsVi: [ kia, đó, ấy ]
+  source: ai-draft
+  reviewed: false
+
+- form: アパート
+  reading: アパート
+  meaningsVi: [ chung cư, căn hộ ]
+  source: ai-draft
+  reviewed: false
+
+- form: あびる
+  reading: あびる
+  meaningsVi: [ tắm (vòi sen), dội (nước), hứng chịu ]
+  source: ai-draft
+  reviewed: false
+
+- form: 危ない
+  reading: あぶない
+  meaningsVi: [ nguy hiểm, đang gặp nguy, không chắc chắn ]
+  source: ai-draft
+  reviewed: false
+
+- form: 甘い
+  reading: あまい
+  meaningsVi: [ ngọt, nhạt (ít muối), nuông chiều ]
+  source: ai-draft
+  reviewed: false
+
+- form: あまり
+  reading: あまり
+  meaningsVi: [ (không) lắm, quá, phần còn thừa ]
+  source: ai-draft
+  reviewed: false
+
+- form: 飴
+  reading: あめ
+  meaningsVi: [ kẹo, kẹo cứng ]
+  source: ai-draft
+  reviewed: false
+
+- form: 洗う
+  reading: あらう
+  meaningsVi: [ rửa, giặt, điều tra ]
+  source: ai-draft
+  reviewed: false
+
+- form: ある
+  reading: ある
+  meaningsVi: [ có, ở, tồn tại ]
+  source: ai-draft
+  reviewed: false
+
+- form: 歩く
+  reading: あるく
+  meaningsVi: [ đi bộ, đi khắp nơi ]
+  source: ai-draft
+  reviewed: false
+
+- form: あれ
+  reading: あれ
+  meaningsVi: [ cái kia, người kia, lúc đó ]
+  source: ai-draft
+  reviewed: false
+
+- form: いい
+  reading: いい
+  meaningsVi: [ tốt, được, đủ ]
+  source: ai-draft
+  reviewed: false
+
+- form: 大きい
+  reading: おおきい
+  meaningsVi: [ to, lớn, (tiếng) to ]
+  source: ai-draft
+  reviewed: false
+
+- form: 大きな
+  reading: おおきな
+  meaningsVi: [ to, lớn ]
+  source: ai-draft
+  reviewed: false
+
+- form: 大勢
+  reading: おおぜい
+  meaningsVi: [ đông người, nhiều người ]
+  source: ai-draft
+  reviewed: false
+
+- form: 一昨年
+  reading: おととし
+  meaningsVi: [ năm kia ]
+  source: ai-draft
+  reviewed: false
+
+- form: 大人
+  reading: おとな
+  meaningsVi: [ người lớn ]
+  source: ai-draft
+  reviewed: false
+
+- form: 去年
+  reading: きょねん
+  meaningsVi: [ năm ngoái ]
+  source: ai-draft
+  reviewed: false
+
+- form: 十
+  reading: じゅう
+  meaningsVi: [ mười, mười tuổi ]
+  source: ai-draft
+  reviewed: false
+
+- form: 大使館
+  reading: たいしかん
+  meaningsVi: [ đại sứ quán ]
+  source: ai-draft
+  reviewed: false
+
+- form: 大丈夫
+  reading: だいじょうぶ
+  meaningsVi: [ không sao, an toàn, ổn ]
+  source: ai-draft
+  reviewed: false
+
+- form: 大好き
+  reading: だいすき
+  meaningsVi: [ rất thích ]
+  source: ai-draft
+  reviewed: false
+
+- form: 大切
+  reading: たいせつ
+  meaningsVi: [ quan trọng, quý giá, cẩn thận ]
+  source: ai-draft
+  reviewed: false
+
+- form: 十日
+  reading: とおか
+  meaningsVi: [ ngày mùng mười, mười ngày ]
+  source: ai-draft
+  reviewed: false
+
+- form: 年
+  reading: とし
+  meaningsVi: [ năm, tuổi ]
+  source: ai-draft
+  reviewed: false
+
+- form: いいえ
+  reading: いいえ
+  meaningsVi: [ không, không có gì (đáp lại lời cảm ơn) ]
+  source: ai-draft
+  reviewed: false
+
+- form: 言う
+  reading: いう
+  meaningsVi: [ nói, gọi là ]
+  source: ai-draft
+  reviewed: false
+
+- form: 家
+  reading: いえ
+  meaningsVi: [ nhà, gia đình, dòng họ ]
+  source: ai-draft
+  reviewed: false
+
+- form: いかが
+  reading: いかが
+  meaningsVi: [ thế nào, … thì sao ]
+  source: ai-draft
+  reviewed: false
+
+- form: いくつ
+  reading: いくつ
+  meaningsVi: [ bao nhiêu (cái), mấy tuổi ]
+  source: ai-draft
+  reviewed: false
+
+- form: いくら
+  reading: いくら
+  meaningsVi: [ bao nhiêu (tiền), dù … bao nhiêu ]
+  source: ai-draft
+  reviewed: false
+
+- form: 池
+  reading: いけ
+  meaningsVi: [ cái ao, hồ nhỏ ]
+  source: ai-draft
+  reviewed: false
+
+- form: 医者
+  reading: いしゃ
+  meaningsVi: [ bác sĩ ]
+  source: ai-draft
+  reviewed: false
+
+- form: いす
+  reading: いす
+  meaningsVi: [ ghế, chức vị ]
+  source: ai-draft
+  reviewed: false
+
+- form: 忙しい
+  reading: いそがしい
+  meaningsVi: [ bận, bận rộn, vội vã ]
+  source: ai-draft
+  reviewed: false
+
+- form: 痛い
+  reading: いたい
+  meaningsVi: [ đau, nhức, ngượng ]
+  source: ai-draft
+  reviewed: false
+
+- form: いちばん
+  reading: いちばん
+  meaningsVi: [ số một, nhất, đầu tiên ]
+  source: ai-draft
+  reviewed: false
+
+- form: いつ
+  reading: いつ
+  meaningsVi: [ khi nào, bao giờ ]
+  source: ai-draft
+  reviewed: false
+
+- form: いつも
+  reading: いつも
+  meaningsVi: [ luôn luôn, lúc nào cũng, thường lệ ]
+  source: ai-draft
+  reviewed: false
+
+- form: 犬
+  reading: いぬ
+  meaningsVi: [ con chó, kẻ chỉ điểm ]
+  source: ai-draft
+  reviewed: false
+
+- form: 意味
+  reading: いみ
+  meaningsVi: [ ý nghĩa, nghĩa, mục đích ]
+  source: ai-draft
+  reviewed: false
+
+- form: 妹
+  reading: いもうと
+  meaningsVi: [ em gái ]
+  source: ai-draft
+  reviewed: false
+
+- form: 嫌
+  reading: いや
+  meaningsVi: [ ghét, không muốn, khó chịu ]
+  source: ai-draft
+  reviewed: false
+
+- form: 居る
+  reading: いる
+  meaningsVi: [ "có (người, động vật)", ở, đang … ]
+  source: ai-draft
+  reviewed: false
+
+- form: 中
+  reading: なか
+  meaningsVi: [ bên trong, trong số, giữa ]
+  source: ai-draft
+  reviewed: false
+
+- form: 二
+  reading: に
+  meaningsVi: [ hai, số 2 ]
+  source: ai-draft
+  reviewed: false
+
+- form: 二十歳
+  reading: はたち
+  meaningsVi: [ 20 tuổi ]
+  source: ai-draft
+  reviewed: false
+
+- form: 二十日
+  reading: はつか
+  meaningsVi: [ ngày 20, hai mươi ngày ]
+  source: ai-draft
+  reviewed: false
+
+- form: 二つ
+  reading: ふたつ
+  meaningsVi: [ hai (cái) ]
+  source: ai-draft
+  reviewed: false
+
+- form: 二人
+  reading: ふたり
+  meaningsVi: [ hai người, một cặp ]
+  source: ai-draft
+  reviewed: false
+
+- form: 二日
+  reading: ふつか
+  meaningsVi: [ ngày mùng hai, hai ngày ]
+  source: ai-draft
+  reviewed: false
+
+- form: 本
+  reading: ほん
+  meaningsVi: [ sách, quyển sách, … này ]
+  source: ai-draft
+  reviewed: false
+
+- form: 本棚
+  reading: ほんだな
+  meaningsVi: [ giá sách, kệ sách ]
+  source: ai-draft
+  reviewed: false
+
+- form: 要る
+  reading: いる
+  meaningsVi: [ cần, cần thiết ]
+  source: ai-draft
+  reviewed: false
+
+- form: 色
+  reading: いろ
+  meaningsVi: [ màu, màu sắc, nước da ]
+  source: ai-draft
+  reviewed: false
+
+- form: いろいろ
+  reading: いろいろ
+  meaningsVi: [ nhiều loại, đủ thứ, bằng nhiều cách ]
+  source: ai-draft
+  reviewed: false
+
+- form: 薄い
+  reading: うすい
+  meaningsVi: [ mỏng, nhạt, loãng ]
+  source: ai-draft
+  reviewed: false
+
+- form: 歌
+  reading: うた
+  meaningsVi: [ bài hát, tiếng hát, thơ (tanka) ]
+  source: ai-draft
+  reviewed: false
+
+- form: 歌う
+  reading: うたう
+  meaningsVi: [ hát, ca ngợi (bằng thơ) ]
+  source: ai-draft
+  reviewed: false
+
+- form: 海
+  reading: うみ
+  meaningsVi: [ biển, đại dương ]
+  source: ai-draft
+  reviewed: false
+
+- form: 売る
+  reading: うる
+  meaningsVi: [ bán, bán đứng, gây (sự) ]
+  source: ai-draft
+  reviewed: false
+
+- form: 煩い
+  reading: うるさい
+  meaningsVi: [ ồn ào, phiền phức, khó tính ]
+  source: ai-draft
+  reviewed: false
+
+- form: 絵
+  reading: え
+  meaningsVi: [ tranh, bức vẽ, hình ảnh ]
+  source: ai-draft
+  reviewed: false
+
+- form: 映画
+  reading: えいが
+  meaningsVi: [ phim, phim điện ảnh ]
+  source: ai-draft
+  reviewed: false
+
+- form: 映画館
+  reading: えいがかん
+  meaningsVi: [ rạp chiếu phim ]
+  source: ai-draft
+  reviewed: false
+
+- form: ええ
+  reading: ええ
+  meaningsVi: [ vâng, ừ, ờ… ]
+  source: ai-draft
+  reviewed: false
+
+- form: 駅
+  reading: えき
+  meaningsVi: [ nhà ga, ga tàu ]
+  source: ai-draft
+  reviewed: false
+
+- form: エレベーター
+  reading: エレベーター
+  meaningsVi: [ thang máy ]
+  source: ai-draft
+  reviewed: false
+
+- form: 鉛筆
+  reading: えんぴつ
+  meaningsVi: [ bút chì ]
+  source: ai-draft
+  reviewed: false
+
+- form: おいしい
+  reading: おいしい
+  meaningsVi: [ ngon, hấp dẫn (cơ hội…) ]
+  source: ai-draft
+  reviewed: false
+
+- form: 多い
+  reading: おおい
+  meaningsVi: [ nhiều, thường xuyên ]
+  source: ai-draft
+  reviewed: false
+
+- form: 起きる
+  reading: おきる
+  meaningsVi: [ thức dậy, thức, xảy ra ]
+  source: ai-draft
+  reviewed: false
+
+- form: 三
+  reading: さん
+  meaningsVi: [ ba, số 3 ]
+  source: ai-draft
+  reviewed: false
+
+- form: 出す
+  reading: だす
+  meaningsVi: [ lấy ra, đưa ra, nộp ]
+  source: ai-draft
+  reviewed: false
+
+- form: 出かける
+  reading: でかける
+  meaningsVi: [ ra ngoài, đi ra ngoài, khởi hành ]
+  source: ai-draft
+  reviewed: false
+
+- form: 出口
+  reading: でぐち
+  meaningsVi: [ lối ra, cửa ra ]
+  source: ai-draft
+  reviewed: false
+
+- form: 出る
+  reading: でる
+  meaningsVi: [ ra, đi ra, xuất phát ]
+  source: ai-draft
+  reviewed: false
+
+- form: 長い
+  reading: ながい
+  meaningsVi: [ dài, lâu ]
+  source: ai-draft
+  reviewed: false
+
+- form: 三日
+  reading: みっか
+  meaningsVi: [ ngày mùng ba, ba ngày ]
+  source: ai-draft
+  reviewed: false
+
+- form: 三つ
+  reading: みっつ
+  meaningsVi: [ ba (cái), ba tuổi ]
+  source: ai-draft
+  reviewed: false
+
+- form: 行く
+  reading: いく
+  meaningsVi: [ đi, tiến hành, diễn ra ]
+  source: ai-draft
+  reviewed: false
+
+- form: 置く
+  reading: おく
+  meaningsVi: [ đặt, để, để lại ]
+  source: ai-draft
+  reviewed: false
+
+- form: 奥さん
+  reading: おくさん
+  meaningsVi: [ vợ (người khác), bà (nhà), phu nhân ]
+  source: ai-draft
+  reviewed: false
+
+- form: お酒
+  reading: おさけ
+  meaningsVi: [ rượu, rượu sake ]
+  source: ai-draft
+  reviewed: false
+
+- form: お皿
+  reading: おさら
+  meaningsVi: [ đĩa ]
+  source: ai-draft
+  reviewed: false
+
+- form: 教える
+  reading: おしえる
+  meaningsVi: [ dạy, chỉ cho, cho biết ]
+  source: ai-draft
+  reviewed: false
+
+- form: 押す
+  reading: おす
+  meaningsVi: [ đẩy, ấn, đóng (dấu) ]
+  source: ai-draft
+  reviewed: false
+
+- form: 遅い
+  reading: おそい
+  meaningsVi: [ chậm, muộn, quá muộn ]
+  source: ai-draft
+  reviewed: false
+
+- form: お茶
+  reading: おちゃ
+  meaningsVi: [ trà, giờ nghỉ uống trà, trà đạo ]
+  source: ai-draft
+  reviewed: false
+
+- form: お手洗い
+  reading: おてあらい
+  meaningsVi: [ nhà vệ sinh ]
+  source: ai-draft
+  reviewed: false
+
+- form: 弟
+  reading: おとうと
+  meaningsVi: [ em trai, em rể, đệ tử ]
+  source: ai-draft
+  reviewed: false
+
+- form: おなか
+  reading: おなか
+  meaningsVi: [ bụng ]
+  source: ai-draft
+  reviewed: false
+
+- form: 同じ
+  reading: おなじ
+  meaningsVi: [ giống nhau, như nhau, cùng ]
+  source: ai-draft
+  reviewed: false
+
+- form: お兄さん
+  reading: おにいさん
+  meaningsVi: [ anh trai, anh (gọi thanh niên) ]
+  source: ai-draft
+  reviewed: false
+
+- form: お姉さん
+  reading: おねえさん
+  meaningsVi: [ chị gái, chị/cô (gọi phụ nữ trẻ) ]
+  source: ai-draft
+  reviewed: false
+
+- form: おばあさん
+  reading: おばあさん
+  meaningsVi: [ bà, bà cụ ]
+  source: ai-draft
+  reviewed: false
+
+- form: お風呂
+  reading: おふろ
+  meaningsVi: [ bồn tắm, tắm bồn ]
+  source: ai-draft
+  reviewed: false
+
+- form: お弁当
+  reading: おべんとう
+  meaningsVi: [ cơm hộp, bento ]
+  source: ai-draft
+  reviewed: false
+
+- form: 覚える
+  reading: おぼえる
+  meaningsVi: [ nhớ, học thuộc, cảm thấy ]
+  source: ai-draft
+  reviewed: false
+
+- form: おまわりさん
+  reading: おまわりさん
+  meaningsVi: [ cảnh sát, chú công an ]
+  source: ai-draft
+  reviewed: false
+
+- form: 銀行
+  reading: ぎんこう
+  meaningsVi: [ ngân hàng ]
+  source: ai-draft
+  reviewed: false
+
+- form: 時々
+  reading: ときどき
+  meaningsVi: [ thỉnh thoảng, đôi khi ]
+  source: ai-draft
+  reviewed: false
+
+- form: 時計
+  reading: とけい
+  meaningsVi: [ đồng hồ ]
+  source: ai-draft
+  reviewed: false
+
+- form: 飛行機
+  reading: ひこうき
+  meaningsVi: [ máy bay ]
+  source: ai-draft
+  reviewed: false
+
+- form: 見せる
+  reading: みせる
+  meaningsVi: [ cho xem, trưng bày, tỏ ra ]
+  source: ai-draft
+  reviewed: false
+
+- form: 見る
+  reading: みる
+  meaningsVi: [ nhìn, xem, trông nom ]
+  source: ai-draft
+  reviewed: false
+
+- form: 旅行
+  reading: りょこう
+  meaningsVi: [ du lịch, chuyến đi ]
+  source: ai-draft
+  reviewed: false
+
+- form: 後
+  reading: あと
+  meaningsVi: [ phía sau, sau đó, phần còn lại ]
+  source: ai-draft
+  reviewed: false
+
+- form: 後ろ
+  reading: うしろ
+  meaningsVi: [ phía sau, đằng sau ]
+  source: ai-draft
+  reviewed: false
+
+- form: 重い
+  reading: おもい
+  meaningsVi: [ nặng, nặng nề, nghiêm trọng ]
+  source: ai-draft
+  reviewed: false
+
+- form: おもしろい
+  reading: おもしろい
+  meaningsVi: [ thú vị, buồn cười, vui ]
+  source: ai-draft
+  reviewed: false
+
+- form: 泳ぐ
+  reading: およぐ
+  meaningsVi: [ bơi ]
+  source: ai-draft
+  reviewed: false
+
+- form: 降りる
+  reading: おりる
+  meaningsVi: [ "xuống (xe, núi…)", đi xuống, từ bỏ ]
+  source: ai-draft
+  reviewed: false
+
+- form: 終る
+  reading: おわる
+  meaningsVi: [ kết thúc, xong, hoàn thành ]
+  source: ai-draft
+  reviewed: false
+
+- form: 音楽
+  reading: おんがく
+  meaningsVi: [ âm nhạc ]
+  source: ai-draft
+  reviewed: false
+
+- form: 会社
+  reading: かいしゃ
+  meaningsVi: [ công ty, nơi làm việc ]
+  source: ai-draft
+  reviewed: false
+
+- form: 階段
+  reading: かいだん
+  meaningsVi: [ cầu thang ]
+  source: ai-draft
+  reviewed: false
+
+- form: 買い物
+  reading: かいもの
+  meaningsVi: [ mua sắm, đồ đã mua ]
+  source: ai-draft
+  reviewed: false
+
+- form: 買う
+  reading: かう
+  meaningsVi: [ mua, đánh giá cao, chuốc lấy ]
+  source: ai-draft
+  reviewed: false
+
+- form: 返す
+  reading: かえす
+  meaningsVi: [ trả lại, lật lại, đáp lại ]
+  source: ai-draft
+  reviewed: false
+
+- form: 帰る
+  reading: かえる
+  meaningsVi: [ về, về nhà, quay lại ]
+  source: ai-draft
+  reviewed: false
+
+- form: かかる
+  reading: かかる
+  meaningsVi: [ "mất (thời gian, tiền)", treo, được treo ]
+  source: ai-draft
+  reviewed: false
+
+- form: かぎ
+  reading: かぎ
+  meaningsVi: [ chìa khóa, ổ khóa, manh mối ]
+  source: ai-draft
+  reviewed: false
+
+- form: かける
+  reading: かける
+  meaningsVi: [ treo, đeo (kính), gọi (điện thoại) ]
+  source: ai-draft
+  reviewed: false
+
+- form: 傘
+  reading: かさ
+  meaningsVi: [ ô, dù ]
+  source: ai-draft
+  reviewed: false
+
+- form: 貸す
+  reading: かす
+  meaningsVi: [ cho mượn, cho thuê ]
+  source: ai-draft
+  reviewed: false
+
+- form: 風
+  reading: かぜ
+  meaningsVi: [ gió, phong cách, cảm cúm ]
+  source: ai-draft
+  reviewed: false
+
+- form: 風邪
+  reading: かぜ
+  meaningsVi: [ cảm, cảm cúm ]
+  source: ai-draft
+  reviewed: false
+
+- form: 月曜日
+  reading: げつようび
+  meaningsVi: [ thứ hai ]
+  source: ai-draft
+  reviewed: false
+
+- form: 一月
+  reading: ひとつき
+  meaningsVi: [ một tháng ]
+  source: ai-draft
+  reviewed: false
+
+- form: 前
+  reading: まえ
+  meaningsVi: [ phía trước, trước, trước đây ]
+  source: ai-draft
+  reviewed: false
+
+- form: 上げる
+  reading: あげる
+  meaningsVi: [ nâng lên, đưa lên, "tăng (giá, lương)" ]
+  source: ai-draft
+  reviewed: false
+
+- form: 五日
+  reading: いつか
+  meaningsVi: [ ngày mùng năm, năm ngày ]
+  source: ai-draft
+  reviewed: false
+
+- form: 五つ
+  reading: いつつ
+  meaningsVi: [ năm (cái), năm tuổi ]
+  source: ai-draft
+  reviewed: false
+
+- form: 上
+  reading: うえ
+  meaningsVi: [ phía trên, trên, bề mặt ]
+  source: ai-draft
+  reviewed: false
+
+- form: 生まれる
+  reading: うまれる
+  meaningsVi: [ được sinh ra, ra đời, nảy sinh ]
+  source: ai-draft
+  reviewed: false
+
+- form: 上着
+  reading: うわぎ
+  meaningsVi: [ áo khoác, áo ngoài ]
+  source: ai-draft
+  reviewed: false
+
+- form: 家族
+  reading: かぞく
+  meaningsVi: [ gia đình ]
+  source: ai-draft
+  reviewed: false
+
+- form: 方
+  reading: かた
+  meaningsVi: [ vị (người), cách (làm), hướng ]
+  source: ai-draft
+  reviewed: false
+
+- form: カップ
+  reading: カップ
+  meaningsVi: [ cái cốc, cúp (giải thưởng) ]
+  source: ai-draft
+  reviewed: false
+
+- form: 家庭
+  reading: かてい
+  meaningsVi: [ gia đình, tổ ấm ]
+  source: ai-draft
+  reviewed: false
+
+- form: 角
+  reading: かど
+  meaningsVi: [ góc, góc phố, chỗ rẽ ]
+  source: ai-draft
+  reviewed: false
+
+- form: かばん
+  reading: かばん
+  meaningsVi: [ cặp, túi xách ]
+  source: ai-draft
+  reviewed: false
+
+- form: 花瓶
+  reading: かびん
+  meaningsVi: [ bình hoa, lọ hoa ]
+  source: ai-draft
+  reviewed: false
+
+- form: 紙
+  reading: かみ
+  meaningsVi: [ giấy ]
+  source: ai-draft
+  reviewed: false
+
+- form: カメラ
+  reading: カメラ
+  meaningsVi: [ máy ảnh ]
+  source: ai-draft
+  reviewed: false
+
+- form: 辛い
+  reading: からい
+  meaningsVi: [ cay, mặn, khắt khe ]
+  source: ai-draft
+  reviewed: false
+
+- form: 体
+  reading: からだ
+  meaningsVi: [ cơ thể, thân hình, sức khỏe ]
+  source: ai-draft
+  reviewed: false
+
+- form: 借りる
+  reading: かりる
+  meaningsVi: [ mượn, thuê, nhờ (giúp đỡ) ]
+  source: ai-draft
+  reviewed: false
+
+- form: 軽い
+  reading: かるい
+  meaningsVi: [ nhẹ, nhẹ nhàng, không nghiêm trọng ]
+  source: ai-draft
+  reviewed: false
+
+- form: カレー
+  reading: カレー
+  meaningsVi: [ cà ri, cơm cà ri ]
+  source: ai-draft
+  reviewed: false
+
+- form: カレンダー
+  reading: カレンダー
+  meaningsVi: [ lịch, tờ lịch ]
+  source: ai-draft
+  reviewed: false
+
+- form: かわいい
+  reading: かわいい
+  meaningsVi: [ dễ thương, đáng yêu, xinh xắn ]
+  source: ai-draft
+  reviewed: false
+
+- form: 漢字
+  reading: かんじ
+  meaningsVi: [ chữ Hán, kanji ]
+  source: ai-draft
+  reviewed: false
+
+- form: 黄色
+  reading: きいろ
+  meaningsVi: [ màu vàng ]
+  source: ai-draft
+  reviewed: false
+
+- form: 黄色い
+  reading: きいろい
+  meaningsVi: [ vàng, (giọng) the thé ]
+  source: ai-draft
+  reviewed: false
+
+- form: 五
+  reading: ご
+  meaningsVi: [ năm, số 5 ]
+  source: ai-draft
+  reviewed: false
+
+- form: 時間
+  reading: じかん
+  meaningsVi: [ thời gian, giờ, tiết học ]
+  source: ai-draft
+  reviewed: false
+
+- form: 上手
+  reading: じょうず
+  meaningsVi: [ giỏi, khéo, nịnh ]
+  source: ai-draft
+  reviewed: false
+
+- form: 生徒
+  reading: せいと
+  meaningsVi: [ học sinh ]
+  source: ai-draft
+  reviewed: false
+
+- form: 誕生日
+  reading: たんじょうび
+  meaningsVi: [ sinh nhật ]
+  source: ai-draft
+  reviewed: false
+
+- form: 今
+  reading: いま
+  meaningsVi: [ bây giờ, hiện tại, ngay ]
+  source: ai-draft
+  reviewed: false
+
+- form: 消える
+  reading: きえる
+  meaningsVi: [ biến mất, "tắt (lửa, đèn)", phai đi ]
+  source: ai-draft
+  reviewed: false
+
+- form: ギター
+  reading: ギター
+  meaningsVi: [ đàn ghi-ta ]
+  source: ai-draft
+  reviewed: false
+
+- form: 汚い
+  reading: きたない
+  meaningsVi: [ bẩn, bừa bộn, hèn hạ ]
+  source: ai-draft
+  reviewed: false
+
+- form: 喫茶店
+  reading: きっさてん
+  meaningsVi: [ quán cà phê, tiệm cà phê kiểu cũ ]
+  source: ai-draft
+  reviewed: false
+
+- form: 切手
+  reading: きって
+  meaningsVi: [ tem, tem thư ]
+  source: ai-draft
+  reviewed: false
+
+- form: 切符
+  reading: きっぷ
+  meaningsVi: [ vé, phiếu, vé phạt ]
+  source: ai-draft
+  reviewed: false
+
+- form: 牛肉
+  reading: ぎゅうにく
+  meaningsVi: [ thịt bò ]
+  source: ai-draft
+  reviewed: false
+
+- form: 牛乳
+  reading: ぎゅうにゅう
+  meaningsVi: [ sữa bò ]
+  source: ai-draft
+  reviewed: false
+
+- form: 今日
+  reading: きょう
+  meaningsVi: [ hôm nay, ngày nay ]
+  source: ai-draft
+  reviewed: false
+
+- form: 教室
+  reading: きょうしつ
+  meaningsVi: [ phòng học, lớp học, khóa học ]
+  source: ai-draft
+  reviewed: false
+
+- form: 兄弟
+  reading: きょうだい
+  meaningsVi: [ anh chị em ]
+  source: ai-draft
+  reviewed: false
+
+- form: 嫌い
+  reading: きらい
+  meaningsVi: [ ghét, không thích, có xu hướng ]
+  source: ai-draft
+  reviewed: false
+
+- form: 切る
+  reading: きる
+  meaningsVi: [ cắt, cắt đứt, tắt (điện) ]
+  source: ai-draft
+  reviewed: false
+
+- form: 着る
+  reading: きる
+  meaningsVi: [ mặc (áo), gánh (trách nhiệm) ]
+  source: ai-draft
+  reviewed: false
+
+- form: きれい
+  reading: きれい
+  meaningsVi: [ đẹp, sạch sẽ, hoàn toàn ]
+  source: ai-draft
+  reviewed: false
+
+- form: キロ
+  reading: キロ
+  meaningsVi: [ ki-lô, ki-lô-gam, ki-lô-mét ]
+  source: ai-draft
+  reviewed: false
+
+- form: キログラム
+  reading: キログラム
+  meaningsVi: [ ki-lô-gam, cân ]
+  source: ai-draft
+  reviewed: false
+
+- form: キロメートル
+  reading: キロメートル
+  meaningsVi: [ ki-lô-mét, cây số ]
+  source: ai-draft
+  reviewed: false
+
+- form: 薬
+  reading: くすり
+  meaningsVi: [ thuốc, thuốc men, ma túy ]
+  source: ai-draft
+  reviewed: false
+
+- form: ください
+  reading: ください
+  meaningsVi: [ xin hãy cho tôi, xin hãy (làm giúp) ]
+  source: ai-draft
+  reviewed: false
+
+- form: 今朝
+  reading: けさ
+  meaningsVi: [ sáng nay ]
+  source: ai-draft
+  reviewed: false
+
+- form: 今年
+  reading: ことし
+  meaningsVi: [ năm nay ]
+  source: ai-draft
+  reviewed: false
+
+- form: 今月
+  reading: こんげつ
+  meaningsVi: [ tháng này ]
+  source: ai-draft
+  reviewed: false
+
+- form: 今週
+  reading: こんしゅう
+  meaningsVi: [ tuần này ]
+  source: ai-draft
+  reviewed: false
+
+- form: 今晩
+  reading: こんばん
+  meaningsVi: [ tối nay ]
+  source: ai-draft
+  reviewed: false
+
+- form: 四
+  reading: し
+  meaningsVi: [ bốn, số 4 ]
+  source: ai-draft
+  reviewed: false
+
+- form: 東
+  reading: ひがし
+  meaningsVi: [ phía đông, hướng đông ]
+  source: ai-draft
+  reviewed: false
+
+- form: 四日
+  reading: よっか
+  meaningsVi: [ ngày mùng bốn, bốn ngày ]
+  source: ai-draft
+  reviewed: false
+
+- form: 四つ
+  reading: よっつ
+  meaningsVi: [ bốn (cái), bốn tuổi ]
+  source: ai-draft
+  reviewed: false
+
+- form: 入口
+  reading: いりぐち
+  meaningsVi: [ lối vào, cửa vào ]
+  source: ai-draft
+  reviewed: false
+
+- form: 入れる
+  reading: いれる
+  meaningsVi: [ cho vào, bỏ vào, nhận vào ]
+  source: ai-draft
+  reviewed: false
+
+- form: お金
+  reading: おかね
+  meaningsVi: [ tiền ]
+  source: ai-draft
+  reviewed: false
+
+- form: 九
+  reading: きゅう
+  meaningsVi: [ chín, số 9 ]
+  source: ai-draft
+  reviewed: false
+
+- form: 金曜日
+  reading: きんようび
+  meaningsVi: [ thứ sáu ]
+  source: ai-draft
+  reviewed: false
+
+- form: 果物
+  reading: くだもの
+  meaningsVi: [ hoa quả, trái cây ]
+  source: ai-draft
+  reviewed: false
+
+- form: 口
+  reading: くち
+  meaningsVi: [ miệng, lỗ, cửa (ra vào) ]
+  source: ai-draft
+  reviewed: false
+
+- form: 靴
+  reading: くつ
+  meaningsVi: [ giày, giày dép ]
+  source: ai-draft
+  reviewed: false
+
+- form: 曇り
+  reading: くもり
+  meaningsVi: [ trời nhiều mây, sự mờ (kính…), u ám ]
+  source: ai-draft
+  reviewed: false
+
+- form: 曇る
+  reading: くもる
+  meaningsVi: [ trời có mây, mờ đi, buồn rầu ]
+  source: ai-draft
+  reviewed: false
+
+- form: 暗い
+  reading: くらい
+  meaningsVi: [ tối, u ám, (màu) sẫm ]
+  source: ai-draft
+  reviewed: false
+
+- form: クラス
+  reading: クラス
+  meaningsVi: [ lớp học, hạng ]
+  source: ai-draft
+  reviewed: false
+
+- form: グラム
+  reading: グラム
+  meaningsVi: [ gam ]
+  source: ai-draft
+  reviewed: false
+
+- form: 黒
+  reading: くろ
+  meaningsVi: [ màu đen, có tội ]
+  source: ai-draft
+  reviewed: false
+
+- form: 黒い
+  reading: くろい
+  meaningsVi: [ đen, sẫm, mờ ám ]
+  source: ai-draft
+  reviewed: false
+
+- form: 警官
+  reading: けいかん
+  meaningsVi: [ cảnh sát, viên cảnh sát ]
+  source: ai-draft
+  reviewed: false
+
+- form: 消す
+  reading: けす
+  meaningsVi: [ xóa, "tắt (đèn, TV)", dập (lửa) ]
+  source: ai-draft
+  reviewed: false
+
+- form: 結構
+  reading: けっこう
+  meaningsVi: [ tốt, đủ rồi, khá ]
+  source: ai-draft
+  reviewed: false
+
+- form: 結婚
+  reading: けっこん
+  meaningsVi: [ kết hôn, hôn nhân ]
+  source: ai-draft
+  reviewed: false
+
+- form: 玄関
+  reading: げんかん
+  meaningsVi: [ sảnh vào nhà, cửa chính ]
+  source: ai-draft
+  reviewed: false
+
+- form: 公園
+  reading: こうえん
+  meaningsVi: [ công viên ]
+  source: ai-draft
+  reviewed: false
+
+- form: 交差点
+  reading: こうさてん
+  meaningsVi: [ ngã tư, giao lộ ]
+  source: ai-draft
+  reviewed: false
+
+- form: 紅茶
+  reading: こうちゃ
+  meaningsVi: [ hồng trà, trà đen ]
+  source: ai-draft
+  reviewed: false
+
+- form: 九日
+  reading: ここのか
+  meaningsVi: [ ngày mùng chín, chín ngày ]
+  source: ai-draft
+  reviewed: false
+
+- form: 九つ
+  reading: ここのつ
+  meaningsVi: [ chín (cái), chín tuổi ]
+  source: ai-draft
+  reviewed: false
+
+- form: 入る
+  reading: はいる
+  meaningsVi: [ vào, tham gia, nhập học ]
+  source: ai-draft
+  reviewed: false
+
+- form: 学生
+  reading: がくせい
+  meaningsVi: [ sinh viên, học sinh ]
+  source: ai-draft
+  reviewed: false
+
+- form: 交番
+  reading: こうばん
+  meaningsVi: [ đồn cảnh sát nhỏ, bốt cảnh sát ]
+  source: ai-draft
+  reviewed: false
+
+- form: 声
+  reading: こえ
+  meaningsVi: [ giọng, tiếng (kêu), ý kiến ]
+  source: ai-draft
+  reviewed: false
+
+- form: コート
+  reading: コート
+  meaningsVi: [ áo khoác, áo choàng ]
+  source: ai-draft
+  reviewed: false
+
+- form: コーヒー
+  reading: コーヒー
+  meaningsVi: [ cà phê ]
+  source: ai-draft
+  reviewed: false
+
+- form: ここ
+  reading: ここ
+  meaningsVi: [ ở đây, chỗ này, gần đây ]
+  source: ai-draft
+  reviewed: false
+
+- form: 答える
+  reading: こたえる
+  meaningsVi: [ trả lời, đáp ]
+  source: ai-draft
+  reviewed: false
+
+- form: こちら
+  reading: こちら
+  meaningsVi: [ phía này, đây, chúng tôi ]
+  source: ai-draft
+  reviewed: false
+
+- form: コップ
+  reading: コップ
+  meaningsVi: [ cốc, ly ]
+  source: ai-draft
+  reviewed: false
+
+- form: 言葉
+  reading: ことば
+  meaningsVi: [ từ, ngôn ngữ, lời nói ]
+  source: ai-draft
+  reviewed: false
+
+- form: この
+  reading: この
+  meaningsVi: [ này, … vừa qua ]
+  source: ai-draft
+  reviewed: false
+
+- form: 御飯
+  reading: ごはん
+  meaningsVi: [ cơm, bữa ăn ]
+  source: ai-draft
+  reviewed: false
+
+- form: コピーする
+  reading: コピーする
+  meaningsVi: [ sao chép, phô-tô, bản sao ]
+  source: ai-draft
+  reviewed: false
+
+- form: 困る
+  reading: こまる
+  meaningsVi: [ khó khăn, bối rối, phiền ]
+  source: ai-draft
+  reviewed: false
+
+- form: これ
+  reading: これ
+  meaningsVi: [ cái này, người này, bây giờ ]
+  source: ai-draft
+  reviewed: false
+
+- form: こんな
+  reading: こんな
+  meaningsVi: [ như thế này, loại này ]
+  source: ai-draft
+  reviewed: false
+
+- form: さあ
+  reading: さあ
+  meaningsVi: [ nào, nào (đi thôi), à… (không chắc) ]
+  source: ai-draft
+  reviewed: false
+
+- form: 財布
+  reading: さいふ
+  meaningsVi: [ ví, ví tiền ]
+  source: ai-draft
+  reviewed: false
+
+- form: 魚
+  reading: さかな
+  meaningsVi: [ cá ]
+  source: ai-draft
+  reviewed: false
+
+- form: 咲く
+  reading: さく
+  meaningsVi: [ nở (hoa) ]
+  source: ai-draft
+  reviewed: false
+
+- form: 大学
+  reading: だいがく
+  meaningsVi: [ đại học, trường đại học ]
+  source: ai-draft
+  reviewed: false
+
+- form: 高い
+  reading: たかい
+  meaningsVi: [ cao, đắt, (tiếng) to ]
+  source: ai-draft
+  reviewed: false
+
+- form: 留学生
+  reading: りゅうがくせい
+  meaningsVi: [ du học sinh ]
+  source: ai-draft
+  reviewed: false
+
+- form: お菓子
+  reading: おかし
+  meaningsVi: [ bánh kẹo ]
+  source: ai-draft
+  reviewed: false
+
+- form: 外国
+  reading: がいこく
+  meaningsVi: [ nước ngoài ]
+  source: ai-draft
+  reviewed: false
+
+- form: 外国人
+  reading: がいこくじん
+  meaningsVi: [ người nước ngoài ]
+  source: ai-draft
+  reviewed: false
+
+- form: 子供
+  reading: こども
+  meaningsVi: [ trẻ em, con cái ]
+  source: ai-draft
+  reviewed: false
+
+- form: 作文
+  reading: さくぶん
+  meaningsVi: [ bài văn, viết văn ]
+  source: ai-draft
+  reviewed: false
+
+- form: 差す
+  reading: さす
+  meaningsVi: [ chiếu (sáng), giương (ô), tra vào ]
+  source: ai-draft
+  reviewed: false
+
+- form: 雑誌
+  reading: ざっし
+  meaningsVi: [ tạp chí ]
+  source: ai-draft
+  reviewed: false
+
+- form: 砂糖
+  reading: さとう
+  meaningsVi: [ đường, đường kính ]
+  source: ai-draft
+  reviewed: false
+
+- form: 寒い
+  reading: さむい
+  meaningsVi: [ lạnh (thời tiết), nhạt nhẽo (đùa) ]
+  source: ai-draft
+  reviewed: false
+
+- form: 散歩
+  reading: さんぽする
+  meaningsVi: [ đi dạo, tản bộ ]
+  source: ai-draft
+  reviewed: false
+
+- form: 塩
+  reading: しお
+  meaningsVi: [ muối, vị mặn ]
+  source: ai-draft
+  reviewed: false
+
+- form: しかし
+  reading: しかし
+  meaningsVi: [ tuy nhiên, nhưng ]
+  source: ai-draft
+  reviewed: false
+
+- form: 仕事
+  reading: しごと
+  meaningsVi: [ công việc, việc làm, nhiệm vụ ]
+  source: ai-draft
+  reviewed: false
+
+- form: 静か
+  reading: しずか
+  meaningsVi: [ yên tĩnh, yên lặng, bình yên ]
+  source: ai-draft
+  reviewed: false
+
+- form: 質問
+  reading: しつもん
+  meaningsVi: [ câu hỏi, hỏi ]
+  source: ai-draft
+  reviewed: false
+
+- form: 死ぬ
+  reading: しぬ
+  meaningsVi: [ chết, qua đời, mất sức sống ]
+  source: ai-draft
+  reviewed: false
+
+- form: 字引
+  reading: じびき
+  meaningsVi: [ từ điển ]
+  source: ai-draft
+  reviewed: false
+
+- form: 自分
+  reading: じぶん
+  meaningsVi: [ bản thân, mình, tôi ]
+  source: ai-draft
+  reviewed: false
+
+- form: 閉まる
+  reading: しまる
+  meaningsVi: [ đóng (cửa), bị đóng, bị khóa ]
+  source: ai-draft
+  reviewed: false
+
+- form: 閉める
+  reading: しめる
+  meaningsVi: [ đóng, đóng lại ]
+  source: ai-draft
+  reviewed: false
+
+- form: 締める
+  reading: しめる
+  meaningsVi: [ thắt, buộc, "đeo (cà vạt, thắt lưng)" ]
+  source: ai-draft
+  reviewed: false
+
+- form: じゃ
+  reading: じゃ
+  meaningsVi: [ vậy thì, thế thì, tạm biệt nhé ]
+  source: ai-draft
+  reviewed: false
+
+- form: 写真
+  reading: しゃしん
+  meaningsVi: [ ảnh, bức ảnh, nhiếp ảnh ]
+  source: ai-draft
+  reviewed: false
+
+- form: 外
+  reading: そと
+  meaningsVi: [ bên ngoài, ngoài trời, nơi khác ]
+  source: ai-draft
+  reviewed: false
+
+- form: 八
+  reading: はち
+  meaningsVi: [ tám, số 8 ]
+  source: ai-draft
+  reviewed: false
+
+- form: 帽子
+  reading: ぼうし
+  meaningsVi: [ mũ, nón ]
+  source: ai-draft
+  reviewed: false
+
+- form: 八つ
+  reading: やっつ
+  meaningsVi: [ tám (cái), tám tuổi ]
+  source: ai-draft
+  reviewed: false
+
+- form: 八日
+  reading: ようか
+  meaningsVi: [ ngày mùng tám, tám ngày ]
+  source: ai-draft
+  reviewed: false
+
+- form: 靴下
+  reading: くつした
+  meaningsVi: [ tất, vớ, tất dài ]
+  source: ai-draft
+  reviewed: false
+
+- form: 来る
+  reading: くる
+  meaningsVi: [ đến, tới, trở lại ]
+  source: ai-draft
+  reviewed: false
+
+- form: さ来年
+  reading: さらいねん
+  meaningsVi: [ năm sau nữa ]
+  source: ai-draft
+  reviewed: false
+
+- form: 下
+  reading: した
+  meaningsVi: [ phía dưới, dưới, đáy ]
+  source: ai-draft
+  reviewed: false
+
+- form: シャツ
+  reading: シャツ
+  meaningsVi: [ áo sơ mi, áo lót ]
+  source: ai-draft
+  reviewed: false
+
+- form: シャワー
+  reading: シャワー
+  meaningsVi: [ vòi hoa sen, tắm vòi sen ]
+  source: ai-draft
+  reviewed: false
+
+- form: 授業
+  reading: じゅぎょう
+  meaningsVi: [ giờ học, tiết học, giảng dạy ]
+  source: ai-draft
+  reviewed: false
+
+- form: 宿題
+  reading: しゅくだい
+  meaningsVi: [ bài tập về nhà, vấn đề còn bỏ ngỏ ]
+  source: ai-draft
+  reviewed: false
+
+- form: 丈夫
+  reading: じょうぶ
+  meaningsVi: [ khỏe mạnh, chắc chắn, bền ]
+  source: ai-draft
+  reviewed: false
+
+- form: しょうゆ
+  reading: しょうゆ
+  meaningsVi: [ xì dầu, nước tương ]
+  source: ai-draft
+  reviewed: false
+
+- form: 知る
+  reading: しる
+  meaningsVi: [ biết, nhận ra, hiểu ]
+  source: ai-draft
+  reviewed: false
+
+- form: 吸う
+  reading: すう
+  meaningsVi: [ hít, hút (thuốc), mút ]
+  source: ai-draft
+  reviewed: false
+
+- form: スカート
+  reading: スカート
+  meaningsVi: [ váy ]
+  source: ai-draft
+  reviewed: false
+
+- form: 好き
+  reading: すき
+  meaningsVi: [ thích, yêu, sở thích ]
+  source: ai-draft
+  reviewed: false
+
+- form: 少ない
+  reading: すくない
+  meaningsVi: [ ít, hiếm ]
+  source: ai-draft
+  reviewed: false
+
+- form: すぐに
+  reading: すぐに
+  meaningsVi: [ ngay lập tức, ngay ]
+  source: ai-draft
+  reviewed: false
+
+- form: 少し
+  reading: すこし
+  meaningsVi: [ một chút, một ít, một lát ]
+  source: ai-draft
+  reviewed: false
+
+- form: 涼しい
+  reading: すずしい
+  meaningsVi: [ mát, mát mẻ, (mắt) trong sáng ]
+  source: ai-draft
+  reviewed: false
+
+- form: ストーブ
+  reading: ストーブ
+  meaningsVi: [ lò sưởi, bếp lò ]
+  source: ai-draft
+  reviewed: false
+
+- form: スプーン
+  reading: スプーン
+  meaningsVi: [ thìa, muỗng ]
+  source: ai-draft
+  reviewed: false
+
+- form: スポーツ
+  reading: スポーツ
+  meaningsVi: [ thể thao ]
+  source: ai-draft
+  reviewed: false
+
+- form: ズボン
+  reading: ズボン
+  meaningsVi: [ quần, quần dài ]
+  source: ai-draft
+  reviewed: false
+
+- form: 住む
+  reading: すむ
+  meaningsVi: [ sống, cư trú ]
+  source: ai-draft
+  reviewed: false
+
+- form: 地下鉄
+  reading: ちかてつ
+  meaningsVi: [ tàu điện ngầm ]
+  source: ai-draft
+  reviewed: false
+
+- form: 下手
+  reading: へた
+  meaningsVi: [ kém, vụng về, không khéo ]
+  source: ai-draft
+  reviewed: false
+
+- form: 六日
+  reading: むいか
+  meaningsVi: [ ngày mùng sáu, sáu ngày ]
+  source: ai-draft
+  reviewed: false
+
+- form: 六つ
+  reading: むっつ
+  meaningsVi: [ sáu (cái), sáu tuổi ]
+  source: ai-draft
+  reviewed: false
+
+- form: 来月
+  reading: らいげつ
+  meaningsVi: [ tháng sau ]
+  source: ai-draft
+  reviewed: false
+
+- form: 来週
+  reading: らいしゅう
+  meaningsVi: [ tuần sau ]
+  source: ai-draft
+  reviewed: false
+
+- form: 来年
+  reading: らいねん
+  meaningsVi: [ năm sau, sang năm ]
+  source: ai-draft
+  reviewed: false
+
+- form: 廊下
+  reading: ろうか
+  meaningsVi: [ hành lang ]
+  source: ai-draft
+  reviewed: false
+
+- form: 六
+  reading: ろく
+  meaningsVi: [ sáu, số 6 ]
+  source: ai-draft
+  reviewed: false
+
+- form: 元気
+  reading: げんき
+  meaningsVi: [ khỏe, khỏe mạnh, hăng hái ]
+  source: ai-draft
+  reviewed: false
+
+- form: 七
+  reading: しち
+  meaningsVi: [ bảy, số 7 ]
+  source: ai-draft
+  reviewed: false
+
+- form: スリッパ
+  reading: スリッパ
+  meaningsVi: [ dép đi trong nhà, dép lê ]
+  source: ai-draft
+  reviewed: false
+
+- form: する
+  reading: する
+  meaningsVi: [ làm, biến thành, đeo/mặc ]
+  source: ai-draft
+  reviewed: false
+
+- form: 座る
+  reading: すわる
+  meaningsVi: [ ngồi, ngồi vào (vị trí) ]
+  source: ai-draft
+  reviewed: false
+
+- form: 背
+  reading: せ
+  meaningsVi: [ lưng, mặt sau, chiều cao ]
+  source: ai-draft
+  reviewed: false
+
+- form: セーター
+  reading: セーター
+  meaningsVi: [ áo len ]
+  source: ai-draft
+  reviewed: false
+
+- form: せっけん
+  reading: せっけん
+  meaningsVi: [ xà phòng ]
+  source: ai-draft
+  reviewed: false
+
+- form: 背広
+  reading: せびろ
+  meaningsVi: [ com-lê, bộ vest ]
+  source: ai-draft
+  reviewed: false
+
+- form: 狭い
+  reading: せまい
+  meaningsVi: [ hẹp, chật, hạn hẹp ]
+  source: ai-draft
+  reviewed: false
+
+- form: ゼロ
+  reading: ゼロ
+  meaningsVi: [ số không, con số 0 ]
+  source: ai-draft
+  reviewed: false
+
+- form: 洗濯
+  reading: せんたく
+  meaningsVi: [ giặt giũ, quần áo giặt ]
+  source: ai-draft
+  reviewed: false
+
+- form: 全部
+  reading: ぜんぶ
+  meaningsVi: [ toàn bộ, tất cả ]
+  source: ai-draft
+  reviewed: false
+
+- form: 掃除
+  reading: そうじする
+  meaningsVi: [ dọn dẹp, quét dọn ]
+  source: ai-draft
+  reviewed: false
+
+- form: そうして
+  reading: そうして
+  meaningsVi: [ và, như thế ]
+  source: ai-draft
+  reviewed: false
+
+- form: そして
+  reading: そして
+  meaningsVi: [ và, và rồi, sau đó ]
+  source: ai-draft
+  reviewed: false
+
+- form: そこ
+  reading: そこ
+  meaningsVi: [ chỗ đó, ở đó, điểm đó ]
+  source: ai-draft
+  reviewed: false
+
+- form: そちら
+  reading: そちら
+  meaningsVi: [ phía đó, đằng đó, anh/chị (bên đó) ]
+  source: ai-draft
+  reviewed: false
+
+- form: その
+  reading: その
+  meaningsVi: [ đó, ấy, ờ… ]
+  source: ai-draft
+  reviewed: false
+
+- form: そば
+  reading: そば
+  meaningsVi: [ mì soba, kiều mạch ]
+  source: ai-draft
+  reviewed: false
+
+- form: 空
+  reading: そら
+  meaningsVi: [ bầu trời, không trung, thời tiết ]
+  source: ai-draft
+  reviewed: false
+
+- form: 小さい
+  reading: ちいさい
+  meaningsVi: [ nhỏ, bé, (tiếng) nhỏ ]
+  source: ai-draft
+  reviewed: false
+
+- form: 小さな
+  reading: ちいさな
+  meaningsVi: [ nhỏ, bé ]
+  source: ai-draft
+  reviewed: false
+
+- form: 七つ
+  reading: ななつ
+  meaningsVi: [ bảy (cái), bảy tuổi ]
+  source: ai-draft
+  reviewed: false
+
+- form: 七日
+  reading: なのか
+  meaningsVi: [ ngày mùng bảy, bảy ngày ]
+  source: ai-draft
+  reviewed: false
+
+- form: 病気
+  reading: びょうき
+  meaningsVi: [ bệnh, ốm, tật xấu ]
+  source: ai-draft
+  reviewed: false
+
+- form: 山
+  reading: やま
+  meaningsVi: [ núi, đồi, đống ]
+  source: ai-draft
+  reviewed: false
+
+- form: 女
+  reading: おんな
+  meaningsVi: [ phụ nữ, con gái, người yêu (nữ) ]
+  source: ai-draft
+  reviewed: false
+
+- form: 女の子
+  reading: おんなのこ
+  meaningsVi: [ bé gái, con gái, cô gái trẻ ]
+  source: ai-draft
+  reviewed: false
+
+- form: 北
+  reading: きた
+  meaningsVi: [ phía bắc, hướng bắc, gió bấc ]
+  source: ai-draft
+  reviewed: false
+
+- form: それ
+  reading: それ
+  meaningsVi: [ cái đó, điều đó, lúc đó ]
+  source: ai-draft
+  reviewed: false
+
+- form: それから
+  reading: それから
+  meaningsVi: [ sau đó, rồi thì ]
+  source: ai-draft
+  reviewed: false
+
+- form: それでは
+  reading: それでは
+  meaningsVi: [ vậy thì, thế thì, tạm biệt nhé ]
+  source: ai-draft
+  reviewed: false
+
+- form: 台所
+  reading: だいどころ
+  meaningsVi: [ nhà bếp, tình hình tài chính ]
+  source: ai-draft
+  reviewed: false
+
+- form: たいへん
+  reading: たいへん
+  meaningsVi: [ rất, vô cùng, vất vả ]
+  source: ai-draft
+  reviewed: false
+
+- form: たくさん
+  reading: たくさん
+  meaningsVi: [ nhiều, đủ rồi ]
+  source: ai-draft
+  reviewed: false
+
+- form: タクシー
+  reading: タクシー
+  meaningsVi: [ tắc-xi ]
+  source: ai-draft
+  reviewed: false
+
+- form: 立つ
+  reading: たつ
+  meaningsVi: [ đứng, đứng dậy, rời đi ]
+  source: ai-draft
+  reviewed: false
+
+- form: たて
+  reading: たて
+  meaningsVi: [ chiều dọc, chiều dài, quan hệ trên dưới ]
+  source: ai-draft
+  reviewed: false
+
+- form: 建物
+  reading: たてもの
+  meaningsVi: [ tòa nhà, công trình ]
+  source: ai-draft
+  reviewed: false
+
+- form: 楽しい
+  reading: たのしい
+  meaningsVi: [ vui, vui vẻ, thú vị ]
+  source: ai-draft
+  reviewed: false
+
+- form: 頼む
+  reading: たのむ
+  meaningsVi: [ nhờ, yêu cầu, gọi (món) ]
+  source: ai-draft
+  reviewed: false
+
+- form: たばこ
+  reading: たばこ
+  meaningsVi: [ thuốc lá, cây thuốc lá ]
+  source: ai-draft
+  reviewed: false
+
+- form: たぶん
+  reading: たぶん
+  meaningsVi: [ có lẽ, chắc là ]
+  source: ai-draft
+  reviewed: false
+
+- form: 卵
+  reading: たまご
+  meaningsVi: [ trứng, … tương lai (bác sĩ tương lai…) ]
+  source: ai-draft
+  reviewed: false
+
+- form: 誰
+  reading: だれ
+  meaningsVi: [ ai ]
+  source: ai-draft
+  reviewed: false
+
+- form: だんだん
+  reading: だんだん
+  meaningsVi: [ dần dần, từ từ, bậc thang ]
+  source: ai-draft
+  reviewed: false
+
+- form: 近い
+  reading: ちかい
+  meaningsVi: [ gần, sắp, thân thiết ]
+  source: ai-draft
+  reviewed: false
+
+- form: 違う
+  reading: ちがう
+  meaningsVi: [ khác, sai, không phải ]
+  source: ai-draft
+  reviewed: false
+
+- form: 話
+  reading: はなし
+  meaningsVi: [ câu chuyện, cuộc nói chuyện, đề tài ]
+  source: ai-draft
+  reviewed: false
+
+- form: 話す
+  reading: はなす
+  meaningsVi: [ nói, nói chuyện, kể ]
+  source: ai-draft
+  reviewed: false
+
+- form: 書く
+  reading: かく
+  meaningsVi: [ viết, vẽ ]
+  source: ai-draft
+  reviewed: false
+
+- form: 午後
+  reading: ごご
+  meaningsVi: [ buổi chiều, chiều (p.m.) ]
+  source: ai-draft
+  reviewed: false
+
+- form: 午前
+  reading: ごぜん
+  meaningsVi: [ buổi sáng, sáng (a.m.) ]
+  source: ai-draft
+  reviewed: false
+
+- form: 辞書
+  reading: じしょ
+  meaningsVi: [ từ điển, đơn xin nghỉ việc ]
+  source: ai-draft
+  reviewed: false
+
+- form: 近く
+  reading: ちかく
+  meaningsVi: [ gần, vùng lân cận, gần (như) ]
+  source: ai-draft
+  reviewed: false
+
+- form: 地図
+  reading: ちず
+  meaningsVi: [ bản đồ ]
+  source: ai-draft
+  reviewed: false
+
+- form: 茶色
+  reading: ちゃいろ
+  meaningsVi: [ màu nâu ]
+  source: ai-draft
+  reviewed: false
+
+- form: ちゃわん
+  reading: ちゃわん
+  meaningsVi: [ bát cơm, chén trà ]
+  source: ai-draft
+  reviewed: false
+
+- form: ちょうど
+  reading: ちょうど
+  meaningsVi: [ vừa đúng, đúng lúc, giống như ]
+  source: ai-draft
+  reviewed: false
+
+- form: ちょっと
+  reading: ちょっと
+  meaningsVi: [ một chút, một lát, hơi ]
+  source: ai-draft
+  reviewed: false
+
+- form: 使う
+  reading: つかう
+  meaningsVi: [ dùng, sử dụng, "tiêu (tiền, thời gian)" ]
+  source: ai-draft
+  reviewed: false
+
+- form: 疲れる
+  reading: つかれる
+  meaningsVi: [ mệt, mệt mỏi, cũ mòn ]
+  source: ai-draft
+  reviewed: false
+
+- form: 次
+  reading: つぎ
+  meaningsVi: [ tiếp theo, kế tiếp ]
+  source: ai-draft
+  reviewed: false
+
+- form: 着く
+  reading: つく
+  meaningsVi: [ đến, tới nơi, ngồi vào (bàn) ]
+  source: ai-draft
+  reviewed: false
+
+- form: 机
+  reading: つくえ
+  meaningsVi: [ bàn học, bàn làm việc ]
+  source: ai-draft
+  reviewed: false
+
+- form: 作る
+  reading: つくる
+  meaningsVi: [ làm, tạo ra, nấu (ăn) ]
+  source: ai-draft
+  reviewed: false
+
+- form: 勤める
+  reading: つとめる
+  meaningsVi: [ làm việc (ở), phục vụ, đảm nhiệm ]
+  source: ai-draft
+  reviewed: false
+
+- form: つまらない
+  reading: つまらない
+  meaningsVi: [ chán, nhàm chán, vô vị ]
+  source: ai-draft
+  reviewed: false
+
+- form: 冷たい
+  reading: つめたい
+  meaningsVi: [ lạnh (khi chạm), lạnh lùng ]
+  source: ai-draft
+  reviewed: false
+
+- form: 強い
+  reading: つよい
+  meaningsVi: [ mạnh, khỏe, giỏi (về) ]
+  source: ai-draft
+  reviewed: false
+
+- form: 手
+  reading: て
+  meaningsVi: [ tay, bàn tay, người làm ]
+  source: ai-draft
+  reviewed: false
+
+- form: テープ
+  reading: テープ
+  meaningsVi: [ "băng (dính, ghi âm)" ]
+  source: ai-draft
+  reviewed: false
+
+- form: 図書館
+  reading: としょかん
+  meaningsVi: [ thư viện ]
+  source: ai-draft
+  reviewed: false
+
+- form: 葉書
+  reading: はがき
+  meaningsVi: [ bưu thiếp, thiệp ]
+  source: ai-draft
+  reviewed: false
+
+- form: 百
+  reading: ひゃく
+  meaningsVi: [ một trăm, số 100 ]
+  source: ai-draft
+  reviewed: false
+
+- form: 八百屋
+  reading: やおや
+  meaningsVi: [ cửa hàng rau quả ]
+  source: ai-draft
+  reviewed: false
+
+- form: 川
+  reading: かわ
+  meaningsVi: [ sông, dòng suối ]
+  source: ai-draft
+  reviewed: false
+
+- form: 先
+  reading: さき
+  meaningsVi: [ đầu (mũi), phía trước, trước ]
+  source: ai-draft
+  reviewed: false
+
+- form: 先月
+  reading: せんげつ
+  meaningsVi: [ tháng trước ]
+  source: ai-draft
+  reviewed: false
+
+- form: 先週
+  reading: せんしゅう
+  meaningsVi: [ tuần trước ]
+  source: ai-draft
+  reviewed: false
+
+- form: 先生
+  reading: せんせい
+  meaningsVi: [ giáo viên, thầy/cô, bác sĩ (cách gọi) ]
+  source: ai-draft
+  reviewed: false
+
+- form: テーブル
+  reading: テーブル
+  meaningsVi: [ cái bàn, bảng (số liệu), bàn đàm phán ]
+  source: ai-draft
+  reviewed: false
+
+- form: テープレコーダー
+  reading: テープレコーダー
+  meaningsVi: [ máy ghi âm (băng) ]
+  source: ai-draft
+  reviewed: false
+
+- form: 手紙
+  reading: てがみ
+  meaningsVi: [ thư, lá thư ]
+  source: ai-draft
+  reviewed: false
+
+- form: できる
+  reading: できる
+  meaningsVi: [ có thể, làm được, được tạo thành ]
+  source: ai-draft
+  reviewed: false
+
+- form: テスト
+  reading: テスト
+  meaningsVi: [ bài kiểm tra, thi, thử nghiệm ]
+  source: ai-draft
+  reviewed: false
+
+- form: では
+  reading: では
+  meaningsVi: [ vậy thì, thế thì, tạm biệt nhé ]
+  source: ai-draft
+  reviewed: false
+
+- form: デパート
+  reading: デパート
+  meaningsVi: [ cửa hàng bách hóa ]
+  source: ai-draft
+  reviewed: false
+
+- form: でも
+  reading: でも
+  meaningsVi: [ nhưng, tuy nhiên, ngay cả ]
+  source: ai-draft
+  reviewed: false
+
+- form: テレビ
+  reading: テレビ
+  meaningsVi: [ ti vi, chương trình ti vi ]
+  source: ai-draft
+  reviewed: false
+
+- form: 戸
+  reading: と
+  meaningsVi: [ cửa (kiểu Nhật), cửa chớp ]
+  source: ai-draft
+  reviewed: false
+
+- form: ドア
+  reading: ドア
+  meaningsVi: [ cửa, cửa ra vào ]
+  source: ai-draft
+  reviewed: false
+
+- form: トイレ
+  reading: トイレ
+  meaningsVi: [ nhà vệ sinh, đi vệ sinh ]
+  source: ai-draft
+  reviewed: false
+
+- form: どう
+  reading: どう
+  meaningsVi: [ thế nào, ra sao ]
+  source: ai-draft
+  reviewed: false
+
+- form: どうして
+  reading: どうして
+  meaningsVi: [ tại sao, làm thế nào ]
+  source: ai-draft
+  reviewed: false
+
+- form: どうぞ
+  reading: どうぞ
+  meaningsVi: [ xin mời, cứ tự nhiên, đây (của anh/chị) ]
+  source: ai-draft
+  reviewed: false
+
+- form: 動物
+  reading: どうぶつ
+  meaningsVi: [ động vật, con vật ]
+  source: ai-draft
+  reviewed: false
+
+- form: どうも
+  reading: どうも
+  meaningsVi: [ cảm ơn, "rất (xin lỗi, cảm ơn)", dường như ]
+  source: ai-draft
+  reviewed: false
+
+- form: 遠い
+  reading: とおい
+  meaningsVi: [ xa, xa xôi, (họ hàng) xa ]
+  source: ai-draft
+  reviewed: false
+
+- form: どこ
+  reading: どこ
+  meaningsVi: [ ở đâu, chỗ nào ]
+  source: ai-draft
+  reviewed: false
+
+- form: 名前
+  reading: なまえ
+  meaningsVi: [ tên, tên riêng ]
+  source: ai-draft
+  reviewed: false
+
+- form: 有名
+  reading: ゆうめい
+  meaningsVi: [ nổi tiếng ]
+  source: ai-draft
+  reviewed: false
+
+- form: 水曜日
+  reading: すいようび
+  meaningsVi: [ thứ tư ]
+  source: ai-draft
+  reviewed: false
+
+- form: 千
+  reading: せん
+  meaningsVi: [ một nghìn, số 1000 ]
+  source: ai-draft
+  reviewed: false
+
+- form: 所
+  reading: ところ
+  meaningsVi: [ nơi, chỗ, địa chỉ ]
+  source: ai-draft
+  reviewed: false
+
+- form: どちら
+  reading: どちら
+  meaningsVi: [ phía nào, cái nào (trong hai), vị nào ]
+  source: ai-draft
+  reviewed: false
+
+- form: とても
+  reading: とても
+  meaningsVi: [ rất, vô cùng, (không) thể nào ]
+  source: ai-draft
+  reviewed: false
+
+- form: どなた
+  reading: どなた
+  meaningsVi: [ ai, vị nào ]
+  source: ai-draft
+  reviewed: false
+
+- form: 隣
+  reading: となり
+  meaningsVi: [ bên cạnh, nhà bên cạnh, hàng xóm ]
+  source: ai-draft
+  reviewed: false
+
+- form: 飛ぶ
+  reading: とぶ
+  meaningsVi: [ bay, nhảy, bắn tung tóe ]
+  source: ai-draft
+  reviewed: false
+
+- form: 止まる
+  reading: とまる
+  meaningsVi: [ dừng lại, ngừng, đậu (chim) ]
+  source: ai-draft
+  reviewed: false
+
+- form: 鳥
+  reading: とり
+  meaningsVi: [ chim, thịt gà ]
+  source: ai-draft
+  reviewed: false
+
+- form: とり肉
+  reading: とりにく
+  meaningsVi: [ thịt gà, thịt gia cầm ]
+  source: ai-draft
+  reviewed: false
+
+- form: 取る
+  reading: とる
+  meaningsVi: [ lấy, cầm, nhận được ]
+  source: ai-draft
+  reviewed: false
+
+- form: 撮る
+  reading: とる
+  meaningsVi: [ chụp (ảnh), quay (phim) ]
+  source: ai-draft
+  reviewed: false
+
+- form: どれ
+  reading: どれ
+  meaningsVi: [ cái nào, nào (thì) ]
+  source: ai-draft
+  reviewed: false
+
+- form: ナイフ
+  reading: ナイフ
+  meaningsVi: [ dao ]
+  source: ai-draft
+  reviewed: false
+
+- form: 鳴く
+  reading: なく
+  meaningsVi: [ kêu, hót, sủa ]
+  source: ai-draft
+  reviewed: false
+
+- form: 無くす
+  reading: なくす
+  meaningsVi: [ làm mất, loại bỏ ]
+  source: ai-draft
+  reviewed: false
+
+- form: なぜ
+  reading: なぜ
+  meaningsVi: [ tại sao, vì sao ]
+  source: ai-draft
+  reviewed: false
+
+- form: 夏
+  reading: なつ
+  meaningsVi: [ mùa hè ]
+  source: ai-draft
+  reviewed: false
+
+- form: 半
+  reading: はん
+  meaningsVi: [ một nửa, rưỡi, bán (nửa) ]
+  source: ai-draft
+  reviewed: false
+
+- form: 半分
+  reading: はんぶん
+  meaningsVi: [ một nửa ]
+  source: ai-draft
+  reviewed: false
+
+- form: 水
+  reading: みず
+  meaningsVi: [ nước, nước lạnh, chất lỏng ]
+  source: ai-draft
+  reviewed: false
+
+- form: 男
+  reading: おとこ
+  meaningsVi: [ đàn ông, con trai, người yêu (nam) ]
+  source: ai-draft
+  reviewed: false
+
+- form: 男の子
+  reading: おとこのこ
+  meaningsVi: [ bé trai, con trai, chàng trai ]
+  source: ai-draft
+  reviewed: false
+
+- form: 電気
+  reading: でんき
+  meaningsVi: [ điện, đèn điện ]
+  source: ai-draft
+  reviewed: false
+
+- form: 電話
+  reading: でんわ
+  meaningsVi: [ điện thoại, cuộc gọi ]
+  source: ai-draft
+  reviewed: false
+
+- form: など
+  reading: など
+  meaningsVi: [ vân vân, chẳng hạn như ]
+  source: ai-draft
+  reviewed: false
+
+- form: 習う
+  reading: ならう
+  meaningsVi: [ học, được dạy ]
+  source: ai-draft
+  reviewed: false
+
+- form: 並ぶ
+  reading: ならぶ
+  meaningsVi: [ xếp hàng, sánh ngang ]
+  source: ai-draft
+  reviewed: false
+
+- form: 並べる
+  reading: ならべる
+  meaningsVi: [ xếp, bày, liệt kê ]
+  source: ai-draft
+  reviewed: false
+
+- form: なる
+  reading: なる
+  meaningsVi: [ trở thành, trở nên, thành ]
+  source: ai-draft
+  reviewed: false
+
+- form: 賑やか
+  reading: にぎやか
+  meaningsVi: [ náo nhiệt, đông vui, ồn ào ]
+  source: ai-draft
+  reviewed: false
+
+- form: 肉
+  reading: にく
+  meaningsVi: [ thịt, cơ thể ]
+  source: ai-draft
+  reviewed: false
+
+- form: 西
+  reading: にし
+  meaningsVi: [ phía tây, hướng tây ]
+  source: ai-draft
+  reviewed: false
+
+- form: 荷物
+  reading: にもつ
+  meaningsVi: [ hành lý, đồ đạc, gánh nặng ]
+  source: ai-draft
+  reviewed: false
+
+- form: ニュース
+  reading: ニュース
+  meaningsVi: [ tin tức ]
+  source: ai-draft
+  reviewed: false
+
+- form: 庭
+  reading: にわ
+  meaningsVi: [ vườn, sân ]
+  source: ai-draft
+  reviewed: false
+
+- form: 脱ぐ
+  reading: ぬぐ
+  meaningsVi: [ "cởi (quần áo, giày)" ]
+  source: ai-draft
+  reviewed: false
+
+- form: 温い
+  reading: ぬるい
+  meaningsVi: [ âm ấm, nguội, dễ dãi ]
+  source: ai-draft
+  reviewed: false
+
+- form: ネクタイ
+  reading: ネクタイ
+  meaningsVi: [ cà vạt ]
+  source: ai-draft
+  reviewed: false
+
+- form: 猫
+  reading: ねこ
+  meaningsVi: [ con mèo ]
+  source: ai-draft
+  reviewed: false
+
+- form: 寝る
+  reading: ねる
+  meaningsVi: [ ngủ, đi ngủ, nằm ]
+  source: ai-draft
+  reviewed: false
+
+- form: ノート
+  reading: ノート
+  meaningsVi: [ vở, ghi chép, máy tính xách tay ]
+  source: ai-draft
+  reviewed: false
+
+- form: 登る
+  reading: のぼる
+  meaningsVi: [ leo, trèo, đi lên ]
+  source: ai-draft
+  reviewed: false
+
+- form: 飲み物
+  reading: のみもの
+  meaningsVi: [ đồ uống ]
+  source: ai-draft
+  reviewed: false
+
+- form: 飲む
+  reading: のむ
+  meaningsVi: [ uống, nuốt, uống (thuốc) ]
+  source: ai-draft
+  reviewed: false
+
+- form: 英語
+  reading: えいご
+  meaningsVi: [ tiếng Anh ]
+  source: ai-draft
+  reviewed: false
+
+- form: 学校
+  reading: がっこう
+  meaningsVi: [ trường học ]
+  source: ai-draft
+  reviewed: false
+
+- form: 木
+  reading: き
+  meaningsVi: [ cây, gỗ ]
+  source: ai-draft
+  reviewed: false
+
+- form: 土曜日
+  reading: どようび
+  meaningsVi: [ thứ bảy ]
+  source: ai-draft
+  reviewed: false
+
+- form: 乗る
+  reading: のる
+  meaningsVi: [ "lên (xe, tàu)", "đi (xe, tàu)", cưỡi ]
+  source: ai-draft
+  reviewed: false
+
+- form: 歯
+  reading: は
+  meaningsVi: [ răng, "răng (lược, cưa)" ]
+  source: ai-draft
+  reviewed: false
+
+- form: パーティー
+  reading: パーティー
+  meaningsVi: [ bữa tiệc, nhóm (leo núi), đảng ]
+  source: ai-draft
+  reviewed: false
+
+- form: はい
+  reading: はい
+  meaningsVi: [ vâng, dạ, có (điểm danh) ]
+  source: ai-draft
+  reviewed: false
+
+- form: 灰皿
+  reading: はいざら
+  meaningsVi: [ gạt tàn ]
+  source: ai-draft
+  reviewed: false
+
+- form: 箱
+  reading: はこ
+  meaningsVi: [ hộp, thùng, toa (tàu) ]
+  source: ai-draft
+  reviewed: false
+
+- form: 橋
+  reading: はし
+  meaningsVi: [ cây cầu ]
+  source: ai-draft
+  reviewed: false
+
+- form: 始まる
+  reading: はじまる
+  meaningsVi: [ bắt đầu ]
+  source: ai-draft
+  reviewed: false
+
+- form: 初め
+  reading: はじめ
+  meaningsVi: [ lúc đầu, khởi đầu, đầu tiên ]
+  source: ai-draft
+  reviewed: false
+
+- form: 初めて
+  reading: はじめて
+  meaningsVi: [ lần đầu tiên, mãi đến khi … mới … ]
+  source: ai-draft
+  reviewed: false
+
+- form: 走る
+  reading: はしる
+  meaningsVi: [ chạy, chạy (xe), lao tới ]
+  source: ai-draft
+  reviewed: false
+
+- form: バス
+  reading: バス
+  meaningsVi: [ xe buýt ]
+  source: ai-draft
+  reviewed: false
+
+- form: バター
+  reading: バター
+  meaningsVi: [ bơ ]
+  source: ai-draft
+  reviewed: false
+
+- form: 働く
+  reading: はたらく
+  meaningsVi: [ làm việc, hoạt động, có tác dụng ]
+  source: ai-draft
+  reviewed: false
+
+- form: 花
+  reading: はな
+  meaningsVi: [ hoa, hoa anh đào ]
+  source: ai-draft
+  reviewed: false
+
+- form: 鼻
+  reading: はな
+  meaningsVi: [ mũi ]
+  source: ai-draft
+  reviewed: false
+
+- form: 早い
+  reading: はやい
+  meaningsVi: [ nhanh, sớm, quá sớm ]
+  source: ai-draft
+  reviewed: false
+
+- form: 春
+  reading: はる
+  meaningsVi: [ mùa xuân, tuổi xuân ]
+  source: ai-draft
+  reviewed: false
+
+- form: 木曜日
+  reading: もくようび
+  meaningsVi: [ thứ năm ]
+  source: ai-draft
+  reviewed: false
+
+- form: 聞く
+  reading: きく
+  meaningsVi: [ nghe, hỏi ]
+  source: ai-draft
+  reviewed: false
+
+- form: 車
+  reading: くるま
+  meaningsVi: [ xe ô tô, xe, bánh xe ]
+  source: ai-draft
+  reviewed: false
+
+- form: 自転車
+  reading: じてんしゃ
+  meaningsVi: [ xe đạp ]
+  source: ai-draft
+  reviewed: false
+
+- form: 自動車
+  reading: じどうしゃ
+  meaningsVi: [ ô tô, xe hơi ]
+  source: ai-draft
+  reviewed: false
+
+- form: 食堂
+  reading: しょくどう
+  meaningsVi: [ nhà ăn, phòng ăn, quán ăn ]
+  source: ai-draft
+  reviewed: false
+
+- form: 新聞
+  reading: しんぶん
+  meaningsVi: [ báo, tờ báo ]
+  source: ai-draft
+  reviewed: false
+
+- form: 食べ物
+  reading: たべもの
+  meaningsVi: [ đồ ăn, thức ăn ]
+  source: ai-draft
+  reviewed: false
+
+- form: 食べる
+  reading: たべる
+  meaningsVi: [ ăn, sống bằng (lương…) ]
+  source: ai-draft
+  reviewed: false
+
+- form: 電車
+  reading: でんしゃ
+  meaningsVi: [ tàu điện ]
+  source: ai-draft
+  reviewed: false
+
+- form: 貼る
+  reading: はる
+  meaningsVi: [ dán, căng (lều) ]
+  source: ai-draft
+  reviewed: false
+
+- form: 晴れ
+  reading: はれ
+  meaningsVi: [ trời nắng, trời quang, trang trọng ]
+  source: ai-draft
+  reviewed: false
+
+- form: 晴れる
+  reading: はれる
+  meaningsVi: [ (trời) quang, tạnh (mưa), được giải tỏa (nghi ngờ) ]
+  source: ai-draft
+  reviewed: false
+
+- form: 晩
+  reading: ばん
+  meaningsVi: [ buổi tối, bữa tối ]
+  source: ai-draft
+  reviewed: false
+
+- form: パン
+  reading: パン
+  meaningsVi: [ bánh mì ]
+  source: ai-draft
+  reviewed: false
+
+- form: ハンカチ
+  reading: ハンカチ
+  meaningsVi: [ khăn tay ]
+  source: ai-draft
+  reviewed: false
+
+- form: 番号
+  reading: ばんごう
+  meaningsVi: [ số, dãy số ]
+  source: ai-draft
+  reviewed: false
+
+- form: 晩御飯
+  reading: ばんごはん
+  meaningsVi: [ bữa tối, cơm tối ]
+  source: ai-draft
+  reviewed: false
+
+- form: 引く
+  reading: ひく
+  meaningsVi: [ kéo, thu hút, rút (bài) ]
+  source: ai-draft
+  reviewed: false
+
+- form: 弾く
+  reading: ひく
+  meaningsVi: [ chơi (đàn), đánh (đàn) ]
+  source: ai-draft
+  reviewed: false
+
+- form: 低い
+  reading: ひくい
+  meaningsVi: [ thấp, (giọng) trầm ]
+  source: ai-draft
+  reviewed: false
+
+- form: 暇
+  reading: ひま
+  meaningsVi: [ rảnh, thời gian rảnh, nghỉ phép ]
+  source: ai-draft
+  reviewed: false
+
+- form: 病院
+  reading: びょういん
+  meaningsVi: [ bệnh viện, phòng khám ]
+  source: ai-draft
+  reviewed: false
+
+- form: 昼
+  reading: ひる
+  meaningsVi: [ buổi trưa, ban ngày, bữa trưa ]
+  source: ai-draft
+  reviewed: false
+
+- form: 昼御飯
+  reading: ひるごはん
+  meaningsVi: [ bữa trưa, cơm trưa ]
+  source: ai-draft
+  reviewed: false
+
+- form: 広い
+  reading: ひろい
+  meaningsVi: [ rộng, rộng rãi ]
+  source: ai-draft
+  reviewed: false
+
+- form: フィルム
+  reading: フィルム
+  meaningsVi: [ phim (chụp ảnh), phim điện ảnh, màng mỏng ]
+  source: ai-draft
+  reviewed: false
+
+- form: 封筒
+  reading: ふうとう
+  meaningsVi: [ phong bì ]
+  source: ai-draft
+  reviewed: false
+
+- form: プール
+  reading: プール
+  meaningsVi: [ bể bơi, gộp chung (tiền…) ]
+  source: ai-draft
+  reviewed: false
+
+- form: 何
+  reading: なん
+  meaningsVi: [ cái gì, bao nhiêu, mấy ]
+  source: ai-draft
+  reviewed: false
+
+- form: 何
+  reading: なに
+  meaningsVi: [ cái gì, cái đó (khó gọi tên) ]
+  source: ai-draft
+  reviewed: false
+
+- form: フォーク
+  reading: フォーク
+  meaningsVi: [ cái nĩa, dĩa ]
+  source: ai-draft
+  reviewed: false
+
+- form: 吹く
+  reading: ふく
+  meaningsVi: [ thổi, (gió) thổi, "thổi (kèn, sáo)" ]
+  source: ai-draft
+  reviewed: false
+
+- form: 服
+  reading: ふく
+  meaningsVi: [ quần áo, trang phục ]
+  source: ai-draft
+  reviewed: false
+
+- form: 豚肉
+  reading: ぶたにく
+  meaningsVi: [ thịt lợn ]
+  source: ai-draft
+  reviewed: false
+
+- form: 太い
+  reading: ふとい
+  meaningsVi: [ béo, dày, (giọng) trầm ]
+  source: ai-draft
+  reviewed: false
+
+- form: 冬
+  reading: ふゆ
+  meaningsVi: [ mùa đông ]
+  source: ai-draft
+  reviewed: false
+
+- form: 降る
+  reading: ふる
+  meaningsVi: [ "rơi (mưa, tuyết)", mưa, (nắng) chiếu xuống ]
+  source: ai-draft
+  reviewed: false
+
+- form: 古い
+  reading: ふるい
+  meaningsVi: [ cũ, xưa, lỗi thời ]
+  source: ai-draft
+  reviewed: false
+
+- form: ふろ
+  reading: ふろ
+  meaningsVi: [ bồn tắm, tắm, nhà tắm công cộng ]
+  source: ai-draft
+  reviewed: false
+
+- form: 文章
+  reading: ぶんしょう
+  meaningsVi: [ văn, bài văn, câu văn ]
+  source: ai-draft
+  reviewed: false
+
+- form: ページ
+  reading: ページ
+  meaningsVi: [ trang ]
+  source: ai-draft
+  reviewed: false
+
+- form: ベッド
+  reading: ベッド
+  meaningsVi: [ giường ]
+  source: ai-draft
+  reviewed: false
+
+- form: ペット
+  reading: ペット
+  meaningsVi: [ thú cưng, kèn trumpet ]
+  source: ai-draft
+  reviewed: false
+
+- form: 部屋
+  reading: へや
+  meaningsVi: [ phòng, căn hộ ]
+  source: ai-draft
+  reviewed: false
+
+- form: 辺
+  reading: へん
+  meaningsVi: [ vùng, khu vực, cạnh ]
+  source: ai-draft
+  reviewed: false
+
+- form: ペン
+  reading: ペン
+  meaningsVi: [ bút, bút mực ]
+  source: ai-draft
+  reviewed: false
+
+- form: 勉強
+  reading: べんきょうする
+  meaningsVi: [ học, học tập, giảm giá ]
+  source: ai-draft
+  reviewed: false
+
+- form: 便利
+  reading: べんり
+  meaningsVi: [ tiện lợi, tiện ]
+  source: ai-draft
+  reviewed: false
+
+- form: ボールペン
+  reading: ボールペン
+  meaningsVi: [ bút bi ]
+  source: ai-draft
+  reviewed: false
+
+- form: 万
+  reading: まん
+  meaningsVi: [ mười nghìn, vạn ]
+  source: ai-draft
+  reviewed: false
+
+- form: 万年筆
+  reading: まんねんひつ
+  meaningsVi: [ bút máy ]
+  source: ai-draft
+  reviewed: false
+
+- form: 南
+  reading: みなみ
+  meaningsVi: [ phía nam, hướng nam ]
+  source: ai-draft
+  reviewed: false
+
+- form: 白
+  reading: しろ
+  meaningsVi: [ màu trắng, vô tội ]
+  source: ai-draft
+  reviewed: false
+
+- form: 白い
+  reading: しろい
+  meaningsVi: [ trắng, trống (giấy), trong sạch ]
+  source: ai-draft
+  reviewed: false
+
+- form: 天気
+  reading: てんき
+  meaningsVi: [ thời tiết, trời đẹp ]
+  source: ai-draft
+  reviewed: false
+
+- form: ほか
+  reading: ほか
+  meaningsVi: [ chỗ khác, khác, ngoài ra ]
+  source: ai-draft
+  reviewed: false
+
+- form: ポケット
+  reading: ポケット
+  meaningsVi: [ "túi (áo, quần)" ]
+  source: ai-draft
+  reviewed: false
+
+- form: 欲しい
+  reading: ほしい
+  meaningsVi: [ muốn có, mong muốn, muốn (ai đó làm) ]
+  source: ai-draft
+  reviewed: false
+
+- form: ポスト
+  reading: ポスト
+  meaningsVi: [ hòm thư, chức vụ, bài đăng ]
+  source: ai-draft
+  reviewed: false
+
+- form: 細い
+  reading: ほそい
+  meaningsVi: [ mảnh, gầy, nhỏ ]
+  source: ai-draft
+  reviewed: false
+
+- form: ボタン
+  reading: ボタン
+  meaningsVi: [ cúc áo, nút bấm ]
+  source: ai-draft
+  reviewed: false
+
+- form: ホテル
+  reading: ホテル
+  meaningsVi: [ khách sạn ]
+  source: ai-draft
+  reviewed: false
+
+- form: 毎朝
+  reading: まいあさ
+  meaningsVi: [ mỗi sáng, sáng nào cũng ]
+  source: ai-draft
+  reviewed: false
+
+- form: 毎月
+  reading: まいげつ
+  meaningsVi: [ mỗi tháng, hằng tháng ]
+  source: ai-draft
+  reviewed: false
+
+- form: 毎週
+  reading: まいしゅう
+  meaningsVi: [ mỗi tuần, hằng tuần ]
+  source: ai-draft
+  reviewed: false
+
+- form: 毎日
+  reading: まいにち
+  meaningsVi: [ mỗi ngày, hằng ngày ]
+  source: ai-draft
+  reviewed: false
+
+- form: 毎年
+  reading: まいねん
+  meaningsVi: [ mỗi năm, hằng năm ]
+  source: ai-draft
+  reviewed: false
+
+- form: 毎晩
+  reading: まいばん
+  meaningsVi: [ mỗi tối, tối nào cũng ]
+  source: ai-draft
+  reviewed: false
+
+- form: 曲る
+  reading: まがる
+  meaningsVi: [ cong, rẽ, bị lệch ]
+  source: ai-draft
+  reviewed: false
+
+- form: まずい
+  reading: まずい
+  meaningsVi: [ dở (ăn), kém, không ổn ]
+  source: ai-draft
+  reviewed: false
+
+- form: まだ
+  reading: まだ
+  meaningsVi: [ vẫn còn, chưa, còn nữa ]
+  source: ai-draft
+  reviewed: false
+
+- form: 町
+  reading: まち
+  meaningsVi: [ thị trấn, khu phố, phố ]
+  source: ai-draft
+  reviewed: false
+
+- form: 待つ
+  reading: まつ
+  meaningsVi: [ đợi, chờ, mong chờ ]
+  source: ai-draft
+  reviewed: false
+
+- form: まっすぐ
+  reading: まっすぐ
+  meaningsVi: [ thẳng, ngay thẳng, thẳng thắn ]
+  source: ai-draft
+  reviewed: false
+
+- form: マッチ
+  reading: マッチ
+  meaningsVi: [ que diêm ]
+  source: ai-draft
+  reviewed: false
+
+- form: 窓
+  reading: まど
+  meaningsVi: [ cửa sổ ]
+  source: ai-draft
+  reviewed: false
+
+- form: 丸い
+  reading: まるい
+  meaningsVi: [ tròn, hình tròn, hòa nhã ]
+  source: ai-draft
+  reviewed: false
+
+- form: 磨く
+  reading: みがく
+  meaningsVi: [ đánh bóng, đánh (răng), trau dồi ]
+  source: ai-draft
+  reviewed: false
+
+- form: お母さん
+  reading: おかあさん
+  meaningsVi: [ mẹ, má, bà (gọi người lớn tuổi) ]
+  source: ai-draft
+  reviewed: false
+
+- form: 伯母さん
+  reading: おばさん
+  meaningsVi: [ cô, dì, bác gái ]
+  source: ai-draft
+  reviewed: false
+
+- form: 火曜日
+  reading: かようび
+  meaningsVi: [ thứ ba ]
+  source: ai-draft
+  reviewed: false
+
+- form: 右
+  reading: みぎ
+  meaningsVi: [ bên phải, tay phải, cánh hữu ]
+  source: ai-draft
+  reviewed: false
+
+- form: 短い
+  reading: みじかい
+  meaningsVi: [ ngắn, ngắn ngủi ]
+  source: ai-draft
+  reviewed: false
+
+- form: 店
+  reading: みせ
+  meaningsVi: [ cửa hàng, quán, tiệm ]
+  source: ai-draft
+  reviewed: false
+
+- form: 道
+  reading: みち
+  meaningsVi: [ đường, con đường, lộ trình ]
+  source: ai-draft
+  reviewed: false
+
+- form: 緑
+  reading: みどり
+  meaningsVi: [ màu xanh lá, cây xanh ]
+  source: ai-draft
+  reviewed: false
+
+- form: 皆さん
+  reading: みなさん
+  meaningsVi: [ mọi người, các bạn ]
+  source: ai-draft
+  reviewed: false
+
+- form: 耳
+  reading: みみ
+  meaningsVi: [ tai, thính giác ]
+  source: ai-draft
+  reviewed: false
+
+- form: みんな
+  reading: みんな
+  meaningsVi: [ mọi người, tất cả ]
+  source: ai-draft
+  reviewed: false
+
+- form: 向こう
+  reading: むこう
+  meaningsVi: [ phía bên kia, đằng kia, phía đối phương ]
+  source: ai-draft
+  reviewed: false
+
+- form: 難しい
+  reading: むずかしい
+  meaningsVi: [ khó, phức tạp, khó tính ]
+  source: ai-draft
+  reviewed: false
+
+- form: 村
+  reading: むら
+  meaningsVi: [ làng, thôn ]
+  source: ai-draft
+  reviewed: false
+
+- form: 目
+  reading: め
+  meaningsVi: [ mắt, thị lực, ánh mắt ]
+  source: ai-draft
+  reviewed: false
+
+- form: メートル
+  reading: メートル
+  meaningsVi: [ mét, đồng hồ đo ]
+  source: ai-draft
+  reviewed: false
+
+- form: 眼鏡
+  reading: めがね
+  meaningsVi: [ kính, kính mắt, óc phán đoán ]
+  source: ai-draft
+  reviewed: false
+
+- form: もう
+  reading: もう
+  meaningsVi: [ đã … rồi, sắp, thêm (nữa) ]
+  source: ai-draft
+  reviewed: false
+
+- form: 持つ
+  reading: もつ
+  meaningsVi: [ cầm, mang, có ]
+  source: ai-draft
+  reviewed: false
+
+- form: もっと
+  reading: もっと
+  meaningsVi: [ hơn nữa, thêm nữa ]
+  source: ai-draft
+  reviewed: false
+
+- form: 物
+  reading: もの
+  meaningsVi: [ đồ, đồ vật, đồ đạc ]
+  source: ai-draft
+  reviewed: false
+
+- form: 門
+  reading: もん
+  meaningsVi: [ cổng, môn phái ]
+  source: ai-draft
+  reviewed: false
+
+- form: 問題
+  reading: もんだい
+  meaningsVi: [ câu hỏi, vấn đề, đề ]
+  source: ai-draft
+  reviewed: false
+
+- form: 友達
+  reading: ともだち
+  meaningsVi: [ bạn, bạn bè ]
+  source: ai-draft
+  reviewed: false
+
+- form: 左
+  reading: ひだり
+  meaningsVi: [ bên trái, tay trái, cánh tả ]
+  source: ai-draft
+  reviewed: false
+
+- form: 野菜
+  reading: やさい
+  meaningsVi: [ rau, rau củ ]
+  source: ai-draft
+  reviewed: false
+
+- form: 易しい
+  reading: やさしい
+  meaningsVi: [ dễ, đơn giản ]
+  source: ai-draft
+  reviewed: false
+
+- form: 安い
+  reading: やすい
+  meaningsVi: [ rẻ, bình yên ]
+  source: ai-draft
+  reviewed: false
+
+- form: やる
+  reading: やる
+  meaningsVi: [ làm, cho (người dưới), gửi đi ]
+  source: ai-draft
+  reviewed: false
+
+- form: 夕方
+  reading: ゆうがた
+  meaningsVi: [ chiều tối, hoàng hôn ]
+  source: ai-draft
+  reviewed: false
+
+- form: 夕飯
+  reading: ゆうはん
+  meaningsVi: [ bữa tối, cơm tối ]
+  source: ai-draft
+  reviewed: false
+
+- form: 郵便局
+  reading: ゆうびんきょく
+  meaningsVi: [ bưu điện ]
+  source: ai-draft
+  reviewed: false
+
+- form: 昨夜
+  reading: ゆうべ
+  meaningsVi: [ tối qua, đêm qua ]
+  source: ai-draft
+  reviewed: false
+
+- form: 雪
+  reading: ゆき
+  meaningsVi: [ tuyết ]
+  source: ai-draft
+  reviewed: false
+
+- form: 洋服
+  reading: ようふく
+  meaningsVi: [ quần áo kiểu Âu ]
+  source: ai-draft
+  reviewed: false
+
+- form: 横
+  reading: よこ
+  meaningsVi: [ chiều ngang, bên cạnh, bên hông ]
+  source: ai-draft
+  reviewed: false
+
+- form: 呼ぶ
+  reading: よぶ
+  meaningsVi: [ gọi, mời, gọi tên ]
+  source: ai-draft
+  reviewed: false
+
+- form: 読む
+  reading: よむ
+  meaningsVi: [ đọc, tụng (kinh), đoán ]
+  source: ai-draft
+  reviewed: false
+
+- form: 夜
+  reading: よる
+  meaningsVi: [ đêm, buổi tối ]
+  source: ai-draft
+  reviewed: false
+
+- form: 弱い
+  reading: よわい
+  meaningsVi: [ yếu, yếu ớt, kém (về) ]
+  source: ai-draft
+  reviewed: false
+
+- form: ラジオ
+  reading: ラジオ
+  meaningsVi: [ đài, radio ]
+  source: ai-draft
+  reviewed: false
+
+- form: ラジカセ
+  reading: ラジカセ
+  meaningsVi: [ máy cát-sét radio ]
+  source: ai-draft
+  reviewed: false
+
+- form: ラジオカセット
+  reading: ラジオカセット
+  meaningsVi: [ máy cát-sét radio, máy ghi âm ]
+  source: ai-draft
+  reviewed: false
+
+- form: りっぱ
+  reading: りっぱ
+  meaningsVi: [ tuyệt vời, đáng khen, đường hoàng ]
+  source: ai-draft
+  reviewed: false
+
+- form: 雨
+  reading: あめ
+  meaningsVi: [ mưa, trời mưa ]
+  source: ai-draft
+  reviewed: false
+
+- form: お父さん
+  reading: おとうさん
+  meaningsVi: [ bố, ba, ông (gọi người lớn tuổi) ]
+  source: ai-draft
+  reviewed: false
+
+- form: 夏休み
+  reading: なつやすみ
+  meaningsVi: [ nghỉ hè, kỳ nghỉ hè ]
+  source: ai-draft
+  reviewed: false
+
+- form: 休み
+  reading: やすみ
+  meaningsVi: [ nghỉ, kỳ nghỉ, ngày nghỉ ]
+  source: ai-draft
+  reviewed: false
+
+- form: 休む
+  reading: やすむ
+  meaningsVi: [ "nghỉ (học, làm)", nghỉ ngơi, đi ngủ ]
+  source: ai-draft
+  reviewed: false
+
+- form: 両親
+  reading: りょうしん
+  meaningsVi: [ bố mẹ, cha mẹ ]
+  source: ai-draft
+  reviewed: false
+
+- form: 料理
+  reading: りょうり
+  meaningsVi: [ nấu ăn, món ăn, xử lý (khéo) ]
+  source: ai-draft
+  reviewed: false
+
+- form: 零
+  reading: れい
+  meaningsVi: [ số không ]
+  source: ai-draft
+  reviewed: false
+
+- form: 冷蔵庫
+  reading: れいぞうこ
+  meaningsVi: [ tủ lạnh ]
+  source: ai-draft
+  reviewed: false
+
+- form: レコード
+  reading: レコード
+  meaningsVi: [ đĩa hát, kỷ lục, bản ghi ]
+  source: ai-draft
+  reviewed: false
+
+- form: レストラン
+  reading: レストラン
+  meaningsVi: [ nhà hàng ]
+  source: ai-draft
+  reviewed: false
+
+- form: 練習
+  reading: れんしゅうする
+  meaningsVi: [ luyện tập, tập luyện ]
+  source: ai-draft
+  reviewed: false
+
+- form: ワイシャツ
+  reading: ワイシャツ
+  meaningsVi: [ áo sơ mi ]
+  source: ai-draft
+  reviewed: false
+
+- form: 若い
+  reading: わかい
+  meaningsVi: [ trẻ, non nớt, (số) nhỏ ]
+  source: ai-draft
+  reviewed: false
+
+- form: 分かる
+  reading: わかる
+  meaningsVi: [ hiểu, biết, rõ ràng ]
+  source: ai-draft
+  reviewed: false
+
+- form: 忘れる
+  reading: わすれる
+  meaningsVi: [ quên, bỏ quên ]
+  source: ai-draft
+  reviewed: false
+
+- form: 私
+  reading: わたくし
+  meaningsVi: [ tôi (trang trọng), riêng tư ]
+  source: ai-draft
+  reviewed: false
+
+- form: 私
+  reading: わたし
+  meaningsVi: [ tôi ]
+  source: ai-draft
+  reviewed: false
+
+- form: 渡す
+  reading: わたす
+  meaningsVi: [ đưa, trao, đưa qua (sông) ]
+  source: ai-draft
+  reviewed: false
+
+- form: 渡る
+  reading: わたる
+  meaningsVi: [ băng qua, đi qua, trải dài ]
+  source: ai-draft
+  reviewed: false
+
+- form: 悪い
+  reading: わるい
+  meaningsVi: [ xấu, tồi, kém ]
+  source: ai-draft
+  reviewed: false
+
+- form: より
+  reading: より
+  meaningsVi: [ hơn (so sánh), từ, ngoài … ra ]
+  source: ai-draft
+  reviewed: false
