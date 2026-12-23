@@ -8,7 +8,7 @@
 
 - **Milestone:** chen ngang M7 – **làm mới giao diện toàn app** (Long yêu cầu 2026-12-23). PR #20 `m7-it-vocab` đã merge.
 - **Branch:** `m7-ui-refresh`
-- **Bước đang làm:** U1 – mockup 3 hướng màu trên Claude Design canvas cho Long chọn (chưa đụng code).
+- **Bước đang làm:** U1 – mockup 3 hướng màu đã vẽ, **chờ Long chọn**: https://claude.ai/artifact/AvAbGd2SoNrYBV8DRvRcVc (chỉ chủ tài khoản mở được). A = 藍 Ai tươi (giữ chàm + vở, thêm màu theo kỹ năng), B = 桜×抹茶 pastel ấm bo tròn, C = 夜 Yoru nền tối màu nổi. Mỗi hướng: Dashboard desktop + Ôn trên điện thoại (bấm Play để thử).
 - **Bước tiếp theo:** Long chọn hướng → U2 sửa `docs/design.md` → code. Sau đó quay lại M7: bài "dùng ngữ pháp trong tình huống" (specs S19) → mẫu câu vào bài → Nói với AI → mẹo N4/N3 → thi thử → Culture.
 
 ## Kế hoạch của bước/task hiện tại
