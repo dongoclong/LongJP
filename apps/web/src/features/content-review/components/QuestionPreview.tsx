@@ -29,7 +29,7 @@ function Choices({ choices, answer }: { choices: string[]; answer: number }) {
   return (
     <ol className="flex list-decimal flex-col gap-0.5 pl-5">
       {choices.map((c, i) => (
-        <li key={`${i}-${c}`} className={i + 1 === answer ? 'font-semibold' : undefined}>
+        <li key={c} className={i + 1 === answer ? 'font-semibold' : undefined}>
           <JapaneseText>{c}</JapaneseText>
           {i + 1 === answer && <span className="text-xs text-muted-foreground"> ← {t.answer}</span>}
         </li>
@@ -91,8 +91,8 @@ export function QuestionPreview({ data: d }: { data: Json }) {
       {list(d.lines).length > 0 && (
         <Section title={t.script}>
           <ul className="flex flex-col gap-0.5">
-            {list(d.lines).map((l, i) => (
-              <li key={`${i}-${text(l.ja)}`}>
+            {list(d.lines).map((l) => (
+              <li key={`${text(l.speaker)}:${text(l.ja)}`}>
                 <span className="text-xs text-muted-foreground">
                   <JapaneseText>{speakers.get(text(l.speaker)) ?? text(l.speaker)}</JapaneseText>:{' '}
                 </span>
@@ -126,7 +126,7 @@ export function QuestionPreview({ data: d }: { data: Json }) {
         </Section>
       )}
       {list(d.blanks).map((b, i) => (
-        <Section key={`blank-${i + 1}`} title={`（${i + 1}）`}>
+        <Section key={strings(b.choices).join('|')} title={`（${i + 1}）`}>
           <Choices choices={strings(b.choices)} answer={Number(b.answer)} />
         </Section>
       ))}
