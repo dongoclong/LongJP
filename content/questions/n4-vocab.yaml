@@ -1,0 +1,341 @@
+# Câu hỏi JLPT N4 – 文字・語彙 cần duyệt (specs.md S10, S19 "Chi tiết (g)"): 文脈規定, 言い換え類義, 用法.
+# Toàn bộ là NHÁP do agent soạn (source: ai-draft, reviewed: false) – không chép đề thi, sách hay website luyện thi.
+# `word` lấy đúng form + reading trong content/syllabus (checklist), dùng cho S10.1 (câu sai → thẻ nghĩa đến hạn).
+# Long kiểm: đúng một đáp án hợp lý, nhiễu không đúng theo cách hiểu khác, từ trong câu không vượt N4.
+# answer: số thứ tự lựa chọn đúng, từ 1.
+
+# --- 文脈規定 (chọn từ điền vào chỗ trống) -------------------------------------------------------
+
+- id: q:n4-bunmyaku-junbi
+  type: 文脈規定
+  jlptLevel: N4
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "準備", reading: "じゅんび" }
+  sentenceJa: "あしたから　旅行なので、今晩　荷物の　（　）を　します。"
+  choices: ["予約", "準備", "相談", "説明"]
+  answer: 2
+  explanationVi: "荷物の準備をする = chuẩn bị hành lý. 予約 (đặt chỗ), 相談 (bàn bạc), 説明 (giải thích) không đi với 荷物."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n4-bunmyaku-okureru
+  type: 文脈規定
+  jlptLevel: N4
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "遅れる", reading: "おくれる" }
+  sentenceJa: "電車が　止まったので、会社に　30分　（　）しまいました。"
+  choices: ["急いで", "止めて", "遅れて", "間に合って"]
+  answer: 3
+  explanationVi: "Tàu dừng → đến công ty muộn 30 phút: 遅れてしまいました. 間に合う (kịp) ngược nghĩa, 急ぐ (vội) và 止める (dừng cái gì đó) không hợp với 30分 + 会社に."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n4-bunmyaku-maniau
+  type: 文脈規定
+  jlptLevel: N4
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "間に合う", reading: "まにあう" }
+  sentenceJa: "駅まで　走ったので、8時の　電車に　（　）。"
+  choices: ["間に合いました", "遅れました", "届きました", "決まりました"]
+  answer: 1
+  explanationVi: "Chạy ra ga nên kịp chuyến 8 giờ: 間に合いました. 遅れました trái với lý do 走ったので; 届く (được gửi tới), 決まる (được quyết định) không hợp."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n4-bunmyaku-katazukeru
+  type: 文脈規定
+  jlptLevel: N4
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "片付ける", reading: "かたづける" }
+  sentenceJa: "もうすぐ　お客さんが　来るので、部屋を　（　）ください。"
+  choices: ["汚して", "壊して", "集めて", "片付けて"]
+  answer: 4
+  explanationVi: "Khách sắp đến → dọn phòng: 部屋を片付ける. 汚す (làm bẩn), 壊す (làm hỏng) ngược ý; 集める (thu gom) không dùng với 部屋."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n4-bunmyaku-henji
+  type: 文脈規定
+  jlptLevel: N4
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "返事", reading: "へんじ" }
+  sentenceJa: "先週　メールを　送りましたが、まだ　（　）が　ありません。"
+  choices: ["準備", "返事", "経験", "失敗"]
+  answer: 2
+  explanationVi: "Gửi mail rồi mà chưa có hồi âm: 返事がありません. Các từ còn lại không phải thứ 'đến' sau khi gửi mail."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n4-bunmyaku-shiraberu
+  type: 文脈規定
+  jlptLevel: N4
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "調べる", reading: "しらべる" }
+  sentenceJa: "わからない　言葉は　辞書で　（　）ください。"
+  choices: ["届けて", "続けて", "調べて", "手伝って"]
+  answer: 3
+  explanationVi: "辞書で調べる = tra từ điển. 届ける (mang đến), 続ける (tiếp tục), 手伝う (giúp) không đi với 辞書で + 言葉."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n4-bunmyaku-tariru
+  type: 文脈規定
+  jlptLevel: N4
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "足りる", reading: "たりる" }
+  sentenceJa: "お金が　（　）ので、カードで　払いました。"
+  choices: ["足りなかった", "込んでいた", "空いていた", "壊れていた"]
+  answer: 1
+  explanationVi: "Không đủ tiền mặt nên trả bằng thẻ: お金が足りなかった. 込む (đông), 空く (trống), 壊れる (hỏng) không nói về tiền."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n4-bunmyaku-komu
+  type: 文脈規定
+  jlptLevel: N4
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "込む", reading: "こむ" }
+  sentenceJa: "朝の　電車は　とても　（　）いて、すわれませんでした。"
+  choices: ["空いて", "遅れて", "込んで", "決まって"]
+  answer: 3
+  explanationVi: "Tàu buổi sáng rất đông nên không ngồi được: 込んでいて. 空いて (vắng) ngược nghĩa; 遅れて (trễ) không giải thích được việc không có chỗ ngồi."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n4-bunmyaku-chuui
+  type: 文脈規定
+  jlptLevel: N4
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "注意", reading: "ちゅうい" }
+  sentenceJa: "この　道は　車が　多いので、（　）して　歩いて　ください。"
+  choices: ["用意", "相談", "予約", "注意"]
+  answer: 4
+  explanationVi: "Nhiều xe → đi cẩn thận: 注意して歩く. 用意 (chuẩn bị), 相談 (bàn bạc), 予約 (đặt trước) không hợp với 歩く."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n4-bunmyaku-keiken
+  type: 文脈規定
+  jlptLevel: N4
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "経験", reading: "けいけん" }
+  sentenceJa: "わたしは　日本で　はたらいた　（　）が　あります。"
+  choices: ["経験", "予定", "都合", "準備"]
+  answer: 1
+  explanationVi: "V た経験があります = đã từng có kinh nghiệm làm V. 予定 (dự định) không đi với thể た; 都合, 準備 không hợp nghĩa."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n4-bunmyaku-teinei
+  type: 文脈規定
+  jlptLevel: N4
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "丁寧", reading: "ていねい" }
+  sentenceJa: "山田先生は　いつも　（　）に　説明して　くれます。"
+  choices: ["無理", "丁寧", "必要", "確か"]
+  answer: 2
+  explanationVi: "丁寧に説明する = giải thích cẩn thận, chu đáo. 無理に (gượng ép) không hợp ý khen; 必要に, 確かに không dùng làm trạng từ cho 説明する ở đây."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n4-bunmyaku-kimeru
+  type: 文脈規定
+  jlptLevel: N4
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "決める", reading: "きめる" }
+  sentenceJa: "旅行に　行く　日を　まだ　（　）いません。"
+  choices: ["壊して", "汚して", "片付けて", "決めて"]
+  answer: 4
+  explanationVi: "日を決める = chốt ngày. まだ～ていません = vẫn chưa. Các động từ còn lại không đi với 日."
+  source: ai-draft
+  reviewed: false
+
+# --- 言い換え類義 (chọn cách nói gần nghĩa nhất với phần gạch chân) -------------------------------
+
+- id: q:n4-iikae-hima
+  type: 言い換え類義
+  jlptLevel: N4
+  register: neutral
+  tracks: [jlpt]
+  sentenceJa: "きのうは　[[ひまでした]]。"
+  choices: ["いそがしかったです", "いそがしくなかったです", "休みじゃなかったです", "げんきでした"]
+  answer: 2
+  explanationVi: "ひま = rảnh = いそがしくない (không bận). いそがしかった là ngược nghĩa."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n4-iikae-okurenaide
+  type: 言い換え類義
+  jlptLevel: N4
+  register: neutral
+  tracks: [jlpt]
+  sentenceJa: "会議に　[[おくれないで]]　ください。"
+  choices: ["早く　帰って", "時間を　まちがえて", "時間までに　来て", "ゆっくり　来て"]
+  answer: 3
+  explanationVi: "おくれないで (đừng đến muộn) = 時間までに来て (đến trước giờ)."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n4-iikae-rusu
+  type: 言い換え類義
+  jlptLevel: N4
+  register: neutral
+  tracks: [jlpt]
+  sentenceJa: "田中さんは　いま　[[るすです]]。"
+  choices: ["うちに　いません", "うちに　います", "ねて　います", "びょうきです"]
+  answer: 1
+  explanationVi: "るす = vắng nhà = うちにいません."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n4-iikae-kitanai
+  type: 言い換え類義
+  jlptLevel: N4
+  register: neutral
+  tracks: [jlpt]
+  sentenceJa: "この　部屋は　[[きたない]]です。"
+  choices: ["あかるくない", "しずかじゃない", "ひろくない", "きれいじゃない"]
+  answer: 4
+  explanationVi: "きたない (bẩn) = きれいじゃない (không sạch)."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n4-iikae-yuumei
+  type: 言い換え類義
+  jlptLevel: N4
+  register: neutral
+  tracks: [jlpt]
+  sentenceJa: "あの　歌手は　[[ゆうめい]]です。"
+  choices: ["とても　しんせつ", "みんなが　知って　いる　人", "だれも　知らない　人", "いつも　いそがしい　人"]
+  answer: 2
+  explanationVi: "ゆうめい (nổi tiếng) = ai cũng biết: みんなが知っている人."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n4-iikae-kantan
+  type: 言い換え類義
+  jlptLevel: N4
+  register: neutral
+  tracks: [jlpt]
+  sentenceJa: "きのうの　テストは　[[かんたんでした]]。"
+  choices: ["むずかしかったです", "ながかったです", "やさしかったです", "みじかかったです"]
+  answer: 3
+  explanationVi: "かんたん (đơn giản, dễ) = やさしい (dễ). Chú ý やさしい còn nghĩa 'hiền' – ở đây là 'dễ'."
+  source: ai-draft
+  reviewed: false
+
+# --- 用法 (chọn câu dùng từ đúng nhất) ------------------------------------------------------------
+
+- id: q:n4-youhou-todokeru
+  type: 用法
+  jlptLevel: N4
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "届ける", reading: "とどける" }
+  targetJa: "届ける"
+  choices:
+    - "かぜを　届けて、学校を　休みました。"
+    - "でんきを　届けて　ください。"
+    - "おとした　さいふを　こうばんに　届けました。"
+    - "毎日　日本語を　届けて　います。"
+  answer: 3
+  explanationVi: "届ける = mang/gửi đến nơi: さいふを交番に届ける. Câu 1 cần ひいて, câu 2 cần つけて, câu 4 cần 勉強して."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n4-youhou-aku
+  type: 用法
+  jlptLevel: N4
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "空く", reading: "あく" }
+  targetJa: "空く"
+  choices:
+    - "あめが　空いて、かさを　さしました。"
+    - "すみません、この　席は　空いて　いますか。"
+    - "先生に　しつもんを　空きました。"
+    - "しゅくだいが　空いて、うれしかったです。"
+  answer: 2
+  explanationVi: "空く (あく) = trống, còn chỗ: 席が空いている. Câu 1 cần 降って, câu 3 cần しました, câu 4 cần 終わって."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n4-youhou-tsuzukeru
+  type: 用法
+  jlptLevel: N4
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "続ける", reading: "つづける" }
+  targetJa: "続ける"
+  choices:
+    - "ドアを　続けて　ください。"
+    - "でんしゃが　続けて、会社に　おくれました。"
+    - "ひっこしの　荷物を　続けました。"
+    - "日本語の　勉強を　3年　続けて　います。"
+  answer: 4
+  explanationVi: "続ける = tiếp tục (tha động từ, có を): 勉強を続ける. Câu 2 dùng như tự động từ – sai (nếu cần 'tàu dừng' thì 止まって); câu 1, 3 sai nghĩa."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n4-youhou-muri
+  type: 用法
+  jlptLevel: N4
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "無理", reading: "むり" }
+  targetJa: "無理"
+  choices:
+    - "ねつが　あるなら、無理を　しないで　ください。"
+    - "この　料理は　無理で　おいしいです。"
+    - "きょうは　無理な　天気ですね。"
+    - "かれは　無理に　しんせつな　人です。"
+  answer: 1
+  explanationVi: "無理をする = cố quá sức: 無理をしないでください. Các câu khác dùng 無理 như tính từ khen/tả – sai nghĩa."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n4-youhou-hitsuyou
+  type: 用法
+  jlptLevel: N4
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "必要", reading: "ひつよう" }
+  targetJa: "必要"
+  choices:
+    - "あの　人は　必要な　顔を　して　います。"
+    - "必要に　歩いて　ください。"
+    - "外国へ　行く　ときは　パスポートが　必要です。"
+    - "きのうは　とても　必要でした。"
+  answer: 3
+  explanationVi: "N が必要です = cần N: パスポートが必要です. Các câu khác không có thứ 'được cần'."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n4-youhou-shippai
+  type: 用法
+  jlptLevel: N4
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "失敗", reading: "しっぱい" }
+  targetJa: "失敗"
+  choices:
+    - "さいふを　失敗して、こまりました。"
+    - "あしたは　天気が　失敗です。"
+    - "この　かばんは　失敗な　色です。"
+    - "はじめて　ケーキを　作りましたが、失敗しました。"
+  answer: 4
+  explanationVi: "失敗する = làm hỏng, thất bại (một việc mình làm): ケーキ作りに失敗. Câu 1 cần なくして; 失敗 không phải tính từ (câu 3) và không tả thời tiết (câu 2)."
+  source: ai-draft
+  reviewed: false
