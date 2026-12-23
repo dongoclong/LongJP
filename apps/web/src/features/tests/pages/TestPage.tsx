@@ -176,7 +176,7 @@ function TestRunner({ paper, onDone }: { paper: TestPaper; onDone: (r: TestRespo
         </button>
         <div className="h-1 flex-1 overflow-hidden rounded-sm bg-border" aria-hidden="true">
           <div
-            className="h-full origin-left bg-growth transition-transform duration-[var(--dur-base)]"
+            className="h-full origin-left bg-matcha transition-transform duration-[var(--dur-base)]"
             style={{ transform: `scaleX(${(total - unanswered) / total})` }}
           />
         </div>
@@ -187,7 +187,7 @@ function TestRunner({ paper, onDone }: { paper: TestPaper; onDone: (r: TestRespo
           <span
             className={cn(
               'w-14 text-right text-sm tabular-nums',
-              caution ? 'font-semibold text-caution' : 'text-muted-foreground',
+              caution ? 'font-semibold text-kihada-ink' : 'text-muted-foreground',
             )}
             role="timer"
             aria-label={t.timeLeft}

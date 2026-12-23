@@ -126,7 +126,7 @@ export function CurriculumPage() {
                       aria-hidden="true"
                     >
                       <span
-                        className="absolute inset-y-0 left-0 bg-growth"
+                        className="absolute inset-y-0 left-0 bg-matcha"
                         style={{ width: `${pct}%` }}
                       />
                     </span>

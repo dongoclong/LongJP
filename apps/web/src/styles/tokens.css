@@ -1,78 +1,163 @@
 /*
- * Design tokens – docs/design.md §2 (color), §3 (type), §4 (radius), §7 (motion), §10 (mapping).
+ * Design tokens – docs/design.md §2 (color), §3 (type), §4 (radius, shadow), §7 (motion), §10 (mapping).
  * Change a value in design.md first, then here. Components never hardcode colors.
  * Theme: follows the OS; <html data-theme="light|dark"> forces one (Settings, design.md §8).
  */
 :root {
-  /* palette (§2.1) */
-  --kami: #f5f7f7;
+  /* palette, light (§2.1) */
+  --washi: #fbf6f1;
   --shiro: #ffffff;
-  --sumi: #1e2328;
-  --ai: #24426b;
+  --sumi: #2b2624;
+  --hai: #6e6560;
+  --hint: #8e847e;
+  --sen: #efe6de;
+  --sen-strong: #e5d8ce;
+  --mizo: #f1ece7;
   --shu: #d2412a;
-  --wakatake: #3e9a7c;
-  --yamabuki: #d99a26;
-  --grid-strength: 12%;
+
+  /* flavors (§2.1): bg = blocks, labels, active nav · ink = text on bg · strong = bars, accents */
+  --matcha-bg: #dcefe0;
+  --matcha-ink: #1f4d38;
+  --matcha-strong: #4e9a6c;
+  --matcha-soft: #f3faf4;
+  --sakura-bg: #f9dde4;
+  --sakura-ink: #7e2643;
+  --sakura-strong: #e0708f;
+  --fuji-bg: #ece5fa;
+  --fuji-ink: #3e2a86;
+  --fuji-strong: #9b7be0;
+  --fuji-soft: #f6f1fd;
+  --kihada-bg: #fbebc8;
+  --kihada-ink: #6a4700;
+  --kihada-strong: #d99a26;
+  --sora-bg: #ddebfa;
+  --sora-ink: #1f4f86;
+  --sora-strong: #5b8fd0;
+  --plain-bg: #f4eee9;
+  --plain-ink: #2b2624;
+
+  /* the one primary button (§2.1): Matcha with a solid edge under it */
+  --primary-fill: #2f6b4f;
+  --primary-text: #ffffff;
+  --primary-edge: #1f4d38;
+
+  /* study paper grid (§5.3) */
+  --grid-paper: #fffbf8;
+  --grid-line: #ead9cd;
+
+  --shadow-soft: 0 6px 20px rgb(120 80 60 / 0.08);
+  --shadow-small: 0 4px 12px rgb(120 80 60 / 0.08);
 
   color-scheme: light;
 }
 
+/* dark (§8) – agent proposal 2026-12-23, Long may change it */
 :root[data-theme="dark"] {
-  --kami: #121519;
-  --shiro: #1a1e23;
-  --sumi: #e6e8ea;
-  --ai: #8eb0dc;
+  --washi: #1b1715;
+  --shiro: #25201d;
+  --sumi: #f1eae4;
+  --hai: #b5aaa3;
+  --hint: #91867f;
+  --sen: #3a322e;
+  --sen-strong: #4a403b;
+  --mizo: #332b27;
   --shu: #f07a63;
-  --wakatake: #6cc3a4;
-  --yamabuki: #e9b75a;
-  --grid-strength: 16%;
+  --matcha-bg: #22382b;
+  --matcha-ink: #a9d8b9;
+  --matcha-strong: #6dba8c;
+  --matcha-soft: #1f2a22;
+  --sakura-bg: #3d2129;
+  --sakura-ink: #f3a9be;
+  --sakura-strong: #e0708f;
+  --fuji-bg: #2c2541;
+  --fuji-ink: #c8b8f5;
+  --fuji-strong: #a68be6;
+  --fuji-soft: #262033;
+  --kihada-bg: #3b2f15;
+  --kihada-ink: #f2cf7e;
+  --kihada-strong: #e9b75a;
+  --sora-bg: #1e2c3f;
+  --sora-ink: #a9c9f0;
+  --sora-strong: #7fa9de;
+  --plain-bg: #302824;
+  --plain-ink: #f1eae4;
+  --primary-fill: #6dba8c;
+  --primary-text: #10261a;
+  --primary-edge: #2f6b4f;
+  --grid-paper: #25201d;
+  --grid-line: #4a403b;
+  --shadow-soft: none;
+  --shadow-small: none;
 
   color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --kami: #121519;
-    --shiro: #1a1e23;
-    --sumi: #e6e8ea;
-    --ai: #8eb0dc;
+    --washi: #1b1715;
+    --shiro: #25201d;
+    --sumi: #f1eae4;
+    --hai: #b5aaa3;
+    --hint: #91867f;
+    --sen: #3a322e;
+    --sen-strong: #4a403b;
+    --mizo: #332b27;
     --shu: #f07a63;
-    --wakatake: #6cc3a4;
-    --yamabuki: #e9b75a;
-    --grid-strength: 16%;
+    --matcha-bg: #22382b;
+    --matcha-ink: #a9d8b9;
+    --matcha-strong: #6dba8c;
+    --matcha-soft: #1f2a22;
+    --sakura-bg: #3d2129;
+    --sakura-ink: #f3a9be;
+    --sakura-strong: #e0708f;
+    --fuji-bg: #2c2541;
+    --fuji-ink: #c8b8f5;
+    --fuji-strong: #a68be6;
+    --fuji-soft: #262033;
+    --kihada-bg: #3b2f15;
+    --kihada-ink: #f2cf7e;
+    --kihada-strong: #e9b75a;
+    --sora-bg: #1e2c3f;
+    --sora-ink: #a9c9f0;
+    --sora-strong: #7fa9de;
+    --plain-bg: #302824;
+    --plain-ink: #f1eae4;
+    --primary-fill: #6dba8c;
+    --primary-text: #10261a;
+    --primary-edge: #2f6b4f;
+    --grid-paper: #25201d;
+    --grid-line: #4a403b;
+    --shadow-soft: none;
+    --shadow-small: none;
 
     color-scheme: dark;
   }
 }
 
 :root {
-  /* neutrals derived from Sumi (§2.1) */
-  --gray-64: color-mix(in srgb, var(--sumi) 64%, transparent);
-  --gray-46: color-mix(in srgb, var(--sumi) 46%, transparent);
-  --gray-12: color-mix(in srgb, var(--sumi) 12%, transparent);
-  --gray-6: color-mix(in srgb, var(--sumi) 6%, transparent);
-  --grid-line: color-mix(in srgb, var(--sumi) var(--grid-strength), transparent);
-
   /* shadcn/ui mapping (§10) */
-  --background: var(--kami);
+  --background: var(--washi);
   --card: var(--shiro);
   --popover: var(--shiro);
   --foreground: var(--sumi);
-  --primary: var(--ai);
-  --primary-foreground: var(--shiro);
-  --muted: var(--gray-6);
-  --muted-foreground: var(--gray-64);
-  --border: var(--gray-12);
-  --input: var(--gray-12);
-  --ring: var(--ai);
-  /* system errors use Ai + an icon, never Shu (§2.2) */
-  --destructive: var(--ai);
-  --radius: 8px;
+  --primary: var(--primary-fill);
+  --primary-foreground: var(--primary-text);
+  --muted: var(--mizo);
+  --muted-foreground: var(--hai);
+  --border: var(--sen);
+  --input: var(--sen-strong);
+  --ring: var(--primary-fill);
+  /* system errors use Kihada + an icon, never Shu (§2.2) */
+  --destructive: var(--kihada-ink);
+  --radius: 14px;
 
   /* app tokens (§10) */
   --mark: var(--shu);
-  --growth: var(--wakatake);
-  --caution: var(--yamabuki);
+  /* the open tab's flavor (§2.3) – AppLayout sets data-tone, Matcha by default */
+  --tab-bg: var(--matcha-bg);
+  --tab-ink: var(--matcha-ink);
+  --tab-strong: var(--matcha-strong);
+
   /* streak badges drawn in the style of Long's sticker sheet (design/stickers/README.md);
      illustrations keep their own colors in dark mode, like the stickers themselves */
   --ticket-bg: #fef3d7;
@@ -94,6 +179,32 @@
   --dur-fast: 120ms;
   --dur-base: 180ms;
   --dur-mark: 260ms;
+}
+
+[data-tone="sakura"] {
+  --tab-bg: var(--sakura-bg);
+  --tab-ink: var(--sakura-ink);
+  --tab-strong: var(--sakura-strong);
+}
+[data-tone="fuji"] {
+  --tab-bg: var(--fuji-bg);
+  --tab-ink: var(--fuji-ink);
+  --tab-strong: var(--fuji-strong);
+}
+[data-tone="kihada"] {
+  --tab-bg: var(--kihada-bg);
+  --tab-ink: var(--kihada-ink);
+  --tab-strong: var(--kihada-strong);
+}
+[data-tone="sora"] {
+  --tab-bg: var(--sora-bg);
+  --tab-ink: var(--sora-ink);
+  --tab-strong: var(--sora-strong);
+}
+[data-tone="plain"] {
+  --tab-bg: var(--plain-bg);
+  --tab-ink: var(--plain-ink);
+  --tab-strong: var(--hai);
 }
 
 @media (prefers-reduced-motion: reduce) {

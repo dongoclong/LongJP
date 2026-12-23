@@ -9,6 +9,7 @@ import { Link, useNavigate } from 'react-router';
 import { AccuracyRow } from '@/components/common/AccuracyRow';
 import { Kbd } from '@/components/common/Kbd';
 import { ProgressRule } from '@/components/common/ProgressRule';
+import { TYPE_FLAVOR } from '@/components/common/tone';
 import { formatStudyDay } from '@/components/item/format';
 import { useStreakQuery } from '@/components/streak/api';
 import { StreakCorner } from '@/components/streak/StreakCorner';
@@ -213,6 +214,7 @@ export function DashboardPage() {
                 solid={level[part].solid}
                 learned={level[part].learned}
                 total={level[part].total}
+                tone={TYPE_FLAVOR[part]}
               />
             ) : null,
           )}

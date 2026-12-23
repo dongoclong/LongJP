@@ -36,7 +36,7 @@ function StatusTag({ status, itemId }: Pick<Entry, 'status' | 'itemId'>) {
   return (
     <span
       className={cn(
-        status === 'learned' && 'text-growth',
+        status === 'learned' && 'text-matcha-ink',
         status === 'learning' && 'text-foreground',
         status === 'available' && 'text-primary',
         status === 'locked' && 'text-muted-foreground',

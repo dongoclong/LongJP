@@ -338,7 +338,7 @@ function SessionFrame({
         </button>
         <div className="h-1 flex-1 overflow-hidden rounded-sm bg-border" aria-hidden="true">
           <div
-            className="h-full origin-left bg-growth transition-transform duration-[var(--dur-base)]"
+            className="h-full origin-left bg-matcha transition-transform duration-[var(--dur-base)]"
             style={{ transform: `scaleX(${Math.min(1, progress)})` }}
           />
         </div>

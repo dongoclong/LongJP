@@ -58,7 +58,7 @@ Long ngồi học mỗi ngày, nên app phải **dễ chịu, có màu, có nh�
 | 黄蘗 **Kihada** | `#FBEBC8` / `#3B2F15` | `#6A4700` / `#F2CF7E` | `#D99A26` / `#E9B75A` |
 | 空 **Sora** | `#DDEBFA` / `#1E2C3F` | `#1F4F86` / `#A9C9F0` | `#5B8FD0` / `#7FA9DE` |
 
-Nút chính: nền `#2F6B4F` (dark `#6DBA8C`), chữ trắng (dark `#10261A`), gờ `#1F4D38` (dark `#2F6B4F`). Nền rất nhạt cho ô con trong khối (vd. ô ví dụ mẹo): `#F6F1FD` (Fuji), `#F3FAF4` (Matcha).
+Nút chính: nền `#2F6B4F` (dark `#6DBA8C`), chữ trắng (dark `#10261A`), gờ `#1F4D38` (dark `#2F6B4F`). Nền rất nhạt cho ô con trong khối (vd. ô ví dụ mẹo): `#F6F1FD` (Fuji, dark `#262033`), `#F3FAF4` (Matcha, dark `#1F2A22`). Cài đặt trung tính: nền `#F4EEE9` (dark `#302824`). Chữ gợi ý (placeholder, chú thích mờ): `#8E847E` (dark `#91867F`). Ô 田字格: nền `#FFFBF8`, nét `#EAD9CD` (dark: nền Shiro, nét `#4A403B`).
 
 Màu dark do agent đề xuất (Long chưa duyệt dark mode – mục 8); light là màu trong mockup D.
 

@@ -3,6 +3,9 @@ export const vi = {
   app: {
     name: 'nihongo',
   },
+  common: {
+    loading: 'Đang tải…',
+  },
   nav: {
     label: 'Điều hướng chính',
     today: 'Hôm nay',

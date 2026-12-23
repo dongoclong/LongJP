@@ -129,7 +129,7 @@ export function AnswerInput({
         className={cn(
           'h-14 w-full rounded-md border bg-card px-14 text-center text-xl outline-none transition-colors duration-[var(--dur-fast)] focus-visible:border-ring',
           japanese ? 'font-ja' : 'font-sans',
-          state === 'near' && 'border-caution bg-caution/10',
+          state === 'near' && 'border-kihada bg-kihada-bg',
           readOnly && 'cursor-default',
         )}
         onChange={(e) => onChange(convert(e.target.value, e.target))}

@@ -8,6 +8,7 @@ import { Link } from 'react-router';
 import { AccuracyRow } from '@/components/common/AccuracyRow';
 import { JapaneseText } from '@/components/common/JapaneseText';
 import { ProgressRule } from '@/components/common/ProgressRule';
+import { TYPE_FLAVOR } from '@/components/common/tone';
 import { Button } from '@/components/ui/button';
 import { vi } from '@/i18n/vi';
 import { ROUTES } from '@/lib/routes';
@@ -203,6 +204,7 @@ export function StatsPage() {
                 solid={level[part].solid}
                 learned={level[part].learned}
                 total={level[part].total}
+                tone={TYPE_FLAVOR[part]}
               />
             ) : null,
           )}
