@@ -130,6 +130,12 @@ export function DashboardPage() {
   const levels = (coverage.data?.levels ?? []).filter(
     (l) => l.kanji.total + l.vocab.total + l.grammar.total > 0,
   );
+  // the first level (N5 → N3) with something still to learn
+  const studying = (
+    levels.find((l) =>
+      (['kanji', 'grammar', 'vocab'] as const).some((p) => l[p].learned < l[p].total),
+    ) ?? levels.at(-1)
+  )?.level;
 
   return (
     <div className="flex flex-col gap-6">
@@ -266,7 +272,11 @@ export function DashboardPage() {
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {levels.map((level) => (
-              <Panel key={level.level} className="flex flex-col gap-1">
+              <Panel
+                key={level.level}
+                // phones show only the level being studied (design.md §5.2)
+                className={cn('flex flex-col gap-1', level.level !== studying && 'max-sm:hidden')}
+              >
                 <div className="flex items-baseline justify-between gap-2">
                   <h3 className="text-xl font-bold text-matcha-ink">{level.level}</h3>
                   {!level.complete && (

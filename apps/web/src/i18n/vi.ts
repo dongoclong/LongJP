@@ -106,6 +106,14 @@ export const vi = {
       'phrase-minor': 'sai vài chữ',
       'wrong-register': 'đúng ý nhưng sai văn phong',
     } as Record<string, string>,
+    /** Phone buttons after grading (design.md §5.3); desktop uses the keys below. */
+    buttons: {
+      next: 'Câu tiếp',
+      replay: 'Nghe lại',
+      rule: 'Xem mẹo',
+      easy: 'Dễ',
+      override: 'Tôi đúng',
+    },
     keys: {
       submit: 'nộp',
       next: 'câu tiếp',

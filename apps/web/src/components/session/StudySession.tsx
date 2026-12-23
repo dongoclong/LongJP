@@ -232,25 +232,41 @@ export function StudySession({
       label={t.progress(state.answered, shownTotal)}
       // every key keeps its slot in both phases – keys never move (no layout shift)
       footer={
-        <footer className="hidden flex-wrap justify-center gap-x-5 gap-y-2 px-4 pt-8 pb-6 text-xs text-muted-foreground sm:flex">
-          <Slot show keys="Esc" label={t.keys.exit} />
-          <Slot show={inResult} keys="R" label={t.keys.replay} />
-          <Slot show={inResult && !!q.prompt.audioText} keys="S" label={t.keys.speed} />
-          <Slot show={inResult && q.rules.length > 0} keys="F" label={t.keys.rule} />
-          <Slot show={inResult && cur.sync === 'deferred'} keys="E" label={t.keys.easy} />
-          <Slot show={inResult} keys="H" label={t.keys.furigana} />
-          <Slot show={canOverride} keys="Z" label={t.keys.override} />
-          <Slot show={inResult} keys="?" label={t.keys.help} />
-          <span className="w-24">
-            {inResult ? (
-              <Shortcut keys="↵" label={t.keys.next} />
-            ) : q.inputMode === 'choice' ? (
-              <Shortcut keys="1–4" label={t.keys.choose} />
-            ) : (
-              <Shortcut keys="↵" label={t.keys.submit} />
-            )}
-          </span>
-        </footer>
+        <>
+          {inResult && (
+            <PhoneActions
+              onNext={next}
+              onReplay={speak}
+              onRule={
+                q.rules.length > 0
+                  ? () => setPanel((p) => (p === 'rule' ? null : 'rule'))
+                  : undefined
+              }
+              onEasy={cur.sync === 'deferred' ? () => store.getState().toggleEasy() : undefined}
+              easy={cur.easy}
+              onOverride={canOverride ? () => void store.getState().override() : undefined}
+            />
+          )}
+          <footer className="hidden flex-wrap justify-center gap-x-5 gap-y-2 px-4 pt-8 pb-6 text-xs text-muted-foreground sm:flex">
+            <Slot show keys="Esc" label={t.keys.exit} />
+            <Slot show={inResult} keys="R" label={t.keys.replay} />
+            <Slot show={inResult && !!q.prompt.audioText} keys="S" label={t.keys.speed} />
+            <Slot show={inResult && q.rules.length > 0} keys="F" label={t.keys.rule} />
+            <Slot show={inResult && cur.sync === 'deferred'} keys="E" label={t.keys.easy} />
+            <Slot show={inResult} keys="H" label={t.keys.furigana} />
+            <Slot show={canOverride} keys="Z" label={t.keys.override} />
+            <Slot show={inResult} keys="?" label={t.keys.help} />
+            <span className="w-24">
+              {inResult ? (
+                <Shortcut keys="↵" label={t.keys.next} />
+              ) : q.inputMode === 'choice' ? (
+                <Shortcut keys="1–4" label={t.keys.choose} />
+              ) : (
+                <Shortcut keys="↵" label={t.keys.submit} />
+              )}
+            </span>
+          </footer>
+        </>
       }
     >
       <div
@@ -300,6 +316,63 @@ export function StudySession({
       {panel === 'rule' && <RulePanel rules={q.rules} onClose={() => setPanel(null)} />}
       {panel === 'help' && <HelpPanel onClose={() => setPanel(null)} />}
     </SessionFrame>
+  );
+}
+
+/**
+ * Phones have no shortcut keys: after grading, a row of small actions and the 56px main button,
+ * held at the bottom of the screen – above the on-screen keyboard (design.md §5.3).
+ */
+function PhoneActions({
+  onNext,
+  onReplay,
+  onRule,
+  onEasy,
+  easy,
+  onOverride,
+}: {
+  onNext: () => void;
+  onReplay: () => void;
+  onRule?: () => void;
+  onEasy?: () => void;
+  easy: boolean;
+  onOverride?: () => void;
+}) {
+  const small = 'h-11 rounded-md bg-card px-2 text-sm font-semibold shadow-small';
+  return (
+    <div className="sticky bottom-0 z-10 flex flex-col gap-2 bg-background px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:hidden">
+      <div className="grid grid-cols-3 gap-2">
+        <button type="button" className={small} onClick={onReplay}>
+          {t.buttons.replay}
+        </button>
+        {onRule ? (
+          <button type="button" className={cn(small, 'bg-fuji-bg text-fuji-ink')} onClick={onRule}>
+            {t.buttons.rule}
+          </button>
+        ) : (
+          <span />
+        )}
+        {onOverride ? (
+          <button type="button" className={small} onClick={onOverride}>
+            {t.buttons.override}
+          </button>
+        ) : onEasy ? (
+          <button
+            type="button"
+            aria-pressed={easy}
+            className={cn(small, easy && 'bg-matcha-bg text-matcha-ink')}
+            onClick={onEasy}
+          >
+            {t.buttons.easy}
+          </button>
+        ) : (
+          <span />
+        )}
+      </div>
+      <Button className="h-14 w-full text-lg font-bold" onClick={onNext}>
+        {t.buttons.next}
+      </Button>
+    </div>
   );
 }
 
