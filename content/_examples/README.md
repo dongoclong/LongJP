@@ -15,6 +15,7 @@ Khi viết zod schema ở `packages/shared/schemas/content`, mọi file ở đâ
 | `templates.yaml` | mẫu tài liệu BrSE | `content/templates/*.yaml` |
 | `passages.yaml` | đọc hiểu / hội thoại nghe | `content/passages/*.yaml` |
 | `exercises.yaml` | đề luyện viết: chuyển văn phong, email, nhập vai | `content/exercises/*.yaml` |
+| `questions.yaml` | câu hỏi dạng JLPT cần duyệt (文脈規定, 言い換え, 用法, 文法, ★, 文章の文法, 聴解) | `content/questions/<cấp>-<phần>.yaml` |
 | `syllabus-n5.yaml` | checklist giáo trình một cấp | `content/syllabus/n5.yaml` |
 | `migration.yaml` | đổi ID có lịch sử ôn | `content/migrations/YYYYMMDD-<tên>.yaml` |
 

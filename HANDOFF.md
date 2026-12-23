@@ -6,18 +6,34 @@
 
 ## Đang làm
 
-- **Milestone:** M7 – Nội dung N4, N3, BrSE + thi thử. UI refresh xong (PR #23, #24 đã merge 2026-12-23).
-- **Branch:** `m7-grammar-usage` – việc (a) "dùng ngữ pháp trong tình huống" (specs S19 "Chi tiết (a)", agent chọn mặc định 2026-12-23, Long cho làm liên tục).
-- **Bước đang làm:** không có – (a) xong 2026-12-23, chờ Long mở PR `m7-grammar-usage` → `main` (mô tả gợi ý: tóm tắt specs S19 "Chi tiết (a)" + kiểm tra bên dưới).
-- **Bước tiếp theo:** sau khi merge: (b) gắn mẫu câu BrSE vào bài giáo trình (`phrases:`), rồi Nói với AI (G8b) – theo roadmap M7.
+- **Milestone:** M7 – Nội dung N4, N3, BrSE + thi thử. PR #25 `m7-grammar-usage` đã merge 2026-12-23.
+- **Branch:** `m7-content` – **Long chốt 2026-12-23: phần còn lại của M7 làm hết trên branch này, một PR, mỗi mục một commit** (không tách PR nhỏ; Long bảo làm liên tục, không cần confirm từng bước – chi tiết agent chọn mặc định, ghi vào specs).
+- **Bước đang làm:** không – code M7 xong trên `m7-content`, chờ Long mở PR (lint/typecheck/test/e2e xanh 2026-12-23).
+- **Bước tiếp theo:** Long mở PR `m7-content` → merge; Long duyệt nháp M7 (câu hỏi JLPT trước, để thi thử N4 đầy đủ chạy được – roadmap "Xong khi").
 
 ## Kế hoạch của bước/task hiện tại
 
-- [x] A1 Build: phrase có `requires` ngữ pháp → `lesson_items` kind `phrase` trong bài muộn nhất của các ngữ pháp đó, sau ngữ pháp; sort key theo bài; test
-- [x] A2 API + web: bài học trả/hiện nhóm "Mẫu câu" (i18n), trang mục phrase; test
-- [x] A3 Nội dung: `content/phrases/usage-n5.yaml` – 124 mẫu câu nháp (một commit mỗi ~25 điểm)
-- [x] A4 Nội dung: `content/phrases/usage-n4.yaml` – 86 mẫu câu nháp
-- [x] A5 validate + build + lint/typecheck/test/e2e, roadmap, HANDOFF → Long mở PR
+Thứ tự theo roadmap M7; mỗi mục: specs (nếu cần chốt chi tiết) → code/nội dung → test → commit → HANDOFF.
+
+- [x] B1 (b) `phrases:` trong giáo trình + gắn 37 mẫu câu BrSE vào bài
+- [x] B2 Nói với AI (G8b)
+- [x] B3 Danh sách + rule + checklist N4, rồi N3 (specs S19 "Chi tiết (d)")
+  - [x] B3a mẹo N4 (11 mẹo: 4 bộ thủ, 2 thành phần chỉ âm, 5 ngữ pháp dễ nhầm) (`content/rules/n4.yaml`) + gắn vào `content/curriculum/n4.yaml`
+  - [x] B3b mẹo N3 (12 mẹo: 5 bộ thủ, 3 thành phần chỉ âm, 4 ngữ pháp dễ nhầm) (`content/rules/n3.yaml`) + gắn vào giáo trình N3
+  - [x] B3c ngữ pháp N3 nháp (`content/grammar/n3.yaml`, 120 điểm, theo nhóm bài)
+  - [x] B3d mẫu câu tình huống N3 (`content/phrases/usage-n3.yaml`)
+- [x] B4 Track BrSE còn lại: email mẫu, câu họp, 報連相, kính ngữ
+- [x] B5 Culture: màn + 15–20 câu chuyện nháp
+- [x] B6 Ngân hàng câu hỏi JLPT (S10) nháp (specs S19 "Chi tiết (g)")
+  - [x] B6a schema `questions` + bảng `jlpt_questions` + tab Câu hỏi JLPT ở màn duyệt
+  - [x] B6b nháp N4 文字・語彙 (12 文脈規定, 6 言い換え, 6 用法) (文脈規定, 言い換え, 用法) – `content/questions/n4-vocab.yaml`
+  - [x] B6c nháp N4 文法 (18 文法形式, 6 ★, 2 文章の文法 × 4 chỗ trống) – `n4-grammar.yaml`
+  - [x] B6d nháp N4 聴解 (9 課題理解, 8 ポイント理解, 6 発話表現, 9 即時応答) – `n4-listening.yaml`
+- [x] B7 Thi thử rút gọn + đầy đủ (S9), màn kết quả (specs S19 "Chi tiết (h)")
+  - [x] B7a shared: cấu trúc đề + điểm ước tính (`schemas/mock.ts`), mở rộng schema bài test
+  - [x] B7b API: ghép đề từ ngân hàng đã duyệt (`services/mock-tests.ts`), `POST /api/tests {kind, level}`, `GET /api/tests/mocks`, chấm + S10.1
+  - [x] B7c web: màn `/mock`, câu dạng JLPT + nghe TTS trong màn test, màn kết quả điểm ước tính
+- [x] B8 Kiểm tra toàn bộ, roadmap → Long mở PR `m7-content`
 
 ## Trạng thái code
 
@@ -31,6 +47,7 @@
 
 ## Đang chờ Long
 
+- **Duyệt nháp M7 `m7-content` (agent soạn 2026-12-23):** mẹo `content/rules/n4.yaml` (11) + `n3.yaml` (12); **ngữ pháp N3** `content/grammar/n3.yaml` (120 điểm); mẫu câu tình huống N3 `content/phrases/usage-n3.yaml` (120); BrSE phần 2 `content/phrases/brse-2.yaml` (40) + 6 đề email mới trong `content/exercises/email.yaml`; 19 truyện văn hóa `content/culture/stories.yaml` (tab Văn hóa); 82 câu hỏi JLPT N4 `content/questions/n4-*.yaml` (tab Câu hỏi JLPT – không cần --accept-ids). Duyệt ở Cài đặt → Duyệt nội dung. Đặt `complete: true` trong `content/syllabus/n4|n3.yaml` khi thấy khung ngữ pháp đủ (S19 d). ID mới chưa `--accept-ids` (473 tính cả usage N5/N4).
 - **Duyệt 210 mẫu câu "dùng ngữ pháp trong tình huống"** (`content/phrases/usage-n5.yaml` 124, `usage-n4.yaml` 86 – agent soạn 2026-12-23): Cài đặt → Duyệt nội dung → tab **Mẫu câu** (ID `p:use-…`). Xem câu có tự nhiên, đúng mẫu, đúng văn phong không. Bấm duyệt = đồng ý ghi ID → commit + `pnpm content:build --accept-ids`. Mẫu câu chỉ học được khi điểm ngữ pháp của nó cũng đã duyệt.
 - **Duyệt nghĩa Việt nháp N5 (653) + N4 (620) + N3 (1638)** (`content/overrides/meanings-vi/n5|n4|n3.yaml`, Claude soạn trong phiên chat 2026-12-23, đã sửa theo góp ý Long cùng ngày: 以下/以上, 部長/課長, 障害, bỏ nghĩa hiếm…): Cài đặt → Duyệt nghĩa tiếng Việt → commit file + `pnpm content:build`. 23 từ kana ghép nhầm mục JMdict để trống (roadmap Đề xuất). Bảng xem nhanh để đánh dấu từ sai rồi dán lại cho Claude: https://claude.ai/artifact/HDHKS2PKtPxDtgcb9RrkhS (chỉ chủ tài khoản mở được).
 - **Long chốt 2026-12-23 (ADR 012):** dịch nháp nghĩa Việt dùng **Gemini**, AI trong app vẫn Anthropic → đã code (`scripts/lib/gemini.ts`, `--provider`). Long: lấy key ở Google AI Studio → `.env` `GEMINI_API_KEY=...` → `pnpm content:draft-vi -- --level N5 --limit 100` (xem ước tính) → thêm `--yes` → duyệt ở Cài đặt → Duyệt nghĩa tiếng Việt → commit `content/overrides/meanings-vi/n5.yaml` + `pnpm content:build`. **Chưa thử với Gemini thật** (máy này không có key); model mặc định `gemini-flash-latest` – lỗi 404 model thì đặt `GEMINI_MODEL`.
@@ -108,6 +125,7 @@
 
 ## Nhật ký phiên (mới nhất trên cùng, tối đa 10 dòng)
 
+- 2026-12-23 · M7 phần còn lại xong trên `m7-content` (B1–B8, Windows): mẫu câu trong bài, Nói với AI, mẹo N4/N3, ngữ pháp N3, BrSE, Culture, 82 câu hỏi JLPT N4, thi thử `/mock`. Dừng ở: chờ Long mở PR, duyệt nháp (câu hỏi JLPT trước).
 - 2026-12-23 · UI refresh 桜×抹茶 merge (PR #23, #24; Windows). M7 (a) "dùng ngữ pháp trong tình huống" xong trên `m7-grammar-usage`: build xếp mẫu câu vào bài, 210 mẫu câu nháp. Dừng ở: chờ Long mở PR, duyệt mẫu câu.
 - 2026-12-20 · M6b phần 1 code xong trên `m6b-brse-gaps` (G1 ngữ pháp N4, G2 Đọc hiểu, G3 dịch Nhật → Việt, G8a Shadowing, G8c Real-talk; macOS). Long chốt G8 + G4–G6 (specs S18). Dừng ở: chờ Long mở PR, duyệt nháp.
 - 2026-12-07 · M6 phần 2 merge (PR #11). Long chốt G1–G3 (specs S18). Bắt đầu M6b trên `m6b-brse-gaps`.

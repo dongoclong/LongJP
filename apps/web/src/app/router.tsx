@@ -49,6 +49,17 @@ const WritingPage = lazy(() =>
 const ReadingPage = lazy(() =>
   import('@/features/reading/pages/ReadingPage').then((m) => ({ default: m.ReadingPage })),
 );
+const MockPage = lazy(() =>
+  import('@/features/mock/pages/MockPage').then((m) => ({ default: m.MockPage })),
+);
+const CulturePage = lazy(() =>
+  import('@/features/culture/pages/CulturePage').then((m) => ({ default: m.CulturePage })),
+);
+const CultureStoryPage = lazy(() =>
+  import('@/features/culture/pages/CultureStoryPage').then((m) => ({
+    default: m.CultureStoryPage,
+  })),
+);
 const SpeakingPage = lazy(() =>
   import('@/features/speaking/pages/SpeakingPage').then((m) => ({ default: m.SpeakingPage })),
 );
@@ -86,6 +97,9 @@ export function createAppRouter() {
         { path: ROUTES.writing, element: page(<WritingPage />) },
         { path: ROUTES.reading, element: page(<ReadingPage />) },
         { path: ROUTES.speaking, element: page(<SpeakingPage />) },
+        { path: ROUTES.culture, element: page(<CulturePage />) },
+        { path: ROUTES.mock, element: page(<MockPage />) },
+        { path: '/culture/:id', element: page(<CultureStoryPage />) },
         { path: ROUTES.meanings, element: page(<MeaningsReviewPage />) },
         { path: ROUTES.contentReview, element: page(<ContentReviewPage />) },
         { path: ROUTES.mining, element: page(<MiningPage />) },

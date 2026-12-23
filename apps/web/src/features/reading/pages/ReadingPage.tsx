@@ -3,8 +3,10 @@
  * ones first, then new ones within today's quota. One reading column, left-aligned (design.md §5.5).
  */
 import { useQueryClient } from '@tanstack/react-query';
+import { Link } from 'react-router';
 import { PageHead } from '@/components/common/PageHead';
 import { vi } from '@/i18n/vi';
+import { ROUTES } from '@/lib/routes';
 import { ReadingPanel } from '../components/ReadingPanel';
 import { ReadingTrend } from '../components/ReadingTrend';
 import { useNextPassageQuery, useReadingSummaryQuery } from '../hooks/useReading';
@@ -28,6 +30,12 @@ export function ReadingPage() {
         <p className="min-h-5 text-sm font-semibold">
           {s && `${t.summary(s.due, s.fresh)} · ${t.newQuota(s.newToday, s.newPerDay)}`}
         </p>
+        <Link
+          to={ROUTES.culture}
+          className="w-fit text-sm font-semibold text-sora-ink underline-offset-4 hover:underline"
+        >
+          {vi.culture.open}
+        </Link>
       </PageHead>
 
       {s && <ReadingTrend summary={s} />}

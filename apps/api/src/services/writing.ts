@@ -4,6 +4,8 @@
  * Long's answer is saved before any AI call; without AI (off, over the daily limit, failed) the
  * model answer is shown and Long grades himself.
  */
+
+import { randomUUID } from 'node:crypto';
 import { contentSchema, userSchema } from '@nihongo/db';
 import {
   type AiGrade,
@@ -14,6 +16,8 @@ import {
   ROLEPLAY_MAX_TURNS,
   type RoleplayReview,
   type SelfRating,
+  type SpeakingPhraseAddRequest,
+  type SpeakingScenarios,
   WRITING_NEW_PER_DAY,
   type WritingAttempt,
   type WritingExercise,
@@ -26,6 +30,7 @@ import { AppError } from '../errors';
 import type { AiProvider, RoleplayScenario, RoleplayTurn } from '../providers/ai/provider';
 import { fromContent, fromLearnerAnswer } from '../providers/ai/safe-text';
 import { recordUsage, usedToday } from '../providers/ai/usage';
+import { registerPersonalPhrase } from './personal';
 import { getSetting } from './settings';
 import { newSrsState, type SrsState, schedule } from './srs';
 
@@ -537,4 +542,73 @@ export async function finishRoleplay(
     aiResult: r.result as unknown as Record<string, unknown>,
   });
   return view(x, graded.row, { nextDue: graded.nextDue });
+}
+
+// ---------- Nói với AI (specs.md S19 "Chi tiết (c)") ----------
+
+/** The role-play scenarios Long can pick to speak; the same engine as typed role-play. */
+export function roleplayScenarios(ctx: ServiceContext, ai: WritingAi): SpeakingScenarios {
+  return {
+    aiNotice: aiState(ctx, ai).notice,
+    scenarios: reviewedExercises(ctx, 'roleplay').flatMap((x) => {
+      const rp = roleplayData(x);
+      return rp
+        ? [
+            {
+              exerciseId: x.id,
+              jlptLevel: x.jlptLevel,
+              register: x.register,
+              promptVi: x.promptVi,
+              aiRole: rp.aiRole,
+              userRole: rp.userRole,
+              goalVi: rp.goalVi,
+            },
+          ]
+        : [];
+    }),
+  };
+}
+
+/**
+ * "Thêm vào hàng ôn" (S13): one better sentence of the AI review becomes a personal phrase
+ * (origin 'speaking', AI suggested) at the head of the lesson queue. Each line once.
+ */
+export function addSpeakingPhrase(
+  ctx: ServiceContext,
+  attemptId: number,
+  req: SpeakingPhraseAddRequest,
+): { itemId: string } {
+  const a = getAttempt(ctx, attemptId);
+  const x = getExercise(ctx, a.exerciseId);
+  const review = a.aiResult as unknown as RoleplayReview | null;
+  if (x.kind !== 'roleplay' || !review?.better?.[req.index]) {
+    throw new AppError(404, 'SUGGESTION_NOT_FOUND', `No suggestion ${req.index}`);
+  }
+  const u = userSchema.userItems;
+  const taken = ctx.user
+    .select()
+    .from(u)
+    .where(eq(u.origin, 'speaking'))
+    .all()
+    .some((row) => row.data.attemptId === attemptId && row.data.index === req.index);
+  if (taken) throw new AppError(409, 'ALREADY_ADDED', 'This sentence is already added');
+  const itemId = `u:${randomUUID()}`;
+  ctx.user
+    .insert(u)
+    .values({
+      itemId,
+      origin: 'speaking',
+      data: {
+        attemptId,
+        index: req.index,
+        situation: x.promptVi,
+        recorded: req.recorded,
+        correct: req.correct,
+        aiSuggested: true,
+      },
+      createdAt: ctx.now().toISOString(),
+    })
+    .run();
+  registerPersonalPhrase(ctx, itemId);
+  return { itemId };
 }

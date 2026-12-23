@@ -16,7 +16,8 @@ import { T } from './texts';
 const chatOf = (c: Context) => String(c.chat?.id ?? '');
 
 function questionText(q: TestQuestion, i: number, n: number): string {
-  const p = q.prompt;
+  // the session quiz only has 漢字読み / 表記 questions, which always carry a prompt
+  const p = q.prompt ?? { before: '', target: q.textJa ?? '', after: '', sentenceId: null };
   const sentence = `${esc(p.before)}<u><b>${esc(p.target)}</b></u>${esc(p.after)}`;
   return [
     `${esc(T.quiz.progress(i + 1, n))} · ${esc(T.quiz.type[q.questionType] ?? q.questionType)}`,
@@ -61,7 +62,7 @@ async function sendResult(
   for (const q of wrong) {
     lines.push(
       T.quiz.wrongLine(
-        q.prompt.target,
+        q.prompt?.target ?? q.textJa ?? '',
         q.choices[q.answer] ?? '',
         q.choice === null ? null : (q.choices[q.choice] ?? null),
       ),

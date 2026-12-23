@@ -163,3 +163,170 @@
       よろしくお願いいたします。
   source: ai-draft
   reviewed: false
+
+# --- Phần 2 (specs.md S19 "Chi tiết (e)", 2026-12-23) --------------------------------------------------
+
+- id: x:mail-incident-first-report
+  kind: email
+  jlptLevel: N3
+  tracks: [brse]
+  register: formal-written
+  title: "Báo sự cố lần đầu (障害の第一報)"
+  promptVi: >
+    Báo gấp 田中様: từ 10 giờ sáng nay người dùng không đăng nhập được trên môi trường production.
+    Nguyên nhân đang điều tra, phạm vi ảnh hưởng là toàn bộ người dùng. Hẹn 12 giờ báo tiếp.
+  checklist:
+    - "Có tiêu đề nêu rõ là báo sự cố (第一報)"
+    - "Nêu hiện tượng và thời điểm bắt đầu (10 giờ, không đăng nhập được)"
+    - "Nêu phạm vi ảnh hưởng (toàn bộ người dùng)"
+    - "Nói nguyên nhân đang điều tra và hẹn giờ báo tiếp (12 giờ)"
+    - "Xin lỗi vì gây phiền hà"
+  modelAnswers:
+    - |
+      件名：【障害第一報】本番環境でログインできない事象について
+
+      田中様
+
+      お世話になっております。ABC社の〇〇です。
+      本日10時頃より、本番環境でユーザーがログインできない事象が発生しております。
+      影響範囲は全ユーザーです。現在、原因を調査しております。
+      12時に改めてご報告いたします。
+      ご迷惑をおかけし、大変申し訳ございません。
+  source: ai-draft
+  reviewed: false
+
+- id: x:mail-schedule-meeting
+  kind: email
+  jlptLevel: N3
+  tracks: [brse]
+  register: formal-written
+  title: "Xin lịch họp, đưa 3 lựa chọn"
+  promptVi: >
+    Muốn họp 1 tiếng với 田中様 để xác nhận spec màn thanh toán. Đưa 3 lựa chọn: thứ Hai 10 giờ,
+    thứ Ba 14 giờ, thứ Tư 15 giờ (tuần sau). Họp online, sẽ gửi link sau.
+  checklist:
+    - "Có tiêu đề"
+    - "Nêu mục đích họp (xác nhận spec màn thanh toán) và thời lượng (1 tiếng)"
+    - "Đưa đủ 3 lựa chọn thời gian"
+    - "Nói là họp online, link gửi sau"
+    - "Nhờ khách chọn lịch thuận tiện"
+  modelAnswers:
+    - |
+      件名：決済画面の仕様確認のお打ち合わせについて
+
+      田中様
+
+      お世話になっております。ABC社の〇〇です。
+      決済画面の仕様確認のため、1時間ほどお打ち合わせのお時間をいただけないでしょうか。
+      来週の以下の日時のうち、ご都合のよい時間をお知らせください。
+      ・月曜日 10:00～
+      ・火曜日 14:00～
+      ・水曜日 15:00～
+      オンラインでの実施を予定しており、URLは後ほどお送りいたします。
+      よろしくお願いいたします。
+  source: ai-draft
+  reviewed: false
+
+- id: x:mail-estimate-send
+  kind: email
+  jlptLevel: N3
+  tracks: [brse]
+  register: formal-written
+  title: "Gửi báo giá (見積) cho yêu cầu thay đổi"
+  promptVi: >
+    Gửi 田中様 bản báo giá cho yêu cầu thêm chức năng xuất PDF: 5 ngày công, file đính kèm. Nói
+    nếu khách đồng ý trước thứ Sáu thì có thể đưa vào bản release tháng sau.
+  checklist:
+    - "Có tiêu đề"
+    - "Nói gửi báo giá cho yêu cầu thêm chức năng xuất PDF"
+    - "Nêu số công (5 ngày công) và có file đính kèm"
+    - "Nêu điều kiện: đồng ý trước thứ Sáu thì vào release tháng sau"
+  modelAnswers:
+    - |
+      件名：PDF出力機能追加のお見積りについて
+
+      田中様
+
+      お世話になっております。ABC社の〇〇です。
+      ご依頼いただいたPDF出力機能の追加について、お見積りを添付いたしました。
+      工数は5人日を想定しております。
+      金曜日までにご承認いただけましたら、来月のリリースに含めることが可能です。
+      ご検討のほど、よろしくお願いいたします。
+  source: ai-draft
+  reviewed: false
+
+- id: x:mail-answer-question
+  kind: email
+  jlptLevel: N3
+  tracks: [brse]
+  register: formal-written
+  title: "Trả lời câu hỏi của khách"
+  promptVi: >
+    田中様 hỏi vì sao màn danh sách hiển thị chậm. Trả lời: do mỗi lần đều đọc toàn bộ dữ liệu; sẽ
+    sửa để chỉ đọc 50 dòng mỗi trang, dự kiến xong trong tuần này.
+  checklist:
+    - "Có tiêu đề (trả lời câu hỏi)"
+    - "Cảm ơn vì câu hỏi / nói đang trả lời về việc gì"
+    - "Nêu nguyên nhân (đọc toàn bộ dữ liệu mỗi lần)"
+    - "Nêu cách sửa (50 dòng mỗi trang) và thời hạn (trong tuần này)"
+  modelAnswers:
+    - |
+      件名：Re: 一覧画面の表示速度について
+
+      田中様
+
+      お世話になっております。ABC社の〇〇です。
+      お問い合わせいただいた一覧画面の表示速度について、回答いたします。
+      原因は、表示のたびに全データを読み込んでいることでした。
+      1ページあたり50件のみ読み込むように修正し、今週中に対応完了の予定です。
+      引き続きよろしくお願いいたします。
+  source: ai-draft
+  reviewed: false
+
+- id: x:mail-handover
+  kind: email
+  jlptLevel: N3
+  tracks: [brse]
+  register: formal-written
+  title: "Báo đổi người phụ trách"
+  promptVi: >
+    Báo 田中様: từ tháng 4, người phụ trách dự án đổi từ 佐藤 sang bạn. 佐藤 vẫn hỗ trợ đến hết
+    tháng 4. Chào hỏi và mong được giúp đỡ.
+  checklist:
+    - "Có tiêu đề"
+    - "Nêu thay đổi: từ tháng 4, 佐藤 → mình"
+    - "Nói 佐藤 vẫn hỗ trợ đến hết tháng 4"
+    - "Chào hỏi, mong được giúp đỡ (よろしくお願いいたします)"
+  modelAnswers:
+    - |
+      件名：担当者変更のご連絡
+
+      田中様
+
+      お世話になっております。ABC社の〇〇です。
+      4月より、本プロジェクトの担当が佐藤から私に変わりました。
+      4月末までは佐藤もサポートいたします。
+      至らない点もあるかと存じますが、どうぞよろしくお願いいたします。
+  source: ai-draft
+  reviewed: false
+
+- id: x:mail-request-access
+  kind: email
+  jlptLevel: N4
+  tracks: [brse]
+  register: business-chat
+  title: "Xin quyền truy cập (chat với khách)"
+  promptVi: >
+    Nhắn chat cho 田中さん (khách): cần quyền truy cập vào môi trường test (検証環境) để kiểm tra
+    lỗi. Nhờ cấp trong hôm nay nếu được.
+  checklist:
+    - "Nói cần quyền truy cập môi trường test"
+    - "Nêu lý do (kiểm tra lỗi)"
+    - "Nhờ cấp trong hôm nay nếu được, lịch sự"
+  modelAnswers:
+    - |
+      お疲れ様です。不具合の確認のため、検証環境へのアクセス権限をいただけないでしょうか。
+      可能でしたら、本日中にお願いできますと助かります。
+      よろしくお願いいたします。
+  source: ai-draft
+  reviewed: false

@@ -10,11 +10,13 @@ import {
 } from './items';
 import { brseTermsSchema, curriculumSchema, migrationSchema, syllabusSchema } from './meta';
 import { hanVietOverrideSchema, kanjiOverrideSchema, vocabOverrideSchema } from './overrides';
+import { bankQuestionSchema } from './questions';
 
 export * from './common';
 export * from './items';
 export * from './meta';
 export * from './overrides';
+export * from './questions';
 
 /** Every kind of YAML file under content/, with the schema of the whole file. */
 export const CONTENT_FILE_KINDS = {
@@ -25,6 +27,7 @@ export const CONTENT_FILE_KINDS = {
   templates: z.array(templateSchema),
   passages: z.array(passageSchema),
   exercises: z.array(exerciseSchema),
+  questions: z.array(bankQuestionSchema),
   'kanji-overrides': z.array(kanjiOverrideSchema),
   'vocab-overrides': z.array(vocabOverrideSchema),
   'han-viet': z.array(hanVietOverrideSchema),
@@ -51,6 +54,7 @@ export function contentKindForPath(relativePath: string): ContentFileKind | null
       templates: 'templates',
       passages: 'passages',
       exercises: 'exercises',
+      questions: 'questions',
       'kanji-overrides': 'kanji-overrides',
       'vocab-overrides': 'vocab-overrides',
       'syllabus-n5': 'syllabus',
@@ -68,6 +72,7 @@ export function contentKindForPath(relativePath: string): ContentFileKind | null
     ['templates/', 'templates'],
     ['passages/', 'passages'],
     ['exercises/', 'exercises'],
+    ['questions/', 'questions'],
     ['overrides/kanji/', 'kanji-overrides'],
     ['overrides/meanings-vi/', 'vocab-overrides'],
     ['syllabus/', 'syllabus'],

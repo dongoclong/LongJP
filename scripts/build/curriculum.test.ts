@@ -88,13 +88,14 @@ describe('addCurriculum', () => {
     state.addLink('p:one', 'g:a', 'requires');
     state.addLink('p:both', 'g:a', 'requires');
     state.addLink('p:both', 'g:b', 'requires');
-    const lesson = (number: number, grammar: string[]) => ({
+    const lesson = (number: number, grammar: string[], phrases?: string[]) => ({
       number,
       title: 'Bài',
       grammar: grammar.map((id) => ({ id, pattern: id })),
       rules: [],
       kanji: [],
       vocab: [],
+      phrases,
     });
     const file = {
       level: 'N5',
@@ -113,5 +114,61 @@ describe('addCurriculum', () => {
     const key = (id: string) => state.items.get(id)?.sortKey ?? '';
     expect(key('p:one') > key('g:a') && key('p:one') < key('g:b')).toBe(true);
     expect(key('p:none')).toMatch(/^0-Z-/); // no grammar link: after the last lesson, as before
+  });
+
+  it('puts phrases listed under a lesson there, after the ones placed by their grammar (S19 b)', () => {
+    const state = new BuildState();
+    const base = {
+      jlptLevel: 'N4' as const,
+      tracks: ['brse' as const],
+      register: 'business-spoken' as const,
+      skills: [],
+      tags: [],
+      sortKey: '1-1-x',
+      reviewed: false,
+      deprecated: false,
+      source: 'ai-draft',
+    };
+    state.addItem({ ...base, id: 'g:a', type: 'grammar' }, 'grammar', {});
+    for (const id of ['p:use-a', 'p:brse', 'p:moved'])
+      state.addItem({ ...base, id, type: 'phrase' }, 'phrases', { ja: id });
+    state.addLink('p:use-a', 'g:a', 'requires');
+    state.addLink('p:moved', 'g:a', 'requires'); // listed elsewhere: the list wins
+    const file = {
+      level: 'N4',
+      frame: 'f',
+      source: 'ai-draft',
+      reviewed: false,
+      lessons: [
+        {
+          number: 26,
+          title: 'A',
+          grammar: [{ id: 'g:a', pattern: 'a' }],
+          rules: [],
+          kanji: [],
+          vocab: [],
+          phrases: ['p:brse'],
+        },
+        {
+          number: 27,
+          title: 'B',
+          grammar: [],
+          rules: [],
+          kanji: [],
+          vocab: [],
+          phrases: ['p:moved', 'p:gone'],
+        },
+      ],
+    } as unknown as CurriculumContent;
+    addCurriculum(state, [file], {} as WordIndex);
+    expect(
+      state.lessonItems.filter((e) => e.kind === 'phrase').map((e) => [e.lessonId, e.itemId]),
+    ).toEqual([
+      ['l:n4-26', 'p:use-a'],
+      ['l:n4-26', 'p:brse'],
+      ['l:n4-27', 'p:moved'],
+      ['l:n4-27', null],
+    ]);
+    expect(state.report.errors).toEqual(['l:n4-27: phrase p:gone is not in this build']);
   });
 });

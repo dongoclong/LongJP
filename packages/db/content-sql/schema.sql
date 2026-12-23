@@ -106,6 +106,24 @@ CREATE TABLE `items` (
 
 CREATE INDEX `items_type_level` ON `items` (`type`,`jlpt_level`,`sort_key`);
 
+CREATE TABLE `jlpt_questions` (
+	`id` text PRIMARY KEY NOT NULL,
+	`type` text NOT NULL,
+	`section` text,
+	`jlpt_level` text NOT NULL,
+	`register` text NOT NULL,
+	`tracks` text NOT NULL,
+	`item_id` text,
+	`data` text NOT NULL,
+	`answer` integer,
+	`explanation_vi` text NOT NULL,
+	`sort_key` text NOT NULL,
+	`reviewed` integer NOT NULL,
+	`source` text NOT NULL
+);
+
+CREATE INDEX `jlpt_questions_level_type` ON `jlpt_questions` (`jlpt_level`,`type`,`sort_key`);
+
 CREATE TABLE `kanji` (
 	`item_id` text PRIMARY KEY NOT NULL,
 	`char` text NOT NULL,

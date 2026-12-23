@@ -1,0 +1,505 @@
+# Mẫu câu BrSE – phần 2 (specs.md S19 "Chi tiết (e)"): thêm cho 報連相, họp, email, kính ngữ.
+# Cùng quy ước với content/phrases/brse.yaml. Toàn bộ là NHÁP do agent soạn (source: ai-draft, reviewed: false),
+# không chép sách hay tài liệu khách hàng; tên người/công ty là giả định. Duyệt ở Cài đặt → Duyệt nội dung → tab
+# Mẫu câu. Câu dùng một mẫu ngữ pháp rõ ràng được gắn vào bài của mẫu đó (`phrases:` trong content/curriculum).
+
+# --- 報連相 – báo cáo, liên lạc, trao đổi ------------------------------------------------------------
+
+- id: p:task-kanryou
+  tracks: [brse]
+  jlptLevel: N4
+  register: business-spoken
+  situation: "Báo leader: task được giao đã xong"
+  ja: "担当のタスクが完了しました。"
+  vi: "Task tôi phụ trách đã xong."
+  accepted: ["担当のタスクが終わりました。"]
+  altRegisters:
+    - { register: casual, ja: "タスク、終わったよ。" }
+  tags: [horenso]
+  source: ai-draft
+  reviewed: false
+
+- id: p:review-onegai-dekimasu-ka
+  tracks: [brse]
+  jlptLevel: N4
+  register: business-spoken
+  situation: "Nhờ đàn anh review code"
+  ja: "コードのレビューをお願いできますか。"
+  vi: "Anh có thể review code giúp tôi được không ạ?"
+  accepted: ["レビューをお願いできますか。"]
+  tags: [horenso]
+  source: ai-draft
+  reviewed: false
+
+- id: p:maniawanai-kanousei
+  tracks: [brse]
+  jlptLevel: N3
+  register: business-spoken
+  situation: "Báo rủi ro sớm cho leader: có khả năng không kịp hạn"
+  ja: "締め切りに間に合わない可能性があります。"
+  vi: "Có khả năng không kịp hạn chót."
+  tags: [horenso]
+  source: ai-draft
+  reviewed: false
+
+- id: p:kyou-juu-ni-okurimasu
+  tracks: [brse]
+  jlptLevel: N4
+  register: business-spoken
+  situation: "Hứa với leader: trong hôm nay sẽ gửi tài liệu"
+  ja: "資料は今日中にお送りします。"
+  vi: "Tài liệu tôi sẽ gửi trong hôm nay."
+  accepted: ["今日中に資料をお送りします。"]
+  tags: [horenso]
+  source: ai-draft
+  reviewed: false
+
+- id: p:dochira-wo-yuusen
+  tracks: [brse]
+  jlptLevel: N4
+  register: business-spoken
+  situation: "Xin chỉ thị: nên ưu tiên sửa bug hay làm chức năng mới"
+  ja: "バグの修正と新機能、どちらを優先すればよろしいでしょうか。"
+  vi: "Sửa bug và chức năng mới, tôi nên ưu tiên việc nào ạ?"
+  accepted: ["バグ修正と新機能、どちらを優先すればいいでしょうか。"]
+  tags: [horenso]
+  source: ai-draft
+  reviewed: false
+
+- id: p:gen-in-ga-wakarimashita
+  tracks: [brse]
+  jlptLevel: N4
+  register: business-spoken
+  situation: "Báo đã tìm ra nguyên nhân lỗi: do file cấu hình sai"
+  ja: "原因が分かりました。設定ファイルの誤りでした。"
+  vi: "Đã tìm ra nguyên nhân. Do file cấu hình bị sai."
+  accepted: ["原因が分かりました。設定ファイルのミスでした。"]
+  tags: [horenso]
+  source: ai-draft
+  reviewed: false
+
+- id: p:eikyou-hani
+  tracks: [brse]
+  jlptLevel: N3
+  register: business-spoken
+  situation: "Báo phạm vi ảnh hưởng của bug: chỉ màn hình đăng nhập"
+  ja: "影響範囲はログイン画面だけです。"
+  vi: "Phạm vi ảnh hưởng chỉ ở màn hình đăng nhập."
+  accepted: ["影響範囲はログイン画面のみです。"]
+  tags: [horenso]
+  source: ai-draft
+  reviewed: false
+
+- id: p:a-an-de-susumete-mo
+  tracks: [brse]
+  jlptLevel: N4
+  register: business-spoken
+  situation: "Xin ý kiến leader: tiến hành theo phương án A có được không"
+  ja: "A案で進めてもよろしいでしょうか。"
+  vi: "Tôi tiến hành theo phương án A có được không ạ?"
+  accepted: ["A案で進めてもいいでしょうか。"]
+  tags: [horenso]
+  source: ai-draft
+  reviewed: false
+
+- id: p:nen-no-tame-kyouyuu
+  tracks: [brse]
+  jlptLevel: N4
+  register: business-spoken
+  situation: "Chia sẻ thông tin cho cả team cho chắc"
+  ja: "念のため、共有いたします。"
+  vi: "Để cho chắc, tôi xin chia sẻ."
+  accepted: ["念のため、共有します。"]
+  tags: [horenso]
+  source: ai-draft
+  reviewed: false
+
+- id: p:kongo-no-taiou
+  tracks: [brse]
+  jlptLevel: N3
+  register: business-spoken
+  situation: "Báo cáo sau sự cố: đề xuất cách phòng tránh"
+  ja: "今後は、リリース前に必ずダブルチェックするようにします。"
+  vi: "Từ nay trước khi release chúng tôi sẽ luôn kiểm tra chéo."
+  accepted: ["今後は、リリースの前に必ずダブルチェックするようにします。"]
+  tags: [horenso]
+  source: ai-draft
+  reviewed: false
+
+# --- Họp ------------------------------------------------------------------------------------------
+
+- id: p:honjitsu-no-agenda
+  tracks: [brse]
+  jlptLevel: N4
+  register: business-spoken
+  situation: "Mở đầu buổi họp: hôm nay có ba nội dung"
+  ja: "本日の議題は三つです。"
+  vi: "Hôm nay có ba nội dung."
+  accepted: ["本日のアジェンダは三つです。"]
+  tags: [meeting]
+  source: ai-draft
+  reviewed: false
+
+- id: p:nanika-go-iken
+  tracks: [brse]
+  jlptLevel: N4
+  register: business-spoken
+  situation: "Hỏi cả phòng họp: có ý kiến gì không"
+  ja: "何かご意見はありますか。"
+  vi: "Mọi người có ý kiến gì không ạ?"
+  accepted: ["何かご意見はございますか。"]
+  tags: [meeting, keigo]
+  source: ai-draft
+  reviewed: false
+
+- id: p:a-an-no-hou-ga
+  tracks: [brse]
+  jlptLevel: N4
+  register: business-spoken
+  situation: "Nêu ý kiến mềm: tôi nghĩ phương án A tốt hơn"
+  ja: "私はA案のほうがいいと思います。"
+  vi: "Tôi nghĩ phương án A tốt hơn."
+  accepted: ["A案のほうがいいと思います。"]
+  tags: [meeting]
+  source: ai-draft
+  reviewed: false
+
+- id: p:nokori-wa-jikai
+  tracks: [brse]
+  jlptLevel: N4
+  register: business-spoken
+  situation: "Hết giờ họp: phần còn lại để lần sau"
+  ja: "時間になりましたので、残りは次回にしましょう。"
+  vi: "Đã hết giờ nên phần còn lại để lần sau nhé."
+  accepted: ["時間になったので、残りは次回にしましょう。"]
+  tags: [meeting]
+  source: ai-draft
+  reviewed: false
+
+- id: p:gijiroku-wa-nochihodo
+  tracks: [brse]
+  jlptLevel: N4
+  register: business-spoken
+  situation: "Cuối buổi họp: biên bản sẽ gửi qua mail sau"
+  ja: "議事録は後ほどメールでお送りします。"
+  vi: "Biên bản họp tôi sẽ gửi qua mail sau."
+  accepted: ["議事録は後でメールでお送りします。"]
+  tags: [meeting, email]
+  source: ai-draft
+  reviewed: false
+
+- id: p:koe-wa-kikoete-imasu-ka
+  tracks: [brse]
+  jlptLevel: N4
+  register: business-spoken
+  situation: "Họp online: hỏi mọi người có nghe rõ không"
+  ja: "声は聞こえていますか。"
+  vi: "Mọi người có nghe thấy tiếng tôi không ạ?"
+  accepted: ["私の声は聞こえていますか。"]
+  tags: [meeting]
+  source: ai-draft
+  reviewed: false
+
+- id: p:gamen-wo-kyouyuu
+  tracks: [brse]
+  jlptLevel: N4
+  register: business-spoken
+  situation: "Họp online: xin phép chia sẻ màn hình"
+  ja: "画面を共有してもよろしいでしょうか。"
+  vi: "Tôi chia sẻ màn hình có được không ạ?"
+  accepted: ["画面を共有してもいいでしょうか。"]
+  tags: [meeting]
+  source: ai-draft
+  reviewed: false
+
+- id: p:to-iu-imi-deshou-ka
+  tracks: [brse]
+  jlptLevel: N4
+  register: business-spoken
+  situation: "Hỏi lại ý khách: có phải là thay đổi spec không"
+  ja: "それは、仕様を変更するという意味でしょうか。"
+  vi: "Ý anh là thay đổi spec phải không ạ?"
+  accepted: ["仕様を変更するという意味でしょうか。"]
+  tags: [meeting]
+  source: ai-draft
+  reviewed: false
+
+- id: p:jikai-wa-ikaga
+  tracks: [brse]
+  jlptLevel: N4
+  register: business-spoken
+  situation: "Chốt lịch họp lần sau: thứ Hai tuần sau được không"
+  ja: "次回の会議は、来週の月曜日でいかがでしょうか。"
+  vi: "Buổi họp lần sau vào thứ Hai tuần sau có được không ạ?"
+  accepted: ["次の会議は、来週の月曜日でいかがでしょうか。"]
+  tags: [meeting]
+  source: ai-draft
+  reviewed: false
+
+- id: p:kangaesasete-itadakemasu-ka
+  tracks: [brse]
+  jlptLevel: N3
+  register: business-spoken
+  situation: "Khách hỏi gấp – xin thêm thời gian suy nghĩ"
+  ja: "少し考えさせていただけますか。"
+  vi: "Cho phép tôi suy nghĩ thêm một chút được không ạ?"
+  accepted: ["少し検討させていただけますか。"]
+  altRegisters:
+    - { register: casual, ja: "ちょっと考えさせて。" }
+  tags: [meeting, keigo]
+  source: ai-draft
+  reviewed: false
+
+# --- Email ----------------------------------------------------------------------------------------
+
+- id: p:otoiawase-no-ken
+  tracks: [brse]
+  jlptLevel: N3
+  register: formal-written
+  situation: "Mở đầu mail trả lời câu hỏi của khách"
+  ja: "お問い合わせいただいた件について、回答いたします。"
+  vi: "Về việc anh đã hỏi, tôi xin trả lời như sau."
+  accepted: ["お問い合わせの件について、回答いたします。"]
+  tags: [email]
+  source: ai-draft
+  reviewed: false
+
+- id: p:nichiji-ikaga
+  tracks: [brse]
+  jlptLevel: N4
+  register: formal-written
+  situation: "Đề xuất lịch họp trong mail: thứ Tư 14 giờ"
+  ja: "来週水曜日の14時はいかがでしょうか。"
+  vi: "14 giờ thứ Tư tuần sau có được không ạ?"
+  accepted: ["来週の水曜日14時はいかがでしょうか。"]
+  tags: [email]
+  source: ai-draft
+  reviewed: false
+
+- id: p:go-kakunin-itadaki-arigatou
+  tracks: [brse]
+  jlptLevel: N4
+  register: formal-written
+  situation: "Mở đầu mail: cảm ơn khách đã kiểm tra"
+  ja: "ご確認いただき、ありがとうございます。"
+  vi: "Cảm ơn anh đã kiểm tra."
+  accepted: ["ご確認いただきありがとうございます。"]
+  tags: [email, keigo]
+  source: ai-draft
+  reviewed: false
+
+- id: p:go-fumei-na-ten
+  tracks: [brse]
+  jlptLevel: N3
+  register: formal-written
+  situation: "Cuối mail: có gì chưa rõ xin cứ hỏi"
+  ja: "ご不明な点がございましたら、お気軽にお問い合わせください。"
+  vi: "Nếu có điểm nào chưa rõ, xin cứ thoải mái liên hệ."
+  accepted: ["ご不明な点がありましたら、お気軽にお問い合わせください。"]
+  tags: [email, keigo]
+  source: ai-draft
+  reviewed: false
+
+- id: p:naiyou-wo-kakunin-sasete
+  tracks: [brse]
+  jlptLevel: N3
+  register: formal-written
+  situation: "Trong mail: xin xác nhận lại nội dung cho chắc"
+  ja: "念のため、内容を確認させてください。"
+  vi: "Để cho chắc, cho phép tôi xác nhận lại nội dung."
+  tags: [email]
+  source: ai-draft
+  reviewed: false
+
+- id: p:mou-sukoshi-ojikan
+  tracks: [brse]
+  jlptLevel: N3
+  register: formal-written
+  situation: "Báo khách cần thêm thời gian để trả lời"
+  ja: "回答までもう少しお時間をいただけますでしょうか。"
+  vi: "Anh có thể cho tôi thêm chút thời gian để trả lời được không ạ?"
+  accepted: ["回答までもう少しお時間をいただけますか。"]
+  tags: [email, keigo]
+  source: ai-draft
+  reviewed: false
+
+- id: p:shiyou-henkou-ni-tomonai
+  tracks: [brse]
+  jlptLevel: N3
+  register: formal-written
+  situation: "Thông báo cho khách: do thay đổi spec nên đổi lịch"
+  ja: "仕様変更に伴い、スケジュールを変更いたします。"
+  vi: "Do thay đổi spec, chúng tôi sẽ thay đổi lịch."
+  accepted: ["仕様変更に伴って、スケジュールを変更いたします。"]
+  tags: [email]
+  source: ai-draft
+  reviewed: false
+
+- id: p:yoroshiku-otsutae
+  tracks: [brse]
+  jlptLevel: N4
+  register: formal-written
+  situation: "Cuối mail: nhờ gửi lời hỏi thăm đến anh Tanaka"
+  ja: "田中様にもよろしくお伝えください。"
+  vi: "Xin gửi lời hỏi thăm đến anh Tanaka."
+  tags: [email, keigo]
+  source: ai-draft
+  reviewed: false
+
+- id: p:kenmei-henkou
+  tracks: [brse]
+  jlptLevel: N3
+  register: formal-written
+  situation: "Mail báo đổi người phụ trách"
+  ja: "4月より、担当が田中から私に変わりました。"
+  vi: "Từ tháng 4, người phụ trách đã đổi từ anh Tanaka sang tôi."
+  accepted: ["4月から、担当が田中から私に変わりました。"]
+  tags: [email]
+  source: ai-draft
+  reviewed: false
+
+- id: p:shuusei-kanryou-no-go-houkoku
+  tracks: [brse]
+  jlptLevel: N3
+  register: formal-written
+  situation: "Mail báo đã sửa xong, nhờ khách kiểm tra lại"
+  ja: "修正が完了しましたので、ご確認をお願いいたします。"
+  vi: "Đã sửa xong, xin anh kiểm tra lại giúp."
+  accepted: ["修正が完了しましたので、ご確認お願いいたします。"]
+  tags: [email, horenso]
+  source: ai-draft
+  reviewed: false
+
+# --- Kính ngữ -------------------------------------------------------------------------------------
+
+- id: p:onsha-ni-ukagaimasu
+  tracks: [brse]
+  jlptLevel: N4
+  register: business-spoken
+  situation: "Hẹn khách: chiều mai tôi sẽ đến công ty anh"
+  ja: "明日の午後、御社に伺います。"
+  vi: "Chiều mai tôi sẽ đến quý công ty."
+  accepted: ["明日の午後、御社にお伺いします。"]
+  altRegisters:
+    - { register: neutral, ja: "明日の午後、そちらの会社に行きます。" }
+  tags: [keigo]
+  source: ai-draft
+  reviewed: false
+
+- id: p:go-zonji-deshou-ka
+  tracks: [brse]
+  jlptLevel: N4
+  register: business-spoken
+  situation: "Hỏi khách có biết việc này chưa"
+  ja: "この件はご存じでしょうか。"
+  vi: "Anh đã biết việc này chưa ạ?"
+  altRegisters:
+    - { register: neutral, ja: "この件を知っていますか。" }
+  tags: [keigo]
+  source: ai-draft
+  reviewed: false
+
+- id: p:meshiagatte-kudasai
+  tracks: [brse]
+  jlptLevel: N4
+  register: business-spoken
+  situation: "Mời khách dùng trà/bánh"
+  ja: "どうぞ召し上がってください。"
+  vi: "Mời anh dùng ạ."
+  altRegisters:
+    - { register: neutral, ja: "どうぞ食べてください。" }
+  tags: [keigo]
+  source: ai-draft
+  reviewed: false
+
+- id: p:ossharu-toori
+  tracks: [brse]
+  jlptLevel: N4
+  register: business-spoken
+  situation: "Đồng ý với khách trong họp: đúng như anh nói"
+  ja: "おっしゃるとおりです。"
+  vi: "Đúng như anh nói ạ."
+  accepted: ["おっしゃる通りです。"]
+  altRegisters:
+    - { register: neutral, ja: "言うとおりです。" }
+  tags: [keigo, meeting]
+  source: ai-draft
+  reviewed: false
+
+- id: p:choudai-itashimasu
+  tracks: [brse]
+  jlptLevel: N3
+  register: business-spoken
+  situation: "Nhận danh thiếp của khách"
+  ja: "頂戴いたします。"
+  vi: "Tôi xin nhận ạ."
+  altRegisters:
+    - { register: neutral, ja: "もらいます。" }
+  tags: [keigo]
+  source: ai-draft
+  reviewed: false
+
+- id: p:watashi-ga-mairimasu
+  tracks: [brse]
+  jlptLevel: N4
+  register: business-spoken
+  situation: "Khách cần người đến hỗ trợ – nói tôi sẽ đến"
+  ja: "私が参ります。"
+  vi: "Tôi sẽ đến ạ."
+  altRegisters:
+    - { register: neutral, ja: "私が行きます。" }
+  tags: [keigo]
+  source: ai-draft
+  reviewed: false
+
+- id: p:gaishutsu-shite-orimasu
+  tracks: [brse]
+  jlptLevel: N4
+  register: business-spoken
+  situation: "Nghe điện thoại: trưởng phòng Tanaka đang ra ngoài"
+  ja: "部長の田中は、ただいま外出しております。"
+  vi: "Trưởng phòng Tanaka hiện đang ra ngoài ạ."
+  accepted: ["田中はただいま外出しております。"]
+  altRegisters:
+    - { register: neutral, ja: "田中部長は今、出かけています。" }
+  tags: [keigo, chat-phone]
+  source: ai-draft
+  reviewed: false
+
+- id: p:kashikomarimashita
+  tracks: [brse]
+  jlptLevel: N3
+  register: business-spoken
+  situation: "Nhận yêu cầu của khách: tôi đã rõ"
+  ja: "かしこまりました。"
+  vi: "Tôi đã rõ ạ."
+  altRegisters:
+    - { register: neutral, ja: "分かりました。" }
+  tags: [keigo]
+  source: ai-draft
+  reviewed: false
+
+- id: p:moushitsutaemasu
+  tracks: [brse]
+  jlptLevel: N3
+  register: business-spoken
+  situation: "Nhận lời nhắn cho đồng nghiệp: tôi sẽ chuyển lời cho Tanaka"
+  ja: "田中に申し伝えます。"
+  vi: "Tôi sẽ chuyển lời cho Tanaka."
+  accepted: ["田中に伝えておきます。"]
+  tags: [keigo, chat-phone]
+  source: ai-draft
+  reviewed: false
+
+- id: p:goran-kudasai
+  tracks: [brse]
+  jlptLevel: N4
+  register: business-spoken
+  situation: "Thuyết trình: mời mọi người xem màn hình"
+  ja: "こちらの画面をご覧ください。"
+  vi: "Mời mọi người xem màn hình này."
+  altRegisters:
+    - { register: neutral, ja: "この画面を見てください。" }
+  tags: [keigo, meeting]
+  source: ai-draft
+  reviewed: false

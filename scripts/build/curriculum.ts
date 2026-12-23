@@ -93,6 +93,7 @@ export function formatCurriculumYaml(c: CurriculumContent, header: string[]): st
       `    kanji: [${l.kanji.map(q).join(', ')}]`,
       `    vocab:${l.vocab.length ? '' : ' []'}`,
       ...l.vocab.map((v) => `      - { form: ${q(v.form)}, reading: ${q(v.reading)} }`),
+      ...(l.phrases?.length ? [`    phrases: [${l.phrases.map(q).join(', ')}]`] : []),
     );
   }
   return `${lines.join('\n')}\n`;
@@ -106,9 +107,14 @@ const KIND_ORDER = { rule: 0, kanji: 1, vocab: 2, grammar: 3, phrase: 4 } as con
 
 /**
  * S19 (a): a phrase that requires grammar points goes into the lesson of the last of them (in
- * curriculum order). Phrases requiring no grammar of the curriculum are not placed.
+ * curriculum order); S19 (b): phrases listed under a lesson go there (after those), whatever they
+ * require. Other phrases are not placed.
  */
-function phrasesByLesson(state: BuildState, ordered: { lessonId: string; grammar: string[] }[]) {
+function phrasesByLesson(
+  state: BuildState,
+  ordered: { lessonId: string; grammar: string[]; phrases: string[] }[],
+) {
+  const listed = new Set(ordered.flatMap((l) => l.phrases));
   const position = new Map<string, number>();
   ordered.forEach((l, i) => {
     for (const g of l.grammar) if (!position.has(g)) position.set(g, i);
@@ -116,6 +122,7 @@ function phrasesByLesson(state: BuildState, ordered: { lessonId: string; grammar
   const last = new Map<string, number>();
   for (const link of state.links.values()) {
     if (link.kind !== 'requires' || state.items.get(link.fromId)?.type !== 'phrase') continue;
+    if (listed.has(link.fromId)) continue;
     const at = position.get(link.toId);
     if (at !== undefined) last.set(link.fromId, Math.max(at, last.get(link.fromId) ?? -1));
   }
@@ -123,6 +130,14 @@ function phrasesByLesson(state: BuildState, ordered: { lessonId: string; grammar
   for (const [phrase, at] of last) {
     const lessonId = ordered[at]?.lessonId;
     if (lessonId) out.set(lessonId, [...(out.get(lessonId) ?? []), phrase]);
+  }
+  // listed by hand (S19 b): after the ones placed by their grammar
+  for (const l of ordered) {
+    if (l.phrases.length) out.set(l.lessonId, [...(out.get(l.lessonId) ?? []), ...l.phrases]);
+    for (const id of l.phrases) {
+      if (state.items.get(id)?.type !== 'phrase')
+        state.report.errors.push(`${l.lessonId}: phrase ${id} is not in this build`);
+    }
   }
   return out;
 }
@@ -143,6 +158,7 @@ export function addCurriculum(
       file.lessons.map((l) => ({
         lessonId: idOf(file.level, l.number),
         grammar: l.grammar.map((g) => g.id),
+        phrases: l.phrases ?? [],
       })),
     ),
   );

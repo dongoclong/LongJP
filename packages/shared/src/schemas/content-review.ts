@@ -5,7 +5,15 @@
 import { z } from 'zod';
 
 /** Kinds of content/ files the screen reviews, in tab order. */
-export const REVIEW_KINDS = ['rules', 'grammar', 'phrases', 'passages', 'exercises'] as const;
+export const REVIEW_KINDS = [
+  'rules',
+  'grammar',
+  'phrases',
+  'passages',
+  'exercises',
+  'culture',
+  'questions',
+] as const;
 export type ReviewKind = (typeof REVIEW_KINDS)[number];
 
 export const contentDraftSchema = z.object({

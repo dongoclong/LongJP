@@ -10,6 +10,8 @@ import {
   kanjidicReadingText,
   kanjiReadingQuestion,
   katakanaToHiragana,
+  type ListeningSection,
+  type MockSection,
   normalizeKana,
   type TestQuestionType,
 } from '@nihongo/shared';
@@ -28,11 +30,28 @@ import {
 /** What test_answers.question stores. The right option never leaves the server before hand-in. */
 export interface StoredQuestion {
   questionType: TestQuestionType;
-  prompt: { before: string; target: string; after: string; sentenceId: string | null };
+  /** 漢字読み / 表記 only; bank questions carry textJa / passage / script instead. */
+  prompt: { before: string; target: string; after: string; sentenceId: string | null } | null;
   choices: string[];
+  /** Right option, 0-based. */
   answer: number;
-  /** Card made due when the answer is wrong (S10.1). */
+  /** Card made due when the answer is wrong (S10.1): the first that exists, or each with dueEach. */
   dueCardTypes: CardType[];
+  dueEach?: boolean;
+  // --- mock tests (specs.md S19 "Chi tiết (h)") ---
+  section?: MockSection;
+  listening?: ListeningSection;
+  textJa?: string;
+  passage?: { key: string; title: string | null; text: string };
+  script?: {
+    speakers: { id: string; name: string; voice?: string }[];
+    lines: { speaker: string; ja: string }[];
+    questionJa: string;
+  };
+  spokenChoices?: boolean;
+  explanationVi?: string | null;
+  /** Bank question (q:…) or passage question (rd:…#qN) – to prefer unused ones next time. */
+  bankId?: string;
 }
 
 const HAN = /[㐀-鿿豈-﫿々]/u;

@@ -1,0 +1,290 @@
+# Mẹo N3 (specs.md S19 "Chi tiết (d)"). Nháp do agent soạn – chờ Long duyệt (reviewed: false → chưa vào Lesson).
+# Như content/rules/n4.yaml: bộ thủ tìm theo `match.kanji.component` (KRADFILE: 扌 = 扎, 忄 = 忙, 礻 = 礼,
+# 阝 trái = 阡); chữ chỉ trùng nét → exceptions. Âm On trong ghi chú chép từ content.db (KANJIDIC2).
+# Bài của mỗi mẹo: `rules:` trong content/curriculum/n3.yaml.
+
+# --- Bộ thủ chỉ nghĩa (business §5.1) ---------------------------------------------------------------------
+
+- id: r:radical-hand
+  ruleType: semantic-radical
+  jlptLevel: N3
+  tracks: [jlpt]
+  register: neutral
+  title: "Bộ 扌 (tài gảy) – chữ về động tác của tay"
+  explanationVi: >
+    扌 bên trái là dạng thu gọn của 手 (tay). Chữ có 扌 thường là động tác làm bằng tay: 持 (cầm – N4),
+    指 (chỉ, ngón tay), 打 (đánh), 投 (ném), 押 (ấn, đẩy), 探 (tìm), 払 (trả tiền). Đọc mô tả thao tác
+    trên màn hình (ボタンを押す) sẽ gặp liên tục.
+  match:
+    kanji: { component: "扎" }
+  examples:
+    - { item: "k:指", note: "chỉ, ngón tay" }
+    - { item: "k:押", note: "ấn, đẩy" }
+    - { item: "k:投", note: "ném" }
+  exceptions: []
+  question:
+    promptVi: "Bộ 扌 bên trái chữ 押, 指 chỉ gì?"
+    input: vi
+    accepted: ["tay", "bàn tay"]
+  source: ai-draft
+  reviewed: false
+
+- id: r:radical-heart-side
+  ruleType: semantic-radical
+  jlptLevel: N3
+  tracks: [jlpt]
+  register: neutral
+  title: "Bộ 忄 (tâm đứng) – 心 đứng bên trái"
+  explanationVi: >
+    忄 là 心 (lòng) khi đứng bên trái chữ. Nghĩa vẫn là tâm trạng, tính cách: 性 (tính), 情 (tình),
+    忙 (bận – lòng rối), 怖 (sợ), 慣 (quen). Cùng nhóm với mẹo bộ 心 ở N4.
+  match:
+    kanji: { component: "忙" }
+  examples:
+    - { item: "k:性", note: "tính, bản tính" }
+    - { item: "k:情", note: "tình, cảm xúc" }
+    - { item: "k:忙", note: "bận" }
+  exceptions: []
+  question:
+    promptVi: "忄 bên trái chữ 情, 性 là dạng đứng của bộ nào?"
+    input: vi
+    accepted: ["tâm", "心", "lòng"]
+  source: ai-draft
+  reviewed: false
+
+- id: r:radical-altar
+  ruleType: semantic-radical
+  jlptLevel: N3
+  tracks: [jlpt, life]
+  register: neutral
+  title: "Bộ 礻 (thị) – chữ về thần, lễ, phúc"
+  explanationVi: >
+    礻 bên trái là dạng thu gọn của 示 (bàn thờ, điều thần báo). Chữ có 礻 thường về thần linh, lễ
+    nghi, may mắn: 社 (đền, xã – N4), 神 (thần), 祖 (tổ tiên), 福 (phúc), 礼 (lễ). Đừng nhầm với 衤
+    (áo) có thêm một chấm.
+  match:
+    kanji: { component: "礼" }
+  examples:
+    - { item: "k:神", note: "thần" }
+    - { item: "k:福", note: "phúc" }
+    - { item: "k:礼", note: "lễ" }
+  exceptions:
+    - { item: "k:杯", note: "chén, ly – phần bên phải là 不, không phải bộ 礻" }
+  question:
+    promptVi: "Bộ 礻 trong 神, 福 liên quan đến gì?"
+    input: vi
+    accepted: ["thần", "thần linh", "lễ", "thờ cúng"]
+  source: ai-draft
+  reviewed: false
+
+- id: r:radical-hill
+  ruleType: semantic-radical
+  jlptLevel: N3
+  tracks: [jlpt]
+  register: neutral
+  title: "Bộ 阝 bên trái (phụ) – đồi, bậc, lên xuống"
+  explanationVi: >
+    阝 đứng bên trái là 阜 (gò đất, bậc). Chữ có nó thường về độ cao, ranh giới, lên xuống: 降 (xuống),
+    限 (giới hạn), 険 (hiểm trở), 陽 (phía có nắng của đồi), 院 (viện – N4). 阝 bên phải là bộ khác
+    (邑 – vùng đất: 部, 都).
+  match:
+    kanji: { component: "阡" }
+  examples:
+    - { item: "k:降", note: "xuống (xe, mưa)" }
+    - { item: "k:限", note: "giới hạn" }
+    - { item: "k:険", note: "hiểm, nguy hiểm" }
+  exceptions: []
+  question:
+    promptVi: "阝 đứng bên trái chữ (降, 限) có nghĩa gốc là gì?"
+    input: vi
+    accepted: ["đồi", "gò đất", "bậc", "gò"]
+  source: ai-draft
+  reviewed: false
+
+- id: r:radical-strike
+  ruleType: semantic-radical
+  jlptLevel: N3
+  tracks: [jlpt]
+  register: neutral
+  title: "Bộ 攵 (phộc) – tác động, làm cho"
+  explanationVi: >
+    攵 bên phải là bàn tay cầm gậy: tác động, làm cho thay đổi. 教 (dạy – N4), 政 (chính trị – cai
+    quản), 放 (thả), 散 (tản ra), 敗 (thua), 数 (đếm). Chữ có 夂 phía dưới (冬, 処) trông giống nhưng
+    là bộ khác.
+  match:
+    kanji: { component: "攵" }
+  examples:
+    - { item: "k:放", note: "thả, buông" }
+    - { item: "k:散", note: "tản ra" }
+    - { item: "k:政", note: "chính trị" }
+  exceptions:
+    - { item: "k:冬", note: "mùa đông – phần trên là 夂, không phải 攵" }
+    - { item: "k:処", note: "xử – 夂, không phải 攵" }
+  question:
+    promptVi: "Bộ 攵 bên phải chữ 放, 散 gợi nghĩa gì?"
+    input: vi
+    accepted: ["tác động", "đánh", "làm cho"]
+  source: ai-draft
+  reviewed: false
+
+# --- Thành phần chỉ âm (business §5.1) -----------------------------------------------------------------
+
+- id: r:phonetic-hou
+  ruleType: phonetic-component
+  jlptLevel: N3
+  tracks: [jlpt]
+  register: neutral
+  title: "Thành phần 方 → âm On ホウ"
+  explanationVi: >
+    方 (ホウ) cho âm cho 放 (thả) và 訪 (thăm): cả ba đọc ホウ. 族, 旅, 遊 trông có phần giống 方 nhưng
+    đó là hình lá cờ, không cho âm ホウ.
+  component: "k:方"
+  match:
+    kanji: { component: "方" }
+  examples:
+    - { item: "k:方", note: "ホウ" }
+    - { item: "k:放", note: "ホウ" }
+    - { item: "k:訪", note: "ホウ" }
+  exceptions:
+    - { item: "k:族", note: "ゾク" }
+    - { item: "k:旅", note: "リョ" }
+    - { item: "k:遊", note: "ユウ, ユ" }
+  question:
+    promptVi: "放 và 訪 có phần 方 – âm On là gì?"
+    input: kana
+    accepted: ["ほう"]
+  source: ai-draft
+  reviewed: false
+
+- id: r:phonetic-han
+  ruleType: phonetic-component
+  jlptLevel: N3
+  tracks: [jlpt]
+  register: neutral
+  title: "Thành phần 反 → âm On ハン (返 là ngoại lệ)"
+  explanationVi: >
+    飯 (cơm) đọc ハン theo phần 反. Nhưng 返 (trả lại) đọc ヘン – cùng nghĩa "quay lại" với 反 mà âm
+    đã đổi. Học theo cặp: 反 ハン / 返 ヘン.
+  examples:
+    - { item: "k:反", note: "ハン" }
+    - { item: "k:飯", note: "ハン" }
+  exceptions:
+    - { item: "k:返", note: "ヘン" }
+  question:
+    promptVi: "飯 có phần 反 – âm On là gì?"
+    input: kana
+    accepted: ["はん"]
+  source: ai-draft
+  reviewed: false
+
+- id: r:phonetic-seki
+  ruleType: phonetic-component
+  jlptLevel: N3
+  tracks: [jlpt, brse]
+  register: neutral
+  title: "Thành phần 責 → âm On セキ"
+  explanationVi: >
+    責 (trách – trách nhiệm) và 積 (tích – tích lũy) cùng đọc セキ. Ở chỗ làm: 責任 (trách nhiệm),
+    見積 (báo giá, ước tính) gặp hằng ngày.
+  examples:
+    - { item: "k:責", note: "セキ" }
+    - { item: "k:積", note: "セキ" }
+  exceptions: []
+  question:
+    promptVi: "責 và 積 có chung phần 責 – âm On là gì?"
+    input: kana
+    accepted: ["せき"]
+  source: ai-draft
+  reviewed: false
+
+# --- Ngữ pháp dễ nhầm (business §5.3) --------------------------------------------------------------------
+
+- id: r:grammar-suru-naru
+  ruleType: grammar-confusable
+  jlptLevel: N3
+  tracks: [jlpt, brse]
+  register: neutral
+  title: "～にする / ～になる: mình quyết hay tự thành"
+  explanationVi: >
+    する = do mình quyết, mình cố gắng; なる = do người khác/hoàn cảnh quyết, hoặc tự thay đổi.
+    ことにする: tôi quyết định. ことになる: đã được quyết (công ty, cuộc họp) – báo việc ở chỗ làm hay dùng
+    ことになりました để không nhận là ý mình. ようにする: cố gắng để. ようになる: (dần dần) trở nên.
+  examples:
+    - { item: "g:koto-ni-suru", note: "mình quyết định" }
+    - { item: "g:koto-ni-naru", note: "được quyết định" }
+    - { item: "g:you-ni-suru", note: "cố gắng để" }
+    - { item: "g:you-ni-naru", note: "trở nên" }
+  exceptions: []
+  question:
+    promptVi: "Báo khách \"(Theo quyết định của công ty) lịch release đã được dời sang tuần sau\": リリースは 来週に 延期する ＿＿＿＿＿＿＿。"
+    input: kana
+    accepted: ["ことになりました"]
+  source: ai-draft
+  reviewed: false
+
+- id: r:grammar-wake-hazu
+  ruleType: grammar-confusable
+  jlptLevel: N3
+  tracks: [jlpt]
+  register: neutral
+  title: "わけだ và はずだ: kết luận và dự đoán"
+  explanationVi: >
+    はずだ: dựa vào căn cứ, đoán điều chưa xác nhận ("chắc chắn là… mới đúng"). わけだ: điều đã biết
+    giờ có lý do giải thích ("thảo nào", "hóa ra là vậy"). はずがない: không thể nào. わけではない: không
+    hẳn là.
+  examples:
+    - { item: "g:hazu", note: "chắc là (chưa xác nhận)" }
+    - { item: "g:wake-da", note: "thảo nào (đã hiểu lý do)" }
+    - { item: "g:hazu-ga-nai", note: "không thể nào" }
+  exceptions: []
+  question:
+    promptVi: "Biết đồng nghiệp sống 5 năm ở Nhật: \"Thảo nào tiếng Nhật giỏi vậy\" – 日本語が 上手な ＿＿＿＿ね。(わけだ / はずだ)"
+    input: kana
+    accepted: ["わけです", "わけだ"]
+  source: ai-draft
+  reviewed: false
+
+- id: r:grammar-guess
+  ruleType: grammar-confusable
+  jlptLevel: N3
+  tracks: [jlpt, brse]
+  register: neutral
+  title: "Có vẻ: ようだ・みたいだ・らしい"
+  explanationVi: >
+    ようだ: phán đoán từ điều mình thấy/cảm nhận (văn viết, lịch sự). みたいだ: giống ようだ nhưng là
+    văn nói thân mật – không dùng trong mail cho khách. らしい: phán đoán từ thông tin nghe được, mình
+    đứng ngoài. Báo cáo với cấp trên: ～ようです.
+  examples:
+    - { item: "g:you-da-guess", note: "ようだ: tự mình thấy, lịch sự" }
+    - { item: "g:mitai-like", note: "みたいだ: văn nói" }
+    - { item: "g:rashii-hearsay", note: "らしい: nghe được" }
+  exceptions: []
+  question:
+    promptVi: "Báo cấp trên \"Server có vẻ đang chậm\" (tự mình thấy, lịch sự): サーバーが 遅い ＿＿＿＿。"
+    input: kana
+    accepted: ["ようです"]
+  source: ai-draft
+  reviewed: false
+
+- id: r:grammar-hearsay
+  ruleType: grammar-confusable
+  jlptLevel: N3
+  tracks: [jlpt, brse]
+  register: neutral
+  title: "Truyền lời: そうだ・とのことだ・ということだ・って"
+  explanationVi: >
+    Thuật lại lời người khác: そうだ (nghe nói – N4), ということだ (nghe nói, văn viết), とのことだ (truyền
+    lời nhắn, rất hay dùng ở chỗ làm: 田中さんから、遅れるとのことです), って (văn nói thân mật). Báo cấp
+    trên/khách dùng とのことです; nói với bạn bè dùng って.
+  examples:
+    - { item: "g:sou-hearsay", note: "nghe nói" }
+    - { item: "g:to-no-koto-da", note: "truyền lời nhắn – chỗ làm" }
+    - { item: "g:to-iu-koto-da", note: "nghe nói – văn viết" }
+    - { item: "g:tte", note: "văn nói" }
+  exceptions: []
+  question:
+    promptVi: "Chuyển lời anh Tanaka cho trưởng phòng: \"Anh Tanaka nhắn là sẽ đến muộn 10 phút\": 田中さんから、10分 遅れる ＿＿＿＿＿＿。"
+    input: kana
+    accepted: ["とのことです"]
+  source: ai-draft
+  reviewed: false

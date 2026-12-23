@@ -7,6 +7,7 @@ import type { ContentDraft } from '@nihongo/shared';
 import type { ReactNode } from 'react';
 import { JapaneseText } from '@/components/common/JapaneseText';
 import { vi } from '@/i18n/vi';
+import { QuestionPreview } from './QuestionPreview';
 
 const t = vi.contentReview.fields;
 type Json = Record<string, unknown>;
@@ -30,6 +31,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 const Ja = ({ children }: { children: string }) => <JapaneseText>{children}</JapaneseText>;
 
 export function DraftPreview({ draft }: { draft: ContentDraft }) {
+  if (draft.kind === 'questions') return <QuestionPreview data={draft.data} />;
   const d = draft.data;
   const explanation = str(d.explanationVi);
   const structure = str(d.structure);
@@ -49,9 +51,71 @@ export function DraftPreview({ draft }: { draft: ContentDraft }) {
   const sentence = typeof d.ja === 'string' && situation ? d.ja : null;
   const accepted = strings(d.accepted);
   const altRegisters = list(d.altRegisters);
+  // culture stories (business 7.1)
+  const story = str(d.storyVi);
+  const outcome = str(d.outcomeVi);
+  const lesson = str(d.lessonVi);
+  const sayings = story ? list(d.phrases) : [];
+  const dos = strings(d.dos);
+  const donts = strings(d.donts);
+  const quiz = story && typeof d.quiz === 'object' && d.quiz ? (d.quiz as Json) : null;
 
   return (
     <div className="flex flex-col gap-3">
+      {story && (
+        <Section title={t.story}>
+          {str(d.titleJa) && <Ja>{String(d.titleJa)}</Ja>}
+          <p className="whitespace-pre-wrap">{story}</p>
+        </Section>
+      )}
+      {outcome && (
+        <Section title={t.outcome}>
+          <p className="whitespace-pre-wrap">{outcome}</p>
+        </Section>
+      )}
+      {lesson && (
+        <Section title={t.lesson}>
+          <p className="whitespace-pre-wrap">{lesson}</p>
+        </Section>
+      )}
+      {sayings.length > 0 && (
+        <Section title={t.phrases}>
+          <ul className="flex flex-col gap-1">
+            {sayings.map((p) => (
+              <li key={String(p.ja)}>
+                <Ja>{String(p.ja)}</Ja>
+                <span className="text-muted-foreground"> – {String(p.vi ?? '')}</span>{' '}
+                <span className="text-xs text-muted-foreground">{String(p.register ?? '')}</span>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
+      {(dos.length > 0 || donts.length > 0) && (
+        <Section title={`${t.dos} / ${t.donts}`}>
+          <ul className="flex flex-col gap-0.5 text-sm">
+            {dos.map((x) => (
+              <li key={`do-${x}`}>✓ {x}</li>
+            ))}
+            {donts.map((x) => (
+              <li key={`dont-${x}`}>✗ {x}</li>
+            ))}
+          </ul>
+        </Section>
+      )}
+      {quiz && (
+        <Section title={t.quiz}>
+          <p>{String(quiz.situationVi ?? '')}</p>
+          <ol className="flex list-decimal flex-col gap-0.5 pl-5 text-sm">
+            {strings(quiz.choices).map((c, i) => (
+              <li key={c} className={i + 1 === quiz.answer ? 'font-semibold' : undefined}>
+                <Ja>{c}</Ja>
+              </li>
+            ))}
+          </ol>
+          <p className="text-sm text-muted-foreground">{String(quiz.explanationVi ?? '')}</p>
+        </Section>
+      )}
       {situation && (
         <Section title={t.situation}>
           <p>{situation}</p>

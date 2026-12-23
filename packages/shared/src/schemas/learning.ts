@@ -109,6 +109,15 @@ export const itemDetailSchema = z.object({
       altRegisters: z.array(z.object({ register: z.string(), ja: z.string() })),
     })
     .optional(),
+  /** Culture story (business 7.1): what the lesson card shows before its quiz. */
+  culture: z
+    .object({
+      title: z.string(),
+      titleJa: z.string().nullable(),
+      lessonVi: z.string(),
+      phrases: z.array(z.object({ ja: z.string(), vi: z.string(), register: z.string() })),
+    })
+    .optional(),
   kanji: z
     .object({
       char: z.string(),

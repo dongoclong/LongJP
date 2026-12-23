@@ -50,6 +50,7 @@ lessons:
       - { form: "頭", reading: "あたま" }
       - { form: "新しい", reading: "あたらしい" }
       - { form: "あちら", reading: "あちら" }
+    phrases: ["p:otsukaresama-desu"]
   - number: 2
     title: "Đồ vật trên bàn làm việc"
     grammar:
@@ -171,6 +172,7 @@ lessons:
       - { form: "おいしい", reading: "おいしい" }
       - { form: "多い", reading: "おおい" }
       - { form: "起きる", reading: "おきる" }
+    phrases: ["p:kaigi-wo-hajimemasu", "p:kaigi-otsukaresama", "p:ryoukai-shimashita", "p:osaki-ni-shitsurei"]
   - number: 5
     title: "Đi công tác"
     grammar:
@@ -521,6 +523,7 @@ lessons:
       - { form: "その", reading: "その" }
       - { form: "そば", reading: "そば" }
       - { form: "空", reading: "そら" }
+    phrases: ["p:ima-yoroshii-desu-ka"]
   - number: 14
     title: "Nhờ vả lịch sự"
     grammar:
@@ -594,6 +597,7 @@ lessons:
       - { form: "強い", reading: "つよい" }
       - { form: "手", reading: "て" }
       - { form: "テープ", reading: "テープ" }
+    phrases: ["p:shitsumon-ga-arimasu"]
   - number: 16
     title: "Trình tự công việc"
     grammar:

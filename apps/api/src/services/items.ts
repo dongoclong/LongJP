@@ -197,6 +197,15 @@ export function getGrammar(ctx: ServiceContext, itemId: string): GrammarData | u
   };
 }
 
+/** A culture story (business 7.1, specs.md S19 f). */
+export function getCulture(ctx: ServiceContext, itemId: string) {
+  return ctx.content
+    .select()
+    .from(s.cultureStories)
+    .where(eq(s.cultureStories.itemId, itemId))
+    .get();
+}
+
 /** A phrase of content/phrases (specs.md S19): situation, the sentence, accepted variants. */
 export function getPhrase(ctx: ServiceContext, itemId: string) {
   return ctx.content.select().from(s.phrases).where(eq(s.phrases.itemId, itemId)).get();
@@ -358,6 +367,13 @@ export function getItemDetail(ctx: ServiceContext, id: string): ItemDetail | und
         vi: content.vi,
         altRegisters: content.altRegisters,
       };
+  const story = indexed.type === 'culture' ? getCulture(ctx, id) : undefined;
+  const culture = story && {
+    title: story.title,
+    titleJa: story.titleJa,
+    lessonVi: story.lessonVi,
+    phrases: story.dialogue,
+  };
   const requires = ctx.index.requires.get(id) ?? [];
   const confusable = ctx.index.confusable.get(id) ?? [];
   const rules = [...ruleNotes.keys()];
@@ -392,5 +408,6 @@ export function getItemDetail(ctx: ServiceContext, id: string): ItemDetail | und
     ...(grammar && { grammar }),
     ...(rule && { rule }),
     ...(phrase && { phrase }),
+    ...(culture && { culture }),
   };
 }

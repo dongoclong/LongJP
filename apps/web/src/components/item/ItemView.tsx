@@ -166,6 +166,15 @@ export function ItemHeading({ item, children }: { item: ItemDetailDto; children?
     main = <span className="text-xl font-semibold">{item.rule.title}</span>;
   } else if (item.phrase) {
     main = <JapaneseText className="text-2xl">{item.phrase.correct}</JapaneseText>;
+  } else if (item.culture) {
+    main = (
+      <div className="flex flex-col gap-1">
+        <span className="text-xl font-semibold">{item.culture.title}</span>
+        {item.culture.titleJa && (
+          <JapaneseText className="text-muted-foreground">{item.culture.titleJa}</JapaneseText>
+        )}
+      </div>
+    );
   }
   return (
     <header className="flex flex-col gap-3">
@@ -196,9 +205,22 @@ export function ItemBody({
   /** Rule members being learned right now (lesson) – drawn in Ai. */
   highlight?: string[];
 }) {
-  const { kanji, vocab, grammar, rule, phrase } = item;
+  const { kanji, vocab, grammar, rule, phrase, culture } = item;
   return (
     <div className="flex flex-col gap-4">
+      {culture && (
+        <div className="flex flex-col gap-3">
+          <p className="rounded-md bg-sora-bg/60 p-4 whitespace-pre-wrap">{culture.lessonVi}</p>
+          <ul className="flex flex-col gap-1.5">
+            {culture.phrases.map((p) => (
+              <li key={p.ja} className="flex flex-col">
+                <JapaneseText className="text-lg">{p.ja}</JapaneseText>
+                <span className="text-sm text-muted-foreground">{p.vi}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       {phrase && (
         <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
           {phrase.situation && (

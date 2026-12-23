@@ -27,6 +27,8 @@ export const passageId = slugId('rd');
 export const templateId = slugId('t');
 /** Authored writing exercise (content/exercises); Tatoeba ones are x:tatoeba:<id>, built only. */
 export const exerciseId = slugId('x');
+/** JLPT-style test question (content/questions, specs.md S19 "Chi tiết (g)") – not a learning item. */
+export const jlptQuestionId = slugId('q');
 export const vocabId = z
   .string()
   .regex(/^v:(\d+|x-[a-z0-9-]+)$/, 'vocab ID must be "v:<ent_seq>" or "v:x-<slug>"');

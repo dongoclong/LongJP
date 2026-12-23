@@ -7,6 +7,8 @@ import { readFileSync } from 'node:fs';
 import { userSchema } from '@nihongo/db';
 import {
   type AiGrade,
+  speakingPhraseAddResponseSchema,
+  speakingScenariosSchema,
   writingAttemptSchema,
   writingNextResponseSchema,
   writingSummarySchema,
@@ -307,5 +309,65 @@ describe('S11', () => {
       const source = readFileSync(new URL(file, import.meta.url), 'utf8');
       expect(source, file).not.toMatch(/from ['"][^'"]*mining[^'"]*['"]/i);
     }
+  });
+});
+
+describe('Nói với AI (S19 c): scenarios + better sentences into the review queue (S13)', () => {
+  const reviewing = () =>
+    fakeAi({
+      roleplayReply: async () => ({
+        result: { reply_ja: 'かしこまりました。', done: true },
+        usage: FAKE_USAGE,
+      }),
+      reviewRoleplay: async () => ({
+        result: {
+          verdict: 'near',
+          summary_vi: 'Được.',
+          issues: [],
+          better: [
+            { turn: 1, original: 'コーヒーください', suggestion_ja: 'コーヒーを一つください。' },
+          ],
+          register_ok: true,
+        },
+        usage: FAKE_USAGE,
+      }),
+    });
+
+  it('lists only reviewed role-plays; AI off is reported', async () => {
+    const off = speakingScenariosSchema.parse(
+      (await setup(null).call('GET', '/roleplay/scenarios')).body,
+    );
+    expect(off.aiNotice).toBe('disabled');
+    const on = speakingScenariosSchema.parse(
+      (await setup(reviewing().provider).call('GET', '/roleplay/scenarios')).body,
+    );
+    expect(on.aiNotice).toBeNull();
+    expect(on.scenarios.map((x) => x.exerciseId)).toEqual(['x:example-roleplay']);
+    expect(on.scenarios[0]?.aiRole).toBeTruthy();
+  });
+
+  it('a better sentence becomes a personal phrase once, marked as AI suggested', async () => {
+    const { ctx, attempt, call } = setup(reviewing().provider);
+    const s = await attempt('POST', '/roleplay/start', { exerciseId: 'x:example-roleplay' });
+    await attempt('POST', `/roleplay/${s.attemptId}/turn`, { text: 'コーヒーください' });
+    await attempt('POST', `/roleplay/${s.attemptId}/finish`);
+    const body = { index: 0, recorded: 'コーヒーください', correct: 'コーヒーを一つください。' };
+    const r = await call('POST', `/roleplay/${s.attemptId}/phrases`, body);
+    expect(r.status, JSON.stringify(r.body)).toBe(200);
+    const { itemId } = speakingPhraseAddResponseSchema.parse(r.body);
+    const row = ctx.user
+      .select()
+      .from(userSchema.userItems)
+      .all()
+      .find((u) => u.itemId === itemId);
+    expect(row).toMatchObject({
+      origin: 'speaking',
+      data: { correct: 'コーヒーを一つください。', aiSuggested: true },
+    });
+    expect(ctx.index.items.get(itemId)?.type).toBe('phrase');
+    expect((await call('POST', `/roleplay/${s.attemptId}/phrases`, body)).status).toBe(409);
+    expect(
+      (await call('POST', `/roleplay/${s.attemptId}/phrases`, { ...body, index: 5 })).status,
+    ).toBe(404);
   });
 });

@@ -193,19 +193,19 @@ Long chốt 2026-12-20: muốn dùng khi Mac tắt; nền tảng **máy ảo Azu
 
 ## M7 – Nội dung N4, N3, BrSE + thi thử
 
-Long chốt 2026-12-20 (specs S19): làm **màn Duyệt nội dung** trước, rồi **track BrSE**; Culture do agent soạn nháp chung. Mỗi phần một PR.
+Long chốt 2026-12-20 (specs S19): làm **màn Duyệt nội dung** trước, rồi **track BrSE**; Culture do agent soạn nháp chung. Mỗi phần một PR – **Long đổi 2026-12-23: phần còn lại làm hết trên branch `m7-content`, một PR, mỗi mục một commit.**
 
 - [x] Màn Duyệt nội dung (`/content-review`): duyệt mẹo, ngữ pháp, bài đọc, đề viết nháp ngay trong app (PR `m7-content-review`, 2026-12-20)
 - [x] Track BrSE phần 1 (2026-12-20): mẫu câu học được (`phrase-recall` cho `content/phrases/`), nháp mẫu câu BrSE theo chủ đề, tab Mẫu câu ở màn duyệt (PR `m7-brse`) – 37 mẫu câu nháp chờ Long duyệt
 - [x] Track BrSE phần 2 (2026-12-20): từ IT theo giai đoạn (`content/brse/terms.yaml` → JMdict, 34 từ mới + gắn tag từ JLPT có sẵn; 11 từ không có trong JMdict được báo) – PR `m7-it-vocab`. Email/template: theo G6 (hoãn tới N3)
 - [x] Học để giao tiếp (business.md nguyên tắc 8, 2026-12-20): bài "dùng ngữ pháp trong tình huống" cho mỗi điểm ngữ pháp (2026-12-23, PR `m7-grammar-usage`): 210 mẫu câu nháp `p:use-<slug>` (`content/phrases/usage-n5|n4.yaml`, thẻ `phrase-recall`, `requires` ngữ pháp) – tự vào bài của ngữ pháp, nhóm "Mẫu câu" ở màn bài học; chờ Long duyệt ở tab Mẫu câu
-- [ ] Gắn mẫu câu vào bài giáo trình (`content/curriculum/*.yaml` thêm `phrases:`) – mẫu câu có `requires` ngữ pháp đã tự vào bài (S19 a); còn mẫu câu BrSE
-- [ ] Nói với AI (G8b) – đưa lên trước thi thử (thay hoãn tới N3 ở S18)
-- [ ] Danh sách + rule + checklist N4, rồi N3 (`complete: true` khi đủ)
-- [ ] Track BrSE: từ IT theo giai đoạn, email mẫu, câu họp, 報連相, kính ngữ
-- [ ] Culture: màn Culture + 15–20 câu chuyện (vài câu chuyện thật đã ẩn danh)
-- [ ] Ngân hàng câu hỏi cần duyệt (文脈規定, 言い換え, 用法, 文法, ★, 読解, 聴解) theo specs.md S10
-- [ ] Thi thử rút gọn 2 tuần + thi thử đầy đủ theo mốc (S9), màn kết quả so điểm sàn/điểm đỗ
+- [x] Gắn mẫu câu vào bài giáo trình (`content/curriculum/*.yaml` thêm `phrases:`) – mẫu câu có `requires` ngữ pháp tự vào bài (S19 a); 37 mẫu câu BrSE gắn tay theo ngữ pháp khó nhất (2026-12-23, branch `m7-content`)
+- [x] Nói với AI (G8b) – đưa lên trước thi thử (thay hoãn tới N3 ở S18) – 2026-12-23: tab "Nói với AI" ở màn Nói, dùng máy nhập vai của Luyện viết; micro = SpeechRecognition ja-JP của trình duyệt (Space), chữ sửa được trước khi gửi, AI đọc câu bằng TTS; câu AI gợi ý → item cá nhân từng câu (specs S19 "Chi tiết (c)")
+- [x] Danh sách + rule + checklist N4, rồi N3 (`complete: true` khi đủ) – 2026-12-23 (specs S19 "Chi tiết (d)"): danh sách + checklist có từ M6.5; nháp 11 mẹo N4 + 12 mẹo N3 (bộ thủ, thành phần chỉ âm, ngữ pháp dễ nhầm – gắn vào bài), **ngữ pháp N3 đủ 120 điểm** (`content/grammar/n3.yaml`), 120 mẫu câu tình huống N3 (`usage-n3.yaml`). `complete: true` để Long đặt khi duyệt khung ngữ pháp
+- [x] Track BrSE: từ IT theo giai đoạn, email mẫu, câu họp, 報連相, kính ngữ – 2026-12-23 (specs S19 "Chi tiết (e)"): +40 mẫu câu nháp (`brse-2.yaml`, gắn vào bài), +6 đề email nháp; template tài liệu G6 vẫn hoãn
+- [x] Culture: màn Culture + 15–20 câu chuyện (vài câu chuyện thật đã ẩn danh) – 2026-12-23 (specs S19 "Chi tiết (f)"): màn `/culture` (mở từ Đọc), trang truyện + quiz tự kiểm tra, thẻ `culture-quiz`, tab Văn hóa ở Duyệt nội dung; 19 truyện nháp hư cấu. Chuyện thật: Long thêm sau
+- [x] Ngân hàng câu hỏi cần duyệt (文脈規定, 言い換え, 用法, 文法, ★, 読解, 聴解) theo specs.md S10 – 2026-12-23 (specs S19 "Chi tiết (g)"): loại nội dung `content/questions/` (không phải item, bảng `jlpt_questions`), tab Câu hỏi JLPT ở Duyệt nội dung; 82 câu nháp N4 (24 文字・語彙, 26 文法 gồm 2 bài 文章の文法, 32 聴解 có kịch bản nhiều giọng). 読解 dùng bài đọc đã duyệt
+- [x] Thi thử rút gọn 2 tuần + thi thử đầy đủ theo mốc (S9), màn kết quả so điểm sàn/điểm đỗ – 2026-12-23 (specs S19 "Chi tiết (h)"): màn `/mock` (từ Thống kê), đề N5/N4/N3 theo cấu trúc jlpt.jp ghép từ câu đã duyệt (漢字読み/表記 sinh tự động, 読解 từ bài đọc đã duyệt), nghe TTS nhiều giọng một lần/câu, điểm ước tính từng phần so điểm sàn + tổng so điểm đỗ. Kiểm tra trên bản sao db (mọi câu N4 coi như đã duyệt): đề N4 đầy đủ 86 câu làm và nộp được. **Còn chờ:** Long duyệt câu hỏi thì mới thi thật
 
 **Xong khi:** làm được một đề thi thử N4 đầy đủ chỉ từ câu hỏi `reviewed: true`.
 **Không làm:** nội dung N2/N1 ngoài tag `spec`/`brse` (specs.md S8).
@@ -213,6 +213,12 @@ Long chốt 2026-12-20 (specs S19): làm **màn Duyệt nội dung** trước, r
 ---
 
 ## Đề xuất (agent ghi vào đây thay vì tự làm)
+
+- (M7, 2026-12-23) Thi thử: ô **ngày thi** trong Cài đặt để mở thi thử đầy đủ hằng tuần 6 tuần trước kỳ thi (S9); dòng "thi thử rút gọn đến hạn" trên Dashboard + thông báo; đồng hồ riêng từng phần như thi thật (hiện một đồng hồ chung).
+
+- (M7, 2026-12-23) Ngân hàng câu hỏi: sinh nhiễu tự động (文脈規定 cùng loại từ/cấp, 文法 từ nhóm dễ nhầm), ★ tách cụm bằng kuromoji + AI kiểm tra một thứ tự đúng (bảng S10) – M7 soạn sẵn đủ lựa chọn; nháp ngân hàng N5 và N3; bài đọc 情報検索 (bảng, thông báo) riêng cho thi thử.
+
+- (M7, 2026-12-23) Dòng "câu chuyện văn hóa chưa đọc / đọc đã lâu" trên Dashboard + thông báo (business mục 8, 10): cần lưu "đã đọc" trong user.db (migration mới).
 
 - (UI refresh, 2026-12-23) **Từ kana ghép nhầm mục JMdict** (N5 8 từ, N4 5 từ, N3 6 từ) – lộ ra khi dịch nghĩa Việt: よい → 宵 (chập tối), つける → 漬ける, どの → 殿, はく → 掃く, ほんとう → 本島, また → 股, よく → 欲, ほう → 報. N4 thêm 5: あ → 吾 (tôi), いっぱい → 一敗, かっこう → 滑降, こと → 琴, ぶどう → 武道. N3 thêm 6: しまい → 姉妹, で → 出 (sự ra), どうか → 同化, とん → 貪, ね → 根, バン → búi tóc. Long soát thêm 2026-12-23 (đã xóa nháp): N5 そば → 蕎麦 (cần 側 bên cạnh), N4 そう → 様 "trông có vẻ" (cần "như vậy"), N3 グランド → grand (cần sân vận động), たとえ → 例え (cần "dù cho"). Nghĩa thuộc entry khác nên không thêm vào nháp: コード "dây điện" (entry cord riêng), 付ける "bật đèn" (là 点ける). Thẻ học đang dạy sai nghĩa; không dịch các từ này. Long quyết: thêm override `form` + `reading` chỉ đúng mục (cùng việc "25 từ kana nhiều entry" bên dưới).
 - (UI refresh, 2026-12-23) **Từ cơ bản thiếu thẻ riêng** (Long soát): 枚, 冊 không có trong danh sách tanos N5 (chỉ có trong mẫu ngữ pháp g:counters); 速い cùng entry JMdict với 早い nên chỉ hiện ở "Cách viết khác" của 早い; おじさん xem mục "16 dòng list N5". Long quyết: thêm tay vào syllabus hay để vậy.

@@ -45,7 +45,7 @@ interface PassageRow {
 }
 
 /** Reviewed, not deprecated `reading` passages in content order (S18 G2, S8.2). */
-function reviewedPassages(ctx: ServiceContext, id?: string): PassageRow[] {
+export function reviewedPassages(ctx: ServiceContext, id?: string): PassageRow[] {
   const i = contentSchema.items;
   const p = contentSchema.passages;
   const where = [eq(i.reviewed, true), eq(i.deprecated, false), eq(p.kind, 'reading')];

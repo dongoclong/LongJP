@@ -197,6 +197,9 @@ export function StatsPage() {
         </>
       )}
 
+      <Link to={ROUTES.mock} className="self-start text-sm hover:underline">
+        {vi.mock.statsLink}
+      </Link>
       {levels.map((level) => (
         <Section key={level.level} title={t.coverage.title(level.level)}>
           {(['kanji', 'grammar', 'vocab'] as const).map((part) =>

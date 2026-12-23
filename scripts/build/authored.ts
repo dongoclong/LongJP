@@ -4,6 +4,7 @@
  * overrides for imported items with reviewed:false are dropped here.
  */
 import type {
+  BankQuestionContent,
   BrseTermsContent,
   CultureContent,
   CurriculumContent,
@@ -30,6 +31,7 @@ export interface AuthoredContent {
   templates: TemplateContent[];
   passages: PassageContent[];
   exercises: ExerciseContent[];
+  questions: BankQuestionContent[];
   kanjiOverrides: KanjiOverride[];
   vocabOverrides: VocabOverride[];
   hanViet: HanVietOverride[];
@@ -50,6 +52,7 @@ export function loadAuthoredContent(contentDir: string): AuthoredContent {
     templates: [],
     passages: [],
     exercises: [],
+    questions: [],
     kanjiOverrides: [],
     vocabOverrides: [],
     hanViet: [],
@@ -86,6 +89,9 @@ export function loadAuthoredContent(contentDir: string): AuthoredContent {
         break;
       case 'exercises':
         out.exercises.push(...parsed.data);
+        break;
+      case 'questions':
+        out.questions.push(...parsed.data);
         break;
       case 'kanji-overrides':
         out.kanjiOverrides.push(...parsed.data);

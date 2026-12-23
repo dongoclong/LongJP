@@ -6,7 +6,13 @@
  */
 import { readFileSync } from 'node:fs';
 import { contentSchema, contentSchemaSqlFile, migrateUserDb, openUserDb } from '@nihongo/db';
-import { passageSchema, phraseSchema } from '@nihongo/shared/content';
+import {
+  bankAnswer,
+  bankQuestionSchema,
+  cultureSchema,
+  passageSchema,
+  phraseSchema,
+} from '@nihongo/shared/content';
 import Database from 'better-sqlite3';
 import { drizzle } from 'drizzle-orm/better-sqlite3';
 import { parse as parseYaml } from 'yaml';
@@ -34,6 +40,8 @@ export interface ContentFixture {
   exercises?: Row[];
   passages?: Row[];
   phrases?: Row[];
+  cultureStories?: Row[];
+  jlptQuestions?: Row[];
 }
 
 const TABLES: Record<keyof ContentFixture, string> = {
@@ -57,6 +65,8 @@ const TABLES: Record<keyof ContentFixture, string> = {
   exercises: 'exercises',
   passages: 'passages',
   phrases: 'phrases',
+  cultureStories: 'culture_stories',
+  jlptQuestions: 'jlpt_questions',
 };
 
 const snake = (s: string) => s.replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`);
@@ -490,3 +500,97 @@ export const PHRASE_CONTENT: ContentFixture = (() => {
     })),
   };
 })();
+
+/** Culture stories of content/_examples/culture.yaml (reviewed by Long) – Culture screen (S19 f). */
+export const CULTURE_CONTENT: ContentFixture = (() => {
+  const raw = parseYaml(
+    readFileSync(new URL('../../../../content/_examples/culture.yaml', import.meta.url), 'utf8'),
+  ) as unknown[];
+  const stories = raw.map((r) => cultureSchema.parse(r));
+  return {
+    items: stories.map((c, n) =>
+      item(c.id, 'culture', `9-1-${n}`, {
+        jlptLevel: c.jlptLevel ?? null,
+        tracks: c.tracks,
+        register: c.register ?? 'neutral',
+        source: 'own',
+      }),
+    ),
+    cultureStories: stories.map((c) => ({
+      itemId: c.id,
+      topic: c.topic,
+      title: c.title,
+      titleJa: c.titleJa ?? null,
+      storyVi: c.storyVi,
+      outcomeVi: c.outcomeVi ?? null,
+      lessonVi: c.lessonVi,
+      dialogue: c.phrases,
+      dos: c.dos,
+      donts: c.donts,
+      phraseIds: c.phraseIds ?? [],
+      quiz: c.quiz,
+    })),
+  };
+})();
+
+/**
+ * JLPT mock tests (specs.md S19 "Chi tiết (h)"): N4 bank rows cloned from content/_examples/questions.yaml,
+ * `counts` per type (聴解 as `聴解:<section>`), marked reviewed for the test only. Listening clones of the
+ * 即時応答 example get a placeholder 4th choice where the part prints 4. 読解 comes from
+ * READING_CONTENT; words for 漢字読み / 表記 are left to the test.
+ */
+const BANK_BODY = [
+  'sentenceJa',
+  'targetJa',
+  'title',
+  'passageJa',
+  'choices',
+  'order',
+  'blanks',
+  'speakers',
+  'lines',
+  'questionJa',
+];
+export function mockBank(counts: Record<string, number>): Row[] {
+  const raw = parseYaml(
+    readFileSync(new URL('../../../../content/_examples/questions.yaml', import.meta.url), 'utf8'),
+  ) as unknown[];
+  const examples = raw.map((r) => bankQuestionSchema.parse(r));
+  const rows: Row[] = [];
+  for (const [key, n] of Object.entries(counts)) {
+    const [type, section] = key.split(':');
+    const example = examples.find((e) => e.type === type);
+    if (!example) throw new Error(`no example for ${key}`);
+    const printed = section && section !== '発話表現' && section !== '即時応答';
+    const q = (
+      example.type === '聴解' && section
+        ? {
+            ...example,
+            section,
+            choices: printed ? [...example.choices, 'placeholder'] : example.choices,
+          }
+        : example
+    ) as typeof example;
+    const record = q as unknown as Row;
+    for (let i = 0; i < n; i++) {
+      rows.push({
+        id: `q:mock-${rows.length}`,
+        type: q.type,
+        section: q.type === '聴解' ? q.section : null,
+        jlptLevel: 'N4',
+        register: q.register,
+        tracks: q.tracks,
+        itemId: q.grammar ?? null,
+        data: Object.fromEntries(
+          BANK_BODY.filter((k) => record[k] !== undefined).map((k) => [k, record[k]]),
+        ),
+        answer: q.type === '文章の文法' ? null : bankAnswer(q),
+        explanationVi: q.explanationVi,
+        sortKey: `2-${String(rows.length).padStart(4, '0')}`,
+        reviewed: true,
+        source: 'ai-draft',
+      });
+    }
+  }
+  return rows;
+}
