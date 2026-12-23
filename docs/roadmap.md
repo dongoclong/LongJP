@@ -201,7 +201,7 @@ Long chốt 2026-12-20 (specs S19): làm **màn Duyệt nội dung** trước, r
 - [x] Học để giao tiếp (business.md nguyên tắc 8, 2026-12-20): bài "dùng ngữ pháp trong tình huống" cho mỗi điểm ngữ pháp (2026-12-23, PR `m7-grammar-usage`): 210 mẫu câu nháp `p:use-<slug>` (`content/phrases/usage-n5|n4.yaml`, thẻ `phrase-recall`, `requires` ngữ pháp) – tự vào bài của ngữ pháp, nhóm "Mẫu câu" ở màn bài học; chờ Long duyệt ở tab Mẫu câu
 - [x] Gắn mẫu câu vào bài giáo trình (`content/curriculum/*.yaml` thêm `phrases:`) – mẫu câu có `requires` ngữ pháp tự vào bài (S19 a); 37 mẫu câu BrSE gắn tay theo ngữ pháp khó nhất (2026-12-23, branch `m7-content`)
 - [x] Nói với AI (G8b) – đưa lên trước thi thử (thay hoãn tới N3 ở S18) – 2026-12-23: tab "Nói với AI" ở màn Nói, dùng máy nhập vai của Luyện viết; micro = SpeechRecognition ja-JP của trình duyệt (Space), chữ sửa được trước khi gửi, AI đọc câu bằng TTS; câu AI gợi ý → item cá nhân từng câu (specs S19 "Chi tiết (c)")
-- [ ] Danh sách + rule + checklist N4, rồi N3 (`complete: true` khi đủ)
+- [x] Danh sách + rule + checklist N4, rồi N3 (`complete: true` khi đủ) – 2026-12-23 (specs S19 "Chi tiết (d)"): danh sách + checklist có từ M6.5; nháp 11 mẹo N4 + 12 mẹo N3 (bộ thủ, thành phần chỉ âm, ngữ pháp dễ nhầm – gắn vào bài), **ngữ pháp N3 đủ 120 điểm** (`content/grammar/n3.yaml`), 120 mẫu câu tình huống N3 (`usage-n3.yaml`). `complete: true` để Long đặt khi duyệt khung ngữ pháp
 - [ ] Track BrSE: từ IT theo giai đoạn, email mẫu, câu họp, 報連相, kính ngữ
 - [ ] Culture: màn Culture + 15–20 câu chuyện (vài câu chuyện thật đã ẩn danh)
 - [ ] Ngân hàng câu hỏi cần duyệt (文脈規定, 言い換え, 用法, 文法, ★, 読解, 聴解) theo specs.md S10
