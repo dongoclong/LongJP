@@ -8,13 +8,13 @@
 
 - **Milestone:** chen ngang M7 – **làm mới giao diện toàn app** (Long yêu cầu 2026-12-23). PR #20 `m7-it-vocab` đã merge.
 - **Branch:** `m7-ui-refresh-2` (PR #23 `m7-ui-refresh` đã merge 2026-12-23: S20 thẻ học dễ đọc, ADR 012 Gemini, nghĩa Việt nháp N5–N3, sửa build override/cách viết trên thẻ)
-- **Bước đang làm:** U1 – mockup 3 hướng màu đã vẽ, **chờ Long chọn**: https://claude.ai/artifact/AvAbGd2SoNrYBV8DRvRcVc (chỉ chủ tài khoản mở được). A = 藍 Ai tươi (giữ chàm + vở, thêm màu theo kỹ năng), B = 桜×抹茶 pastel ấm bo tròn, C = 夜 Yoru nền tối màu nổi. Mỗi hướng: Dashboard desktop + Ôn trên điện thoại (bấm Play để thử).
+- **U1 (xong 2026-12-23):** canvas mockup https://claude.ai/artifact/AvAbGd2SoNrYBV8DRvRcVc (chỉ chủ tài khoản mở được). A = 藍 Ai tươi (giữ chàm + vở, thêm màu theo kỹ năng), B = 桜×抹茶 pastel ấm bo tròn, C = 夜 Yoru nền tối màu nổi. Mỗi hướng: Dashboard desktop + Ôn trên điện thoại (bấm Play để thử).
   - **Long chốt 2026-12-23: bố cục A + màu B** → vẽ hàng "D" trên canvas (Dashboard desktop + mobile, Ôn mobile) cho Long duyệt. Dark mode: Long chưa trả lời → tạm giữ như design.md (theo hệ điều hành, có bản tối).
   - **Long duyệt bản D ("ok") 2026-12-23**; dark mode không trả lời → giữ theo hệ điều hành. Long bảo vẽ lại các tab khác trong menu (Ôn, Học, Nói, Đọc, Viết, Thống kê, Đào từ, Cài đặt) theo bản D → hàng E/F trên canvas, giữ nguyên nội dung/chức năng hiện có. **Đã vẽ xong 8 tab, chờ Long xem.** Mỗi tab có màu riêng ở nav + điểm nhấn: Hôm nay/Học/Viết matcha, Nói hồng, Đọc tím oải hương, Thống kê vàng bơ, Đào từ xanh trời, Cài đặt trung tính. Trang trống dùng sticker `ryu-sleeping`.
   - Long hỏi 2026-12-23 phần "thao tác mượt" có áp dụng không → **có, áp dụng cho bản D**: (1) tải trước dữ liệu trang khi rê chuột/focus link nav (`queryClient.prefetchQuery`) – chưa có; (2) skeleton đúng kích thước thay "đang tải" – chưa có; (3) chuyển câu mờ + trượt 8px và dấu ○ tự vẽ – **đã có** (`question-in`, `draw-mark`), giữ nguyên; (4) nav trái cao hết trang (sticky) – sửa ở U3; (5) mobile: nút chính to, ô nhập dính trên bàn phím – làm ở U4.
   - **Long đồng ý 5 ý "dễ học hơn" 2026-12-23** ("5 ý oke, triển khai đi") → ghi `docs/specs.md` S20: (1) Hán Việt từng chữ trên thẻ từ vựng, (2) câu ví dụ Tatoeba (ưu tiên có tiếng Việt), (3) sắp lại thẻ + nghĩa EN gọn, (4) Dashboard số to = cỡ lô, (5) dòng "Chờ duyệt" trên Dashboard. Câu "đặt API key để AI dịch nháp nghĩa Việt" Long chưa trả lời.
-- **Bước đang làm:** không – L1–L4 (S20) xong 2026-12-23, đã xem trên bản sao dữ liệu (content.db build lại vào thư mục tạm): 暑い có chip 暑 THỬ, 案内 có 案 AN/ÁN/YÊN + 内 NỘI, câu ví dụ có tiếng Việt khi Tatoeba có; Dashboard "10 mục mới · lô tiếp theo", "còn 1589 mục chờ học", "Chờ duyệt: 18 mẹo · 210 ngữ pháp · 37 mẫu câu · 12 bài đọc · 31 đề viết".
-- **Bước tiếp theo:** U2 sửa `docs/design.md` theo bản D (+ ghi S20 vào design) → code U3–U5. Long cần chạy `pnpm content:build` sau khi pull (cột mới `kanji_ref.han_viet`). Sau đó quay lại M7: bài "dùng ngữ pháp trong tình huống" (specs S19) → mẫu câu vào bài → Nói với AI → mẹo N4/N3 → thi thử → Culture.
+- **Bước đang làm:** không – U2 xong 2026-12-23 (`docs/design.md` viết lại theo bản D: bảng màu Washi + 5 vị Matcha/Sakura/Fuji/Kihada/Sora, màu theo tab, bo 14/20/24, bóng mềm, nút có gờ, nav 96px dính cao hết trang; màu tối là agent đề xuất, chờ Long xem).
+- **Bước tiếp theo:** U3 – `apps/web/src/styles/tokens.css` theo design.md §10 (đổi tên token cũ, không để 2 bộ), khung app/nav (màu theo tab, sticky), component chung (Button, Panel, Pill, Progress, Skeleton) → U4 → U5. Long cần chạy `pnpm content:build` sau khi pull (cột mới `kanji_ref.han_viet`). Sau đó quay lại M7: bài "dùng ngữ pháp trong tình huống" (specs S19) → mẫu câu vào bài → Nói với AI → mẹo N4/N3 → thi thử → Culture.
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -27,7 +27,7 @@ Hiện trạng (chụp 2026-12-23): gần như chỉ trắng/xám; nav trái ch�
 - [x] L3 Web
 - [x] L4 Hán Việt cho kanji ngoài bộ học: cột mới `kanji_ref.han_viet` (Unihan, build) → **cần `pnpm content:build`**; content.db cũ vẫn chạy (chỉ thiếu chip của chữ ngoài bộ học) Dashboard: số to = cỡ lô, dòng "Chờ duyệt" (S20 ý 4–5)
 - [x] U1 Canvas: 3 hướng màu (Dashboard + Review/Lesson + Giáo trình, desktop + mobile) → Long chọn
-- [ ] U2 `docs/design.md`: token màu/thành phần mới theo hướng đã chọn (+ cập nhật mockup cũ)
+- [x] U2 `docs/design.md`: token màu/thành phần mới theo hướng đã chọn (+ cập nhật mockup cũ)
 - [ ] U3 Code: `styles/tokens.css`, khung app (nav), component chung
 - [ ] U4 Code: từng nhóm màn (Dashboard, Giáo trình, Lesson/Review, Đọc/Viết/Nói, Thống kê/Streak/Cài đặt)
 - [ ] U5 Độ mượt: chuyển trang, skeleton, prefetch; e2e + checklist design.md §12; Long mở PR
