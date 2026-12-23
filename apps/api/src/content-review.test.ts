@@ -2,7 +2,7 @@
  * Duyệt nội dung (specs.md S19) through the HTTP API, on a temporary copy of real content files
  * (content/grammar/n4.yaml, content/passages/n5.yaml – drafts) and content/_examples (reviewed).
  */
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -30,6 +30,15 @@ function setup(withDir = true) {
   copy('content/passages/n5.yaml', 'passages/n5.yaml');
   copy('content/_examples/rules.yaml', 'rules/examples.yaml'); // reviewed + draft rules
   copy('content/ids.snapshot.txt', 'ids.snapshot.txt');
+  // passages count as never accepted, whatever the repo snapshot holds by now
+  const snapshot = path.join(dir, 'ids.snapshot.txt');
+  writeFileSync(
+    snapshot,
+    readFileSync(snapshot, 'utf8')
+      .split('\n')
+      .filter((line) => !line.startsWith('rd:'))
+      .join('\n'),
+  );
   const app = createApp(loadConfig({}), { contentDir: withDir ? dir : null });
   const call = async (method: string, p: string, body?: unknown) => {
     const res = await app.request(`/api/content-review${p}`, {
