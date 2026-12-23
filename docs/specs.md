@@ -672,7 +672,7 @@ Long chốt 2026-12-07 (brse-competency mục 6):
 ## S19. Nội dung N4, N3, BrSE + thi thử (M7)
 
 Long chốt 2026-12-20:
-- **Thứ tự:** (1) **màn Duyệt nội dung** trong app, (2) **track BrSE** (từ IT theo giai đoạn, email mẫu, câu họp, 報連相, kính ngữ), rồi mẹo N4/N3, ngân hàng câu hỏi dạng JLPT, thi thử, Culture. Mỗi phần một PR.
+- **Thứ tự:** (1) **màn Duyệt nội dung** trong app, (2) **track BrSE** (từ IT theo giai đoạn, email mẫu, câu họp, 報連相, kính ngữ), rồi mẹo N4/N3, ngân hàng câu hỏi dạng JLPT, thi thử, Culture. ~~Mỗi phần một PR.~~ **Long đổi 2026-12-23:** phần còn lại của M7 (sau PR `m7-grammar-usage`) làm trên **một branch `m7-content`, một PR**, mỗi mục một commit (hoặc vài commit) – không tách PR nhỏ.
 - **Culture:** agent soạn nháp tình huống chung (tên hư cấu, `ai-draft`, `reviewed: false`); Long thêm chuyện thật (đã ẩn danh) sau.
 - **Học để giao tiếp (business.md nguyên tắc 8, Long đồng ý 2026-12-20):** trước ngân hàng câu hỏi/thi thử làm ba việc: (a) mỗi điểm ngữ pháp có thêm bài **dùng trong tình huống** (đọc tình huống tiếng Việt → gõ cả câu dùng mẫu đó, chấm như `phrase-recall` S4.4), (b) **gắn mẫu câu vào bài giáo trình** để học xong ngữ pháp của bài có ngay câu giao tiếp dùng nó, (c) **Nói với AI** (G8b) đưa lên trước thi thử – thay quyết định hoãn tới N3 (S18) cho riêng phần này; Read-aloud và G4–G6 vẫn hoãn. Chi tiết từng việc chốt khi làm tới.
 

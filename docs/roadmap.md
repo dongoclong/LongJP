@@ -193,7 +193,7 @@ Long chốt 2026-12-20: muốn dùng khi Mac tắt; nền tảng **máy ảo Azu
 
 ## M7 – Nội dung N4, N3, BrSE + thi thử
 
-Long chốt 2026-12-20 (specs S19): làm **màn Duyệt nội dung** trước, rồi **track BrSE**; Culture do agent soạn nháp chung. Mỗi phần một PR.
+Long chốt 2026-12-20 (specs S19): làm **màn Duyệt nội dung** trước, rồi **track BrSE**; Culture do agent soạn nháp chung. Mỗi phần một PR – **Long đổi 2026-12-23: phần còn lại làm hết trên branch `m7-content`, một PR, mỗi mục một commit.**
 
 - [x] Màn Duyệt nội dung (`/content-review`): duyệt mẹo, ngữ pháp, bài đọc, đề viết nháp ngay trong app (PR `m7-content-review`, 2026-12-20)
 - [x] Track BrSE phần 1 (2026-12-20): mẫu câu học được (`phrase-recall` cho `content/phrases/`), nháp mẫu câu BrSE theo chủ đề, tab Mẫu câu ở màn duyệt (PR `m7-brse`) – 37 mẫu câu nháp chờ Long duyệt

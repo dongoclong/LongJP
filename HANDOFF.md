@@ -6,18 +6,23 @@
 
 ## Đang làm
 
-- **Milestone:** M7 – Nội dung N4, N3, BrSE + thi thử. UI refresh xong (PR #23, #24 đã merge 2026-12-23).
-- **Branch:** `m7-grammar-usage` – việc (a) "dùng ngữ pháp trong tình huống" (specs S19 "Chi tiết (a)", agent chọn mặc định 2026-12-23, Long cho làm liên tục).
-- **Bước đang làm:** không có – (a) xong 2026-12-23, chờ Long mở PR `m7-grammar-usage` → `main` (mô tả gợi ý: tóm tắt specs S19 "Chi tiết (a)" + kiểm tra bên dưới).
-- **Bước tiếp theo:** sau khi merge: (b) gắn mẫu câu BrSE vào bài giáo trình (`phrases:`), rồi Nói với AI (G8b) – theo roadmap M7.
+- **Milestone:** M7 – Nội dung N4, N3, BrSE + thi thử. PR #25 `m7-grammar-usage` đã merge 2026-12-23.
+- **Branch:** `m7-content` – **Long chốt 2026-12-23: phần còn lại của M7 làm hết trên branch này, một PR, mỗi mục một commit** (không tách PR nhỏ; Long bảo làm liên tục, không cần confirm từng bước – chi tiết agent chọn mặc định, ghi vào specs).
+- **Bước đang làm:** B1 – (b) gắn mẫu câu BrSE vào bài giáo trình: `phrases:` trong `content/curriculum/*.yaml` (schema `packages/shared/src/schemas/content`, build `scripts/build/curriculum.ts`, test).
+- **Bước tiếp theo:** B2.
 
 ## Kế hoạch của bước/task hiện tại
 
-- [x] A1 Build: phrase có `requires` ngữ pháp → `lesson_items` kind `phrase` trong bài muộn nhất của các ngữ pháp đó, sau ngữ pháp; sort key theo bài; test
-- [x] A2 API + web: bài học trả/hiện nhóm "Mẫu câu" (i18n), trang mục phrase; test
-- [x] A3 Nội dung: `content/phrases/usage-n5.yaml` – 124 mẫu câu nháp (một commit mỗi ~25 điểm)
-- [x] A4 Nội dung: `content/phrases/usage-n4.yaml` – 86 mẫu câu nháp
-- [x] A5 validate + build + lint/typecheck/test/e2e, roadmap, HANDOFF → Long mở PR
+Thứ tự theo roadmap M7; mỗi mục: specs (nếu cần chốt chi tiết) → code/nội dung → test → commit → HANDOFF.
+
+- [ ] B1 (b) `phrases:` trong giáo trình + gắn 37 mẫu câu BrSE vào bài
+- [ ] B2 Nói với AI (G8b)
+- [ ] B3 Danh sách + rule + checklist N4, rồi N3
+- [ ] B4 Track BrSE còn lại: email mẫu, câu họp, 報連相, kính ngữ
+- [ ] B5 Culture: màn + 15–20 câu chuyện nháp
+- [ ] B6 Ngân hàng câu hỏi JLPT (S10) nháp
+- [ ] B7 Thi thử rút gọn + đầy đủ (S9), màn kết quả
+- [ ] B8 Kiểm tra toàn bộ, roadmap → Long mở PR `m7-content`
 
 ## Trạng thái code
 
