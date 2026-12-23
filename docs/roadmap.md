@@ -202,7 +202,7 @@ Long chốt 2026-12-20 (specs S19): làm **màn Duyệt nội dung** trước, r
 - [x] Gắn mẫu câu vào bài giáo trình (`content/curriculum/*.yaml` thêm `phrases:`) – mẫu câu có `requires` ngữ pháp tự vào bài (S19 a); 37 mẫu câu BrSE gắn tay theo ngữ pháp khó nhất (2026-12-23, branch `m7-content`)
 - [x] Nói với AI (G8b) – đưa lên trước thi thử (thay hoãn tới N3 ở S18) – 2026-12-23: tab "Nói với AI" ở màn Nói, dùng máy nhập vai của Luyện viết; micro = SpeechRecognition ja-JP của trình duyệt (Space), chữ sửa được trước khi gửi, AI đọc câu bằng TTS; câu AI gợi ý → item cá nhân từng câu (specs S19 "Chi tiết (c)")
 - [x] Danh sách + rule + checklist N4, rồi N3 (`complete: true` khi đủ) – 2026-12-23 (specs S19 "Chi tiết (d)"): danh sách + checklist có từ M6.5; nháp 11 mẹo N4 + 12 mẹo N3 (bộ thủ, thành phần chỉ âm, ngữ pháp dễ nhầm – gắn vào bài), **ngữ pháp N3 đủ 120 điểm** (`content/grammar/n3.yaml`), 120 mẫu câu tình huống N3 (`usage-n3.yaml`). `complete: true` để Long đặt khi duyệt khung ngữ pháp
-- [ ] Track BrSE: từ IT theo giai đoạn, email mẫu, câu họp, 報連相, kính ngữ
+- [x] Track BrSE: từ IT theo giai đoạn, email mẫu, câu họp, 報連相, kính ngữ – 2026-12-23 (specs S19 "Chi tiết (e)"): +40 mẫu câu nháp (`brse-2.yaml`, gắn vào bài), +6 đề email nháp; template tài liệu G6 vẫn hoãn
 - [ ] Culture: màn Culture + 15–20 câu chuyện (vài câu chuyện thật đã ẩn danh)
 - [ ] Ngân hàng câu hỏi cần duyệt (文脈規定, 言い換え, 用法, 文法, ★, 読解, 聴解) theo specs.md S10
 - [ ] Thi thử rút gọn 2 tuần + thi thử đầy đủ theo mốc (S9), màn kết quả so điểm sàn/điểm đỗ

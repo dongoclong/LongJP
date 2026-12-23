@@ -93,6 +93,7 @@ lessons:
       - { form: "うそ", reading: "うそ" }
       - { form: "うち", reading: "うち" }
       - { form: "打つ", reading: "うつ" }
+    phrases: ["p:review-onegai-dekimasu-ka", "p:koe-wa-kikoete-imasu-ka"]
   - number: 28
     title: "Vừa làm vừa…"
     grammar:
@@ -314,7 +315,7 @@ lessons:
       - { form: "子", reading: "こ" }
       - { form: "こう", reading: "こう" }
       - { form: "郊外", reading: "こうがい" }
-    phrases: ["p:ninshiki-awasete-ii"]
+    phrases: ["p:ninshiki-awasete-ii", "p:to-iu-imi-deshou-ka"]
   - number: 34
     title: "Làm theo hướng dẫn"
     grammar:
@@ -392,6 +393,7 @@ lessons:
       - { form: "サラダ", reading: "サラダ" }
       - { form: "騒ぐ", reading: "さわぐ" }
       - { form: "触る", reading: "さわる" }
+    phrases: ["p:dochira-wo-yuusen"]
   - number: 36
     title: "Cố gắng thay đổi thói quen"
     grammar:
@@ -426,7 +428,7 @@ lessons:
       - { form: "準備", reading: "じゅんび" }
       - { form: "紹介", reading: "しょうかい" }
       - { form: "小学校", reading: "しょうがっこう" }
-    phrases: ["p:kongo-ki-wo-tsukemasu"]
+    phrases: ["p:kongo-ki-wo-tsukemasu", "p:kongo-no-taiou"]
   - number: 37
     title: "Bị động"
     grammar:
@@ -603,7 +605,7 @@ lessons:
       - { form: "寺", reading: "てら" }
       - { form: "点", reading: "てん" }
       - { form: "天気予報", reading: "てんきよほう" }
-    phrases: ["p:go-henshin-itadakereba", "p:orikaeshi-denwa"]
+    phrases: ["p:go-henshin-itadakereba", "p:orikaeshi-denwa", "p:go-kakunin-itadaki-arigatou"]
   - number: 42
     title: "Mục đích"
     grammar:
@@ -855,7 +857,7 @@ lessons:
       - { form: "夢", reading: "ゆめ" }
       - { form: "揺れる", reading: "ゆれる" }
       - { form: "汚れる", reading: "よごれる" }
-    phrases: ["p:mou-ichido-onegai", "p:tantousha-wa-irasshaimasu-ka", "p:shoushou-omachi"]
+    phrases: ["p:mou-ichido-onegai", "p:tantousha-wa-irasshaimasu-ka", "p:shoushou-omachi", "p:yoroshiku-otsutae", "p:go-zonji-deshou-ka", "p:meshiagatte-kudasai", "p:ossharu-toori", "p:goran-kudasai"]
   - number: 50
     title: "Khiêm nhường ngữ"
     grammar:
@@ -883,4 +885,4 @@ lessons:
       - { form: "笑う", reading: "わらう" }
       - { form: "割合", reading: "わりあい" }
       - { form: "割れる", reading: "われる" }
-    phrases: ["p:shinchoku-houkoku", "p:okurete-orimasu", "p:mondai-ga-hassei", "p:gen-in-wo-chousa-chuu", "p:wakari-shidai-renraku", "p:soudan-shitai-koto", "p:kakunin-shite-mimasu", "p:shanai-de-kentou", "p:itsumo-osewa", "p:tenpu-itashimasu", "p:go-kakunin-no-hodo", "p:shuusei-ban-wo-okuri", "p:hikitsuzuki-yoroshiku", "p:denwa-de-nanorimasu", "p:gomeiwaku-wo-okake", "p:haiken-shimashita", "p:ukagatte-mo-yoroshii"]
+    phrases: ["p:shinchoku-houkoku", "p:okurete-orimasu", "p:mondai-ga-hassei", "p:gen-in-wo-chousa-chuu", "p:wakari-shidai-renraku", "p:soudan-shitai-koto", "p:kakunin-shite-mimasu", "p:shanai-de-kentou", "p:itsumo-osewa", "p:tenpu-itashimasu", "p:go-kakunin-no-hodo", "p:shuusei-ban-wo-okuri", "p:hikitsuzuki-yoroshiku", "p:denwa-de-nanorimasu", "p:gomeiwaku-wo-okake", "p:haiken-shimashita", "p:ukagatte-mo-yoroshii", "p:kyou-juu-ni-okurimasu", "p:nen-no-tame-kyouyuu", "p:gijiroku-wa-nochihodo", "p:onsha-ni-ukagaimasu", "p:watashi-ga-mairimasu", "p:gaishutsu-shite-orimasu", "p:moushitsutaemasu"]

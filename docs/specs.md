@@ -702,6 +702,10 @@ Long chốt 2026-12-20:
 - **Ngữ pháp N3** (`content/grammar/n3.yaml`): nháp đủ các điểm trong checklist N3, cùng dạng N4 (giải thích, ví dụ, câu hỏi điền chỗ trống), soạn theo nhóm bài, mỗi nhóm một commit. Sau đó **mẫu câu tình huống N3** (`content/phrases/usage-n3.yaml`) như (a).
 - **`complete: true`** do **Long** đặt khi đã duyệt khung ngữ pháp của checklist (danh sách ngữ pháp hiện là `ai-draft`); agent để `false` – thi thử đầy đủ vẫn bấm làm thủ công được (S9).
 
+**Chi tiết (e) – track BrSE còn lại** (mặc định agent chọn 2026-12-23; Long cho làm liên tục, đổi được):
+- Từ IT theo giai đoạn đã xong (phần 2 bên dưới). Phần còn lại là **nội dung**, không thêm tính năng: **40 mẫu câu** mới (`content/phrases/brse-2.yaml`, cùng quy ước `brse.yaml`) cho 報連相 (báo rủi ro sớm, phạm vi ảnh hưởng, xin chỉ thị), họp (mở/kết họp, họp online, hỏi lại ý), email (mở đầu trả lời, đề xuất lịch, cuối mail), kính ngữ (伺う, ご存じ, 召し上がる, おっしゃる, 参る, 申し伝える…); câu dùng một mẫu ngữ pháp rõ thì gắn tay vào bài của mẫu đó như (b). **6 đề email** mới (`content/exercises/email.yaml`: báo sự cố lần đầu, xin lịch họp, gửi báo giá, trả lời câu hỏi, đổi người phụ trách, xin quyền truy cập).
+- **Template tài liệu (G6: QA表, 障害報告書…) và nghe họp, 議事録 (G4, G5)** vẫn hoãn như S18 – không làm ở M7.
+
 **Chi tiết track BrSE – phần 1** (mặc định agent chọn 2026-12-20; Long bảo "cứ làm", đổi được):
 - **Mẫu câu (`phrase`) học được:** thẻ `phrase-recall` cho mẫu câu trong `content/phrases/*.yaml` – đề = tình huống (tiếng Việt) + nghĩa; gõ câu tiếng Nhật qua IME; chấm theo S4.4 (đúng `ja`/`accepted`; cùng cách đọc → đúng; trùng một bản `altRegisters` → gần đúng `wrong-register`; CER ≤ 10% → gần đúng). Chỉ server chấm (S4.7). Sau khi chấm luôn hiện câu mẫu.
 - **Nội dung:** mẫu câu BrSE theo chủ đề (tag `horenso`, `meeting`, `email`, `chat-phone`, `apology`, `keigo`), `jlptLevel` = cấp ngữ pháp khó nhất trong câu, `register` đúng tình huống, có `altRegisters` khi hay nhầm văn phong. Agent soạn nháp `ai-draft`, `reviewed: false` → duyệt ở màn Duyệt nội dung (tab **Mẫu câu**).

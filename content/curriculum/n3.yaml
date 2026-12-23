@@ -725,6 +725,7 @@ lessons:
       - { form: "ゲーム", reading: "ゲーム" }
       - { form: "怪我", reading: "けが" }
       - { form: "劇", reading: "げき" }
+    phrases: ["p:otoiawase-no-ken"]
   - number: 10
     title: "Với tư cách, so với"
     grammar:
@@ -1275,6 +1276,7 @@ lessons:
       - { form: "宝", reading: "たから" }
       - { form: "だから", reading: "だから" }
       - { form: "だけど", reading: "だけど" }
+    phrases: ["p:naiyou-wo-kakunin-sasete"]
   - number: 18
     title: "Chỉ còn cách"
     grammar:
@@ -1877,6 +1879,7 @@ lessons:
       - { form: "棒", reading: "ぼう" }
       - { form: "方々", reading: "ほうぼう" }
       - { form: "吠える", reading: "ほえる" }
+    phrases: ["p:kangaesasete-itadakemasu-ka", "p:go-fumei-na-ten"]
   - number: 27
     title: "Văn viết trang trọng"
     grammar:
@@ -2098,3 +2101,4 @@ lessons:
       - { form: "悪口", reading: "わるくち" }
       - { form: "我々", reading: "われわれ" }
       - { form: "湾", reading: "わん" }
+    phrases: ["p:shiyou-henkou-ni-tomonai"]
