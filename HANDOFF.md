@@ -8,7 +8,7 @@
 
 - **Milestone:** M7 – Nội dung N4, N3, BrSE + thi thử. PR #25 `m7-grammar-usage` đã merge 2026-12-23.
 - **Branch:** `m7-content` – **Long chốt 2026-12-23: phần còn lại của M7 làm hết trên branch này, một PR, mỗi mục một commit** (không tách PR nhỏ; Long bảo làm liên tục, không cần confirm từng bước – chi tiết agent chọn mặc định, ghi vào specs).
-- **Bước đang làm:** B8 – kiểm tra toàn bộ (lint, typecheck, test, e2e đã xanh 2026-12-23), mô tả PR, báo Long mở PR `m7-content`.
+- **Bước đang làm:** không – code M7 xong trên `m7-content`, chờ Long mở PR (lint/typecheck/test/e2e xanh 2026-12-23).
 - **Bước tiếp theo:** Long mở PR `m7-content` → merge; Long duyệt nháp M7 (câu hỏi JLPT trước, để thi thử N4 đầy đủ chạy được – roadmap "Xong khi").
 
 ## Kế hoạch của bước/task hiện tại
@@ -33,7 +33,7 @@ Thứ tự theo roadmap M7; mỗi mục: specs (nếu cần chốt chi tiết) �
   - [x] B7a shared: cấu trúc đề + điểm ước tính (`schemas/mock.ts`), mở rộng schema bài test
   - [x] B7b API: ghép đề từ ngân hàng đã duyệt (`services/mock-tests.ts`), `POST /api/tests {kind, level}`, `GET /api/tests/mocks`, chấm + S10.1
   - [x] B7c web: màn `/mock`, câu dạng JLPT + nghe TTS trong màn test, màn kết quả điểm ước tính
-- [ ] B8 Kiểm tra toàn bộ, roadmap → Long mở PR `m7-content`
+- [x] B8 Kiểm tra toàn bộ, roadmap → Long mở PR `m7-content`
 
 ## Trạng thái code
 
@@ -125,6 +125,7 @@ Thứ tự theo roadmap M7; mỗi mục: specs (nếu cần chốt chi tiết) �
 
 ## Nhật ký phiên (mới nhất trên cùng, tối đa 10 dòng)
 
+- 2026-12-23 · M7 phần còn lại xong trên `m7-content` (B1–B8, Windows): mẫu câu trong bài, Nói với AI, mẹo N4/N3, ngữ pháp N3, BrSE, Culture, 82 câu hỏi JLPT N4, thi thử `/mock`. Dừng ở: chờ Long mở PR, duyệt nháp (câu hỏi JLPT trước).
 - 2026-12-23 · UI refresh 桜×抹茶 merge (PR #23, #24; Windows). M7 (a) "dùng ngữ pháp trong tình huống" xong trên `m7-grammar-usage`: build xếp mẫu câu vào bài, 210 mẫu câu nháp. Dừng ở: chờ Long mở PR, duyệt mẫu câu.
 - 2026-12-20 · M6b phần 1 code xong trên `m6b-brse-gaps` (G1 ngữ pháp N4, G2 Đọc hiểu, G3 dịch Nhật → Việt, G8a Shadowing, G8c Real-talk; macOS). Long chốt G8 + G4–G6 (specs S18). Dừng ở: chờ Long mở PR, duyệt nháp.
 - 2026-12-07 · M6 phần 2 merge (PR #11). Long chốt G1–G3 (specs S18). Bắt đầu M6b trên `m6b-brse-gaps`.
