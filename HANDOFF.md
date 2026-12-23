@@ -8,14 +8,14 @@
 
 - **Milestone:** M7 – Nội dung N4, N3, BrSE + thi thử. UI refresh xong (PR #23, #24 đã merge 2026-12-23).
 - **Branch:** `m7-grammar-usage` – việc (a) "dùng ngữ pháp trong tình huống" (specs S19 "Chi tiết (a)", agent chọn mặc định 2026-12-23, Long cho làm liên tục).
-- **Bước đang làm:** A3 – soạn `content/phrases/usage-n5.yaml` (124 mẫu câu nháp theo `content/grammar/n5.yaml`, cùng thứ tự `syllabusOrder`), commit theo nhóm ~31 điểm. Đã có: 1–93. Viết tiếp bằng tay cùng định dạng (ID `p:use-<slug>`, `requires`, tag `usage`, `situation` kết thúc bằng "(dùng <pattern>)").
-- **Bước tiếp theo:** A4 (usage-n4).
+- **Bước đang làm:** A4 – soạn `content/phrases/usage-n4.yaml` (86 mẫu câu nháp theo `content/grammar/n4.yaml`), cùng định dạng usage-n5.
+- **Bước tiếp theo:** A5.
 
 ## Kế hoạch của bước/task hiện tại
 
 - [x] A1 Build: phrase có `requires` ngữ pháp → `lesson_items` kind `phrase` trong bài muộn nhất của các ngữ pháp đó, sau ngữ pháp; sort key theo bài; test
 - [x] A2 API + web: bài học trả/hiện nhóm "Mẫu câu" (i18n), trang mục phrase; test
-- [ ] A3 Nội dung: `content/phrases/usage-n5.yaml` – 124 mẫu câu nháp (một commit mỗi ~25 điểm)
+- [x] A3 Nội dung: `content/phrases/usage-n5.yaml` – 124 mẫu câu nháp (một commit mỗi ~25 điểm)
 - [ ] A4 Nội dung: `content/phrases/usage-n4.yaml` – 86 mẫu câu nháp
 - [ ] A5 validate + build + lint/typecheck/test/e2e, roadmap, HANDOFF → Long mở PR
 
