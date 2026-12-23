@@ -12,7 +12,9 @@
   - **Long chốt 2026-12-23: bố cục A + màu B** → vẽ hàng "D" trên canvas (Dashboard desktop + mobile, Ôn mobile) cho Long duyệt. Dark mode: Long chưa trả lời → tạm giữ như design.md (theo hệ điều hành, có bản tối).
   - **Long duyệt bản D ("ok") 2026-12-23**; dark mode không trả lời → giữ theo hệ điều hành. Long bảo vẽ lại các tab khác trong menu (Ôn, Học, Nói, Đọc, Viết, Thống kê, Đào từ, Cài đặt) theo bản D → hàng E/F trên canvas, giữ nguyên nội dung/chức năng hiện có. **Đã vẽ xong 8 tab, chờ Long xem.** Mỗi tab có màu riêng ở nav + điểm nhấn: Hôm nay/Học/Viết matcha, Nói hồng, Đọc tím oải hương, Thống kê vàng bơ, Đào từ xanh trời, Cài đặt trung tính. Trang trống dùng sticker `ryu-sleeping`.
   - Long hỏi 2026-12-23 phần "thao tác mượt" có áp dụng không → **có, áp dụng cho bản D**: (1) tải trước dữ liệu trang khi rê chuột/focus link nav (`queryClient.prefetchQuery`) – chưa có; (2) skeleton đúng kích thước thay "đang tải" – chưa có; (3) chuyển câu mờ + trượt 8px và dấu ○ tự vẽ – **đã có** (`question-in`, `draw-mark`), giữ nguyên; (4) nav trái cao hết trang (sticky) – sửa ở U3; (5) mobile: nút chính to, ô nhập dính trên bàn phím – làm ở U4.
-- **Bước tiếp theo:** Long chọn hướng → U2 sửa `docs/design.md` → code. Sau đó quay lại M7: bài "dùng ngữ pháp trong tình huống" (specs S19) → mẫu câu vào bài → Nói với AI → mẹo N4/N3 → thi thử → Culture.
+  - **Long đồng ý 5 ý "dễ học hơn" 2026-12-23** ("5 ý oke, triển khai đi") → ghi `docs/specs.md` S20: (1) Hán Việt từng chữ trên thẻ từ vựng, (2) câu ví dụ Tatoeba (ưu tiên có tiếng Việt), (3) sắp lại thẻ + nghĩa EN gọn, (4) Dashboard số to = cỡ lô, (5) dòng "Chờ duyệt" trên Dashboard. Câu "đặt API key để AI dịch nháp nghĩa Việt" Long chưa trả lời.
+- **Bước đang làm:** L1 – API thẻ từ vựng (`services/items.ts`, schema `learning.ts`, test).
+- **Bước tiếp theo:** L1–L3 (dưới) → U2 sửa `docs/design.md` → code U3–U5. Sau đó quay lại M7: bài "dùng ngữ pháp trong tình huống" (specs S19) → mẫu câu vào bài → Nói với AI → mẹo N4/N3 → thi thử → Culture.
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -20,7 +22,10 @@ Long 2026-12-23: "cải thiện design toàn bộ web – thao tác mượt, mà
 
 Hiện trạng (chụp 2026-12-23): gần như chỉ trắng/xám; nav trái chỉ cao 100vh (trang dài bị hở); mobile tiêu đề Dashboard gãy dòng ("0 / 日"), khung test kanji chật; thẻ Lesson nghĩa tiếng Anh to ngang chữ học.
 
-- [ ] U1 Canvas: 3 hướng màu (Dashboard + Review/Lesson + Giáo trình, desktop + mobile) → Long chọn
+- [ ] L1 API: `vocab.kanjiHanViet` + `vocab.examples` trong item detail (S20 ý 1–2) + test
+- [ ] L2 Web thẻ học: thứ tự mới, chip Hán Việt, câu ví dụ + nghe, nghĩa EN 3 nghĩa + "xem thêm", chip EN, "Cách viết khác" thu gọn (S20 ý 1–3)
+- [ ] L3 Web Dashboard: số to = cỡ lô, dòng "Chờ duyệt" (S20 ý 4–5)
+- [x] U1 Canvas: 3 hướng màu (Dashboard + Review/Lesson + Giáo trình, desktop + mobile) → Long chọn
 - [ ] U2 `docs/design.md`: token màu/thành phần mới theo hướng đã chọn (+ cập nhật mockup cũ)
 - [ ] U3 Code: `styles/tokens.css`, khung app (nav), component chung
 - [ ] U4 Code: từng nhóm màn (Dashboard, Giáo trình, Lesson/Review, Đọc/Viết/Nói, Thống kê/Streak/Cài đặt)
