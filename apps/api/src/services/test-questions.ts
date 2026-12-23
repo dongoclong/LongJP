@@ -88,8 +88,19 @@ export interface Lookalikes {
 }
 
 /** Replacement kanji for 表記 options from kanji_ref (falls back to the learnable kanji). */
+// explicit columns: content.db built before kanji_ref.han_viet (S20) still works
+const REF = contentSchema.kanjiRef;
+const refColumns = {
+  char: REF.char,
+  onReadings: REF.onReadings,
+  kunReadings: REF.kunReadings,
+  components: REF.components,
+  strokeCount: REF.strokeCount,
+  frequency: REF.frequency,
+};
+
 export function kanjiLookalikes(ctx: ServiceContext): Lookalikes {
-  let rows = ctx.content.select().from(contentSchema.kanjiRef).all();
+  let rows = ctx.content.select(refColumns).from(REF).all();
   if (rows.length === 0) {
     rows = ctx.content
       .select()
@@ -139,11 +150,7 @@ function kanjiReadings(
 ): { char: string; on: string[]; kun: string[] } | undefined {
   const k = getKanji(ctx, `k:${char}`);
   if (k) return { char, on: k.onReadings, kun: k.kunReadings };
-  const ref = ctx.content
-    .select()
-    .from(contentSchema.kanjiRef)
-    .where(eq(contentSchema.kanjiRef.char, char))
-    .get();
+  const ref = ctx.content.select(refColumns).from(REF).where(eq(REF.char, char)).get();
   return ref ? { char, on: ref.onReadings, kun: ref.kunReadings } : undefined;
 }
 

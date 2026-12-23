@@ -130,7 +130,8 @@ CREATE TABLE `kanji_ref` (
 	`kun_readings` text NOT NULL,
 	`components` text NOT NULL,
 	`stroke_count` integer,
-	`frequency` integer
+	`frequency` integer,
+	`han_viet` text
 );
 
 CREATE TABLE `lesson_items` (

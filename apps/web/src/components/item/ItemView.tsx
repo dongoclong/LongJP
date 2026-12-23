@@ -3,13 +3,14 @@
  * one left-aligned reading column, big text first, sections split by a rule line + small title.
  */
 import type { ItemDetailDto } from '@nihongo/shared';
-import type { ReactNode } from 'react';
+import { type ReactNode, useState } from 'react';
 import { Link } from 'react-router';
 import { Furigana } from '@/components/common/Furigana';
 import { JapaneseText } from '@/components/common/JapaneseText';
 import { JlptBadge, RegisterTag } from '@/components/common/RegisterTag';
 import { vi } from '@/i18n/vi';
 import { ROUTES } from '@/lib/routes';
+import { tts } from '@/lib/tts';
 import { cn } from '@/lib/utils';
 import { hanVietText, splitKun } from './format';
 
@@ -53,13 +54,89 @@ function Kun({ reading }: { reading: string }) {
   );
 }
 
+/** English glosses shown before "xem thêm" (specs.md S20). */
+const EN_SHOWN = 3;
+
 function Meaning({ vi: viMeanings, en }: { vi: string[] | null; en: string[] }) {
+  const [all, setAll] = useState(false);
   if (viMeanings && viMeanings.length > 0)
     return <p className="text-lg">{viMeanings.join(', ')}</p>;
+  const shown = all ? en : en.slice(0, EN_SHOWN);
   return (
-    <p className="text-lg">
-      {en.join(', ')} <span className="text-sm text-muted-foreground">({t.meaningEn})</span>
+    <p className="leading-relaxed">
+      <span
+        title={t.meaningEn}
+        className="mr-2 rounded-sm border px-1.5 py-px align-[2px] text-xs font-medium text-muted-foreground"
+      >
+        <span aria-hidden="true">EN</span>
+        <span className="sr-only">{t.meaningEn}</span>
+      </span>
+      <span>{shown.join(', ')}</span>
+      {en.length > EN_SHOWN && (
+        <button
+          type="button"
+          onClick={() => setAll(!all)}
+          className="ml-2 text-sm text-primary underline-offset-4 hover:underline"
+        >
+          {all ? t.showLess : t.showMore(en.length - EN_SHOWN)}
+        </button>
+      )}
     </p>
+  );
+}
+
+/** One chip per kanji of the word: 暑 THỬ (several readings joined by "/"). */
+function KanjiHanViet({ list }: { list: { char: string; hanViet: string[] }[] }) {
+  if (list.length === 0) return null;
+  return (
+    <ul aria-label={t.hanViet} className="flex flex-wrap gap-2">
+      {list.map((k) => (
+        <li
+          key={k.char}
+          className="inline-flex items-baseline gap-1.5 rounded-md bg-muted px-2.5 py-1"
+        >
+          <JapaneseText className="text-lg">{k.char}</JapaneseText>
+          <span className="text-sm font-semibold tracking-wide">{hanVietText(k.hanViet, '/')}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Tatoeba sentences of a word, the word underlined, each with a listen button (S20). */
+function WordExamples({
+  list,
+}: {
+  list: { id: string; ja: string; vi: string | null; start: number; length: number }[];
+}) {
+  if (list.length === 0) return null;
+  return (
+    <Section title={t.examples}>
+      <ul className="flex flex-col gap-3">
+        {list.map((ex) => (
+          <li key={ex.id}>
+            <p className="flex items-baseline gap-2">
+              <JapaneseText className="text-lg">
+                {ex.ja.slice(0, ex.start)}
+                <span className="underline decoration-primary decoration-2 underline-offset-4">
+                  {ex.ja.slice(ex.start, ex.start + ex.length)}
+                </span>
+                {ex.ja.slice(ex.start + ex.length)}
+              </JapaneseText>
+              <button
+                type="button"
+                onClick={() => tts.speak(ex.ja)}
+                aria-label={`${t.listen}: ${ex.ja}`}
+                className="shrink-0 rounded-md px-2 text-sm text-primary hover:bg-muted"
+              >
+                ▶ {t.listen}
+              </button>
+            </p>
+            {ex.vi && <p className="text-sm text-muted-foreground">{ex.vi}</p>}
+          </li>
+        ))}
+      </ul>
+    </Section>
   );
 }
 
@@ -196,17 +273,14 @@ export function ItemBody({
 
       {vocab && (
         <>
+          <KanjiHanViet list={vocab.kanjiHanViet} />
           <Meaning vi={vocab.meaningsVi} en={vocab.meaningsEn} />
-          {(vocab.forms.length > 1 || vocab.readings.length > 1) && (
-            <p className="text-sm text-muted-foreground">
-              {t.otherForms}:{' '}
-              <JapaneseText>
-                {[...new Set([...vocab.forms, ...vocab.readings])]
-                  .filter((f) => f !== vocab.form && f !== vocab.reading)
-                  .join('、')}
-              </JapaneseText>
-            </p>
-          )}
+          <WordExamples list={vocab.examples} />
+          <OtherForms
+            list={[...new Set([...vocab.forms, ...vocab.readings])].filter(
+              (f) => f !== vocab.form && f !== vocab.reading,
+            )}
+          />
         </>
       )}
 
@@ -263,6 +337,21 @@ export function ItemBody({
         </>
       )}
     </div>
+  );
+}
+
+/** "Cách viết khác" folded: opened on demand (S20). */
+function OtherForms({ list }: { list: string[] }) {
+  if (list.length === 0) return null;
+  return (
+    <details className="text-sm text-muted-foreground">
+      <summary className="w-fit cursor-pointer hover:text-foreground">
+        {t.otherForms} ({list.length})
+      </summary>
+      <JapaneseText className="mt-1 block text-base text-foreground">
+        {list.join('、')}
+      </JapaneseText>
+    </details>
   );
 }
 

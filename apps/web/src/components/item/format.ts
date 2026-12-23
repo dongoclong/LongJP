@@ -12,8 +12,8 @@ export const formatStudyDay = (day: string) => viDate.format(new Date(`${day}T00
 export const formatDateTime = (iso: string) => viDateTime.format(new Date(iso));
 
 /** Hán Việt is written in capitals by convention: tình → TÌNH. */
-export const hanVietText = (list: string[]) =>
-  list.map((h) => h.toLocaleUpperCase('vi')).join(', ');
+export const hanVietText = (list: string[], separator = ', ') =>
+  list.map((h) => h.toLocaleUpperCase('vi')).join(separator);
 
 /** KANJIDIC kun reading "は.れる" → stem "は" + okurigana "れる". */
 export function splitKun(reading: string): { stem: string; okurigana: string } {

@@ -4,7 +4,7 @@
  */
 import { contentSchema, userSchema } from '@nihongo/db';
 import type { ItemStatus, ItemType, JlptLevel, Register, Track } from '@nihongo/shared';
-import { eq, inArray } from 'drizzle-orm';
+import { asc, eq, inArray, sql } from 'drizzle-orm';
 import type { ServiceContext } from '../context';
 
 const s = contentSchema;
@@ -32,6 +32,27 @@ export interface VocabData {
   synonymsVi: string[] | null;
   meaningsEn: string[];
   pos: string[];
+}
+
+/** Hán Việt of one kanji of a word (Unihan / reviewed override, from the kanji table). */
+export interface CharHanViet {
+  char: string;
+  hanViet: string[];
+}
+
+/** A Tatoeba sentence of a word; `start`/`length` = where the word sits in `ja` (code units). */
+export interface VocabExample {
+  id: string;
+  ja: string;
+  vi: string | null;
+  start: number;
+  length: number;
+}
+
+/** Word as shown on study cards (specs.md S20): plus Hán Việt per kanji and example sentences. */
+export interface VocabDetail extends VocabData {
+  kanjiHanViet: CharHanViet[];
+  examples: VocabExample[];
 }
 
 export interface GrammarData {
@@ -70,7 +91,7 @@ export interface ItemDetail {
   register: string;
   tracks: string[];
   kanji?: KanjiData;
-  vocab?: VocabData;
+  vocab?: VocabDetail;
   grammar?: GrammarData;
   rule?: RuleDetail;
   /** Rules this item belongs to, with the note for this item. */
@@ -95,6 +116,64 @@ export function getVocab(ctx: ServiceContext, itemId: string): VocabData | undef
   if (!row) return ctx.index.personalVocab.get(itemId) as VocabData | undefined;
   const { itemId: _, frequencyRank: __, ...data } = row;
   return data;
+}
+
+const EXAMPLES_PER_WORD = 2;
+const HAN = /\p{Script=Han}/u;
+
+/**
+ * Hán Việt of every kanji of `form` (S20): the kanji item (Unihan / reviewed override) first, else
+ * the common-kanji table (Unihan); a kanji with none is left out.
+ */
+export function kanjiHanViet(ctx: ServiceContext, form: string): CharHanViet[] {
+  const chars = [...new Set([...form].filter((c) => HAN.test(c)))];
+  if (chars.length === 0) return [];
+  const items = new Map(
+    ctx.content
+      .select({ char: s.kanji.char, hanViet: s.kanji.hanViet })
+      .from(s.kanji)
+      .where(inArray(s.kanji.char, chars))
+      .all()
+      .map((r) => [r.char, r.hanViet]),
+  );
+  const rest = chars.filter((c) => !items.has(c));
+  const common = new Map(rest.length === 0 ? [] : commonHanViet(ctx, rest));
+  return chars.flatMap((char) => {
+    const hanViet = items.get(char) ?? common.get(char) ?? [];
+    return hanViet.length > 0 ? [{ char, hanViet }] : [];
+  });
+}
+
+function commonHanViet(ctx: ServiceContext, chars: string[]): [string, string[]][] {
+  try {
+    return ctx.content
+      .select({ char: s.kanjiRef.char, hanViet: s.kanjiRef.hanViet })
+      .from(s.kanjiRef)
+      .where(inArray(s.kanjiRef.char, chars))
+      .all()
+      .map((r) => [r.char, r.hanViet ?? []]);
+  } catch {
+    // content.db built before kanji_ref.han_viet existed: only kanji items until the next build
+    return [];
+  }
+}
+
+/** Up to 2 example sentences of a word: ones with a Vietnamese translation first, then by rank (S20). */
+export function vocabExamples(ctx: ServiceContext, itemId: string): VocabExample[] {
+  return ctx.content
+    .select({
+      id: s.sentences.itemId,
+      ja: s.sentences.ja,
+      vi: s.sentences.vi,
+      start: s.sentenceWords.start,
+      length: s.sentenceWords.length,
+    })
+    .from(s.sentenceWords)
+    .innerJoin(s.sentences, eq(s.sentences.itemId, s.sentenceWords.sentenceId))
+    .where(eq(s.sentenceWords.itemId, itemId))
+    .orderBy(sql`${s.sentences.vi} is null`, asc(s.sentenceWords.rank))
+    .limit(EXAMPLES_PER_WORD)
+    .all();
 }
 
 export function getGrammar(ctx: ServiceContext, itemId: string): GrammarData | undefined {
@@ -257,7 +336,12 @@ export function getItemDetail(ctx: ServiceContext, id: string): ItemDetail | und
       .map((r) => [r.ruleId, r.note]),
   );
   const kanji = indexed.type === 'kanji' ? getKanji(ctx, id) : undefined;
-  const vocab = indexed.type === 'vocab' ? getVocab(ctx, id) : undefined;
+  const word = indexed.type === 'vocab' ? getVocab(ctx, id) : undefined;
+  const vocab: VocabDetail | undefined = word && {
+    ...word,
+    kanjiHanViet: kanjiHanViet(ctx, word.form),
+    examples: vocabExamples(ctx, id),
+  };
   const grammar = indexed.type === 'grammar' ? getGrammar(ctx, id) : undefined;
   const rule = indexed.type === 'rule' ? getRuleDetail(ctx, id) : undefined;
   const personal = ctx.index.personalPhrases.get(id);
