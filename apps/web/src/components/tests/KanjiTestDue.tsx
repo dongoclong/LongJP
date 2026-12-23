@@ -1,6 +1,6 @@
 /**
  * Dashboard line "Test kanji đến hạn · 25 câu · 12 phút  Để mai [Làm test T]" (design.md §5.2):
- * a thin frame, not the primary button; only when the kanji test is due (specs.md S10.2).
+ * a thin Kihada block, not the primary button; only when the kanji test is due (specs.md S10.2).
  */
 import { KANJI_TEST } from '@nihongo/shared';
 import { useQueryClient } from '@tanstack/react-query';
@@ -51,18 +51,36 @@ export function KanjiTestDue() {
 
   const questions = Math.min(KANJI_TEST.maxQuestions, kanji.kanjiCount);
   return (
-    <div className="flex flex-wrap items-center gap-3 rounded-md border px-4 py-3">
-      <span className="flex-1 text-sm">
+    <div className="flex flex-wrap items-center gap-3 rounded-lg bg-kihada-bg px-5 py-4 text-kihada-ink">
+      <svg viewBox="0 0 24 24" className="size-6 shrink-0" aria-hidden="true">
+        <circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" strokeWidth="1.8" />
+        <path
+          d="M12 9v4l3 2M9 3h6"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+        />
+      </svg>
+      <span className="min-w-48 flex-1">
         {failed ? vi.tests.startError : t.kanji(questions, KANJI_TEST.timeLimitMinutes)}
       </span>
-      {!kanji.openTestId && (
-        <Button variant="ghost" size="sm" onClick={() => void postpone()} disabled={busy}>
-          {t.postpone}
+      <span className="ml-auto flex gap-2">
+        {!kanji.openTestId && (
+          <Button variant="ghost" size="sm" onClick={() => void postpone()} disabled={busy}>
+            {t.postpone}
+          </Button>
+        )}
+        <Button
+          variant="outline"
+          size="sm"
+          className="text-kihada-ink shadow-none"
+          onClick={() => void start()}
+          disabled={busy}
+        >
+          {kanji.openTestId ? t.resume : t.start} <Kbd>T</Kbd>
         </Button>
-      )}
-      <Button variant="outline" size="sm" onClick={() => void start()} disabled={busy}>
-        {kanji.openTestId ? t.resume : t.start} <Kbd>T</Kbd>
-      </Button>
+      </span>
     </div>
   );
 }
