@@ -1,4 +1,10 @@
 import type {
+  ReadAloudAttempt,
+  ReadAloudAttemptRequest,
+  ReadAloudLevel,
+  ReadAloudOverview,
+  ReadAloudPhraseRequest,
+  ReadAloudText,
   RealTalkAdd,
   RealTalkCreate,
   RealTalkList,
@@ -11,7 +17,7 @@ import type {
   SpeakingScenarios,
   WritingAttempt,
 } from '@nihongo/shared';
-import { apiFetch } from '@/lib/api-client';
+import { ApiError, apiFetch } from '@/lib/api-client';
 
 export const speakingApi = {
   shadowingSession: () => apiFetch<ShadowingSession>('/api/shadowing/session'),
@@ -53,4 +59,35 @@ export const talkApi = {
     post<WritingAttempt>(`/api/writing/attempts/${attemptId}/self-grade`, { selfRating }),
   addPhrase: (attemptId: number, body: SpeakingPhraseAddRequest) =>
     post<SpeakingPhraseAddResponse>(`/api/writing/roleplay/${attemptId}/phrases`, body),
+};
+
+/** Đọc to & trình bày (S21). */
+export const readAloudApi = {
+  overview: () => apiFetch<ReadAloudOverview>('/api/read-aloud'),
+  text: (level: ReadAloudLevel, id: string) =>
+    apiFetch<ReadAloudText>(`/api/read-aloud/text?level=${level}&id=${encodeURIComponent(id)}`),
+  submit: (body: ReadAloudAttemptRequest) =>
+    post<ReadAloudAttempt>('/api/read-aloud/attempts', body),
+  selfGrade: (id: number, ok: boolean[]) =>
+    post<ReadAloudAttempt>(`/api/read-aloud/attempts/${id}/self-grade`, { ok }),
+  addPhrase: (id: number, body: ReadAloudPhraseRequest) =>
+    post<SpeakingPhraseAddResponse>(`/api/read-aloud/attempts/${id}/phrases`, body),
+  /** One file per sentence, to Long's own server only (S11). */
+  saveRecording: async (id: number, parts: Blob[]) => {
+    for (const [i, part] of parts.entries()) {
+      if (part.size === 0) continue;
+      const { stored } = await apiFetch<{ stored: boolean }>(
+        `/api/read-aloud/attempts/${id}/recording/${i + 1}`,
+        { method: 'PUT', body: part, headers: { 'Content-Type': part.type } },
+      );
+      if (!stored) return; // Long keeps no recordings
+    }
+  },
+  recording: async (id: number, part: number): Promise<Blob> => {
+    const res = await fetch(`/api/read-aloud/attempts/${id}/recording/${part}`, {
+      credentials: 'same-origin',
+    });
+    if (!res.ok) throw new ApiError(res.status, 'HTTP_ERROR', `HTTP ${res.status}`);
+    return res.blob();
+  },
 };

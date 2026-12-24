@@ -192,7 +192,7 @@ function align(a: string, b: string): { heardAt: Int32Array; usedBefore: Int32Ar
 
 /**
  * Pieces of a sentence with the reading shown as furigana. Numbers and the counters behind them
- * get none: the dictionary reads 3日 or 四時 wrong.
+ * get none: the dictionary reads 3日, 四時 or 12月 wrong.
  */
 export function readingTokens(
   text: string,
@@ -201,7 +201,7 @@ export function readingTokens(
   let afterNumber = false;
   return tokenizer.tokenize(text).map((t) => {
     const number = t.posDetail === '数' || /^[\d０-９]+$/.test(t.surface);
-    const counter = afterNumber && t.pos === '名詞' && t.posDetail === '接尾';
+    const counter = afterNumber && t.pos === '名詞';
     afterNumber = number;
     const reading = !number && !counter && KANJI.test(t.surface) && t.reading ? t.reading : null;
     return { text: t.surface, reading, start: t.start };

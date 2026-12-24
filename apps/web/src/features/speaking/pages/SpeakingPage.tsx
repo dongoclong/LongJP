@@ -1,6 +1,6 @@
 /**
- * Nói (specs.md S18 G8): one destination for speaking practice, a tab per kind – Shadowing and
- * Buổi nói thật (real-talk log) and Nói với AI (S19 c); Read-aloud comes later.
+ * Nói (specs.md S18 G8): one destination for speaking practice, a tab per kind – Shadowing, Đọc to
+ * (read-aloud, S21), Nói với AI (S19 c) and Buổi nói thật (real-talk log).
  */
 import { useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
@@ -8,12 +8,13 @@ import { PageHead } from '@/components/common/PageHead';
 import { TabList } from '@/components/common/Segmented';
 import { vi } from '@/i18n/vi';
 import { RealTalkPanel } from '../components/RealTalkPanel';
+import { ReadAloudPanel } from '../components/read-aloud/ReadAloudPanel';
 import { ShadowingPanel } from '../components/ShadowingPanel';
 import { TalkPanel } from '../components/TalkPanel';
 import { useShadowingSessionQuery } from '../hooks/useShadowing';
 
 const t = vi.speaking;
-const TABS = ['shadowing', 'realTalk', 'ai'] as const;
+const TABS = ['shadowing', 'readAloud', 'ai', 'realTalk'] as const;
 type Tab = (typeof TABS)[number];
 
 export function SpeakingPage() {
@@ -49,6 +50,8 @@ export function SpeakingPage() {
             />
           )}
         </>
+      ) : tab === 'readAloud' ? (
+        <ReadAloudPanel />
       ) : tab === 'realTalk' ? (
         <RealTalkPanel />
       ) : (

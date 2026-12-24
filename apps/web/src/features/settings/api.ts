@@ -1,5 +1,6 @@
 import type {
   HealthResponse,
+  RecordingsInfo,
   SettingsResponse,
   TelegramSettings,
   TestSettings,
@@ -22,3 +23,12 @@ export const putTelegramSettings = (body: UpdateTelegramSettingsRequest) =>
     method: 'PUT',
     body: JSON.stringify(body),
   });
+/** Recordings of Đọc to on Long's server (specs.md S21). */
+export const getRecordings = () => apiFetch<RecordingsInfo>('/api/read-aloud/recordings');
+export const putRecordingsKept = (kept: number) =>
+  apiFetch<RecordingsInfo>('/api/read-aloud/recordings', {
+    method: 'PUT',
+    body: JSON.stringify({ kept }),
+  });
+export const deleteRecordings = () =>
+  apiFetch<RecordingsInfo>('/api/read-aloud/recordings', { method: 'DELETE' });

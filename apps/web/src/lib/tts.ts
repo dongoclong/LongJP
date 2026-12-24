@@ -73,3 +73,61 @@ export function speakScript(
     speechSynthesis.speak(utterance);
   });
 }
+
+/** How long the voice took for a text it read to the end, as if at 1.0×. */
+const measured = new Map<string, number>();
+let queue = 0;
+
+/**
+ * Texts read one after another (read-aloud, specs.md S21). `onStart` follows along, `onEnd` runs
+ * after the last one – not when something else is read or stopped in between.
+ */
+export function speakAll(
+  texts: string[],
+  {
+    rate = useTtsRate.getState().rate,
+    onStart,
+    onEnd,
+  }: { rate?: number; onStart?: (index: number) => void; onEnd?: () => void } = {},
+): void {
+  const voice = japaneseVoice();
+  if (!voice || texts.length === 0) {
+    onEnd?.();
+    return;
+  }
+  speechSynthesis.cancel();
+  const mine = ++queue;
+  texts.forEach((text, i) => {
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.voice = voice;
+    utterance.lang = voice.lang;
+    utterance.rate = rate;
+    let from = 0;
+    utterance.onstart = () => {
+      if (mine !== queue) return;
+      from = performance.now();
+      onStart?.(i);
+    };
+    utterance.onend = () => {
+      if (mine !== queue) return;
+      if (from > 0) measured.set(text, (performance.now() - from) * rate);
+      if (i === texts.length - 1) onEnd?.();
+    };
+    speechSynthesis.speak(utterance);
+  });
+}
+
+/** Stops `speakAll` without its `onEnd`. */
+export function stopSpeaking(): void {
+  queue++;
+  tts.stop();
+}
+
+/** Length of these texts in the model voice at 1.0×; null until most of it was listened to. */
+export function modelVoiceMs(texts: string[]): number | null {
+  const size = (list: string[]) => list.reduce((n, x) => n + [...x].length, 0);
+  const known = texts.filter((x) => measured.has(x));
+  if (texts.length === 0 || size(known) < size(texts) / 2) return null;
+  const ms = known.reduce((n, x) => n + (measured.get(x) ?? 0), 0);
+  return Math.round((ms * size(texts)) / size(known));
+}

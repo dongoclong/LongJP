@@ -4,17 +4,47 @@
  * line, 0–100% axis. Only the last value is printed; date and value of the others show on
  * hover/focus (and are read out by screen readers – each dot is a link).
  */
+import type { CSSProperties, ReactNode } from 'react';
 import { Link } from 'react-router';
 import { cn } from '@/lib/utils';
 
 export interface TrendPoint {
   key: string | number;
-  to: string;
+  /** The page of this result; without one the dot only shows its value. */
+  to?: string;
   /** Share of the maximum, 0–1. */
   share: number;
   /** "120/180" */
   value: string;
   date: string;
+}
+
+const DOT =
+  'group absolute grid size-7 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full';
+
+function Dot({
+  to,
+  label,
+  style,
+  children,
+}: {
+  to?: string;
+  label: string;
+  style: CSSProperties;
+  children: ReactNode;
+}) {
+  if (to) {
+    return (
+      <Link to={to} aria-label={label} className={DOT} style={style}>
+        {children}
+      </Link>
+    );
+  }
+  return (
+    <span role="img" aria-label={label} className={DOT} style={style}>
+      {children}
+    </span>
+  );
 }
 
 export function TrendLine({
@@ -64,10 +94,9 @@ export function TrendLine({
         <ol>
           {points.map((p, i) => (
             <li key={p.key}>
-              <Link
+              <Dot
                 to={p.to}
-                aria-label={`${p.date}: ${p.value}`}
-                className="group absolute grid size-7 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full"
+                label={`${p.date}: ${p.value}`}
                 style={{ left: `${x(i)}%`, top: `${y(p.share)}%` }}
               >
                 <span className="size-2 rounded-full bg-kihada ring-2 ring-card transition-transform duration-[var(--dur-fast)] group-hover:scale-150 group-focus-visible:scale-150" />
@@ -83,7 +112,7 @@ export function TrendLine({
                   {i !== last && `${p.date} · `}
                   {p.value}
                 </span>
-              </Link>
+              </Dot>
             </li>
           ))}
         </ol>

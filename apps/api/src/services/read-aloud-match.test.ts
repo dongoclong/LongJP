@@ -67,6 +67,7 @@ describe('readingTokens', () => {
     expect(reading('変わり')).toBe('かわり');
     expect(reading('3')).toBeNull();
     expect(reading('日')).toBeNull();
+    expect(readingTokens('12月です。', tokenizer).find((t) => t.text === '月')?.reading).toBeNull();
     expect(reading('の')).toBeNull();
     expect(tokens.map((t) => t.text).join('')).toBe('3日の午後に変わりません。');
   });

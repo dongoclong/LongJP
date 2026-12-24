@@ -25,6 +25,7 @@ import { stt } from '@/lib/stt';
 import { tts } from '@/lib/tts';
 import { cn } from '@/lib/utils';
 import { talkApi } from '../api';
+import { ProposalLine } from './ProposalLine';
 
 const t = vi.speaking.ai;
 
@@ -312,68 +313,18 @@ function Review({ attempt }: { attempt: WritingAttempt }) {
         <div className="flex flex-col gap-3">
           <h4 className="text-sm font-semibold text-muted-foreground">{t.better}</h4>
           {review.better.map((b, i) => (
-            <BetterLine
+            <ProposalLine
               // biome-ignore lint/suspicious/noArrayIndexKey: a fixed list
               key={i}
-              attemptId={attempt.attemptId}
-              index={i}
               original={b.original}
               suggestion={b.suggestion_ja}
+              onAdd={(correct) =>
+                talkApi.addPhrase(attempt.attemptId, { index: i, recorded: b.original, correct })
+              }
             />
           ))}
         </div>
       )}
     </Panel>
-  );
-}
-
-function BetterLine({
-  attemptId,
-  index,
-  original,
-  suggestion,
-}: {
-  attemptId: number;
-  index: number;
-  original: string;
-  suggestion: string;
-}) {
-  const [correct, setCorrect] = useState(suggestion);
-  const [state, setState] = useState<'idle' | 'busy' | 'added' | 'error'>('idle');
-  async function add() {
-    setState('busy');
-    try {
-      await talkApi.addPhrase(attemptId, { index, recorded: original, correct });
-      setState('added');
-    } catch {
-      setState('error');
-    }
-  }
-  return (
-    <div className="flex flex-col gap-1.5 border-t pt-3 first:border-t-0 first:pt-0">
-      <JapaneseText className="text-muted-foreground line-through decoration-1">
-        {original}
-      </JapaneseText>
-      <div className="flex gap-2">
-        <Input
-          lang="ja"
-          aria-label={t.better}
-          value={correct}
-          disabled={state === 'added'}
-          onChange={(e) => setCorrect(e.target.value)}
-          className="h-10 font-ja"
-        />
-        <Button
-          variant="outline"
-          size="sm"
-          className="h-10 shrink-0"
-          disabled={state === 'busy' || state === 'added' || !correct.trim()}
-          onClick={() => void add()}
-        >
-          {state === 'added' ? t.added : t.add}
-        </Button>
-      </div>
-      {state === 'error' && <p className="text-sm text-destructive">⚠ {t.addError}</p>}
-    </div>
   );
 }

@@ -634,6 +634,20 @@ export const vi = {
     neutral: 'Trung tính',
   },
   settings: {
+    recordings: {
+      title: 'Bản ghi âm (Đọc to)',
+      hint: 'Giọng của bạn chỉ lưu trên máy chủ của bạn, không gửi AI hay Telegram, không nằm trong bản sao lưu.',
+      kept: 'Giữ lại mỗi bài (lần gần nhất)',
+      none: 'Không lưu',
+      size: (attempts: number, bytes: number) =>
+        attempts === 0
+          ? 'Chưa có bản ghi nào.'
+          : `${attempts} lần đọc · ${(bytes / 1024 / 1024).toFixed(1)} MB`,
+      deleteAll: 'Xóa hết bản ghi',
+      confirm: 'Xóa hết, điểm vẫn giữ',
+      cancel: 'Thôi',
+      error: 'Có lỗi – thử lại.',
+    },
     title: 'Cài đặt',
     theme: {
       title: 'Giao diện',
@@ -864,7 +878,152 @@ export const vi = {
   speaking: {
     title: 'Nói',
     intro: 'Luyện nói thành tiếng. Không tính vào chuỗi ngày học.',
-    tabs: { shadowing: 'Shadowing', realTalk: 'Buổi nói thật', ai: 'Nói với AI' },
+    tabs: {
+      shadowing: 'Shadowing',
+      readAloud: 'Đọc to',
+      ai: 'Nói với AI',
+      realTalk: 'Buổi nói thật',
+    },
+    /** A sentence proposed for the review queue (S13). */
+    proposal: {
+      label: 'Câu sẽ thêm (sửa được)',
+      add: 'Thêm vào hàng ôn',
+      added: 'Đã thêm',
+      error: 'Không thêm được – thử lại.',
+    },
+    readAloud: {
+      levelLabel: 'Cấp luyện',
+      levels: {
+        '1': {
+          name: '1 · Đọc to',
+          intro:
+            'Nhìn bài đọc to thành tiếng. App so chữ máy nghe được với bản gốc, đo tốc độ, rồi cho nghe lại xen kẽ giọng mẫu.',
+        },
+        '2': {
+          name: '2 · Kể lại',
+          intro:
+            'Đọc thầm tài liệu có giờ, tài liệu ẩn đi, rồi giải thích lại: cho khách bằng tiếng Nhật hoặc cho team bằng tiếng Việt.',
+        },
+        '3': {
+          name: '3 · Trình bày',
+          intro:
+            'Nhận tình huống và dữ kiện, 1 phút chuẩn bị, nói 1–2 phút như trong buổi họp thật.',
+        },
+      },
+      selfNotice: {
+        disabled: 'AI đang tắt – xem đáp án mẫu rồi tự tích những ý đã nói được.',
+        limit: 'Hôm nay đã hết lượt gọi AI – xem đáp án mẫu rồi tự tích những ý đã nói được.',
+        error: 'AI không chấm được lần này – xem đáp án mẫu rồi tự tích những ý đã nói được.',
+      },
+      selfPlain: 'Nghe lại bản ghi, so với đáp án mẫu rồi tự tích những ý đã nói được.',
+      start: 'Bắt đầu',
+      chars: (n: number) => `${n} chữ`,
+      noLevel: 'Khác',
+      noTexts: 'Chưa có bài đã duyệt để đọc.',
+      noSituations: 'Chưa có đề trình bày đã duyệt (content/exercises/present.yaml).',
+      toReview: 'Sang Duyệt nội dung, tab Đề viết',
+      trendTitle: 'Tiến bộ',
+      trendEmpty: 'Làm một bài là có đường tiến bộ ở đây.',
+      historyTitle: 'Các lần trước của bài này',
+      back: 'Danh sách',
+      other: 'Bài khác',
+      again: 'Làm lại',
+      stop: 'Dừng',
+      error: 'Có lỗi – thử lại.',
+      // level 1
+      listenAll: 'Nghe mẫu cả bài',
+      listenOne: 'Nghe câu này',
+      furiganaNote:
+        'Furigana do máy tách – tên riêng có thể sai, số và chữ đếm không ghi cách đọc.',
+      record: 'Bắt đầu ghi',
+      nextSentence: 'Sang câu sau',
+      finish: 'Xong',
+      recordHint: 'Bấm micro (hoặc Space) rồi đọc to từng câu',
+      nextHint: 'đọc xong câu thì bấm Space',
+      finishHint: 'câu cuối – đọc xong bấm Space',
+      grading: 'Đang chấm…',
+      noMic:
+        'Không dùng được micro ở đây (cần localhost hoặc HTTPS) – vẫn nghe mẫu và tự đọc theo được.',
+      noRecognition:
+        'Trình duyệt này không nhận dạng được tiếng nói (cần Chrome) – chỉ ghi âm để tự nghe lại, không chấm % khớp.',
+      problem: {
+        denied:
+          'Chưa được dùng micro. Bấm biểu tượng ổ khóa cạnh địa chỉ web để cho phép; trên Mac xem thêm System Settings → Privacy & Security → Microphone.',
+        silence: 'Chưa nghe thấy gì – kiểm tra micro rồi đọc lại.',
+      },
+      shareLabel: 'máy nghe đúng',
+      speedLabel: 'tốc độ so với giọng mẫu',
+      pausesLabel: 'lần ngắt lâu (từ 2 giây)',
+      shareNote:
+        'Máy hay tự sửa thành câu hợp lý nên có thể bỏ sót lỗi trường âm, âm ngắt. Nghe lại xen kẽ giọng mẫu để tự so.',
+      noTranscript:
+        'Không có chữ nhận dạng nên không chấm % khớp. Nghe lại xen kẽ giọng mẫu để tự so.',
+      playBoth: 'Nghe xen kẽ mẫu – mình',
+      playMine: 'Nghe mình',
+      playModel: 'Nghe mẫu',
+      playOld: 'Nghe lại',
+      recordingGone: 'Bản ghi không còn.',
+      unsaved: 'Không lưu được bản ghi lên máy chủ – điểm vẫn đã lưu.',
+      compareTitle: 'Từng câu',
+      heard: 'Máy nghe:',
+      notHeard: 'Máy không nghe thấy câu này.',
+      proposalsTitle: 'Đề xuất thêm vào hàng ôn',
+      proposalsHint: 'Không có gì tự vào hàng ôn. Sửa nếu cần rồi thêm từng câu.',
+      // levels 2–3
+      retellIntro: (time: string) =>
+        `Đọc thầm tài liệu trong ${time}, sau đó tài liệu ẩn đi và giải thích lại bằng lời của mình. Chọn người nghe trước khi đọc.`,
+      presentIntro:
+        'Bấm bắt đầu để xem dữ kiện và có 1 phút chuẩn bị, rồi nói 1–2 phút bằng tiếng Nhật.',
+      audienceLabel: 'Người nghe',
+      audience: { client: 'Khách hàng (tiếng Nhật)', team: 'Team (tiếng Việt)' },
+      startReading: 'Bắt đầu đọc',
+      startPreparing: 'Bắt đầu chuẩn bị',
+      reading: 'Đọc thầm – nhớ ý chính, số liệu, ngày, tên',
+      preparing: 'Chuẩn bị – nghĩ câu kết luận trước',
+      doneReading: 'Đọc xong',
+      donePreparing: 'Sẵn sàng nói',
+      facts: 'Dữ kiện',
+      checklist: 'Cần có',
+      tell: {
+        client: 'Giải thích lại cho khách hàng bằng tiếng Nhật',
+        team: 'Giải thích lại cho team bằng tiếng Việt',
+      },
+      hidden: 'Tài liệu đã ẩn.',
+      talkHint: 'Bấm micro (hoặc Space) rồi nói',
+      talkEndHint: 'nói xong bấm Space',
+      noMicTalk: 'Không dùng được micro ở đây (cần localhost hoặc HTTPS) – gõ phần trình bày.',
+      noRecognitionTalk:
+        'Trình duyệt này không nhận dạng được tiếng nói – vẫn ghi âm để nghe lại, chữ thì tự gõ.',
+      typeInstead: 'Gõ thay vì nói',
+      correctIt: 'Sửa chỗ máy nhận sai rồi chấm',
+      nothingRecognized: 'Máy không nhận ra chữ nào – gõ lại ý đã nói, hoặc để trống để tự chấm',
+      check: 'Chấm',
+      speakAgain: 'Nói lại',
+      covered: (n: number, total: number) => `${n}/${total} ý`,
+      length: (time: string) => `Nói ${time}`,
+      tooShort: 'hơi ngắn, nên khoảng 1–2 phút',
+      tooLong: 'hơi dài, nên khoảng 1–2 phút',
+      tickTitle: 'Tích những ý đã nói được',
+      saveTicks: 'Lưu điểm',
+      pointOk: 'Đạt',
+      pointMissing: 'Thiếu',
+      yours: 'Bạn đã nói',
+      noText: 'Không có chữ – nghe lại bản ghi.',
+      source: 'Bài gốc',
+      model: 'Bài mẫu',
+      retellChecks: {
+        points: 'Đủ các ý chính của tài liệu',
+        facts: 'Không sai số liệu, ngày, tên',
+        register: 'Nói đúng văn phong với người nghe',
+      },
+      keys: {
+        record: 'ghi / câu sau',
+        talk: 'ghi / xong',
+        speed: 'tốc độ mẫu',
+        furigana: 'furigana',
+        leave: 'thoát',
+      },
+    },
     ai: {
       intro:
         'Chọn kịch bản, AI đóng vai người Nhật. Bấm micro (Space) nói, sửa chữ nếu nhận sai rồi Enter gửi. Hết buổi AI nhận xét.',
@@ -892,9 +1051,6 @@ export const vi = {
       selfMode: 'AI không trả lời được – buổi này tự chấm.',
       review: 'Nhận xét của AI',
       better: 'Câu tự nhiên hơn',
-      add: 'Thêm vào hàng ôn',
-      added: 'Đã thêm',
-      addError: 'Không thêm được – thử lại.',
       again: 'Kịch bản khác',
       error: 'Lỗi kết nối – thử lại.',
       keys: { mic: 'micro', send: 'gửi', replay: 'nghe lại', finish: 'kết thúc' },

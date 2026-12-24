@@ -6,6 +6,7 @@ import { vi } from '@/i18n/vi';
 import { ROUTES } from '@/lib/routes';
 import { AiSettings } from '../components/AiSettings';
 import { LearningSettings } from '../components/LearningSettings';
+import { RecordingSettings } from '../components/RecordingSettings';
 import { TelegramSettingsForm } from '../components/TelegramSettingsForm';
 import { TestSettings } from '../components/TestSettings';
 import { ThemeSwitch } from '../components/ThemeSwitch';
@@ -33,6 +34,7 @@ export function SettingsPage() {
         <div className="flex flex-col gap-4">
           <ThemeSwitch />
           <VoiceCheck />
+          <RecordingSettings />
           <AiSettings />
           <TelegramSettingsForm />
           <Section title={vi.settings.content}>
