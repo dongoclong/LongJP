@@ -40,6 +40,38 @@ export function normalizeVi(text: string): string {
     .trim();
 }
 
+/** Notes for the reader, not part of the answer: "nóng (thời tiết)", "… nào đó". */
+const VI_NOTE = /\([^)]*\)|（[^）]*）/g;
+/** "a/b" written as one word: "anh/chị" is "anh" or "chị". */
+const VI_CHOICE = /([^\s/]+(?:\/[^\s/]+)+)/;
+/**
+ * Words a noun often starts with that nobody has to type: "(con) mèo", "(màu) đỏ". "cái" stays in
+ * "cái này" / "cái kia": these are これ / あれ, not この / あの. Matched with diacritics, so that
+ * "còn lại" keeps its "còn".
+ */
+const VI_LEAD = /^(?:con|chiếc|sự|màu|cuộc|cái(?! (?:này|đó|kia|ấy|nào)(?: |$)))\s+(?=\S)/;
+
+/** Every way of typing one Vietnamese meaning that counts as that meaning (S4.5), normalized. */
+export function viForms(text: string): string[] {
+  const raw = text.normalize('NFC').toLowerCase().replace(/…/g, ' ');
+  const forms = new Set<string>();
+  const add = (s: string): void => {
+    const clean = s.replace(WHITESPACE, ' ').trim();
+    const choice = VI_CHOICE.exec(clean);
+    if (choice) {
+      for (const one of (choice[1] as string).split('/')) add(clean.replace(VI_CHOICE, one));
+      return;
+    }
+    for (const form of [clean, clean.replace(VI_LEAD, '')]) {
+      const n = normalizeVi(form);
+      if (n) forms.add(n);
+    }
+  };
+  add(raw);
+  add(raw.replace(VI_NOTE, ' '));
+  return [...forms];
+}
+
 const VOWEL_KANA: Record<string, string> = { a: 'あ', i: 'い', u: 'う', e: 'え', o: 'お' };
 const KANA_VOWEL: Record<string, string> = {};
 for (const [vowel, chars] of Object.entries({

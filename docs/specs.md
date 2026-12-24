@@ -198,6 +198,7 @@ Khác đúng 1 ký tự mà `given` là một từ có thật khác và không t
 
 So sánh sau chuẩn hóa S4.1 bước 5:
 - Bằng một nghĩa/đồng nghĩa → correct.
+- **Không bắt gõ phần phụ** (Claude thêm khi duyệt nghĩa thay Long 2026-12-24 – trước đó 暑い "nóng (thời tiết)" gõ "nóng" bị chấm sai): chữ trong ngoặc là ghi chú, gõ hay không đều đúng; `anh/chị` = "anh" hoặc "chị"; bỏ `…`; "con, cái, chiếc, sự, màu, cuộc" đứng đầu có hay không đều được (trừ "cái này/đó/kia/nào" – これ khác この).
 - Khoảng cách Levenshtein ≤ 1 (chuỗi 5–9 ký tự) hoặc ≤ 2 (≥ 10 ký tự) → correct (lỗi gõ nhẹ, không ghi lỗi).
 - Còn lại → wrong. Nút "Tôi đúng" (Z) ghi đè; câu trả lời được lưu vào `review_logs` để thêm đồng nghĩa sau.
 

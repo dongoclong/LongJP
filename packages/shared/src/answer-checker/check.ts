@@ -5,7 +5,7 @@
 import type { CardType, ErrorType, Register } from '../constants';
 import { cer, type DiffSegment, diffChars, levenshtein } from './distance';
 import { kanaNearMiss } from './kana-near';
-import { kanaVariants, normalizeIme, normalizeJa, normalizeKana, normalizeVi } from './normalize';
+import { kanaVariants, normalizeIme, normalizeJa, normalizeKana, viForms } from './normalize';
 
 /** `choice` = pick one option (S5.3: English multiple choice while no reviewed Vietnamese meaning). */
 export type InputMode = 'kana' | 'ime' | 'vi' | 'choice';
@@ -86,11 +86,10 @@ function viTolerance(length: number): number {
 }
 
 function checkVi(input: CheckInput): CheckResult {
-  const given = normalizeVi(input.given);
-  for (const a of input.accepted.map(normalizeVi)) {
-    if (a === given || levenshtein(a, given) <= viTolerance([...a].length)) {
-      return { result: 'correct' };
-    }
+  const given = viForms(input.given);
+  for (const a of input.accepted.flatMap(viForms)) {
+    const tolerance = viTolerance([...a].length);
+    if (given.some((g) => g === a || levenshtein(a, g) <= tolerance)) return { result: 'correct' };
   }
   return { result: 'wrong' };
 }

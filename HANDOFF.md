@@ -9,13 +9,13 @@
 - **Milestone:** duyệt nội dung nháp (chốt M7) → rồi **M9 – Hoàn thiện**. M8 đã merge (PR #27, 2026-12-24).
 - **Long giao 2026-12-24:** "bạn đứng làm giáo viên tiếng nhật rồi xem sửa xong tự duyệt => sau đó làm M9 đi" → Claude **được phép** soát, sửa và đặt `reviewed: true` thay Long cho nội dung `ai-draft` hiện có (giữ `source: ai-draft`; đầu file ghi "Claude duyệt thay Long 2026-12-24"). Phải **đọc từng mục**, mục nào không chắc thì để `false` và liệt kê cho Long.
 - **Branch:** `m9-finish` – một PR, mỗi file/mục một commit.
-- **Bước đang làm:** D1.
+- **Bước đang làm:** D2 (ngữ pháp).
 - **Bước tiếp theo:** D2…, xong hết D → M9.
 
 ## Kế hoạch của bước/task hiện tại
 
 Duyệt (đọc hết → sửa → `reviewed: true` → `content:validate` → commit):
-- [ ] D1 Nghĩa Việt N5 (653), N4 (620), N3 (1638)
+- [x] D1 Nghĩa Việt N5 (653), N4 (620), N3 (1638) – sửa ~45 mục; bộ chấm nhận phần trong ngoặc là ghi chú (specs S4.5)
 - [ ] D2 Ngữ pháp N5 (124), N4 (86), N3 (120)
 - [ ] D3 Mẫu câu tình huống N5/N4/N3 (330) + BrSE (77)
 - [ ] D4 Mẹo N5/N4/N3 (41)
