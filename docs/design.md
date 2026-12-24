@@ -201,7 +201,7 @@ Mọi phần tử chứa tiếng Nhật có `lang="ja"`.
 - Cuối khối, sau đường kẻ mờ: **dải tuần** T2 → CN, mỗi ngày một ô tròn 36px: đã học = hanko 龍, dùng vé 休, kỳ nghỉ 暇, hôm nay chưa học = vòng nét đứt; bấm mở Chuỗi ngày.
 - Nút chính **Bắt đầu ôn** (Matcha, có gờ); nút phụ **Học mới** nền trắng chữ mực Matcha. Không có gì để ôn → **Học mới** thành nút chính.
 - Test đến hạn là khối **Kihada** mỏng (`radius-lg`, padding 16/20), chỉ hiện khi có test: dòng test kanji, rồi tối đa một dòng thi thử (specs S19 h2). Phím `T` mở dòng đầu tiên.
-- Hai khối trắng cạnh nhau (mobile xếp dọc): **Mẹo hôm nay** (nhãn Fuji, chữ ví dụ Klee One trong ô Fuji nhạt) và **Luyện thêm** (4 ô vị: 読 Đọc hiểu Fuji, 書 Viết Matcha, 話 Nói Sakura, 課 Giáo trình Sora).
+- Hai khối trắng cạnh nhau (mobile xếp dọc): **Mẹo hôm nay** (nhãn Fuji, chữ ví dụ Klee One trong ô Fuji nhạt) và **Luyện thêm** (4 ô vị: 読 Đọc hiểu Fuji, 書 Viết Matcha, 話 Nói Sakura, 課 Giáo trình Sora) + một dòng chuyện văn hóa chưa đọc / đọc đã lâu.
 - **Tiến độ JLPT**: 4 thẻ trắng N5/N4/N3/N2 (mobile chỉ cấp hiện tại), mỗi thẻ 3 thanh 10px bo tròn: Kanji Sakura, Ngữ pháp Fuji, Từ vựng Matcha; số dạng tabular.
 - Chip **chuỗi ngày** góc phải trên: nền trắng bo tròn, `shadow-soft`, sticker + `N日` + câu ngắn.
 - Dòng **Chờ duyệt** (S20 ý 5) cuối trang, chữ Hai, link tới Duyệt nội dung.
@@ -279,7 +279,7 @@ Thứ tự trên thẻ từ vựng (specs S20 ý 3): chữ học (Klee One) + c�
 - **Đọc hiểu:** bài đọc bên trái (đứng yên khi cuộn câu hỏi), câu hỏi bên phải từ 1024px; mobile xếp dọc.
 - **Speaking / Read-aloud:** văn bản ở giữa trong mặt giấy trắng, nút ghi âm tròn lớn nền Sakura đậm (giữ Space để nói), sóng âm một màu Sakura.
 - **Test trắc nghiệm:** giống Review nhưng 4 lựa chọn là 4 hàng trắng bo `radius-md` có số 1–4 bên trái; đồng hồ đếm ngược là chip góc phải trên (đổi sang Kihada khi còn < 20% thời gian). **Không** hiện ○△× từng câu – chỉ chấm ở màn kết quả. Thi thử đầy đủ: đồng hồ của **phần đang làm**; giữa hai phần là màn nghỉ căn giữa (tên phần sắp tới, số câu, số phút, các phần đã xong) với một nút chính.
-- **Kết quả test:** điểm từng phần là thanh ngang có vạch điểm sàn và điểm đỗ; dưới là xu hướng các lần trước (đường một màu Kihada đậm), rồi danh sách câu sai.
+- **Kết quả test:** điểm từng phần là thanh ngang có vạch điểm sàn và điểm đỗ; dưới là xu hướng các lần trước (`TrendLine`: đường 2px một màu Kihada đậm, chấm 8px bấm được, vạch điểm đỗ nét đứt có nhãn, chỉ ghi số ở điểm cuối, rê chuột/focus hiện ngày + điểm), rồi danh sách câu sai.
 - **Culture:** như trang truyện ngắn trong khối trắng: tiêu đề, đoạn truyện, câu thoại Nhật Noto Sans JP lớn hơn, khối "Bài học" nền Sora nhạt.
 - **Cài đặt:** các nhóm là khối trắng, 2 cột từ 768px, mỗi dòng một cài đặt có đường kẻ Sen; công tắc bật là Matcha.
 - **Duyệt nháp (nội dung, nghĩa):** mỗi nháp một khối trắng. Nháp vừa hiện < 0,4 giây hoặc phím Enter đang giữ → Enter **không** duyệt (bấm thừa một lần không được duyệt luôn mục kế khi chưa đọc); nháp đã sửa thì duyệt được ngay.

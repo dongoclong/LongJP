@@ -275,6 +275,28 @@ export const postponeTestRequestSchema = z.object({ kind: z.enum(['kanji', 'mock
 export const testSectionRequestSchema = z.object({ action: z.enum(['finish', 'start']) }).strict();
 export type TestSectionRequest = z.infer<typeof testSectionRequestSchema>;
 
+/** Results of one kind of test (mocks: one level) over time, oldest first (S10.2 "Xu hướng"). */
+export const testTrendSchema = z.object({
+  kind: testKind,
+  jlptLevel: z.enum(JLPT_LEVELS).nullable(),
+  /** Mocks: pass mark as a share of the maximum. */
+  passShare: z.number().nullable(),
+  points: z.array(
+    z.object({
+      id: z.number().int(),
+      finishedAt: z.string(),
+      /** Right answers (kanji test, quiz) or the estimated score (mocks). */
+      value: z.number(),
+      max: z.number(),
+    }),
+  ),
+});
+export type TestTrend = z.infer<typeof testTrendSchema>;
+export const TREND_POINTS = 10;
+/** GET /api/tests/history */
+export const testHistorySchema = z.object({ trends: z.array(testTrendSchema) });
+export type TestHistory = z.infer<typeof testHistorySchema>;
+
 // --- settings (Cài đặt → "Kiểm tra", S12, S19 "Chi tiết (h2)") -----------------------------------
 
 export const TEST_SETTING_LIMITS = {

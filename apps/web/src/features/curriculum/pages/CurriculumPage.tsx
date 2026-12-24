@@ -119,6 +119,19 @@ export function CurriculumPage() {
       )}
 
       {data && (
+        <Link
+          to={ROUTES.curriculumBrse}
+          className="card-link order-last flex items-center justify-between gap-4 rounded-lg bg-sora-bg px-5 py-4 text-sora-ink"
+        >
+          <span className="flex flex-col">
+            <span className="font-semibold">{t.brse.title}</span>
+            <span className="text-sm">{t.brse.link}</span>
+          </span>
+          <span aria-hidden="true">→</span>
+        </Link>
+      )}
+
+      {data && (
         // columns, not a grid: ↓ goes down the column, like the lesson numbers
         <ol className="gap-4 md:columns-2">
           {data.lessons.map((l) => {

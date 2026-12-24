@@ -19,6 +19,7 @@ import {
   type ExamSetting,
   estimateMockScore,
   isMockKind,
+  type JlptLevel,
   MOCK_KINDS,
   MOCK_LEVELS,
   MOCK_REMINDER_LEARNED_RATIO,
@@ -34,6 +35,7 @@ import {
   type StudyDay,
   studyDaysBetween,
   TEST_QUESTION_TYPES,
+  type TestHistory,
   type TestKind,
   type TestPaper,
   type TestQuestionType,
@@ -42,6 +44,8 @@ import {
   type TestScore,
   type TestSectionRequest,
   type TestsDueResponse,
+  type TestTrend,
+  TREND_POINTS,
 } from '@nihongo/shared';
 import { and, asc, desc, eq, gte, inArray, isNotNull, isNull } from 'drizzle-orm';
 import type { ServiceContext } from '../context';
@@ -771,6 +775,42 @@ export function finishTest(ctx: ServiceContext, id: number): TestResponse {
   })();
   const after = loadTest(ctx, id);
   return { status: 'finished', result: buildResult(ctx, after.test, after.answers) };
+}
+
+/** Handed-in tests of one kind (mocks: one level), oldest first (S10.2 "Xu hướng"). */
+export function testTrend(ctx: ServiceContext, kind: TestKind, level: JlptLevel | null): TestTrend {
+  const rows = ctx.user
+    .select()
+    .from(t)
+    .where(
+      and(eq(t.kind, kind), isNotNull(t.finishedAt), level ? eq(t.jlptLevel, level) : undefined),
+    )
+    .orderBy(desc(t.finishedAt))
+    .limit(TREND_POINTS)
+    .all()
+    .reverse();
+  const points = rows.flatMap((row) => {
+    const score = row.scoreJson as TestScore | null;
+    if (!score || !row.finishedAt || score.total === 0) return [];
+    const { score: value, max } = score.jlpt ?? { score: score.correct, max: score.total };
+    return [{ id: row.id, finishedAt: row.finishedAt, value, max }];
+  });
+  const estimate = (rows.at(-1)?.scoreJson as TestScore | null)?.jlpt;
+  return {
+    kind,
+    jlptLevel: level,
+    passShare: estimate ? estimate.pass / estimate.max : null,
+    points,
+  };
+}
+
+/** One trend per kind of test that was handed in at least once (Stats screen). */
+export function testHistory(ctx: ServiceContext): TestHistory {
+  const trends = [
+    ...(['kanji', 'session_quiz'] as const).map((kind) => testTrend(ctx, kind, null)),
+    ...MOCK_LEVELS.flatMap((level) => MOCK_KINDS.map((kind) => testTrend(ctx, kind, level))),
+  ];
+  return { trends: trends.filter((x) => x.points.length > 0) };
 }
 
 /** First existing, active card of the list; due now unless already due (S10.1). */

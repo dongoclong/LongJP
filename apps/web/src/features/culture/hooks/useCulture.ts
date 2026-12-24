@@ -1,4 +1,5 @@
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useEffect } from 'react';
 import { cultureApi } from '../api';
 
 export const useCultureListQuery = () =>
@@ -10,3 +11,18 @@ export const useCultureStoryQuery = (id: string) =>
     queryFn: () => cultureApi.story(id),
     retry: false,
   });
+
+/** Opening a story counts as reading it (specs.md S19 "Chi tiết (f)"). */
+export function useMarkStoryRead(id: string | undefined) {
+  const queryClient = useQueryClient();
+  useEffect(() => {
+    if (!id) return;
+    void cultureApi
+      .markRead(id)
+      .then(() => {
+        void queryClient.invalidateQueries({ queryKey: ['culture', 'list'] });
+        void queryClient.invalidateQueries({ queryKey: ['dashboard'] });
+      })
+      .catch(() => {}); // only a reminder: the story itself is on screen
+  }, [id, queryClient]);
+}

@@ -1,6 +1,8 @@
 /** Curriculum by lesson (specs.md S17): lesson lists with progress and lesson contents. */
 import { contentSchema, userSchema } from '@nihongo/db';
 import {
+  BRSE_STAGES,
+  type BrseGroups,
   type CurriculumLesson,
   type CurriculumResponse,
   type ItemStatus,
@@ -11,6 +13,7 @@ import { asc, eq } from 'drizzle-orm';
 import type { ServiceContext } from '../context';
 import { AppError } from '../errors';
 import { getKanji, getPhrase, getVocab } from './items';
+import { unlockManually } from './lessons';
 import { syncItemProgress } from './unlock';
 
 type Entry = typeof contentSchema.lessonItems.$inferSelect;
@@ -26,9 +29,14 @@ function statuses(ctx: ServiceContext): Map<string, ItemStatus> {
 }
 
 /** Learnable now: built, reviewed, not deprecated (S8.2); else the entry is "pending". */
-const learnable = (ctx: ServiceContext, e: Entry) => !!e.itemId && ctx.index.isLearnable(e.itemId);
+const learnable = (ctx: ServiceContext, e: { itemId: string | null }) =>
+  !!e.itemId && ctx.index.isLearnable(e.itemId);
 
-function countsOf(ctx: ServiceContext, entries: Entry[], status: Map<string, ItemStatus>) {
+function countsOf(
+  ctx: ServiceContext,
+  entries: { itemId: string | null }[],
+  status: Map<string, ItemStatus>,
+) {
   const c = { total: entries.length, learned: 0, available: 0, locked: 0, pending: 0 };
   for (const e of entries) {
     if (!learnable(ctx, e)) {
@@ -78,6 +86,65 @@ export function getCurriculum(ctx: ServiceContext, level?: JlptLevel): Curriculu
   };
 }
 
+/** One row of a lesson or a stage: label, reading, meaning and the status of the item. */
+function entryView(
+  ctx: ServiceContext,
+  e: Pick<Entry, 'kind' | 'label' | 'itemId'>,
+  status: Map<string, ItemStatus>,
+): CurriculumLesson['entries'][number] {
+  const ok = !!e.itemId && ctx.index.isLearnable(e.itemId);
+  const v = e.kind === 'vocab' && e.itemId ? getVocab(ctx, e.itemId) : undefined;
+  const k = e.kind === 'kanji' && e.itemId ? getKanji(ctx, e.itemId) : undefined;
+  const p = e.kind === 'phrase' && e.itemId ? getPhrase(ctx, e.itemId) : undefined;
+  return {
+    kind: e.kind,
+    label: e.label,
+    itemId: e.itemId,
+    status: ok ? (status.get(e.itemId as string) ?? 'locked') : null,
+    reading: v
+      ? v.reading
+      : k
+        ? [...k.onReadings.slice(0, 2), ...k.kunReadings.slice(0, 2)].join('、')
+        : null,
+    meaning: v
+      ? (v.meaningsVi ?? v.meaningsEn).slice(0, 2).join('; ')
+      : k
+        ? (k.meaningsVi ?? k.meaningsEn).slice(0, 2).join('; ')
+        : (p?.vi ?? null),
+  };
+}
+
+/** IT words by project stage (S17 "Từ IT theo giai đoạn"), in lesson order; empty stages left out. */
+export function getBrseGroups(ctx: ServiceContext): BrseGroups {
+  syncItemProgress(ctx);
+  const status = statuses(ctx);
+  const sortKey = (id: string) => ctx.index.items.get(id)?.sortKey ?? '';
+  const ids = [...ctx.index.stageOf.keys()].sort((a, b) => (sortKey(a) < sortKey(b) ? -1 : 1));
+  return {
+    groups: BRSE_STAGES.map((stage) => {
+      const entries = ids
+        .filter((id) => ctx.index.stageOf.get(id) === stage && ctx.index.isLearnable(id))
+        .map((id) =>
+          entryView(
+            ctx,
+            { kind: 'vocab', label: getVocab(ctx, id)?.form ?? id, itemId: id },
+            status,
+          ),
+        );
+      return { stage, counts: countsOf(ctx, entries, status), entries };
+    }).filter((g) => g.entries.length > 0),
+  };
+}
+
+/** "Mở khóa cả nhóm": learn ahead (S1.3) for every locked word of the stage. */
+export function unlockBrseGroup(ctx: ServiceContext, stage: string): BrseGroups {
+  const group = getBrseGroups(ctx).groups.find((g) => g.stage === stage);
+  if (!group) throw new AppError(404, 'GROUP_NOT_FOUND', `No group ${stage}`);
+  for (const e of group.entries)
+    if (e.status === 'locked' && e.itemId) unlockManually(ctx, e.itemId);
+  return getBrseGroups(ctx);
+}
+
 export function getCurriculumLesson(ctx: ServiceContext, lessonId: string): CurriculumLesson {
   syncItemProgress(ctx);
   const all = ctx.index.lessons;
@@ -102,27 +169,6 @@ export function getCurriculumLesson(ctx: ServiceContext, lessonId: string): Curr
     counts: countsOf(ctx, entries, status),
     prevId: same(i - 1),
     nextId: same(i + 1),
-    entries: entries.map((e) => {
-      const ok = learnable(ctx, e);
-      const v = e.kind === 'vocab' && e.itemId ? getVocab(ctx, e.itemId) : undefined;
-      const k = e.kind === 'kanji' && e.itemId ? getKanji(ctx, e.itemId) : undefined;
-      const p = e.kind === 'phrase' && e.itemId ? getPhrase(ctx, e.itemId) : undefined;
-      return {
-        kind: e.kind,
-        label: e.label,
-        itemId: e.itemId,
-        status: ok ? (status.get(e.itemId as string) ?? 'locked') : null,
-        reading: v
-          ? v.reading
-          : k
-            ? [...k.onReadings.slice(0, 2), ...k.kunReadings.slice(0, 2)].join('、')
-            : null,
-        meaning: v
-          ? (v.meaningsVi ?? v.meaningsEn).slice(0, 2).join('; ')
-          : k
-            ? (k.meaningsVi ?? k.meaningsEn).slice(0, 2).join('; ')
-            : (p?.vi ?? null),
-      };
-    }),
+    entries: entries.map((e) => entryView(ctx, e, status)),
   };
 }

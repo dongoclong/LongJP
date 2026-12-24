@@ -278,6 +278,17 @@ export function DashboardPage() {
                   </Link>
                 ))}
               </div>
+              {d?.culture && (
+                <Link
+                  to={ROUTES.cultureStory(d.culture.id)}
+                  className="group flex flex-col gap-0.5 rounded-md px-1 pt-1"
+                >
+                  <span className="text-xs text-muted-foreground">{t.story(d.culture.unread)}</span>
+                  <span className="font-semibold underline-offset-4 group-hover:underline">
+                    {d.culture.title}
+                  </span>
+                </Link>
+              )}
             </Panel>
           </div>
 

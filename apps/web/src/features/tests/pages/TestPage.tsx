@@ -28,7 +28,8 @@ import { Kbd, Shortcut } from '@/components/common/Kbd';
 import { Panel, Section } from '@/components/common/Panel';
 import { Ring } from '@/components/common/Ring';
 import { SessionHeader } from '@/components/session/SessionHeader';
-import { testsApi } from '@/components/tests/api';
+import { testsApi, useTestHistoryQuery } from '@/components/tests/api';
+import { TestTrendChart } from '@/components/tests/TestTrendChart';
 import { Button } from '@/components/ui/button';
 import { vi } from '@/i18n/vi';
 import { useHotkeys } from '@/lib/hotkeys';
@@ -65,6 +66,8 @@ export function TestPage() {
   const done = (res: TestResponse) => {
     queryClient.setQueryData(['tests', id], res);
     void queryClient.invalidateQueries({ queryKey: ['tests', 'due'] });
+    void queryClient.invalidateQueries({ queryKey: ['tests', 'mocks'] });
+    void queryClient.invalidateQueries({ queryKey: ['tests', 'history'] });
     void queryClient.invalidateQueries({ queryKey: ['dashboard'] });
     void queryClient.invalidateQueries({ queryKey: ['stats'] });
   };
@@ -463,6 +466,9 @@ function TestResultView({ result }: { result: TestResult }) {
   // mocks ask words not learned yet: only cards actually made due are worth a review session
   const toReview = isMock ? result.madeDue > 0 : result.score.correct < result.score.total;
   const shown = result.questions.filter((q) => !q.correct || q.flagged);
+  const trend = useTestHistoryQuery().data?.trends.find(
+    (x) => x.kind === result.kind && x.jlptLevel === result.jlptLevel,
+  );
 
   const backTo = isMock ? ROUTES.mock : ROUTES.dashboard;
   useHotkeys({
@@ -501,6 +507,12 @@ function TestResultView({ result }: { result: TestResult }) {
       </Panel>
 
       {result.score.jlpt && <EstimateCard estimate={result.score.jlpt} />}
+
+      {trend && trend.points.length > 1 && (
+        <Section title={t.trend.title}>
+          <TestTrendChart trend={trend} />
+        </Section>
+      )}
 
       <Panel>
         {result.score.parts.map((p) => (

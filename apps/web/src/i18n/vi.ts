@@ -254,6 +254,7 @@ export const vi = {
       speaking: { label: 'Nói', sub: 'shadowing' },
       curriculum: { label: 'Giáo trình', sub: 'theo bài' },
     },
+    story: (unread: boolean) => (unread ? 'Chuyện công sở chưa đọc' : 'Chuyện công sở đọc lại'),
     part: { kanji: 'Kanji', vocab: 'Từ vựng', grammar: 'Ngữ pháp' } as Record<string, string>,
     incomplete: 'giáo trình chưa nhập đủ',
     error: 'Không tải được dữ liệu hôm nay.',
@@ -438,6 +439,12 @@ export const vi = {
       allRight: 'Đúng hết – không có câu nào phải ôn lại.',
       alreadyDue: 'Thẻ của các câu sai đã đến hạn ôn sẵn.',
     },
+    /** Last results of the same kind of test (specs.md S10.2 "Xu hướng"). */
+    trend: {
+      title: 'Các lần gần đây',
+      label: (kind: string) => `${kind}: kết quả các lần gần đây`,
+      pass: 'điểm đỗ',
+    },
     loadError: 'Không tải được bài test.',
     startError: 'Chưa tạo được đề: chưa đủ mục đã học.',
   },
@@ -598,6 +605,25 @@ export const vi = {
       continue: 'bài đang dở',
       prevNext: 'bài trước / sau',
       back: 'về danh sách',
+    },
+    /** IT words by project stage (specs.md S17). */
+    brse: {
+      title: 'Từ IT theo giai đoạn dự án',
+      link: 'Đề xuất → yêu cầu → thiết kế → … → vận hành: học từ BrSE theo nhóm',
+      intro:
+        'Từ hay gặp ở mỗi giai đoạn dự án. Học theo nhóm, không cần đợi tới lượt trong giáo trình.',
+      learn: 'Học nhóm này',
+      unlock: (n: number) => `Mở khóa cả nhóm (${n})`,
+      unlockHint: 'Học vượt: học luôn các từ này dù kanji của chúng chưa vững',
+      stages: {
+        'stage-proposal': 'Đề xuất, hợp đồng',
+        'stage-requirements': 'Yêu cầu',
+        'stage-design': 'Thiết kế',
+        'stage-development': 'Phát triển',
+        'stage-test': 'Test',
+        'stage-release': 'Phát hành, vận hành',
+        'stage-management': 'Quản lý',
+      } as Record<string, string>,
     },
   },
   register: {
@@ -813,6 +839,7 @@ export const vi = {
     error: 'Không tải được danh sách câu chuyện.',
     notFound: 'Không tìm thấy câu chuyện này (có thể chưa được duyệt).',
     open: 'Văn hóa công sở →',
+    unread: 'chưa đọc',
     topics: {
       horenso: '報連相 – báo cáo, liên lạc, trao đổi',
       incident: 'Báo cáo sự cố',

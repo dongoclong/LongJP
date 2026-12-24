@@ -3,24 +3,23 @@
  * status of each, "Học bài này" (a Lesson batch from this lesson only) and "Học vượt" (S1.3)
  * on locked items. Keys: Enter learn · ← → previous/next lesson · ↑ ↓ move · Esc back.
  */
-import { type CurriculumLesson, LESSON_ENTRY_KINDS } from '@nihongo/shared';
+import { LESSON_ENTRY_KINDS } from '@nihongo/shared';
 import { Link, useNavigate, useParams } from 'react-router';
 import { JapaneseText } from '@/components/common/JapaneseText';
 import { Kbd, Shortcut } from '@/components/common/Kbd';
 import { PageHead } from '@/components/common/PageHead';
 import { Section } from '@/components/common/Panel';
-import { Pill } from '@/components/common/Pill';
 import { JlptBadge } from '@/components/common/RegisterTag';
 import { Ring } from '@/components/common/Ring';
 import { DetailSkeleton } from '@/components/common/Skeleton';
 import { GridBackdrop } from '@/components/common/StudyCard';
-import type { Tone } from '@/components/common/tone';
 import { Button } from '@/components/ui/button';
 import { vi } from '@/i18n/vi';
 import { useHotkeys } from '@/lib/hotkeys';
 import { ROUTES } from '@/lib/routes';
 import { cn } from '@/lib/utils';
-import { useCurriculumLessonQuery, useUnlockItemMutation } from '../hooks/useCurriculum';
+import { type Entry, EntryRow, ROW, StatusTag, Unlock } from '../components/EntryRow';
+import { useCurriculumLessonQuery } from '../hooks/useCurriculum';
 import { focusSibling, pressFocused } from '../keyboard';
 
 const t = vi.curriculum;
@@ -32,48 +31,6 @@ const [ENTER, ESC, LEFT, RIGHT, UP, DOWN] = [
   'ArrowUp',
   'ArrowDown',
 ];
-const ROW = 'data-entry-row';
-
-type Entry = CurriculumLesson['entries'][number];
-
-const STATUS_TONE: Record<string, Tone | undefined> = {
-  learned: 'matcha',
-  learning: 'sora',
-  available: 'kihada',
-};
-
-function StatusTag({ status, itemId }: Pick<Entry, 'status' | 'itemId'>) {
-  // not learnable: built but unreviewed → draft (S17 / S8.2); not built → no content yet
-  if (status === null)
-    return <span className="text-xs text-muted-foreground">{itemId ? t.draft : t.pending}</span>;
-  return (
-    <Pill tone={STATUS_TONE[status]}>
-      {status === 'locked' && <span aria-hidden="true">🔒&nbsp;</span>}
-      {vi.item.status[status] ?? status}
-    </Pill>
-  );
-}
-
-/** "Học vượt" on a locked entry (S1.3). */
-function Unlock({ entry }: { entry: Entry }) {
-  const unlock = useUnlockItemMutation();
-  const { itemId } = entry;
-  if (entry.status !== 'locked' || !itemId) return null;
-  return (
-    <>
-      <Button
-        variant="outline"
-        size="sm"
-        disabled={unlock.isPending}
-        onClick={() => unlock.mutate(itemId)}
-      >
-        {t.unlock}
-      </Button>
-      {unlock.isError && <span className="text-sm text-destructive">⚠ {t.unlockError}</span>}
-    </>
-  );
-}
-
 /** A kanji on its 田字格 square; the square is the link. */
 function KanjiTile({ entry }: { entry: Entry }) {
   const square = (
@@ -104,45 +61,6 @@ function KanjiTile({ entry }: { entry: Entry }) {
       </span>
       <StatusTag status={entry.status} itemId={entry.itemId} />
       <Unlock entry={entry} />
-    </li>
-  );
-}
-
-function EntryRow({ entry }: { entry: Entry }) {
-  const japanese = entry.kind !== 'rule';
-  const label = japanese ? (
-    <JapaneseText className="text-lg">{entry.label}</JapaneseText>
-  ) : (
-    entry.label
-  );
-  return (
-    <li
-      className={cn(
-        'grid items-center gap-x-4 border-b py-2.5 last:border-b-0',
-        japanese
-          ? 'grid-cols-[minmax(5rem,auto)_minmax(0,1fr)_auto] sm:grid-cols-[12rem_minmax(0,1fr)_auto]'
-          : 'grid-cols-[minmax(0,1fr)_0_auto]',
-      )}
-    >
-      {entry.itemId ? (
-        <Link
-          {...{ [ROW]: '' }}
-          to={entry.kind === 'rule' ? ROUTES.rule(entry.itemId) : ROUTES.item(entry.itemId)}
-          className="tap underline-offset-4 hover:underline focus-visible:underline"
-        >
-          {label}
-        </Link>
-      ) : (
-        <span>{label}</span>
-      )}
-      <span className="min-w-0 truncate text-sm" title={entry.meaning ?? undefined}>
-        {entry.reading && <JapaneseText className="mr-3">{entry.reading}</JapaneseText>}
-        {entry.meaning && <span className="text-muted-foreground">{entry.meaning}</span>}
-      </span>
-      <span className="flex flex-wrap items-center justify-end gap-2 text-sm">
-        <Unlock entry={entry} />
-        <StatusTag status={entry.status} itemId={entry.itemId} />
-      </span>
     </li>
   );
 }

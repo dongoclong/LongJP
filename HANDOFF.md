@@ -9,8 +9,8 @@
 - **Milestone:** duyệt nội dung nháp (chốt M7) → rồi **M9 – Hoàn thiện**. M8 đã merge (PR #27, 2026-12-24).
 - **Long giao 2026-12-24:** "bạn đứng làm giáo viên tiếng nhật rồi xem sửa xong tự duyệt => sau đó làm M9 đi" → Claude **được phép** soát, sửa và đặt `reviewed: true` thay Long cho nội dung `ai-draft` hiện có (giữ `source: ai-draft`; đầu file ghi "Claude duyệt thay Long 2026-12-24"). Phải **đọc từng mục**, mục nào không chắc thì để `false` và liệt kê cho Long.
 - **Branch:** `m9-finish` – một PR, mỗi file/mục một commit.
-- **Bước đang làm:** E3 (xu hướng điểm test ở Thống kê, truyện văn hóa chưa đọc, "Học nhóm này" cho từ BrSE). Tham số test kanji đã làm cùng E2.
-- **Bước tiếp theo:** E3 → E6. Migration `0005` (tests.sections_json + culture_reads) đã sinh.
+- **Bước đang làm:** E4 Read-aloud 3 cấp (business 9.2, specs S13) – tab mới ở `/speaking`, `apps/api/src/services/read-aloud.ts`, bảng `read_aloud_attempts` đã có.
+- **Bước tiếp theo:** E4 → E5 (câu hỏi N5, N3, N2) → E6. Long nhắc lại 2026-12-24: "ko cần tôi acpt, cứ auto chủ động làm" → không dừng xin xác nhận từng bước.
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -19,7 +19,7 @@ Duyệt nội dung (D1–D7) **xong 2026-12-24**: mọi file `content/` ngoài `
 M9 (branch `m9-finish`, một PR, mỗi mục một commit):
 - [x] E1 Từ kana ghép nhầm mục JMdict (~23) + dòng list bị lỗi chữ (お金持ち, 素晴らしい, やっぱり…)
 - [x] E2 Thi thử: ngày thi, nhắc đề rút gọn trên Dashboard, đồng hồ từng phần
-- [ ] E3 Mục nhỏ: xu hướng điểm test, tham số test kanji, truyện văn hóa chưa đọc (migration mới), "Học nhóm này" cho từ BrSE
+- [x] E3 Mục nhỏ: xu hướng điểm test, tham số test kanji, truyện văn hóa chưa đọc (migration mới), "Học nhóm này" cho từ BrSE
 - [ ] E4 Read-aloud 3 cấp (business 9.2, specs S13)
 - [ ] E5 Ngân hàng câu hỏi N5 + N3 + 情報検索 (`ai-draft`)
 - [ ] E6 lint/typecheck/test/e2e, docs, mô tả PR

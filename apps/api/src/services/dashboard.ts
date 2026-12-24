@@ -3,6 +3,7 @@ import { userSchema } from '@nihongo/db';
 import type { DashboardResponse } from '@nihongo/shared';
 import { and, countDistinct, eq, gt, inArray, lte } from 'drizzle-orm';
 import type { ServiceContext } from '../context';
+import { storyToRead } from './culture';
 import { nextLesson } from './lessons';
 import { countDue } from './reviews';
 import { getTips } from './tips';
@@ -61,5 +62,6 @@ export function getDashboard(ctx: ServiceContext): DashboardResponse {
       learned: statuses.filter((s) => s.status === 'learned').length,
     },
     ...getTips(ctx),
+    culture: storyToRead(ctx),
   };
 }

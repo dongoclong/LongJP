@@ -3,6 +3,7 @@ import type {
   AnswerTestRequest,
   MockLevel,
   MocksResponse,
+  TestHistory,
   TestKind,
   TestResponse,
   TestSectionRequest,
@@ -17,6 +18,7 @@ export const testsApi = {
     apiFetch<TestResponse>('/api/tests', { method: 'POST', body: JSON.stringify({ kind, level }) }),
   /** JLPT mock tests (specs.md S19 "Chi tiết (h)"). */
   mocks: () => apiFetch<MocksResponse>('/api/tests/mocks'),
+  history: () => apiFetch<TestHistory>('/api/tests/history'),
   get: (id: number) => apiFetch<TestResponse>(`/api/tests/${id}`),
   answer: (id: number, body: AnswerTestRequest) =>
     apiFetch<void>(`/api/tests/${id}/answers`, { method: 'POST', body: JSON.stringify(body) }),
@@ -39,4 +41,9 @@ export const testsDueQuery = () =>
 
 export function useTestsDueQuery(enabled = true) {
   return useQuery({ ...testsDueQuery(), enabled });
+}
+
+/** The last results of every kind of test (S10.2 "Xu hướng"). */
+export function useTestHistoryQuery() {
+  return useQuery({ queryKey: ['tests', 'history'], queryFn: testsApi.history, retry: false });
 }

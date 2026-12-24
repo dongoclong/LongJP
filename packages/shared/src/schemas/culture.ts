@@ -8,6 +8,8 @@ export const cultureStorySummarySchema = z.object({
   title: z.string(),
   titleJa: z.string().nullable(),
   jlptLevel: z.enum(JLPT_LEVELS).nullable(),
+  /** Last time it was opened; null = not read yet. */
+  readAt: z.string().nullable(),
 });
 export type CultureStorySummary = z.infer<typeof cultureStorySummarySchema>;
 

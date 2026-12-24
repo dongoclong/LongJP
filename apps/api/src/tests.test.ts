@@ -8,6 +8,7 @@ import {
   type ErrorResponse,
   type TestPaper,
   type TestResult,
+  testHistorySchema,
   testResponseSchema,
   testsDueResponseSchema,
 } from '@nihongo/shared';
@@ -222,6 +223,17 @@ describe('kanji test', () => {
     expect(result.finishedAt).toBe(paper.deadline);
     expect(cardDue(ctx, 'k:学#kanji-reading')).toBe(ctx.now().toISOString());
     expect(result.madeDue).toBe(2);
+
+    // the result is the first point of the trend (S10.2)
+    const history = testHistorySchema.parse((await call('GET', '/tests/history')).body);
+    expect(history.trends).toEqual([
+      {
+        kind: 'kanji',
+        jlptLevel: null,
+        passShare: null,
+        points: [{ id: paper.id, finishedAt: paper.deadline, value: 0, max: 2 }],
+      },
+    ]);
 
     // the next one is 3 study days after this one
     expect((await due()).kanji).toMatchObject({ due: false, dueDay: '2026-12-07' });

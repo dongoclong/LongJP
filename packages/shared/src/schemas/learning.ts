@@ -339,6 +339,8 @@ export const dashboardResponseSchema = z.object({
   weakRules: z.array(
     z.object({ ruleId: z.string(), title: z.string(), answers: z.number(), wrong: z.number() }),
   ),
+  /** A workplace story not read yet, or read long ago (S19 "Chi tiết (f)"). */
+  culture: z.object({ id: z.string(), title: z.string(), unread: z.boolean() }).nullable(),
 });
 export type DashboardResponse = z.infer<typeof dashboardResponseSchema>;
 

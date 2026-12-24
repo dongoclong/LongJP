@@ -2,7 +2,7 @@
  * Culture (business.md 7.1, specs.md S19 "Chi tiết (f)"): the Culture screen API and the
  * culture-quiz card. The story is c:bad-news-early of content/_examples/culture.yaml (reviewed).
  */
-import type { CultureList, CultureStory } from '@nihongo/shared';
+import type { CultureList, CultureStory, DashboardResponse } from '@nihongo/shared';
 import { describe, expect, it } from 'vitest';
 import { createApp } from './app';
 import { loadConfig } from './config';
@@ -35,6 +35,23 @@ describe('Culture screen API (S19 f)', () => {
     const body = (await res.json()) as CultureStory;
     expect(body).toMatchObject({ id: ID, lessonVi: story.lessonVi, quiz: story.quiz });
     expect(body.phrases.length).toBeGreaterThan(0);
+  });
+
+  it('offers an unread story, then the same one again after 30 days', async () => {
+    const { ctx, app } = appWith();
+    let now = Date.parse('2026-12-24T03:00:00.000Z');
+    ctx.now = () => new Date(now);
+    const offered = async () =>
+      ((await (await app.request('/api/dashboard')).json()) as DashboardResponse).culture;
+    expect(await offered()).toEqual({ id: ID, title: story.title, unread: true });
+    const read = `/api/culture/${encodeURIComponent(ID)}/read`;
+    expect((await app.request(read, { method: 'POST' })).status).toBe(204);
+    expect((await app.request('/api/culture/c%3Anope/read', { method: 'POST' })).status).toBe(404);
+    expect(await offered()).toBeNull();
+    const list = (await (await app.request('/api/culture')).json()) as CultureList;
+    expect(list.stories[0]?.readAt).toBe('2026-12-24T03:00:00.000Z');
+    now += 31 * 86_400_000;
+    expect(await offered()).toEqual({ id: ID, title: story.title, unread: false });
   });
 
   it('drafts are not served', async () => {

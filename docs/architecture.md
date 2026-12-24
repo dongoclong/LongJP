@@ -246,6 +246,7 @@ REST + JSON, prefix `/api`. Server là nguồn chấm điểm cuối cùng (FE c
 |---|---|---|
 | GET | `/api/dashboard` | Số lesson, số review đến hạn, tiến độ theo cấp, rule yếu, mẹo hôm nay |
 | GET | `/api/culture`, `/api/culture/:id` | Danh sách / chi tiết câu chuyện văn hóa |
+| POST | `/api/culture/:id/read` | Ghi đã đọc |
 | GET | `/api/lessons/next?limit=` | Lô lesson tiếp theo (nhóm theo rule) |
 | POST | `/api/lessons/complete` | Đánh dấu item đã học, tạo card |
 | GET | `/api/reviews/due?limit=` | Card đến hạn |
@@ -257,13 +258,17 @@ REST + JSON, prefix `/api`. Server là nguồn chấm điểm cuối cùng (FE c
 | GET | `/api/items/:id`, `/api/rules/:id` | Chi tiết |
 | POST | `/api/items/:id/unlock` | "Học vượt" (specs S1.3): `locked → available`, `unlocked_reason = manual` |
 | GET | `/api/curriculum?level=`, `/api/curriculum/lessons/:id` | Giáo trình theo bài (specs S17) |
+| GET/POST | `/api/curriculum/brse` · `/api/curriculum/brse/:tag/unlock` | Từ IT theo giai đoạn, "Mở khóa cả nhóm" |
 | GET | `/api/search?q=` | Tra từ điển (FTS5) |
 | POST | `/api/mining/parse` | Tách từ văn bản dán vào, đánh dấu từ đã biết |
 | POST | `/api/mining/add` | Thêm từ vào hàng đợi lesson |
 | GET | `/api/stats/*` | Thống kê theo rule/kỹ năng/cấp, độ phủ giáo trình |
 | GET | `/api/tests/due` | Bài kiểm tra đến hạn (quiz cuối buổi, test kanji, thi thử) |
 | POST | `/api/tests` · `/api/tests/:id/answers` · `/api/tests/:id/finish` | Tạo đề, nộp từng câu, chấm + tính điểm ước tính |
-| POST | `/api/tests/:id/postpone` | "Để mai" (hoãn 1 ngày) |
+| POST | `/api/tests/postpone` | "Để mai" (test kanji hoặc thi thử, hoãn 1 ngày) |
+| POST | `/api/tests/:id/section` | Thi thử đầy đủ: khóa phần đang làm / bắt đầu phần sau |
+| GET | `/api/tests/history` | 10 lần gần nhất mỗi loại bài (xu hướng) |
+| GET/PUT | `/api/settings/tests` | Ngày thi, tham số test (specs S12) |
 | GET | `/api/streak` | Streak, vé 有給, cấp bậc, giai đoạn Ryū-chan |
 | POST | `/api/speaking/sessions` · `/api/speaking/sessions/:id/turn` · `/api/speaking/sessions/:id/finish` | Nói với AI |
 | POST | `/api/read-aloud/attempts` | Nộp bản ghi + transcript, nhận điểm/nhận xét |

@@ -5,6 +5,9 @@ export const ROUTES = {
   lesson: '/lesson',
   /** "Học bài này" (specs.md S17): a lesson batch taken from one lesson of the curriculum. */
   lessonOf: (lessonId: string) => `/lesson?lesson=${encodeURIComponent(lessonId)}`,
+  /** "Học nhóm này": a batch of the IT words of one project stage. */
+  lessonOfStage: (stage: string) => `/lesson?stage=${stage}`,
+  curriculumBrse: '/curriculum/brse',
   curriculum: '/curriculum',
   curriculumLevel: (level: string) => `/curriculum?level=${level}`,
   curriculumLesson: (id: string) => `/curriculum/${encodeURIComponent(id)}`,

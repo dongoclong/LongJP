@@ -26,6 +26,8 @@ const IN_SHELL: Record<string, Load> = {
   '/rules/:id': () => import('@/features/rules/pages/RulePage').then((m) => m.RulePage),
   [ROUTES.curriculum]: () =>
     import('@/features/curriculum/pages/CurriculumPage').then((m) => m.CurriculumPage),
+  [ROUTES.curriculumBrse]: () =>
+    import('@/features/curriculum/pages/BrsePage').then((m) => m.BrsePage),
   '/curriculum/:id': () =>
     import('@/features/curriculum/pages/CurriculumLessonPage').then((m) => m.CurriculumLessonPage),
   [ROUTES.stats]: () => import('@/features/stats/pages/StatsPage').then((m) => m.StatsPage),

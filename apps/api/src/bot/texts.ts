@@ -159,6 +159,7 @@ export const T = {
     testResult: (kind: string, correct: number, total: number, due: number) =>
       `${kind === 'kanji' ? 'Test kanji' : 'Quiz cuối buổi'}: ${correct}/${total} câu đúng.${due > 0 ? ` ${due} thẻ vào hàng ôn – /review` : ''}`,
     tip: (title: string, text: string) => `Mẹo hôm nay: ${title}\n${text}`,
+    story: (title: string) => `Chuyện công sở nên đọc: ${title} (mục Văn hóa trên web).`,
   },
   chat: {
     aiOff: 'AI đang tắt (AI_ENABLED=false) – /ask cần AI.',

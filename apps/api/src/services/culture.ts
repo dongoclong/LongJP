@@ -3,8 +3,8 @@
  * stories for the Culture screen. Reading them is free – no grade, no streak; the culture-quiz
  * card of each story lives in Lesson/Review like any other item.
  */
-import { contentSchema } from '@nihongo/db';
-import type { CultureList, CultureStory } from '@nihongo/shared';
+import { contentSchema, userSchema } from '@nihongo/db';
+import type { CultureList, CultureStory, DashboardResponse } from '@nihongo/shared';
 import { and, eq } from 'drizzle-orm';
 import type { ServiceContext } from '../context';
 import { AppError } from '../errors';
@@ -24,7 +24,42 @@ function rows(ctx: ServiceContext, id?: string) {
     .all();
 }
 
+const reads = (ctx: ServiceContext) =>
+  new Map(
+    ctx.user
+      .select()
+      .from(userSchema.cultureReads)
+      .all()
+      .map((r) => [r.storyId, r.readAt]),
+  );
+
+/** A story read this many days ago is offered again once all are read (business.md 8). */
+const REREAD_DAYS = 30;
+
+/** Dashboard: the first story not read yet, else the one read longest ago (≥ 30 days). */
+export function storyToRead(ctx: ServiceContext): DashboardResponse['culture'] {
+  const { stories } = listCulture(ctx);
+  const unread = stories.find((s) => !s.readAt);
+  if (unread) return { id: unread.id, title: unread.title, unread: true };
+  const before = new Date(ctx.now().getTime() - REREAD_DAYS * 86_400_000).toISOString();
+  const oldest = stories
+    .filter((s) => (s.readAt ?? '') < before)
+    .sort((a, b) => ((a.readAt ?? '') < (b.readAt ?? '') ? -1 : 1))[0];
+  return oldest ? { id: oldest.id, title: oldest.title, unread: false } : null;
+}
+
+export function markStoryRead(ctx: ServiceContext, id: string): void {
+  if (!rows(ctx, id)[0]) throw new AppError(404, 'NOT_FOUND', `culture story ${id} not found`);
+  const readAt = ctx.now().toISOString();
+  ctx.user
+    .insert(userSchema.cultureReads)
+    .values({ storyId: id, readAt })
+    .onConflictDoUpdate({ target: userSchema.cultureReads.storyId, set: { readAt } })
+    .run();
+}
+
 export function listCulture(ctx: ServiceContext): CultureList {
+  const read = reads(ctx);
   return {
     stories: rows(ctx).map(({ story, jlptLevel }) => ({
       id: story.itemId,
@@ -32,6 +67,7 @@ export function listCulture(ctx: ServiceContext): CultureList {
       title: story.title,
       titleJa: story.titleJa,
       jlptLevel,
+      readAt: read.get(story.itemId) ?? null,
     })),
   };
 }
@@ -46,6 +82,7 @@ export function getCultureStory(ctx: ServiceContext, id: string): CultureStory {
     title: story.title,
     titleJa: story.titleJa,
     jlptLevel,
+    readAt: reads(ctx).get(id) ?? null,
     storyVi: story.storyVi,
     outcomeVi: story.outcomeVi,
     lessonVi: story.lessonVi,

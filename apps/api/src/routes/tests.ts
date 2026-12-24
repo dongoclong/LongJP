@@ -3,6 +3,7 @@ import {
   createTestRequestSchema,
   type MocksResponse,
   postponeTestRequestSchema,
+  type TestHistory,
   type TestResponse,
   type TestsDueResponse,
   testSectionRequestSchema,
@@ -18,6 +19,7 @@ import {
   mocksOverview,
   moveSection,
   postponeTest,
+  testHistory,
   testsDue,
 } from '../services/tests';
 import { parseJson } from '../validation';
@@ -35,6 +37,7 @@ export function testRoutes(ctx: ServiceContext) {
       .get('/due', (c) => c.json(testsDue(ctx) satisfies TestsDueResponse))
       // JLPT mock tests (specs.md S19 "Chi tiết (h)")
       .get('/mocks', (c) => c.json(mocksOverview(ctx) satisfies MocksResponse))
+      .get('/history', (c) => c.json(testHistory(ctx) satisfies TestHistory))
       .post('/postpone', async (c) => {
         const { kind } = await parseJson(c, postponeTestRequestSchema);
         return c.json(postponeTest(ctx, kind) satisfies TestsDueResponse);

@@ -6,7 +6,7 @@ import {
   useQuery,
   useQueryClient,
 } from '@tanstack/react-query';
-import { getCurriculum, getCurriculumLesson, unlockItem } from '../api';
+import { getBrseGroups, getCurriculum, getCurriculumLesson, unlockGroup, unlockItem } from '../api';
 
 export const curriculumQuery = (level?: JlptLevel) =>
   queryOptions({
@@ -35,6 +35,21 @@ export function useUnlockItemMutation() {
     mutationFn: unlockItem,
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ['curriculum'] });
+      void queryClient.invalidateQueries({ queryKey: ['dashboard'] });
+    },
+  });
+}
+
+export function useBrseGroupsQuery() {
+  return useQuery({ queryKey: ['curriculum', 'brse'], queryFn: getBrseGroups, retry: false });
+}
+
+export function useUnlockGroupMutation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: unlockGroup,
+    onSuccess: (data) => {
+      queryClient.setQueryData(['curriculum', 'brse'], data);
       void queryClient.invalidateQueries({ queryKey: ['dashboard'] });
     },
   });

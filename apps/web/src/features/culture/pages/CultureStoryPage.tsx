@@ -13,7 +13,7 @@ import { vi } from '@/i18n/vi';
 import { ROUTES } from '@/lib/routes';
 import { tts } from '@/lib/tts';
 import { CultureQuiz } from '../components/CultureQuiz';
-import { useCultureStoryQuery } from '../hooks/useCulture';
+import { useCultureStoryQuery, useMarkStoryRead } from '../hooks/useCulture';
 
 const t = vi.culture;
 
@@ -21,6 +21,7 @@ export function CultureStoryPage() {
   const { id = '' } = useParams();
   const query = useCultureStoryQuery(id);
   const s = query.data;
+  useMarkStoryRead(s?.id);
 
   return (
     <div className="flex flex-col gap-6">

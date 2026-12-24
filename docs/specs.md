@@ -474,6 +474,7 @@ Long chốt 2026-12-03: câu ví dụ lấy từ **Tatoeba**; câu test kanji h�
 - Thời gian: 12 phút (S12). Hết giờ → tự nộp, câu chưa trả lời tính **sai** (giờ nộp ghi là đúng hạn chót). Đang có bài dở → mở lại bài đó, không tạo bài mới. Long bấm làm test trước hạn được, miễn đủ 5 kanji.
 - Câu sai → S10.1 (kanji lẻ → `kanji-reading`; từ: 漢字読み → `vocab-reading`, 表記 → `vocab-writing` hoặc `vocab-reading`).
 - Kết quả: số đúng theo từng dạng (漢字読み, 表記) + tổng; không có điểm JLPT ước tính (chỉ thi thử ở M7).
+- **Xu hướng** (business 8.1b; M9): màn kết quả và màn Thống kê vẽ tối đa **10 lần gần nhất** của cùng loại bài (thi thử: cùng loại + cùng cấp), trục 0–100%. Test kanji, quiz: % câu đúng. Thi thử: điểm ước tính / 180, có vạch điểm đỗ. Mới có một lần → chỉ ghi số, không vẽ đường. Bấm một điểm mở lại kết quả lần đó.
 
 **Quiz cuối buổi.**
 - Sau khi kết thúc phiên Review hoặc Lesson (đã trả lời ≥ 1 thẻ), app đề nghị quiz; bỏ qua được (Esc).
@@ -637,6 +638,7 @@ Long chốt 2026-12-05: **business không đổi** – Lesson vẫn chia lô the
 **Học theo bài**
 - Thứ tự hàng đợi Lesson trong một cấp (thay bước 2 của S5.2): **số bài trước**, trong bài: mẹo → kanji → từ → ngữ pháp, rồi các tiêu chí cũ của S5.2. Item không thuộc bài nào xếp sau bài cuối của cấp.
 - Màn **Giáo trình**: chọn cấp N5/N4/N3/N2 → danh sách bài (số bài, tên, tiến độ: đã học / tổng mục, đang học) → vào bài: mẹo, kanji, từ, ngữ pháp với trạng thái từng mục → **"Học bài này"** mở Lesson với lô lấy từ chính bài đó (vẫn chia lô theo mẹo, vẫn tính quota thẻ mới). Mục còn khóa vì item nền chưa vững hiện 🔒; học được khi mở khóa hoặc "học vượt" (S1.3).
+- **Từ IT theo giai đoạn** (M9, mặc định agent chọn 2026-12-24): trang `/curriculum/brse`, mở từ cuối màn Giáo trình – 7 nhóm theo giai đoạn dự án (tag `stage-*`, S19), mỗi nhóm có tiến độ, danh sách từ với trạng thái và nút **"Học nhóm này"** (lô tối đa 10 từ đang `available` của nhóm, theo thứ tự bài; vẫn tính quota thẻ mới). Từ còn khóa vì kanji chưa vững: nút **"Mở khóa cả nhóm"** = "học vượt" (S1.3) cho mọi từ còn khóa của nhóm.
 - Chọn bài bất kỳ, không bắt học tuần tự; "Học mới" trên Dashboard vẫn lấy đầu hàng đợi (= bài đang dở sớm nhất).
 - Từ Mining (S8.3) không thuộc bài nào, vẫn ở đầu hàng đợi.
 
@@ -724,7 +726,7 @@ Long chốt 2026-12-20:
 - **Nội dung:** `content/culture/*.yaml` (schema `culture`, business 7.1): agent soạn **19 câu chuyện nháp** theo chủ đề ưu tiên của business 7.1 – nhân vật hư cấu, không lấy từ tài liệu thật, `anonymized: true`, `source: ai-draft`, `reviewed: false`. Long thêm chuyện thật (đã ẩn danh) sau. Duyệt ở màn Duyệt nội dung, tab **Văn hóa** (xem truyện, bài học, câu mẫu, nên/không nên, quiz).
 - **Màn Culture** `/culture` (mở từ màn Đọc – cùng tông Sora, design.md): danh sách câu chuyện **đã duyệt** theo chủ đề; bấm mở trang truyện: truyện → chuyện gì xảy ra → **bài học** (khối Sora nhạt) → câu nói mẫu (nút nghe TTS, văn phong) → nên / không nên → **quiz** (chọn một cách xử lý, hiện đúng/sai và giải thích; làm lại được). Quiz ở màn này là đọc tự do – không ghi điểm, không tính streak. Chưa có truyện đã duyệt → một dòng hướng dẫn duyệt.
 - **Thẻ `culture-quiz`** (S5.3): truyện đã duyệt là item như mọi item tự soạn (vào Lesson theo S8.2, cuối cấp – không thuộc bài nào); câu hỏi = tình huống của quiz, chọn 1 trong các lựa chọn (thứ tự xáo theo thẻ), chấm như trắc nghiệm. Màn bài học hiện tiêu đề + bài học + câu nói mẫu.
-- **Chưa làm** (Đề xuất): dòng "câu chuyện văn hóa chưa đọc" trên Dashboard và thông báo (business mục 8, 10) – cần lưu "đã đọc" trong user.db.
+- **Chưa đọc / đọc đã lâu** (business mục 8, 10; M9, mặc định agent chọn 2026-12-24): mở một chuyện = đã đọc (`culture_reads`, lưu lần đọc gần nhất). Dashboard có một dòng trong khối "Luyện thêm": chuyện **chưa đọc** đầu tiên theo thứ tự nội dung; đọc hết rồi → chuyện đọc **lâu nhất**, nếu đã ≥ 30 ngày; không có thì ẩn dòng. Danh sách Văn hóa gắn nhãn "chưa đọc". Telegram: ngày không có Mẹo hôm nay → gửi tiêu đề chuyện chưa đọc thay cho mẹo (cùng công tắc "tip").
 
 **Chi tiết (g) – ngân hàng câu hỏi JLPT cần duyệt (S10)** (mặc định agent chọn 2026-12-23; Long cho làm liên tục, đổi được):
 - **Nơi lưu:** `content/questions/<cấp>-<phần>.yaml` (schema `questions`), ID `q:<slug>`. Câu hỏi **không phải item** (không có thẻ, không vào `ids.snapshot.txt`) – như câu Tatoeba (S10.2); bài thi lưu bản chụp câu hỏi trong `test_answers.question`, nên đổi/xóa câu hỏi không làm hỏng bài đã làm. Build ghi bảng `jlpt_questions` của content.db; **chỉ câu `reviewed: true` vào bài thi** (S10). Duyệt ở màn Duyệt nội dung, tab **Câu hỏi JLPT** (xem câu, lựa chọn, đáp án, giải thích; câu nghe xem kịch bản).

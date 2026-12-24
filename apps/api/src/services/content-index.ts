@@ -51,6 +51,8 @@ export class ContentIndex {
     reviewed: boolean;
   }[] = [];
   readonly lessonOf = new Map<string, string>();
+  /** Project stage of the IT words (`stage-*` tag, specs.md S17, S19). */
+  readonly stageOf = new Map<string, string>();
   /** Word data of personal items, built from dict_entries (services/personal.ts). */
   readonly personalVocab = new Map<string, unknown>();
   /** Personal phrases (`u:` items with a right sentence, specs.md S13) – services/personal.ts. */
@@ -70,6 +72,8 @@ export class ContentIndex {
         reviewed: row.reviewed,
         deprecated: row.deprecated,
       });
+      const stage = row.tags?.find((t) => t.startsWith('stage-'));
+      if (stage) this.stageOf.set(row.id, stage);
     }
     const push = <K, V>(map: Map<K, V[]>, key: K, value: V) => {
       const list = map.get(key);
