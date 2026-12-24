@@ -1,7 +1,7 @@
 # Mẫu câu BrSE (specs.md S19 "Chi tiết track BrSE – phần 1", brse-competency 5.2).
-# Toàn bộ là NHÁP do agent soạn (source: ai-draft, reviewed: false): câu, nghĩa, tình huống đều tự soạn,
-# không chép sách hay tài liệu khách hàng. Duyệt ở app: Cài đặt → Duyệt nội dung → tab Mẫu câu.
-# Long kiểm tra: câu có tự nhiên không, văn phong (register) có đúng tình huống không, nghĩa tiếng Việt.
+# Do agent soạn (source: ai-draft). Claude đọc soát và duyệt thay Long 2026-12-24 (Long giao trong chat): câu, nghĩa, tình huống đều tự soạn,
+# không chép sách hay tài liệu khách hàng.
+# Câu mới thêm: reviewed: false → duyệt ở app: Cài đặt → Duyệt nội dung → tab Mẫu câu.
 # Thẻ phrase-recall: đề = situation + vi, gõ lại câu `ja`; `accepted` = cách nói khác cũng đúng;
 # `altRegisters` = bản khác văn phong (gõ bản này → gần đúng, sai văn phong).
 # jlptLevel = cấp ngữ pháp khó nhất trong câu. tags: chủ đề (horenso, meeting, email, chat-phone,
@@ -19,7 +19,7 @@
   accepted: ["進捗について報告します。"]
   tags: [horenso]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:yotei-dori-susunde-imasu
   tracks: [brse]
@@ -32,7 +32,7 @@
     - { register: casual, ja: "予定どおり進んでるよ。" }
   tags: [horenso]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:okurete-orimasu
   tracks: [brse]
@@ -45,7 +45,7 @@
     - { register: neutral, ja: "予定より二日ほど遅れています。" }
   tags: [horenso]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:mondai-ga-hassei
   tracks: [brse]
@@ -56,7 +56,7 @@
   vi: "Có vấn đề phát sinh nên tôi xin báo cáo."
   tags: [horenso]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:gen-in-wo-chousa-chuu
   tracks: [brse]
@@ -69,7 +69,7 @@
     - { register: neutral, ja: "今、原因を調べています。" }
   tags: [horenso]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:wakari-shidai-renraku
   tracks: [brse]
@@ -80,7 +80,7 @@
   vi: "Khi biết được, tôi sẽ liên lạc ngay."
   tags: [horenso, keigo]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:soudan-shitai-koto
   tracks: [brse]
@@ -93,7 +93,7 @@
     - { register: casual, ja: "ちょっと相談したいんだけど、今いい？" }
   tags: [horenso, keigo]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:kakunin-shite-mimasu
   tracks: [brse]
@@ -104,7 +104,7 @@
   vi: "Tôi sẽ kiểm tra rồi liên lạc lại sau."
   tags: [horenso]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Họp ---------------------------------------------------------------------------------------
 
@@ -115,9 +115,10 @@
   situation: "Mở đầu cuộc họp định kỳ"
   ja: "それでは、会議を始めます。"
   vi: "Vậy, chúng ta bắt đầu cuộc họp."
+  accepted: ["それでは、会議を始めましょう。"]
   tags: [meeting]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:mou-ichido-onegai
   tracks: [brse]
@@ -131,7 +132,7 @@
     - { register: casual, ja: "ごめん、もう一回言って。" }
   tags: [meeting, keigo]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:yukkuri-onegai
   tracks: [brse]
@@ -142,7 +143,7 @@
   vi: "Anh/chị có thể nói chậm lại một chút được không ạ?"
   tags: [meeting, keigo]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:ninshiki-awasete-ii
   tracks: [brse]
@@ -153,7 +154,7 @@
   vi: "Tức là sửa trước tuần sau, như vậy có đúng không ạ?"
   tags: [meeting]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:shitsumon-ga-arimasu
   tracks: [brse]
@@ -164,7 +165,7 @@
   vi: "Tôi có thể hỏi một câu được không ạ?"
   tags: [meeting]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:shanai-de-kentou
   tracks: [brse]
@@ -175,7 +176,7 @@
   vi: "Chúng tôi sẽ bàn nội bộ rồi trả lời lại sau."
   tags: [meeting, keigo]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:kyou-no-matome
   tracks: [brse]
@@ -186,7 +187,7 @@
   vi: "Vậy, cho phép tôi xác nhận lại những gì đã quyết định hôm nay."
   tags: [meeting, keigo]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:kaigi-otsukaresama
   tracks: [brse]
@@ -197,7 +198,7 @@
   vi: "Cảm ơn mọi người hôm nay."
   tags: [meeting]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Email -------------------------------------------------------------------------------------
 
@@ -212,7 +213,7 @@
     - { register: business-chat, ja: "お疲れ様です。" }
   tags: [email]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:otsukaresama-desu
   tracks: [brse]
@@ -225,7 +226,7 @@
     - { register: formal-written, ja: "いつもお世話になっております。" }
   tags: [email, chat-phone]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:tenpu-itashimasu
   tracks: [brse]
@@ -236,7 +237,7 @@
   vi: "Tôi đã đính kèm tài liệu, xin anh/chị xem giúp."
   tags: [email, keigo]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:go-kakunin-no-hodo
   tracks: [brse]
@@ -249,7 +250,7 @@
     - { register: business-chat, ja: "確認お願いします。" }
   tags: [email, keigo]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:go-henshin-itadakereba
   tracks: [brse]
@@ -260,7 +261,7 @@
   vi: "Nếu anh/chị trả lời trước thứ Sáu thì chúng tôi rất cảm kích."
   tags: [email, keigo]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:shuusei-ban-wo-okuri
   tracks: [brse]
@@ -271,7 +272,7 @@
   vi: "Chúng tôi đã sửa các điểm anh/chị chỉ ra, xin gửi lại."
   tags: [email, keigo]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:hikitsuzuki-yoroshiku
   tracks: [brse]
@@ -282,7 +283,7 @@
   vi: "Rất mong tiếp tục được anh/chị hợp tác."
   tags: [email]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Chat, điện thoại --------------------------------------------------------------------------
 
@@ -295,7 +296,7 @@
   vi: "Bây giờ anh/chị có chút thời gian không ạ?"
   tags: [chat-phone]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:denwa-de-nanorimasu
   tracks: [brse]
@@ -306,7 +307,7 @@
   vi: "Xin chào, tôi là Long ở công ty Kodama System."
   tags: [chat-phone, keigo]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:tantousha-wa-irasshaimasu-ka
   tracks: [brse]
@@ -317,7 +318,7 @@
   vi: "Anh/chị Yamada có ở đó không ạ?"
   tags: [chat-phone, keigo]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:orikaeshi-denwa
   tracks: [brse]
@@ -328,7 +329,7 @@
   vi: "Phiền anh/chị gọi lại cho tôi được không ạ?"
   tags: [chat-phone, keigo]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:ryoukai-shimashita
   tracks: [brse]
@@ -342,7 +343,7 @@
     - { register: casual, ja: "了解！" }
   tags: [chat-phone, keigo]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Xin lỗi -----------------------------------------------------------------------------------
 
@@ -353,11 +354,12 @@
   situation: "Xin lỗi khách hàng vì lỗi đã gây phiền"
   ja: "ご迷惑をおかけして、申し訳ございません。"
   vi: "Chúng tôi thành thật xin lỗi vì đã gây phiền phức."
+  accepted: ["ご迷惑をおかけし、申し訳ございません。", "ご迷惑をおかけして、申し訳ありません。"]
   altRegisters:
     - { register: casual, ja: "迷惑かけてごめん。" }
   tags: [apology, keigo]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:henshin-ga-okure
   tracks: [brse]
@@ -366,9 +368,10 @@
   situation: "Mở đầu email khi trả lời chậm"
   ja: "ご返信が遅くなり、申し訳ありません。"
   vi: "Xin lỗi vì đã trả lời chậm."
+  accepted: ["返信が遅くなり、申し訳ありません。", "返信が遅くなり、申し訳ございません。", "ご返信が遅くなり、申し訳ございません。"]
   tags: [apology, email]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:kongo-ki-wo-tsukemasu
   tracks: [brse]
@@ -379,7 +382,7 @@
   vi: "Từ nay tôi sẽ chú ý để không xảy ra việc như thế này nữa."
   tags: [apology]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:chikoku-shimasu
   tracks: [brse]
@@ -390,7 +393,7 @@
   vi: "Xin lỗi, tàu bị trễ nên tôi sẽ đến muộn khoảng mười phút."
   tags: [apology, chat-phone]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Kính ngữ hay dùng --------------------------------------------------------------------------
 
@@ -405,7 +408,7 @@
     - { register: neutral, ja: "資料を見ました。" }
   tags: [keigo]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:ukagatte-mo-yoroshii
   tracks: [brse]
@@ -414,9 +417,10 @@
   situation: "Xin phép hỏi khách hàng một điều về spec"
   ja: "仕様について一点お伺いしてもよろしいでしょうか。"
   vi: "Cho phép tôi hỏi một điểm về spec được không ạ?"
+  accepted: ["仕様について一点伺ってもよろしいでしょうか。"]
   tags: [keigo, meeting]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:oshiete-itadakemasen-ka
   tracks: [brse]
@@ -429,7 +433,7 @@
     - { register: casual, ja: "使い方を教えてくれる？" }
   tags: [keigo]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:shoushou-omachi
   tracks: [brse]
@@ -442,7 +446,7 @@
     - { register: casual, ja: "ちょっと待って。" }
   tags: [keigo, chat-phone]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:osaki-ni-shitsurei
   tracks: [brse, life]
@@ -453,4 +457,4 @@
   vi: "Tôi xin phép về trước."
   tags: [keigo]
   source: ai-draft
-  reviewed: false
+  reviewed: true
