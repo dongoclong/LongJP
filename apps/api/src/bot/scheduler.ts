@@ -133,6 +133,7 @@ export async function tick(
         due: d.reviews.dueNow,
         lessons: d.lessons.available,
         kanjiTest: due.kanji.due,
+        mock: due.mock && T.mockName(due.mock.kind, due.mock.level),
         streak: streak.current,
         settled: notice
           ? notice.broken

@@ -5,6 +5,7 @@ import {
   postponeTestRequestSchema,
   type TestResponse,
   type TestsDueResponse,
+  testSectionRequestSchema,
 } from '@nihongo/shared';
 import { Hono } from 'hono';
 import type { ServiceContext } from '../context';
@@ -15,7 +16,8 @@ import {
   finishTest,
   getTest,
   mocksOverview,
-  postponeKanjiTest,
+  moveSection,
+  postponeTest,
   testsDue,
 } from '../services/tests';
 import { parseJson } from '../validation';
@@ -34,8 +36,8 @@ export function testRoutes(ctx: ServiceContext) {
       // JLPT mock tests (specs.md S19 "Chi tiết (h)")
       .get('/mocks', (c) => c.json(mocksOverview(ctx) satisfies MocksResponse))
       .post('/postpone', async (c) => {
-        await parseJson(c, postponeTestRequestSchema);
-        return c.json(postponeKanjiTest(ctx) satisfies TestsDueResponse);
+        const { kind } = await parseJson(c, postponeTestRequestSchema);
+        return c.json(postponeTest(ctx, kind) satisfies TestsDueResponse);
       })
       .post('/', async (c) => {
         const { kind, level } = await parseJson(c, createTestRequestSchema);
@@ -46,6 +48,11 @@ export function testRoutes(ctx: ServiceContext) {
         const body = await parseJson(c, answerTestRequestSchema);
         answerTest(ctx, testId(c.req.param('id')), body);
         return c.body(null, 204);
+      })
+      // full mock: lock the running part / start the next one (S19 "Chi tiết (h2)")
+      .post('/:id/section', async (c) => {
+        const body = await parseJson(c, testSectionRequestSchema);
+        return c.json(moveSection(ctx, testId(c.req.param('id')), body) satisfies TestResponse);
       })
       .post('/:id/finish', (c) =>
         c.json(finishTest(ctx, testId(c.req.param('id'))) satisfies TestResponse),

@@ -343,6 +343,7 @@ export const vi = {
     questionType: {
       漢字読み: 'Chọn cách đọc',
       表記: 'Chọn cách viết',
+      語形成: 'Chọn phần ghép thành từ đúng',
       文脈規定: 'Chọn từ điền vào （　）',
       言い換え類義: 'Chọn cách nói gần nghĩa nhất với phần gạch chân',
       用法: 'Chọn câu dùng từ này đúng nhất',
@@ -379,6 +380,10 @@ export const vi = {
     due: {
       kanji: (questions: number, minutes: number) =>
         `Test kanji đến hạn · ${questions} câu · ${minutes} phút`,
+      mock: (kind: string, level: string, questions: number, minutes: number) =>
+        `${kind} ${level} đến hạn · ${questions} câu · ${minutes} phút`,
+      mockOpen: (kind: string, level: string) => `${kind} ${level} đang làm dở`,
+      exam: (days: number) => (days === 0 ? 'Hôm nay thi!' : `Còn ${days} ngày tới kỳ thi`),
       start: 'Làm test',
       resume: 'Làm tiếp',
       postpone: 'Để mai',
@@ -403,6 +408,21 @@ export const vi = {
       unanswered: (n: number) => `Còn ${n} câu chưa trả lời – tính là sai.`,
       ok: 'Nộp',
       cancel: 'Làm tiếp',
+    },
+    /** Full mock: one clock per part (specs.md S19 "Chi tiết (h2)"). */
+    section: {
+      finish: 'nộp phần này',
+      confirmTitle: (section: string) => `Nộp phần ${section}?`,
+      confirmNote: 'Nộp rồi thì không quay lại phần này được nữa.',
+      breakTitle: 'Nghỉ một chút',
+      breakNote: 'Đồng hồ đang dừng. Sẵn sàng thì bấm bắt đầu – phần sau có giờ riêng.',
+      next: (questions: number, minutes: number) => `${questions} câu · ${minutes} phút`,
+      start: 'Bắt đầu phần này',
+      later: 'Để sau',
+      handIn: 'Dừng ở đây, nộp bài',
+      handInSure: 'Bấm lần nữa để nộp luôn',
+      handInNote: 'các phần chưa làm tính là sai',
+      done: 'xong',
     },
     source: (id: string) => `Câu: Tatoeba #${id.replace('s:tatoeba:', '')} (CC BY 2.0 FR)`,
     result: {
@@ -432,6 +452,9 @@ export const vi = {
     start: 'Bắt đầu',
     resume: 'Làm tiếp',
     due: 'đến hạn',
+    exam: (level: string, date: string, days: number) =>
+      days === 0 ? `Hôm nay thi ${level}!` : `Kỳ thi ${level} ngày ${date} · còn ${days} ngày`,
+    setExam: 'Khai báo ngày thi để được nhắc thi thử hằng tuần',
     ready: 'đủ điều kiện (độ phủ ≥ 80%)',
     notReady: 'độ phủ < 80% – vẫn làm được',
     last: (score: number, max: number, passed: boolean) =>
@@ -603,6 +626,25 @@ export const vi = {
         `Item nền phải nhớ được bấy nhiêu ngày thì mục phụ thuộc mới mở (${min}–${max}).`,
       save: 'Lưu',
       saving: 'Đang lưu…',
+      saved: 'Đã lưu.',
+      error: 'Không lưu được – kiểm tra giá trị.',
+    },
+    tests: {
+      title: 'Kiểm tra và kỳ thi',
+      examHint:
+        'Khai báo ngày thi JLPT: 6 tuần cuối app nhắc làm một đề đầy đủ mỗi tuần của cấp đó.',
+      examLevel: 'Cấp thi',
+      examDate: 'Ngày thi',
+      examSave: 'Lưu ngày thi',
+      examClear: 'Bỏ ngày thi',
+      numbers: {
+        kanjiIntervalDays: 'Test kanji: mỗi mấy ngày',
+        kanjiMaxQuestions: 'Test kanji: số câu tối đa',
+        kanjiMinutes: 'Test kanji: số phút',
+        quizMaxQuestions: 'Quiz cuối buổi: số câu tối đa',
+        miniMockIntervalDays: 'Thi thử rút gọn: mỗi mấy ngày',
+      } as Record<string, string>,
+      save: 'Lưu',
       saved: 'Đã lưu.',
       error: 'Không lưu được – kiểm tra giá trị.',
     },

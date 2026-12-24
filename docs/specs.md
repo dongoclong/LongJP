@@ -414,7 +414,7 @@ Hán Việt lấy từ Unihan là dữ liệu import: hiển thị được, ove
 - Checklist có cờ `complete: true|false`. `false` → Dashboard ghi "Giáo trình N4 chưa nhập đủ (đã có 180/300 kanji)" và **không tự mở** thi thử đầy đủ; Long vẫn có thể bấm làm thủ công.
 - **Đã học** = `status ∈ {learning, learned}` (S1.4). **Vững** = S1.2, tính tại thời điểm xem.
 - Mở thi thử đầy đủ cấp X khi **cả ba**: kanji, từ vựng, ngữ pháp đạt **≥ 80% đã học** và checklist `complete: true`.
-- 6 tuần trước ngày thi đã khai báo (Settings) → mở hằng tuần bất kể độ phủ.
+- 6 tuần trước ngày thi đã khai báo (Settings) → mở hằng tuần bất kể độ phủ (chi tiết: S19 "Chi tiết (h2)").
 
 ---
 
@@ -514,10 +514,12 @@ Kỹ thuật: `AiProvider` nhận dữ liệu qua kiểu `SafeText` (chỉ tạo
 | Nhập lại sau "gần đúng" | 1 lần | – |
 | Vé 有給 tối đa | 3 | – |
 | Kỳ nghỉ dài tối đa | 14 ngày | – |
-| Test kanji | 3 ngày học, 25 câu, 12 phút, ≥ 5 kanji (S10.2) | có |
+| Test kanji | 3 ngày học, 25 câu, 12 phút, ≥ 5 kanji (S10.2) | 1–14 ngày, 5–50 câu, 5–60 phút (Cài đặt → Kiểm tra và kỳ thi) |
 | Tốc độ đọc (TTS) | 1.0 | 0.75 / 1.0 / 1.25 |
 | Tự đọc to sau khi trả lời (Long chốt 2026-12-24) | Bật | Bật / tắt – Cài đặt hoặc nút loa trong phiên (phím `A`), lưu theo trình duyệt; câu điền chỗ trống đọc cả câu đã điền; từ trùng cách viết đọc theo **cách đọc** (`speech` trong câu hỏi), không để máy tự đoán từ mặt chữ |
-| Quiz cuối buổi | 8–10 câu | có |
+| Quiz cuối buổi | tối đa 10 câu | 3–20 |
+| Thi thử rút gọn | 14 ngày một lần (vừa làm đề đầy đủ cùng cấp cũng tính) | 7–60 ngày |
+| Ngày thi JLPT | chưa khai báo | cấp + ngày (S19 h2) |
 | Ngưỡng mở thi thử | 80% đã học (cả 3 phần) | có |
 | `AI_DAILY_LIMIT` | 50 | có |
 | `AI_TIMEOUT_MS` | 20000 | có |
@@ -728,19 +730,19 @@ Long chốt 2026-12-20:
 - **Nơi lưu:** `content/questions/<cấp>-<phần>.yaml` (schema `questions`), ID `q:<slug>`. Câu hỏi **không phải item** (không có thẻ, không vào `ids.snapshot.txt`) – như câu Tatoeba (S10.2); bài thi lưu bản chụp câu hỏi trong `test_answers.question`, nên đổi/xóa câu hỏi không làm hỏng bài đã làm. Build ghi bảng `jlpt_questions` của content.db; **chỉ câu `reviewed: true` vào bài thi** (S10). Duyệt ở màn Duyệt nội dung, tab **Câu hỏi JLPT** (xem câu, lựa chọn, đáp án, giải thích; câu nghe xem kịch bản).
 - **Mọi câu** có `type`, `jlptLevel`, `register`, `tracks`, `explanationVi` (vì sao đáp án đúng, nhiễu sai ở đâu), `answer` (số thứ tự lựa chọn, từ 1), `source: ai-draft`, `reviewed: false`. Tùy chọn `word: { form, reading }` (từ vựng đích – build tra JMdict như từ trong giáo trình; không tìm thấy → cảnh báo, câu vẫn dùng được) hoặc `grammar: g:<slug>` (ID phải có trong build) → dùng cho S10.1 (câu sai thì thẻ của từ/ngữ pháp đó đến hạn).
 - **Dạng và cách soạn** – khác bảng S10 ở chỗ: ở M7 mọi dạng "cần duyệt" đều **soạn sẵn đủ 4 lựa chọn** trong YAML (agent nháp, Long duyệt từng câu) thay cho sinh nhiễu tự động/AI kiểm tra; sinh tự động (nhiễu cùng loại từ, ★ tách cụm bằng kuromoji) để sau (Đề xuất). Cùng điều kiện "chỉ câu đã duyệt mới vào bài":
-  - **文脈規定**, **文法形式の判断:** `sentenceJa` có đúng một chỗ trống `（　）`; 4 lựa chọn.
+  - **文脈規定**, **語形成** (N2), **文法形式の判断:** `sentenceJa` có đúng một chỗ trống `（　）`; 4 lựa chọn.
   - **言い換え類義:** `sentenceJa` có đúng một đoạn gạch chân viết `[[…]]`; 4 lựa chọn là cách nói gần nghĩa nhất.
   - **用法:** `targetJa` (từ đích); 4 lựa chọn là 4 câu dùng từ đó, đúng một câu dùng đúng.
   - **文の組み立て (★):** `sentenceJa` có 4 ô `[_]`, đúng một ô là `[★]` (ô thứ 3 như đề thật, không bắt buộc); 4 lựa chọn là 4 cụm; `order` = thứ tự đúng của các lựa chọn trong 4 ô → đáp án là cụm ở ô ★ (không ghi `answer`).
   - **文章の文法:** `passageJa` có các chỗ trống `（1）`…`（n）`; `blanks` = n câu (mỗi câu 4 lựa chọn + `answer`).
-  - **聴解:** `section` ∈ 課題理解 · ポイント理解 · 概要理解 · 発話表現 · 即時応答; `speakers` + `lines` (như passage hội thoại, có người dẫn `narrator`), `questionJa` (câu hỏi đọc lên). 課題理解/ポイント理解/概要理解: 4 lựa chọn **in ra**; 発話表現/即時応答: **3 lựa chọn chỉ đọc lên** (như đề thật). Mỗi người một giọng TTS (S10).
+  - **聴解:** `section` ∈ 課題理解 · ポイント理解 · 概要理解 · 発話表現 · 即時応答 · 統合理解 (N2); `speakers` + `lines` (như passage hội thoại, có người dẫn `narrator`), `questionJa` (câu hỏi đọc lên). 課題理解/ポイント理解/概要理解/統合理解: 4 lựa chọn **in ra**; 発話表現/即時応答: **3 lựa chọn chỉ đọc lên** (như đề thật). Mỗi người một giọng TTS (S10).
   - **読解:** dùng **bài đọc `content/passages/` đã duyệt** (`reading`, có câu hỏi) – không soạn lại trong `questions/`.
 - **漢字読み, 表記** sinh tự động như S10.2, không cần duyệt.
 - **Lượng nháp M7:** đủ cho **một đề N4 đầy đủ** + dư vài câu mỗi dạng (để thi thử rút gọn không lặp ngay). N5, N3 thêm sau (Đề xuất).
 
 **Chi tiết (h) – thi thử rút gọn + đầy đủ (S9, business 8.1b)** (mặc định agent chọn 2026-12-23; Long cho làm liên tục, đổi được):
-- **Màn Thi thử** `/mock` (mở từ Thống kê, tông Kihada như màn test): mỗi cấp N5/N4/N3 một khối – nút **Thi thử rút gọn** và **Thi thử đầy đủ**, kết quả gần nhất (điểm ước tính, đỗ/trượt). Đề làm ở màn test sẵn có (`/tests/:id`), cùng phím 1–4 / ← → / M / N / Esc; câu nghe có nút **nghe** (phím `R`) – mỗi câu nghe được **một lần** như thi thật (đọc bằng TTS, mỗi người một giọng); 発話表現/即時応答 không in lựa chọn, chỉ đọc lên rồi chọn 1–3. Câu của cùng một đoạn (読解, 文章の文法) hiện kèm đoạn văn.
-- **Cấu trúc đề đầy đủ** (số câu, thời gian theo jlpt.jp từ 2020 – Long kiểm lại với đề mẫu; một đồng hồ chung = tổng thời gian các phần):
+- **Màn Thi thử** `/mock` (mở từ Thống kê, tông Kihada như màn test): mỗi cấp N5/N4/N3/N2 một khối – nút **Thi thử rút gọn** và **Thi thử đầy đủ**, kết quả gần nhất (điểm ước tính, đỗ/trượt). Đề làm ở màn test sẵn có (`/tests/:id`), cùng phím 1–4 / ← → / M / N / Esc; câu nghe có nút **nghe** (phím `R`) – mỗi câu nghe được **một lần** như thi thật (đọc bằng TTS, mỗi người một giọng); 発話表現/即時応答 không in lựa chọn, chỉ đọc lên rồi chọn 1–3. Câu của cùng một đoạn (読解, 文章の文法) hiện kèm đoạn văn.
+- **Cấu trúc đề đầy đủ** (số câu, thời gian theo jlpt.jp từ 2020 – Long kiểm lại với đề mẫu; mỗi phần một đồng hồ riêng – "Chi tiết (h2)"):
   | Cấp | 文字・語彙 | 文法・読解 | 聴解 |
   |---|---|---|---|
   | N5 | 20 phút: 漢字読み 7, 表記 5, 文脈規定 6, 言い換え類義 3 | 40 phút: 文法形式 9, ★ 4, 文章の文法 4, 読解 5 | 30 phút: 課題理解 7, ポイント理解 6, 発話表現 5, 即時応答 6 |
@@ -748,8 +750,20 @@ Long chốt 2026-12-20:
   | N3 | 30 phút: 漢字読み 8, 表記 6, 文脈規定 11, 言い換え類義 5, 用法 5 | 70 phút: 文法形式 13, ★ 5, 文章の文法 5, 読解 16 | 40 phút: 課題理解 6, ポイント理解 6, 概要理解 3, 発話表現 4, 即時応答 9 |
 - **Đề rút gọn** (~35 phút, mặc định): 漢字読み 3, 表記 2, 文脈規定 3, 言い換え類義 2, 用法 1 (N5 không có 用法) · 文法形式 5, ★ 2, 読解 ≥ 2 (một bài đọc) · 課題理解 2, ポイント理解 2, 発話表現 1, 即時応答 2. Không có 文章の文法 / 概要理解.
 - **Lấy câu:** 漢字読み/表記 sinh như S10.2 từ **từ vựng của cấp đó** (không cần đã học; ưu tiên từ có câu Tatoeba, chọn ngẫu nhiên). Các dạng khác lấy **câu `reviewed: true`** của cấp đó trong ngân hàng (S19 "Chi tiết (g)"), câu **ít được dùng ở các lần thi thử trước** đi trước, rồi ngẫu nhiên. 文章の文法 lấy cả bài (mọi chỗ trống); 読解 lấy cả bài đọc đã duyệt (mọi câu hỏi) tới khi đủ số câu (có thể dư ≤ 3 câu của bài cuối). Thiếu câu ở dạng nào → **không tạo đề**, báo "cần duyệt thêm: 文脈規定 cần 8, có 3…" (cả rút gọn lẫn đầy đủ) – không lấy câu nháp cho đủ.
-- **Mở đề (S9):** đầy đủ được bấm làm **bất cứ lúc nào** khi ngân hàng đủ câu; màn Thi thử ghi "đủ điều kiện" khi độ phủ ≥ 80% cả 3 phần và checklist `complete: true` (`fullMockReady`), không thì ghi độ phủ còn thiếu. Rút gọn: **đến hạn** khi 14 ngày chưa nộp bài rút gọn của cấp đó (hoặc chưa làm lần nào) – màn Thi thử ghi "đến hạn". Mỗi lúc chỉ một bài thi thử mở cho mỗi loại + cấp (mở lại bài dở). "6 tuần trước ngày thi" cần ô ngày thi trong Cài đặt – để sau (Đề xuất).
+- **Mở đề (S9):** đầy đủ được bấm làm **bất cứ lúc nào** khi ngân hàng đủ câu; màn Thi thử ghi "đủ điều kiện" khi độ phủ ≥ 80% cả 3 phần và checklist `complete: true` (`fullMockReady`), không thì ghi độ phủ còn thiếu. Rút gọn: **đến hạn** khi 14 ngày chưa nộp bài rút gọn của cấp đó (hoặc chưa làm lần nào) – màn Thi thử ghi "đến hạn". Mỗi lúc chỉ một bài thi thử mở cho mỗi loại + cấp (mở lại bài dở). "6 tuần trước ngày thi": xem "Chi tiết (h2)".
 - **Chấm:** câu đúng/sai như S10.1 (câu sai → thẻ của từ/ngữ pháp đến hạn; 読解, 聴解 không có thẻ). **Điểm ước tính** theo phần chấm điểm của JLPT, quy tỉ lệ thẳng số câu đúng (JLPT thật dùng thang điểm cân bằng – ghi rõ "ước tính"): N4/N5: 言語知識（文字・語彙・文法）・読解 0–120, 聴解 0–60; N3: 言語知識 0–60, 読解 0–60, 聴解 0–60. **Điểm đỗ** N5 80, N4 90, N3 95 / 180; **điểm sàn** mỗi phần N4/N5 38 (phần 120) và 19 (聴解), N3 19 mỗi phần. Màn kết quả: điểm từng phần so với sàn, tổng so với điểm đỗ, đỗ/trượt (ước tính); số đúng theo từng dạng câu; danh sách câu sai/đánh dấu kèm giải thích (câu nghe hiện kịch bản). Đề rút gọn cũng tính điểm ước tính, ghi "rút gọn – chỉ để tham khảo".
+
+**Chi tiết (h2) – ngày thi, nhắc thi thử, đồng hồ từng phần, đề N2** (M9, mặc định agent chọn 2026-12-24; Long đổi được):
+- **Ngày thi** (Cài đặt → "Kỳ thi JLPT"): chọn cấp + ngày, xóa được. Chỉ nhận ngày từ hôm nay trở đi. Ngày thi đã qua → coi như chưa khai báo.
+- **6 tuần trước ngày thi** (còn ≤ 42 ngày, tính cả ngày thi): đề đầy đủ của **cấp đăng ký** đến hạn khi 7 ngày chưa nộp bài đầy đủ nào của cấp đó, bất kể độ phủ.
+- **Nhắc trên Dashboard:** một dòng Kihada dưới dòng test kanji, **tối đa một** dòng thi thử: đề đầy đủ (6 tuần cuối) đi trước, không thì đề rút gọn đến hạn (14 ngày). Đề rút gọn chỉ nhắc **một cấp**: cấp đăng ký thi; chưa khai báo → cấp cao nhất đã học ≥ 30% checklist (kanji + từ + ngữ pháp gộp lại); chưa cấp nào tới 30% → không nhắc. Có bài thi thử đang làm dở → dòng này thành "Làm tiếp". Ngân hàng chưa đủ câu cho đề đó → không nhắc. "Để mai" dời sang ngày học kế tiếp như test kanji (dời chung cho mọi đề thi thử).
+- **Đồng hồ từng phần (đề đầy đủ):** mỗi phần có giờ riêng như phòng thi. Hết giờ một phần (hoặc bấm nộp phần) → phần đó **khóa**, không quay lại được; giờ thừa không cộng sang phần sau. Giữa hai phần là màn nghỉ, đồng hồ dừng, bấm "Bắt đầu phần này" mới chạy tiếp – thoát ra rồi quay lại được. Chỉ thấy câu của phần đang làm. Nộp phần cuối = nộp bài. Đề rút gọn vẫn một đồng hồ chung 35 phút, đi lại tự do.
+- **Đề N2:** dạng câu, thời gian, phần chấm điểm theo trang "試験科目と問題の構成" và "N2 大問のねらい" của jlpt.jp: 言語知識・読解 **105 phút một phần**, 聴解 **50 phút**; điểm 言語知識 / 読解 / 聴解 mỗi phần 0–60, sàn 19, đỗ 90/180. So với N3: thêm **語形成** (điền tiền tố/hậu tố/từ ghép vào chỗ trống, soạn như 文脈規定) và **聴解 統合理解** (nghe đoạn dài nhiều ý kiến, 4 lựa chọn in ra), bỏ 発話表現. Trang chính thức **không ghi số câu**; số câu dưới đây là ước lượng của agent theo các đề đã công bố, Long đối chiếu lại với đề mẫu:
+  | Phần | Số câu |
+  |---|---|
+  | 言語知識・読解 105 phút | 漢字読み 5, 表記 5, 語形成 3, 文脈規定 7, 言い換え類義 5, 用法 5, 文法形式 12, ★ 5, 文章の文法 4, 読解 20 |
+  | 聴解 50 phút | 課題理解 5, ポイント理解 5, 概要理解 5, 即時応答 11, 統合理解 4 |
+  Đề rút gọn N2 như N3 nhưng thêm 語形成 1 và thay 発話表現 bằng 概要理解 1.
 
 **Chi tiết track BrSE – phần 1** (mặc định agent chọn 2026-12-20; Long bảo "cứ làm", đổi được):
 - **Mẫu câu (`phrase`) học được:** thẻ `phrase-recall` cho mẫu câu trong `content/phrases/*.yaml` – đề = tình huống (tiếng Việt) + nghĩa; gõ câu tiếng Nhật qua IME; chấm theo S4.4 (đúng `ja`/`accepted`; cùng cách đọc → đúng; trùng một bản `altRegisters` → gần đúng `wrong-register`; CER ≤ 10% → gần đúng). Chỉ server chấm (S4.7). Sau khi chấm luôn hiện câu mẫu.

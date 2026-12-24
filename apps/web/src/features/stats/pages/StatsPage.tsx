@@ -196,7 +196,7 @@ export function StatsPage() {
       )}
 
       {levels.length > 0 && (
-        <div className="grid items-start gap-4 md:grid-cols-3">
+        <div className="grid items-start gap-4 md:grid-cols-2">
           {levels.map((level) => (
             <Section key={level.level} title={t.coverage.title(level.level)}>
               {(['kanji', 'grammar', 'vocab'] as const).map((part) =>

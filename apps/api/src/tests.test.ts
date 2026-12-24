@@ -176,7 +176,7 @@ describe('session quiz', () => {
 describe('kanji test', () => {
   it('is due 3 study days after the first kanji, can be postponed day by day', async () => {
     const { ctx, learn, due, call } = setup();
-    expect((await due()).kanji).toEqual({
+    expect((await due()).kanji).toMatchObject({
       due: false,
       kanjiCount: 0,
       dueDay: null,

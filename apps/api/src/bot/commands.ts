@@ -21,6 +21,7 @@ export function registerInfoCommands(bot: Bot, ctx: ServiceContext): void {
         due: d.reviews.dueNow,
         lessons: d.lessons.available,
         kanjiTest: due.kanji.due,
+        mock: due.mock && T.mockName(due.mock.kind, due.mock.level),
         quiz: due.sessionQuiz.available,
         streak: s.current,
         done: s.todayCompleted,

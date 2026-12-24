@@ -7,23 +7,32 @@
  *   one handed-in quiz per study day; no time limit.
  * - Hand-in: right answers change nothing; a wrong (or unanswered) answer makes the matching card
  *   due now unless it is already due (S10.1); no FSRS rating.
+ * - Full mocks run part by part, each with its own clock (S19 "Chi tiết (h2)"): `tests.sections`
+ *   says which part is running, `tests.deadline` is its end (null between two parts).
  */
 import { userSchema } from '@nihongo/db';
 import {
   type AnswerTestRequest,
   addStudyDays,
+  EXAM_MOCK_INTERVAL_DAYS,
+  EXAM_WINDOW_DAYS,
+  type ExamSetting,
   estimateMockScore,
   isMockKind,
-  KANJI_TEST,
-  MINI_MOCK_INTERVAL_DAYS,
+  MOCK_KINDS,
   MOCK_LEVELS,
+  MOCK_REMINDER_LEARNED_RATIO,
   type MockKind,
   type MockLevel,
+  type MockSectionState,
   type MocksResponse,
   mockMinutes,
   mockPlan,
+  nextSection,
+  runningSection,
   SESSION_QUIZ,
   type StudyDay,
+  studyDaysBetween,
   TEST_QUESTION_TYPES,
   type TestKind,
   type TestPaper,
@@ -31,6 +40,7 @@ import {
   type TestResponse,
   type TestResult,
   type TestScore,
+  type TestSectionRequest,
   type TestsDueResponse,
 } from '@nihongo/shared';
 import { and, asc, desc, eq, gte, inArray, isNotNull, isNull } from 'drizzle-orm';
@@ -49,21 +59,10 @@ import {
   type StoredQuestion,
   vocabQuestion,
 } from './test-questions';
+import { getExam, kanjiTestParams, miniMockIntervalDays, quizMaxQuestions } from './test-settings';
 
 const POSTPONE_KEY = 'kanjiTestPostponedTo';
-/** S12: the kanji test parameters can be changed (settings key `kanjiTest`, no UI yet). */
-const PARAMS_KEY = 'kanjiTest';
-
-function kanjiTest(ctx: ServiceContext): typeof KANJI_TEST {
-  const saved =
-    getSetting<Partial<Record<keyof typeof KANJI_TEST, unknown>>>(ctx, PARAMS_KEY) ?? {};
-  const out: Record<string, number> = { ...KANJI_TEST };
-  for (const key of Object.keys(KANJI_TEST) as (keyof typeof KANJI_TEST)[]) {
-    const value = saved[key];
-    if (typeof value === 'number' && Number.isFinite(value) && value > 0) out[key] = value;
-  }
-  return out as unknown as typeof KANJI_TEST;
-}
+const MOCK_POSTPONE_KEY = 'mockPostponedTo';
 /** Answers a little after the deadline still count (network, a click at the last second). */
 const DEADLINE_GRACE_MS = 10_000;
 
@@ -149,8 +148,8 @@ function pickKanji(ctx: ServiceContext): string[] {
     kanji.map((k) => k.id).filter((id) => !freshSet.has(id)),
   );
 
-  const n = Math.min(kanjiTest(ctx).maxQuestions, kanji.length);
-  let newTake = Math.min(fresh.length, Math.round(n * kanjiTest(ctx).newShare));
+  const n = Math.min(kanjiTestParams(ctx).maxQuestions, kanji.length);
+  let newTake = Math.min(fresh.length, Math.round(n * kanjiTestParams(ctx).newShare));
   const weakTake = Math.min(weak.length, n - newTake);
   newTake = Math.min(fresh.length, n - weakTake);
   return [...fresh.slice(0, newTake), ...weak.slice(0, weakTake)];
@@ -182,7 +181,7 @@ function weakOrder(ctx: ServiceContext, ids: string[]): string[] {
     .where(
       and(
         inArray(logs.cardId, [...itemOfCard.keys()]),
-        gte(logs.studyDay, addStudyDays(today, -(kanjiTest(ctx).weakWindowDays - 1))),
+        gte(logs.studyDay, addStudyDays(today, -(kanjiTestParams(ctx).weakWindowDays - 1))),
         inArray(logs.mode, ['lesson', 'review']),
       ),
     )
@@ -259,8 +258,9 @@ function recentWords(ctx: ServiceContext): string[] {
 function sessionQuizPaper(ctx: ServiceContext): PaperQuestion[] {
   const lookalikes = kanjiLookalikes(ctx);
   const paper: PaperQuestion[] = [];
+  const max = quizMaxQuestions(ctx);
   for (const id of recentWords(ctx)) {
-    if (paper.length >= SESSION_QUIZ.maxQuestions) break;
+    if (paper.length >= max) break;
     const type = typeFor(paper.length);
     const q =
       vocabQuestion(ctx, id, type, lookalikes) ?? vocabQuestion(ctx, id, other(type), lookalikes);
@@ -281,7 +281,7 @@ function kanjiDueDay(ctx: ServiceContext): StudyDay | null {
     if (!first) return null;
     base = ctx.studyDay(new Date(first));
   }
-  const due = addStudyDays(base, kanjiTest(ctx).intervalDays);
+  const due = addStudyDays(base, kanjiTestParams(ctx).intervalDays);
   const postponed = getSetting<string>(ctx, POSTPONE_KEY);
   return postponed && postponed > due ? postponed : due;
 }
@@ -302,31 +302,109 @@ export function testsDue(ctx: ServiceContext): TestsDueResponse {
   const quizToday =
     openQuiz && ctx.studyDay(new Date(openQuiz.startedAt)) === today ? openQuiz : undefined;
   const quizDoneToday = quizHandedInToday(ctx);
-  const questionCount = Math.min(SESSION_QUIZ.maxQuestions, recentWords(ctx).length);
+  const questionCount = Math.min(quizMaxQuestions(ctx), recentWords(ctx).length);
+  const params = kanjiTestParams(ctx);
 
   return {
     kanji: {
-      due:
-        !!openKanji ||
-        (dueDay !== null && today >= dueDay && kanjiCount >= kanjiTest(ctx).minKanji),
+      due: !!openKanji || (dueDay !== null && today >= dueDay && kanjiCount >= params.minKanji),
       kanjiCount,
       dueDay,
       openTestId: openKanji?.id ?? null,
+      maxQuestions: params.maxQuestions,
+      minutes: params.timeLimitMinutes,
     },
     sessionQuiz: {
       available: !!quizToday || (!quizDoneToday && questionCount >= SESSION_QUIZ.minQuestions),
       questionCount,
       openTestId: quizToday?.id ?? null,
     },
+    mock: mockDue(ctx),
   };
 }
 
-/** "Để mai": the kanji test moves to the next study day (any number of times, one day each). */
-export function postponeKanjiTest(ctx: ServiceContext): TestsDueResponse {
+/** "Để mai": the test moves to the next study day (any number of times, one day each). */
+export function postponeTest(ctx: ServiceContext, kind: 'kanji' | 'mock'): TestsDueResponse {
   const tomorrow = addStudyDays(ctx.studyDay(ctx.now()), 1);
-  setSetting(ctx, POSTPONE_KEY, tomorrow);
+  setSetting(ctx, kind === 'mock' ? MOCK_POSTPONE_KEY : POSTPONE_KEY, tomorrow);
   return testsDue(ctx);
 }
+
+/** No mock of these kinds and level handed in during the last `days` days. */
+function mockOverdue(ctx: ServiceContext, kinds: MockKind[], level: MockLevel, days: number) {
+  const since = new Date(ctx.now().getTime() - days * 86_400_000).toISOString();
+  return kinds.every((kind) => (lastFinished(ctx, kind, level)?.finishedAt ?? '') < since);
+}
+/** A full mock covers the mini one: right after it no mini mock is asked for. */
+const miniMockDue = (ctx: ServiceContext, level: MockLevel) =>
+  mockOverdue(ctx, ['mini_mock', 'full_mock'], level, miniMockIntervalDays(ctx));
+
+/** S9: in the last 6 weeks before the exam, a full mock of its level every 7 days. */
+const fullMockDue = (ctx: ServiceContext, exam: ExamSetting) =>
+  studyDaysBetween(ctx.studyDay(ctx.now()), exam.date) <= EXAM_WINDOW_DAYS &&
+  mockOverdue(ctx, ['full_mock'], exam.level, EXAM_MOCK_INTERVAL_DAYS);
+
+/** The highest level learned to 30% (kanji, words and grammar together), null when none is. */
+function reminderLevel(ctx: ServiceContext): MockLevel | null {
+  const levels = new Map(getCoverage(ctx).levels.map((l) => [l.level, l]));
+  const reached = MOCK_LEVELS.filter((level) => {
+    const l = levels.get(level);
+    if (!l) return false;
+    const sum = (key: 'total' | 'learned') => l.kanji[key] + l.vocab[key] + l.grammar[key];
+    return sum('total') > 0 && sum('learned') / sum('total') >= MOCK_REMINDER_LEARNED_RATIO;
+  });
+  return reached.at(-1) ?? null;
+}
+
+const questionCount = (level: MockLevel, kind: MockKind) =>
+  mockPlan(level, kind)
+    .flatMap((p) => p.parts)
+    .reduce((sum, p) => sum + p.count, 0);
+
+/**
+ * The one mock the Dashboard asks for (S19 "Chi tiết (h2)"): an open one, else the weekly full
+ * mock of the last 6 weeks before the exam, else the mini mock of one level.
+ */
+function mockDue(ctx: ServiceContext): TestsDueResponse['mock'] {
+  const today = ctx.studyDay(ctx.now());
+  const exam = getExam(ctx);
+  const daysToExam = exam ? studyDaysBetween(today, exam.date) : null;
+  const inWindow = daysToExam !== null && daysToExam <= EXAM_WINDOW_DAYS;
+  const line = (kind: MockKind, level: MockLevel, openTestId: number | null) => ({
+    kind,
+    level,
+    questionCount: questionCount(level, kind),
+    minutes: mockMinutes(level, kind),
+    openTestId,
+    daysToExam: inWindow && exam?.level === level ? daysToExam : null,
+  });
+
+  const open = ctx.user
+    .select()
+    .from(t)
+    .where(and(inArray(t.kind, [...MOCK_KINDS]), isNull(t.finishedAt)))
+    .orderBy(desc(t.id))
+    .limit(1)
+    .get();
+  if (open && isMockLevel(open.jlptLevel)) {
+    return line(open.kind as MockKind, open.jlptLevel, open.id);
+  }
+
+  const postponed = getSetting<string>(ctx, MOCK_POSTPONE_KEY);
+  if (postponed && postponed > today) return null;
+  const canStart = (level: MockLevel, kind: MockKind) =>
+    mockShortages(ctx, level, kind).length === 0;
+  if (exam && fullMockDue(ctx, exam) && canStart(exam.level, 'full_mock')) {
+    return line('full_mock', exam.level, null);
+  }
+  const level = exam?.level ?? reminderLevel(ctx);
+  return level && miniMockDue(ctx, level) && canStart(level, 'mini_mock')
+    ? line('mini_mock', level, null)
+    : null;
+}
+
+const isMockLevel = (level: string | null): level is MockLevel =>
+  level !== null && (MOCK_LEVELS as readonly string[]).includes(level);
 
 // --- paper lifecycle ---------------------------------------------------------------------------
 
@@ -340,11 +418,11 @@ export function createTest(ctx: ServiceContext, kind: TestKind, level?: MockLeve
   ) {
     return getTest(ctx, open.id);
   }
-  if (kind === 'kanji' && learnedItems(ctx, 'kanji').length < kanjiTest(ctx).minKanji) {
+  if (kind === 'kanji' && learnedItems(ctx, 'kanji').length < kanjiTestParams(ctx).minKanji) {
     throw new AppError(
       409,
       'TEST_NOT_ENOUGH_ITEMS',
-      `A kanji test needs ${kanjiTest(ctx).minKanji} learned kanji`,
+      `A kanji test needs ${kanjiTestParams(ctx).minKanji} learned kanji`,
     );
   }
   if (kind === 'session_quiz' && quizHandedInToday(ctx)) {
@@ -364,7 +442,7 @@ export function createTest(ctx: ServiceContext, kind: TestKind, level?: MockLeve
     ctx,
     kind,
     null,
-    kind === 'kanji' ? kanjiTest(ctx).timeLimitMinutes : null,
+    kind === 'kanji' ? kanjiTestParams(ctx).timeLimitMinutes : null,
     paper,
   );
   return getTest(ctx, id);
@@ -376,6 +454,7 @@ function insertPaper(
   level: MockLevel | null,
   minutes: number | null,
   paper: PaperQuestion[],
+  sections: MockSectionState[] | null = null,
 ): number {
   const now = ctx.now();
   return ctx.userSqlite.transaction(() => {
@@ -387,6 +466,7 @@ function insertPaper(
         startedAt: now.toISOString(),
         deadline:
           minutes === null ? null : new Date(now.getTime() + minutes * 60_000).toISOString(),
+        sections: sections as unknown as Record<string, unknown>[] | null,
       })
       .returning({ id: t.id })
       .get();
@@ -425,14 +505,91 @@ function createMock(ctx: ServiceContext, kind: MockKind, level: MockLevel): Test
       `Not enough reviewed questions for a ${level} ${kind}: ${list}`,
     );
   }
-  return getTest(ctx, insertPaper(ctx, kind, level, mockMinutes(level, kind), questions));
+  // the full mock is timed part by part; the first part starts now
+  const now = ctx.now().toISOString();
+  const sections =
+    kind === 'full_mock'
+      ? mockPlan(level, kind).map(({ section, minutes }, i) => ({
+          section,
+          minutes,
+          questionCount: questions.filter((q) => q.question.section === section).length,
+          startedAt: i === 0 ? now : null,
+          finishedAt: null,
+        }))
+      : null;
+  const minutes = sections?.[0]?.minutes ?? mockMinutes(level, kind);
+  return getTest(ctx, insertPaper(ctx, kind, level, minutes, questions, sections));
+}
+
+const sectionsOf = (test: typeof t.$inferSelect) =>
+  test.sections as unknown as MockSectionState[] | null;
+
+function saveSections(
+  ctx: ServiceContext,
+  id: number,
+  sections: MockSectionState[],
+  deadline: string | null,
+) {
+  ctx.user
+    .update(t)
+    .set({ sections: sections as unknown as Record<string, unknown>[], deadline })
+    .where(eq(t.id, id))
+    .run();
+}
+
+/** Locks the running part; the last one hands the whole paper in. Returns true if it did. */
+function closeSection(ctx: ServiceContext, test: typeof t.$inferSelect): boolean {
+  const sections = sectionsOf(test) ?? [];
+  const running = runningSection(sections);
+  if (!nextSection(sections)) {
+    finishTest(ctx, test.id);
+    return true;
+  }
+  if (!running) return false;
+  const now = ctx.now().toISOString();
+  const finishedAt = test.deadline && now > test.deadline ? test.deadline : now;
+  saveSections(
+    ctx,
+    test.id,
+    sections.map((s) => (s === running ? { ...s, finishedAt } : s)),
+    null,
+  );
+  return false;
+}
+
+/** Full mock: lock the running part, or start the clock of the next one (S19 "Chi tiết (h2)"). */
+export function moveSection(
+  ctx: ServiceContext,
+  id: number,
+  { action }: TestSectionRequest,
+): TestResponse {
+  finishExpired(ctx, id);
+  const { test } = loadTest(ctx, id);
+  const sections = sectionsOf(test);
+  if (test.finishedAt) return getTest(ctx, id);
+  if (!sections) throw new AppError(409, 'TEST_NO_SECTIONS', 'This test has no timed parts');
+  const running = runningSection(sections);
+  if (action === 'finish' && running) closeSection(ctx, test);
+  if (action === 'start' && !running) {
+    const next = nextSection(sections);
+    if (next) {
+      const now = ctx.now();
+      saveSections(
+        ctx,
+        id,
+        sections.map((s) => (s === next ? { ...s, startedAt: now.toISOString() } : s)),
+        new Date(now.getTime() + next.minutes * 60_000).toISOString(),
+      );
+    }
+  }
+  return getTest(ctx, id);
 }
 
 /** The Mock screen: per level, what can start, what is missing, the last result. */
 export function mocksOverview(ctx: ServiceContext): MocksResponse {
   finishExpired(ctx);
   const coverage = new Map(getCoverage(ctx).levels.map((l) => [l.level, l.fullMockReady]));
-  const since = new Date(ctx.now().getTime() - MINI_MOCK_INTERVAL_DAYS * 86_400_000).toISOString();
+  const exam = getExam(ctx);
   const offer = (level: MockLevel, kind: MockKind) => {
     const shortages = mockShortages(ctx, level, kind);
     const last = lastFinished(ctx, kind, level);
@@ -440,9 +597,7 @@ export function mocksOverview(ctx: ServiceContext): MocksResponse {
     return {
       canStart: shortages.length === 0,
       shortages,
-      questionCount: mockPlan(level, kind)
-        .flatMap((p) => p.parts)
-        .reduce((sum, p) => sum + p.count, 0),
+      questionCount: questionCount(level, kind),
       minutes: mockMinutes(level, kind),
       openTestId: openTest(ctx, kind, level)?.id ?? null,
       last:
@@ -460,13 +615,20 @@ export function mocksOverview(ctx: ServiceContext): MocksResponse {
   return {
     levels: MOCK_LEVELS.map((level) => {
       const mini = offer(level, 'mini_mock');
-      const lastMini = lastFinished(ctx, 'mini_mock', level);
       return {
         level,
-        mini: { ...mini, due: !lastMini?.finishedAt || lastMini.finishedAt < since },
-        full: { ...offer(level, 'full_mock'), ready: coverage.get(level) ?? false },
+        mini: { ...mini, due: miniMockDue(ctx, level) },
+        full: {
+          ...offer(level, 'full_mock'),
+          ready: coverage.get(level) ?? false,
+          due: exam?.level === level && fullMockDue(ctx, exam),
+        },
       };
     }),
+    exam: exam && {
+      ...exam,
+      daysLeft: studyDaysBetween(ctx.studyDay(ctx.now()), exam.date),
+    },
   };
 }
 
@@ -500,13 +662,20 @@ export function getTest(ctx: ServiceContext, id: number): TestResponse {
   const { test, answers } = loadTest(ctx, id);
   if (test.finishedAt || expired)
     return { status: 'finished', result: buildResult(ctx, test, answers) };
+  const sections = sectionsOf(test);
+  const running = sections && runningSection(sections);
+  // timed parts: only the running one is on the table
+  const shown = sections
+    ? answers.filter((row) => (row.question as { section?: string }).section === running?.section)
+    : answers;
   const paper: TestPaper = {
     id: test.id,
     kind: test.kind as TestKind,
     jlptLevel: test.jlptLevel ?? null,
     startedAt: test.startedAt,
     deadline: test.deadline,
-    questions: answers.map((row) => {
+    ...(sections && { sections }),
+    questions: shown.map((row) => {
       const q = row.question as unknown as StoredQuestion;
       return {
         position: row.position,
@@ -523,8 +692,8 @@ export function answerTest(ctx: ServiceContext, id: number, body: AnswerTestRequ
   const { test } = loadTest(ctx, id);
   if (test.finishedAt) throw new AppError(409, 'TEST_FINISHED', 'This test was already handed in');
   if (test.deadline && ctx.now().getTime() > Date.parse(test.deadline) + DEADLINE_GRACE_MS) {
-    finishTest(ctx, id);
-    throw new AppError(409, 'TEST_TIME_UP', 'Time is up – the test was handed in');
+    finishExpired(ctx, id);
+    throw new AppError(409, 'TEST_TIME_UP', 'Time is up – the test (or its part) was handed in');
   }
   const row = ctx.user
     .select()
@@ -532,6 +701,13 @@ export function answerTest(ctx: ServiceContext, id: number, body: AnswerTestRequ
     .where(and(eq(a.testId, id), eq(a.position, body.position)))
     .get();
   if (!row) throw new AppError(404, 'TEST_QUESTION_NOT_FOUND', `No question ${body.position}`);
+  const sections = sectionsOf(test);
+  if (
+    sections &&
+    runningSection(sections)?.section !== (row.question as { section?: string } | null)?.section
+  ) {
+    throw new AppError(409, 'TEST_SECTION_CLOSED', 'This part of the test is not running');
+  }
   ctx.user
     .update(a)
     .set({
@@ -579,12 +755,8 @@ export function finishTest(ctx: ServiceContext, id: number): TestResponse {
       correct: graded.filter((g) => g.correct).length,
       total: graded.length,
     };
-    if (
-      isMockKind(test.kind) &&
-      test.jlptLevel &&
-      (MOCK_LEVELS as readonly string[]).includes(test.jlptLevel)
-    ) {
-      score.jlpt = estimateMockScore(test.jlptLevel as MockLevel, test.kind, graded);
+    if (isMockKind(test.kind) && isMockLevel(test.jlptLevel)) {
+      score.jlpt = estimateMockScore(test.jlptLevel, test.kind, graded);
     }
     ctx.user
       .update(t)
@@ -624,14 +796,19 @@ function makeDue(ctx: ServiceContext, itemId: string, cardTypes: string[], now: 
   return false;
 }
 
-/** Open tests past their deadline are handed in as they are (S10.2). Returns true if `id` was. */
+/**
+ * Open tests past their deadline are handed in as they are (S10.2); a full mock only loses the
+ * part that ran out. Returns true if `id` was handed in.
+ */
 function finishExpired(ctx: ServiceContext, id?: number): boolean {
   const limit = new Date(ctx.now().getTime() - DEADLINE_GRACE_MS).toISOString();
   let hit = false;
   for (const test of ctx.user.select().from(t).where(isNull(t.finishedAt)).all()) {
     if (test.deadline && test.deadline < limit) {
-      finishTest(ctx, test.id);
-      if (test.id === id) hit = true;
+      let finished = true;
+      if (sectionsOf(test)) finished = closeSection(ctx, test);
+      else finishTest(ctx, test.id);
+      if (finished && test.id === id) hit = true;
     }
   }
   return hit;

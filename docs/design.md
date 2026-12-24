@@ -200,7 +200,7 @@ Mọi phần tử chứa tiếng Nhật có `lang="ja"`.
 - Khối **Matcha** (`radius-xl`, padding 32px) chứa hai số `big-number`: "thẻ cần ôn" và "mục mới · lô tiếp theo" (số = cỡ lô tiếp theo, specs S20 ý 4) + dòng nhỏ "còn N mục chờ học"; bên phải là Ryū-chan 150px (mobile 74px góc trên phải) trong **vòng tiến độ ngày** (`Ring`, nét Matcha đậm trên nền trắng) + dòng "Hôm nay xong 9/23 thẻ" (specs S20 ý 6).
 - Cuối khối, sau đường kẻ mờ: **dải tuần** T2 → CN, mỗi ngày một ô tròn 36px: đã học = hanko 龍, dùng vé 休, kỳ nghỉ 暇, hôm nay chưa học = vòng nét đứt; bấm mở Chuỗi ngày.
 - Nút chính **Bắt đầu ôn** (Matcha, có gờ); nút phụ **Học mới** nền trắng chữ mực Matcha. Không có gì để ôn → **Học mới** thành nút chính.
-- Test đến hạn là khối **Kihada** mỏng (`radius-lg`, padding 16/20), chỉ hiện khi có test.
+- Test đến hạn là khối **Kihada** mỏng (`radius-lg`, padding 16/20), chỉ hiện khi có test: dòng test kanji, rồi tối đa một dòng thi thử (specs S19 h2). Phím `T` mở dòng đầu tiên.
 - Hai khối trắng cạnh nhau (mobile xếp dọc): **Mẹo hôm nay** (nhãn Fuji, chữ ví dụ Klee One trong ô Fuji nhạt) và **Luyện thêm** (4 ô vị: 読 Đọc hiểu Fuji, 書 Viết Matcha, 話 Nói Sakura, 課 Giáo trình Sora).
 - **Tiến độ JLPT**: 4 thẻ trắng N5/N4/N3/N2 (mobile chỉ cấp hiện tại), mỗi thẻ 3 thanh 10px bo tròn: Kanji Sakura, Ngữ pháp Fuji, Từ vựng Matcha; số dạng tabular.
 - Chip **chuỗi ngày** góc phải trên: nền trắng bo tròn, `shadow-soft`, sticker + `N日` + câu ngắn.
@@ -278,7 +278,7 @@ Thứ tự trên thẻ từ vựng (specs S20 ý 3): chữ học (Klee One) + c�
 - **Chuỗi ngày:** thẻ tem tháng bên trái, cấp bậc và vé nghỉ phép bên phải.
 - **Đọc hiểu:** bài đọc bên trái (đứng yên khi cuộn câu hỏi), câu hỏi bên phải từ 1024px; mobile xếp dọc.
 - **Speaking / Read-aloud:** văn bản ở giữa trong mặt giấy trắng, nút ghi âm tròn lớn nền Sakura đậm (giữ Space để nói), sóng âm một màu Sakura.
-- **Test trắc nghiệm:** giống Review nhưng 4 lựa chọn là 4 hàng trắng bo `radius-md` có số 1–4 bên trái; đồng hồ đếm ngược là chip góc phải trên (đổi sang Kihada khi còn < 20% thời gian). **Không** hiện ○△× từng câu – chỉ chấm ở màn kết quả.
+- **Test trắc nghiệm:** giống Review nhưng 4 lựa chọn là 4 hàng trắng bo `radius-md` có số 1–4 bên trái; đồng hồ đếm ngược là chip góc phải trên (đổi sang Kihada khi còn < 20% thời gian). **Không** hiện ○△× từng câu – chỉ chấm ở màn kết quả. Thi thử đầy đủ: đồng hồ của **phần đang làm**; giữa hai phần là màn nghỉ căn giữa (tên phần sắp tới, số câu, số phút, các phần đã xong) với một nút chính.
 - **Kết quả test:** điểm từng phần là thanh ngang có vạch điểm sàn và điểm đỗ; dưới là xu hướng các lần trước (đường một màu Kihada đậm), rồi danh sách câu sai.
 - **Culture:** như trang truyện ngắn trong khối trắng: tiêu đề, đoạn truyện, câu thoại Nhật Noto Sans JP lớn hơn, khối "Bài học" nền Sora nhạt.
 - **Cài đặt:** các nhóm là khối trắng, 2 cột từ 768px, mỗi dòng một cài đặt có đường kẻ Sen; công tắc bật là Matcha.

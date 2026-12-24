@@ -190,8 +190,13 @@ export const tests = sqliteTable('tests', {
   startedAt: text('started_at').notNull(),
   finishedAt: text('finished_at'),
   postponedTo: text('postponed_to'),
-  /** Hand-in time limit (kanji test: started + 12 min – specs.md S10.2); null = no limit. */
+  /**
+   * Hand-in time limit (kanji test: started + 12 min – specs.md S10.2); null = no limit.
+   * Full mocks: the end of the running part, null between two parts (S19 "Chi tiết (h2)").
+   */
   deadline: text('deadline'),
+  /** Full mocks only: the timed parts (MockSectionState[] of @nihongo/shared). */
+  sections: json<Record<string, unknown>[]>('sections_json'),
   scoreJson: json<Record<string, unknown>>('score_json'),
 });
 
@@ -214,6 +219,12 @@ export const testAnswers = sqliteTable(
   },
   (t) => [index('test_answers_test').on(t.testId)],
 );
+
+/** Culture stories opened at least once (business.md 8: "chuyện văn hóa chưa đọc"). */
+export const cultureReads = sqliteTable('culture_reads', {
+  storyId: text('story_id').primaryKey(),
+  readAt: text('read_at').notNull(),
+});
 
 /** One row per study day touched by the streak logic (specs.md S3); totals live in settings. */
 export const streak = sqliteTable('streak', {

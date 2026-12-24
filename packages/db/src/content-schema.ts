@@ -229,9 +229,9 @@ export const jlptQuestions = sqliteTable(
   'jlpt_questions',
   {
     id: text('id').primaryKey(),
-    /** 文脈規定 | 言い換え類義 | 用法 | 文法形式の判断 | 文の組み立て | 文章の文法 | 聴解 */
+    /** 語形成 | 文脈規定 | 言い換え類義 | 用法 | 文法形式の判断 | 文の組み立て | 文章の文法 | 聴解 */
     type: text('type').notNull(),
-    /** 聴解 only: 課題理解 | ポイント理解 | 概要理解 | 発話表現 | 即時応答. */
+    /** 聴解 only: 課題理解 | ポイント理解 | 概要理解 | 発話表現 | 即時応答 | 統合理解. */
     section: text('section'),
     jlptLevel: text('jlpt_level').$type<JlptLevel>().notNull(),
     register: text('register').$type<Register>().notNull(),

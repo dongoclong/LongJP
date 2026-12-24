@@ -6,13 +6,20 @@
 import { z } from 'zod';
 import { JLPT_LEVELS } from '../constants';
 import { LISTENING_SECTIONS } from './content/questions';
-import { MOCK_LEVELS, MOCK_SECTIONS, type MockQuestionType } from './mock';
+import {
+  MOCK_KINDS,
+  MOCK_LEVELS,
+  MOCK_SECTIONS,
+  type MockQuestionType,
+  mockSectionStateSchema,
+} from './mock';
 
 export const TEST_KINDS = ['kanji', 'session_quiz', 'mini_mock', 'full_mock'] as const;
 export type TestKind = (typeof TEST_KINDS)[number];
 export const TEST_QUESTION_TYPES = [
   '漢字読み',
   '表記',
+  '語形成',
   '文脈規定',
   '言い換え類義',
   '用法',
@@ -83,8 +90,10 @@ export const testPaperSchema = z.object({
   /** Mocks only. */
   jlptLevel: z.enum(JLPT_LEVELS).nullable(),
   startedAt: z.string(),
-  /** null = no time limit (session quiz). */
+  /** null = no time limit (session quiz) or no clock running (full mock between two parts). */
   deadline: z.string().nullable(),
+  /** Full mocks: the timed parts; `questions` holds only those of the running part. */
+  sections: z.array(mockSectionStateSchema).optional(),
   questions: z.array(testQuestionSchema),
 });
 export type TestPaper = z.infer<typeof testPaperSchema>;
@@ -163,6 +172,9 @@ export const testsDueResponseSchema = z.object({
     /** First study day it is (or will be) due; null before any kanji is learned. */
     dueDay: z.string().nullable(),
     openTestId: z.number().int().nullable(),
+    /** Size and time of the next test (Settings). */
+    maxQuestions: z.number(),
+    minutes: z.number(),
   }),
   sessionQuiz: z.object({
     /** Enough recent words for ≥ 3 questions and no quiz handed in today. */
@@ -170,6 +182,18 @@ export const testsDueResponseSchema = z.object({
     questionCount: z.number(),
     openTestId: z.number().int().nullable(),
   }),
+  /** The one mock to do now (S19 "Chi tiết (h2)"), or null. */
+  mock: z
+    .object({
+      kind: z.enum(MOCK_KINDS),
+      level: z.enum(MOCK_LEVELS),
+      questionCount: z.number(),
+      minutes: z.number(),
+      openTestId: z.number().int().nullable(),
+      /** Days to the declared exam, null without one (or for a mini mock outside the window). */
+      daysToExam: z.number().int().nullable(),
+    })
+    .nullable(),
 });
 export type TestsDueResponse = z.infer<typeof testsDueResponseSchema>;
 
@@ -190,6 +214,13 @@ export const mockShortageSchema = z.object({
   available: z.number(),
 });
 export type MockShortage = z.infer<typeof mockShortageSchema>;
+
+/** The JLPT exam Long registered for (Settings). */
+const examSchema = z.strictObject({
+  level: z.enum(MOCK_LEVELS),
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+});
+export type ExamSetting = z.infer<typeof examSchema>;
 
 const mockOfferSchema = z.object({
   /** Reviewed questions are enough for every part. */
@@ -221,9 +252,13 @@ export const mocksResponseSchema = z.object({
       full: mockOfferSchema.extend({
         /** S9: coverage ≥ 80% in all three parts and the checklist complete. */
         ready: z.boolean(),
+        /** Last 6 weeks before the exam of this level: none handed in for 7 days. */
+        due: z.boolean(),
       }),
     }),
   ),
+  /** The declared exam (S19 "Chi tiết (h2)"). */
+  exam: examSchema.extend({ daysLeft: z.number().int() }).nullable(),
 });
 export type MocksResponse = z.infer<typeof mocksResponseSchema>;
 export const answerTestRequestSchema = z
@@ -235,4 +270,41 @@ export const answerTestRequestSchema = z
   })
   .strict();
 export type AnswerTestRequest = z.infer<typeof answerTestRequestSchema>;
-export const postponeTestRequestSchema = z.object({ kind: z.literal('kanji') }).strict();
+export const postponeTestRequestSchema = z.object({ kind: z.enum(['kanji', 'mock']) }).strict();
+/** POST /api/tests/:id/section – full mock: lock the running part, or start the next one (S19 h2). */
+export const testSectionRequestSchema = z.object({ action: z.enum(['finish', 'start']) }).strict();
+export type TestSectionRequest = z.infer<typeof testSectionRequestSchema>;
+
+// --- settings (Cài đặt → "Kiểm tra", S12, S19 "Chi tiết (h2)") -----------------------------------
+
+export const TEST_SETTING_LIMITS = {
+  kanjiIntervalDays: { min: 1, max: 14 },
+  kanjiMaxQuestions: { min: 5, max: 50 },
+  kanjiMinutes: { min: 5, max: 60 },
+  quizMaxQuestions: { min: 3, max: 20 },
+  miniMockIntervalDays: { min: 7, max: 60 },
+} as const;
+export type TestSettingKey = keyof typeof TEST_SETTING_LIMITS;
+
+const settingNumber = (key: TestSettingKey) =>
+  z.number().int().min(TEST_SETTING_LIMITS[key].min).max(TEST_SETTING_LIMITS[key].max);
+const testSettingNumbers = {
+  kanjiIntervalDays: settingNumber('kanjiIntervalDays'),
+  kanjiMaxQuestions: settingNumber('kanjiMaxQuestions'),
+  kanjiMinutes: settingNumber('kanjiMinutes'),
+  quizMaxQuestions: settingNumber('quizMaxQuestions'),
+  miniMockIntervalDays: settingNumber('miniMockIntervalDays'),
+};
+export const testSettingsSchema = z.object({
+  /** Declared JLPT exam; null = none (or its day has passed). */
+  exam: examSchema.nullable(),
+  studyDay: z.string(),
+  ...testSettingNumbers,
+});
+export type TestSettings = z.infer<typeof testSettingsSchema>;
+/** PUT /api/settings/tests – `exam: null` clears it; its date must be today or later. */
+export const updateTestSettingsRequestSchema = z
+  .object({ exam: examSchema.nullable(), ...testSettingNumbers })
+  .partial()
+  .strict();
+export type UpdateTestSettingsRequest = z.infer<typeof updateTestSettingsRequestSchema>;

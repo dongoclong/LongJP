@@ -5,6 +5,7 @@ import type {
   MocksResponse,
   TestKind,
   TestResponse,
+  TestSectionRequest,
   TestsDueResponse,
 } from '@nihongo/shared';
 import { queryOptions, useQuery } from '@tanstack/react-query';
@@ -20,10 +21,16 @@ export const testsApi = {
   answer: (id: number, body: AnswerTestRequest) =>
     apiFetch<void>(`/api/tests/${id}/answers`, { method: 'POST', body: JSON.stringify(body) }),
   finish: (id: number) => apiFetch<TestResponse>(`/api/tests/${id}/finish`, { method: 'POST' }),
-  postpone: () =>
+  /** Full mock: lock the running part, or start the next one (S19 "Chi tiết (h2)"). */
+  section: (id: number, action: TestSectionRequest['action']) =>
+    apiFetch<TestResponse>(`/api/tests/${id}/section`, {
+      method: 'POST',
+      body: JSON.stringify({ action }),
+    }),
+  postpone: (kind: 'kanji' | 'mock') =>
     apiFetch<TestsDueResponse>('/api/tests/postpone', {
       method: 'POST',
-      body: JSON.stringify({ kind: 'kanji' }),
+      body: JSON.stringify({ kind }),
     }),
 };
 
