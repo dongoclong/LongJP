@@ -1,4 +1,4 @@
-# Mẹo N3 (specs.md S19 "Chi tiết (d)"). Nháp do agent soạn – chờ Long duyệt (reviewed: false → chưa vào Lesson).
+# Mẹo N3 (specs.md S19 "Chi tiết (d)"). Agent soạn; Claude đọc soát và duyệt thay Long 2026-12-24 (Long giao).
 # Như content/rules/n4.yaml: bộ thủ tìm theo `match.kanji.component` (KRADFILE: 扌 = 扎, 忄 = 忙, 礻 = 礼,
 # 阝 trái = 阡); chữ chỉ trùng nét → exceptions. Âm On trong ghi chú chép từ content.db (KANJIDIC2).
 # Bài của mỗi mẹo: `rules:` trong content/curriculum/n3.yaml.
@@ -27,7 +27,7 @@
     input: vi
     accepted: ["tay", "bàn tay"]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: r:radical-heart-side
   ruleType: semantic-radical
@@ -50,7 +50,7 @@
     input: vi
     accepted: ["tâm", "心", "lòng"]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: r:radical-altar
   ruleType: semantic-radical
@@ -75,7 +75,7 @@
     input: vi
     accepted: ["thần", "thần linh", "lễ", "thờ cúng"]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: r:radical-hill
   ruleType: semantic-radical
@@ -99,7 +99,7 @@
     input: vi
     accepted: ["đồi", "gò đất", "bậc", "gò"]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: r:radical-strike
   ruleType: semantic-radical
@@ -109,7 +109,7 @@
   title: "Bộ 攵 (phộc) – tác động, làm cho"
   explanationVi: >
     攵 bên phải là bàn tay cầm gậy: tác động, làm cho thay đổi. 教 (dạy – N4), 政 (chính trị – cai
-    quản), 放 (thả), 散 (tản ra), 敗 (thua), 数 (đếm). Chữ có 夂 phía dưới (冬, 処) trông giống nhưng
+    quản), 放 (thả), 散 (tản ra), 敗 (thua), 数 (đếm). Chữ có 夂 (冬 ở trên, 処 bên trái) trông giống nhưng
     là bộ khác.
   match:
     kanji: { component: "攵" }
@@ -125,7 +125,7 @@
     input: vi
     accepted: ["tác động", "đánh", "làm cho"]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Thành phần chỉ âm (business §5.1) -----------------------------------------------------------------
 
@@ -154,7 +154,7 @@
     input: kana
     accepted: ["ほう"]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: r:phonetic-han
   ruleType: phonetic-component
@@ -175,7 +175,7 @@
     input: kana
     accepted: ["はん"]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: r:phonetic-seki
   ruleType: phonetic-component
@@ -195,7 +195,7 @@
     input: kana
     accepted: ["せき"]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Ngữ pháp dễ nhầm (business §5.3) --------------------------------------------------------------------
 
@@ -220,7 +220,7 @@
     input: kana
     accepted: ["ことになりました"]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: r:grammar-wake-hazu
   ruleType: grammar-confusable
@@ -242,7 +242,7 @@
     input: kana
     accepted: ["わけです", "わけだ"]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: r:grammar-guess
   ruleType: grammar-confusable
@@ -264,7 +264,7 @@
     input: kana
     accepted: ["ようです"]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: r:grammar-hearsay
   ruleType: grammar-confusable
@@ -287,4 +287,4 @@
     input: kana
     accepted: ["とのことです"]
   source: ai-draft
-  reviewed: false
+  reviewed: true

@@ -1,4 +1,4 @@
-# Mẹo N5 (specs.md S17, K5). Nháp do agent soạn – chờ Long duyệt (reviewed: false → chưa vào Lesson).
+# Mẹo N5 (specs.md S17, K5). Agent soạn; Claude đọc soát và duyệt thay Long 2026-12-24 (Long giao).
 # Thành viên: build tự tìm theo `match` trong dữ liệu import (Hán Việt: Unihan; âm On, thành phần:
 # KANJIDIC2/KRADFILE; từ loại, nhãn 熟字訓: JMdict) – không gõ tay âm đọc. Ghi chú của ví dụ chép từ
 # content.db. Bài của mỗi mẹo: `rules:` trong content/curriculum/n5.yaml (bài sớm nhất có thành viên).
@@ -27,7 +27,7 @@
     input: kana
     accepted: ["う"]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: r:hv-nh-on-i
   ruleType: han-viet-on
@@ -49,7 +49,7 @@
     input: kana
     accepted: ["い"]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: r:hv-n-m-on-n
   ruleType: han-viet-on
@@ -74,7 +74,7 @@
     input: kana
     accepted: ["ん"]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: r:hv-c-ch-on-ku-ki
   ruleType: han-viet-on
@@ -84,7 +84,7 @@
   title: "Hán Việt tận cùng -c / -ch → âm On tận cùng ク / キ"
   explanationVi: >
     Kanji có âm Hán Việt tận cùng bằng -c hoặc -ch thường có âm On tận cùng bằng ク (đôi khi キ).
-    Khi ghép từ, ク đứng trước âm k/s/t/h hay bị rút thành っ (xem mẹo âm ngắt っ).
+    Khi ghép từ, ク đứng trước âm k hay bị rút thành っ: 学校 がっこう (xem mẹo âm ngắt っ).
   match:
     kanji: { hanVietFinal: ["c", "ch"], onFinal: ["ク", "キ"] }
   examples:
@@ -98,7 +98,7 @@
     input: kana
     accepted: ["く"]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: r:hv-t-on-tsu-chi
   ruleType: han-viet-on
@@ -122,7 +122,7 @@
     input: kana
     accepted: ["ち"]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: r:hv-p-on-u
   ruleType: han-viet-on
@@ -144,7 +144,7 @@
     input: kana
     accepted: ["う"]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bộ thủ chỉ nghĩa (KRADFILE viết 亻 là 化) ----------------------------------------------
 
@@ -168,7 +168,7 @@
     input: vi
     accepted: ["người", "con người"]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: r:radical-speech
   ruleType: semantic-radical
@@ -191,7 +191,7 @@
     input: vi
     accepted: ["lời nói", "lời", "nói", "ngôn ngữ"]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: r:radical-gate
   ruleType: semantic-radical
@@ -213,7 +213,7 @@
     input: vi
     accepted: ["cổng", "cửa", "môn"]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: r:radical-woman
   ruleType: semantic-radical
@@ -234,7 +234,7 @@
     input: vi
     accepted: ["phụ nữ", "nữ", "con gái", "đàn bà"]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: r:radical-rain
   ruleType: semantic-radical
@@ -255,7 +255,7 @@
     input: vi
     accepted: ["mưa"]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: r:radical-food
   ruleType: semantic-radical
@@ -276,7 +276,7 @@
     input: vi
     accepted: ["ăn", "ăn uống", "đồ ăn"]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Từ vựng ------------------------------------------------------------------------------------
 
@@ -306,7 +306,7 @@
     input: kana
     accepted: ["きょう"]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: r:numbers-days
   ruleType: numbers-time
@@ -337,7 +337,7 @@
     input: kana
     accepted: ["ようか"]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: r:katakana-loanwords
   ruleType: katakana-it
@@ -357,7 +357,7 @@
     - { form: "パーティー", reading: "パーティー", note: "ティ: chữ nhỏ ghép âm" }
   exceptions: []
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: r:suru-verb-kango
   ruleType: suru-verb
@@ -380,7 +380,7 @@
     input: kana
     accepted: ["する"]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: r:sound-change-sokuon
   ruleType: sound-change
@@ -389,8 +389,8 @@
   register: neutral
   title: "Âm ngắt っ trong từ ghép kanji"
   explanationVi: >
-    Khi ghép hai kanji, âm On kết thúc bằng ク, ツ, チ đứng trước âm hàng か・さ・た・は thường rút thành
-    っ: 学 (ガク) + 校 (コウ) → がっこう. Một số từ đọc Kun cũng có っ (切手 きって, 三日 みっか) –
+    Khi ghép hai kanji, âm On đầu rút thành っ: ツ, チ đứng trước hàng か・さ・た・は (結婚 けっこん, 雑誌
+    ざっし); ク chỉ rút khi đứng trước hàng か: 学 (ガク) + 校 (コウ) → がっこう, còn 学生 vẫn là がくせい. Một số từ đọc Kun cũng có っ (切手 きって, 三日 みっか) –
     danh sách thành viên gồm mọi từ ghép kanji có っ, nên đọc kỹ từng từ.
   match:
     vocab: { kango: true, readingHas: ["っ"] }
@@ -404,7 +404,7 @@
     input: kana
     accepted: ["がっこう"]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: r:on-kun-basic
   ruleType: on-kun
@@ -422,4 +422,4 @@
     - { form: "生まれる", reading: "うまれる", note: "Kun + okurigana" }
   exceptions: []
   source: ai-draft
-  reviewed: false
+  reviewed: true
