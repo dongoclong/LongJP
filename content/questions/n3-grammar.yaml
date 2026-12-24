@@ -1,0 +1,353 @@
+# Câu hỏi JLPT N3 – 文法 (specs.md S10, S19 "Chi tiết (g)"): 文法形式の判断, 文の組み立て (★), 文章の文法.
+# Do agent soạn (source: ai-draft, reviewed: false) – không chép đề thi, sách hay website luyện thi. Chưa duyệt thì không vào bài test (S10).
+# `grammar` = điểm ngữ pháp đang hỏi (S10.1: câu sai → thẻ grammar-cloze đến hạn).
+# answer: số thứ tự lựa chọn đúng, từ 1. ★: `order` = số của lựa chọn ở ô 1→4; đáp án là lựa chọn ở ô [★].
+
+# --- 文法形式の判断 (chọn mẫu điền vào chỗ trống) ----------------------------------------
+
+- id: q:n3-bunpou-wake-ni-wa-ikanai
+  type: 文法形式の判断
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:wake-ni-wa-ikanai
+  sentenceJa: "明日は大事な会議があるから、少し熱があっても、私は休む（　）。"
+  choices: ["つもりだ", "ようになった", "ことにしている", "わけにはいかない"]
+  answer: 4
+  explanationVi: "Vì hoàn cảnh nên không thể làm: ～わけにはいかない. \"少し熱があっても\" cho biết vẫn phải đi làm → つもりだ (định nghỉ) trái ý."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-bunpou-uchi-ni
+  type: 文法形式の判断
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:uchi-ni
+  sentenceJa: "スープは熱い（　）、どうぞ召し上がってください。"
+  choices: ["たびに", "うちに", "くせに", "とおりに"]
+  answer: 2
+  explanationVi: "～うちに = trong lúc còn (nóng). たびに (mỗi lần), くせに (thế mà – trách), とおりに (đúng như) không hợp."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-bunpou-kuse-ni
+  type: 文法形式の判断
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:kuse-ni
+  sentenceJa: "弟は、何も知らない（　）、知っているような顔をする。"
+  choices: ["くせに", "ために", "うちに", "おかげで"]
+  answer: 1
+  explanationVi: "～くせに = thế mà (giọng chê trách). ために (vì/để), おかげで (nhờ) không diễn tả sự trái ngược."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-bunpou-ni-totte
+  type: 文法形式の判断
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:ni-totte
+  sentenceJa: "日本で働く外国人（　）、敬語はとても難しいものだ。"
+  choices: ["に対して", "によって", "にとって", "について"]
+  answer: 3
+  explanationVi: "～にとって = đối với (đứng từ lập trường của ai mà đánh giá). に対して là hướng tới ai; によって là tùy theo; について là về."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-bunpou-ni-yotte
+  type: 文法形式の判断
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:ni-yotte
+  sentenceJa: "食事のマナーは国（　）違う。"
+  choices: ["によって", "にとって", "に対して", "として"]
+  answer: 1
+  explanationVi: "～によって違う = khác nhau tùy theo."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-bunpou-sasete-kudasai
+  type: 文法形式の判断
+  jlptLevel: N3
+  register: business-spoken
+  tracks: [jlpt, brse]
+  grammar: g:sasete-kudasai
+  sentenceJa: "すみません、頭が痛いので、今日は早く（　）。"
+  choices: ["帰ってください", "帰られてください", "帰らされてください", "帰らせてください"]
+  answer: 4
+  explanationVi: "Xin phép cho mình về: sai khiến + てください → 帰らせてください. 帰ってください là bảo người khác về."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-bunpou-tabi-ni
+  type: 文法形式の判断
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:tabi-ni
+  sentenceJa: "この歌を聞く（　）、学生時代を思い出す。"
+  choices: ["くせに", "たびに", "ついでに", "わりに"]
+  answer: 2
+  explanationVi: "～たびに = cứ mỗi lần. ついでに là tiện thể; わりに là so với … thì."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-bunpou-mama
+  type: 文法形式の判断
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:mama
+  sentenceJa: "昨夜は疲れていて、電気をつけた（　）寝てしまった。"
+  choices: ["たび", "ほど", "まま", "とおり"]
+  answer: 3
+  explanationVi: "Vた + まま = giữ nguyên trạng thái (đèn vẫn bật) mà ngủ."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-bunpou-totan
+  type: 文法形式の判断
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:totan-ni
+  sentenceJa: "家を出た（　）、雨が降り出した。"
+  choices: ["とたん", "まま", "とおり", "くせに"]
+  answer: 1
+  explanationVi: "Vた + とたん(に) = vừa mới … thì ngay lập tức."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-bunpou-hazu-ga-nai
+  type: 文法形式の判断
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:hazu-ga-nai
+  sentenceJa: "あんなにまじめな田中さんが、約束を忘れる（　）。"
+  choices: ["つもりはない", "ほうがいい", "ところだ", "はずがない"]
+  answer: 4
+  explanationVi: "Tin chắc là không thể: ～はずがない. つもりはない là ý định của người nói."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-bunpou-kawari-ni
+  type: 文法形式の判断
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:kawari-ni
+  sentenceJa: "今日は残業する（　）、明日は早く帰らせてもらうことにした。"
+  choices: ["たびに", "うちに", "かわりに", "とおりに"]
+  answer: 3
+  explanationVi: "～かわりに = bù lại, đổi lại."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-bunpou-sae-ba
+  type: 文法形式の判断
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:sae-ba
+  sentenceJa: "インターネット（　）つながれば、どこでも仕事ができる。"
+  choices: ["しか", "さえ", "ほど", "ばかり"]
+  answer: 2
+  explanationVi: "～さえ～ば = chỉ cần. しか đi với phủ định."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-bunpou-to-wa-kagiranai
+  type: 文法形式の判断
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:to-wa-kagiranai
+  sentenceJa: "有名な店の料理が、いつもおいしい（　）。昨日行った店は、あまりおいしくなかった。"
+  choices: ["に違いない", "ということだ", "はずだ", "とは限らない"]
+  answer: 4
+  explanationVi: "～とは限らない = không hẳn là. Câu sau đưa ra ví dụ ngược lại nên に違いない, はずだ (chắc chắn) không hợp."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-bunpou-you-to-suru
+  type: 文法形式の判断
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:you-to-suru
+  sentenceJa: "（　）とき、電話が鳴った。"
+  choices: ["出かけるようになった", "出かけるらしい", "出かけようとした", "出かけたがる"]
+  answer: 3
+  explanationVi: "V(よ)う + とした とき = đúng lúc sắp/định làm. ようになった là trở nên có thói quen."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-bunpou-ni-yoru-to
+  type: 文法形式の判断
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:ni-yoru-to
+  sentenceJa: "天気予報（　）、明日は雪が降るそうだ。"
+  choices: ["によると", "にとって", "に対して", "として"]
+  answer: 1
+  explanationVi: "Nguồn tin: ～によると …そうだ."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-bunpou-kke
+  type: 文法形式の判断
+  jlptLevel: N3
+  register: casual
+  tracks: [jlpt]
+  grammar: g:kke
+  sentenceJa: "A「明日の会議、何時からだ（　）。」　B「十時からだよ。」"
+  choices: ["のに", "っけ", "もの", "ので"]
+  answer: 2
+  explanationVi: "Hỏi lại điều mình đã biết nhưng quên: ～だっけ. のに (thế mà), もの và ので (vì) không dùng để hỏi."
+  source: ai-draft
+  reviewed: false
+
+# --- 文の組み立て (xếp câu, chọn phần ở ô ★) ----------------------------------------
+
+- id: q:n3-kumitate-zu-ni
+  type: 文の組み立て
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:zu-ni
+  sentenceJa: "日本語の新聞が、[_][_][★][_]なりたい。"
+  choices: ["辞書を", "ように", "読める", "使わずに"]
+  order: [1, 4, 3, 2]
+  explanationVi: "辞書を使わずに読めるようになりたい = muốn đọc được mà không dùng từ điển. ～ずに = ～ないで."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-kumitate-to-iu-hanashi
+  type: 文の組み立て
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:to-iu-naming
+  sentenceJa: "来年、この駅の[_][_][★][_]という話を聞いた。"
+  choices: ["前に", "大きい", "できる", "病院が"]
+  order: [1, 2, 4, 3]
+  explanationVi: "駅の前に + 大きい病院ができる + という話. 大きい phải đứng ngay trước 病院が."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-kumitate-hodo-nai
+  type: 文の組み立て
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:hodo-nai
+  sentenceJa: "今年の夏は、[_][_][★][_]なかった。"
+  choices: ["夏", "ほど", "暑く", "去年の"]
+  order: [4, 1, 2, 3]
+  explanationVi: "A は B ほど ～ない: 去年の夏ほど暑くなかった."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-kumitate-sae-ba
+  type: 文の組み立て
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:sae-ba
+  sentenceJa: "あなたが[_][_][★][_]すれば、それだけでうれしい。"
+  choices: ["くれ", "さえ", "そばに", "いて"]
+  order: [3, 4, 1, 2]
+  explanationVi: "～てくれさえすれば = chỉ cần (anh) … cho. さえ chen giữa くれ và すれば."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-kumitate-bakari-de-naku
+  type: 文の組み立て
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:bakari-de-naku
+  sentenceJa: "彼女は[_][_][★][_]詳しい。"
+  choices: ["日本語が", "日本の歴史にも", "話せる", "ばかりでなく"]
+  order: [1, 3, 4, 2]
+  explanationVi: "普通形 + ばかりでなく、～も = không những … mà còn. 日本語が話せる là một cụm."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-kumitate-koto-ni-naru
+  type: 文の組み立て
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:koto-ni-naru
+  sentenceJa: "来月から、[_][_][★][_]ことになった。"
+  choices: ["ある", "支店で", "大阪に", "働く"]
+  order: [3, 1, 2, 4]
+  explanationVi: "大阪にある支店 = chi nhánh ở Osaka; 支店で働くことになった = được quyết định sẽ làm ở chi nhánh."
+  source: ai-draft
+  reviewed: false
+
+# --- 文章の文法 (điền vào đoạn văn) ----------------------------------------
+
+- id: q:n3-bunshou-jihanki
+  type: 文章の文法
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  title: "自動販売機"
+  passageJa: |
+    私が日本に来て驚いたことの一つは、自動販売機の多さだ。駅や道だけでなく、高い山の上（1）自動販売機がある。
+    最初は「こんなにたくさん必要なのだろうか」と思っていた。（2）、ある夏の日、道に迷って一時間も歩いたとき、道の横の自動販売機で冷たい水を買うことができて、本当に助かった。それからは、自動販売機を見る（3）、あの日のことを思い出す。
+    しかし、いいことばかりではない。自動販売機は一日中電気を使っている。最近は、電気をあまり使わない機械が少しずつ増えて（4）そうだ。
+    便利な生活も環境も、どちらも大切だ。一人一人がよく考えて使う（5）。
+  blanks:
+    - choices: ["だけに", "ほど", "よりも", "にまで"]
+      answer: 4
+    - choices: ["それとも", "ところが", "つまり", "だから"]
+      answer: 2
+    - choices: ["たびに", "くせに", "ついでに", "かわりに"]
+      answer: 1
+    - choices: ["おいている", "みている", "きている", "あげている"]
+      answer: 3
+    - choices: ["はずがない", "わけではない", "ことがある", "べきだと思う"]
+      answer: 4
+  explanationVi: "（1）Đến tận trên núi cao cũng có → にまで. （2）Trước nghĩ là không cần, sau lại được cứu → ところが. （3）Cứ mỗi lần thấy → たびに. （4）Thay đổi dần đến nay → 増えてきている. （5）Nêu ý kiến \"nên\" → べきだと思う."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-bunshou-letter
+  type: 文章の文法
+  jlptLevel: N3
+  register: formal-written
+  tracks: [jlpt]
+  title: "先生への手紙"
+  passageJa: |
+    山本先生
+
+    お元気でいらっしゃいますか。ベトナムに帰って（1）、もうすぐ一年になります。
+    私は今、ハノイの会社で、日本のお客様と一緒に仕事をしています。日本にいた（2）、先生に敬語を教えていただきました。それが今、メールを書くときにとても役に立っています。
+    （3）、電話はまだ苦手です。相手の顔を見ないで、声（4）話を理解するのは、思っていたより難しいです。
+    実は、来年の春、出張で日本へ行く（5）。そのときは、ぜひ先生にお会いしたいです。
+    お体を大切になさってください。
+
+    グエン・ミン
+  blanks:
+    - choices: ["まで", "から", "うちに", "ところ"]
+      answer: 2
+    - choices: ["とき", "まま", "ほど", "たび"]
+      answer: 1
+    - choices: ["だから", "そのため", "ただ", "つまり"]
+      answer: 3
+    - choices: ["だけに", "しか", "だけで", "さえ"]
+      answer: 3
+    - choices: ["ことがあります", "ところでした", "わけではありません", "ことになりました"]
+      answer: 4
+  explanationVi: "（1）Vてから～になる = đã bao lâu kể từ khi. （2）Hồi ở Nhật → とき. （3）Thêm một điểm chưa tốt → ただ (chỉ có điều). （4）Chỉ bằng giọng nói → 声だけで. （5）Việc đã được quyết định → ことになりました."
+  source: ai-draft
+  reviewed: false

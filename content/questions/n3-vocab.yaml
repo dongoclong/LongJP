@@ -1,0 +1,359 @@
+# Câu hỏi JLPT N3 – 文字・語彙 (specs.md S10, S19 "Chi tiết (g)"): 文脈規定, 言い換え類義, 用法.
+# Do agent soạn (source: ai-draft, reviewed: false) – không chép đề thi, sách hay website luyện thi. Chưa duyệt thì không vào bài test (S10).
+# `word` lấy đúng form + reading trong content/syllabus (checklist), dùng cho S10.1 (câu sai → thẻ nghĩa đến hạn).
+# Lời giải nói theo nội dung lựa chọn, không theo số thứ tự (đề xáo lựa chọn). answer: số thứ tự lựa chọn đúng, từ 1.
+
+# --- 文脈規定 (chọn từ điền vào chỗ trống) ----------------------------------------
+
+- id: q:n3-bunmyaku-kaiketsu
+  type: 文脈規定
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "解決", reading: "かいけつ" }
+  sentenceJa: "この問題を（　）するには、もう少し時間が必要だ。"
+  choices: ["予約", "募集", "延長", "解決"]
+  answer: 4
+  explanationVi: "問題を解決する = giải quyết vấn đề. 予約 (đặt trước), 募集 (tuyển), 延長 (kéo dài) không đi với 問題を."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-bunmyaku-enki
+  type: 文脈規定
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "延期", reading: "えんき" }
+  sentenceJa: "台風が来ているので、明日の運動会は来週の土曜日に（　）された。"
+  choices: ["中止", "遅刻", "延期", "欠席"]
+  answer: 3
+  explanationVi: "Dời sang ngày khác (来週の土曜日に): 延期. 中止 là hủy hẳn nên không đi với ngày mới; 遅刻 (đi muộn), 欠席 (vắng mặt) dùng cho người."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-bunmyaku-eikyou
+  type: 文脈規定
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "影響", reading: "えいきょう" }
+  sentenceJa: "睡眠不足は、仕事や勉強に悪い（　）を与える。"
+  choices: ["印象", "影響", "経験", "関心"]
+  answer: 2
+  explanationVi: "影響を与える = gây ảnh hưởng. 印象を与える là gây ấn tượng – thiếu ngủ không \"gây ấn tượng\" cho công việc."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-bunmyaku-azukeru
+  type: 文脈規定
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "預ける", reading: "あずける" }
+  sentenceJa: "旅行に行っている間、犬を友達に（　）ことにした。"
+  choices: ["預ける", "加える", "配る", "貯める"]
+  answer: 1
+  explanationVi: "Gửi nhờ người khác giữ: 預ける. 加える (thêm vào), 配る (phân phát), 貯める (dành dụm)."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-bunmyaku-kotowaru
+  type: 文脈規定
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "断る", reading: "ことわる" }
+  sentenceJa: "友達に旅行に誘われたが、仕事が忙しいので（　）。"
+  choices: ["断った", "認めた", "守った", "結んだ"]
+  answer: 1
+  explanationVi: "Được rủ nhưng bận → từ chối: 断る. 認める (công nhận), 守る (giữ, bảo vệ), 結ぶ (buộc) không hợp."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-bunmyaku-kinchou
+  type: 文脈規定
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "緊張", reading: "きんちょう" }
+  sentenceJa: "初めてお客様の前で発表したときは、手がふるえるほど（　）した。"
+  choices: ["感謝", "緊張", "遠慮", "安心"]
+  answer: 2
+  explanationVi: "Run tay vì căng thẳng: 緊張する. 感謝 (biết ơn), 遠慮 (khách sáo), 安心 (yên tâm) không làm run tay."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-bunmyaku-kakunin
+  type: 文脈規定
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "確認", reading: "かくにん" }
+  sentenceJa: "メールを送る前に、宛先が正しいかどうか（　）してください。"
+  choices: ["経験", "想像", "期待", "確認"]
+  answer: 4
+  explanationVi: "～かどうか確認する = kiểm tra xem có đúng không. 想像 (tưởng tượng), 期待 (kỳ vọng) không phải việc làm trước khi gửi mail."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-bunmyaku-gakkari
+  type: 文脈規定
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "がっかり", reading: "がっかり" }
+  sentenceJa: "楽しみにしていたコンサートが中止になって、（　）した。"
+  choices: ["すっきり", "のんびり", "がっかり", "そっくり"]
+  answer: 3
+  explanationVi: "Mong chờ mà bị hủy → thất vọng: がっかりする. すっきり (nhẹ nhõm), のんびり (thong thả) trái cảm xúc; そっくり là giống hệt."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-bunmyaku-gaman
+  type: 文脈規定
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "我慢", reading: "がまん" }
+  sentenceJa: "歯が痛かったが、仕事が終わるまで（　）した。"
+  choices: ["満足", "成功", "我慢", "失望"]
+  answer: 3
+  explanationVi: "Đau mà cố chịu: 我慢する. 満足 (hài lòng), 成功 (thành công), 失望 (thất vọng) không hợp với \"đau răng nhưng…\"."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-bunmyaku-pittari
+  type: 文脈規定
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "ぴったり", reading: "ぴったり" }
+  sentenceJa: "この靴は私の足に（　）で、とても歩きやすい。"
+  choices: ["ぐっすり", "ぴったり", "がっかり", "ばったり"]
+  answer: 2
+  explanationVi: "足にぴったり = vừa khít chân. ぐっすり (ngủ say), がっかり (thất vọng), ばったり (tình cờ gặp)."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-bunmyaku-kiku
+  type: 文脈規定
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "効く", reading: "きく" }
+  sentenceJa: "この薬はよく（　）ので、熱はすぐに下がりますよ。"
+  choices: ["届く", "似合う", "増える", "効く"]
+  answer: 4
+  explanationVi: "薬が効く = thuốc có tác dụng. 届く (tới nơi), 似合う (hợp với), 増える (tăng) không dùng cho thuốc."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-bunmyaku-kinyuu
+  type: 文脈規定
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "記入", reading: "きにゅう" }
+  sentenceJa: "こちらの用紙に、お名前とご住所を（　）してください。"
+  choices: ["記入", "発見", "配達", "交換"]
+  answer: 1
+  explanationVi: "Điền vào giấy: 記入する. 発見 (phát hiện), 配達 (giao hàng), 交換 (trao đổi)."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-bunmyaku-juutai
+  type: 文脈規定
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "渋滞", reading: "じゅうたい" }
+  sentenceJa: "高速道路が事故で（　）していて、二時間も遅れてしまった。"
+  choices: ["流行", "渋滞", "上達", "徹夜"]
+  answer: 2
+  explanationVi: "道路が渋滞する = tắc đường. 流行 (thịnh hành), 上達 (tiến bộ), 徹夜 (thức trắng đêm)."
+  source: ai-draft
+  reviewed: false
+
+# --- 言い換え類義 (chọn cách nói gần nghĩa) ----------------------------------------
+
+- id: q:n3-iikae-konzatsu
+  type: 言い換え類義
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "混雑", reading: "こんざつ" }
+  sentenceJa: "駅前の道はとても[[混雑していた]]。"
+  choices: ["すいていた", "暗かった", "込んでいた", "壊れていた"]
+  answer: 3
+  explanationVi: "混雑する = 込む (đông, tắc). すいている là vắng – ngược nghĩa."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-iikae-oyoso
+  type: 言い換え類義
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "およそ", reading: "およそ" }
+  sentenceJa: "説明会には[[およそ]]百人が集まった。"
+  choices: ["ちょうど", "だいたい", "少なくとも", "全部で"]
+  answer: 2
+  explanationVi: "およそ = だいたい (khoảng). ちょうど (đúng), 少なくとも (ít nhất), 全部で (tổng cộng) khác nghĩa."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-iikae-totsuzen
+  type: 言い換え類義
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "突然", reading: "とつぜん" }
+  sentenceJa: "彼は[[突然]]会社をやめた。"
+  choices: ["急に", "結局", "自分から", "静かに"]
+  answer: 1
+  explanationVi: "突然 = 急に (đột ngột). 結局 (rốt cuộc), 自分から (tự mình) không có ý bất ngờ."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-iikae-taikutsu
+  type: 言い換え類義
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "退屈", reading: "たいくつ" }
+  sentenceJa: "昨日見た映画は[[退屈だった]]。"
+  choices: ["怖かった", "悲しかった", "短かった", "つまらなかった"]
+  answer: 4
+  explanationVi: "退屈 = chán, buồn tẻ = つまらない."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-iikae-nigate
+  type: 言い換え類義
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "苦手", reading: "にがて" }
+  sentenceJa: "私は人の前で話すのが[[苦手だ]]。"
+  choices: ["大好きだ", "得意ではない", "とても楽しい", "好きになってきた"]
+  answer: 2
+  explanationVi: "苦手 = không giỏi, ngại = 得意ではない. Các lựa chọn kia đều là thích."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-iikae-teian
+  type: 言い換え類義
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "提案", reading: "ていあん" }
+  sentenceJa: "会議で新しい方法を[[提案した]]。"
+  choices: ["やめると決めた", "詳しく調べた", "考えを出した", "上手に使った"]
+  answer: 3
+  explanationVi: "提案する = đề xuất = đưa ra ý kiến (考えを出す)."
+  source: ai-draft
+  reviewed: false
+
+# --- 用法 (chọn câu dùng đúng từ) ----------------------------------------
+
+- id: q:n3-youhou-muchuu
+  type: 用法
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "夢中", reading: "むちゅう" }
+  targetJa: "夢中"
+  choices:
+    - "昨夜は怖い夢中を見て、目が覚めてしまった。"
+    - "仕事の夢中は、電話に出ることができません。"
+    - "試験の前なので、父は私のことが夢中だ。"
+    - "弟はゲームに夢中で、呼んでも返事をしない。"
+  answer: 4
+  explanationVi: "～に夢中 = mải mê với. Giấc mơ là 夢; đang giờ làm là 仕事中; lo cho ai là 心配だ."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-youhou-niau
+  type: 用法
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "似合う", reading: "にあう" }
+  targetJa: "似合う"
+  choices:
+    - "兄と私は、声がとてもよく似合っている。"
+    - "来週の土曜日なら、私の都合も似合います。"
+    - "その青いシャツは、あなたによく似合っている。"
+    - "この箱とふたは、大きさが似合わない。"
+  answer: 3
+  explanationVi: "似合う = (quần áo, màu…) hợp với người. Giống nhau là 似ている; tiện, khớp cỡ là 合う."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-youhou-joutatsu
+  type: 用法
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "上達", reading: "じょうたつ" }
+  targetJa: "上達"
+  choices:
+    - "今年になって、野菜の値段が上達した。"
+    - "毎日練習したので、日本語の会話が上達した。"
+    - "駅前に、新しいビルが上達した。"
+    - "薬を飲んでよく寝たら、病気が上達した。"
+  answer: 2
+  explanationVi: "上達 = tay nghề, kỹ năng tiến bộ. Giá tăng là 上がる; tòa nhà mọc lên là 建つ; khỏi bệnh là 治る."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-youhou-setsuyaku
+  type: 用法
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "節約", reading: "せつやく" }
+  targetJa: "節約"
+  choices:
+    - "電気代を節約するために、使わない部屋の明かりを消している。"
+    - "雪が降っていたので、車のスピードを節約した。"
+    - "毎日八時間寝て、健康を節約している。"
+    - "もう読まないので、今月から新聞を節約した。"
+  answer: 1
+  explanationVi: "節約 = tiết kiệm (tiền, điện, thời gian). Giảm tốc độ là 落とす; giữ sức khỏe là 守る; thôi đặt báo là やめる."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-youhou-houmon
+  type: 用法
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "訪問", reading: "ほうもん" }
+  targetJa: "訪問"
+  choices:
+    - "毎朝、電車で一時間かけて大学に訪問している。"
+    - "先週、仕事でお客様の会社を訪問した。"
+    - "この電車は、三分後に次の駅に訪問する。"
+    - "母が送ってくれた荷物が、今朝うちに訪問した。"
+  answer: 2
+  explanationVi: "訪問 = đến thăm nhà/cơ quan người khác. Đi học hằng ngày là 通う; tàu tới ga là 着く; hàng tới là 届く."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-youhou-sokkuri
+  type: 用法
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "そっくり", reading: "そっくり" }
+  targetJa: "そっくり"
+  choices:
+    - "田中さんは、約束の時間にそっくり来た。"
+    - "昨日はとても疲れて、朝までそっくり寝た。"
+    - "この子は、目も口もお母さんにそっくりだ。"
+    - "次の角まで、この道をそっくり行ってください。"
+  answer: 3
+  explanationVi: "そっくり = giống hệt. Đúng giờ là ちょうど/ぴったり; ngủ say là ぐっすり; đi thẳng là まっすぐ."
+  source: ai-draft
+  reviewed: false
