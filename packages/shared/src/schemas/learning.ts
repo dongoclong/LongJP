@@ -33,6 +33,8 @@ export const checkInputSchema = z.object({
 export const questionSchema = z.object({
   cardId: z.string(),
   itemId: z.string(),
+  /** JLPT level of the item, shown on the study card. */
+  level: jlptLevel.nullish(),
   cardType,
   inputMode,
   prompt: z.object({

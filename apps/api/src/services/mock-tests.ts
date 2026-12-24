@@ -38,7 +38,6 @@ export interface PaperQuestion {
   question: StoredQuestion;
 }
 
-const VOCAB_TYPES = new Set<TestQuestionType>(['文脈規定', '言い換え類義', '用法']);
 /** 読解 may run past its count by the rest of the last passage (S19 "Chi tiết (h)"). */
 const READING_OVERFLOW = 3;
 

@@ -66,6 +66,9 @@ export interface SessionState {
   /** Graded questions and how many were right (overrides included). */
   answered: number;
   right: number;
+  /** Final result of each graded question, by its place in the queue. */
+  results: Record<number, boolean>;
+  startedAt: number;
   /** A server reply for an earlier question changed its result. */
   lateCorrection: boolean;
   /** A request failed – the answer stays unsaved and the card comes back later. */
@@ -115,10 +118,33 @@ function freshCurrent(token: number): Current {
   };
 }
 
-const isRight = (s: Shown | null) => s?.kind === 'correct';
+const FIRST_TOKEN = 1;
+
+/** The counters always follow `results`, so they cannot drift apart. */
+function tally(results: Record<number, boolean>) {
+  const list = Object.values(results);
+  return { results, answered: list.length, right: list.filter(Boolean).length };
+}
+
+/** Right answers in a row up to the latest graded question. */
+export function currentRun(results: Record<number, boolean>): number {
+  const list = Object.values(results);
+  const lastWrong = list.lastIndexOf(false);
+  return list.length - 1 - lastWrong;
+}
+
+export function longestRun(results: Record<number, boolean>): number {
+  let best = 0;
+  let run = 0;
+  for (const right of Object.values(results)) {
+    run = right ? run + 1 : 0;
+    best = Math.max(best, run);
+  }
+  return best;
+}
 
 export function createSessionStore(mode: Mode, questions: QuestionDto[], api: SessionApi) {
-  let token = 1;
+  let token = FIRST_TOKEN;
   const inflight = new Set<Promise<unknown>>();
   const track = <T>(p: Promise<T>) => {
     inflight.add(p);
@@ -133,22 +159,25 @@ export function createSessionStore(mode: Mode, questions: QuestionDto[], api: Se
     function applyReply(forToken: number, given: string, reply: AnswerResponse) {
       const state = get();
       const cur = state.current;
+      const at = forToken - FIRST_TOKEN; // one token per question
       if (cur.token !== forToken) {
-        // already moved on: only worth a notice if the server graded differently
-        if (reply.graded && !reply.retry && reply.result !== 'correct') {
-          set({ lateCorrection: true });
+        // already moved on: count it, and say so if the server graded differently
+        if (reply.graded && !reply.retry) {
+          const right = reply.result === 'correct';
+          set({
+            ...tally({ ...state.results, [at]: right }),
+            lateCorrection: state.lateCorrection || !right,
+          });
         }
         return;
       }
-      const wasRight = cur.phase === 'result' && isRight(cur.shown);
       const wasGraded = cur.phase === 'result';
       if (reply.graded) {
         const kind = reply.result;
         const differs = cur.shown?.kind !== 'checking' && cur.shown?.kind !== kind;
         const nowRight = kind === 'correct';
         set({
-          answered: state.answered + (wasGraded ? 0 : 1),
-          right: state.right + (nowRight ? 1 : 0) - (wasRight ? 1 : 0),
+          ...tally({ ...state.results, [at]: nowRight }),
           current: {
             ...cur,
             phase: 'result',
@@ -174,8 +203,9 @@ export function createSessionStore(mode: Mode, questions: QuestionDto[], api: Se
       const kind = reply.result;
       if (cur.shown?.kind === kind || (wasGraded && cur.firstAttempt !== null)) return;
       set({
-        answered: state.answered - (wasGraded ? 1 : 0),
-        right: state.right - (wasRight ? 1 : 0),
+        ...tally(
+          Object.fromEntries(Object.entries(state.results).filter(([i]) => Number(i) !== at)),
+        ),
         current: {
           ...cur,
           phase:
@@ -261,8 +291,7 @@ export function createSessionStore(mode: Mode, questions: QuestionDto[], api: Se
           }
         : { ...r, kind: r.result };
       set({
-        answered: get().answered + 1,
-        right: get().right + (right ? 1 : 0),
+        ...tally({ ...get().results, [get().index]: right }),
         current: {
           ...base,
           phase: 'result',
@@ -280,6 +309,8 @@ export function createSessionStore(mode: Mode, questions: QuestionDto[], api: Se
       index: 0,
       answered: 0,
       right: 0,
+      results: {},
+      startedAt: now(),
       lateCorrection: false,
       saveError: false,
       current: freshCurrent(token),
@@ -317,7 +348,7 @@ export function createSessionStore(mode: Mode, questions: QuestionDto[], api: Se
         const c = get().current;
         if (c.token !== forToken) return;
         set({
-          right: get().right + (isRight(c.shown) ? 0 : 1),
+          ...tally({ ...get().results, [get().index]: true }),
           current: { ...c, overridden: true, shown: { kind: 'correct' } },
         });
       },

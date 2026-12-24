@@ -3,13 +3,14 @@
  * (← → to move), then a short quiz on the new cards – the same session screen as Review,
  * answered with mode "lesson".
  */
-import type { ItemDetailDto, QuestionDto } from '@nihongo/shared';
+import type { QuestionDto } from '@nihongo/shared';
 import { useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { useFuriganaStore } from '@/components/common/furigana-store';
 import { Kbd, Shortcut } from '@/components/common/Kbd';
-import { ItemBody, ItemHeading } from '@/components/item/ItemView';
+import { ItemSheet, itemSpeech } from '@/components/item/ItemView';
+import { SessionHeader } from '@/components/session/SessionHeader';
 import { StudySession } from '@/components/session/StudySession';
 import { SessionQuizOffer } from '@/components/tests/SessionQuizOffer';
 import { Button } from '@/components/ui/button';
@@ -21,13 +22,6 @@ import { useCompleteLessonMutation, useNextLessonQuery } from '../hooks/useLesso
 
 const t = vi.lesson;
 const [ENTER, ESC, LEFT, RIGHT] = ['Enter', 'Escape', 'ArrowLeft', 'ArrowRight'];
-
-/** Japanese to read aloud for an item (R). */
-function speech(item: ItemDetailDto): string | null {
-  if (item.vocab) return item.vocab.form;
-  if (item.kanji) return item.kanji.char;
-  return item.grammar?.examples[0]?.ja ?? null;
-}
 
 export function LessonPage() {
   const navigate = useNavigate();
@@ -67,7 +61,7 @@ export function LessonPage() {
       [RIGHT]: forward,
       [LEFT]: () => setStep((s) => Math.max(0, s - 1)),
       r: () => {
-        const text = item && speech(item);
+        const text = item && itemSpeech(item);
         if (text) tts.speak(text);
       },
       h: toggleFurigana,
@@ -115,32 +109,20 @@ export function LessonPage() {
   const highlight = next.data?.batch?.itemIds ?? [];
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="flex items-center gap-4 px-4 py-3 sm:px-6">
-        <button
-          type="button"
-          onClick={leave}
-          aria-label={`${vi.session.exit} (Esc)`}
-          className="flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-md bg-card px-3 text-muted-foreground shadow-small hover:text-foreground"
-        >
-          <span aria-hidden="true">✕</span>
-          <Kbd className="hidden sm:inline-flex">Esc</Kbd>
-        </button>
-        <span className="flex-1 text-sm text-muted-foreground">
-          {item.type === 'rule' ? t.ruleLabel : t.title}
-        </span>
-        <span className="text-sm tabular-nums text-muted-foreground">
-          {t.position(step + 1, items.length)}
-        </span>
-      </header>
+      <SessionHeader
+        onExit={leave}
+        title={item.type === 'rule' ? t.ruleLabel : t.title}
+        progress={(step + 1) / items.length}
+        label={t.position(step + 1, items.length)}
+      />
 
-      <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-4 pt-6 sm:pt-10">
+      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-4 pt-2">
         <article
           key={item.id}
           className="flex flex-col gap-6 rounded-xl bg-card p-6 shadow-soft sm:p-8"
           style={{ animation: 'question-in var(--dur-base) var(--ease-standard) both' }}
         >
-          <ItemHeading item={item} />
-          <ItemBody item={item} highlight={highlight} />
+          <ItemSheet item={item} highlight={highlight} shortcut={<Kbd>R</Kbd>} />
         </article>
         {complete.isError && <p className="text-destructive">⚠ {t.completeError}</p>}
         <nav className="flex items-center justify-between gap-2">

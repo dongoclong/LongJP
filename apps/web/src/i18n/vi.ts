@@ -106,8 +106,9 @@ export const vi = {
       'phrase-minor': 'sai vài chữ',
       'wrong-register': 'đúng ý nhưng sai văn phong',
     } as Record<string, string>,
-    /** Phone buttons after grading (design.md §5.3); desktop uses the keys below. */
+    /** Buttons after grading (design.md §5.3), with their key on desktop. */
     buttons: {
+      submit: 'Nộp',
       next: 'Câu tiếp',
       replay: 'Nghe lại',
       rule: 'Xem mẹo',
@@ -137,8 +138,14 @@ export const vi = {
       open: 'Mở trang mẹo',
       loading: 'Đang tải mẹo…',
     },
+    /** From 3 right answers in a row. */
+    run: (n: number) => `${n} câu đúng liền`,
     done: {
       title: 'Xong phiên',
+      time: 'thời gian',
+      minutes: (m: number) => (m < 1 ? 'dưới 1 phút' : `${Math.round(m)} phút`),
+      run: 'câu đúng liền dài nhất',
+      missed: (n: number) => `Cần xem lại (${n})`,
       summary: (right: number, total: number) => `${right} / ${total} câu đúng`,
       back: 'Về Hôm nay',
     },

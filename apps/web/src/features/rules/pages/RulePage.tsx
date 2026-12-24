@@ -21,7 +21,7 @@ export function RulePage() {
   if (!r) return null;
 
   return (
-    <article className="flex max-w-[70ch] flex-col gap-6">
+    <article className="flex flex-col gap-6 rounded-xl bg-card p-5 shadow-soft sm:p-8">
       <ItemHeading item={d} />
       <p className="text-sm text-muted-foreground">
         {t.accuracy(d.accuracy?.correct ?? 0, d.accuracy?.total ?? 0)}

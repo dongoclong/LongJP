@@ -24,7 +24,8 @@ export function promptSize(text: string, japanese: boolean): PromptSize {
   return length <= 6 ? 'word' : 'sentence';
 }
 
-function GridBackdrop() {
+/** 田字格 square of the study paper; also behind the big kanji of an item. */
+export function GridBackdrop() {
   return (
     <svg
       viewBox="0 0 100 100"
@@ -56,6 +57,8 @@ export function StudyCard({
   text,
   japanese,
   study = true,
+  labels,
+  asking,
   className,
   children,
 }: {
@@ -64,6 +67,10 @@ export function StudyCard({
   japanese: boolean;
   /** Use the study font (Klee One) for Japanese – false for sentences with a blank. */
   study?: boolean;
+  /** Top-left: what kind of item, its level. */
+  labels?: ReactNode;
+  /** Bottom: what is being asked (Đọc âm On). */
+  asking?: ReactNode;
   className?: string;
   children?: ReactNode;
 }) {
@@ -71,10 +78,20 @@ export function StudyCard({
   return (
     <div
       className={cn(
-        'relative flex h-[clamp(160px,30vw,240px)] w-full items-center justify-center overflow-hidden rounded-xl bg-card px-6 text-center shadow-soft',
+        'relative flex h-[clamp(240px,42vh,340px)] w-full items-center justify-center overflow-hidden rounded-xl bg-card px-6 text-center shadow-soft',
         className,
       )}
     >
+      {labels && (
+        <div className="absolute top-4 left-4 flex items-center gap-2 sm:top-5 sm:left-5">
+          {labels}
+        </div>
+      )}
+      {asking && (
+        <p className="absolute inset-x-4 bottom-4 font-semibold text-matcha-ink sm:bottom-5">
+          {asking}
+        </p>
+      )}
       {size === 'char' && <GridBackdrop />}
       {japanese ? (
         <JapaneseText study={study} className={cn('relative', SIZE[size])}>

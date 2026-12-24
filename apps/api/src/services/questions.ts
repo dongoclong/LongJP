@@ -9,6 +9,7 @@ import {
   type CheckContext,
   type CheckInput,
   type InputMode,
+  type JlptLevel,
   kanjiReadingQuestion,
   normalizeKana,
 } from '@nihongo/shared';
@@ -30,6 +31,7 @@ export interface QuestionPrompt {
 export interface Question {
   cardId: string;
   itemId: string;
+  level?: JlptLevel | null;
   cardType: CardType;
   inputMode: InputMode;
   prompt: QuestionPrompt;
@@ -146,7 +148,13 @@ export function rulesOf(ctx: ServiceContext, itemId: string): { id: string; titl
 /** null = this card type cannot be asked with the content we have (it is skipped). */
 export function buildQuestion(ctx: ServiceContext, card: CardRef): Question | null {
   const q = questionBody(ctx, card);
-  return q && { ...q, rules: rulesOf(ctx, card.itemId) };
+  return (
+    q && {
+      ...q,
+      level: ctx.index.items.get(card.itemId)?.jlptLevel ?? null,
+      rules: rulesOf(ctx, card.itemId),
+    }
+  );
 }
 
 function questionBody(ctx: ServiceContext, card: CardRef): Omit<Question, 'rules'> | null {

@@ -57,4 +57,21 @@ describe('useHotkeys', () => {
     fireEvent.keyDown(document.body, { key: 'd' });
     expect(go).toHaveBeenCalledTimes(1);
   });
+
+  it('a sequence of the layout wins over a single key of the page inside it', () => {
+    const lesson = vi.fn();
+    const curriculum = vi.fn();
+    render(
+      <>
+        <Harness map={{ l: lesson }} />
+        <Harness map={{ 'g l': curriculum }} />
+      </>,
+    );
+    fireEvent.keyDown(document.body, { key: 'g' });
+    fireEvent.keyDown(document.body, { key: 'l' });
+    expect(curriculum).toHaveBeenCalledTimes(1);
+    expect(lesson).not.toHaveBeenCalled();
+    fireEvent.keyDown(document.body, { key: 'l' });
+    expect(lesson).toHaveBeenCalledTimes(1);
+  });
 });

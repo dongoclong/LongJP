@@ -1,6 +1,6 @@
 /**
  * One question per screen (design.md §5.3): study card, answer box, a result area that always
- * keeps its space, and the shortcut line. Used by Review and by the quiz after a lesson.
+ * keeps its space, and a row of actions with their keys. Used by Review and by the quiz after a lesson.
  *
  * Keys (frontend-dev skill, two phases):
  * - answering: only Enter (submit, handled by the box) and Esc (leave) – letters are for typing;
@@ -18,7 +18,9 @@ import { ChoiceList } from '@/components/common/ChoiceList';
 import { useFuriganaStore } from '@/components/common/furigana-store';
 import { JapaneseText } from '@/components/common/JapaneseText';
 import { Kbd, Shortcut } from '@/components/common/Kbd';
+import { Pill } from '@/components/common/Pill';
 import { StudyCard } from '@/components/common/StudyCard';
+import { TYPE_FLAVOR } from '@/components/common/tone';
 import { CelebrationHost } from '@/components/streak/CelebrationHost';
 import { recordSessionEnd } from '@/components/streak/celebration';
 import { Button } from '@/components/ui/button';
@@ -30,7 +32,9 @@ import { formatRate, TTS_RATES, useTtsRate } from '@/lib/tts-rate';
 import { cn } from '@/lib/utils';
 import { getRuleDetail, type SessionApi, sessionApi } from './api';
 import { cardTypeLabel, correctChoice, isJapanese, speechText } from './question-text';
-import { createSessionStore, type Mode, type SessionStore } from './session-store';
+import { SessionHeader } from './SessionHeader';
+import { SessionSummary } from './SessionSummary';
+import { createSessionStore, currentRun, type Mode, type SessionStore } from './session-store';
 
 const t = vi.session;
 /** Fetch more questions when this many are left (design.md §7.2). */
@@ -161,6 +165,13 @@ export function StudySession({
     if (text) tts.speak(text);
   };
 
+  const cycleSpeed = () => {
+    useTtsRate.getState().cycle();
+    speak();
+  };
+  const toggleRule = () => setPanel((p) => (p === 'rule' ? null : 'rule'));
+  const toggleHelp = () => setPanel((p) => (p === 'help' ? null : 'help'));
+
   useHotkeys(
     {
       [ESC]: () => (panel ? setPanel(null) : leave()),
@@ -168,16 +179,13 @@ export function StudySession({
         [ENTER]: next,
         r: speak,
         ...(q?.prompt.audioText && {
-          s: () => {
-            useTtsRate.getState().cycle();
-            speak();
-          },
+          s: cycleSpeed,
         }),
-        f: () => setPanel((p) => (p === 'rule' ? null : 'rule')),
+        f: toggleRule,
         e: () => store.getState().toggleEasy(),
         z: () => void store.getState().override(),
         h: toggleFurigana,
-        '?': () => setPanel((p) => (p === 'help' ? null : 'help')),
+        '?': toggleHelp,
       }),
     },
     { enabled: !finished },
@@ -187,22 +195,10 @@ export function StudySession({
   if (finished) {
     return (
       <SessionFrame onExit={leave} progress={1} label={t.progress(state.answered, state.answered)}>
-        <section className="flex flex-col items-center gap-4 pt-16 text-center" aria-live="polite">
-          <h1 className="text-xl font-semibold">{state.answered === 0 ? t.empty : t.done.title}</h1>
-          {state.answered > 0 && (
-            <p className="text-hero font-semibold tabular-nums leading-none">
-              {t.done.summary(state.right, state.answered)}
-            </p>
-          )}
-          <Button onClick={leave} size="lg" className="mt-4">
-            {t.done.back}{' '}
-            <Kbd className="border-primary-foreground/30 bg-transparent text-primary-foreground">
-              ↵
-            </Kbd>
-          </Button>
+        <SessionSummary state={state} onLeave={leave}>
           {state.answered > 0 && afterSession}
-          <CelebrationHost />
-        </section>
+        </SessionSummary>
+        <CelebrationHost />
       </SessionFrame>
     );
   }
@@ -230,43 +226,18 @@ export function StudySession({
       onExit={leave}
       progress={shownTotal === 0 ? 0 : state.answered / shownTotal}
       label={t.progress(state.answered, shownTotal)}
-      // every key keeps its slot in both phases – keys never move (no layout shift)
+      run={currentRun(state.results)}
       footer={
-        <>
-          {inResult && (
-            <PhoneActions
-              onNext={next}
-              onReplay={speak}
-              onRule={
-                q.rules.length > 0
-                  ? () => setPanel((p) => (p === 'rule' ? null : 'rule'))
-                  : undefined
-              }
-              onEasy={cur.sync === 'deferred' ? () => store.getState().toggleEasy() : undefined}
-              easy={cur.easy}
-              onOverride={canOverride ? () => void store.getState().override() : undefined}
-            />
-          )}
-          <footer className="hidden flex-wrap justify-center gap-x-5 gap-y-2 px-4 pt-8 pb-6 text-xs text-muted-foreground sm:flex">
-            <Slot show keys="Esc" label={t.keys.exit} />
-            <Slot show={inResult} keys="R" label={t.keys.replay} />
-            <Slot show={inResult && !!q.prompt.audioText} keys="S" label={t.keys.speed} />
-            <Slot show={inResult && q.rules.length > 0} keys="F" label={t.keys.rule} />
-            <Slot show={inResult && cur.sync === 'deferred'} keys="E" label={t.keys.easy} />
-            <Slot show={inResult} keys="H" label={t.keys.furigana} />
-            <Slot show={canOverride} keys="Z" label={t.keys.override} />
-            <Slot show={inResult} keys="?" label={t.keys.help} />
-            <span className="w-24">
-              {inResult ? (
-                <Shortcut keys="↵" label={t.keys.next} />
-              ) : q.inputMode === 'choice' ? (
-                <Shortcut keys="1–4" label={t.keys.choose} />
-              ) : (
-                <Shortcut keys="↵" label={t.keys.submit} />
-              )}
-            </span>
-          </footer>
-        </>
+        inResult && (
+          <PhoneActions
+            onNext={next}
+            onReplay={speak}
+            onRule={q.rules.length > 0 ? toggleRule : undefined}
+            onEasy={cur.sync === 'deferred' ? () => store.getState().toggleEasy() : undefined}
+            easy={cur.easy}
+            onOverride={canOverride ? () => void store.getState().override() : undefined}
+          />
+        )
       }
     >
       <div
@@ -278,8 +249,9 @@ export function StudySession({
           text={q.prompt.text || <PlayButton onPlay={speak} />}
           japanese={japanesePrompt}
           study={japanesePrompt && [...q.prompt.text].length <= 6}
+          labels={<ItemLabels itemId={q.itemId} level={q.level ?? null} />}
+          asking={cardTypeLabel(q)}
         />
-        <p className="h-6 font-semibold text-matcha-ink">{cardTypeLabel(q)}</p>
         <p className="min-h-7 text-center text-base">
           {q.prompt.sub &&
             (isJapanese(q.prompt.sub) ? <JapaneseText>{q.prompt.sub}</JapaneseText> : q.prompt.sub)}
@@ -307,10 +279,49 @@ export function StudySession({
             readOnly={inResult}
             nudgeKey={cur.nudge}
             label={t.inputLabel[q.inputMode]}
+            submitLabel={t.buttons.submit}
           />
         )}
 
         <ResultArea question={q} store={store} />
+      </div>
+
+      {/* same height in both phases: nothing moves when the answer is graded */}
+      <div className="hidden min-h-24 w-full items-center justify-center gap-1 text-sm sm:flex">
+        {inResult ? (
+          <>
+            <KeyButton keys="R" label={t.keys.replay} onClick={speak} />
+            {q.prompt.audioText && <KeyButton keys="S" label={t.keys.speed} onClick={cycleSpeed} />}
+            {q.rules.length > 0 && <KeyButton keys="F" label={t.keys.rule} onClick={toggleRule} />}
+            {cur.sync === 'deferred' && (
+              <KeyButton
+                keys="E"
+                label={t.keys.easy}
+                pressed={cur.easy}
+                onClick={() => store.getState().toggleEasy()}
+              />
+            )}
+            {canOverride && (
+              <KeyButton
+                keys="Z"
+                label={t.keys.override}
+                onClick={() => void store.getState().override()}
+              />
+            )}
+            <KeyButton keys="?" label={t.keys.help} onClick={toggleHelp} />
+            <Button size="lg" className="ml-3" onClick={next}>
+              {t.buttons.next} <Kbd>↵</Kbd>
+            </Button>
+          </>
+        ) : (
+          <span className="text-xs text-muted-foreground">
+            {q.inputMode === 'choice' ? (
+              <Shortcut keys="1–4" label={t.keys.choose} />
+            ) : (
+              <Shortcut keys="↵" label={t.keys.submit} />
+            )}
+          </span>
+        )}
       </div>
 
       {panel === 'rule' && <RulePanel rules={q.rules} onClose={() => setPanel(null)} />}
@@ -376,50 +387,82 @@ function PhoneActions({
   );
 }
 
-function Slot({ show, keys, label }: { show: boolean; keys: string; label: string }) {
+/** One action of the result, clickable and with its key (desktop). */
+function KeyButton({
+  keys,
+  label,
+  pressed,
+  onClick,
+}: {
+  keys: string;
+  label: string;
+  pressed?: boolean;
+  onClick: () => void;
+}) {
   return (
-    <span className={show ? undefined : 'invisible'} aria-hidden={!show || undefined}>
-      <Shortcut keys={keys} label={label} />
-    </span>
+    <button
+      type="button"
+      aria-pressed={pressed}
+      onClick={onClick}
+      className={cn(
+        'inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-md px-3 text-muted-foreground transition-colors duration-[var(--dur-fast)] hover:bg-muted hover:text-foreground',
+        pressed && 'bg-matcha-bg text-matcha-ink',
+      )}
+    >
+      <Kbd>{keys}</Kbd> {label}
+    </button>
   );
 }
+
+/** "kanji" "N4" on the study card, from the item's ID and level. */
+function ItemLabels({ itemId, level }: { itemId: string; level: string | null }) {
+  const type = ITEM_TYPE[itemId.slice(0, itemId.indexOf(':'))];
+  return (
+    <>
+      {type && <Pill tone={TYPE_FLAVOR[type]}>{vi.item.type[type]}</Pill>}
+      {level && <Pill>{level}</Pill>}
+    </>
+  );
+}
+const ITEM_TYPE: Record<string, string> = {
+  k: 'kanji',
+  v: 'vocab',
+  g: 'grammar',
+  r: 'rule',
+  p: 'phrase',
+  u: 'phrase',
+  c: 'culture',
+};
+
+/** From this many right answers in a row the run is worth showing. */
+const RUN_FROM = 3;
 
 function SessionFrame({
   onExit,
   progress,
   label,
+  run = 0,
   footer,
   children,
 }: {
   onExit: () => void;
   progress: number;
   label: string;
+  run?: number;
   footer?: React.ReactNode;
   children: React.ReactNode;
 }) {
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="flex items-center gap-4 px-4 py-3 sm:px-6">
-        <button
-          type="button"
-          onClick={onExit}
-          aria-label={`${t.exit} (Esc)`}
-          className="flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-md bg-card px-3 text-muted-foreground shadow-small hover:text-foreground"
-        >
-          <span aria-hidden="true">✕</span>
-          <Kbd className="hidden sm:inline-flex">Esc</Kbd>
-        </button>
-        <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-muted" aria-hidden="true">
-          <div
-            className="h-full origin-left rounded-full bg-matcha transition-transform duration-[var(--dur-base)]"
-            style={{ transform: `scaleX(${Math.min(1, progress)})` }}
-          />
-        </div>
-        <span className="w-16 text-right text-sm font-semibold tabular-nums text-matcha-ink">
-          {label}
-        </span>
-      </header>
-      <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col items-center px-4 pt-4 sm:pt-10">
+      <SessionHeader onExit={onExit} progress={progress} label={label}>
+        {run >= RUN_FROM && (
+          // keyed by the count: it pops again with every right answer
+          <Pill key={run} tone="kihada" className="pop-in">
+            {t.run(run)}
+          </Pill>
+        )}
+      </SessionHeader>
+      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center px-4 pt-6 sm:justify-center sm:pt-4 sm:pb-10">
         {children}
       </main>
       {footer}
@@ -509,13 +552,17 @@ function ResultArea({ question, store }: { question: QuestionDto; store: Session
         <>
           <strong className="font-semibold">{t.result.wrong}</strong>
           {' · '}
-          {t.result.answer}:{' '}
+          {t.result.answer}:
+        </>,
+        <span key="answer" className="text-2xl leading-snug font-semibold">
           {isJapanese(accepted[0] ?? '') ? (
-            <JapaneseText>{accepted.join(' / ')}</JapaneseText>
+            <JapaneseText study={[...(accepted[0] ?? '')].length <= 6}>
+              {accepted.join(' / ')}
+            </JapaneseText>
           ) : (
             accepted.join(' / ')
           )}
-        </>,
+        </span>,
       );
     }
     const kanjiFoundations = (cur.outcome?.foundations ?? [])
@@ -547,7 +594,7 @@ function ResultArea({ question, store }: { question: QuestionDto; store: Session
     <div
       aria-live="polite"
       data-testid="result"
-      className="flex min-h-28 w-full max-w-[480px] flex-col items-center gap-1 text-center text-sm"
+      className="flex min-h-28 w-full max-w-xl flex-col items-center gap-1 text-center"
     >
       {lines.map((line, i) => (
         // biome-ignore lint/suspicious/noArrayIndexKey: lines are rebuilt on every render

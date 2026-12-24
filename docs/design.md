@@ -234,9 +234,17 @@ Mọi phần tử chứa tiếng Nhật có `lang="ja"`.
 - Thanh tiến độ 10px bo tròn, nền `#F1E6DD`, phần đã làm Matcha đậm; nút thoát là ô trắng 44px bo `radius-md`.
 - Vùng kết quả **luôn chiếm sẵn chỗ** (≥ 56px) → không bao giờ nhảy layout.
 - Ô nhập: chữ 26px/600 căn giữa, `radius-md` 16px, viền 2px (chờ: viền đậm; đúng: Matcha; gần đúng: Kihada + nền Kihada nhạt; sai: viền đậm, hiện đáp án bên dưới).
-- Desktop: dòng phím tắt ở đáy (`text-xs`, chữ Hai) thay cho hàng nút; mobile: hàng nút 3 cột + nút chính 56px dính đáy, ô nhập dính trên bàn phím ảo.
+- **Một cột giữa** (tối đa 48rem): nút thoát, thanh tiến độ, thẻ và ô nhập cùng thẳng hàng, không kéo sát hai mép màn hình.
+- Góc trên trái thẻ: nhãn loại (màu theo vị) + cấp JLPT. Đáy thẻ: đang hỏi gì ("Đọc âm On").
+- Trả lời sai: đáp án đúng hiện to (`text-2xl`, từ ngắn dùng Klee One) trong vùng kết quả; trả lời đúng: nền ô nhập Matcha nhạt.
+- Đang gõ thì cuối ô có nút tròn "Nộp" (đúng chỗ sẽ hiện dấu chấm) – điện thoại không cần phím Enter của bàn phím ảo.
+- Từ **3 câu đúng liền**: chip Kihada "N câu đúng liền" nảy nhẹ dưới số đếm, không chiếm chỗ.
+- **Màn kết thúc:** khối giấy có vòng % đúng, "x / y câu đúng", thời gian, chuỗi đúng dài nhất; bên dưới là "Cần xem lại" – mỗi câu sai một dòng, bấm mở mục đó. Không khen chê khi điểm thấp.
+- Desktop: hàng hành động dưới vùng kết quả, mỗi nút kèm phím tắt (bấm chuột cũng được) và nút "Câu tiếp ↵"; hàng này giữ chiều cao ở cả hai pha; mobile: hàng nút 3 cột + nút chính 56px dính đáy, ô nhập dính trên bàn phím ảo.
 
 ### 5.4 Lesson / thẻ học
+
+Một khối giấy (`ItemSheet`), dùng chung cho Học mới, trang mục và trang mẹo. Kanji: chữ lớn trên ô 田字格 bên trái, On/Kun/Hán Việt/nghĩa bên phải (mobile: xếp dọc). Đầu màn giống phiên ôn: thoát, tên bước, thanh tiến độ, vị trí.
 
 Thứ tự trên thẻ từ vựng (specs S20 ý 3): chữ học (Klee One) + cách đọc → **chip Hán Việt** từng chữ (chip `radius-full` nền Sakura nhạt, chữ kanji Klee One + âm Hán Việt in hoa nhỏ) → **nghĩa** (tiếng Việt nếu đã duyệt; không thì tối đa 3 nghĩa tiếng Anh + chip `EN` viền + "xem thêm") → **câu ví dụ** (tối đa 2, từ đang học gạch chân Matcha, nút `▶ nghe`) → **Cách viết khác** (thu gọn, `<details>`).
 
@@ -278,7 +286,8 @@ Thứ tự trên thẻ từ vựng (specs S20 ý 3): chữ học (Klee One) + c�
 | `Ring` | Vòng tiến độ 5/100 nét tròn đầu, chạy đầy một lần 900ms; bên trong là Ryū-chan hoặc số % |
 | `WeekStrip` | Dải tuần (5.2) |
 | `Pill` (nhãn) | `radius-full`, 12px/600, padding 4/10; loại nội dung theo 2.3; `variant="outline"` cho cấp JLPT |
-| `StudyCard` | Nền Shiro, `radius-xl`, `shadow-soft`; ô 田字格 SVG chỉ khi đang hỏi một kanji đơn |
+| `StudyCard` | Nền Shiro, `radius-xl`, `shadow-soft`; ô 田字格 SVG chỉ khi đang hỏi một kanji đơn; `labels` góc trên trái, `asking` ở đáy |
+| `SessionHeader` / `SessionSummary` | Đầu và màn kết thúc của mọi phiên toàn màn hình (mục 5.3) |
 | `AnswerInput` | Trạng thái: chờ · đang gõ IME (gạch chân Matcha dưới phần đang chuyển) · đúng (○ đỏ cuối ô, viền Matcha) · gần đúng (△, nền Kihada nhạt, rung nhẹ 2 lần 4px) · sai (×, hiện đáp án bên dưới) |
 | `GradeMark` | ○ △ × SVG nét bút, màu Shu, xoay -6°, tự vẽ 260ms |
 | `Progress` | Thanh 10px bo tròn, nền Mizo, phần đạt dùng màu **đậm** của vị (kanji Sakura, ngữ pháp Fuji, từ Matcha) |

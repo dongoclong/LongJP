@@ -37,6 +37,8 @@ export interface AnswerInputProps {
   /** Changes → the box shakes (near). */
   nudgeKey?: number;
   label: string;
+  /** Shows a round send button in the mark's slot while there is something to send. */
+  submitLabel?: string;
   /** The page focuses the box with this (new question, after a near/other). */
   inputRef?: RefObject<HTMLInputElement | null>;
 }
@@ -52,6 +54,7 @@ export function AnswerInput({
   readOnly = false,
   nudgeKey = 0,
   label,
+  submitLabel,
   inputRef: outerRef,
 }: AnswerInputProps) {
   const ownRef = useRef<HTMLInputElement>(null);
@@ -129,7 +132,7 @@ export function AnswerInput({
         className={cn(
           'h-16 w-full rounded-[16px] border-2 border-input bg-card px-14 text-center text-[26px] font-semibold outline-none transition-colors duration-[var(--dur-fast)] focus-visible:border-ring',
           japanese ? 'font-ja' : 'font-sans',
-          state === 'correct' && 'border-matcha',
+          state === 'correct' && 'border-matcha bg-matcha-soft',
           state === 'near' && 'border-kihada bg-kihada-bg',
           readOnly && 'cursor-default',
         )}
@@ -153,6 +156,28 @@ export function AnswerInput({
       <span className="pointer-events-none absolute top-1/2 right-2 size-11 -translate-y-1/2">
         {mark && <GradeMark key={mark} grade={mark} className="size-11" />}
       </span>
+      {submitLabel && !mark && !readOnly && value.trim() !== '' && (
+        <button
+          type="button"
+          aria-label={submitLabel}
+          tabIndex={-1}
+          // the box keeps the focus, so a phone keeps its keyboard open
+          onPointerDown={(e) => e.preventDefault()}
+          onClick={submit}
+          className="pop-in absolute top-1/2 right-2.5 -mt-[22px] grid size-11 place-items-center rounded-full bg-primary text-primary-foreground active:brightness-95"
+        >
+          <svg viewBox="0 0 16 16" aria-hidden="true" className="size-5">
+            <path
+              d="M3 8h9.5M8.5 4l4 4-4 4"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
+      )}
     </div>
   );
 }
