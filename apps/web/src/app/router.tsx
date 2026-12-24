@@ -1,11 +1,11 @@
 /**
  * Routes. Pages are split per route (design.md §7.2) and loaded by the router itself: the page on
- * screen stays until the next one is ready, so nothing flashes; then the two cross-fade
- * (`view-transition`, index.css). Idle time after start loads the other pages ahead.
+ * screen stays until the next one is ready, so nothing flashes; then the new one fades in
+ * (`page-in`, index.css). Idle time after start loads the other pages ahead.
  * Review, Lesson and Test sit outside the app shell – one question on screen, no navigation (§5.1).
  */
 import type { ComponentType } from 'react';
-import { createBrowserRouter, type RouteObject, type To } from 'react-router';
+import { createBrowserRouter, type RouteObject } from 'react-router';
 import { ROUTES } from '@/lib/routes';
 import { AppLayout } from './AppLayout';
 import { NotFoundPage } from './NotFoundPage';
@@ -53,14 +53,8 @@ const routes = (pages: Record<string, Load>): RouteObject[] =>
     lazy: async () => ({ Component: await load() }),
   }));
 
-/** Every navigation to another page cross-fades; changing only the query (a level, a tab) does not. */
-export function changesPage(to: To, currentPath: string): boolean {
-  const path = typeof to === 'string' ? to.split(/[?#]/)[0] : to.pathname;
-  return !!path && path !== currentPath;
-}
-
 export function createAppRouter() {
-  const router = createBrowserRouter([
+  return createBrowserRouter([
     {
       element: <RootLayout />,
       // the first page is still loading: the paper background only, no spinner
@@ -74,22 +68,7 @@ export function createAppRouter() {
       ],
     },
   ]);
-
-  const navigate = router.navigate.bind(router) as (...args: unknown[]) => Promise<void>;
-  router.navigate = ((to: To | number | null, opts?: { viewTransition?: boolean }) =>
-    to === null || typeof to === 'number'
-      ? navigate(to)
-      : navigate(to, {
-          ...opts,
-          viewTransition:
-            opts?.viewTransition ??
-            (!prefersReducedMotion() && changesPage(to, router.state.location.pathname)),
-        })) as typeof router.navigate;
-  return router;
 }
-
-const prefersReducedMotion = () =>
-  window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
 /** Load the code of every page once the browser is idle, so the first visit to a tab is instant. */
 export function preloadPages() {

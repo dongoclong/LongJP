@@ -2,6 +2,8 @@
 @import "./tokens.css";
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+/* a laptop screen too low for the card and four answers below each other (§5.3) */
+@custom-variant low (@media (min-width: 640px) and (max-height: 759px));
 
 /* Tailwind reads the tokens (docs/design.md §10); type scale §3.2, radius §4. */
 @theme inline {
@@ -117,57 +119,16 @@
 }
 
 /*
- * Page change (§7.1): the old and the new page cross-fade (View Transitions API, started by the
- * router). The nav stays put, and the colored head block turns into the next one: it keeps its
- * place while its size and color change. Browsers without the API fade the new page in instead.
+ * Page change (§7.1): the new page fades in, the nav stays put. Not the View Transitions API: while
+ * it runs, its snapshot covers the page and every click is lost (a second tab, "Bắt đầu ôn").
  */
 @keyframes page-in {
   from {
     opacity: 0;
   }
 }
-@keyframes page-out {
-  to {
-    opacity: 0;
-  }
-}
-@supports not (view-transition-name: none) {
-  .page-in {
-    animation: page-in var(--dur-base) var(--ease-standard) both;
-  }
-}
-.app-nav {
-  view-transition-name: app-nav;
-}
-.page-head {
-  view-transition-name: page-head;
-}
-::view-transition-group(*),
-::view-transition-old(*),
-::view-transition-new(*) {
-  animation-duration: var(--dur-page);
-  animation-timing-function: var(--ease-standard);
-}
-::view-transition-group(page-head) {
-  overflow: clip;
-  border-radius: 24px;
-}
-::view-transition-old(page-head),
-::view-transition-new(page-head) {
-  height: 100%;
-  object-fit: cover;
-  object-position: left top;
-}
-/* the live nav shows at once, so its highlight is seen sliding; it fades only when it leaves */
-::view-transition-old(app-nav) {
-  display: none;
-}
-::view-transition-new(app-nav) {
-  animation: none;
-}
-::view-transition-old(app-nav):only-child {
-  display: block;
-  animation: page-out var(--dur-page) var(--ease-standard) both;
+.page-in {
+  animation: page-in var(--dur-base) var(--ease-standard) both;
 }
 
 /* a page whose code is still downloading: a thin bar, only after a moment (slow phone network) */

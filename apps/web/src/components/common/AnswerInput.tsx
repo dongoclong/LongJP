@@ -152,7 +152,8 @@ export function AnswerInput({
           if (e.nativeEvent.isComposing || composing.current || e.keyCode === 229) return;
           e.preventDefault();
           e.stopPropagation();
-          submit();
+          // still held from the question before
+          if (!e.repeat) submit();
         }}
       />
       <span className="pointer-events-none absolute top-1/2 right-2 size-11 -translate-y-1/2">

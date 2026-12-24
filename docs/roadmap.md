@@ -223,6 +223,7 @@ Long yêu cầu 2026-12-24: giao diện đẹp hơn, "xịn" hơn, trải nghi�
 - [x] P3 Phiên ôn/học: nhãn loại thẻ + cấp, đáp án to rõ khi sai, chuỗi câu đúng, màn kết thúc có thống kê và danh sách câu sai (2026-12-24; sửa luôn lỗi câu nghe chép/nhớ mẫu câu không được tính vào "đã trả lời")
 - [x] P4 Các tab còn lại: một bề ngang cho mọi trang, nội dung vào khối trắng, 2 cột trên desktop (Giáo trình, Bài học, Thống kê, Chuỗi ngày, Đọc, Cài đặt, Thi thử, Văn hóa, Nói, Viết, Đào từ) (2026-12-24)
 - [x] P5 Soát: 375 / 768 / 1360px, sáng/tối, giảm chuyển động, tương phản, tốc độ; lint/typecheck/test/e2e (2026-12-24: 19 trang × 5 kiểu màn hình không tràn ngang; đổi tab 24–98ms, Enter → dấu chấm 11–27ms; 437 test + 9 luồng e2e xanh. Sửa lỗi có sẵn: Enter thừa ở màn duyệt nháp duyệt luôn mục kế, Hôm nay nhảy bố cục khi băng test hiện trễ, ô chọn Telegram trùng `id`, viền focus mất ở bản tối)
+- [x] P6 Dùng thử như người học (Long yêu cầu 2026-12-24; dữ liệu thật, bấm sai, bấm vội, mất mạng, F5): sửa bấm menu bị mất lúc chuyển trang (bỏ View Transitions), Enter đúp làm lỡ đáp án câu sai / mất lượt gõ lại, thẻ trắc nghiệm phải cuộn mới thấy kết quả, tên mẹo lộ đáp án (cả bot), xem câu sai rồi quay lại bị mất danh sách. 447 test + 9 luồng e2e xanh.
 
 **Xong khi:** mọi trang trong khung app cùng một bề ngang; chuyển tab không nháy trắng; không tràn ngang ở 375px; checklist design.md mục 12 đạt; mọi test xanh; Long xem và đồng ý.
 **Không làm:** đổi nghiệp vụ, đổi bảng màu gốc, thêm thư viện, nội dung mới, các mục của M9.
@@ -241,6 +242,9 @@ Long bảo hoãn 2026-12-24 để làm UI/UX trước. Thứ tự agent đề xu
 
 ## Đề xuất (agent ghi vào đây thay vì tự làm)
 
+- (M8, dùng thử 2026-12-24) **Từ chỉ có kana vẫn có thẻ "Cách đọc"**: đáp án nằm ngay trên thẻ (アパート → gõ アパート). N5 162/662 từ, N4 141/626, N3 209/1646 = 512 thẻ. Đề xuất: từ không có kanji thì thay thẻ này bằng "nghĩa → gõ từ" hoặc "nghe → gõ" (đổi S5, cần Long quyết).
+- (M8, dùng thử 2026-12-24) **36 cách viết dùng chung cho nhiều từ** (私 わたし/わたくし, 何 なに/なん, 一日 いちにち/ついたち, 日, 後, 上…): thẻ không nói đang hỏi từ nào, gõ cách đọc của từ kia bị chấm **Sai**. Đề xuất: thẻ cách đọc → tính là "âm khác", gõ lại, không ghi lỗi (như S4.2 với kanji); thẻ nghĩa → hiện kèm cách đọc (đổi S4.4, cần Long quyết).
+- (M8, dùng thử 2026-12-24) **Tự đọc to sau mỗi câu trả lời** (công tắc trong Cài đặt): giờ phải bấm `R` mới nghe, trong khi mục tiêu là ưu tiên nghe.
 - (M7, 2026-12-23) Thi thử: ô **ngày thi** trong Cài đặt để mở thi thử đầy đủ hằng tuần 6 tuần trước kỳ thi (S9); dòng "thi thử rút gọn đến hạn" trên Dashboard + thông báo; đồng hồ riêng từng phần như thi thật (hiện một đồng hồ chung).
 
 - (M7, 2026-12-23) Ngân hàng câu hỏi: sinh nhiễu tự động (文脈規定 cùng loại từ/cấp, 文法 từ nhóm dễ nhầm), ★ tách cụm bằng kuromoji + AI kiểm tra một thứ tự đúng (bảng S10) – M7 soạn sẵn đủ lựa chọn; nháp ngân hàng N5 và N3; bài đọc 情報検索 (bảng, thông báo) riêng cho thi thử.

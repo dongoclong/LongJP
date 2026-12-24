@@ -139,6 +139,12 @@ export const CARD_SKILL: Record<CardType, StatSkill> = {
   'culture-quiz': 'reading',
 };
 
+/**
+ * Cards whose small line (`prompt.sub`) names the tip or the lesson: it gives the answer away, so
+ * it is shown only once the card is answered (specs.md S5.3).
+ */
+export const SUB_TELLS_ANSWER: readonly CardType[] = ['rule-question', 'culture-quiz'];
+
 /** specs.md S1.4 – one-way: locked → available → learning → learned. */
 export const ITEM_STATUSES = ['locked', 'available', 'learning', 'learned'] as const;
 export type ItemStatus = (typeof ITEM_STATUSES)[number];

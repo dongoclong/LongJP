@@ -71,8 +71,10 @@ export interface SessionState {
   startedAt: number;
   /** A server reply for an earlier question changed its result. */
   lateCorrection: boolean;
-  /** A request failed – the answer stays unsaved and the card comes back later. */
+  /** A request failed – said on this question only. */
   saveError: boolean;
+  /** Answers that never reached the server: their cards come back later (said at the end). */
+  unsaved: number;
   current: Current;
 }
 
@@ -237,7 +239,7 @@ export function createSessionStore(mode: Mode, questions: QuestionDto[], api: Se
       )
         .then((reply) => applyReply(forToken, given, reply))
         .catch(() => {
-          set({ saveError: true });
+          set({ saveError: true, unsaved: get().unsaved + 1 });
           const c = get().current;
           if (c.token === forToken) set({ current: { ...c, sync: 'error' } });
         });
@@ -313,6 +315,7 @@ export function createSessionStore(mode: Mode, questions: QuestionDto[], api: Se
       startedAt: now(),
       lateCorrection: false,
       saveError: false,
+      unsaved: 0,
       current: freshCurrent(token),
 
       setInput: (value) => set({ current: { ...get().current, input: value, notice: null } }),
@@ -364,7 +367,7 @@ export function createSessionStore(mode: Mode, questions: QuestionDto[], api: Se
         state.flush();
         token += 1;
         const index = state.index + 1;
-        set({ index, current: freshCurrent(token), lateCorrection: false });
+        set({ index, current: freshCurrent(token), lateCorrection: false, saveError: false });
         return index < get().queue.length;
       },
 

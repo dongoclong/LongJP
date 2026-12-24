@@ -62,6 +62,7 @@ export const T = {
     'grammar-cloze': 'Điền vào chỗ trống',
     'grammar-contrast': 'Gõ đúng mẫu',
     'rule-question': 'Câu hỏi mẹo',
+    'culture-quiz': 'Chọn cách xử lý',
     choice: 'Chọn nghĩa (tiếng Anh)',
   } as Record<string, string>,
   review: {

@@ -8,7 +8,7 @@
 
 - **Milestone:** M8 – Đánh bóng UI/UX (Long yêu cầu 2026-12-24). M7 đã merge (PR #26), còn chờ Long duyệt nội dung. M9 (từ ghép nhầm, Read-aloud, thi thử, N5/N3…) Long **hoãn** 2026-12-24.
 - **Branch:** `m8-ui-polish` – một PR, mỗi mục một commit. Long: "bạn hãy lên ý tưởng và cải thiện nó" → agent tự chọn chi tiết, ghi vào design.md.
-- **Bước đang làm:** không có – M8 code xong, chờ Long xem và mở PR `m8-ui-polish` → `main`.
+- **Bước đang làm:** không có – P6 (dùng thử như người học) xong 2026-12-24.
 - **Bước tiếp theo:** Long merge PR rồi chọn việc tiếp (M9 đang hoãn; hoặc duyệt nháp để M7 đạt "Xong khi"). Không tự sang M9.
 
 ## Kế hoạch của bước/task hiện tại
@@ -17,7 +17,8 @@
 - [x] P2 Hôm nay: vòng tiến độ + dải tuần (`reviews.doneToday` trong `/api/dashboard`)
 - [x] P3 Phiên ôn/học + màn kết thúc
 - [x] P4 Các tab còn lại (một bề ngang, khối trắng, 2 cột)
-- [x] P5 Soát + test → Long mở PR
+- [x] P5 Soát + test
+- [x] P6 Dùng thử như người học, sửa chỗ hỏng / khó chịu → Long mở PR
 
 ## Trạng thái code
 
@@ -27,10 +28,11 @@
 - `scripts/` giờ là package `@nihongo/scripts` trong workspace (có typecheck + vitest riêng); `@nihongo/shared/content` = zod schema YAML.
 - `packages/db`: migration user.db ở `packages/db/migrations/0000_user_db.sql` (**đã commit → không sửa**, đổi schema thì `pnpm db:generate` sinh file mới); `content-sql/schema.sql` sinh lại được. `better-sqlite3` được phép build trong `pnpm-workspace.yaml`.
 - `pnpm content:build` hiện ~1 phút (vacuum chiếm phần lớn), `content.db` ~145 MB. Tra tiếng Anh (FTS trên gloss) xếp hạng còn kém – để M6 (Mining).
-- **Kiểm tra lần cuối:** 2026-12-24 trên Windows, nhánh `m8-ui-polish`: lint/typecheck xanh, 437 test (shared 71, db 12, web 62, api 210, scripts 82), e2e 9 luồng xanh. M8 không có migration mới; `/api/dashboard` thêm `reviews.doneToday`, câu hỏi thêm `level`.
+- **Kiểm tra lần cuối:** 2026-12-24 trên Windows, nhánh `m8-ui-polish`: lint/typecheck xanh, 447 test (shared 71, db 12, web 71, api 211, scripts 82), e2e 9 luồng xanh. M8 không có migration mới; `/api/dashboard` thêm `reviews.doneToday`, câu hỏi thêm `level`.
 
 ## Đang chờ Long
 
+- **Ba câu hỏi từ lần dùng thử M8** (roadmap "Đề xuất", 3 dòng đầu): bỏ thẻ "Cách đọc" của từ chỉ có kana? từ trùng cách viết thì không chấm sai? tự đọc to sau mỗi câu? Không chặn PR.
 - **Duyệt nháp M7 `m7-content` (agent soạn 2026-12-23):** mẹo `content/rules/n4.yaml` (11) + `n3.yaml` (12); **ngữ pháp N3** `content/grammar/n3.yaml` (120 điểm); mẫu câu tình huống N3 `content/phrases/usage-n3.yaml` (120); BrSE phần 2 `content/phrases/brse-2.yaml` (40) + 6 đề email mới trong `content/exercises/email.yaml`; 19 truyện văn hóa `content/culture/stories.yaml` (tab Văn hóa); 82 câu hỏi JLPT N4 `content/questions/n4-*.yaml` (tab Câu hỏi JLPT – không cần --accept-ids). Duyệt ở Cài đặt → Duyệt nội dung. Đặt `complete: true` trong `content/syllabus/n4|n3.yaml` khi thấy khung ngữ pháp đủ (S19 d). ID mới chưa `--accept-ids` (473 tính cả usage N5/N4).
 - **Duyệt 210 mẫu câu "dùng ngữ pháp trong tình huống"** (`content/phrases/usage-n5.yaml` 124, `usage-n4.yaml` 86 – agent soạn 2026-12-23): Cài đặt → Duyệt nội dung → tab **Mẫu câu** (ID `p:use-…`). Xem câu có tự nhiên, đúng mẫu, đúng văn phong không. Bấm duyệt = đồng ý ghi ID → commit + `pnpm content:build --accept-ids`. Mẫu câu chỉ học được khi điểm ngữ pháp của nó cũng đã duyệt.
 - **Duyệt nghĩa Việt nháp N5 (653) + N4 (620) + N3 (1638)** (`content/overrides/meanings-vi/n5|n4|n3.yaml`, Claude soạn trong phiên chat 2026-12-23, đã sửa theo góp ý Long cùng ngày: 以下/以上, 部長/課長, 障害, bỏ nghĩa hiếm…): Cài đặt → Duyệt nghĩa tiếng Việt → commit file + `pnpm content:build`. 23 từ kana ghép nhầm mục JMdict để trống (roadmap Đề xuất). Bảng xem nhanh để đánh dấu từ sai rồi dán lại cho Claude: https://claude.ai/artifact/HDHKS2PKtPxDtgcb9RrkhS (chỉ chủ tài khoản mở được).
@@ -110,7 +112,7 @@
 
 ## Nhật ký phiên (mới nhất trên cùng, tối đa 10 dòng)
 
-- 2026-12-24 · M8 đánh bóng UI/UX code xong trên `m8-ui-polish` (P1–P5, Windows); M9 hoãn. Dừng ở: chờ Long xem và mở PR.
+- 2026-12-24 · M8 đánh bóng UI/UX code xong trên `m8-ui-polish` (P1–P6, Windows; P6 = dùng thử như người học rồi sửa); M9 hoãn. Dừng ở: chờ Long xem và mở PR.
 - 2026-12-23 · M7 phần còn lại xong trên `m7-content` (B1–B8, Windows): mẫu câu trong bài, Nói với AI, mẹo N4/N3, ngữ pháp N3, BrSE, Culture, 82 câu hỏi JLPT N4, thi thử `/mock`. Dừng ở: chờ Long mở PR, duyệt nháp (câu hỏi JLPT trước).
 - 2026-12-23 · UI refresh 桜×抹茶 merge (PR #23, #24; Windows). M7 (a) "dùng ngữ pháp trong tình huống" xong trên `m7-grammar-usage`: build xếp mẫu câu vào bài, 210 mẫu câu nháp. Dừng ở: chờ Long mở PR, duyệt mẫu câu.
 - 2026-12-20 · M6b phần 1 code xong trên `m6b-brse-gaps` (G1 ngữ pháp N4, G2 Đọc hiểu, G3 dịch Nhật → Việt, G8a Shadowing, G8c Real-talk; macOS). Long chốt G8 + G4–G6 (specs S18). Dừng ở: chờ Long mở PR, duyệt nháp.

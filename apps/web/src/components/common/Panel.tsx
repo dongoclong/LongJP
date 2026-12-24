@@ -26,9 +26,7 @@ export function Panel({
     <section
       className={cn(
         tone ? TONE_SURFACE[tone] : 'bg-card shadow-soft',
-        head
-          ? 'page-head relative isolate overflow-hidden rounded-xl p-5 sm:p-8'
-          : 'rounded-lg p-5 sm:p-6',
+        head ? 'relative isolate overflow-hidden rounded-xl p-5 sm:p-8' : 'rounded-lg p-5 sm:p-6',
         className,
       )}
       {...props}

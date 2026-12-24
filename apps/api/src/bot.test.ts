@@ -104,6 +104,14 @@ describe('/review', () => {
     expect(currentCard(ctx)).toBe('');
   });
 
+  it('a tip question does not show the name of the tip – it is the answer', async () => {
+    const ctx = createTestContext(RULE_CONTENT);
+    completeLesson(ctx, ['r:han-viet-nh-to-ei']);
+    const asked = (await fakeBot(ctx).say('/review')).join('\n');
+    expect(asked).toContain('Câu hỏi mẹo');
+    expect(asked).not.toContain('âm On tận cùng イ');
+  });
+
   it('R17: a card answered on the web meanwhile is dropped', async () => {
     const ctx = learned();
     const t = fakeBot(ctx);

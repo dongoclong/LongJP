@@ -7,6 +7,8 @@
  *   choice questions take 1–4.
  * - result: Enter next · R listen · S speed · F tip · E easy · Z "Tôi đúng" · H furigana · ? keys · Esc.
  * - listening cards: Enter on the empty box plays the sentence again (answering phase).
+ * A double or held Enter never skips a wrong answer, uses up the retry of a near one or closes the
+ * end screen: those need a key press of their own.
  */
 import type { QuestionDto } from '@nihongo/shared';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -26,12 +28,21 @@ import { recordSessionEnd } from '@/components/streak/celebration';
 import { Button } from '@/components/ui/button';
 import { vi } from '@/i18n/vi';
 import { useHotkeys } from '@/lib/hotkeys';
+import { useJustShown } from '@/lib/just-shown';
 import { ROUTES } from '@/lib/routes';
 import { tts } from '@/lib/tts';
 import { formatRate, TTS_RATES, useTtsRate } from '@/lib/tts-rate';
 import { cn } from '@/lib/utils';
 import { getRuleDetail, type SessionApi, sessionApi } from './api';
-import { cardTypeLabel, correctChoice, isJapanese, speechText } from './question-text';
+import { Overlay } from './Overlay';
+import {
+  cardTypeLabel,
+  correctChoice,
+  isJapanese,
+  shownChoice,
+  shownPrompt,
+  speechText,
+} from './question-text';
 import { SessionHeader } from './SessionHeader';
 import { SessionSummary } from './SessionSummary';
 import { createSessionStore, currentRun, type Mode, type SessionStore } from './session-store';
@@ -83,6 +94,8 @@ export function StudySession({
   const remaining = state.queue.length - state.index;
   // the current question counts once: as answered once graded, as waiting before that
   const shownTotal = Math.max(total ?? 0, state.answered + remaining - (inResult ? 1 : 0));
+
+  const justShown = useJustShown(`${cur.token}|${cur.phase}|${cur.shown?.kind}`);
 
   // prefetch the next questions while the session runs
   useEffect(() => {
@@ -160,6 +173,13 @@ export function StudySession({
     requestAnimationFrame(() => inputRef.current?.focus());
   }
 
+  /** Enter on a result: not while it is being graded, nor a wrong answer not seen yet. */
+  function nextByKey(event: KeyboardEvent) {
+    const waiting = cur.shown?.kind === 'checking' && cur.sync !== 'error';
+    if (event.repeat || waiting || (cur.shown?.kind !== 'correct' && justShown())) return;
+    next();
+  }
+
   const speak = () => {
     const text = q && speechText(q);
     if (text) tts.speak(text);
@@ -176,7 +196,7 @@ export function StudySession({
     {
       [ESC]: () => (panel ? setPanel(null) : leave()),
       ...(inResult && {
-        [ENTER]: next,
+        [ENTER]: nextByKey,
         r: speak,
         ...(q?.prompt.audioText && {
           s: cycleSpeed,
@@ -190,7 +210,6 @@ export function StudySession({
     },
     { enabled: !finished },
   );
-  useHotkeys({ [ENTER]: leave, [ESC]: leave }, { enabled: finished });
 
   if (finished) {
     return (
@@ -202,9 +221,23 @@ export function StudySession({
       </SessionFrame>
     );
   }
-  if (!q) return null;
+  if (!q) {
+    // the last questions were quicker than the next ones
+    return (
+      <SessionFrame
+        onExit={leave}
+        progress={shownTotal === 0 ? 0 : state.answered / shownTotal}
+        label={t.progress(state.answered, shownTotal)}
+      >
+        {null}
+      </SessionFrame>
+    );
+  }
 
-  const japanesePrompt = isJapanese(q.prompt.text);
+  const prompt = shownPrompt(q);
+  const japanesePrompt = isJapanese(prompt.text);
+  const choice = q.inputMode === 'choice';
+  const line = prompt.sub ?? (inResult ? prompt.after : undefined);
   const shownKind = cur.shown?.kind;
   const inputState =
     shownKind === 'correct' ||
@@ -242,24 +275,35 @@ export function StudySession({
     >
       <div
         key={cur.token}
-        className="flex w-full flex-col items-center gap-3"
+        className={cn(
+          'flex w-full flex-col items-center gap-3',
+          // a low laptop screen: the answers stand next to the card, nothing to scroll
+          choice && 'low:grid low:grid-cols-2 low:items-center low:gap-x-6',
+        )}
         style={{ animation: 'question-in var(--dur-base) var(--ease-standard) both' }}
       >
         <StudyCard
-          text={q.prompt.text || <PlayButton onPlay={speak} />}
+          text={prompt.text || <PlayButton onPlay={speak} />}
           japanese={japanesePrompt}
-          study={japanesePrompt && [...q.prompt.text].length <= 6}
+          study={japanesePrompt && [...prompt.text].length <= 6}
+          className={choice ? CHOICE_CARD : undefined}
           labels={<ItemLabels itemId={q.itemId} level={q.level ?? null} />}
           asking={cardTypeLabel(q)}
         />
-        <p className="min-h-7 text-center text-base">
-          {q.prompt.sub &&
-            (isJapanese(q.prompt.sub) ? <JapaneseText>{q.prompt.sub}</JapaneseText> : q.prompt.sub)}
-        </p>
+        {(prompt.sub || prompt.after || !choice) && (
+          <p
+            className={cn(
+              'min-h-7.5 text-center text-base leading-7',
+              choice && 'low:order-last low:col-span-2',
+            )}
+          >
+            {line && (isJapanese(line) ? <JapaneseText>{line}</JapaneseText> : line)}
+          </p>
+        )}
 
         {q.inputMode === 'choice' ? (
           <ChoiceList
-            choices={q.choices ?? []}
+            choices={(q.choices ?? []).map((c) => shownChoice(q, c))}
             chosen={cur.chosen}
             correct={inResult ? correctChoice(q) : null}
             onChoose={(i) => store.getState().choose(i)}
@@ -272,7 +316,11 @@ export function StudySession({
             mode={q.inputMode}
             value={cur.input}
             onChange={(v) => store.getState().setInput(v)}
-            onSubmit={(v) => store.getState().submit(v)}
+            onSubmit={(v) => {
+              // the second Enter of a double press must not use up the retry
+              if (v === cur.firstAttempt && justShown()) return;
+              store.getState().submit(v);
+            }}
             onInvalid={(r) => store.getState().invalid(r)}
             onEmptySubmit={q.prompt.audioText ? speak : undefined}
             state={inputState}
@@ -287,7 +335,7 @@ export function StudySession({
       </div>
 
       {/* same height in both phases: nothing moves when the answer is graded */}
-      <div className="hidden min-h-24 w-full items-center justify-center gap-1 text-sm sm:flex">
+      <div className="hidden min-h-20 w-full low:min-h-16 items-center justify-center gap-1 text-sm sm:flex">
         {inResult ? (
           <>
             <KeyButton keys="R" label={t.keys.replay} onClick={speak} />
@@ -434,8 +482,14 @@ const ITEM_TYPE: Record<string, string> = {
   c: 'culture',
 };
 
+/** Choice cards are shorter: card, four answers and the result fit one screen. */
+const CHOICE_CARD =
+  '[--card-h:clamp(200px,27dvh,300px)] sm:[--card-h:clamp(220px,calc(100dvh-560px),300px)] low:[--card-h:clamp(240px,calc(100dvh-300px),340px)]';
+
 /** From this many right answers in a row the run is worth showing. */
 const RUN_FROM = 3;
+/** The chip pops at 3, 5, 10, 20… – not at every answer, that would only distract. */
+const runStep = (run: number) => (run < 5 ? RUN_FROM : run < 10 ? 5 : Math.floor(run / 10) * 10);
 
 function SessionFrame({
   onExit,
@@ -456,13 +510,12 @@ function SessionFrame({
     <div className="flex min-h-dvh flex-col">
       <SessionHeader onExit={onExit} progress={progress} label={label}>
         {run >= RUN_FROM && (
-          // keyed by the count: it pops again with every right answer
-          <Pill key={run} tone="kihada" className="pop-in">
+          <Pill key={runStep(run)} tone="kihada" className="pop-in">
             {t.run(run)}
           </Pill>
         )}
       </SessionHeader>
-      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center px-4 pt-6 sm:justify-center sm:pt-4 sm:pb-10">
+      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center px-4 pt-3 sm:justify-center sm:pt-2 sm:pb-6 low:pt-0 low:pb-1">
         {children}
       </main>
       {footer}
@@ -507,7 +560,17 @@ function PlayButton({ onPlay }: { onPlay: () => void }) {
 
 /** Always the same height: answering, near, checking and result all fit (no layout shift). */
 function ResultArea({ question, store }: { question: QuestionDto; store: SessionStore }) {
+  const ref = useRef<HTMLDivElement>(null);
   const cur = useStore(store, (s) => s.current);
+  const graded = cur.phase === 'result';
+
+  // small phones: the buttons held at the bottom would cover it. Does nothing where it already shows.
+  useEffect(() => {
+    if (!graded) return;
+    const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    ref.current?.scrollIntoView?.({ block: 'nearest', behavior: still ? 'auto' : 'smooth' });
+  }, [graded]);
+
   const lateCorrection = useStore(store, (s) => s.lateCorrection);
   const saveError = useStore(store, (s) => s.saveError);
   const shown = cur.shown;
@@ -530,6 +593,7 @@ function ResultArea({ question, store }: { question: QuestionDto; store: Session
   }
   if (cur.phase === 'result' && (shown?.kind === 'correct' || shown?.kind === 'wrong')) {
     const accepted = cur.outcome?.accepted ?? question.check.accepted;
+    const [answer = '', ...others] = accepted;
     if (cur.overridden) {
       lines.push(<strong className="font-semibold">{t.result.overridden}</strong>);
     } else if (shown.kind === 'correct') {
@@ -547,6 +611,17 @@ function ResultArea({ question, store }: { question: QuestionDto; store: Session
           )}
         </>,
       );
+    } else if (question.inputMode === 'choice') {
+      // the right row already has its ○
+      lines.push(
+        <>
+          <strong className="font-semibold">{t.result.wrong}</strong>
+          <span className="sr-only">
+            {' · '}
+            {t.result.answer}: {accepted.join(' / ')}
+          </span>
+        </>,
+      );
     } else {
       lines.push(
         <>
@@ -554,13 +629,18 @@ function ResultArea({ question, store }: { question: QuestionDto; store: Session
           {' · '}
           {t.result.answer}:
         </>,
+        // the word itself big, other accepted spellings small: some of them are rare
         <span key="answer" className="text-2xl leading-snug font-semibold">
-          {isJapanese(accepted[0] ?? '') ? (
-            <JapaneseText study={[...(accepted[0] ?? '')].length <= 6}>
-              {accepted.join(' / ')}
-            </JapaneseText>
+          {isJapanese(answer) ? (
+            <JapaneseText study={[...answer].length <= 6}>{answer}</JapaneseText>
           ) : (
-            accepted.join(' / ')
+            answer
+          )}
+          {others.length > 0 && (
+            <span className="text-base font-normal text-muted-foreground">
+              {' / '}
+              <JapaneseText>{others.join(' / ')}</JapaneseText>
+            </span>
           )}
         </span>,
       );
@@ -579,7 +659,8 @@ function ResultArea({ question, store }: { question: QuestionDto; store: Session
   if (shown?.otherWord && cur.given) {
     lines.push(<JapaneseText>{t.result.otherWord(cur.given, shown.otherWord)}</JapaneseText>);
   }
-  if (cur.phase === 'result' && question.rules[0]) {
+  // a tip card already says its tip above
+  if (cur.phase === 'result' && question.rules[0] && question.cardType !== 'rule-question') {
     lines.push(
       <span className="text-muted-foreground">
         {t.result.rule}: {question.rules[0].title}
@@ -592,9 +673,13 @@ function ResultArea({ question, store }: { question: QuestionDto; store: Session
 
   return (
     <div
+      ref={ref}
       aria-live="polite"
       data-testid="result"
-      className="flex min-h-28 w-full max-w-xl flex-col items-center gap-1 text-center"
+      className={cn(
+        'flex w-full max-w-xl scroll-mb-36 flex-col items-center gap-1 text-center sm:scroll-mb-0',
+        question.inputMode === 'choice' ? 'min-h-14 low:col-span-2 low:mx-auto' : 'min-h-28',
+      )}
     >
       {lines.map((line, i) => (
         // biome-ignore lint/suspicious/noArrayIndexKey: lines are rebuilt on every render
@@ -655,35 +740,5 @@ function HelpPanel({ onClose }: { onClose: () => void }) {
         ))}
       </dl>
     </Overlay>
-  );
-}
-
-/** Panel over the bottom of the screen – opening it never moves the question. */
-function Overlay({
-  label,
-  onClose,
-  children,
-}: {
-  label: string;
-  onClose: () => void;
-  children: React.ReactNode;
-}) {
-  return (
-    <section
-      aria-label={label}
-      className={cn(
-        'fixed inset-x-0 bottom-0 z-20 mx-auto max-h-[60dvh] w-full max-w-2xl overflow-y-auto rounded-t-xl bg-card p-6 shadow-[0_-6px_24px_rgb(120_80_60/0.12)]',
-      )}
-      style={{ animation: 'question-in var(--dur-base) var(--ease-standard) both' }}
-    >
-      {children}
-      <button
-        type="button"
-        onClick={onClose}
-        className="absolute top-3 right-3 flex min-h-11 items-center gap-2 px-2 text-sm text-muted-foreground"
-      >
-        {t.help.close} <Kbd>Esc</Kbd>
-      </button>
-    </section>
   );
 }

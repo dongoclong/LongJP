@@ -208,7 +208,7 @@ export function AppLayout() {
       <div data-tone={tone} className="min-h-dvh lg:pl-24">
         <nav
           aria-label={vi.nav.label}
-          className="app-nav fixed inset-x-0 bottom-0 z-10 flex h-[calc(4rem+env(safe-area-inset-bottom))] gap-1 border-t bg-card px-1.5 pt-1 pb-[calc(0.25rem+env(safe-area-inset-bottom))] lg:inset-y-0 lg:right-auto lg:h-auto lg:w-24 lg:flex-col lg:overflow-y-auto lg:border-t-0 lg:border-r lg:px-2 lg:py-4"
+          className="fixed inset-x-0 bottom-0 z-10 flex h-[calc(4rem+env(safe-area-inset-bottom))] gap-1 border-t bg-card px-1.5 pt-1 pb-[calc(0.25rem+env(safe-area-inset-bottom))] lg:inset-y-0 lg:right-auto lg:h-auto lg:w-24 lg:flex-col lg:overflow-y-auto lg:border-t-0 lg:border-r lg:px-2 lg:py-4"
         >
           {/* one highlight that slides to the open tab and takes its flavor (§7.1) */}
           <Slider active={`${active}-${moreOpen}`} className="rounded-md bg-tab-bg" />

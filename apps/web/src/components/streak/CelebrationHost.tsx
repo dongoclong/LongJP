@@ -7,6 +7,7 @@
 import { MAX_LEAVE_TICKETS, RANKS, SECRET_TITLE } from '@nihongo/shared';
 import { useEffect } from 'react';
 import { vi } from '@/i18n/vi';
+import { JUST_SHOWN_MS } from '@/lib/just-shown';
 import { useCelebrationStore } from './celebration';
 import { HankoStamp, LeaveTicket, RankBadge, RyuChan, SecretTitle } from './Stickers';
 
@@ -19,6 +20,7 @@ export function CelebrationHost() {
   useEffect(() => {
     if (!c) return;
     const timer = setTimeout(clear, DURATION_MS);
+    const shownAt = performance.now();
     // capture: the key only skips the celebration, it does not also act on the page below –
     // neither on keydown nor on its keyup (a focused button fires on Space keyup)
     const swallow = (e: KeyboardEvent) => {
@@ -27,6 +29,8 @@ export function CelebrationHost() {
     };
     const onKey = (e: KeyboardEvent) => {
       swallow(e);
+      // the Enter of the last answer, pressed twice or held: the celebration was not seen yet
+      if (e.repeat || performance.now() - shownAt < JUST_SHOWN_MS) return;
       const key = e.key;
       const onUp = (up: KeyboardEvent) => {
         if (up.key !== key) return;

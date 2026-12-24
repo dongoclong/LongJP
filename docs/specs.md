@@ -317,6 +317,8 @@ Lấy item đầu hàng đợi:
 
 Mọi dạng khác là gõ phím. Thêm dạng không gõ mới → phải thêm vào bảng này.
 
+Thẻ `rule-question` và `culture-quiz` (web và Telegram): tên mẹo / tên bài học chỉ hiện **sau** khi trả lời, vì nó chứa đáp án.
+
 ---
 
 ## S6. Cập nhật nội dung khi đã có lịch sử ôn

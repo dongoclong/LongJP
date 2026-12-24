@@ -236,10 +236,14 @@ Mọi phần tử chứa tiếng Nhật có `lang="ja"`.
 - Ô nhập: chữ 26px/600 căn giữa, `radius-md` 16px, viền 2px (chờ: viền đậm; đúng: Matcha; gần đúng: Kihada + nền Kihada nhạt; sai: viền đậm, hiện đáp án bên dưới).
 - **Một cột giữa** (tối đa 48rem): nút thoát, thanh tiến độ, thẻ và ô nhập cùng thẳng hàng, không kéo sát hai mép màn hình.
 - Góc trên trái thẻ: nhãn loại (màu theo vị) + cấp JLPT. Đáy thẻ: đang hỏi gì ("Đọc âm On").
-- Trả lời sai: đáp án đúng hiện to (`text-2xl`, từ ngắn dùng Klee One) trong vùng kết quả; trả lời đúng: nền ô nhập Matcha nhạt.
+- **Một màn, không cuộn:** cao thẻ theo cao màn hình (`--card-h`), nên thẻ + ô nhập / 4 lựa chọn + kết quả + nút nằm gọn từ cao 640px trở lên. Màn máy tính thấp (< 760px): thẻ trắc nghiệm để lựa chọn **cạnh** thẻ. Điện thoại thấp: có kết quả thì trang tự cuộn vừa đủ để thấy.
+- **Không để lỡ đáp án vì bấm vội:** Enter đúp (< 400ms) hoặc giữ Enter không bỏ qua câu sai, không ăn mất lượt gõ lại của câu gần đúng, không đóng màn kết thúc hay màn chúc mừng. Câu đang chờ server chấm: Enter đợi có kết quả. Trả lời đúng thì Enter đi tiếp ngay.
+- **Không lộ đáp án:** thẻ mẹo và thẻ văn hóa chỉ hiện tên mẹo / tên bài học **sau** khi trả lời. Nghĩa dài chỉ hiện 3 nghĩa đầu.
+- Mất mạng: báo "không lưu được" ở đúng câu đó (không bám sang câu sau), màn kết thúc ghi tổng số câu chưa lưu.
+- Trả lời sai: đáp án đúng hiện to (`text-2xl`, từ ngắn dùng Klee One) trong vùng kết quả, các cách viết/đọc khác cũng được nhận thì nhỏ và nhạt bên cạnh (có chữ hiếm); trả lời đúng: nền ô nhập Matcha nhạt.
 - Đang gõ thì cuối ô có nút tròn "Nộp" (đúng chỗ sẽ hiện dấu chấm) – điện thoại không cần phím Enter của bàn phím ảo.
-- Từ **3 câu đúng liền**: chip Kihada "N câu đúng liền" nảy nhẹ dưới số đếm, không chiếm chỗ.
-- **Màn kết thúc:** khối giấy có vòng % đúng, "x / y câu đúng", thời gian, chuỗi đúng dài nhất; bên dưới là "Cần xem lại" – mỗi câu sai một dòng, bấm mở mục đó. Không khen chê khi điểm thấp.
+- Từ **3 câu đúng liền**: chip Kihada "N câu đúng liền" dưới số đếm, không chiếm chỗ; chỉ nảy ở mốc 3, 5, 10, 20… (nảy ở mọi câu thì rối mắt).
+- **Màn kết thúc:** khối giấy có vòng % đúng, "x / y câu đúng", thời gian, chuỗi đúng dài nhất; bên dưới là "Cần xem lại" – mỗi câu sai một dòng (tiếng Nhật bên trái, cách đọc / nghĩa / dạng bài bên phải), bấm hoặc phím `1`–`9` mở mục đó **ngay trên màn này**, `Esc` đóng lại, danh sách vẫn còn. Không khen chê khi điểm thấp.
 - Desktop: hàng hành động dưới vùng kết quả, mỗi nút kèm phím tắt (bấm chuột cũng được) và nút "Câu tiếp ↵"; hàng này giữ chiều cao ở cả hai pha; mobile: hàng nút 3 cột + nút chính 56px dính đáy, ô nhập dính trên bàn phím ảo.
 
 ### 5.4 Lesson / thẻ học
@@ -326,7 +330,7 @@ shadcn/ui được dùng làm **khung hành vi** (dialog, dropdown, tooltip, toa
 
 - **Chuyển câu:** câu cũ mờ đi + dịch lên 8px (120ms) → câu mới hiện ra (180ms). Không trượt ngang cả màn. (Đã có: `question-in`.)
 - **Chấm bài:** nét bút ○ tự vẽ 260ms – chuyển động đáng chú ý duy nhất trong phiên ôn. (Đã có: `draw-mark`.)
-- **Chuyển trang** (`dur-page` 220ms): trang cũ đứng yên tới khi trang mới tải xong code, rồi hai trang mờ chéo (View Transitions API); **khối đầu trang giữ chỗ và đổi màu/cỡ** thành khối của trang mới; ô nền ở nav trượt tới tab mới. Trình duyệt không hỗ trợ → trang mới hiện mờ dần. Đổi tab con/cấp trong trang không mờ chéo.
+- **Chuyển trang** (`dur-base`): trang cũ đứng yên tới khi trang mới tải xong code, rồi trang mới hiện mờ dần; nav đứng yên, ô nền ở nav trượt tới tab mới. **Không dùng View Transitions API**: lúc nó chạy, lớp ảnh chụp che cả trang và mọi cú bấm bị mất (đo 2026-12-24: bấm hai tab cách nhau 200ms mất một nửa). Đổi tab con/cấp trong trang không có hiệu ứng.
 - **Ô chọn trượt** (nav, thanh chọn): 260ms, `ease-spring` (vượt đích rất nhẹ).
 - **Thanh và vòng tiến độ** chạy đầy một lần khi hiện ra (`dur-bar` 600ms), sau đó trượt theo số mới.
 - Chỉ animate `opacity` và `transform` (không animate width/height/top/left). Ngoại lệ: nét vẽ (`stroke-dashoffset`) và cỡ của ô chọn trượt (phần tử tuyệt đối, không đẩy ai).

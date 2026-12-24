@@ -58,7 +58,9 @@ export const vi = {
       'grammar-cloze': 'Điền vào chỗ trống',
       'grammar-contrast': 'Gõ đúng mẫu',
       'rule-question': 'Câu hỏi mẹo',
-      choice: 'Chọn nghĩa (tiếng Anh – chưa có nghĩa tiếng Việt đã duyệt)',
+      'phrase-recall': 'Gõ cả câu tiếng Nhật',
+      choice: 'Chọn nghĩa (tiếng Anh)',
+      'culture-quiz': 'Chọn cách xử lý',
     } as Record<string, string>,
     inputLabel: {
       kana: 'Gõ cách đọc (romaji tự thành kana)',
@@ -134,9 +136,13 @@ export const vi = {
       close: 'Đóng',
     },
     rulePanel: {
-      close: 'Đóng',
       open: 'Mở trang mẹo',
       loading: 'Đang tải mẹo…',
+    },
+    /** A wrong item opened over the end screen. */
+    peek: {
+      open: 'Mở trang của mục này',
+      error: 'Không tải được mục này.',
     },
     /** From 3 right answers in a row. */
     run: (n: number) => `${n} câu đúng liền`,
@@ -147,6 +153,7 @@ export const vi = {
       run: 'câu đúng liền dài nhất',
       missed: (n: number) => `Cần xem lại (${n})`,
       summary: (right: number, total: number) => `${right} / ${total} câu đúng`,
+      unsaved: (n: number) => `${n} câu chưa lưu được – các thẻ đó sẽ quay lại sau.`,
       back: 'Về Hôm nay',
     },
     empty: 'Không có thẻ nào đến hạn.',
