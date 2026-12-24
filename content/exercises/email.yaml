@@ -1,4 +1,4 @@
-# Viết email theo tình huống (business §9, track brse). Nháp do agent soạn – chờ Long duyệt.
+# Viết email theo tình huống (business §9, track brse). Do agent soạn (source: ai-draft), Claude đọc soát và duyệt thay Long 2026-12-24 (Long giao).
 # `checklist` = ý bắt buộc (AI chấm theo đó); `modelAnswers` = email mẫu để tự chấm khi tắt AI.
 # Tên người/công ty là giả định (田中様, ABC社) – không lấy từ tài liệu thật (S11).
 
@@ -28,7 +28,7 @@
       ご迷惑をおかけし、大変申し訳ございません。
       ご確認のほど、よろしくお願いいたします。
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: x:mail-bug-fixed
   kind: email
@@ -55,7 +55,7 @@
       お手数ですが、ご確認いただけますでしょうか。
       よろしくお願いいたします。
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: x:mail-spec-question
   kind: email
@@ -84,7 +84,7 @@
       スケジュールの都合上、水曜日までにご回答いただけますと幸いです。
       よろしくお願いいたします。
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: x:mail-sick-leave
   kind: email
@@ -107,7 +107,7 @@
       午後の会議は佐藤さんにお願いしています。
       ご迷惑をおかけしてすみません。
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: x:mail-thanks-after-meeting
   kind: email
@@ -135,7 +135,7 @@
       修正点がございましたら、お知らせいただけますと幸いです。
       引き続きよろしくお願いいたします。
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: x:mail-confirm-meeting
   kind: email
@@ -162,7 +162,7 @@
       会議のURLは前日までにお送りいたします。
       よろしくお願いいたします。
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Phần 2 (specs.md S19 "Chi tiết (e)", 2026-12-23) --------------------------------------------------
 
@@ -193,7 +193,7 @@
       12時に改めてご報告いたします。
       ご迷惑をおかけし、大変申し訳ございません。
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: x:mail-schedule-meeting
   kind: email
@@ -225,7 +225,7 @@
       オンラインでの実施を予定しており、URLは後ほどお送りいたします。
       よろしくお願いいたします。
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: x:mail-estimate-send
   kind: email
@@ -253,7 +253,7 @@
       金曜日までにご承認いただけましたら、来月のリリースに含めることが可能です。
       ご検討のほど、よろしくお願いいたします。
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: x:mail-answer-question
   kind: email
@@ -281,7 +281,7 @@
       1ページあたり50件のみ読み込むように修正し、今週中に対応完了の予定です。
       引き続きよろしくお願いいたします。
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: x:mail-handover
   kind: email
@@ -308,7 +308,7 @@
       4月末までは佐藤もサポートいたします。
       至らない点もあるかと存じますが、どうぞよろしくお願いいたします。
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: x:mail-request-access
   kind: email
@@ -325,8 +325,9 @@
     - "Nhờ cấp trong hôm nay nếu được, lịch sự"
   modelAnswers:
     - |
-      お疲れ様です。不具合の確認のため、検証環境へのアクセス権限をいただけないでしょうか。
+      お世話になっております。ABC社の〇〇です。
+      不具合の確認のため、検証環境へのアクセス権限をいただけないでしょうか。
       可能でしたら、本日中にお願いできますと助かります。
       よろしくお願いいたします。
   source: ai-draft
-  reviewed: false
+  reviewed: true

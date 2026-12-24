@@ -1,8 +1,8 @@
 # Đọc hiểu N5 (specs.md S18 G2, roadmap M6b B8).
-# Toàn bộ là NHÁP do agent soạn (source: ai-draft, reviewed: false): đoạn văn, câu hỏi, tóm tắt đều tự soạn,
+# Do agent soạn (source: ai-draft), Claude đọc soát và duyệt thay Long 2026-12-24 (Long giao): đoạn văn, câu hỏi, tóm tắt đều tự soạn,
 # không chép đề thi hay sách. Tên người, công ty, địa điểm là hư cấu.
-# Long đọc lại (từ vựng/ngữ pháp có vượt N5 không, đáp án có đúng một cách hiểu không) rồi đổi
-# reviewed: true – chưa duyệt thì màn Đọc hiểu không hiện bài (S8.2).
+# Tiêu chí khi soát (từ vựng/ngữ pháp có vượt N5 không, đáp án có đúng một cách hiểu không) –
+# bài mới thêm để reviewed: false, chưa duyệt thì màn Đọc hiểu không hiện bài (S8.2).
 # answer: số thứ tự lựa chọn đúng, bắt đầu từ 1.
 
 - id: rd:n5-office-memo
@@ -30,7 +30,7 @@
       choices: ["ひるごはん", "のみもの", "かさ", "なにも　もって　いきません"]
       answer: 2
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: rd:n5-new-colleague
   kind: reading
@@ -51,10 +51,10 @@
       answer: 3
     - id: rd:n5-new-colleague#q2
       promptJa: "グエンさんに　ついて　ただしい　ものは　どれですか。"
-      choices: ["にほんごが　とても　じょうずです", "まいにち　にほんごを　べんきょうして　います", "きのうから　この　かいしゃで　はたらいて　います", "しゅみは　テニスです"]
-      answer: 2
+      choices: ["にほんごが　とても　じょうずです", "きのうから　この　かいしゃで　はたらいて　います", "しゅみは　テニスです", "まいにち　にほんごを　べんきょうして　います"]
+      answer: 4
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: rd:n5-closed-day
   kind: reading
@@ -80,7 +80,7 @@
       choices: ["月よう日だけ", "日よう日だけ", "月よう日と　日よう日", "土よう日と　日よう日"]
       answer: 3
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: rd:n5-chat-late
   kind: reading
@@ -96,14 +96,14 @@
   questions:
     - id: rd:n5-chat-late#q1
       promptJa: "たなかさんは　どうして　おそく　なりますか。"
-      choices: ["あさ　おきるのが　おそかったから", "でんしゃが　おくれて　いるから", "びょうきだから", "しりょうを　コピーするから"]
-      answer: 2
+      choices: ["あさ　おきるのが　おそかったから", "びょうきだから", "しりょうを　コピーするから", "でんしゃが　おくれて　いるから"]
+      answer: 4
     - id: rd:n5-chat-late#q2
       promptJa: "しりょうを　コピーするのは　だれですか。"
-      choices: ["たなかさん", "すずきさん", "たなかさんと　すずきさん", "かいぎの　ひと"]
-      answer: 2
+      choices: ["すずきさん", "たなかさん", "たなかさんと　すずきさん", "かいぎの　ひと"]
+      answer: 1
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: rd:n5-weekend
   kind: reading
@@ -124,7 +124,7 @@
       answer: 2
     - id: rd:n5-weekend#q2
       promptJa: "かえりは　どうでしたか。"
-      choices: ["みちが　すいて　いました", "でんしゃで　かえりました", "みちが　こんで　いました", "あめが　ふりました"]
-      answer: 3
+      choices: ["みちが　こんで　いました", "みちが　すいて　いました", "でんしゃで　かえりました", "あめが　ふりました"]
+      answer: 1
   source: ai-draft
-  reviewed: false
+  reviewed: true

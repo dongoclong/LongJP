@@ -1,4 +1,4 @@
-# Kịch bản nhập vai bằng gõ (business §9: họp, báo bug, xin dời deadline, đi nhậu). Nháp do agent soạn – chờ Long duyệt.
+# Kịch bản nhập vai bằng gõ (business §9: họp, báo bug, xin dời deadline, đi nhậu). Do agent soạn (source: ai-draft), Claude đọc soát và duyệt thay Long 2026-12-24 (Long giao).
 # AI đóng `aiRole`, mở đầu bằng `opening`; Long đóng `userRole`, tối đa 8 lượt (specs S16 phần 2).
 # `turns[n].modelJa` = câu trả lời mẫu cho lượt thứ n của Long – dùng để tự chấm khi tắt AI.
 
@@ -20,7 +20,7 @@
       - { modelJa: "日本語はまだ上手ではありませんが、頑張ります。", hintVi: "tiếng Nhật chưa giỏi nhưng sẽ cố gắng" }
       - { modelJa: "どうぞよろしくお願いします。", hintVi: "nhờ giúp đỡ" }
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: x:rp-drinking-party
   kind: roleplay
@@ -41,7 +41,7 @@
       - { modelJa: "ごめん、明日朝から会議があるから、そろそろ帰るね。", hintVi: "xin về trước + lý do" }
       - { modelJa: "今日はありがとう。また行こうね。", hintVi: "cảm ơn, hẹn lần sau" }
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: x:rp-daily-standup
   kind: roleplay
@@ -62,7 +62,7 @@
       - { modelJa: "どなたに確認すればいいでしょうか。", hintVi: "hỏi nên xác nhận với ai" }
       - { modelJa: "承知しました。ありがとうございます。", hintVi: "cảm ơn" }
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: x:rp-report-bug
   kind: roleplay
@@ -77,13 +77,13 @@
     goalVi: "Báo lỗi rõ ràng: hiện tượng, phạm vi ảnh hưởng, đang làm gì, mốc báo cáo tiếp; xin lỗi đúng mức"
     opening: "はい、田中です。どうされましたか。"
     turns:
-      - { modelJa: "お疲れ様です。ABC社の〇〇です。本番環境で不具合が発生しましたので、ご報告いたします。", hintVi: "mở đầu, báo có lỗi" }
+      - { modelJa: "お世話になっております。ABC社の〇〇です。本番環境で不具合が発生しましたので、ご報告いたします。", hintVi: "mở đầu, báo có lỗi" }
       - { modelJa: "ログイン後に一覧画面が表示されない現象です。", hintVi: "hiện tượng" }
       - { modelJa: "現在、全てのユーザーに影響が出ております。", hintVi: "phạm vi ảnh hưởng" }
       - { modelJa: "原因を調査中で、本日17時までに状況をご報告いたします。", hintVi: "đang làm gì + mốc báo tiếp" }
       - { modelJa: "ご迷惑をおかけして、大変申し訳ございません。", hintVi: "xin lỗi" }
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: x:rp-postpone-deadline
   kind: roleplay
@@ -104,4 +104,4 @@
       - { modelJa: "もし難しければ、主要な機能だけ予定通りお渡しし、残りを来週お渡しする方法もございます。", hintVi: "phương án khác" }
       - { modelJa: "どちらがよろしいでしょうか。", hintVi: "hỏi khách chọn" }
   source: ai-draft
-  reviewed: false
+  reviewed: true

@@ -1,8 +1,8 @@
 # Đọc hiểu N4 (specs.md S18 G2, roadmap M6b B8) – email, spec, ticket, thông báo trong công ty.
-# Toàn bộ là NHÁP do agent soạn (source: ai-draft, reviewed: false): đoạn văn, câu hỏi, tóm tắt đều tự soạn,
+# Do agent soạn (source: ai-draft), Claude đọc soát và duyệt thay Long 2026-12-24 (Long giao): đoạn văn, câu hỏi, tóm tắt đều tự soạn,
 # không chép đề thi, sách hay tài liệu khách hàng. Tên người, công ty, sản phẩm là hư cấu.
-# Long đọc lại (từ vựng/ngữ pháp có vượt N4 không, kính ngữ có tự nhiên không, đáp án có đúng một cách
-# hiểu không) rồi đổi reviewed: true – chưa duyệt thì màn Đọc hiểu không hiện bài (S8.2).
+# Tiêu chí khi soát (từ vựng/ngữ pháp có vượt N4 không, kính ngữ có tự nhiên không, đáp án có đúng một cách
+# hiểu không) – bài mới thêm để reviewed: false, chưa duyệt thì màn Đọc hiểu không hiện bài (S8.2).
 # answer: số thứ tự lựa chọn đúng, bắt đầu từ 1.
 
 - id: rd:n4-meeting-change-mail
@@ -30,14 +30,14 @@
       answer: 3
     - id: rd:n4-meeting-change-mail#q2
       promptJa: "会議の前に何をしなければなりませんか。"
-      choices: ["会議室を予約する", "テスト結果を共有フォルダに入れる", "お客様に連絡する", "佐藤さんに資料を送る"]
-      answer: 2
+      choices: ["会議室を予約する", "お客様に連絡する", "佐藤さんに資料を送る", "テスト結果を共有フォルダに入れる"]
+      answer: 4
     - id: rd:n4-meeting-change-mail#q3
       promptJa: "木曜日の会議に出られない人はどうしますか。"
       choices: ["火曜日までに佐藤さんに連絡する", "水曜日までにお客様に連絡する", "会議のあとで資料を読む", "会議室Bに行く"]
       answer: 1
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: rd:n4-bug-ticket
   kind: reading
@@ -58,14 +58,14 @@
   questions:
     - id: rd:n4-bug-ticket#q1
       promptJa: "どんなときに結果が表示されませんか。"
-      choices: ["スマホで検索したとき", "商品名に「ー」が入っているとき", "商品名が長いとき", "パソコンで検索したとき"]
-      answer: 2
+      choices: ["スマホで検索したとき", "商品名が長いとき", "商品名に「ー」が入っているとき", "パソコンで検索したとき"]
+      answer: 3
     - id: rd:n4-bug-ticket#q2
       promptJa: "お客様は何と言っていますか。"
       choices: ["今週中に直してほしい", "来週までに説明してほしい", "スマホだけ直してほしい", "検索画面をなくしてほしい"]
       answer: 1
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: rd:n4-release-notice
   kind: reading
@@ -85,14 +85,14 @@
   questions:
     - id: rd:n4-release-notice#q1
       promptJa: "どうしてメンテナンスをしますか。"
-      choices: ["不具合を直すため", "新しい機能を追加するため", "予約が多いため", "システムが古いため"]
-      answer: 2
+      choices: ["不具合を直すため", "予約が多いため", "システムが古いため", "新しい機能を追加するため"]
+      answer: 4
     - id: rd:n4-release-notice#q2
       promptJa: "メンテナンスが午前三時に終わったら、どうなりますか。"
-      choices: ["午前五時まで使えない", "午前三時から使える", "次の日から使える", "予約の確認だけできる"]
-      answer: 2
+      choices: ["午前三時から使える", "午前五時まで使えない", "次の日から使える", "予約の確認だけできる"]
+      answer: 1
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: rd:n4-spec-question-mail
   kind: reading
@@ -118,14 +118,14 @@
   questions:
     - id: rd:n4-spec-question-mail#q1
       promptJa: "ロンさんは何について質問していますか。"
-      choices: ["会議の日時", "会員登録画面の仕様", "作業の料金", "テストの結果"]
-      answer: 2
+      choices: ["会員登録画面の仕様", "会議の日時", "作業の料金", "テストの結果"]
+      answer: 1
     - id: rd:n4-spec-question-mail#q2
       promptJa: "どうして木曜日までに返事がほしいのですか。"
-      choices: ["木曜日に会議があるから", "金曜日から作業を始めるから", "木曜日にリリースするから", "山口さんが金曜日に休むから"]
-      answer: 2
+      choices: ["木曜日に会議があるから", "木曜日にリリースするから", "金曜日から作業を始めるから", "山口さんが金曜日に休むから"]
+      answer: 3
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: rd:n4-office-rules
   kind: reading
@@ -154,7 +154,7 @@
       choices: ["パソコンは家で使ってもいい", "わからないことは一人で考える", "朝会は三十分ぐらいある", "わからないことはすぐ聞いたほうがいい"]
       answer: 4
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: rd:n4-progress-report
   kind: reading
@@ -174,14 +174,14 @@
   questions:
     - id: rd:n4-progress-report#q1
       promptJa: "メール送信機能をまだ始めていないのはどうしてですか。"
-      choices: ["テストが終わっていないから", "お客様の返事を待っているから", "ログイン機能が遅れているから", "リリースの日が変わったから"]
-      answer: 2
+      choices: ["テストが終わっていないから", "ログイン機能が遅れているから", "リリースの日が変わったから", "お客様の返事を待っているから"]
+      answer: 4
     - id: rd:n4-progress-report#q2
       promptJa: "お知らせ一覧画面について、正しいものはどれですか。"
-      choices: ["テストはもう終わった", "予定より少し遅れているが、リリースには間に合う", "リリースに間に合わない", "まだ始めていない"]
-      answer: 2
+      choices: ["テストはもう終わった", "リリースに間に合わない", "予定より少し遅れているが、リリースには間に合う", "まだ始めていない"]
+      answer: 3
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: rd:n4-leave-request
   kind: reading
@@ -200,11 +200,11 @@
   questions:
     - id: rd:n4-leave-request#q1
       promptJa: "グエンさんはどうして休みますか。"
-      choices: ["病気だから", "国に帰るから", "引っ越しするから", "研修があるから"]
-      answer: 2
+      choices: ["国に帰るから", "病気だから", "引っ越しするから", "研修があるから"]
+      answer: 1
     - id: rd:n4-leave-request#q2
       promptJa: "グエンさんが休んでいる間、作業をするのはだれですか。"
       choices: ["中村さん", "グエンさん", "ハさん", "まだ決まっていない"]
       answer: 3
   source: ai-draft
-  reviewed: false
+  reviewed: true

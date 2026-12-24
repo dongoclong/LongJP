@@ -1,8 +1,8 @@
 # Đề dịch Nhật → Việt, đoạn dài (specs.md S18 G3, roadmap M6b B10): trích spec / email / ticket / biên bản.
-# Toàn bộ là NHÁP do agent soạn (source: ai-draft, reviewed: false): đoạn Nhật, bản dịch mẫu, thuật ngữ đều tự
+# Do agent soạn (source: ai-draft), Claude đọc soát và duyệt thay Long 2026-12-24 (Long giao): đoạn Nhật, bản dịch mẫu, thuật ngữ đều tự
 # soạn, không lấy từ tài liệu khách hàng. Tên người, công ty, sản phẩm là hư cấu.
-# Long đọc lại (tiếng Nhật tự nhiên chưa, bản dịch mẫu có đủ ý không, thuật ngữ dịch đúng cách team hay dùng
-# không) rồi đổi reviewed: true – chưa duyệt thì không hiện ở Luyện viết (S8.2).
+# Tiêu chí khi soát (tiếng Nhật tự nhiên chưa, bản dịch mẫu có đủ ý không, thuật ngữ dịch đúng cách team hay dùng
+# không) – đề mới để reviewed: false, chưa duyệt thì không hiện ở Luyện viết (S8.2).
 # register = văn phong của đoạn tiếng Nhật; terms = thuật ngữ phải dịch đúng (AI dùng khi chấm).
 
 - id: x:ja-vi-login-lock-spec
@@ -26,7 +26,7 @@
     - { ja: "ログイン", vi: "đăng nhập" }
     - { ja: "メッセージを表示", vi: "hiển thị thông báo" }
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: x:ja-vi-schedule-mail
   kind: translate-ja
@@ -50,7 +50,7 @@
     - { ja: "リリース日", vi: "ngày phát hành (release)" }
     - { ja: "社内の確認", vi: "xác nhận nội bộ" }
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: x:ja-vi-bug-ticket
   kind: translate-ja
@@ -74,7 +74,7 @@
     - { ja: "再現手順", vi: "các bước tái hiện" }
     - { ja: "期待する結果", vi: "kết quả mong muốn" }
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: x:ja-vi-chat-review
   kind: translate-ja
@@ -89,15 +89,15 @@
     今日中に直せそうなら、マージまで進めてください。
   modelAnswers:
     - |
-      Chào em/anh. Anh đã xem pull request hôm qua rồi.
-      Anh có để lại 2 comment, nhờ sửa giúp.
+      Chào bạn. Mình đã xem pull request hôm qua rồi.
+      Mình chỉ để lại 2 comment, nhờ bạn sửa giúp.
       Nếu sửa được trong hôm nay thì cứ làm tới bước merge luôn nhé.
   terms:
     - { ja: "プルリクエスト", vi: "pull request" }
     - { ja: "マージ", vi: "merge" }
     - { ja: "修正", vi: "sửa" }
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: x:ja-vi-minutes
   kind: translate-ja
@@ -127,7 +127,7 @@
     - { ja: "見積もり", vi: "báo giá (estimate)" }
     - { ja: "テスト環境", vi: "môi trường test" }
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: x:ja-vi-change-request
   kind: translate-ja
@@ -153,7 +153,7 @@
     - { ja: "概算の工数", vi: "công số (effort) ước tính sơ bộ" }
     - { ja: "対応可能", vi: "có thể xử lý / làm được" }
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: x:ja-vi-incident-report
   kind: translate-ja
@@ -180,7 +180,7 @@
     - { ja: "再発防止", vi: "phòng tái phát" }
     - { ja: "設定変更", vi: "thay đổi cấu hình (setting)" }
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: x:ja-vi-test-policy
   kind: translate-ja
@@ -206,4 +206,4 @@
     - { ja: "性能テスト", vi: "test hiệu năng" }
     - { ja: "本番", vi: "môi trường production (thật)" }
   source: ai-draft
-  reviewed: false
+  reviewed: true
