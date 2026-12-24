@@ -7,6 +7,9 @@ import type { MockKind, MockLevel, MockShortage, MocksResponse } from '@nihongo/
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { JapaneseText } from '@/components/common/JapaneseText';
+import { PageHead } from '@/components/common/PageHead';
+import { Section } from '@/components/common/Panel';
+import { Pill } from '@/components/common/Pill';
 import { testsApi } from '@/components/tests/api';
 import { Button } from '@/components/ui/button';
 import { vi } from '@/i18n/vi';
@@ -56,11 +59,7 @@ function OfferRow({
         <span className="text-sm text-muted-foreground">
           {t.meta(offer.questionCount, offer.minutes)}
         </span>
-        {badge && (
-          <span className="rounded-sm bg-kihada-bg px-2 py-0.5 text-xs text-kihada-ink">
-            {badge}
-          </span>
-        )}
+        {badge && <Pill tone="kihada">{badge}</Pill>}
         <Button
           className="ml-auto"
           size="sm"
@@ -102,33 +101,29 @@ export function MockPage() {
   const anyShortage = levels.some((l) => !l.mini.canStart || !l.full.canStart);
 
   return (
-    <div className="mx-auto flex max-w-2xl flex-col gap-6 px-4 py-8 sm:px-6">
-      <header className="flex flex-col gap-2">
-        <h1 className="text-2xl font-bold">{t.title}</h1>
-        <p className="text-sm text-muted-foreground">{t.intro}</p>
-      </header>
+    <div className="flex flex-col gap-6">
+      <PageHead title={t.title} intro={t.intro} />
       {query.isError && <p className="text-destructive">⚠ {t.loadError}</p>}
-      {levels.map((l) => (
-        <section key={l.level} className="flex flex-col rounded-lg bg-card px-5 py-1 shadow-soft">
-          <h2 className="pt-4 text-lg font-bold" lang="ja">
-            {l.level}
-          </h2>
-          <OfferRow
-            level={l.level}
-            kind="mini_mock"
-            offer={l.mini}
-            badge={l.mini.due ? t.due : null}
-          />
-          <OfferRow
-            level={l.level}
-            kind="full_mock"
-            offer={l.full}
-            badge={l.full.ready ? t.ready : t.notReady}
-          />
-        </section>
-      ))}
+      <div className="grid items-start gap-4 md:grid-cols-2">
+        {levels.map((l) => (
+          <Section key={l.level} title={l.level}>
+            <OfferRow
+              level={l.level}
+              kind="mini_mock"
+              offer={l.mini}
+              badge={l.mini.due ? t.due : null}
+            />
+            <OfferRow
+              level={l.level}
+              kind="full_mock"
+              offer={l.full}
+              badge={l.full.ready ? t.ready : t.notReady}
+            />
+          </Section>
+        ))}
+      </div>
       {anyShortage && (
-        <Link to={ROUTES.contentReview} className="text-sm hover:underline">
+        <Link to={ROUTES.contentReview} className="w-fit text-sm hover:underline">
           {t.review} →
         </Link>
       )}

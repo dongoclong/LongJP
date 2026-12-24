@@ -11,6 +11,8 @@ import { Furigana } from '@/components/common/Furigana';
 import { useFuriganaStore } from '@/components/common/furigana-store';
 import { JapaneseText } from '@/components/common/JapaneseText';
 import { Kbd, Shortcut } from '@/components/common/Kbd';
+import { EmptyPanel, Panel } from '@/components/common/Panel';
+import { Progress } from '@/components/common/Progress';
 import { Button } from '@/components/ui/button';
 import { vi } from '@/i18n/vi';
 import { useHotkeys } from '@/lib/hotkeys';
@@ -85,22 +87,25 @@ export function ShadowingPanel({
   );
   useHotkeys({ [ENTER]: onRestart }, { enabled: done });
 
-  if (sentences.length === 0) return <p className="text-sm text-muted-foreground">{t.empty}</p>;
+  if (sentences.length === 0) return <EmptyPanel>{t.empty}</EmptyPanel>;
 
   if (done || !current) {
     return (
-      <div className="flex flex-col items-start gap-3" aria-live="polite">
-        <p className="text-lg font-semibold">{t.done(sentences.length)}</p>
-        <p className="text-sm text-muted-foreground">{t.today(today)}</p>
+      <EmptyPanel asleep={false}>
+        <div aria-live="polite">
+          <p className="text-xl font-bold text-foreground">{t.done(sentences.length)}</p>
+          <p>{t.today(today)}</p>
+        </div>
         <Button onClick={onRestart}>
           {t.again} <Kbd className={ON_PRIMARY}>↵</Kbd>
         </Button>
-      </div>
+      </EmptyPanel>
     );
   }
 
   return (
-    <section className="flex flex-col gap-6">
+    <Panel className="flex flex-col gap-6 sm:p-8">
+      <Progress value={index} total={sentences.length} tone="tab" className="h-1.5" />
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
         <span className="tabular-nums">{t.progress(index + 1, sentences.length)}</span>
         <span>
@@ -111,11 +116,17 @@ export function ShadowingPanel({
         </span>
       </div>
 
-      <div className="flex min-h-40 flex-col items-center justify-center gap-3 text-center">
+      <div className="flex min-h-52 flex-col items-center justify-center gap-3 text-center">
         {current.reading ? (
-          <Furigana form={current.ja} reading={current.reading} className="text-3xl" />
+          <Furigana
+            form={current.ja}
+            reading={current.reading}
+            className="ja-phrases text-2xl sm:text-3xl"
+          />
         ) : (
-          <JapaneseText className="text-3xl leading-[2.1]">{current.ja}</JapaneseText>
+          <JapaneseText className="ja-phrases text-2xl leading-[2.1] sm:text-3xl">
+            {current.ja}
+          </JapaneseText>
         )}
         <p className="min-h-6 text-base text-muted-foreground">{current.vi ?? ''}</p>
       </div>
@@ -145,6 +156,6 @@ export function ShadowingPanel({
         <Shortcut keys="H" label={t.keys.furigana} />
         <Shortcut keys="1–3" label={t.keys.rate} />
       </p>
-    </section>
+    </Panel>
   );
 }

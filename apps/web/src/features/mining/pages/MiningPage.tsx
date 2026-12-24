@@ -1,7 +1,7 @@
 /**
  * Mining (business.md §8.1, specs.md S8.3, S11, S16): paste a work document → words split on this
- * machine → tick the unknown ones → they go to the head of the lesson queue. One reading column,
- * ruled rows (design.md §4–5.5); one primary button.
+ * machine → tick the unknown ones → they go to the head of the lesson queue (design.md §5.5);
+ * one primary button.
  */
 import { katakanaToHiragana, type MiningParseResponse, type MiningWord } from '@nihongo/shared';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -10,6 +10,7 @@ import { useAiStatusQuery } from '@/components/ai/api';
 import { JapaneseText } from '@/components/common/JapaneseText';
 import { Kbd } from '@/components/common/Kbd';
 import { PageHead } from '@/components/common/PageHead';
+import { Panel, Section } from '@/components/common/Panel';
 import { JlptBadge } from '@/components/common/RegisterTag';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -78,60 +79,60 @@ export function MiningPage() {
     });
 
   return (
-    <div className="flex max-w-2xl flex-col gap-6">
+    <div className="flex flex-col gap-6">
       <PageHead title={t.title} intro={t.privacy} />
 
-      <form
-        className="flex flex-col gap-3"
-        onSubmit={(e) => {
-          e.preventDefault();
-          if (!text.trim()) return;
-          setResult(null);
-          parse.mutate(text);
-        }}
-      >
-        <label htmlFor="mining-source" className="flex flex-col gap-1 text-sm">
-          {t.sourceLabel}
-          <Input
-            id="mining-source"
-            value={source}
-            maxLength={200}
-            onChange={(e) => setSource(e.target.value)}
-          />
-        </label>
-        <label htmlFor="mining-text" className="flex flex-col gap-1 text-sm">
-          {t.textLabel}
-          <textarea
-            id="mining-text"
-            lang="ja"
-            value={text}
-            maxLength={20_000}
-            rows={8}
-            onChange={(e) => setText(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && text.trim()) {
-                e.preventDefault();
-                setResult(null);
-                parse.mutate(text);
-              }
-            }}
-            className="rounded-md border bg-card px-3 py-2 font-ja text-base leading-relaxed outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          />
-        </label>
-        <div className="flex items-center gap-3">
-          <Button type="submit" variant="outline" disabled={!text.trim() || parse.isPending}>
-            {parse.isPending ? t.parsing : t.parse} <Kbd>Ctrl ↵</Kbd>
-          </Button>
-          {parse.isError && <span className="text-sm text-destructive">⚠ {t.error}</span>}
-        </div>
-      </form>
+      <Panel>
+        <form
+          className="flex flex-col gap-4"
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (!text.trim()) return;
+            setResult(null);
+            parse.mutate(text);
+          }}
+        >
+          <label htmlFor="mining-source" className="flex flex-col gap-1 text-sm">
+            {t.sourceLabel}
+            <Input
+              id="mining-source"
+              value={source}
+              maxLength={200}
+              onChange={(e) => setSource(e.target.value)}
+            />
+          </label>
+          <label htmlFor="mining-text" className="flex flex-col gap-1 text-sm">
+            {t.textLabel}
+            <textarea
+              id="mining-text"
+              lang="ja"
+              value={text}
+              maxLength={20_000}
+              rows={8}
+              onChange={(e) => setText(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && text.trim()) {
+                  e.preventDefault();
+                  setResult(null);
+                  parse.mutate(text);
+                }
+              }}
+              className="rounded-md border bg-card px-3 py-2 font-ja text-base leading-relaxed outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            />
+          </label>
+          <div className="flex items-center gap-3">
+            <Button type="submit" variant="outline" disabled={!text.trim() || parse.isPending}>
+              {parse.isPending ? t.parsing : t.parse} <Kbd>Ctrl ↵</Kbd>
+            </Button>
+            {parse.isError && <span className="text-sm text-destructive">⚠ {t.error}</span>}
+          </div>
+        </form>
+      </Panel>
 
       {parse.data && (
-        <section className="flex flex-col">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b pb-2">
-            <h2 className="text-sm text-muted-foreground">
-              {t.summary(words.length, words.filter((w) => w.status === 'new').length)}
-            </h2>
+        <Section
+          title={t.summary(words.length, words.filter((w) => w.status === 'new').length)}
+          aside={
             <label htmlFor="mining-only-new" className="flex items-center gap-2 text-sm">
               <input
                 id="mining-only-new"
@@ -142,7 +143,8 @@ export function MiningPage() {
               />
               {t.onlyNew}
             </label>
-          </div>
+          }
+        >
           {shown.length === 0 && <p className="py-3 text-sm text-muted-foreground">{t.empty}</p>}
           <ul>
             {shown.map((w) => (
@@ -196,7 +198,8 @@ export function MiningPage() {
               </li>
             ))}
           </ul>
-          <div className="flex flex-wrap items-center gap-3 pt-4">
+          {/* a long list: the button stays in reach */}
+          <div className="sticky bottom-0 -mx-5 -mb-5 flex flex-wrap items-center gap-3 rounded-b-lg border-t bg-card px-5 py-4 max-sm:bottom-16 sm:-mx-6 sm:-mb-6 sm:px-6">
             <Button disabled={chosen.length === 0 || add.isPending} onClick={() => add.mutate()}>
               {t.add(chosen.length)}
             </Button>
@@ -204,7 +207,7 @@ export function MiningPage() {
               {result}
             </span>
           </div>
-        </section>
+        </Section>
       )}
     </div>
   );

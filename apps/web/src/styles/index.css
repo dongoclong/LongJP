@@ -237,6 +237,25 @@
   }
 }
 
+/* a card that is a link: only its ground and shadow answer the pointer (design.md §7.1) */
+.card-link {
+  transition:
+    background-color var(--dur-fast) var(--ease-standard),
+    box-shadow var(--dur-fast) var(--ease-standard);
+}
+@media (hover: hover) {
+  .card-link:hover {
+    background-color: color-mix(in oklab, var(--card), var(--tab-bg) 45%);
+    box-shadow: var(--shadow-soft);
+  }
+}
+
+/* a big Japanese sentence breaks between phrases, not inside a word (Chrome; others ignore it) */
+.ja-phrases {
+  word-break: auto-phrase;
+  text-wrap: balance;
+}
+
 @keyframes pop-in {
   from {
     opacity: 0;

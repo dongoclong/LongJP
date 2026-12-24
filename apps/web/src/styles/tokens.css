@@ -86,8 +86,8 @@
   --primary-edge: #2f6b4f;
   --grid-paper: #25201d;
   --grid-line: #4a403b;
-  --shadow-soft: none;
-  --shadow-small: none;
+  --shadow-soft: 0 0 #0000; /* not `none`: that would void the focus ring next to it */
+  --shadow-small: 0 0 #0000;
 
   color-scheme: dark;
 }
@@ -127,8 +127,8 @@
     --primary-edge: #2f6b4f;
     --grid-paper: #25201d;
     --grid-line: #4a403b;
-    --shadow-soft: none;
-    --shadow-small: none;
+    --shadow-soft: 0 0 #0000; /* not `none`: that would void the focus ring next to it */
+    --shadow-small: 0 0 #0000;
 
     color-scheme: dark;
   }

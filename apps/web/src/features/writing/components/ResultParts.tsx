@@ -189,7 +189,7 @@ export function ExerciseHeader({
   return (
     <div className="flex flex-col gap-1">
       <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-        <span>{label}</span>
+        <span className="mr-1 text-base font-semibold text-tab-ink">{label}</span>
         {children}
       </div>
       {title && <h2 className="text-lg font-semibold">{title}</h2>}

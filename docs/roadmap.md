@@ -221,7 +221,7 @@ Long yêu cầu 2026-12-24: giao diện đẹp hơn, "xịn" hơn, trải nghi�
 - [x] P1 Nền: họa tiết 和柄 theo vị của tab, thanh chọn/nav trượt, chuyển trang mờ chéo không nháy trắng, tải sẵn trang + font, phím tắt đọc được (ẩn trên máy cảm ứng)
 - [x] P2 Hôm nay: vòng tiến độ trong ngày quanh Ryū-chan, dải 7 ngày trong tuần
 - [x] P3 Phiên ôn/học: nhãn loại thẻ + cấp, đáp án to rõ khi sai, chuỗi câu đúng, màn kết thúc có thống kê và danh sách câu sai (2026-12-24; sửa luôn lỗi câu nghe chép/nhớ mẫu câu không được tính vào "đã trả lời")
-- [ ] P4 Các tab còn lại: một bề ngang cho mọi trang, nội dung vào khối trắng, 2 cột trên desktop (Giáo trình, Bài học, Thống kê, Chuỗi ngày, Đọc, Cài đặt, Thi thử, Văn hóa, Nói, Viết, Đào từ)
+- [x] P4 Các tab còn lại: một bề ngang cho mọi trang, nội dung vào khối trắng, 2 cột trên desktop (Giáo trình, Bài học, Thống kê, Chuỗi ngày, Đọc, Cài đặt, Thi thử, Văn hóa, Nói, Viết, Đào từ) (2026-12-24)
 - [ ] P5 Soát: 375 / 768 / 1360px, sáng/tối, giảm chuyển động, tương phản, tốc độ; lint/typecheck/test/e2e
 
 **Xong khi:** mọi trang trong khung app cùng một bề ngang; chuyển tab không nháy trắng; không tràn ngang ở 375px; checklist design.md mục 12 đạt; mọi test xanh; Long xem và đồng ý.

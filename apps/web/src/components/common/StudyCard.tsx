@@ -12,7 +12,7 @@ export type PromptSize = 'char' | 'word' | 'sentence' | 'text';
 const SIZE: Record<PromptSize, string> = {
   char: 'text-study leading-none',
   word: 'text-study-word leading-tight',
-  sentence: 'text-xl leading-[1.8] sm:text-2xl',
+  sentence: 'ja-phrases text-xl leading-[1.8] sm:text-2xl',
   text: 'text-xl leading-snug',
 };
 
@@ -25,12 +25,15 @@ export function promptSize(text: string, japanese: boolean): PromptSize {
 }
 
 /** 田字格 square of the study paper; also behind the big kanji of an item. */
-export function GridBackdrop() {
+export function GridBackdrop({ className }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 100 100"
       aria-hidden="true"
-      className="pointer-events-none absolute top-1/2 left-1/2 size-[clamp(120px,22vw,190px)] -translate-x-1/2 -translate-y-1/2 text-[var(--grid-line)]"
+      className={cn(
+        'pointer-events-none absolute top-1/2 left-1/2 size-[clamp(120px,22vw,190px)] -translate-x-1/2 -translate-y-1/2 text-[var(--grid-line)]',
+        className,
+      )}
     >
       <rect
         x="1"

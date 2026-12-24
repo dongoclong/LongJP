@@ -1,12 +1,13 @@
 /**
  * Luyện viết (specs.md S16 phần 2): translate, change register, email, role-play – each exercise
- * with its own FSRS schedule. One reading column, left-aligned (design.md §5.5); the exercise
+ * with its own FSRS schedule. One white sheet per exercise (design.md §5.5); the exercise
  * comes from the server (due first, then new within today's quota).
  */
 import { EXERCISE_KINDS, type ExerciseKind } from '@nihongo/shared';
 import { useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { PageHead } from '@/components/common/PageHead';
+import { EmptyPanel } from '@/components/common/Panel';
 import { TabList } from '@/components/common/Segmented';
 import { vi } from '@/i18n/vi';
 import { ExercisePanel } from '../components/ExercisePanel';
@@ -73,13 +74,13 @@ export function WritingPage() {
 
       {next.isError && <p className="text-sm text-destructive">⚠ {t.error}</p>}
       {next.data && !exercise && (
-        <p className="text-sm text-muted-foreground">
+        <EmptyPanel>
           {next.data.reason === 'new-limit'
             ? t.newLimit
             : next.data.reason === 'done'
               ? t.done
               : t.empty}
-        </p>
+        </EmptyPanel>
       )}
       {exercise &&
         (exercise.kind === 'roleplay' ? (

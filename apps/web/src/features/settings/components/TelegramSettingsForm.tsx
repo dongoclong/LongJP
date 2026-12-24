@@ -9,6 +9,7 @@ import {
   type TelegramSettings,
 } from '@nihongo/shared';
 import { useEffect, useState } from 'react';
+import { Panel, Section } from '@/components/common/Panel';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { vi } from '@/i18n/vi';
@@ -29,13 +30,12 @@ export function TelegramSettingsForm() {
     }
   }, [query.data, form]);
 
-  if (!query.data || !form) return <section className="min-h-40 border-t pt-6" />;
+  if (!query.data || !form) return <Panel className="min-h-96" />;
   const setKind = (k: ProactiveKind, on: boolean) =>
     setForm({ ...form, kinds: { ...form.kinds, [k]: on } });
 
   return (
-    <section className="flex flex-col gap-3 border-t pt-6">
-      <h2 className="text-sm text-muted-foreground">{t.title}</h2>
+    <Section title={t.title} className="gap-3">
       <p className="text-sm text-muted-foreground">{query.data.enabled ? t.on : t.off}</p>
       <form
         className="flex flex-col gap-4"
@@ -109,6 +109,6 @@ export function TelegramSettingsForm() {
           </span>
         </div>
       </form>
-    </section>
+    </Section>
   );
 }

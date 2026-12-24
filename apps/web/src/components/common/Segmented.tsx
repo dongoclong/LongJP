@@ -8,6 +8,7 @@ import { Slider } from './Slider';
 
 const TRACK =
   'relative flex w-fit max-w-full flex-wrap gap-1 rounded-[22px] bg-[var(--segment-track)] p-1';
+const ON_CARD = '[--segment-track:var(--muted)]';
 const THUMB = 'segment-thumb rounded-[18px] shadow-small';
 const segment = (active: boolean) =>
   cn(
@@ -24,6 +25,8 @@ export interface SegmentOption<K extends string> {
 
 interface Props<K extends string> {
   label: string;
+  /** On a white block: a grey track instead of the translucent one. */
+  onCard?: boolean;
   value: K;
   onChange: (key: K) => void;
 }
@@ -33,9 +36,10 @@ export function TabList<K extends string>({
   tabs,
   value,
   onChange,
+  onCard,
 }: Props<K> & { tabs: readonly SegmentOption<K>[] }) {
   return (
-    <div role="tablist" aria-label={label} className={TRACK}>
+    <div role="tablist" aria-label={label} className={cn(TRACK, onCard && ON_CARD)}>
       <Slider active={value} className={THUMB} />
       {tabs.map((tab) => (
         <button
@@ -64,9 +68,10 @@ export function Segmented<K extends string>({
   options,
   value,
   onChange,
+  onCard,
 }: Props<K> & { name: string; options: readonly SegmentOption<K>[] }) {
   return (
-    <fieldset className={TRACK}>
+    <fieldset className={cn(TRACK, onCard && ON_CARD)}>
       <legend className="sr-only">{label}</legend>
       <Slider active={value} className={THUMB} />
       {options.map((o) => (

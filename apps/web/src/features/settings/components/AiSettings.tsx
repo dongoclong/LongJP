@@ -2,6 +2,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { aiApi, useAiStatusQuery } from '@/components/ai/api';
+import { Section } from '@/components/common/Panel';
 import { Button } from '@/components/ui/button';
 import { vi } from '@/i18n/vi';
 
@@ -19,8 +20,7 @@ export function AiSettings() {
 
   const s = status.data;
   return (
-    <section className="flex flex-col gap-3 border-t pt-6">
-      <h2 className="text-sm text-muted-foreground">{t.title}</h2>
+    <Section title={t.title} className="gap-3">
       <p className="min-h-5 text-sm text-muted-foreground">
         {s ? (s.enabled ? t.on(s.model ?? '', s.usedToday, s.dailyLimit) : t.off) : ''}
       </p>
@@ -59,6 +59,6 @@ export function AiSettings() {
           </span>
         </div>
       </form>
-    </section>
+    </Section>
   );
 }

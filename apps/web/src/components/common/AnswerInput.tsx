@@ -39,6 +39,7 @@ export interface AnswerInputProps {
   label: string;
   /** Shows a round send button in the mark's slot while there is something to send. */
   submitLabel?: string;
+  className?: string;
   /** The page focuses the box with this (new question, after a near/other). */
   inputRef?: RefObject<HTMLInputElement | null>;
 }
@@ -55,6 +56,7 @@ export function AnswerInput({
   nudgeKey = 0,
   label,
   submitLabel,
+  className,
   inputRef: outerRef,
 }: AnswerInputProps) {
   const ownRef = useRef<HTMLInputElement>(null);
@@ -116,7 +118,7 @@ export function AnswerInput({
   const mark = state === 'correct' || state === 'near' || state === 'wrong' ? state : null;
 
   return (
-    <div ref={boxRef} className="relative mx-auto w-full max-w-[480px]">
+    <div ref={boxRef} className={cn('relative mx-auto w-full max-w-[480px]', className)}>
       <input
         ref={inputRef}
         type="text"

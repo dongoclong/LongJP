@@ -10,6 +10,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ChoiceList } from '@/components/common/ChoiceList';
 import { JapaneseText } from '@/components/common/JapaneseText';
 import { Kbd, Shortcut } from '@/components/common/Kbd';
+import { Panel } from '@/components/common/Panel';
 import { JlptBadge, RegisterTag } from '@/components/common/RegisterTag';
 import { Button } from '@/components/ui/button';
 import { vi } from '@/i18n/vi';
@@ -102,67 +103,75 @@ export function ReadingPanel({
         </p>
       </div>
 
-      <section aria-label={t.passage}>
-        <JapaneseText className="block whitespace-pre-wrap text-lg leading-loose">
-          {passage.ja.trim()}
-        </JapaneseText>
-      </section>
+      <div className="grid items-start gap-4 lg:grid-cols-[3fr_2fr]">
+        {/* the text stays in view while the questions scroll; a long text scrolls by itself */}
+        <Panel
+          aria-label={t.passage}
+          className="sm:p-8 lg:sticky lg:top-6 lg:max-h-[calc(100dvh-3rem)] lg:overflow-y-auto"
+        >
+          <JapaneseText className="block whitespace-pre-wrap text-lg leading-loose">
+            {passage.ja.trim()}
+          </JapaneseText>
+        </Panel>
 
-      <section aria-label={t.questions} className="flex flex-col gap-4 border-t pt-4">
-        {passage.questions.map((q, n) => {
-          const graded = result?.questions[n] ?? null;
-          return (
-            <div
-              key={q.id}
-              className={cn(
-                'flex flex-col gap-2 border-l-2 pl-3',
-                answering && n === active ? 'border-primary' : 'border-transparent',
-              )}
-            >
-              <p className="flex items-start gap-2">
-                <span className="shrink-0 text-sm text-muted-foreground">{t.question(n + 1)}</span>
-                {/* ○ / × sit on the choice rows (ChoiceList), not repeated here */}
-                <JapaneseText className="flex-1">{q.promptJa}</JapaneseText>
+        <Panel aria-label={t.questions} className="flex flex-col gap-5">
+          {passage.questions.map((q, n) => {
+            const graded = result?.questions[n] ?? null;
+            return (
+              <div
+                key={q.id}
+                className={cn(
+                  'flex flex-col gap-2 border-l-2 pl-3',
+                  answering && n === active ? 'border-tab' : 'border-transparent',
+                )}
+              >
+                <p className="flex items-start gap-2">
+                  <span className="shrink-0 text-sm text-muted-foreground">
+                    {t.question(n + 1)}
+                  </span>
+                  {/* ○ / × sit on the choice rows (ChoiceList), not repeated here */}
+                  <JapaneseText className="flex-1">{q.promptJa}</JapaneseText>
+                </p>
+                <ChoiceList
+                  label={t.choicesOf(n + 1)}
+                  lang="ja"
+                  className="mx-0 max-w-none"
+                  choices={q.choices}
+                  chosen={graded ? graded.chosen : (answers[n] ?? null)}
+                  correct={graded ? graded.answer : null}
+                  disabled={!answering}
+                  hotkeys={answering && n === active}
+                  onChoose={(i) => choose(n, i)}
+                />
+                {graded && graded.chosen === null && (
+                  <p className="text-sm text-muted-foreground">{t.blank}</p>
+                )}
+              </div>
+            );
+          })}
+
+          {submit.isError && <p className="text-sm text-destructive">⚠ {t.error}</p>}
+
+          {result ? (
+            <ResultBlock result={result} onNext={onNext} />
+          ) : (
+            <div className="flex flex-col gap-3 border-t pt-4">
+              <p className="min-h-5 text-sm text-muted-foreground">
+                {blanks > 0 && blanks < total ? t.unanswered(blanks) : ''}
               </p>
-              <ChoiceList
-                label={t.choicesOf(n + 1)}
-                lang="ja"
-                className="mx-0 max-w-none"
-                choices={q.choices}
-                chosen={graded ? graded.chosen : (answers[n] ?? null)}
-                correct={graded ? graded.answer : null}
-                disabled={!answering}
-                hotkeys={answering && n === active}
-                onChoose={(i) => choose(n, i)}
-              />
-              {graded && graded.chosen === null && (
-                <p className="text-sm text-muted-foreground">{t.blank}</p>
-              )}
+              <div className="flex flex-wrap items-center gap-4">
+                <Button disabled={!answering} onClick={() => submit.mutate(elapsed())}>
+                  {submit.isPending ? t.submitting : t.submit} <Kbd className={ON_PRIMARY}>↵</Kbd>
+                </Button>
+                <span className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
+                  <Shortcut keys="1–4" label={t.keys.choose} />
+                  <Shortcut keys="← →" label={t.keys.move} />
+                </span>
+              </div>
             </div>
-          );
-        })}
-      </section>
-
-      {submit.isError && <p className="text-sm text-destructive">⚠ {t.error}</p>}
-
-      {result ? (
-        <ResultBlock result={result} onNext={onNext} />
-      ) : (
-        <div className="flex flex-col gap-3 border-t pt-4">
-          <p className="min-h-5 text-sm text-muted-foreground">
-            {blanks > 0 && blanks < total ? t.unanswered(blanks) : ''}
-          </p>
-          <div className="flex flex-wrap items-center gap-4">
-            <Button disabled={!answering} onClick={() => submit.mutate(elapsed())}>
-              {submit.isPending ? t.submitting : t.submit} <Kbd className={ON_PRIMARY}>↵</Kbd>
-            </Button>
-            <span className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
-              <Shortcut keys="1–4" label={t.keys.choose} />
-              <Shortcut keys="← →" label={t.keys.move} />
-            </span>
-          </div>
-        </div>
-      )}
+          )}
+        </Panel>
+      </div>
     </article>
   );
 }

@@ -263,13 +263,18 @@ Thứ tự trên thẻ từ vựng (specs S20 ý 3): chữ học (Klee One) + c�
 ### 5.5 Các màn khác (nguyên tắc chung)
 
 - **Đầu mỗi tab:** tiêu đề trang + khối màu của vị tab (2.3) chứa việc chính của tab đó và nút chính (vd. Nói: khối Sakura "Shadowing hôm nay"; Đào từ: khối Sora "Dán câu mới").
-- **Item / Rule detail:** một cột đọc trong khối trắng, căn trái, chữ lớn ở đầu, các phần cách nhau bằng đường kẻ Sen + tiêu đề nhỏ.
-- **Stats:** khối Kihada tóm tắt trên cùng; biểu đồ thanh ngang bo tròn theo rule (dài nhất = yếu nhất ở trên), không dùng biểu đồ tròn.
+- **Danh sách và form nằm trong khối trắng có tiêu đề** (`Section`), không để trần trên nền giấy. Hai cột thì mỗi cột xếp độc lập (cột ngắn không để lỗ giữa trang).
+- **Giáo trình:** khối đầu có nút "Tiếp tục: Bài n" + vòng số mục đã học; danh sách bài là các thẻ trắng, 2 cột từ 768px, đọc **từ trên xuống rồi sang cột** (↓ đi xuống); bài đang dở viền màu tab, bài xong số trên nền Matcha.
+- **Một bài:** kanji là lưới ô 田字格; mẹo, từ, ngữ pháp là hàng có nhãn trạng thái (đã vững Matcha · đang học Sora · chờ học Kihada · chưa mở viền + 🔒).
+- **Item / Rule detail:** một khối trắng, căn trái, chữ lớn ở đầu, các phần cách nhau bằng đường kẻ Sen + tiêu đề nhỏ.
+- **Stats:** khối Kihada tóm tắt trên cùng (số câu đúng + vòng %); hai cột khối trắng: mẹo (yếu nhất ở trên), lỗi lặp lại | kỹ năng, cấp, dạng câu; cuối trang là độ phủ mỗi cấp một khối. Thanh ngang bo tròn, nhãn và số ở trên thanh.
+- **Chuỗi ngày:** thẻ tem tháng bên trái, cấp bậc và vé nghỉ phép bên phải.
+- **Đọc hiểu:** bài đọc bên trái (đứng yên khi cuộn câu hỏi), câu hỏi bên phải từ 1024px; mobile xếp dọc.
 - **Speaking / Read-aloud:** văn bản ở giữa trong mặt giấy trắng, nút ghi âm tròn lớn nền Sakura đậm (giữ Space để nói), sóng âm một màu Sakura.
 - **Test trắc nghiệm:** giống Review nhưng 4 lựa chọn là 4 hàng trắng bo `radius-md` có số 1–4 bên trái; đồng hồ đếm ngược là chip góc phải trên (đổi sang Kihada khi còn < 20% thời gian). **Không** hiện ○△× từng câu – chỉ chấm ở màn kết quả.
 - **Kết quả test:** điểm từng phần là thanh ngang có vạch điểm sàn và điểm đỗ; dưới là xu hướng các lần trước (đường một màu Kihada đậm), rồi danh sách câu sai.
 - **Culture:** như trang truyện ngắn trong khối trắng: tiêu đề, đoạn truyện, câu thoại Nhật Noto Sans JP lớn hơn, khối "Bài học" nền Sora nhạt.
-- **Cài đặt:** các nhóm là khối trắng, mỗi dòng một cài đặt có đường kẻ Sen; công tắc bật là Matcha.
+- **Cài đặt:** các nhóm là khối trắng, 2 cột từ 768px, mỗi dòng một cài đặt có đường kẻ Sen; công tắc bật là Matcha.
 - **Trang trống / chưa có dữ liệu:** sticker `ryu-sleeping` + một câu + một nút (nếu có việc để làm).
 
 ---
@@ -282,6 +287,8 @@ Thứ tự trên thẻ từ vựng (specs S20 ý 3): chữ học (Klee One) + c�
 | `Panel` (khối) | `tone="plain"`: Shiro + `shadow-soft` + `radius-lg`; `tone="<vị>"`: nền vị, chữ mực vị, không bóng, `radius-xl` cho khối đầu trang |
 | `Section` | Khối trắng có tiêu đề 18px/600 – chỗ mặc định cho danh sách, biểu mẫu trong trang |
 | `Segmented`, `TabList` | Rãnh mờ bo 22px, ô chọn màu trắng (tối: sáng hơn nền khối một bậc) **trượt** tới lựa chọn mới |
+| `Section` / `EmptyPanel` | Khối trắng có tiêu đề (+ nút nhỏ bên phải) / chỗ trống có Ryū-chan ngủ (5.5) |
+| `AccuracyRow` | Nhãn và "% · đúng/tổng" trên một dòng, thanh 6px bên dưới; chưa đủ dữ liệu thì nhạt |
 | `Slider` | Ô nền trượt dùng chung cho nav và thanh chọn |
 | `Ring` | Vòng tiến độ 5/100 nét tròn đầu, chạy đầy một lần 900ms; bên trong là Ryū-chan hoặc số % |
 | `WeekStrip` | Dải tuần (5.2) |

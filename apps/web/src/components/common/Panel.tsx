@@ -3,6 +3,7 @@
  * with no shadow; the head block of a page uses the bigger radius.
  */
 import type { ComponentProps, ReactNode } from 'react';
+import { RyuChan } from '@/components/streak/Stickers';
 import { cn } from '@/lib/utils';
 import { TONE_SURFACE, type Tone } from './tone';
 import { useTabTone } from './tone-context';
@@ -35,6 +36,29 @@ export function Panel({
       {head && tone && <Wagara tone={tone === 'tab' ? tabTone : tone} />}
       {children}
     </section>
+  );
+}
+
+/** "Nothing here" / "all done" in the place of the content, with the sleeping Ryū-chan (§5.5). */
+export function EmptyPanel({
+  asleep = true,
+  className,
+  children,
+}: {
+  asleep?: boolean;
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <Panel
+      className={cn(
+        'flex min-h-40 flex-col items-center justify-center gap-4 text-center text-muted-foreground',
+        className,
+      )}
+    >
+      {asleep && <RyuChan stage="sleeping" size={88} />}
+      {children}
+    </Panel>
   );
 }
 

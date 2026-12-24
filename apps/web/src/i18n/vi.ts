@@ -489,6 +489,7 @@ export const vi = {
     empty: 'Chưa có câu trả lời nào trong khoảng này.',
     error: 'Không tải được thống kê.',
     correct: (correct: number, answers: number) => `${correct}/${answers}`,
+    total: (correct: number, answers: number) => `${correct} / ${answers} câu đúng`,
     rules: {
       title: 'Theo mẹo · yếu nhất ở trên',
       unranked: 'chưa đủ 5 lần',
@@ -577,6 +578,7 @@ export const vi = {
       light: 'Sáng',
       dark: 'Tối',
     },
+    content: 'Nội dung học',
     system: 'Hệ thống',
     learning: {
       title: 'Học',

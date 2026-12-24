@@ -11,6 +11,7 @@ import { AnswerInput, type AnswerState } from '@/components/common/AnswerInput';
 import { GradeMark } from '@/components/common/GradeMark';
 import { JapaneseText } from '@/components/common/JapaneseText';
 import { Kbd } from '@/components/common/Kbd';
+import { Panel } from '@/components/common/Panel';
 import { JlptBadge, RegisterTag } from '@/components/common/RegisterTag';
 import { Button } from '@/components/ui/button';
 import { vi } from '@/i18n/vi';
@@ -92,7 +93,7 @@ export function ExercisePanel({
   const state: AnswerState = busy ? 'checking' : retry ? 'near' : (verdict ?? 'idle');
 
   return (
-    <section className="flex flex-col gap-5">
+    <Panel className="flex flex-col gap-5 sm:p-8">
       <ExerciseHeader label={t.instruction[exercise.kind]} title={exercise.title}>
         <RegisterTag register={exercise.register} />
         <JlptBadge level={exercise.jlptLevel} />
@@ -161,6 +162,7 @@ export function ExercisePanel({
           nudgeKey={nudge}
           label={label}
           inputRef={inputRef}
+          className="mx-0"
         />
       )}
       {!attempt && (
@@ -192,6 +194,6 @@ export function ExercisePanel({
         )}
         {attempt?.status === 'done' && <DoneLine attempt={attempt} onNext={onNext} />}
       </div>
-    </section>
+    </Panel>
   );
 }
