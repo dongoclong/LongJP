@@ -69,7 +69,9 @@ test('level 1: Space through the sentences, the score, the recording is kept', a
   const history = page.locator('section', {
     has: page.getByRole('heading', { name: 'Các lần trước của bài này' }),
   });
-  await expect(history.getByRole('button', { name: 'Nghe lại' })).toBeVisible();
+  const played = page.waitForResponse((r) => /\/recording\/1$/.test(r.url()));
+  await history.getByRole('button', { name: 'Nghe lại' }).click();
+  expect((await played).ok()).toBe(true);
 
   await page.goto('/settings');
   await expect(page.getByText(/^1 lần đọc/)).toBeVisible();
