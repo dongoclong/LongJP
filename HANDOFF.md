@@ -9,8 +9,8 @@
 - **Milestone:** duyệt nội dung nháp (chốt M7) → rồi **M9 – Hoàn thiện**. M8 đã merge (PR #27, 2026-12-24).
 - **Long giao 2026-12-24:** "bạn đứng làm giáo viên tiếng nhật rồi xem sửa xong tự duyệt => sau đó làm M9 đi" → Claude **được phép** soát, sửa và đặt `reviewed: true` thay Long cho nội dung `ai-draft` hiện có (giữ `source: ai-draft`; đầu file ghi "Claude duyệt thay Long 2026-12-24"). Phải **đọc từng mục**, mục nào không chắc thì để `false` và liệt kê cho Long.
 - **Branch:** `m9-finish` – một PR, mỗi file/mục một commit.
-- **Bước đang làm:** E5 ngân hàng câu hỏi N5, N3, N2 (`content/questions/`, `content/passages/`) – `ai-draft`, `reviewed: false`, mỗi file một commit.
-- **Bước tiếp theo:** E5 (câu hỏi N5, N3, N2) → E6. Long nhắc lại 2026-12-24: "ko cần tôi acpt, cứ auto chủ động làm" → không dừng xin xác nhận từng bước.
+- **Bước đang làm:** E6 kiểm tra toàn bộ (lint, typecheck, test, e2e), xem màn Duyệt với nội dung N2, cập nhật roadmap, mô tả PR.
+- **Bước tiếp theo:** Long mở PR `m9-finish` → `main`; duyệt nội dung nháp mới (mục "Đang chờ Long"). Long nhắc lại 2026-12-24: "ko cần tôi acpt, cứ auto chủ động làm" → không dừng xin xác nhận từng bước.
 
 ## Kế hoạch của bước/task hiện tại
 
@@ -21,7 +21,7 @@ M9 (branch `m9-finish`, một PR, mỗi mục một commit):
 - [x] E2 Thi thử: ngày thi, nhắc đề rút gọn trên Dashboard, đồng hồ từng phần
 - [x] E3 Mục nhỏ: xu hướng điểm test, tham số test kanji, truyện văn hóa chưa đọc (migration mới), "Học nhóm này" cho từ BrSE
 - [x] E4 Read-aloud 3 cấp (specs S21); 8 đề cấp 3 `content/exercises/present.yaml` chờ duyệt
-- [ ] E5 Ngân hàng câu hỏi N5 + N3 + 情報検索 (`ai-draft`)
+- [x] E5 Ngân hàng câu hỏi: N5 62 câu, N3 82, N2 84 + 23 bài đọc mới (có 情報検索 ở cả 3 cấp) – `ai-draft`, `reviewed: false`. Thử trên bản sao đã đặt `reviewed`: đề đầy đủ và rút gọn N5–N2 đều ghép được. Validator chặn lời giải ghi "câu 2" (đề xáo lựa chọn); đã sửa 4 lời giải N4
 - [ ] E6 lint/typecheck/test/e2e, docs, mô tả PR
 - [x] E7a **Dữ liệu N2** (kanji 367, từ 1740, ngữ pháp 127, giáo trình 28 bài, nghĩa Việt nháp 1738 – mọi thứ Claude soạn đều `reviewed: false`; câu hỏi N2 làm cùng E5) ** (Long yêu cầu trong chat 2026-12-24: "làm luôn dữ liệu N2 được ko? theo hệ thống này?") – theo đúng hệ thống N5–N3: kanji/từ từ `content/lists/n2-*` + JMdict, syllabus, giáo trình, nghĩa Việt, ngữ pháp, câu hỏi. Làm sau E1 (dùng chung `aliases.tsv`).
 

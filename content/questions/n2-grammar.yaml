@@ -1,0 +1,320 @@
+# Câu hỏi JLPT N2 – 文法 (specs.md S10, S19 "Chi tiết (g)"): 文法形式の判断, 文の組み立て (★), 文章の文法.
+# Do agent soạn (source: ai-draft, reviewed: false) – không chép đề thi, sách hay website luyện thi. Chưa duyệt thì không vào bài test (S10).
+# `grammar` = điểm ngữ pháp đang hỏi (S10.1: câu sai → thẻ grammar-cloze đến hạn).
+# answer: số thứ tự lựa chọn đúng, từ 1. ★: `order` = số của lựa chọn ở ô 1→4; đáp án là lựa chọn ở ô [★].
+
+# --- 文法形式の判断 (chọn mẫu điền vào chỗ trống) ----------------------------------------
+
+- id: q:n2-bunpou-zaru-wo-enai
+  type: 文法形式の判断
+  jlptLevel: N2
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:zaru-wo-enai
+  sentenceJa: "大雨で交通機関が止まったため、会議は（　）。"
+  choices: ["延期するわけがなかった", "延期せざるを得なかった", "延期しかねなかった", "延期しようがなかった"]
+  answer: 2
+  explanationVi: "～ざるを得ない = buộc phải (する → せざるを得ない). しようがない là không có cách nào hoãn – trái ý."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n2-bunpou-ni-mo-kakawarazu
+  type: 文法形式の判断
+  jlptLevel: N2
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:ni-mo-kakawarazu
+  sentenceJa: "激しい雨（　）、会場には大勢の人が集まった。"
+  choices: ["に応じて", "に従って", "にもかかわらず", "をもとに"]
+  answer: 3
+  explanationVi: "～にもかかわらず = mặc dù. に応じて (tùy theo), に従って (theo), をもとに (dựa trên) không có ý trái ngược."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n2-bunpou-itashikaneru
+  type: 文法形式の判断
+  jlptLevel: N2
+  register: business-spoken
+  tracks: [jlpt, brse]
+  grammar: g:itashikaneru
+  sentenceJa: "申し訳ございませんが、そのご質問にはお答え（　）。"
+  choices: ["いたしかねます", "いたしかねません", "なさりかねます", "になりかねません"]
+  answer: 1
+  explanationVi: "お答えいたしかねます = không thể trả lời (từ chối lịch sự). ～かねません là \"có nguy cơ sẽ\" – ngược hẳn; なさる/になる là tôn kính, không dùng cho mình."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n2-bunpou-gatai
+  type: 文法形式の判断
+  jlptLevel: N2
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:gatai
+  sentenceJa: "長年の友人が会社のお金を盗んだとは、とても信じ（　）。"
+  choices: ["がちだ", "かねない", "得る", "がたい"]
+  answer: 4
+  explanationVi: "信じがたい = khó mà tin nổi. ～がち (hay bị), ～かねない (có nguy cơ), ～得る (có thể) không hợp với とても … (không)."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n2-bunpou-ageku
+  type: 文法形式の判断
+  jlptLevel: N2
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:ageku
+  sentenceJa: "さんざん迷った（　）、結局何も買わずに店を出た。"
+  choices: ["あげく", "とたん", "以上", "かぎり"]
+  answer: 1
+  explanationVi: "～あげく = sau một hồi … rốt cuộc (kết quả không hay)."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n2-bunpou-ijou-wa
+  type: 文法形式の判断
+  jlptLevel: N2
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:ijou-wa
+  sentenceJa: "一度引き受けた（　）、最後まで責任を持ってやります。"
+  choices: ["あげく", "わりに", "とたんに", "以上は"]
+  answer: 4
+  explanationVi: "～以上は = đã … thì nhất định phải."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n2-bunpou-ni-sotte
+  type: 文法形式の判断
+  jlptLevel: N2
+  register: business-spoken
+  tracks: [jlpt, brse]
+  grammar: g:ni-sotte
+  sentenceJa: "お客様のご要望（　）、画面のデザインを修正いたしました。"
+  choices: ["にわたって", "にかけて", "に沿って", "に反して"]
+  answer: 3
+  explanationVi: "要望に沿って = theo đúng mong muốn. に反して là trái với."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n2-bunpou-osore-ga-aru
+  type: 文法形式の判断
+  jlptLevel: N2
+  register: neutral
+  tracks: [jlpt, brse]
+  grammar: g:osore-ga-aru
+  sentenceJa: "この設定のままでは、個人情報が外部に漏れる（　）。"
+  choices: ["ものがある", "恐れがある", "までもない", "ことだ"]
+  answer: 2
+  explanationVi: "～恐れがある = có nguy cơ (việc xấu). ものがある là có cảm giác/ấn tượng."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n2-bunpou-ni-watatte
+  type: 文法形式の判断
+  jlptLevel: N2
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:ni-watatte
+  sentenceJa: "現地での調査は、三か月（　）行われた。"
+  choices: ["に沿って", "にわたって", "につれて", "に際して"]
+  answer: 2
+  explanationVi: "Khoảng thời gian/phạm vi dài: ～にわたって."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n2-bunpou-bakari-ni
+  type: 文法形式の判断
+  jlptLevel: N2
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:bakari-ni
+  sentenceJa: "パスワードを忘れた（　）、期限までに申し込みができなかった。"
+  choices: ["からには", "くせに", "たびに", "ばかりに"]
+  answer: 4
+  explanationVi: "～ばかりに = chỉ vì … mà dẫn tới kết quả xấu. からには là \"đã … thì phải\"."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n2-bunpou-te-kara-de-nai-to
+  type: 文法形式の判断
+  jlptLevel: N2
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:te-kara-de-nai-to
+  sentenceJa: "契約書は、内容をよく確認してから（　）、サインできません。"
+  choices: ["こそ", "といって", "でないと", "ばかりか"]
+  answer: 3
+  explanationVi: "～てからでないと…できない = nếu chưa … thì không thể."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n2-bunpou-kagiri
+  type: 文法形式の判断
+  jlptLevel: N2
+  register: business-spoken
+  tracks: [jlpt, brse]
+  grammar: g:kagiri
+  sentenceJa: "私が知っている（　）、この機能を使っているお客様はいません。"
+  choices: ["限り", "以上", "あまり", "おかげで"]
+  answer: 1
+  explanationVi: "私が知っている限り = theo như tôi biết. 知っている以上 là \"đã biết thì phải\"."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n2-bunpou-ni-tsurete
+  type: 文法形式の判断
+  jlptLevel: N2
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:ni-tsurete
+  sentenceJa: "年を取る（　）、朝早く目が覚めるようになった。"
+  choices: ["に際して", "につれて", "に先立って", "に限って"]
+  answer: 2
+  explanationVi: "～につれて = càng … càng (hai thay đổi song song)."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n2-bunpou-dokoro-dewa-nai
+  type: 文法形式の判断
+  jlptLevel: N2
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:dokoro-dewa-nai
+  sentenceJa: "引っ越しの準備で忙しくて、今は旅行（　）。"
+  choices: ["にほかならない", "に過ぎない", "とは限らない", "どころではない"]
+  answer: 4
+  explanationVi: "～どころではない = không phải lúc để. にほかならない (chính là), に過ぎない (chỉ là)."
+  source: ai-draft
+  reviewed: false
+
+# --- 文の組み立て (xếp câu, chọn phần ở ô ★) ----------------------------------------
+
+- id: q:n2-kumitate-ta-tokoro-de
+  type: 文の組み立て
+  jlptLevel: N2
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:ta-tokoro-de
+  sentenceJa: "今さら[_][_][★][_]とは思えない。"
+  choices: ["もらえる", "謝った", "ところで", "許して"]
+  order: [2, 3, 4, 1]
+  explanationVi: "謝ったところで = dù có xin lỗi; 許してもらえるとは思えない = không nghĩ là được tha thứ."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n2-kumitate-wo-towazu
+  type: 文の組み立て
+  jlptLevel: N2
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:wo-towazu
+  sentenceJa: "この会には、[_][★][_][_]参加できます。"
+  choices: ["問わず", "年齢を", "だれでも", "国籍や"]
+  order: [4, 2, 1, 3]
+  explanationVi: "国籍や年齢を問わず = bất kể quốc tịch hay tuổi tác. ～を問わず đi liền sau danh từ + を."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n2-kumitate-koto-kara
+  type: 文の組み立て
+  jlptLevel: N2
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:koto-kara
+  sentenceJa: "彼は声が[_][_][★][_]あだ名で呼ばれている。"
+  choices: ["大きい", "という", "「スピーカー」", "ことから"]
+  order: [1, 4, 3, 2]
+  explanationVi: "～ことから = vì (nguồn gốc tên gọi). 「スピーカー」というあだ名 = biệt danh \"Cái loa\"."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n2-kumitate-ue-de
+  type: 文の組み立て
+  jlptLevel: N2
+  register: business-spoken
+  tracks: [jlpt, brse]
+  grammar: g:ue-de
+  sentenceJa: "契約の内容を[_][_][★][_]、サインをお願いいたします。"
+  choices: ["いただいた", "よく", "上で", "ご確認"]
+  order: [2, 4, 1, 3]
+  explanationVi: "ご確認いただいた上で = sau khi quý vị đã xem kỹ. Vた + 上で."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n2-kumitate-to-itte-mo
+  type: 文の組み立て
+  jlptLevel: N2
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:to-itte-mo
+  sentenceJa: "料理が[_][_][★][_]作れません。"
+  choices: ["簡単な", "できる", "といっても", "ものしか"]
+  order: [2, 3, 1, 4]
+  explanationVi: "料理ができるといっても = nói là biết nấu nhưng; 簡単なものしか作れない = chỉ nấu được món đơn giản."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n2-kumitate-dokoro-ka
+  type: 文の組み立て
+  jlptLevel: N2
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:dokoro-ka
+  sentenceJa: "人手が足りず、仕事は[_][_][★][_]ばかりだ。"
+  choices: ["増える", "終わる", "逆に", "どころか"]
+  order: [2, 4, 3, 1]
+  explanationVi: "終わるどころか = đừng nói là xong; 逆に増えるばかりだ = ngược lại chỉ có tăng thêm."
+  source: ai-draft
+  reviewed: false
+
+# --- 文章の文法 (điền vào đoạn văn) ----------------------------------------
+
+- id: q:n2-bunshou-shiranai
+  type: 文章の文法
+  jlptLevel: N2
+  register: neutral
+  tracks: [jlpt, brse]
+  title: "「知らない」と言う勇気"
+  passageJa: |
+    仕事を始めたばかりのころ、私は会議で知らない言葉が出てきても、知っている（1）黙っていた。「そんなことも知らないのか」と思われるのが怖かったのだ。
+    ところが、ある日、言葉の意味を確かめなかった（2）、大きな失敗をしてしまった。お客様の言う「画面」と私の考えていた「画面」とが、まったく別のものだったのである。その結果、一週間かけて作ったものを、初めから作り直す（3）。
+    それ以来、わからないことがあれば、その場で聞くようにしている。聞いてみると、実は周りの人もよくわかっていなかった、ということが少なくない。（4）、質問は自分のためだけでなく、みんなのためにもなるのだ。
+    「知らない」と言うのには、確かに勇気がいる。しかし、知らないまま仕事を進める（5）、ずっと小さな恥ではないだろうか。
+  blanks:
+    - choices: ["ふりをして", "あまりに", "からには", "ものなら"]
+      answer: 1
+    - choices: ["からには", "うちに", "ばかりに", "かわりに"]
+      answer: 3
+    - choices: ["ことにしている", "ことになってしまった", "ことはなかった", "に過ぎなかった"]
+      answer: 2
+    - choices: ["ただし", "それとも", "ところで", "つまり"]
+      answer: 4
+    - choices: ["ことに比べれば", "ことによって", "ことをもとに", "ことに加えて"]
+      answer: 1
+  explanationVi: "（1）Làm ra vẻ biết: 知っているふりをして. （2）Chỉ vì không hỏi lại mà hỏng việc → ばかりに. （3）Kết quả ngoài ý muốn → ことになってしまった. （4）Tóm lại ý trước → つまり. （5）So với việc làm mà không hiểu → ことに比べれば."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n2-bunshou-zaitaku
+  type: 文章の文法
+  jlptLevel: N2
+  register: neutral
+  tracks: [jlpt, brse]
+  title: "在宅勤務"
+  passageJa: |
+    在宅勤務を始めて三年になる。初めは、通勤の時間がなくなった（1）、自分の時間が増えたと喜んでいた。実際、朝はゆっくりできるし、家族と食事をする機会も増えた。
+    （2）、困ったこともある。仕事と休みの区別がつきにくいのだ。夜になっても、パソコンが目の前にある（3）、ついメールを見てしまう。気がつけば、会社に通っていたころより長く働いている日もあった。
+    そこで私は、仕事を終える時間に、家の周りを一周することにした。たった十分の散歩だが、歩いているうちに、頭が仕事から離れていくのがわかる。
+    便利な働き方を長く続けるためには、便利さに任せる（4）、自分で区切りを作る工夫が必要なのだと思う。
+  blanks:
+    - choices: ["せいで", "くせに", "おかげで", "あげく"]
+      answer: 3
+    - choices: ["したがって", "その一方で", "すなわち", "それとも"]
+      answer: 2
+    - choices: ["ものの", "としたら", "といっても", "ものだから"]
+      answer: 4
+    - choices: ["のではなく", "だけあって", "以上は", "たびに"]
+      answer: 1
+  explanationVi: "（1）Nhờ vậy (kết quả tốt) → おかげで. （2）Chuyển sang mặt không tốt → その一方で. （3）Lý do khiến lỡ làm (つい～) → ものだから. （4）Không phải A mà B → のではなく."
+  source: ai-draft
+  reviewed: false

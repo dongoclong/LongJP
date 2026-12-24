@@ -33,6 +33,12 @@ describe('bankQuestionSchema', () => {
     expect(issues({ ...q, sentenceJa: 'この部屋はせまいです。' })[0]).toMatch(/^sentenceJa/);
   });
 
+  it('rejects explanations that point at a choice by number (tests shuffle the choices)', () => {
+    const q = byId('q:example-bunmyaku');
+    expect(issues({ ...q, explanationVi: 'Câu 2 cần ひいて.' })[0]).toMatch(/^explanationVi/);
+    expect(issues({ ...q, explanationVi: 'Bị cảm là かぜをひく.' })).toEqual([]);
+  });
+
   it('checks the ★ slots and the order of 文の組み立て', () => {
     const q = byId('q:example-kumitate');
     expect(issues({ ...q, sentenceJa: '[_] [_] [_] [_]' })[0]).toMatch(/^sentenceJa/);

@@ -65,6 +65,9 @@ const base = {
   ...authored,
 };
 
+/** "câu 2", "lựa chọn 3"… */
+const CHOICE_NUMBER = /(?:câu|lựa chọn|đáp án)\s*[1-4](?!\d)/i;
+
 const count = (text: string, part: string) => text.split(part).length - 1;
 
 export const bankQuestionSchema = z
@@ -181,6 +184,9 @@ export const bankQuestionSchema = z
       }
     }
     if (q.word && q.grammar) issue(['grammar'], 'give word or grammar, not both');
+    // tests shuffle the choices, so "câu 2" in the explanation would point at the wrong one
+    if (CHOICE_NUMBER.test(q.explanationVi))
+      issue(['explanationVi'], 'name the choice by its text, not by its number');
   });
 export type BankQuestionContent = z.infer<typeof bankQuestionSchema>;
 

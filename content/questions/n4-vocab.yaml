@@ -251,7 +251,7 @@
     - "おとした　さいふを　こうばんに　届けました。"
     - "毎日　日本語を　届けて　います。"
   answer: 3
-  explanationVi: "届ける = mang/gửi đến nơi: さいふを交番に届ける. Câu 1 cần ひいて, câu 2 cần つけて, câu 4 cần 勉強して."
+  explanationVi: "届ける = mang/gửi đến nơi: さいふを交番に届ける. Bị cảm là かぜを ひく, bật điện là でんきを つける, học tiếng Nhật là 勉強する."
   source: ai-draft
   reviewed: true
 
@@ -268,7 +268,7 @@
     - "先生に　しつもんを　空きました。"
     - "しゅくだいが　空いて、うれしかったです。"
   answer: 2
-  explanationVi: "空く (あく) = trống, còn chỗ: 席が空いている. Câu 1 cần 降って, câu 3 cần しました, câu 4 cần 終わって."
+  explanationVi: "空く (あく) = trống, còn chỗ: 席が空いている. Trời mưa là あめが 降る, hỏi thầy là しつもんを する, xong bài tập là しゅくだいが 終わる."
   source: ai-draft
   reviewed: true
 
@@ -285,7 +285,7 @@
     - "ひっこしの　荷物を　続けました。"
     - "日本語の　勉強を　3年　続けて　います。"
   answer: 4
-  explanationVi: "続ける = tiếp tục (tha động từ, có を): 勉強を続ける. Câu 2 dùng như tự động từ – sai (nếu cần 'tàu dừng' thì 止まって); câu 1, 3 sai nghĩa."
+  explanationVi: "続ける = tiếp tục (tha động từ, có を): 勉強を続ける. でんしゃが 続けて dùng như tự động từ là sai (tàu dừng thì 止まる); mở/đóng cửa là 開ける・閉める, chuyển hành lý là 運ぶ."
   source: ai-draft
   reviewed: true
 
@@ -336,6 +336,6 @@
     - "この　かばんは　失敗な　色です。"
     - "はじめて　ケーキを　作りましたが、失敗しました。"
   answer: 4
-  explanationVi: "失敗する = làm hỏng, thất bại (một việc mình làm): ケーキ作りに失敗. Câu 1 cần なくして; 失敗 không phải tính từ (câu 3) và không tả thời tiết (câu 2)."
+  explanationVi: "失敗する = làm hỏng, thất bại (một việc mình làm): ケーキ作りに失敗. Mất ví là なくす; 失敗 không phải tính từ (không có 失敗な 色) và không tả thời tiết."
   source: ai-draft
   reviewed: true

@@ -1,0 +1,394 @@
+# Câu hỏi JLPT N2 – 文字・語彙 (specs.md S10, S19 "Chi tiết (g)"): 語形成, 文脈規定, 言い換え類義, 用法.
+# Do agent soạn (source: ai-draft, reviewed: false) – không chép đề thi, sách hay website luyện thi. Chưa duyệt thì không vào bài test (S10).
+# `word` lấy đúng form + reading trong content/syllabus (checklist), dùng cho S10.1 (câu sai → thẻ nghĩa đến hạn).
+# Lời giải nói theo nội dung lựa chọn, không theo số thứ tự (đề xáo lựa chọn). answer: số thứ tự lựa chọn đúng, từ 1.
+
+# --- 語形成 (thành phần ghép từ) ----------------------------------------
+
+- id: q:n2-gokeisei-mi-keiken
+  type: 語形成
+  jlptLevel: N2
+  register: neutral
+  tracks: [jlpt]
+  sentenceJa: "この仕事は、（　）経験の人でも応募できます。"
+  choices: ["非", "不", "未", "否"]
+  answer: 3
+  explanationVi: "未経験 = chưa có kinh nghiệm. 未～ là \"chưa\"; 非～, 不～, 否～ là phủ định nhưng không ghép với 経験."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n2-gokeisei-sai-kaihatsu
+  type: 語形成
+  jlptLevel: N2
+  register: neutral
+  tracks: [jlpt]
+  sentenceJa: "駅前の（　）開発が進み、町の様子が大きく変わった。"
+  choices: ["来", "再", "復", "又"]
+  answer: 2
+  explanationVi: "再開発 = tái phát triển, quy hoạch lại. 再～ = làm lại lần nữa."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n2-gokeisei-nenrei-betsu
+  type: 語形成
+  jlptLevel: N2
+  register: neutral
+  tracks: [jlpt]
+  sentenceJa: "アンケートの結果を年齢（　）にまとめた。"
+  choices: ["差", "割", "類", "別"]
+  answer: 4
+  explanationVi: "～別に = chia theo từng (tuổi). 年齢差 là chênh lệch tuổi, không đi với にまとめる theo nghĩa này."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n2-gokeisei-manzoku-do
+  type: 語形成
+  jlptLevel: N2
+  register: neutral
+  tracks: [jlpt]
+  sentenceJa: "この会社は、社員の仕事に対する満足（　）が高い。"
+  choices: ["度", "値", "額", "力"]
+  answer: 1
+  explanationVi: "満足度 = mức độ hài lòng."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n2-gokeisei-wa-fuu
+  type: 語形成
+  jlptLevel: N2
+  register: neutral
+  tracks: [jlpt]
+  sentenceJa: "この店のスパゲッティは、しょうゆを使った和（　）の味だ。"
+  choices: ["風", "状", "型", "類"]
+  answer: 1
+  explanationVi: "和風 = kiểu Nhật. ～風 = theo phong cách."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n2-gokeisei-kou-shuunyuu
+  type: 語形成
+  jlptLevel: N2
+  register: neutral
+  tracks: [jlpt]
+  sentenceJa: "（　）収入の仕事だが、休みがほとんど取れない。"
+  choices: ["上", "高", "良", "優"]
+  answer: 2
+  explanationVi: "高収入 = thu nhập cao. 高～ ghép với 収入, 性能, 品質…"
+  source: ai-draft
+  reviewed: false
+
+# --- 文脈規定 (chọn từ điền vào chỗ trống) ----------------------------------------
+
+- id: q:n2-bunmyaku-ukkari
+  type: 文脈規定
+  jlptLevel: N2
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "うっかり", reading: "うっかり" }
+  sentenceJa: "（　）して、保存する前にファイルを閉じてしまった。"
+  choices: ["うっかり", "しっかり", "ぎっしり", "すっきり"]
+  answer: 1
+  explanationVi: "うっかりする = lơ đãng, sơ ý. ぎっしり (chật ních), すっきり (nhẹ nhõm) không hợp."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n2-bunmyaku-tamaru
+  type: 文脈規定
+  jlptLevel: N2
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "溜まる", reading: "たまる" }
+  sentenceJa: "残業が続いて、ストレスが（　）いる。"
+  choices: ["縮んで", "溜まって", "湿って", "固まって"]
+  answer: 2
+  explanationVi: "ストレスが溜まる = bị dồn stress. 縮む (co lại), 湿る (ẩm), 固まる (đông cứng)."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n2-bunmyaku-shimekiri
+  type: 文脈規定
+  jlptLevel: N2
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "締切", reading: "しめきり" }
+  sentenceJa: "申し込みの（　）は金曜日なので、それまでに書類を提出してください。"
+  choices: ["目印", "用途", "要旨", "締切"]
+  answer: 4
+  explanationVi: "Hạn cuối: 締切. 目印 (dấu nhận biết), 用途 (công dụng), 要旨 (ý chính)."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n2-bunmyaku-tsuuyaku
+  type: 文脈規定
+  jlptLevel: N2
+  register: neutral
+  tracks: [jlpt, brse]
+  word: { form: "通訳", reading: "つうやく" }
+  sentenceJa: "商談では、日本語のできる社員がベトナム語に（　）してくれた。"
+  choices: ["診断", "応対", "通訳", "解散"]
+  answer: 3
+  explanationVi: "Dịch nói: 通訳する. 診断 (chẩn đoán), 応対 (tiếp khách), 解散 (giải tán)."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n2-bunmyaku-hassou
+  type: 文脈規定
+  jlptLevel: N2
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "発想", reading: "はっそう" }
+  sentenceJa: "常識にとらわれない自由な（　）が、新しい商品を生んだ。"
+  choices: ["発想", "発揮", "発行", "発生"]
+  answer: 1
+  explanationVi: "自由な発想 = cách nghĩ tự do, sáng tạo. 発揮 (phát huy), 発行 (phát hành), 発生 (phát sinh)."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n2-bunmyaku-hakki
+  type: 文脈規定
+  jlptLevel: N2
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "発揮", reading: "はっき" }
+  sentenceJa: "新しいチームに移って、彼は実力を十分に（　）した。"
+  choices: ["発明", "発行", "発揮", "発生"]
+  answer: 3
+  explanationVi: "実力を発揮する = phát huy thực lực."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n2-bunmyaku-taisaku
+  type: 文脈規定
+  jlptLevel: N2
+  register: neutral
+  tracks: [jlpt, brse]
+  word: { form: "対策", reading: "たいさく" }
+  sentenceJa: "同じ障害が起きないように、（　）を立てる必要がある。"
+  choices: ["対照", "応対", "体系", "対策"]
+  answer: 4
+  explanationVi: "対策を立てる = lập biện pháp đối phó. 対照 (đối chiếu), 応対 (tiếp khách), 体系 (hệ thống) không đi với を立てる như vậy."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n2-bunmyaku-fukyuu
+  type: 文脈規定
+  jlptLevel: N2
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "普及", reading: "ふきゅう" }
+  sentenceJa: "スマートフォンの（　）によって、人々の生活は大きく変わった。"
+  choices: ["補給", "普及", "接続", "催促"]
+  answer: 2
+  explanationVi: "普及 = phổ cập. 補給 (tiếp tế), 接続 (kết nối), 催促 (thúc giục)."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n2-bunmyaku-oginau
+  type: 文脈規定
+  jlptLevel: N2
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "補う", reading: "おぎなう" }
+  sentenceJa: "人手不足を（　）ために、短期のアルバイトを雇った。"
+  choices: ["抱える", "扱う", "補う", "祝う"]
+  answer: 3
+  explanationVi: "不足を補う = bù chỗ thiếu. 不足を抱える là đang gánh sự thiếu hụt – không phải mục đích."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n2-bunmyaku-gisshiri
+  type: 文脈規定
+  jlptLevel: N2
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "ぎっしり", reading: "ぎっしり" }
+  sentenceJa: "かばんの中には、本や書類が（　）詰まっていた。"
+  choices: ["ずらり", "ぎっしり", "せっせと", "こっそり"]
+  answer: 2
+  explanationVi: "ぎっしり詰まる = nhét chật ních. ずらり là xếp thành hàng dài; せっせと (chăm chỉ), こっそり (lén lút)."
+  source: ai-draft
+  reviewed: false
+
+# --- 言い換え類義 (chọn cách nói gần nghĩa) ----------------------------------------
+
+- id: q:n2-iikae-youyaku
+  type: 言い換え類義
+  jlptLevel: N2
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "漸く", reading: "ようやく" }
+  sentenceJa: "一か月かかって、[[ようやく]]報告書が完成した。"
+  choices: ["すぐに", "さっき", "やっと", "全部"]
+  answer: 3
+  explanationVi: "ようやく = やっと (mãi mới). Có \"一か月かかって\" nên すぐに (ngay) trái nghĩa."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n2-iikae-kanchigai
+  type: 言い換え類義
+  jlptLevel: N2
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "勘違い", reading: "かんちがい" }
+  sentenceJa: "会議は二時からだと[[勘違いしていた]]。"
+  choices: ["間違えて思っていた", "人から聞いていた", "前から知っていた", "はっきり言っていた"]
+  answer: 1
+  explanationVi: "勘違いする = hiểu nhầm = 間違えて思う."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n2-iikae-kutabireru
+  type: 言い換え類義
+  jlptLevel: N2
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "くたびれる", reading: "くたびれる" }
+  sentenceJa: "一日中歩き回って、すっかり[[くたびれた]]。"
+  choices: ["飽きた", "慣れた", "迷った", "疲れた"]
+  answer: 4
+  explanationVi: "くたびれる = 疲れる (mệt lử)."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n2-iikae-tokkuni
+  type: 言い換え類義
+  jlptLevel: N2
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "とっくに", reading: "とっくに" }
+  sentenceJa: "課長なら、[[とっくに]]帰りましたよ。"
+  choices: ["たった今", "ずっと前に", "いつもどおり", "急いで"]
+  answer: 2
+  explanationVi: "とっくに = từ lâu rồi = ずっと前に. たった今 (vừa mới) là ngược nghĩa."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n2-iikae-angai
+  type: 言い換え類義
+  jlptLevel: N2
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "案外", reading: "あんがい" }
+  sentenceJa: "試験は[[案外]]やさしかった。"
+  choices: ["思ったより", "去年より", "いつものように", "全体的に"]
+  answer: 1
+  explanationVi: "案外 = 思ったより (hơn mình nghĩ, bất ngờ)."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n2-iikae-sosokkashii
+  type: 言い換え類義
+  jlptLevel: N2
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "そそっかしい", reading: "そそっかしい" }
+  sentenceJa: "弟は[[そそっかしい]]ところがある。"
+  choices: ["元気が足りない", "やさしさが足りない", "注意が足りない", "経験が足りない"]
+  answer: 3
+  explanationVi: "そそっかしい = hấp tấp, hay sơ suất vì thiếu chú ý."
+  source: ai-draft
+  reviewed: false
+
+# --- 用法 (chọn câu dùng đúng từ) ----------------------------------------
+
+- id: q:n2-youhou-amaru
+  type: 用法
+  jlptLevel: N2
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "余る", reading: "あまる" }
+  targetJa: "余る"
+  choices:
+    - "料理を作りすぎて、半分も余ってしまった。"
+    - "道が込んでいて、約束の時間に十分も余ってしまった。"
+    - "甘い物を食べすぎて、体重が三キロも余ってしまった。"
+    - "急いで降りたので、電車に荷物を余ってしまった。"
+  answer: 1
+  explanationVi: "余る = thừa lại. Trễ giờ là 遅れる, tăng cân là 増える, để quên là 忘れる."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n2-youhou-shucchou
+  type: 用法
+  jlptLevel: N2
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "出張", reading: "しゅっちょう" }
+  targetJa: "出張"
+  choices:
+    - "夏休みに、家族で沖縄へ出張した。"
+    - "父は毎朝八時に家を出張する。"
+    - "来週、打ち合わせのために大阪へ出張する。"
+    - "この電車は、まもなく東京駅を出張します。"
+  answer: 3
+  explanationVi: "出張 = đi công tác. Đi chơi với gia đình là 旅行; ra khỏi nhà là 出る; tàu chạy là 出発."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n2-youhou-aikawarazu
+  type: 用法
+  jlptLevel: N2
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "あいかわらず", reading: "あいかわらず" }
+  targetJa: "あいかわらず"
+  choices:
+    - "昨日までと違って、今日はあいかわらず寒い。"
+    - "あいかわらず来月から、新しい会社で働きます。"
+    - "この町は初めてだったので、あいかわらず道に迷った。"
+    - "十年ぶりに会った先生は、あいかわらずお元気だった。"
+  answer: 4
+  explanationVi: "あいかわらず = vẫn như trước. \"昨日までと違って\", \"初めて\", \"来月から\" đều trái với ý \"vẫn như trước\"."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n2-youhou-katsuyaku
+  type: 用法
+  jlptLevel: N2
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "活躍", reading: "かつやく" }
+  targetJa: "活躍"
+  choices:
+    - "熱があったので、昨日は一日中家で活躍していた。"
+    - "彼女は世界の大会で活躍している選手だ。"
+    - "この時計は、電池で活躍します。"
+    - "週末は、公園のベンチでのんびり活躍した。"
+  answer: 2
+  explanationVi: "活躍 = hoạt động nổi bật, đạt thành tích. Nằm nhà khi ốm là 休む; đồng hồ chạy pin là 動く; thong thả ở công viên là 過ごす."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n2-youhou-saisoku
+  type: 用法
+  jlptLevel: N2
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "催促", reading: "さいそく" }
+  targetJa: "催促"
+  choices:
+    - "貸した本がなかなか返ってこないので、友人に催促した。"
+    - "誕生日のパーティーに、友人を十人催促した。"
+    - "遅れそうだったので、駅まで催促して走った。"
+    - "医者に催促されて、食後に薬を飲んでいる。"
+  answer: 1
+  explanationVi: "催促 = giục làm việc đã hẹn mà chưa làm. Mời dự tiệc là 招待する; chạy vội là 急いで; bác sĩ bảo là 指示される."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n2-youhou-miokuru
+  type: 用法
+  jlptLevel: N2
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "見送る", reading: "みおくる" }
+  targetJa: "見送る"
+  choices:
+    - "窓から、美しい山の景色を見送っていた。"
+    - "資料の間違いを見送って、そのまま印刷してしまった。"
+    - "駅でなくした財布を、交番で見送った。"
+    - "空港まで行って、帰国する友人を見送った。"
+  answer: 4
+  explanationVi: "見送る = tiễn (người đi). Ngắm cảnh là 眺める; bỏ sót lỗi là 見落とす; tìm thấy là 見つける."
+  source: ai-draft
+  reviewed: false
