@@ -1,7 +1,6 @@
 # Ngữ pháp N3 (specs.md S19 "Chi tiết (d)"). Thứ tự = content/syllabus/n3.yaml; bài = content/curriculum/n3.yaml.
-# Toàn bộ là NHÁP do agent soạn (source: ai-draft, reviewed: false): giải thích, câu ví dụ và câu hỏi đều tự soạn,
-# không chép sách. Long đối chiếu rồi sửa và đổi reviewed: true từng điểm (cả từng câu hỏi) – chưa duyệt thì
-# app hiện "chờ nội dung" và không đưa vào Lesson (S8.2).
+# Do agent soạn (source: ai-draft), không chép sách. Claude đọc soát và duyệt thay Long 2026-12-24 (Long giao trong chat).
+# Điểm mới thêm để reviewed: false – chưa duyệt thì app hiện "chờ nội dung" và không đưa vào Lesson (S8.2).
 # Đáp án (accepted): khoảng trắng và dấu câu được bỏ khi chấm; viết cả dạng kanji và dạng kana khi cần.
 
 # --- Bài 1 – Quyết định và quy định -----------------------------------------------------------------------
@@ -28,9 +27,9 @@
       nearMiss:
         - { answer: "ことになりました", hint: "Tự mình quyết → ことにする, không phải ことになる" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:koto-ni-naru
   jlptLevel: N3
@@ -52,9 +51,9 @@
       vi: "Kết quả cuộc họp là dự án sẽ dừng lại."
       accepted: ["ことになりました", "ことになった"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:koto-ni-shite-iru
   jlptLevel: N3
@@ -76,9 +75,9 @@
       vi: "Cuối tuần tôi có lệ không đọc mail công việc."
       accepted: ["ことにしています", "ことにしている"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:koto-ni-natte-iru
   jlptLevel: N3
@@ -100,9 +99,9 @@
       vi: "Ở đây theo quy định là không được hút thuốc."
       accepted: ["ことになっています", "ことになっている"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 2 – Giải thích lý lẽ -----------------------------------------------------------------------------
 
@@ -126,11 +125,11 @@
       vi: "Điều hòa không bật. Thảo nào nóng."
       accepted: ["わけだ", "わけです"]
       nearMiss:
-        - { answer: "はずだ", hint: "Đã biết lý do rồi rút ra \"thảo nào\" → わけだ" }
+        - { answer: "はずだ", hint: "～はずだ cũng có nghĩa \"thảo nào\"; câu này luyện ～わけだ" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:wake-dewa-nai
   jlptLevel: N3
@@ -152,9 +151,9 @@
       vi: "Không phải đồ đắt lúc nào cũng tốt."
       accepted: ["わけではない", "わけではありません", "わけじゃない"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:wake-ga-nai
   jlptLevel: N3
@@ -176,9 +175,9 @@
       vi: "Không đời nào anh ấy nói dối."
       accepted: ["わけがない", "わけない"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:wake-ni-wa-ikanai
   jlptLevel: N3
@@ -199,9 +198,9 @@
       vi: "Vẫn còn bug nên không thể release được."
       accepted: ["わけにはいかない", "わけにはいきません"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 3 – Nghĩa vụ và lẽ đương nhiên -------------------------------------------------------------------
 
@@ -225,9 +224,9 @@
       vi: "Kiểm thử thì nhất định phải làm trước khi chạy thật."
       accepted: ["べきだ", "べきです"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:beki-dewa-nai
   jlptLevel: N3
@@ -249,9 +248,9 @@
       vi: "Không nên nói là đã hiểu điều mình chưa hiểu rõ."
       accepted: ["べきではない", "べきではありません", "べきじゃない"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:hazu-ga-nai
   jlptLevel: N3
@@ -272,9 +271,9 @@
       vi: "Đã khóa rồi nên cửa không thể nào đang mở."
       accepted: ["はずがない", "はずがありません", "はずない"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:mono-da
   jlptLevel: N3
@@ -295,9 +294,9 @@
       vi: "Hồi còn là sinh viên, tối nào tôi cũng hay nói chuyện với bạn."
       accepted: ["ものだ", "ものです", "もんだ"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 4 – Chỉ toàn là ----------------------------------------------------------------------------------
 
@@ -321,9 +320,9 @@
       vi: "Lớp này toàn là đàn ông."
       accepted: ["ばかり"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:te-bakari-iru
   jlptLevel: N3
@@ -340,13 +339,13 @@
     - { ja: "文句を言ってばかりいないで、手伝ってください。", vi: "Đừng chỉ toàn phàn nàn, giúp một tay đi.", register: neutral }
   questions:
     - id: g:te-bakari-iru#q1
-      sentence: "寝て＿＿＿＿＿＿で、全然勉強しない。"
-      vi: "Chỉ toàn ngủ, chẳng học gì cả."
+      sentence: "弟は寝て＿＿＿＿＿、全然勉強しない。"
+      vi: "Em trai tôi chỉ toàn ngủ, chẳng học gì cả."
       accepted: ["ばかりいて"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:bakari-de-naku
   jlptLevel: N3
@@ -367,9 +366,9 @@
       vi: "Vấn đề này không chỉ ảnh hưởng đến đội phát triển mà cả bộ phận kinh doanh."
       accepted: ["ばかりでなく", "だけでなく"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:dake-de-naku
   jlptLevel: N3
@@ -390,9 +389,9 @@
       vi: "Anh ấy không chỉ làm nhanh mà còn ít sai sót."
       accepted: ["だけでなく", "だけじゃなく", "ばかりでなく"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 5 – Trong khoảng thời gian -----------------------------------------------------------------------
 
@@ -416,9 +415,9 @@
       vi: "Tranh thủ ghi lại khi còn nhớ."
       accepted: ["うちに"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:nai-uchi-ni
   jlptLevel: N3
@@ -440,9 +439,9 @@
       vi: "Muốn về đến nhà trước khi trời tối."
       accepted: ["ないうちに"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:aida
   jlptLevel: N3
@@ -463,9 +462,9 @@
       vi: "Suốt buổi họp tôi ghi chép."
       accepted: ["間", "あいだ"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:aida-ni
   jlptLevel: N3
@@ -489,9 +488,9 @@
       nearMiss:
         - { answer: "間", hint: "Một việc xảy ra một lần trong khoảng đó → 間に" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 6 – Đúng lúc -------------------------------------------------------------------------------------
 
@@ -515,9 +514,9 @@
       vi: "Đúng lúc đang làm tài liệu họp thì khách đến."
       accepted: ["ところに", "ところへ"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:tokoro-wo
   jlptLevel: N3
@@ -541,9 +540,9 @@
       nearMiss:
         - { answer: "ところに", hint: "Lời xã giao \"trong lúc… mà làm phiền\" → ところを" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:saichuu-ni
   jlptLevel: N3
@@ -564,9 +563,9 @@
       vi: "Đang giữa cuộc họp thì điện thoại reo."
       accepted: ["最中に", "さいちゅうに"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:totan-ni
   jlptLevel: N3
@@ -587,9 +586,9 @@
       vi: "Vừa đổi cài đặt thì app không chạy nữa."
       accepted: ["とたんに", "とたん"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 7 – Mỗi khi, vừa mới -----------------------------------------------------------------------------
 
@@ -611,9 +610,9 @@
       vi: "Mỗi lần xem ảnh này tôi lại muốn gặp gia đình."
       accepted: ["たびに"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:ka-to-omou-to
   jlptLevel: N3
@@ -634,9 +633,9 @@
       vi: "Em bé vừa khóc xong đã cười rồi."
       accepted: ["かと思うと", "かと思ったら"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:tara-ta-discovery
   jlptLevel: N3
@@ -655,11 +654,11 @@
     - id: g:tara-ta-discovery#q1
       sentence: "窓を開け＿＿、雪が降っていた。"
       vi: "Mở cửa sổ ra thì thấy tuyết đang rơi."
-      accepted: ["たら"]
+      accepted: ["たら", "ると"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:shidai
   jlptLevel: N3
@@ -680,9 +679,9 @@
       vi: "Sửa xong là release ngay."
       accepted: ["次第", "しだい"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 8 – Theo, tùy theo -------------------------------------------------------------------------------
 
@@ -706,9 +705,9 @@
       vi: "Phí thay đổi tùy theo thời gian sử dụng."
       accepted: ["によって"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:ni-yoru
   jlptLevel: N3
@@ -729,9 +728,9 @@
       vi: "Tai nạn do bất cẩn đang tăng."
       accepted: ["による"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:ni-yoru-to
   jlptLevel: N3
@@ -752,9 +751,9 @@
       vi: "Theo tin tức thì tàu đang dừng."
       accepted: ["によると", "によれば"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:ni-yoreba
   jlptLevel: N3
@@ -776,9 +775,9 @@
       vi: "Theo báo thì vật giá lại tăng."
       accepted: ["によれば", "によると"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 9 – Về, đối với ----------------------------------------------------------------------------------
 
@@ -802,9 +801,9 @@
       vi: "Về lỗi này, anh có biết gì không?"
       accepted: ["について", "に関して"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:ni-taishite
   jlptLevel: N3
@@ -826,9 +825,9 @@
       vi: "Đối với câu hỏi đó, tôi đã không trả lời ngay được."
       accepted: ["に対して", "にたいして"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:ni-kanshite
   jlptLevel: N3
@@ -850,9 +849,9 @@
       vi: "Về thời hạn giao hàng, cho phép tôi trao đổi lại."
       accepted: ["に関して", "について"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:wo-megutte
   jlptLevel: N3
@@ -872,9 +871,9 @@
       vi: "Nhiều người đã bàn bạc xoay quanh vấn đề này."
       accepted: ["をめぐって"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 10 – Với tư cách, so với -------------------------------------------------------------------------
 
@@ -896,9 +895,9 @@
       vi: "Anh ấy tham gia cuộc họp với tư cách thông dịch."
       accepted: ["として"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:ni-totte
   jlptLevel: N3
@@ -922,9 +921,9 @@
       nearMiss:
         - { answer: "に対して", hint: "Đánh giá \"đối với ai thì…\" → にとって" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:ni-shite-wa
   jlptLevel: N3
@@ -939,16 +938,18 @@
   confusableWith: ["g:wari-ni"]
   examples:
     - { ja: "初めてにしては、上手にできましたね。", vi: "Lần đầu mà làm vậy là giỏi đấy.", register: neutral }
-    - { ja: "彼は日本に一年しかいないにしては、日本語がうまい。", vi: "Mới ở Nhật một năm mà tiếng Nhật anh ấy giỏi.", register: neutral }
+    - { ja: "彼は日本に来て一年にしては、日本語がうまい。", vi: "Mới sang Nhật một năm mà tiếng Nhật của anh ấy giỏi thật.", register: neutral }
   questions:
     - id: g:ni-shite-wa#q1
       sentence: "12月＿＿＿＿＿、今日は暖かい。"
       vi: "Tháng 12 mà hôm nay ấm thật."
       accepted: ["にしては"]
+      nearMiss:
+        - { answer: "なのに", hint: "12月なのに cũng đúng nghĩa; câu này luyện ～にしては" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:wari-ni
   jlptLevel: N3
@@ -968,11 +969,13 @@
     - id: g:wari-ni#q1
       sentence: "この仕事は大変な＿＿＿＿、給料が安い。"
       vi: "Công việc này vất vả vậy mà lương thấp."
-      accepted: ["わりに"]
+      accepted: ["わりに", "割に", "わりには", "割には"]
+      nearMiss:
+        - { answer: "のに", hint: "大変なのに cũng đúng nghĩa; so mức độ không tương xứng → わりに" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 11 – Giữ nguyên trạng thái -----------------------------------------------------------------------
 
@@ -994,11 +997,11 @@
     - id: g:mama#q1
       sentence: "窓を開けた＿＿＿出かけてしまった。"
       vi: "Tôi lỡ ra ngoài mà vẫn để cửa sổ mở."
-      accepted: ["まま"]
+      accepted: ["まま", "ままで"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:ppanashi
   jlptLevel: N3
@@ -1020,9 +1023,9 @@
       vi: "Để tivi bật đó mà ngủ."
       accepted: ["っぱなし"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:doori
   jlptLevel: N3
@@ -1042,9 +1045,9 @@
       vi: "Dự án đang tiến triển đúng như dự kiến."
       accepted: ["どおりに", "どおり", "通りに", "通り"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:you-ni-as
   jlptLevel: N3
@@ -1063,11 +1066,11 @@
     - id: g:you-ni-as#q1
       sentence: "メールに書いた＿＿＿＿、締め切りは金曜日です。"
       vi: "Như tôi đã viết trong mail, hạn chót là thứ Sáu."
-      accepted: ["ように"]
+      accepted: ["ように", "とおり", "通り", "とおりに", "通りに"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 12 – Có vẻ giống ---------------------------------------------------------------------------------
 
@@ -1091,9 +1094,9 @@
       vi: "Bộ đồ này trông hơi rẻ tiền."
       accepted: ["っぽく"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:rashii-typical
   jlptLevel: N3
@@ -1115,9 +1118,9 @@
       vi: "Hãy mặc quần áo cho ra dáng học sinh hơn."
       accepted: ["らしい"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:mitai-like
   jlptLevel: N3
@@ -1139,9 +1142,9 @@
       vi: "Cô ấy nói tiếng Nhật như người Nhật."
       accepted: ["みたいに", "のように"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:you-ni-mieru
   jlptLevel: N3
@@ -1161,9 +1164,9 @@
       vi: "Anh Tanaka trông như đang giận."
       accepted: ["ように見える", "ように見えます"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 13 – Nhân tiện, thay vì --------------------------------------------------------------------------
 
@@ -1185,9 +1188,9 @@
       vi: "Tiện đi bưu điện tôi ghé ngân hàng luôn."
       accepted: ["ついでに"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:kawari-ni
   jlptLevel: N3
@@ -1207,9 +1210,9 @@
       vi: "Hôm nay tôi sẽ giải thích thay anh Tanaka."
       accepted: ["かわりに", "代わりに"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:ippou-de
   jlptLevel: N3
@@ -1230,9 +1233,9 @@
       vi: "Thành phố thì tiện, mặt khác vật giá cao."
       accepted: ["一方で", "いっぽうで", "反面"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:hanmen
   jlptLevel: N3
@@ -1254,9 +1257,9 @@
       vi: "Sống một mình thì tự do, nhưng ngược lại cũng có lúc cô đơn."
       accepted: ["反面", "はんめん", "一方で"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 14 – Ngay cả -------------------------------------------------------------------------------------
 
@@ -1279,9 +1282,9 @@
       vi: "Mệt đến mức ngay cả đứng cũng không nổi."
       accepted: ["さえ", "すら"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:sae-ba
   jlptLevel: N3
@@ -1302,9 +1305,9 @@
       vi: "Chỉ cần biết mật khẩu là đăng nhập được."
       accepted: ["さえ"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:koso
   jlptLevel: N3
@@ -1325,9 +1328,9 @@
       vi: "A: Cảm ơn anh. B: Không, chính tôi mới phải cảm ơn."
       accepted: ["こそ"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:de-sae
   jlptLevel: N3
@@ -1348,9 +1351,9 @@
       vi: "Ngay cả người kỳ cựu cũng không biết nguyên nhân bug này."
       accepted: ["でさえ", "でも"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 15 – Mức độ --------------------------------------------------------------------------------------
 
@@ -1373,9 +1376,9 @@
       vi: "Chân đau đến mức không đi được."
       accepted: ["ほど", "くらい", "ぐらい"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:hodo-nai
   jlptLevel: N3
@@ -1396,9 +1399,9 @@
       vi: "Osaka không đông người bằng Tokyo."
       accepted: ["ほど"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:kurai
   jlptLevel: N3
@@ -1420,9 +1423,9 @@
       vi: "Ít nhất thì hãy liên lạc chứ."
       accepted: ["ぐらい", "くらい"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:hodo-wa-nai
   jlptLevel: N3
@@ -1444,9 +1447,9 @@
       vi: "Không có thời gian nào vui bằng thời gian ở bên gia đình."
       accepted: ["ほど"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 16 – Ý định và giả vờ ----------------------------------------------------------------------------
 
@@ -1470,9 +1473,9 @@
       vi: "Tôi cố mở cửa nhưng không mở được."
       accepted: ["ようとした"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:you-to-shinai
   jlptLevel: N3
@@ -1494,9 +1497,9 @@
       vi: "Nói bao nhiêu lần anh ta cũng không chịu nghe."
       accepted: ["うとしない", "うとしません"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:furi-wo-suru
   jlptLevel: N3
@@ -1512,13 +1515,13 @@
     - { ja: "彼は寝たふりをしている。", vi: "Cậu ấy đang giả vờ ngủ.", register: neutral }
   questions:
     - id: g:furi-wo-suru#q1
-      sentence: "彼女は私を見て、見えない＿＿＿＿＿した。"
-      vi: "Cô ấy thấy tôi mà giả vờ không thấy."
+      sentence: "彼女は私を見て、気づかない＿＿＿＿＿した。"
+      vi: "Cô ấy nhìn thấy tôi mà giả vờ không nhận ra."
       accepted: ["ふりを"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:tsumori-de
   jlptLevel: N3
@@ -1539,9 +1542,9 @@
       vi: "Tôi tưởng là đã test rồi, nhưng kiểm tra chưa đủ."
       accepted: ["つもり"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 17 – Sai khiến và xin phép -----------------------------------------------------------------------
 
@@ -1564,9 +1567,9 @@
       vi: "Hôm qua tôi bị trưởng phòng bắt chờ tận 3 tiếng."
       accepted: ["された", "せられた"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:sasete-morau
   jlptLevel: N3
@@ -1587,9 +1590,9 @@
       vi: "Vì bị sốt nên tôi đã được cho nghỉ làm."
       accepted: ["せてもらった", "せてもらいました", "せていただきました"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:sasete-kudasai
   jlptLevel: N3
@@ -1611,9 +1614,9 @@
       vi: "Xin lỗi, cho tôi hỏi một chút."
       accepted: ["せてください"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:sasete-oku
   jlptLevel: N3
@@ -1633,9 +1636,9 @@
       vi: "Nếu mệt thì cứ để (cậu ấy) nghỉ."
       accepted: ["せておいて"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 18 – Chỉ còn cách --------------------------------------------------------------------------------
 
@@ -1658,9 +1661,9 @@
       vi: "Hết xe buýt rồi nên đành về bằng taxi."
       accepted: ["しかない", "しかありません"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:hoka-nai
   jlptLevel: N3
@@ -1681,9 +1684,9 @@
       vi: "Vì là việc mình tự quyết nên chỉ còn cách làm đến cùng."
       accepted: ["ほかない", "しかない", "ほかはない"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:nai-koto-wa-nai
   jlptLevel: N3
@@ -1704,9 +1707,9 @@
       vi: "Chữ kanji này không phải không đọc được, nhưng tôi không tự tin."
       accepted: ["ないことはない"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:te-mo-kamawanai
   jlptLevel: N3
@@ -1726,9 +1729,9 @@
       vi: "Tôi ngồi đây có được không ạ?"
       accepted: ["てもかまいません", "てもいいです"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 19 – Truyền đạt thông tin ------------------------------------------------------------------------
 
@@ -1752,9 +1755,9 @@
       vi: "Test qua hết rồi. Tức là có thể release."
       accepted: ["ということだ", "ということです"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:to-no-koto-da
   jlptLevel: N3
@@ -1776,9 +1779,9 @@
       vi: "Trưởng phòng nhắn là buổi chiều sẽ ra ngoài."
       accepted: ["とのことです", "とのことだ", "ということです"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:tte
   jlptLevel: N3
@@ -1800,9 +1803,9 @@
       vi: "Nghe nói anh Yamada tuần sau cưới."
       accepted: ["って", "んだって"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:to-iu-naming
   jlptLevel: N3
@@ -1822,9 +1825,9 @@
       vi: "Đây là món ăn tên là \"sushi\"."
       accepted: ["という", "っていう"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 20 – Suy đoán ------------------------------------------------------------------------------------
 
@@ -1846,11 +1849,11 @@
     - id: g:rashii-hearsay#q1
       sentence: "噂では、部長が変わる＿＿＿＿。"
       vi: "Nghe đồn thì trưởng phòng sẽ thay."
-      accepted: ["らしい", "そうだ"]
+      accepted: ["らしい", "そうだ", "らしいです", "そうです"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:you-da-guess
   jlptLevel: N3
@@ -1872,9 +1875,9 @@
       vi: "Có vẻ hôm nay trưởng phòng bận."
       accepted: ["ようです", "ようだ", "みたいです", "みたいだ"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:ni-chigainai
   jlptLevel: N3
@@ -1894,9 +1897,9 @@
       vi: "Anh ấy vui thế kia thì chắc chắn là đã đỗ."
       accepted: ["に違いない", "にちがいない"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:to-wa-kagiranai
   jlptLevel: N3
@@ -1916,9 +1919,9 @@
       vi: "Không phải người Nhật nào cũng giỏi kính ngữ."
       accepted: ["とは限らない", "とはかぎらない", "とは限りません"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 21 – Giả định ------------------------------------------------------------------------------------
 
@@ -1942,9 +1945,9 @@
       vi: "Giả sử nguyên nhân là mạng thì không sửa ngay được."
       accepted: ["としたら", "とすれば", "とすると"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:to-sureba
   jlptLevel: N3
@@ -1965,9 +1968,9 @@
       vi: "Nếu họp xong lúc 3 giờ thì kịp chuyến shinkansen 4 giờ."
       accepted: ["とすれば", "としたら", "とすると"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:ba-noni
   jlptLevel: N3
@@ -1988,9 +1991,9 @@
       vi: "Giá mà hôm qua đã sao lưu thì dữ liệu đã không mất."
       accepted: ["のに"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:nai-to
   jlptLevel: N3
@@ -2009,11 +2012,11 @@
     - id: g:nai-to#q1
       sentence: "会議の資料、早く作ら＿＿＿。"
       vi: "Phải làm tài liệu họp nhanh thôi."
-      accepted: ["ないと", "なきゃ"]
+      accepted: ["ないと", "なきゃ", "なくちゃ"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 22 – Nhượng bộ -----------------------------------------------------------------------------------
 
@@ -2035,9 +2038,9 @@
       vi: "Cho dù trời mưa thì trận đấu vẫn diễn ra."
       accepted: ["たとえ"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:nagara-mo
   jlptLevel: N3
@@ -2057,9 +2060,9 @@
       vi: "Rất tiếc nhưng lần này tôi không thể tham gia."
       accepted: ["ながら"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:kuse-ni
   jlptLevel: N3
@@ -2079,10 +2082,12 @@
       sentence: "知っている＿＿＿＿、教えてくれなかった。"
       vi: "Biết vậy mà không chịu nói cho tôi."
       accepted: ["くせに"]
+      nearMiss:
+        - { answer: "のに", hint: "のに chỉ là \"vậy mà\"; giọng trách móc → くせに" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:ni-shite-mo
   jlptLevel: N3
@@ -2102,9 +2107,9 @@
       vi: "Dù không đi thì cũng nên trả lời."
       accepted: ["にしても", "としても"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 23 – Liệt kê, ví dụ ------------------------------------------------------------------------------
 
@@ -2126,9 +2131,9 @@
       vi: "Cuộc họp nói về nào là lịch, nào là ngân sách."
       accepted: ["とか"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:yara-yara
   jlptLevel: N3
@@ -2148,9 +2153,9 @@
       vi: "Tuần này nào là họp nào là công tác, bận lắm."
       accepted: ["やら"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:nado-nanka
   jlptLevel: N3
@@ -2171,9 +2176,9 @@
       vi: "Đừng có chơi game suốt thế, học đi."
       accepted: ["なんか", "など"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:to-iu-ka
   jlptLevel: N3
@@ -2194,9 +2199,9 @@
       vi: "Người đó nói là trầm hay hiền nhỉ."
       accepted: ["というか"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 24 – Biến đổi dần --------------------------------------------------------------------------------
 
@@ -2220,9 +2225,9 @@
       vi: "Từ giờ tôi sẽ tiếp tục học tiếng Nhật."
       accepted: ["ていきます", "ていく"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:te-kuru-change
   jlptLevel: N3
@@ -2244,9 +2249,9 @@
       vi: "Dạo này tôi đã quen dần với công việc."
       accepted: ["てきた", "てきました"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:tsutsu-aru
   jlptLevel: N3
@@ -2266,9 +2271,9 @@
       vi: "Dân số thị trấn này đang dần giảm."
       accepted: ["つつある"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:ippou-da
   jlptLevel: N3
@@ -2288,9 +2293,9 @@
       vi: "Số bug cứ ngày càng tăng."
       accepted: ["一方だ", "いっぽうだ", "一方です"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 25 – Hoàn thành và bắt đầu -----------------------------------------------------------------------
 
@@ -2313,9 +2318,9 @@
       vi: "Tôi lỡ làm mất ví rồi."
       accepted: ["てしまった", "てしまいました", "ちゃった"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:kiru
   jlptLevel: N3
@@ -2335,9 +2340,9 @@
       vi: "Đã chạy trọn 42 km đến cuối."
       accepted: ["きった", "きりました"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:kakeru
   jlptLevel: N3
@@ -2357,9 +2362,9 @@
       vi: "Tôi đã lưu lại tài liệu đang làm dở."
       accepted: ["かけ"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:dasu
   jlptLevel: N3
@@ -2379,9 +2384,9 @@
       vi: "Nghe chuyện, mọi người phá lên cười."
       accepted: ["出した", "だした"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 26 – Kính ngữ trong công việc --------------------------------------------------------------------
 
@@ -2407,9 +2412,9 @@
       nearMiss:
         - { answer: "せてもらいます", hint: "Với cấp trên/khách → させていただきます" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:o-kudasai
   jlptLevel: N3
@@ -2431,15 +2436,15 @@
       vi: "Mời anh ngồi ghế này."
       accepted: ["ください"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
     - id: g:o-kudasai#q2
       sentence: "ご不明な点があれば、ご連絡＿＿＿＿＿。"
       vi: "Nếu có điểm nào chưa rõ xin vui lòng liên lạc."
       accepted: ["ください"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:go-itashimasu
   jlptLevel: N3
@@ -2463,9 +2468,9 @@
       nearMiss:
         - { answer: "します", hint: "Gửi cho khách → khiêm nhường mạnh: お送りいたします" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:de-gozaimasu
   jlptLevel: N3
@@ -2486,9 +2491,9 @@
       vi: "Tôi là Tanaka, người phụ trách ạ."
       accepted: ["でございます"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 27 – Văn viết trang trọng ------------------------------------------------------------------------
 
@@ -2511,9 +2516,9 @@
       vi: "Việc kiểm tra giá trị nhập là bắt buộc."
       accepted: ["である"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:zu-ni
   jlptLevel: N3
@@ -2533,9 +2538,9 @@
       vi: "Hãy đọc câu này mà không dùng từ điển."
       accepted: ["ずに", "ないで"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:ni-tsuki
   jlptLevel: N3
@@ -2555,9 +2560,9 @@
       vi: "Vì đang bảo trì nên không thể sử dụng."
       accepted: ["につき", "のため"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:tame-reason
   jlptLevel: N3
@@ -2579,9 +2584,9 @@
       vi: "Do cập nhật hệ thống, ngày mai không thể sử dụng."
       accepted: ["ため", "ために"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 28 – Từ nối trong văn bản ------------------------------------------------------------------------
 
@@ -2604,9 +2609,9 @@
       vi: "Spec đã thay đổi. Vì vậy chúng tôi sẽ xem lại lịch."
       accepted: ["そのため", "したがって"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:sore-nanoni
   jlptLevel: N3
@@ -2626,9 +2631,9 @@
       vi: "Tôi đến đúng giờ hẹn. Vậy mà không ai đến."
       accepted: ["それなのに", "なのに"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:tokoroga
   jlptLevel: N3
@@ -2649,9 +2654,9 @@
       vi: "Tưởng là xong ngay. Thế nhưng vấn đề cứ lần lượt xuất hiện."
       accepted: ["ところが"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:soretomo
   jlptLevel: N3
@@ -2672,9 +2677,9 @@
       vi: "Hôm nay gửi ạ? Hay là ngày mai cũng được?"
       accepted: ["それとも"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 29 – Văn nói tự nhiên ----------------------------------------------------------------------------
 
@@ -2696,9 +2701,9 @@
       vi: "Câu trả lời này đúng không nhỉ."
       accepted: ["かな"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:ja-nai-ka
   jlptLevel: N3
@@ -2719,9 +2724,9 @@
       vi: "Hôm qua tôi đã giải thích rõ rồi còn gì."
       accepted: ["じゃないか", "ではないか", "じゃない"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:kke
   jlptLevel: N3
@@ -2741,9 +2746,9 @@
       vi: "Hạn chót là thứ Sáu nhỉ?"
       accepted: ["っけ"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:n-ja-nai
   jlptLevel: N3
@@ -2764,9 +2769,9 @@
       vi: "Chờ thêm chút nữa thì hơn đấy nhỉ?"
       accepted: ["んじゃない", "んじゃないか", "のではないか"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 30 – Ngữ pháp văn bản spec (BrSE) ----------------------------------------------------------------
 
@@ -2788,9 +2793,9 @@
       vi: "Hãy tạo test case dựa trên bản spec."
       accepted: ["に基づいて", "にもとづいて"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:ni-tomonai
   jlptLevel: N3
@@ -2798,7 +2803,7 @@
   tracks: [jlpt, brse]
   register: formal-written
   pattern: "～に伴い"
-  structure: "N／V辞書形 ＋ の ＋ に伴い（伴って）"
+  structure: "N ＋ に伴い（伴って）／V辞書形 ＋ の ＋ に伴い"
   explanationVi: >
     Cùng với, kéo theo (một thay đổi kéo theo thay đổi khác) – thông báo, văn bản công việc: システム移行に伴い….
   examples:
@@ -2810,9 +2815,9 @@
       vi: "Kéo theo việc thay đổi spec, chúng tôi sẽ điều chỉnh lịch."
       accepted: ["に伴い", "に伴って", "にともない", "にともなって"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:ni-oite
   jlptLevel: N3
@@ -2832,9 +2837,9 @@
       vi: "Cuộc họp sẽ được tổ chức tại trụ sở chính."
       accepted: ["において", "で"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:mono-to-suru
   jlptLevel: N3
@@ -2854,6 +2859,6 @@
       vi: "Quy định mật khẩu đặt từ 8 ký tự trở lên."
       accepted: ["ものとする"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
