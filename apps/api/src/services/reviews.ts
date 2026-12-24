@@ -18,7 +18,7 @@ import {
 import { and, asc, desc, eq, inArray, lte } from 'drizzle-orm';
 import type { ServiceContext } from '../context';
 import { AppError } from '../errors';
-import { openExtraCards } from './cards';
+import { isRetiredCard, openExtraCards } from './cards';
 import { buildQuestion, type CardRef, checkContextFor, type Question, rulesOf } from './questions';
 import { ratingValue, type SrsState, schedule } from './srs';
 import { solidItemIds, syncItemProgress } from './unlock';
@@ -283,7 +283,7 @@ export function overrideReview(ctx: ServiceContext, logId: number) {
 
 /**
  * Cards whose item is gone from content.db or deprecated → suspended (specs.md S6); they come
- * back if the item returns. Runs at startup.
+ * back if the item returns. So are cards an item no longer has (S5). Runs at startup.
  */
 export function syncSuspendedCards(ctx: ServiceContext): {
   suspended: string[];
@@ -293,7 +293,7 @@ export function syncSuspendedCards(ctx: ServiceContext): {
   const cards = ctx.user.select().from(userSchema.cards).all();
   ctx.user.transaction((tx) => {
     for (const c of cards) {
-      const ok = ctx.index.isLearnable(c.itemId);
+      const ok = ctx.index.isLearnable(c.itemId) && !isRetiredCard(ctx, c);
       if (ok === !c.suspended) continue;
       tx.update(userSchema.cards)
         .set({ suspended: !ok })

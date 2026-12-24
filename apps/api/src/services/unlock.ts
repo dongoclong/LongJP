@@ -4,7 +4,7 @@
  * moves forward: locked → available → learning → learned.
  */
 import { userSchema } from '@nihongo/db';
-import { CARD_TYPES, type CardType, type ItemStatus } from '@nihongo/shared';
+import { type CardType, type ItemStatus, isCoreCard } from '@nihongo/shared';
 import { eq } from 'drizzle-orm';
 import type { ServiceContext } from '../context';
 import { getLearningSettings } from './settings';
@@ -23,8 +23,9 @@ export const isCardSolid = (card: CardSolidity, thresholdDays: number): boolean 
 export function isItemSolid(
   cards: (CardSolidity & { cardType: CardType })[],
   thresholdDays: number,
+  kanaWord = false,
 ): boolean {
-  const core = cards.filter((c) => CARD_TYPES[c.cardType].core);
+  const core = cards.filter((c) => isCoreCard(c.cardType, kanaWord));
   return core.length > 0 && core.every((c) => isCardSolid(c, thresholdDays));
 }
 
@@ -55,7 +56,9 @@ export function solidItemIds(ctx: ServiceContext, thresholdDays?: number): Set<s
     byItem.set(c.itemId, list);
   }
   const solid = new Set<string>();
-  for (const [itemId, cards] of byItem) if (isItemSolid(cards, threshold)) solid.add(itemId);
+  for (const [itemId, cards] of byItem) {
+    if (isItemSolid(cards, threshold, ctx.index.kanaWords.has(itemId))) solid.add(itemId);
+  }
   return solid;
 }
 

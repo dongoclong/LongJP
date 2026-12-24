@@ -86,8 +86,8 @@
   --primary-edge: #2f6b4f;
   --grid-paper: #25201d;
   --grid-line: #4a403b;
-  --shadow-soft: none;
-  --shadow-small: none;
+  --shadow-soft: 0 0 #0000; /* not `none`: that would void the focus ring next to it */
+  --shadow-small: 0 0 #0000;
 
   color-scheme: dark;
 }
@@ -127,8 +127,8 @@
     --primary-edge: #2f6b4f;
     --grid-paper: #25201d;
     --grid-line: #4a403b;
-    --shadow-soft: none;
-    --shadow-small: none;
+    --shadow-soft: 0 0 #0000; /* not `none`: that would void the focus ring next to it */
+    --shadow-small: 0 0 #0000;
 
     color-scheme: dark;
   }
@@ -153,6 +153,7 @@
 
   /* app tokens (§10) */
   --mark: var(--shu);
+  --segment-track: light-dark(rgb(255 255 255 / 0.5), rgb(0 0 0 / 0.24));
   /* the open tab's flavor (§2.3) – AppLayout sets data-tone, Matcha by default */
   --tab-bg: var(--matcha-bg);
   --tab-ink: var(--matcha-ink);
@@ -179,6 +180,10 @@
   --dur-fast: 120ms;
   --dur-base: 180ms;
   --dur-mark: 260ms;
+  --dur-bar: 600ms;
+  /* ends softly past the target: the sliding highlight and small pops */
+  --ease-spring: cubic-bezier(0.3, 1.25, 0.4, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 [data-tone="sakura"] {
@@ -212,5 +217,6 @@
     --dur-fast: 0ms;
     --dur-base: 0ms;
     --dur-mark: 0ms;
+    --dur-bar: 0ms;
   }
 }

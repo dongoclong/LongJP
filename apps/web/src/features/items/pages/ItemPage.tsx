@@ -2,7 +2,7 @@
 import { useParams } from 'react-router';
 import { DetailSkeleton } from '@/components/common/Skeleton';
 import { ItemProgress } from '@/components/item/ItemProgress';
-import { ItemBody, ItemHeading, ItemLink, Section } from '@/components/item/ItemView';
+import { ItemLink, ItemSheet, Section } from '@/components/item/ItemView';
 import { vi } from '@/i18n/vi';
 import { useItemQuery } from '../hooks/useItem';
 
@@ -17,9 +17,8 @@ export function ItemPage() {
   const d = item.data;
 
   return (
-    <article className="flex max-w-[70ch] flex-col gap-6">
-      <ItemHeading item={d} />
-      <ItemBody item={d} />
+    <article className="flex flex-col gap-6 rounded-xl bg-card p-5 shadow-soft sm:p-8">
+      <ItemSheet item={d} />
       {d.rules.length > 0 && (
         <Section title={t.rules}>
           <ul className="flex flex-col divide-y">

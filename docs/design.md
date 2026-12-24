@@ -4,7 +4,7 @@
 > Đọc cùng `docs/business.md` mục 11 (danh sách màn hình) và skill `frontend-dev`.
 > **Mockup** (Claude Design canvas, chỉ chủ tài khoản mở được): https://claude.ai/artifact/AvAbGd2SoNrYBV8DRvRcVc – hàng **D** (Dashboard desktop + mobile, Ôn mobile) là bản Long duyệt; hàng **E/F** vẽ lại các tab (Ôn, Giáo trình, Nói, Đọc, Viết, Thống kê, Đào từ, Cài đặt). Hàng A/B/C là các hướng đã loại. Mockup và file này phải khớp nhau; lệch thì file này thắng, rồi sửa mockup.
 
-Cập nhật lần cuối: 2026-12-23 – làm mới toàn bộ giao diện: **bố cục A + màu B "桜×抹茶"** (Long chốt và duyệt bản D 2026-12-23). Bản cũ "vở chàm" xem git history.
+Cập nhật lần cuối: 2026-12-24 – M8 đánh bóng (họa tiết 和柄 §2.4, một bề ngang §5.1, vòng ngày + dải tuần §5.2, chuyển động §7.1; agent chọn chi tiết, chờ Long xem). 2026-12-23 – làm mới toàn bộ giao diện: **bố cục A + màu B "桜×抹茶"** (Long chốt và duyệt bản D 2026-12-23). Bản cũ "vở chàm" xem git history.
 
 ---
 
@@ -17,6 +17,7 @@ Long ngồi học mỗi ngày, nên app phải **dễ chịu, có màu, có nh�
 - **Giấy washi ấm** (`#FBF6F1`) làm nền, các khối trắng nổi lên bằng **bóng mềm** màu nâu ấm.
 - **Matcha (抹茶)** là màu chính: nút chính, việc hôm nay, tiến độ.
 - **Mỗi kỹ năng/tab một màu pastel** (mục 2.3) để nhìn là biết mình đang ở đâu: Nói hồng anh đào, Đọc tím hoa tử đằng, Thống kê vàng hoa hoàng bá, Đào từ xanh trời.
+- **Giấy gói hoa văn 和柄** in rất nhạt trên khối đầu trang – mỗi tab một họa tiết (mục 2.4), như nắp hộp bánh.
 - **Font kiểu sách giáo khoa (Klee One)** cho chữ đang học, ô **田字格** sau kanji to – giữ từ bản cũ.
 - **Bút đỏ chấm bài** ○ △ × (Shu) – vẫn là thứ duy nhất màu đỏ trong app.
 
@@ -92,6 +93,19 @@ Màu tab dùng cho: mục nav đang chọn (nền + mực), khối đầu trang,
 
 Cấp JLPT (`N4`) là nhãn **viền** (viền đậm, chữ Hai), không nền. Văn phong **không dùng màu**: nhãn chữ ngắn có ký hiệu `書` văn viết · `話` văn nói công việc · `チャ` chat · `カジュ` đời thường · `標` trung tính.
 
+### 2.4 Họa tiết 和柄 (khối đầu trang)
+
+| Vị | Họa tiết | Vì sao |
+|---|---|---|
+| Matcha | 麻の葉 lá gai | Cây gai mọc nhanh và thẳng – học, tiến bộ |
+| Sakura | 小桜 hoa anh đào nhỏ | Nói |
+| Fuji | 立涌 sóng hơi nước | Các dòng chữ chạy dọc – đọc |
+| Kihada | 七宝 vòng tròn nối nhau | Chuỗi ngày, số liệu, thi |
+| Sora | 青海波 sóng biển | Đào từ |
+| trung tính | không có | Cài đặt |
+
+- Vẽ bằng SVG `<pattern>` (`Wagara`), nét 1.2px màu **mực** của khối, mờ 13%, tan dần về phía chữ (trái). Chỉ trên khối đầu trang; không dùng trên khối trắng, mặt giấy ôn hay sau chữ đang học.
+
 ---
 
 ## 3. Chữ
@@ -149,7 +163,8 @@ Mọi phần tử chứa tiếng Nhật có `lang="ja"`.
 
 ### 5.1 Khung app
 
-- **Desktop (≥ 1024px):** nav dọc bên trái rộng **96px**, nền Shiro, viền phải Sen, **dính cao hết màn** (`position: sticky; top: 0; height: 100dvh`) – trang dài không bị hở. Mỗi mục: icon 22px + tên tiếng Việt (12px/600) + tên tiếng Nhật (10px, 70%), bo `radius-md`; mục đang chọn tô **nền + mực của vị tab đó** (2.3). Tooltip có phím tắt `g d`, `g r`… Nội dung ở giữa, rộng tối đa **1040px**, lề 32px trên / 40px hai bên.
+- **Một bề ngang cho mọi trang:** khối đầu trang và nội dung luôn rộng hết cột 960px – đổi tab khung không nhảy. Trang ít nội dung thì chia 2 cột hoặc đặt nội dung vào khối trắng rộng hết cột; không để cột hẹp dạt trái, trống bên phải.
+- **Desktop (≥ 1024px):** nav dọc bên trái rộng **96px**, nền Shiro, viền phải Sen, **dính cao hết màn** (`position: sticky; top: 0; height: 100dvh`) – trang dài không bị hở. Mỗi mục: icon 22px + tên tiếng Việt (12px/600) + tên tiếng Nhật (10px, cùng màu – không làm mờ, xem §8), bo `radius-md`; mục đang chọn có **ô nền trượt** tới, mang nền + mực của vị tab đó (2.3). Trang con giữ sáng tab mẹ (Văn hóa → Đọc, Thi thử/Chuỗi ngày → Thống kê, Duyệt → Cài đặt). Tooltip có phím tắt `g d`, `g r`… Nội dung ở giữa, rộng tối đa **1040px**, lề 32px trên / 40px hai bên.
 - **Tablet (640–1023px):** như desktop, nội dung full width có lề 24px.
 - **Mobile (< 640px):** nav dưới cùng 5 mục (Hôm nay, Ôn, Học, Nói, Thêm) dạng lưới 5 cột, nền Shiro, viền trên Sen, mục đang chọn tô màu như desktop, vùng bấm ≥ 44px. Màn Review/Lesson ẩn nav để tập trung.
 - Căn **trái** cho mọi màn có danh sách/nội dung đọc. Căn **giữa** chỉ cho câu hỏi trong Review/Lesson/Shadowing.
@@ -182,7 +197,8 @@ Mọi phần tử chứa tiếng Nhật có `lang="ja"`.
 └──────┴──────────────────────────────────────────────────────────────┘
 ```
 
-- Khối **Matcha** (`radius-xl`, padding 32px) chứa hai số `big-number`: "thẻ cần ôn" và "mục mới · lô tiếp theo" (số = cỡ lô tiếp theo, specs S20 ý 4) + dòng nhỏ "còn N mục chờ học"; Ryū-chan 150px bên phải (mobile 76px góc trên phải).
+- Khối **Matcha** (`radius-xl`, padding 32px) chứa hai số `big-number`: "thẻ cần ôn" và "mục mới · lô tiếp theo" (số = cỡ lô tiếp theo, specs S20 ý 4) + dòng nhỏ "còn N mục chờ học"; bên phải là Ryū-chan 150px (mobile 74px góc trên phải) trong **vòng tiến độ ngày** (`Ring`, nét Matcha đậm trên nền trắng) + dòng "Hôm nay xong 9/23 thẻ" (specs S20 ý 6).
+- Cuối khối, sau đường kẻ mờ: **dải tuần** T2 → CN, mỗi ngày một ô tròn 36px: đã học = hanko 龍, dùng vé 休, kỳ nghỉ 暇, hôm nay chưa học = vòng nét đứt; bấm mở Chuỗi ngày.
 - Nút chính **Bắt đầu ôn** (Matcha, có gờ); nút phụ **Học mới** nền trắng chữ mực Matcha. Không có gì để ôn → **Học mới** thành nút chính.
 - Test đến hạn là khối **Kihada** mỏng (`radius-lg`, padding 16/20), chỉ hiện khi có test.
 - Hai khối trắng cạnh nhau (mobile xếp dọc): **Mẹo hôm nay** (nhãn Fuji, chữ ví dụ Klee One trong ô Fuji nhạt) và **Luyện thêm** (4 ô vị: 読 Đọc hiểu Fuji, 書 Viết Matcha, 話 Nói Sakura, 課 Giáo trình Sora).
@@ -195,7 +211,7 @@ Mọi phần tử chứa tiếng Nhật có `lang="ja"`.
 
 ```
 ┌──────────────────────────────────────────────┐
-│ [✕]  ▓▓▓▓▓▓▓░░░░░░░░░░░ (Matcha)     17/42    │
+│ [✕]  ▓▓▓▓▓▓▓░░░░░░░░░░░ (Matcha)  17/42 [loa] │
 │ ┌──────────────────────────────────────────┐ │
 │ │ (kanji)(N4)                              │ │  ← nhãn Sakura + nhãn viền
 │ │          ┌ 田字格 nét đứt ┐               │ │
@@ -218,9 +234,24 @@ Mọi phần tử chứa tiếng Nhật có `lang="ja"`.
 - Thanh tiến độ 10px bo tròn, nền `#F1E6DD`, phần đã làm Matcha đậm; nút thoát là ô trắng 44px bo `radius-md`.
 - Vùng kết quả **luôn chiếm sẵn chỗ** (≥ 56px) → không bao giờ nhảy layout.
 - Ô nhập: chữ 26px/600 căn giữa, `radius-md` 16px, viền 2px (chờ: viền đậm; đúng: Matcha; gần đúng: Kihada + nền Kihada nhạt; sai: viền đậm, hiện đáp án bên dưới).
-- Desktop: dòng phím tắt ở đáy (`text-xs`, chữ Hai) thay cho hàng nút; mobile: hàng nút 3 cột + nút chính 56px dính đáy, ô nhập dính trên bàn phím ảo.
+- **Một cột giữa** (tối đa 48rem): nút thoát, thanh tiến độ, thẻ và ô nhập cùng thẳng hàng, không kéo sát hai mép màn hình.
+- Góc trên trái thẻ: nhãn loại (màu theo vị) + cấp JLPT. Đáy thẻ: đang hỏi gì ("Đọc âm On").
+- **Một màn, không cuộn:** cao thẻ theo cao màn hình (`--card-h`), nên thẻ + ô nhập / 4 lựa chọn + kết quả + nút nằm gọn từ cao 640px trở lên. Màn máy tính thấp (< 760px): thẻ trắc nghiệm để lựa chọn **cạnh** thẻ. Điện thoại thấp: có kết quả thì trang tự cuộn vừa đủ để thấy.
+- **Không để lỡ đáp án vì bấm vội:** Enter đúp (< 400ms) hoặc giữ Enter không bỏ qua câu sai, không ăn mất lượt gõ lại của câu gần đúng, không đóng màn kết thúc hay màn chúc mừng. Câu đang chờ server chấm: Enter đợi có kết quả. Trả lời đúng thì Enter đi tiếp ngay.
+- **Không lộ đáp án:** thẻ mẹo và thẻ văn hóa chỉ hiện tên mẹo / tên bài học **sau** khi trả lời. Nghĩa dài chỉ hiện 3 nghĩa đầu.
+- **Câu nghe:** dưới ô nhập có link "Chưa nghe được – để câu nghe lại sau" (mọi câu nghe rời phiên, màn kết thúc ghi còn lại mấy câu). Máy không có giọng Nhật thì nói rõ ngay dưới thẻ. Trả lời xong luôn hiện **mặt chữ** của từ (to, như đáp án khi sai) + nghĩa, kể cả khi đúng.
+- **Tự đọc to** tiếng Nhật một lần sau mỗi câu đã chấm (không đọc khi "gần đúng" / "âm khác" – sẽ lộ đáp án); sang câu mới thì ngừng đọc. Nút loa 44px cạnh số đếm bật/tắt (phím `A`), loa gạch chéo = đang tắt.
+- **Từ trùng cách viết** (一日 いちにち / ついたち): thẻ cách đọc kèm nghĩa, thẻ nghĩa kèm cách đọc, ở dòng phụ dưới thẻ.
+- Mất mạng: báo "không lưu được" ở đúng câu đó (không bám sang câu sau), màn kết thúc ghi tổng số câu chưa lưu.
+- Trả lời sai: đáp án đúng hiện to (`text-2xl`, từ ngắn dùng Klee One) trong vùng kết quả, các cách viết/đọc khác cũng được nhận thì nhỏ và nhạt bên cạnh (có chữ hiếm); trả lời đúng: nền ô nhập Matcha nhạt.
+- Đang gõ thì cuối ô có nút tròn "Nộp" (đúng chỗ sẽ hiện dấu chấm) – điện thoại không cần phím Enter của bàn phím ảo.
+- Từ **3 câu đúng liền**: chip Kihada "N câu đúng liền" dưới số đếm, không chiếm chỗ; chỉ nảy ở mốc 3, 5, 10, 20… (nảy ở mọi câu thì rối mắt).
+- **Màn kết thúc:** khối giấy có vòng % đúng, "x / y câu đúng", thời gian, chuỗi đúng dài nhất; bên dưới là "Cần xem lại" – mỗi câu sai một dòng (tiếng Nhật bên trái, cách đọc / nghĩa / dạng bài bên phải), bấm hoặc phím `1`–`9` mở mục đó **ngay trên màn này**, `Esc` đóng lại, danh sách vẫn còn. Không khen chê khi điểm thấp.
+- Desktop: hàng hành động dưới vùng kết quả, mỗi nút kèm phím tắt (bấm chuột cũng được) và nút "Câu tiếp ↵"; hàng này giữ chiều cao ở cả hai pha; mobile: hàng nút 3 cột + nút chính 56px dính đáy, ô nhập dính trên bàn phím ảo.
 
 ### 5.4 Lesson / thẻ học
+
+Một khối giấy (`ItemSheet`), dùng chung cho Học mới, trang mục và trang mẹo. Kanji: chữ lớn trên ô 田字格 bên trái, On/Kun/Hán Việt/nghĩa bên phải (mobile: xếp dọc). Đầu màn giống phiên ôn: thoát, tên bước, thanh tiến độ, vị trí.
 
 Thứ tự trên thẻ từ vựng (specs S20 ý 3): chữ học (Klee One) + cách đọc → **chip Hán Việt** từng chữ (chip `radius-full` nền Sakura nhạt, chữ kanji Klee One + âm Hán Việt in hoa nhỏ) → **nghĩa** (tiếng Việt nếu đã duyệt; không thì tối đa 3 nghĩa tiếng Anh + chip `EN` viền + "xem thêm") → **câu ví dụ** (tối đa 2, từ đang học gạch chân Matcha, nút `▶ nghe`) → **Cách viết khác** (thu gọn, `<details>`).
 
@@ -239,13 +270,19 @@ Thứ tự trên thẻ từ vựng (specs S20 ý 3): chữ học (Klee One) + c�
 ### 5.5 Các màn khác (nguyên tắc chung)
 
 - **Đầu mỗi tab:** tiêu đề trang + khối màu của vị tab (2.3) chứa việc chính của tab đó và nút chính (vd. Nói: khối Sakura "Shadowing hôm nay"; Đào từ: khối Sora "Dán câu mới").
-- **Item / Rule detail:** một cột đọc trong khối trắng, căn trái, chữ lớn ở đầu, các phần cách nhau bằng đường kẻ Sen + tiêu đề nhỏ.
-- **Stats:** khối Kihada tóm tắt trên cùng; biểu đồ thanh ngang bo tròn theo rule (dài nhất = yếu nhất ở trên), không dùng biểu đồ tròn.
+- **Danh sách và form nằm trong khối trắng có tiêu đề** (`Section`), không để trần trên nền giấy. Hai cột thì mỗi cột xếp độc lập (cột ngắn không để lỗ giữa trang).
+- **Giáo trình:** khối đầu có nút "Tiếp tục: Bài n" + vòng số mục đã học; danh sách bài là các thẻ trắng, 2 cột từ 768px, đọc **từ trên xuống rồi sang cột** (↓ đi xuống); bài đang dở viền màu tab, bài xong số trên nền Matcha.
+- **Một bài:** kanji là lưới ô 田字格; mẹo, từ, ngữ pháp là hàng có nhãn trạng thái (đã vững Matcha · đang học Sora · chờ học Kihada · chưa mở viền + 🔒).
+- **Item / Rule detail:** một khối trắng, căn trái, chữ lớn ở đầu, các phần cách nhau bằng đường kẻ Sen + tiêu đề nhỏ.
+- **Stats:** khối Kihada tóm tắt trên cùng (số câu đúng + vòng %); hai cột khối trắng: mẹo (yếu nhất ở trên), lỗi lặp lại | kỹ năng, cấp, dạng câu; cuối trang là độ phủ mỗi cấp một khối. Thanh ngang bo tròn, nhãn và số ở trên thanh.
+- **Chuỗi ngày:** thẻ tem tháng bên trái, cấp bậc và vé nghỉ phép bên phải.
+- **Đọc hiểu:** bài đọc bên trái (đứng yên khi cuộn câu hỏi), câu hỏi bên phải từ 1024px; mobile xếp dọc.
 - **Speaking / Read-aloud:** văn bản ở giữa trong mặt giấy trắng, nút ghi âm tròn lớn nền Sakura đậm (giữ Space để nói), sóng âm một màu Sakura.
 - **Test trắc nghiệm:** giống Review nhưng 4 lựa chọn là 4 hàng trắng bo `radius-md` có số 1–4 bên trái; đồng hồ đếm ngược là chip góc phải trên (đổi sang Kihada khi còn < 20% thời gian). **Không** hiện ○△× từng câu – chỉ chấm ở màn kết quả.
 - **Kết quả test:** điểm từng phần là thanh ngang có vạch điểm sàn và điểm đỗ; dưới là xu hướng các lần trước (đường một màu Kihada đậm), rồi danh sách câu sai.
 - **Culture:** như trang truyện ngắn trong khối trắng: tiêu đề, đoạn truyện, câu thoại Nhật Noto Sans JP lớn hơn, khối "Bài học" nền Sora nhạt.
-- **Cài đặt:** các nhóm là khối trắng, mỗi dòng một cài đặt có đường kẻ Sen; công tắc bật là Matcha.
+- **Cài đặt:** các nhóm là khối trắng, 2 cột từ 768px, mỗi dòng một cài đặt có đường kẻ Sen; công tắc bật là Matcha.
+- **Duyệt nháp (nội dung, nghĩa):** mỗi nháp một khối trắng. Nháp vừa hiện < 0,4 giây hoặc phím Enter đang giữ → Enter **không** duyệt (bấm thừa một lần không được duyệt luôn mục kế khi chưa đọc); nháp đã sửa thì duyệt được ngay.
 - **Trang trống / chưa có dữ liệu:** sticker `ryu-sleeping` + một câu + một nút (nếu có việc để làm).
 
 ---
@@ -256,14 +293,22 @@ Thứ tự trên thẻ từ vựng (specs S20 ý 3): chữ học (Klee One) + c�
 |---|---|
 | `Button` | Chính: nền Matcha `#2F6B4F`, chữ trắng 16px/600, `radius-md`, padding 14/24, gờ 4px; phụ: nền trắng, chữ mực Matcha (trên nền màu) hoặc `shadow-sm` (trên nền giấy); nút chữ: trong suốt, chữ mực của khối. Phím tắt `Kbd` nằm trong nút |
 | `Panel` (khối) | `tone="plain"`: Shiro + `shadow-soft` + `radius-lg`; `tone="<vị>"`: nền vị, chữ mực vị, không bóng, `radius-xl` cho khối đầu trang |
+| `Section` | Khối trắng có tiêu đề 18px/600 – chỗ mặc định cho danh sách, biểu mẫu trong trang |
+| `Segmented`, `TabList` | Rãnh mờ bo 22px, ô chọn màu trắng (tối: sáng hơn nền khối một bậc) **trượt** tới lựa chọn mới |
+| `Section` / `EmptyPanel` | Khối trắng có tiêu đề (+ nút nhỏ bên phải) / chỗ trống có Ryū-chan ngủ (5.5) |
+| `AccuracyRow` | Nhãn và "% · đúng/tổng" trên một dòng, thanh 6px bên dưới; chưa đủ dữ liệu thì nhạt |
+| `Slider` | Ô nền trượt dùng chung cho nav và thanh chọn |
+| `Ring` | Vòng tiến độ 5/100 nét tròn đầu, chạy đầy một lần 900ms; bên trong là Ryū-chan hoặc số % |
+| `WeekStrip` | Dải tuần (5.2) |
 | `Pill` (nhãn) | `radius-full`, 12px/600, padding 4/10; loại nội dung theo 2.3; `variant="outline"` cho cấp JLPT |
-| `StudyCard` | Nền Shiro, `radius-xl`, `shadow-soft`; ô 田字格 SVG chỉ khi đang hỏi một kanji đơn |
+| `StudyCard` | Nền Shiro, `radius-xl`, `shadow-soft`; ô 田字格 SVG chỉ khi đang hỏi một kanji đơn; `labels` góc trên trái, `asking` ở đáy |
+| `SessionHeader` / `SessionSummary` | Đầu và màn kết thúc của mọi phiên toàn màn hình (mục 5.3) |
 | `AnswerInput` | Trạng thái: chờ · đang gõ IME (gạch chân Matcha dưới phần đang chuyển) · đúng (○ đỏ cuối ô, viền Matcha) · gần đúng (△, nền Kihada nhạt, rung nhẹ 2 lần 4px) · sai (×, hiện đáp án bên dưới) |
 | `GradeMark` | ○ △ × SVG nét bút, màu Shu, xoay -6°, tự vẽ 260ms |
 | `Progress` | Thanh 10px bo tròn, nền Mizo, phần đạt dùng màu **đậm** của vị (kanji Sakura, ngữ pháp Fuji, từ Matcha) |
 | `NavItem` | Icon + tên Việt + tên Nhật; đang chọn = nền + mực vị của tab |
 | `StreakChip` | Nền trắng `radius-full`, `shadow-soft`, sticker 32–36px + `N日` 700 |
-| `Kbd` | 11px/600, viền 1px `currentColor`, mờ 75%, `radius-sm` – theo màu chữ của nút chứa nó |
+| `Kbd` | ↵ ← → ↑ ↓ vẽ bằng icon (font giao diện không có ký tự này); **ẩn trên màn cảm ứng**. 11px/600, viền 1px `currentColor` mờ 50%, chữ không mờ, `radius-sm` – theo màu chữ của nút chứa nó |
 | `RegisterTag` | Ký hiệu Nhật + tooltip tiếng Việt, không màu |
 | `Furigana` | `<ruby>` với `rt` 50% cỡ chữ, chữ Hai; công tắc ẩn/hiện toàn cục phím `H` |
 | `HankoStamp` | Vòng tròn viền Shu 2.5px, chữ 龍 bên trong, xoay -12° |
@@ -288,8 +333,10 @@ shadcn/ui được dùng làm **khung hành vi** (dialog, dropdown, tooltip, toa
 
 - **Chuyển câu:** câu cũ mờ đi + dịch lên 8px (120ms) → câu mới hiện ra (180ms). Không trượt ngang cả màn. (Đã có: `question-in`.)
 - **Chấm bài:** nét bút ○ tự vẽ 260ms – chuyển động đáng chú ý duy nhất trong phiên ôn. (Đã có: `draw-mark`.)
-- **Chuyển trang:** nội dung mới hiện mờ dần 180ms; nav không chuyển động.
-- Chỉ animate `opacity` và `transform` (không animate width/height/top/left).
+- **Chuyển trang** (`dur-base`): trang cũ đứng yên tới khi trang mới tải xong code, rồi trang mới hiện mờ dần; nav đứng yên, ô nền ở nav trượt tới tab mới. **Không dùng View Transitions API**: lúc nó chạy, lớp ảnh chụp che cả trang và mọi cú bấm bị mất (đo 2026-12-24: bấm hai tab cách nhau 200ms mất một nửa). Đổi tab con/cấp trong trang không có hiệu ứng.
+- **Ô chọn trượt** (nav, thanh chọn): 260ms, `ease-spring` (vượt đích rất nhẹ).
+- **Thanh và vòng tiến độ** chạy đầy một lần khi hiện ra (`dur-bar` 600ms), sau đó trượt theo số mới.
+- Chỉ animate `opacity` và `transform` (không animate width/height/top/left). Ngoại lệ: nét vẽ (`stroke-dashoffset`) và cỡ của ô chọn trượt (phần tử tuyệt đối, không đẩy ai).
 - Không có hiệu ứng xuất hiện cho từng khối khi mở trang. Không hover-nhảy card (hover chỉ đổi nền/bóng).
 - `prefers-reduced-motion: reduce` → bỏ mọi dịch chuyển; dấu ○△× hiện ngay, không vẽ nét; skeleton không nhấp nháy.
 
@@ -308,8 +355,11 @@ Cách đạt:
 - **Tải trước** 10 câu tiếp theo + audio của chúng khi bắt đầu phiên; khi còn 3 câu thì tải tiếp.
 - **Giao diện lạc quan:** hiện kết quả ngay theo chấm sơ bộ; nếu server chấm khác (hiếm) thì sửa lại kèm thông báo nhỏ.
 - **Chừa chỗ sẵn** cho furigana, vùng kết quả, ảnh Ryū-chan (kích thước cố định) → không nhảy layout.
-- Chia code theo route; màn Review không tải thư viện biểu đồ.
-- Font: preload Be Vietnam Pro; font Nhật tải theo `unicode-range`; `font-display: swap`.
+- Chia code theo route; router tải code trang mới **trước khi** đổi màn (không nháy trắng); lúc rảnh tải sẵn mọi trang. Mạng chậm > 250ms → vạch tiến độ 3px trên cùng.
+- Skeleton chỉ hiện khi dữ liệu tới chậm hơn 120ms.
+- Khối nằm **phía trên** nội dung khác mà có thể vắng mặt (băng test đến hạn ở Hôm nay) → chờ biết có hay không rồi mới hiện phần bên dưới, không chen vào sau.
+- Quay lại trang cũ → về đúng vị trí đang cuộn.
+- Font: preload Be Vietnam Pro 400/600/700; CSS của font Nhật tải sau lần vẽ đầu (hàng trăm `@font-face`); font Nhật tải theo `unicode-range`; `font-display: swap`.
 - Dữ liệu đang tải dùng `Skeleton` đúng kích thước nội dung thật, không dùng spinner hay chữ "đang tải" giữa màn.
 
 ---
@@ -375,4 +425,6 @@ Token riêng: `--washi`, `--shiro`, `--sumi`, `--hai`, `--sen`, `--sen-strong`, 
 - [ ] Dùng hết bằng bàn phím; phím tắt hiển thị
 - [ ] Đúng ở 375px, 1024px, 1440px; đúng ở light và dark; nav trái cao hết trang
 - [ ] `prefers-reduced-motion` đã xử lý
+- [ ] Chữ phụ dùng màu có sẵn, **không làm mờ bằng `opacity`** (dễ tụt dưới 4.5:1); link chữ ngắn có class `tap` (vùng bấm lớn trên màn cảm ứng)
+- [ ] Nút chỉ có phím tắt (`Kbd`) sẽ trống trên điện thoại → phải có icon hoặc chữ
 - [ ] Tiếng Nhật có `lang="ja"`, chữ đang học dùng `--font-study`

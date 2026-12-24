@@ -1,6 +1,7 @@
 /** New cards per day and unlock threshold (specs.md S12), within their limits. */
 import type { SettingsResponse } from '@nihongo/shared';
 import { type FormEvent, useState } from 'react';
+import { Section } from '@/components/common/Panel';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { vi } from '@/i18n/vi';
@@ -83,10 +84,9 @@ function Form({ data }: { data: SettingsResponse }) {
 export function LearningSettings() {
   const settings = useSettingsQuery();
   return (
-    <section className="flex flex-col gap-3 border-t pt-6">
-      <h2 className="text-sm text-muted-foreground">{t.title}</h2>
+    <Section title={t.title} className="gap-3">
       {/* reserved height: no jump when the values arrive */}
       <div className="min-h-56">{settings.data && <Form data={settings.data} />}</div>
-    </section>
+    </Section>
   );
 }

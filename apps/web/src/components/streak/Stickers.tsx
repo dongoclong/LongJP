@@ -32,8 +32,9 @@ function Sticker({
 }) {
   return (
     <picture
-      className={cn('inline-block shrink-0', className)}
-      style={{ width: size, height: size }}
+      // a variable, not width/height: a class of the caller can still resize it on phones
+      className={cn('inline-block size-(--sticker) shrink-0', className)}
+      style={{ ['--sticker' as string]: `${size}px` }}
     >
       <source srcSet={`/stickers/${file}.webp`} type="image/webp" />
       <img
@@ -47,8 +48,23 @@ function Sticker({
   );
 }
 
-export function RyuChan({ stage, size = 56 }: { stage: RyuStage; size?: number }) {
-  return <Sticker file={STAGE_FILE[stage]} size={size} alt={t.ryuAlt(t.stage[stage] ?? stage)} />;
+export function RyuChan({
+  stage,
+  size = 56,
+  className,
+}: {
+  stage: RyuStage;
+  size?: number;
+  className?: string;
+}) {
+  return (
+    <Sticker
+      file={STAGE_FILE[stage]}
+      size={size}
+      alt={t.ryuAlt(t.stage[stage] ?? stage)}
+      className={className}
+    />
+  );
 }
 
 /** The daily hanko 龍 (Long's sticker), tilted like a teacher's stamp (design.md §6). */

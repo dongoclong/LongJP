@@ -6,6 +6,9 @@ import { JLPT_LEVELS, type JlptLevel } from '@nihongo/shared';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import { Kbd, Shortcut } from '@/components/common/Kbd';
 import { PageHead } from '@/components/common/PageHead';
+import { Progress } from '@/components/common/Progress';
+import { Ring } from '@/components/common/Ring';
+import { Segmented } from '@/components/common/Segmented';
 import { Skeleton, SkeletonGroup } from '@/components/common/Skeleton';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { vi } from '@/i18n/vi';
@@ -27,8 +30,11 @@ export function CurriculumPage() {
   const curriculum = useCurriculumQuery(asLevel(params.get('level')));
   const data = curriculum.data;
   const current = data?.lessons.find((l) => l.counts.available > 0);
+  const learned = data?.lessons.reduce((n, l) => n + l.counts.learned, 0) ?? 0;
+  const all = data?.lessons.reduce((n, l) => n + l.counts.total, 0) ?? 0;
 
-  const chooseLevel = (level: JlptLevel) => setParams({ level }, { replace: true });
+  const chooseLevel = (level: JlptLevel) =>
+    setParams({ level }, { replace: true, preventScrollReset: true });
 
   useHotkeys({
     ...Object.fromEntries(
@@ -43,37 +49,60 @@ export function CurriculumPage() {
   });
 
   return (
-    <div className="flex max-w-2xl flex-col gap-6">
+    <div className="flex flex-col gap-6">
       <PageHead
         title={t.title}
         aside={
           data &&
           data.levels.length > 1 && (
-            <fieldset className="inline-flex rounded-full bg-card/50 p-1">
-              <legend className="sr-only">{t.levels}</legend>
-              {data.levels.map((level, i) => (
-                <label
-                  key={level}
-                  className={cn(
-                    'flex min-h-10 cursor-pointer items-center gap-2 rounded-full px-4 text-sm font-semibold has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-ring',
-                    data.level === level ? 'bg-card text-tab-ink shadow-small' : 'hover:bg-card/60',
-                  )}
-                >
-                  <input
-                    type="radio"
-                    name="curriculum-level"
-                    checked={data.level === level}
-                    onChange={() => chooseLevel(level)}
-                    className="sr-only"
-                  />
-                  {level}
-                  <Kbd className="hidden sm:inline-flex">{i + 1}</Kbd>
-                </label>
-              ))}
-            </fieldset>
+            <Segmented
+              label={t.levels}
+              name="curriculum-level"
+              options={data.levels.map((level, i) => ({
+                key: level,
+                label: (
+                  <>
+                    {level}
+                    <Kbd>{i + 1}</Kbd>
+                  </>
+                ),
+              }))}
+              value={asLevel(params.get('level')) ?? data.level}
+              onChange={chooseLevel}
+            />
           )
         }
-      />
+        art={
+          data && (
+            <Ring value={all === 0 ? 0 : learned / all} size={112}>
+              <span className="text-center leading-tight text-tab-ink tabular-nums">
+                <span className="block text-2xl font-bold">{learned}</span>
+                <span className="text-xs">/ {all}</span>
+              </span>
+            </Ring>
+          )
+        }
+      >
+        {/* same height while loading: the list below does not move */}
+        <div className="flex min-h-11 flex-col items-start justify-center gap-3">
+          {data && <p className="font-semibold sm:hidden">{t.progress(learned, all)}</p>}
+          {current && (
+            <Link
+              to={ROUTES.curriculumLesson(current.id)}
+              className={cn(
+                buttonVariants(),
+                'h-auto min-h-11 max-w-full whitespace-normal py-2 text-left',
+              )}
+            >
+              {t.continueAt(current.number, current.title)}
+              <Kbd className="border-primary-foreground/30 bg-transparent text-primary-foreground">
+                ↵
+              </Kbd>
+            </Link>
+          )}
+          {data && !current && <p>{t.allDone}</p>}
+        </div>
+      </PageHead>
 
       {curriculum.isError && (
         <div className="flex items-center gap-3">
@@ -85,68 +114,54 @@ export function CurriculumPage() {
       )}
       {curriculum.isPending && (
         <SkeletonGroup className="flex min-h-96 flex-col gap-3">
-          <Skeleton className="h-12 w-72 rounded-md" />
-          <Skeleton className="h-80 rounded-lg" />
+          <Skeleton className="h-96 rounded-lg" />
         </SkeletonGroup>
       )}
 
       {data && (
-        <>
-          {current ? (
-            <Link
-              to={ROUTES.curriculumLesson(current.id)}
-              className={buttonVariants({ className: 'self-start' })}
-            >
-              {t.continueAt(current.number, current.title)}
-              <Kbd className="border-primary-foreground/30 bg-transparent text-primary-foreground">
-                ↵
-              </Kbd>
-            </Link>
-          ) : (
-            <p className="text-muted-foreground">{t.allDone}</p>
-          )}
-
-          <ol className="flex flex-col overflow-hidden rounded-lg bg-card shadow-soft">
-            {data.lessons.map((l) => {
-              const learnable = l.counts.total - l.counts.pending;
-              const pct = learnable === 0 ? 0 : (l.counts.learned / learnable) * 100;
-              return (
-                <li key={l.id} className="border-b last:border-b-0">
-                  <Link
-                    {...{ [ROW]: '' }}
-                    to={ROUTES.curriculumLesson(l.id)}
+        // columns, not a grid: ↓ goes down the column, like the lesson numbers
+        <ol className="gap-4 md:columns-2">
+          {data.lessons.map((l) => {
+            const learnable = l.counts.total - l.counts.pending;
+            const done = learnable > 0 && l.counts.learned === learnable;
+            const isCurrent = l.id === current?.id;
+            return (
+              <li key={l.id} className="break-inside-avoid pb-3">
+                <Link
+                  {...{ [ROW]: '' }}
+                  to={ROUTES.curriculumLesson(l.id)}
+                  className={cn(
+                    'card-link flex items-center gap-4 rounded-lg border-2 border-transparent bg-card p-3.5 shadow-small',
+                    isCurrent && 'border-tab',
+                  )}
+                >
+                  <span
                     className={cn(
-                      'grid grid-cols-[3.5rem_1fr_auto] items-center gap-x-3 sm:grid-cols-[4.5rem_1fr_auto] sm:gap-x-4 gap-y-1 px-4 py-3 hover:bg-tab-bg/50 focus-visible:bg-tab-bg/50',
-                      l.id === current?.id && 'bg-tab-bg/60',
+                      'grid size-11 shrink-0 place-items-center rounded-full text-lg font-bold tabular-nums',
+                      done
+                        ? 'bg-matcha-bg text-matcha-ink'
+                        : isCurrent
+                          ? 'bg-tab-bg text-tab-ink'
+                          : 'bg-muted text-muted-foreground',
                     )}
                   >
-                    <span className="text-sm font-semibold tabular-nums text-tab-ink">
-                      {t.lesson(l.number)}
-                    </span>
-                    <span className="min-w-0">{l.title}</span>
-                    <span className="text-sm tabular-nums text-muted-foreground">
-                      {t.progress(l.counts.learned, l.counts.total)}
-                    </span>
-                    <span />
+                    <span className="sr-only">{t.lesson(l.number)}</span>
+                    <span aria-hidden="true">{l.number}</span>
+                  </span>
+                  <span className="flex min-w-0 flex-1 flex-col gap-1.5">
+                    <span className="font-semibold">{l.title}</span>
                     {/* the numbers carry the information; the bar is decoration */}
-                    <span
-                      className="relative h-1.5 overflow-hidden rounded-full bg-muted"
-                      aria-hidden="true"
-                    >
-                      <span
-                        className="absolute inset-y-0 left-0 rounded-full bg-matcha"
-                        style={{ width: `${pct}%` }}
-                      />
+                    <Progress value={l.counts.learned} total={learnable} className="h-1.5" />
+                    <span className="flex flex-wrap justify-between gap-x-3 text-xs tabular-nums text-muted-foreground">
+                      <span>{t.progress(l.counts.learned, l.counts.total)}</span>
+                      {l.counts.pending > 0 && <span>{t.pendingCount(l.counts.pending)}</span>}
                     </span>
-                    <span className="text-xs text-muted-foreground">
-                      {l.counts.pending > 0 ? t.pendingCount(l.counts.pending) : ''}
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ol>
-        </>
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ol>
       )}
 
       <footer className="hidden flex-wrap gap-x-5 gap-y-2 text-xs text-muted-foreground sm:flex">

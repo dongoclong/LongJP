@@ -36,6 +36,53 @@ export function keyName(event: KeyboardEvent): string {
   return event.key.length === 1 ? event.key.toLowerCase() : event.key;
 }
 
+interface Entry {
+  map: { current: HotkeyMap };
+  inInputs: { current: string[] };
+}
+
+/** Every mounted useHotkeys, in mount order (a page before the layout around it). */
+const entries = new Set<Entry>();
+let pending: { key: string; at: number } | null = null;
+
+/**
+ * One listener for all of them: a sequence wins over a single key wherever the two are bound, so
+ * "g l" of the layout is not taken by the "l" of the page.
+ */
+function onKeyDown(event: KeyboardEvent) {
+  // 229 = key handled by the IME (Safari reports composition this way)
+  if (event.isComposing || event.keyCode === 229 || event.defaultPrevented) return;
+  if (event.ctrlKey || event.metaKey || event.altKey) return;
+  const key = keyName(event);
+  const typing = isTypingTarget(event.target);
+  const listening = [...entries].filter((e) => !typing || e.inInputs.current.includes(key));
+
+  const prefix = pending && event.timeStamp - pending.at < SEQUENCE_TIMEOUT_MS ? pending.key : null;
+  pending = null;
+  if (prefix !== null) {
+    for (const entry of listening) {
+      const handler = entry.map.current[`${prefix} ${key}`];
+      if (!handler) continue;
+      event.preventDefault();
+      handler(event);
+      return;
+    }
+  }
+  for (const entry of listening) {
+    const bindings = entry.map.current;
+    if (Object.keys(bindings).some((b) => b.startsWith(`${key} `))) {
+      pending = { key, at: event.timeStamp };
+      continue;
+    }
+    const handler = bindings[key];
+    // a handler may have unmounted the next one
+    if (!handler || !entries.has(entry)) continue;
+    event.preventDefault();
+    handler(event);
+    return;
+  }
+}
+
 export function useHotkeys(map: HotkeyMap, options: HotkeyOptions = {}): void {
   const { enabled = true } = options;
   const mapRef = useRef(map);
@@ -45,40 +92,14 @@ export function useHotkeys(map: HotkeyMap, options: HotkeyOptions = {}): void {
 
   useEffect(() => {
     if (!enabled) return;
-    let pending: { key: string; at: number } | null = null;
-
-    function onKeyDown(event: KeyboardEvent) {
-      // 229 = key handled by the IME (Safari reports composition this way)
-      if (event.isComposing || event.keyCode === 229 || event.defaultPrevented) return;
-      if (event.ctrlKey || event.metaKey || event.altKey) return;
-      const key = keyName(event);
-      const typing = isTypingTarget(event.target);
-      if (typing && !inInputsRef.current.includes(key)) {
-        pending = null;
-        return;
-      }
-      const bindings = mapRef.current;
-      if (pending && event.timeStamp - pending.at < SEQUENCE_TIMEOUT_MS) {
-        const handler = bindings[`${pending.key} ${key}`];
-        pending = null;
-        if (handler) {
-          event.preventDefault();
-          handler(event);
-          return;
-        }
-      }
-      if (Object.keys(bindings).some((b) => b.startsWith(`${key} `))) {
-        pending = { key, at: event.timeStamp };
-        return;
-      }
-      const handler = bindings[key];
-      if (handler) {
-        event.preventDefault();
-        handler(event);
-      }
-    }
-
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    const entry: Entry = { map: mapRef, inInputs: inInputsRef };
+    if (entries.size === 0) window.addEventListener('keydown', onKeyDown);
+    entries.add(entry);
+    return () => {
+      entries.delete(entry);
+      if (entries.size > 0) return;
+      window.removeEventListener('keydown', onKeyDown);
+      pending = null;
+    };
   }, [enabled]);
 }

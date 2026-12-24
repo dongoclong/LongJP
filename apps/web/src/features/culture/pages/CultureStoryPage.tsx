@@ -4,7 +4,8 @@
  */
 import { Link, useParams } from 'react-router';
 import { JapaneseText } from '@/components/common/JapaneseText';
-import { Panel } from '@/components/common/Panel';
+import { PageHead } from '@/components/common/PageHead';
+import { Panel, Section } from '@/components/common/Panel';
 import { RegisterTag } from '@/components/common/RegisterTag';
 import { Skeleton, SkeletonGroup } from '@/components/common/Skeleton';
 import { Button } from '@/components/ui/button';
@@ -22,10 +23,10 @@ export function CultureStoryPage() {
   const s = query.data;
 
   return (
-    <div className="flex max-w-2xl flex-col gap-6">
+    <div className="flex flex-col gap-6">
       <Link
         to={ROUTES.culture}
-        className="w-fit text-sm text-muted-foreground hover:text-foreground"
+        className="tap w-fit text-sm text-muted-foreground hover:text-foreground"
       >
         ← {t.title}
       </Link>
@@ -38,29 +39,28 @@ export function CultureStoryPage() {
       {query.isError && <p className="text-sm text-destructive">⚠ {t.notFound}</p>}
       {s && (
         <article className="flex flex-col gap-5">
-          <header className="flex flex-col gap-1">
-            <p className="text-sm text-muted-foreground">{t.topics[s.topic] ?? s.topic}</p>
-            <h1 className="text-2xl font-bold">{s.title}</h1>
-            {s.titleJa && <JapaneseText className="text-lg">{s.titleJa}</JapaneseText>}
-          </header>
+          <PageHead
+            title={s.title}
+            intro={t.topics[s.topic] ?? s.topic}
+            aside={s.titleJa && <JapaneseText className="text-lg">{s.titleJa}</JapaneseText>}
+          />
 
           <Panel className="flex flex-col gap-4">
-            <p className="whitespace-pre-wrap leading-relaxed">{s.storyVi}</p>
+            <p className="max-w-[70ch] whitespace-pre-wrap leading-relaxed">{s.storyVi}</p>
             {s.outcomeVi && (
               <div className="flex flex-col gap-1">
                 <h2 className="text-sm font-semibold text-muted-foreground">{t.outcome}</h2>
-                <p className="whitespace-pre-wrap leading-relaxed">{s.outcomeVi}</p>
+                <p className="max-w-[70ch] whitespace-pre-wrap leading-relaxed">{s.outcomeVi}</p>
               </div>
             )}
           </Panel>
 
           <section className="flex flex-col gap-1 rounded-lg bg-sora-bg/60 p-5 text-sora-ink">
             <h2 className="font-bold">{t.lesson}</h2>
-            <p className="whitespace-pre-wrap leading-relaxed">{s.lessonVi}</p>
+            <p className="max-w-[70ch] whitespace-pre-wrap leading-relaxed">{s.lessonVi}</p>
           </section>
 
-          <section className="flex flex-col gap-2">
-            <h2 className="font-bold">{t.phrases}</h2>
+          <Section title={t.phrases}>
             <ul className="flex flex-col gap-3">
               {s.phrases.map((p) => (
                 <li key={p.ja} className="flex items-start gap-3">
@@ -82,10 +82,10 @@ export function CultureStoryPage() {
                 </li>
               ))}
             </ul>
-          </section>
+          </Section>
 
           {(s.dos.length > 0 || s.donts.length > 0) && (
-            <section className="grid gap-3 sm:grid-cols-2">
+            <Panel className="grid gap-5 sm:grid-cols-2">
               <div className="flex flex-col gap-1">
                 <h2 className="font-bold">{t.dos}</h2>
                 <ul className="flex flex-col gap-1 text-sm">
@@ -102,7 +102,7 @@ export function CultureStoryPage() {
                   ))}
                 </ul>
               </div>
-            </section>
+            </Panel>
           )}
 
           <CultureQuiz key={s.id} quiz={s.quiz} />

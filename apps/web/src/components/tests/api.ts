@@ -7,7 +7,7 @@ import type {
   TestResponse,
   TestsDueResponse,
 } from '@nihongo/shared';
-import { useQuery } from '@tanstack/react-query';
+import { queryOptions, useQuery } from '@tanstack/react-query';
 import { apiFetch } from '@/lib/api-client';
 
 export const testsApi = {
@@ -27,6 +27,9 @@ export const testsApi = {
     }),
 };
 
+export const testsDueQuery = () =>
+  queryOptions({ queryKey: ['tests', 'due'], queryFn: testsApi.due, retry: false });
+
 export function useTestsDueQuery(enabled = true) {
-  return useQuery({ queryKey: ['tests', 'due'], queryFn: testsApi.due, retry: false, enabled });
+  return useQuery({ ...testsDueQuery(), enabled });
 }

@@ -9,6 +9,7 @@ import {
   type CheckContext,
   type CheckInput,
   type InputMode,
+  type JlptLevel,
   kanjiReadingQuestion,
   normalizeKana,
 } from '@nihongo/shared';
@@ -30,9 +31,12 @@ export interface QuestionPrompt {
 export interface Question {
   cardId: string;
   itemId: string;
+  level?: JlptLevel | null;
   cardType: CardType;
   inputMode: InputMode;
   prompt: QuestionPrompt;
+  /** Read aloud after the answer, for a word spelled like another one (S4.4). */
+  speech?: string;
   /** Options for `choice` cards, in display order. */
   choices?: string[];
   /** Grading input without `given` – for grading on the web app first. */
@@ -146,7 +150,13 @@ export function rulesOf(ctx: ServiceContext, itemId: string): { id: string; titl
 /** null = this card type cannot be asked with the content we have (it is skipped). */
 export function buildQuestion(ctx: ServiceContext, card: CardRef): Question | null {
   const q = questionBody(ctx, card);
-  return q && { ...q, rules: rulesOf(ctx, card.itemId) };
+  return (
+    q && {
+      ...q,
+      level: ctx.index.items.get(card.itemId)?.jlptLevel ?? null,
+      rules: rulesOf(ctx, card.itemId),
+    }
+  );
 }
 
 function questionBody(ctx: ServiceContext, card: CardRef): Omit<Question, 'rules'> | null {
@@ -180,22 +190,36 @@ function questionBody(ctx: ServiceContext, card: CardRef): Omit<Question, 'rules
     const v = getVocab(ctx, card.itemId);
     if (!v) return null;
     const meaning = (v.meaningsVi ?? v.meaningsEn).join('; ');
+    const kanaWord = ctx.index.kanaWords.has(card.itemId);
+    // words written the same way: say which one is asked, never punish the other one (S4.4)
+    const twinReadings = ctx.index
+      .sameSpelling(card.itemId)
+      .flatMap((id) => getVocab(ctx, id)?.readings ?? [])
+      .filter((r) => !v.readings.includes(r));
+    const twins = twinReadings.length > 0;
+    const word = { ...base, ...(twins && { speech: v.reading }) };
     switch (t) {
       case 'vocab-reading':
         return {
-          ...base,
+          ...word,
           inputMode: 'kana',
-          prompt: { text: v.form },
-          check: { cardType: t, inputMode: 'kana', accepted: v.readings },
+          prompt: { text: v.form, ...(twins && { sub: meaning }) },
+          check: {
+            cardType: t,
+            inputMode: 'kana',
+            accepted: v.readings,
+            ...(twins && { otherValid: twinReadings }),
+          },
         };
       case 'vocab-meaning': {
         // synonyms count only alongside a reviewed meaning (S4.4)
         const vi = v.meaningsVi ? [...v.meaningsVi, ...(v.synonymsVi ?? [])] : null;
-        return { ...base, ...meaningQuestion(ctx, card, v.form, vi, v.meaningsEn) };
+        const q = meaningQuestion(ctx, card, v.form, vi, v.meaningsEn);
+        return { ...word, ...q, prompt: { ...q.prompt, ...(twins && { sub: v.reading }) } };
       }
       case 'vocab-writing':
         return {
-          ...base,
+          ...word,
           inputMode: 'ime',
           prompt: { text: v.reading, sub: meaning },
           check: {
@@ -207,22 +231,27 @@ function questionBody(ctx: ServiceContext, card: CardRef): Omit<Question, 'rules
         };
       case 'vocab-recall':
         return {
-          ...base,
-          inputMode: 'ime',
+          ...word,
+          inputMode: kanaWord ? 'kana' : 'ime',
           prompt: { text: meaning },
           check: {
             cardType: t,
-            inputMode: 'ime',
+            inputMode: kanaWord ? 'kana' : 'ime',
             accepted: [...new Set([v.form, ...v.forms])],
             acceptedReadings: v.readings,
           },
         };
       default:
         return {
-          ...base,
-          inputMode: 'ime',
-          prompt: { text: '', audioText: v.form },
-          check: { cardType: t, inputMode: 'ime', accepted: [v.form] },
+          ...word,
+          inputMode: kanaWord ? 'kana' : 'ime',
+          // the spelling gives the voice the right accent, but only the reading tells twins apart
+          prompt: { text: '', audioText: twins ? v.reading : v.form, sub: meaning },
+          check: {
+            cardType: t,
+            inputMode: kanaWord ? 'kana' : 'ime',
+            accepted: [...new Set([v.form, v.reading])],
+          },
         };
     }
   }

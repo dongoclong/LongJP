@@ -1,7 +1,7 @@
 /** Dashboard (architecture.md §6): due reviews, lessons, items, tip of the day + weak rules (S14). */
 import { userSchema } from '@nihongo/db';
 import type { DashboardResponse } from '@nihongo/shared';
-import { and, eq, gt, lte } from 'drizzle-orm';
+import { and, countDistinct, eq, gt, inArray, lte } from 'drizzle-orm';
 import type { ServiceContext } from '../context';
 import { nextLesson } from './lessons';
 import { countDue } from './reviews';
@@ -29,13 +29,27 @@ export function getDashboard(ctx: ServiceContext): DashboardResponse {
       (c) => ctx.index.isLearnable(c.itemId) && ctx.studyDay(new Date(c.due)) === today,
     ).length;
 
+  const doneToday =
+    ctx.user
+      .select({ n: countDistinct(userSchema.reviewLogs.cardId) })
+      .from(userSchema.reviewLogs)
+      .innerJoin(userSchema.cards, eq(userSchema.cards.id, userSchema.reviewLogs.cardId))
+      .where(
+        and(
+          eq(userSchema.reviewLogs.studyDay, today),
+          inArray(userSchema.reviewLogs.mode, ['lesson', 'review']),
+          gt(userSchema.cards.due, now.toISOString()),
+        ),
+      )
+      .get()?.n ?? 0;
+
   const statuses = ctx.user
     .select({ status: userSchema.itemProgress.status })
     .from(userSchema.itemProgress)
     .all();
   return {
     studyDay: today,
-    reviews: { dueNow: countDue(ctx, now), dueLaterToday },
+    reviews: { dueNow: countDue(ctx, now), dueLaterToday, doneToday },
     lessons: {
       available: lessons.available,
       nextBatchSize: lessons.batch?.itemIds.length ?? 0,

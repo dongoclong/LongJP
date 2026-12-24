@@ -5,7 +5,7 @@
  * the bot drops that card. The session counts for the streak when it ends (S3.1).
  */
 import { userSchema } from '@nihongo/db';
-import { ryuStage } from '@nihongo/shared';
+import { ryuStage, SUB_TELLS_ANSWER } from '@nihongo/shared';
 import { eq } from 'drizzle-orm';
 import type { Bot, Context } from 'grammy';
 import { InlineKeyboard } from 'grammy';
@@ -48,7 +48,7 @@ function questionOf(ctx: ServiceContext, cardId: string): Question | null {
 }
 
 function label(q: Question): string {
-  if (q.inputMode === 'choice') return T.cardType.choice ?? '';
+  if (q.inputMode === 'choice' && q.cardType !== 'culture-quiz') return T.cardType.choice ?? '';
   if (q.cardType === 'kanji-reading') {
     return T.cardType[q.prompt.asking === 'kun' ? 'kanji-reading-kun' : 'kanji-reading-on'] ?? '';
   }
@@ -68,7 +68,7 @@ async function ask(c: Context, ctx: ServiceContext, s: BotSession<ReviewData>): 
       const lines = [
         `${esc(T.review.progress(s.data.answered + 1, total))} · ${esc(label(q))}`,
         bold(q.prompt.text),
-        q.prompt.sub ? esc(q.prompt.sub) : '',
+        q.prompt.sub && !SUB_TELLS_ANSWER.includes(q.cardType) ? esc(q.prompt.sub) : '',
       ].filter(Boolean);
       const keyboard =
         q.inputMode === 'choice' && q.choices

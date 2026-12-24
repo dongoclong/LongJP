@@ -33,6 +33,8 @@ export const checkInputSchema = z.object({
 export const questionSchema = z.object({
   cardId: z.string(),
   itemId: z.string(),
+  /** JLPT level of the item, shown on the study card. */
+  level: jlptLevel.nullish(),
   cardType,
   inputMode,
   prompt: z.object({
@@ -41,6 +43,8 @@ export const questionSchema = z.object({
     asking: z.enum(['on', 'kun']).optional(),
     audioText: z.string().optional(),
   }),
+  /** Read aloud after the answer, for a word spelled like another one: its reading (S4.4). */
+  speech: z.string().optional(),
   choices: z.array(z.string()).optional(),
   check: checkInputSchema,
   questionId: z.string().optional(),
@@ -143,6 +147,8 @@ export const itemDetailSchema = z.object({
       synonymsVi: strings.nullable(),
       meaningsEn: strings,
       pos: strings,
+      /** Read aloud: the spelling, or the reading when another word is spelled the same (S4.4). */
+      speech: z.string(),
       /** Hán Việt of each kanji of the word that the kanji table has (specs.md S20). */
       kanjiHanViet: z.array(z.object({ char: z.string(), hanViet: strings })),
       /** Up to 2 Tatoeba sentences, ones with Vietnamese first; word at `start`/`length` of `ja`. */
@@ -305,7 +311,12 @@ export type UpdateSettingsRequest = z.infer<typeof updateSettingsRequestSchema>;
 
 export const dashboardResponseSchema = z.object({
   studyDay: z.string(),
-  reviews: z.object({ dueNow: z.number(), dueLaterToday: z.number() }),
+  reviews: z.object({
+    dueNow: z.number(),
+    dueLaterToday: z.number(),
+    /** Cards answered this study day (Review + Lesson quiz) and not due again – the day ring (S20). */
+    doneToday: z.number(),
+  }),
   lessons: z.object({
     available: z.number(),
     nextBatchSize: z.number(),

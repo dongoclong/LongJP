@@ -7,7 +7,9 @@ import { useQueryClient } from '@tanstack/react-query';
 import { type ReactNode, useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import { Kbd } from '@/components/common/Kbd';
+import { Slider } from '@/components/common/Slider';
 import type { Tone } from '@/components/common/tone';
+import { TabToneContext } from '@/components/common/tone-context';
 import { CelebrationHost } from '@/components/streak/CelebrationHost';
 import { vi } from '@/i18n/vi';
 import { useHotkeys } from '@/lib/hotkeys';
@@ -62,7 +64,7 @@ const ICONS: Record<string, ReactNode> = {
 /** `phone`: one of the 4 destinations of the phone bar (design.md §5.1); the rest go under "Thêm". */
 const ESC = 'Escape';
 const ITEM =
-  'flex min-h-11 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-md py-1 leading-tight transition-colors duration-[var(--dur-fast)] lg:flex-none lg:py-2.5';
+  'relative flex min-h-11 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-md py-1 leading-tight transition-colors duration-[var(--dur-fast)] lg:flex-none lg:py-2.5';
 
 const NAV = [
   {
@@ -146,9 +148,20 @@ const EXTRA_TONES: readonly [string, Tone][] = [
   ['/tests', 'kihada'],
   [ROUTES.mock, 'kihada'],
   [ROUTES.streak, 'kihada'],
+  // opened from Đọc, same flavor (§2.3)
+  [ROUTES.culture, 'fuji'],
   [ROUTES.meanings, 'plain'],
   [ROUTES.contentReview, 'plain'],
 ];
+
+/** Pages opened from a tab keep that tab lit. */
+const PARENT: Record<string, string> = {
+  [ROUTES.culture]: ROUTES.reading,
+  [ROUTES.mock]: ROUTES.stats,
+  [ROUTES.streak]: ROUTES.stats,
+  [ROUTES.meanings]: ROUTES.settings,
+  [ROUTES.contentReview]: ROUTES.settings,
+};
 
 const isUnder = (pathname: string, to: string) =>
   to === '/' ? pathname === '/' : pathname === to || pathname.startsWith(`${to}/`);
@@ -167,7 +180,7 @@ function NavLabel({ vi: label, ja }: { vi: string; ja: string | undefined }) {
     <span className="flex flex-col items-center whitespace-nowrap">
       <span className="text-[11px] font-semibold sm:text-xs">{label}</span>
       {ja && (
-        <span lang="ja" className="font-ja text-[10px] opacity-70">
+        <span lang="ja" className="font-ja text-[10px]">
           {ja}
         </span>
       )}
@@ -185,98 +198,105 @@ export function AppLayout() {
   // the menu closes once a destination is chosen
   // biome-ignore lint/correctness/useExhaustiveDependencies: on navigation only
   useEffect(() => setMoreOpen(false), [pathname]);
-  const inMore = MORE.some((n) => pathname.startsWith(n.to));
+  const parent = Object.keys(PARENT).find((p) => isUnder(pathname, p));
+  const active = NAV.find((n) => isUnder(parent ? (PARENT[parent] ?? '') : pathname, n.to))?.key;
+  const inMore = MORE.some((n) => n.key === active);
+  const tone = toneOf(pathname);
 
   return (
-    <div data-tone={toneOf(pathname)} className="min-h-dvh lg:pl-24">
-      <nav
-        aria-label={vi.nav.label}
-        className="fixed inset-x-0 bottom-0 z-10 flex h-16 gap-1 border-t bg-card px-1.5 py-1 lg:inset-y-0 lg:right-auto lg:h-auto lg:w-24 lg:flex-col lg:overflow-y-auto lg:border-t-0 lg:border-r lg:px-2 lg:py-4"
-      >
-        {NAV.map((n) => (
-          <NavLink
-            key={n.key}
-            to={n.to}
-            end={n.to === '/'}
-            title={`${n.label} (${n.hotkey})`}
-            onPointerEnter={() => prefetchRoute(queryClient, n.to)}
-            onFocus={() => prefetchRoute(queryClient, n.to)}
-            className={({ isActive }) =>
-              cn(
+    <TabToneContext value={tone}>
+      <div data-tone={tone} className="min-h-dvh lg:pl-24">
+        <nav
+          aria-label={vi.nav.label}
+          className="fixed inset-x-0 bottom-0 z-10 flex h-[calc(4rem+env(safe-area-inset-bottom))] gap-1 border-t bg-card px-1.5 pt-1 pb-[calc(0.25rem+env(safe-area-inset-bottom))] lg:inset-y-0 lg:right-auto lg:h-auto lg:w-24 lg:flex-col lg:overflow-y-auto lg:border-t-0 lg:border-r lg:px-2 lg:py-4"
+        >
+          {/* one highlight that slides to the open tab and takes its flavor (§7.1) */}
+          <Slider active={`${active}-${moreOpen}`} className="rounded-md bg-tab-bg" />
+          {NAV.map((n) => (
+            <NavLink
+              key={n.key}
+              to={n.to}
+              end={n.to === '/'}
+              title={`${n.label} (${n.hotkey})`}
+              onPointerEnter={() => prefetchRoute(queryClient, n.to)}
+              onFocus={() => prefetchRoute(queryClient, n.to)}
+              data-active={n.key === active && !moreOpen}
+              className={cn(
                 ITEM,
                 !n.phone && 'max-sm:hidden',
-                isActive ? 'bg-tab-bg text-tab-ink' : 'text-muted-foreground hover:text-foreground',
-              )
-            }
+                n.key === active && !moreOpen
+                  ? 'text-tab-ink'
+                  : 'text-muted-foreground hover:text-foreground',
+              )}
+            >
+              <svg viewBox="0 0 24 24" className="size-6 shrink-0" aria-hidden="true">
+                {ICONS[n.key]}
+              </svg>
+              <NavLabel vi={n.label} ja={vi.nav.ja[n.key]} />
+            </NavLink>
+          ))}
+          {/* phones: the other destinations under "Thêm" (design.md §5.1) */}
+          <button
+            type="button"
+            aria-expanded={moreOpen}
+            aria-controls="nav-more"
+            onClick={() => setMoreOpen((o) => !o)}
+            data-active={moreOpen || inMore}
+            className={cn(
+              ITEM,
+              'sm:hidden',
+              moreOpen || inMore ? 'text-tab-ink' : 'text-muted-foreground hover:text-foreground',
+            )}
           >
             <svg viewBox="0 0 24 24" className="size-6 shrink-0" aria-hidden="true">
-              {ICONS[n.key]}
+              {ICONS.more}
             </svg>
-            <NavLabel vi={n.label} ja={vi.nav.ja[n.key]} />
-          </NavLink>
-        ))}
-        {/* phones: the other destinations under "Thêm" (design.md §5.1) */}
-        <button
-          type="button"
-          aria-expanded={moreOpen}
-          aria-controls="nav-more"
-          onClick={() => setMoreOpen((o) => !o)}
-          className={cn(
-            ITEM,
-            'sm:hidden',
-            moreOpen || inMore
-              ? 'bg-tab-bg text-tab-ink'
-              : 'text-muted-foreground hover:text-foreground',
-          )}
-        >
-          <svg viewBox="0 0 24 24" className="size-6 shrink-0" aria-hidden="true">
-            {ICONS.more}
-          </svg>
-          <NavLabel vi={vi.nav.more} ja={vi.nav.ja.more} />
-        </button>
-      </nav>
-      {moreOpen && (
-        <div
-          id="nav-more"
-          className="fixed inset-x-0 bottom-16 z-10 border-t bg-card px-2 py-2 shadow-lg sm:hidden"
-        >
-          <ul className="flex flex-col">
-            {MORE.map((n) => (
-              <li key={n.key}>
-                <NavLink
-                  to={n.to}
-                  onFocus={() => prefetchRoute(queryClient, n.to)}
-                  className={({ isActive }) =>
-                    cn(
-                      'flex min-h-11 items-center gap-3 rounded-md px-3 text-sm',
-                      isActive ? 'bg-tab-bg text-tab-ink' : 'text-foreground hover:bg-muted',
-                    )
-                  }
-                >
-                  <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true">
-                    {ICONS[n.key]}
-                  </svg>
-                  <span className="flex-1">
-                    {n.label}{' '}
-                    <span lang="ja" className="font-ja text-xs text-muted-foreground">
-                      {vi.nav.ja[n.key]}
+            <NavLabel vi={vi.nav.more} ja={vi.nav.ja.more} />
+          </button>
+        </nav>
+        {moreOpen && (
+          <div
+            id="nav-more"
+            className="sheet-in fixed inset-x-2 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-10 rounded-lg bg-card p-2 shadow-[0_8px_32px_rgb(60_40_30/0.18)] sm:hidden"
+          >
+            <ul className="flex flex-col">
+              {MORE.map((n) => (
+                <li key={n.key}>
+                  <NavLink
+                    to={n.to}
+                    onFocus={() => prefetchRoute(queryClient, n.to)}
+                    className={({ isActive }) =>
+                      cn(
+                        'flex min-h-11 items-center gap-3 rounded-md px-3 text-sm',
+                        isActive ? 'bg-tab-bg text-tab-ink' : 'text-foreground hover:bg-muted',
+                      )
+                    }
+                  >
+                    <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true">
+                      {ICONS[n.key]}
+                    </svg>
+                    <span className="flex-1">
+                      {n.label}{' '}
+                      <span lang="ja" className="font-ja text-xs text-muted-foreground">
+                        {vi.nav.ja[n.key]}
+                      </span>
                     </span>
-                  </span>
-                  <Kbd>{n.hotkey}</Kbd>
-                </NavLink>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-      <main className="mx-auto max-w-[1040px] px-4 pt-6 pb-24 sm:px-6 lg:px-10 lg:pt-8 lg:pb-12">
-        {/* each page fades in (design.md §7.1); only opacity, nothing moves */}
-        <div key={pathname} className="page-in">
-          <Outlet />
-        </div>
-      </main>
-      {/* a session left with Esc celebrates here (specs.md S3.7) */}
-      <CelebrationHost />
-    </div>
+                    <Kbd>{n.hotkey}</Kbd>
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        <main className="mx-auto max-w-[1040px] px-4 pt-6 pb-24 sm:px-6 lg:px-10 lg:pt-8 lg:pb-12">
+          {/* each page fades in (design.md §7.1); only opacity, nothing moves */}
+          <div key={pathname} className="page-in">
+            <Outlet />
+          </div>
+        </main>
+        {/* a session left with Esc celebrates here (specs.md S3.7) */}
+        <CelebrationHost />
+      </div>
+    </TabToneContext>
   );
 }

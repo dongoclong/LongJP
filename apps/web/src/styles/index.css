@@ -2,6 +2,8 @@
 @import "./tokens.css";
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+/* a laptop screen too low for the card and four answers below each other (§5.3) */
+@custom-variant low (@media (min-width: 640px) and (max-height: 759px));
 
 /* Tailwind reads the tokens (docs/design.md §10); type scale §3.2, radius §4. */
 @theme inline {
@@ -116,15 +118,144 @@
   }
 }
 
-/* page change: the new page fades in over --dur-base (§7.1) */
+/*
+ * Page change (§7.1): the new page fades in, the nav stays put. Not the View Transitions API: while
+ * it runs, its snapshot covers the page and every click is lost (a second tab, "Bắt đầu ôn").
+ */
 @keyframes page-in {
   from {
     opacity: 0;
   }
 }
-
 .page-in {
   animation: page-in var(--dur-base) var(--ease-standard) both;
+}
+
+/* a page whose code is still downloading: a thin bar, only after a moment (slow phone network) */
+@keyframes nav-progress {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(-12%);
+  }
+}
+.nav-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  height: 3px;
+  background: var(--tab-strong);
+  animation: nav-progress 6s var(--ease-out) 250ms both;
+}
+
+/* the highlight behind the open tab / chosen segment slides (§7.1) */
+.slider {
+  transition:
+    transform 260ms var(--ease-spring),
+    width 200ms var(--ease-standard),
+    height 200ms var(--ease-standard),
+    background-color var(--dur-base) var(--ease-standard);
+}
+
+/* the chosen segment: white paper in light, a lighter shade of the block in dark */
+.segment-thumb {
+  background-color: light-dark(
+    var(--shiro),
+    color-mix(in oklab, var(--tab-ink) 24%, var(--tab-bg))
+  );
+}
+
+/* bars fill once when they appear, then follow their value */
+@keyframes bar-in {
+  from {
+    transform: translateX(-100%);
+  }
+}
+.bar {
+  animation: bar-in var(--dur-bar) var(--ease-out) backwards;
+  transition: transform var(--dur-bar) var(--ease-out);
+}
+
+@keyframes ring-in {
+  from {
+    stroke-dashoffset: var(--ring-length);
+  }
+}
+.ring-in {
+  animation: ring-in 900ms var(--ease-out) backwards;
+  transition: stroke-dashoffset var(--dur-bar) var(--ease-out);
+}
+
+/* 和柄 on head blocks (§2.4): in the block's ink, gone under the text on the left */
+.wagara {
+  opacity: 0.09;
+  mask-image: linear-gradient(100deg, transparent 30%, #000 95%);
+}
+@media (min-width: 640px) {
+  .wagara {
+    opacity: 0.13;
+  }
+}
+
+/* a card that is a link: only its ground and shadow answer the pointer (design.md §7.1) */
+.card-link {
+  transition:
+    background-color var(--dur-fast) var(--ease-standard),
+    box-shadow var(--dur-fast) var(--ease-standard);
+}
+@media (hover: hover) {
+  .card-link:hover {
+    background-color: color-mix(in oklab, var(--card), var(--tab-bg) 45%);
+    box-shadow: var(--shadow-soft);
+  }
+}
+
+/* a short text link gets a finger-sized area on touch screens, without moving anything */
+@media (pointer: coarse) {
+  .tap {
+    position: relative;
+  }
+  .tap::after {
+    content: "";
+    position: absolute;
+    inset: -10px;
+  }
+}
+
+/* a big Japanese sentence breaks between phrases, not inside a word (Chrome; others ignore it) */
+.ja-phrases {
+  word-break: auto-phrase;
+  text-wrap: balance;
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+.pop-in {
+  animation: pop-in 200ms var(--ease-spring) both;
+}
+
+/* small sheets and menus rise into place */
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+.sheet-in {
+  animation: sheet-in 220ms var(--ease-out) both;
+}
+
+/* touch screens have no keys to press */
+@media (hover: none) and (pointer: coarse) {
+  .kbd,
+  .shortcut {
+    display: none;
+  }
 }
 
 /* question change: old fades up 8px, new fades in (§7.1) */
@@ -184,14 +315,24 @@
   }
 }
 
-/* skeleton breathes on opacity only (design.md §6 Skeleton), still when motion is reduced */
+/*
+ * Skeleton (design.md §6): appears only when the data takes longer than a blink, then breathes on
+ * opacity. Data already there or a few milliseconds away never flashes grey blocks.
+ */
+@keyframes skeleton-in {
+  from {
+    opacity: 0;
+  }
+}
 @keyframes skeleton-pulse {
   50% {
     opacity: 0.55;
   }
 }
 .skeleton {
-  animation: skeleton-pulse 1.2s var(--ease-standard) infinite;
+  animation:
+    skeleton-in 160ms var(--ease-standard) 120ms backwards,
+    skeleton-pulse 1.2s var(--ease-standard) 280ms infinite;
 }
 @media (prefers-reduced-motion: reduce) {
   .skeleton {

@@ -4,20 +4,23 @@
  * weak rules → JLPT progress cards → pending drafts (specs.md S14, S20).
  * One primary action: start reviewing, or learn new when nothing is due.
  */
-import { REVIEW_KINDS } from '@nihongo/shared';
+import { REVIEW_KINDS, type RyuStage } from '@nihongo/shared';
 import { Link, useNavigate } from 'react-router';
 import { AccuracyRow } from '@/components/common/AccuracyRow';
 import { Kbd } from '@/components/common/Kbd';
 import { Panel } from '@/components/common/Panel';
 import { Pill } from '@/components/common/Pill';
 import { ProgressRule } from '@/components/common/ProgressRule';
-import { Skeleton } from '@/components/common/Skeleton';
+import { Ring } from '@/components/common/Ring';
+import { Skeleton, SkeletonGroup } from '@/components/common/Skeleton';
 import { TONE_SURFACE, type Tone, TYPE_FLAVOR } from '@/components/common/tone';
 import { formatStudyDay } from '@/components/item/format';
 import { useStreakQuery } from '@/components/streak/api';
 import { RyuChan } from '@/components/streak/Stickers';
 import { StreakCorner } from '@/components/streak/StreakCorner';
 import { StreakNotice } from '@/components/streak/StreakNotice';
+import { WeekStrip } from '@/components/streak/WeekStrip';
+import { useTestsDueQuery } from '@/components/tests/api';
 import { KanjiTestDue } from '@/components/tests/KanjiTestDue';
 import { Button } from '@/components/ui/button';
 import { useDraftsQuery } from '@/features/content-review/api';
@@ -75,6 +78,36 @@ function BigNumber({ value, label }: { value: number | undefined; label: string 
   );
 }
 
+/** Ryū-chan inside the day's progress: cards finished today out of those and the ones still due. */
+function DayRing({
+  done = 0,
+  due = 0,
+  stage,
+}: {
+  done: number | undefined;
+  due: number | undefined;
+  stage: RyuStage | undefined;
+}) {
+  const total = done + due;
+  const text = total > 0 ? t.ring(done, total) : t.ringEmpty;
+  const value = total > 0 ? done / total : 0;
+  return (
+    <div className="flex shrink-0 flex-col items-center gap-2 max-sm:absolute max-sm:top-4 max-sm:right-4">
+      <span className="sm:hidden">
+        <Ring value={value} size={88}>
+          {stage && <RyuChan stage={stage} size={74} />}
+        </Ring>
+      </span>
+      <span className="max-sm:hidden">
+        <Ring value={value} size={176}>
+          {stage && <RyuChan stage={stage} size={150} />}
+        </Ring>
+      </span>
+      <p className="text-sm font-semibold tabular-nums max-sm:sr-only">{text}</p>
+    </div>
+  );
+}
+
 /** Kbd inside the primary button: white on Matcha. */
 const ON_PRIMARY = 'text-primary-foreground';
 
@@ -84,6 +117,10 @@ export function DashboardPage() {
   const coverage = useCoverageQuery();
   const d = dashboard.data;
   const streak = useStreakQuery();
+
+  // the test line sits above the tip: wait for both, or it would push the page down (§7.2)
+  const testsDue = useTestsDueQuery();
+  const ready = !!d && !testsDue.isPending;
 
   const dueNow = d?.reviews.dueNow ?? 0;
   const canLearn = (d?.lessons.nextBatchSize ?? 0) > 0;
@@ -144,7 +181,7 @@ export function DashboardPage() {
           <span className="whitespace-nowrap">{t.title}</span>
           <span className="whitespace-nowrap text-sm font-normal text-muted-foreground sm:text-2xl">
             <span className="max-sm:hidden">· </span>
-            {d ? formatStudyDay(d.studyDay) : ''}
+            {d ? formatStudyDay(d.studyDay) : '\u00a0'}
           </span>
         </h1>
         <StreakCorner />
@@ -152,119 +189,124 @@ export function DashboardPage() {
       <StreakNotice notice={streak.data?.notice ?? null} />
 
       {/* today's work: the one Matcha block with the one primary button (§5.2) */}
-      <Panel tone="matcha" head className="relative flex items-center gap-6">
-        <div className="flex min-w-0 flex-1 flex-col gap-5 sm:gap-6">
-          <div className="flex gap-7 max-sm:pr-20 sm:gap-12">
-            <BigNumber value={d?.reviews.dueNow} label={t.due} />
-            <BigNumber value={d?.lessons.nextBatchSize} label={t.newItems} />
+      <Panel tone="matcha" head className="flex flex-col gap-5 sm:gap-6">
+        <div className="flex items-center gap-6">
+          <div className="flex min-w-0 flex-1 flex-col gap-5 sm:gap-6">
+            <div className="flex gap-7 max-sm:pr-24 sm:gap-12">
+              <BigNumber value={d?.reviews.dueNow} label={t.due} />
+              <BigNumber value={d?.lessons.nextBatchSize} label={t.newItems} />
+            </div>
+            {/* fixed-height note: no shift when the data arrives (design.md §7.2) */}
+            <p className="-mt-2 min-h-5 text-sm opacity-85">{notes}</p>
+            <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
+              <Button
+                size="lg"
+                variant={primary === 'review' ? 'default' : 'outline'}
+                className={cn(primary !== 'review' && 'text-matcha-ink shadow-none')}
+                disabled={!d || dueNow === 0}
+                onClick={() => navigate(ROUTES.review)}
+              >
+                {t.startReview}
+                {primary === 'review' && <Kbd className={ON_PRIMARY}>↵</Kbd>}
+              </Button>
+              <Button
+                size="lg"
+                variant={primary === 'lesson' ? 'default' : 'outline'}
+                className={cn(primary !== 'lesson' && 'text-matcha-ink shadow-none')}
+                disabled={!d || !canLearn}
+                onClick={() => navigate(ROUTES.lesson)}
+              >
+                {t.learnNew}
+                <Kbd className={primary === 'lesson' ? ON_PRIMARY : undefined}>
+                  {primary === 'lesson' ? '↵' : 'L'}
+                </Kbd>
+              </Button>
+            </div>
           </div>
-          {/* fixed-height note: no shift when the data arrives (design.md §7.2) */}
-          <p className="-mt-2 min-h-5 text-sm opacity-80">{notes}</p>
-          <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
-            <Button
-              size="lg"
-              variant={primary === 'review' ? 'default' : 'outline'}
-              className={cn(primary !== 'review' && 'text-matcha-ink shadow-none')}
-              disabled={!d || dueNow === 0}
-              onClick={() => navigate(ROUTES.review)}
-            >
-              {t.startReview}
-              {primary === 'review' && <Kbd className={ON_PRIMARY}>↵</Kbd>}
-            </Button>
-            <Button
-              size="lg"
-              variant={primary === 'lesson' ? 'default' : 'outline'}
-              className={cn(primary !== 'lesson' && 'text-matcha-ink shadow-none')}
-              disabled={!d || !canLearn}
-              onClick={() => navigate(ROUTES.lesson)}
-            >
-              {t.learnNew}
-              <Kbd className={primary === 'lesson' ? ON_PRIMARY : undefined}>
-                {primary === 'lesson' ? '↵' : 'L'}
-              </Kbd>
-            </Button>
-          </div>
+          <DayRing done={d?.reviews.doneToday} due={d?.reviews.dueNow} stage={streak.data?.stage} />
         </div>
-        {streak.data && (
-          <div className="shrink-0 max-sm:absolute max-sm:top-3 max-sm:right-3">
-            <span className="sm:hidden">
-              <RyuChan stage={streak.data.stage} size={76} />
-            </span>
-            <span className="max-sm:hidden">
-              <RyuChan stage={streak.data.stage} size={150} />
-            </span>
-          </div>
-        )}
+        <div className="border-t border-current/10 pt-4">
+          <WeekStrip />
+        </div>
       </Panel>
 
-      <KanjiTestDue />
+      {ready ? (
+        <>
+          <KanjiTestDue />
 
-      <div className="grid gap-6 md:grid-cols-2">
-        {d?.tipOfDay ? (
-          <Panel className="flex flex-col gap-3">
-            <div className="flex flex-wrap items-center gap-2">
-              <Pill tone="fuji">{t.tip.title}</Pill>
-              {d.tipOfDay.stats && (
-                <span className="text-sm text-muted-foreground">
-                  {t.tip.wrong(d.tipOfDay.stats.wrong, d.tipOfDay.stats.answers)}
-                </span>
-              )}
-            </div>
-            <Link
-              to={ROUTES.rule(d.tipOfDay.ruleId)}
-              className="w-fit text-lg font-semibold hover:underline"
-            >
-              {d.tipOfDay.title}
-            </Link>
-            <p className="max-w-[70ch] leading-relaxed text-muted-foreground">
-              {d.tipOfDay.explanationVi}
-            </p>
-          </Panel>
-        ) : null}
-        <Panel className={cn('flex flex-col gap-3', !d?.tipOfDay && 'md:col-span-2')}>
-          <h2 className="font-semibold">{t.practice.title}</h2>
-          <div className="grid grid-cols-2 gap-2.5">
-            {PRACTICE.map((p) => (
-              <Link
-                key={p.key}
-                to={p.to}
-                className={cn(
-                  'flex min-h-14 items-center gap-2.5 rounded-md p-3 transition-[filter] duration-[var(--dur-fast)] hover:brightness-[0.97]',
-                  TONE_SURFACE[p.tone],
-                )}
-              >
-                <span lang="ja" className="w-8 text-center font-study text-2xl font-semibold">
-                  {p.ja}
-                </span>
-                <span className="flex min-w-0 flex-col leading-tight">
-                  <span className="font-semibold">{t.practice[p.key].label}</span>
-                  <span className="text-xs">{t.practice[p.key].sub}</span>
-                </span>
-              </Link>
-            ))}
-          </div>
-        </Panel>
-      </div>
-
-      {d && d.weakRules.length > 0 && (
-        <Panel className="flex flex-col">
-          <h2 className="mb-1 font-semibold">{t.weak.title}</h2>
-          {d.weakRules.map((r) => (
-            <AccuracyRow
-              key={r.ruleId}
-              label={
-                <Link to={ROUTES.rule(r.ruleId)} className="hover:underline">
-                  {r.title}
+          <div className="grid gap-6 md:grid-cols-2">
+            {d?.tipOfDay ? (
+              <Panel className="flex flex-col gap-3">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Pill tone="fuji">{t.tip.title}</Pill>
+                  {d.tipOfDay.stats && (
+                    <span className="text-sm text-muted-foreground">
+                      {t.tip.wrong(d.tipOfDay.stats.wrong, d.tipOfDay.stats.answers)}
+                    </span>
+                  )}
+                </div>
+                <Link
+                  to={ROUTES.rule(d.tipOfDay.ruleId)}
+                  className="w-fit text-lg font-semibold hover:underline"
+                >
+                  {d.tipOfDay.title}
                 </Link>
-              }
-              correct={r.answers - r.wrong}
-              answers={r.answers}
-            />
-          ))}
-        </Panel>
+                <p className="max-w-[70ch] leading-relaxed text-muted-foreground">
+                  {d.tipOfDay.explanationVi}
+                </p>
+              </Panel>
+            ) : null}
+            <Panel className={cn('flex flex-col gap-3', !d?.tipOfDay && 'md:col-span-2')}>
+              <h2 className="font-semibold">{t.practice.title}</h2>
+              <div className="grid grid-cols-2 gap-2.5">
+                {PRACTICE.map((p) => (
+                  <Link
+                    key={p.key}
+                    to={p.to}
+                    className={cn(
+                      'flex min-h-14 items-center gap-2.5 rounded-md p-3 transition-[filter] duration-[var(--dur-fast)] hover:brightness-[0.97]',
+                      TONE_SURFACE[p.tone],
+                    )}
+                  >
+                    <span lang="ja" className="w-8 text-center font-study text-2xl font-semibold">
+                      {p.ja}
+                    </span>
+                    <span className="flex min-w-0 flex-col leading-tight">
+                      <span className="font-semibold">{t.practice[p.key].label}</span>
+                      <span className="text-xs">{t.practice[p.key].sub}</span>
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </Panel>
+          </div>
+
+          {d && d.weakRules.length > 0 && (
+            <Panel className="flex flex-col">
+              <h2 className="mb-1 font-semibold">{t.weak.title}</h2>
+              {d.weakRules.map((r) => (
+                <AccuracyRow
+                  key={r.ruleId}
+                  label={
+                    <Link to={ROUTES.rule(r.ruleId)} className="tap hover:underline">
+                      {r.title}
+                    </Link>
+                  }
+                  correct={r.answers - r.wrong}
+                  answers={r.answers}
+                />
+              ))}
+            </Panel>
+          )}
+        </>
+      ) : (
+        <SkeletonGroup className="grid min-h-72 gap-6 md:grid-cols-2">
+          <Skeleton className="h-52 rounded-lg" />
+          <Skeleton className="h-52 rounded-lg" />
+        </SkeletonGroup>
       )}
 
-      {levels.length > 0 && (
+      {ready && levels.length > 0 && (
         <section className="flex flex-col gap-3">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 className="text-lg font-bold">{t.progressTitle}</h2>
@@ -301,7 +343,7 @@ export function DashboardPage() {
         </section>
       )}
 
-      <PendingReview />
+      {ready && !coverage.isPending && <PendingReview />}
     </div>
   );
 }

@@ -2,7 +2,7 @@
 import type { AnswerRequest, AnswerResponse, QuestionDto } from '@nihongo/shared';
 import { describe, expect, it, vi } from 'vitest';
 import type { SessionApi } from './api';
-import { createSessionStore } from './session-store';
+import { createSessionStore, currentRun, longestRun } from './session-store';
 
 const reading: QuestionDto = {
   cardId: 'k:晴#kanji-reading',
@@ -25,6 +25,17 @@ const word: QuestionDto = {
   inputMode: 'kana',
   prompt: { text: '学校' },
   check: { cardType: 'vocab-reading', inputMode: 'kana', accepted: ['がっこう'] },
+  rules: [],
+};
+
+/** Graded on the server only (S4.7). */
+const dictation: QuestionDto = {
+  cardId: 'v:9000002#listening-dictation',
+  itemId: 'v:9000002',
+  cardType: 'listening-dictation',
+  inputMode: 'ime',
+  prompt: { text: '', audioText: '学校' },
+  check: { cardType: 'listening-dictation', inputMode: 'ime', accepted: ['学校'] },
   rules: [],
 };
 
@@ -152,6 +163,27 @@ describe('session store', () => {
       shown: { kind: 'wrong', otherWord: '美容院' },
     });
     expect(s().answered).toBe(1);
+  });
+
+  it('counts an answer graded by the server only, also when it is left before the reply', async () => {
+    const { s } = setup([graded({}), graded({ result: 'wrong' })], [dictation, dictation, word]);
+    s().submit('学校');
+    expect(s().answered).toBe(0); // still checking
+    await flush();
+    expect(s()).toMatchObject({ answered: 1, right: 1, results: { 0: true } });
+    s().next();
+    s().submit('学');
+    s().next();
+    await flush();
+    expect(s()).toMatchObject({ answered: 2, right: 1, results: { 0: true, 1: false } });
+    expect(s().lateCorrection).toBe(true);
+  });
+
+  it('runs of right answers', () => {
+    expect(currentRun({})).toBe(0);
+    expect(currentRun({ 0: true, 1: false, 2: true, 3: true })).toBe(2);
+    expect(currentRun({ 0: true, 1: false })).toBe(0);
+    expect(longestRun({ 0: true, 1: true, 2: true, 3: false, 4: true })).toBe(3);
   });
 
   it('append skips cards already waiting', () => {

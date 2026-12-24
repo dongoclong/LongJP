@@ -6,44 +6,30 @@
 
 ## Đang làm
 
-- **Milestone:** M7 – Nội dung N4, N3, BrSE + thi thử. PR #25 `m7-grammar-usage` đã merge 2026-12-23.
-- **Branch:** `m7-content` – **Long chốt 2026-12-23: phần còn lại của M7 làm hết trên branch này, một PR, mỗi mục một commit** (không tách PR nhỏ; Long bảo làm liên tục, không cần confirm từng bước – chi tiết agent chọn mặc định, ghi vào specs).
-- **Bước đang làm:** không – code M7 xong trên `m7-content`, chờ Long mở PR (lint/typecheck/test/e2e xanh 2026-12-23).
-- **Bước tiếp theo:** Long mở PR `m7-content` → merge; Long duyệt nháp M7 (câu hỏi JLPT trước, để thi thử N4 đầy đủ chạy được – roadmap "Xong khi").
+- **Milestone:** M8 – Đánh bóng UI/UX (Long yêu cầu 2026-12-24). M7 đã merge (PR #26), còn chờ Long duyệt nội dung. M9 (từ ghép nhầm, Read-aloud, thi thử, N5/N3…) Long **hoãn** 2026-12-24.
+- **Branch:** `m8-ui-polish` – một PR, mỗi mục một commit. Long: "bạn hãy lên ý tưởng và cải thiện nó" → agent tự chọn chi tiết, ghi vào design.md.
+- **Bước đang làm:** không có – P1–P7 xong, đã push. Chờ Long mở và merge PR `m8-ui-polish` → `main`.
+- **Bước tiếp theo:** Long merge PR rồi chọn việc tiếp (M9 đang hoãn; hoặc duyệt nháp để M7 đạt "Xong khi"). Không tự sang M9.
 
 ## Kế hoạch của bước/task hiện tại
 
-Thứ tự theo roadmap M7; mỗi mục: specs (nếu cần chốt chi tiết) → code/nội dung → test → commit → HANDOFF.
-
-- [x] B1 (b) `phrases:` trong giáo trình + gắn 37 mẫu câu BrSE vào bài
-- [x] B2 Nói với AI (G8b)
-- [x] B3 Danh sách + rule + checklist N4, rồi N3 (specs S19 "Chi tiết (d)")
-  - [x] B3a mẹo N4 (11 mẹo: 4 bộ thủ, 2 thành phần chỉ âm, 5 ngữ pháp dễ nhầm) (`content/rules/n4.yaml`) + gắn vào `content/curriculum/n4.yaml`
-  - [x] B3b mẹo N3 (12 mẹo: 5 bộ thủ, 3 thành phần chỉ âm, 4 ngữ pháp dễ nhầm) (`content/rules/n3.yaml`) + gắn vào giáo trình N3
-  - [x] B3c ngữ pháp N3 nháp (`content/grammar/n3.yaml`, 120 điểm, theo nhóm bài)
-  - [x] B3d mẫu câu tình huống N3 (`content/phrases/usage-n3.yaml`)
-- [x] B4 Track BrSE còn lại: email mẫu, câu họp, 報連相, kính ngữ
-- [x] B5 Culture: màn + 15–20 câu chuyện nháp
-- [x] B6 Ngân hàng câu hỏi JLPT (S10) nháp (specs S19 "Chi tiết (g)")
-  - [x] B6a schema `questions` + bảng `jlpt_questions` + tab Câu hỏi JLPT ở màn duyệt
-  - [x] B6b nháp N4 文字・語彙 (12 文脈規定, 6 言い換え, 6 用法) (文脈規定, 言い換え, 用法) – `content/questions/n4-vocab.yaml`
-  - [x] B6c nháp N4 文法 (18 文法形式, 6 ★, 2 文章の文法 × 4 chỗ trống) – `n4-grammar.yaml`
-  - [x] B6d nháp N4 聴解 (9 課題理解, 8 ポイント理解, 6 発話表現, 9 即時応答) – `n4-listening.yaml`
-- [x] B7 Thi thử rút gọn + đầy đủ (S9), màn kết quả (specs S19 "Chi tiết (h)")
-  - [x] B7a shared: cấu trúc đề + điểm ước tính (`schemas/mock.ts`), mở rộng schema bài test
-  - [x] B7b API: ghép đề từ ngân hàng đã duyệt (`services/mock-tests.ts`), `POST /api/tests {kind, level}`, `GET /api/tests/mocks`, chấm + S10.1
-  - [x] B7c web: màn `/mock`, câu dạng JLPT + nghe TTS trong màn test, màn kết quả điểm ước tính
-- [x] B8 Kiểm tra toàn bộ, roadmap → Long mở PR `m7-content`
+- [x] P1 Nền: 和柄, nav/thanh chọn trượt, chuyển trang, tải sẵn, `Kbd`
+- [x] P2 Hôm nay: vòng tiến độ + dải tuần (`reviews.doneToday` trong `/api/dashboard`)
+- [x] P3 Phiên ôn/học + màn kết thúc
+- [x] P4 Các tab còn lại (một bề ngang, khối trắng, 2 cột)
+- [x] P5 Soát + test
+- [x] P6 Dùng thử như người học, sửa chỗ hỏng / khó chịu
+- [x] P7 Ba đề xuất (specs S4.4, S5, S12) → Long mở PR
 
 ## Trạng thái code
 
-- **Commit cuối:** xem `git log -1`. `main` = merge PR #23 (`m7-ui-refresh`).
+- **Commit cuối:** xem `git log -1`. `main` = merge PR #26 (`m7-content`).
 - **Remote:** `origin` = `https://github.com/dongoclong/LongJP.git`. Mỗi bước xong → commit + `git push`.
 - **Thay đổi chưa commit:** không có.
 - `scripts/` giờ là package `@nihongo/scripts` trong workspace (có typecheck + vitest riêng); `@nihongo/shared/content` = zod schema YAML.
 - `packages/db`: migration user.db ở `packages/db/migrations/0000_user_db.sql` (**đã commit → không sửa**, đổi schema thì `pnpm db:generate` sinh file mới); `content-sql/schema.sql` sinh lại được. `better-sqlite3` được phép build trong `pnpm-workspace.yaml`.
 - `pnpm content:build` hiện ~1 phút (vacuum chiếm phần lớn), `content.db` ~145 MB. Tra tiếng Anh (FTS trên gloss) xếp hạng còn kém – để M6 (Mining).
-- **Kiểm tra lần cuối:** 2026-12-20 trên macOS, nhánh `m6b-brse-gaps`: lint/typecheck xanh, 368 test (shared 68, db 12, web 42, api 186, scripts 60), e2e 8 luồng xanh, `content:validate` 26 file, `content:build` (12 ID `rd:` mới chờ duyệt). Sau khi pull nhánh này chạy `pnpm db:migrate` (migration 0004: `reading_cards`, `reading_attempts`) và `pnpm content:build`.
+- **Kiểm tra lần cuối:** 2026-12-24 trên Windows, nhánh `m8-ui-polish`: lint/typecheck xanh, 459 test (shared 72, db 12, web 76, api 217, scripts 82), e2e 9 luồng xanh. M8 không có migration mới; `/api/dashboard` thêm `reviews.doneToday`, câu hỏi thêm `level`, `speech`. Lần khởi động đầu sau P7: thẻ `vocab-reading` của từ chỉ có kana bị `suspended`, thẻ nghe được tạo thêm (tính vào quota thẻ mới). `golden.test.ts` chạy ca nghe chép với `inputMode: 'ime'` như app (file YAML không đổi). Chưa thử: macOS, điện thoại thật, IME thật.
 
 ## Đang chờ Long
 
@@ -65,6 +51,7 @@ Thứ tự theo roadmap M7; mỗi mục: specs (nếu cần chốt chi tiết) �
 - Mục "Đề xuất" trong `docs/roadmap.md` (quota 30 vs lô 20 thẻ, Hán Việt Nôm 年/二, các mục M2/M4). Không chặn.
 
 ## Ghi chú bàn giao (chưa có trong docs)
+- e2e chạy song song: mỗi nhóm cần `E2E_PORT` **và** `TEMP`/`TMP` riêng (server e2e dùng chung thư mục tạm `nihongo-app-e2e`); `tests.spec.ts` phải cùng nhóm và sau `review.spec.ts` (cần kanji đã học ở đó).
 - Long 2026-12-23: "tự động làm tiếp, không cần confirm, làm liên tục" → agent làm hết U5 không dừng hỏi từng bước; đã chạy `pnpm content:build --accept-ids` (83 ID mới: 37 `p:`, 12 `rd:` nháp AI, 34 từ IT import; không ID nào mất). Vẫn giữ: chỉ Long đổi `reviewed: true` (duyệt nghĩa, màu tối), xong U5 dừng báo Long mở PR.
 
 - 2026-12-23: nhánh `m7-vi-meanings` (phiên khác, 2026-12-20, dịch N5+N4 song song, chưa xong N3, chưa từ nào duyệt) bị thay bằng `m7-ui-refresh` – đã lấy sang phần mkdir + ghi chú specs; PR của nhánh đó nên **đóng, không merge** (sẽ conflict cả `meanings-vi/*.yaml`).
@@ -125,6 +112,7 @@ Thứ tự theo roadmap M7; mỗi mục: specs (nếu cần chốt chi tiết) �
 
 ## Nhật ký phiên (mới nhất trên cùng, tối đa 10 dòng)
 
+- 2026-12-24 · M8 đánh bóng UI/UX code xong trên `m8-ui-polish` (P1–P6, Windows; P6 = dùng thử như người học rồi sửa); M9 hoãn. Dừng ở: chờ Long xem và mở PR.
 - 2026-12-23 · M7 phần còn lại xong trên `m7-content` (B1–B8, Windows): mẫu câu trong bài, Nói với AI, mẹo N4/N3, ngữ pháp N3, BrSE, Culture, 82 câu hỏi JLPT N4, thi thử `/mock`. Dừng ở: chờ Long mở PR, duyệt nháp (câu hỏi JLPT trước).
 - 2026-12-23 · UI refresh 桜×抹茶 merge (PR #23, #24; Windows). M7 (a) "dùng ngữ pháp trong tình huống" xong trên `m7-grammar-usage`: build xếp mẫu câu vào bài, 210 mẫu câu nháp. Dừng ở: chờ Long mở PR, duyệt mẫu câu.
 - 2026-12-20 · M6b phần 1 code xong trên `m6b-brse-gaps` (G1 ngữ pháp N4, G2 Đọc hiểu, G3 dịch Nhật → Việt, G8a Shadowing, G8c Real-talk; macOS). Long chốt G8 + G4–G6 (specs S18). Dừng ở: chờ Long mở PR, duyệt nháp.
@@ -134,5 +122,3 @@ Thứ tự theo roadmap M7; mỗi mục: specs (nếu cần chốt chi tiết) �
 - 2026-12-05 · M6 phần 1 merge (PR #9). Long xem UI, chốt giáo trình theo bài + dữ liệu N5–N3 (specs S17) → M6.5 trên `m65-curriculum`.
 - 2026-12-05 · M6 phần 1 code xong trên `m6-1-mining-ai-core` (H0–H6). Dừng ở: chờ Long mở PR + merge.
 - 2026-12-05 · M5c merge (PR #8). Long chốt 3 câu M6 (nguồn đề, model, chia 2 PR). Bắt đầu M6 phần 1 trên `m6-1-mining-ai-core`.
-- 2026-12-05 · M5c code xong trên `m5c-telegram` (G0–G6). Dừng ở: chờ Long mở PR + merge, tạo bot thật.
-- 2026-12-05 · M5b merge (PR #7), kiểm tra trên main xanh. Bắt đầu M5c trên `m5c-telegram`.

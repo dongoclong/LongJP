@@ -9,6 +9,7 @@ import { AnswerInput } from '@/components/common/AnswerInput';
 import { GradeMark } from '@/components/common/GradeMark';
 import { JapaneseText } from '@/components/common/JapaneseText';
 import { Kbd } from '@/components/common/Kbd';
+import { Panel } from '@/components/common/Panel';
 import { JlptBadge, RegisterTag } from '@/components/common/RegisterTag';
 import { Button } from '@/components/ui/button';
 import { vi } from '@/i18n/vi';
@@ -84,7 +85,7 @@ export function RoleplayPanel({
   let userIndex = 0;
 
   return (
-    <section className="flex flex-col gap-5">
+    <Panel className="flex flex-col gap-5 sm:p-8">
       <ExerciseHeader label={t.instruction.roleplay} title={exercise.title}>
         <RegisterTag register={exercise.register} />
         <JlptBadge level={exercise.jlptLevel} />
@@ -124,13 +125,13 @@ export function RoleplayPanel({
               <Fragment key={i}>
                 <li
                   className={cn(
-                    'flex max-w-[85%] flex-col gap-0.5 rounded-md border px-3 py-2',
-                    turn.role === 'user' ? 'self-end bg-muted' : 'self-start bg-card',
+                    'flex max-w-[85%] flex-col gap-0.5 rounded-lg px-4 py-3',
+                    turn.role === 'user'
+                      ? 'self-end bg-tab-bg text-tab-ink'
+                      : 'self-start bg-muted',
                   )}
                 >
-                  <span className="text-xs text-muted-foreground">
-                    {turn.role === 'user' ? r.you : r.partner}
-                  </span>
+                  <span className="text-xs">{turn.role === 'user' ? r.you : r.partner}</span>
                   <JapaneseText className="text-base">{turn.text}</JapaneseText>
                 </li>
                 {model && (
@@ -164,6 +165,7 @@ export function RoleplayPanel({
                 readOnly={busy}
                 label={r.turnLabel}
                 inputRef={inputRef}
+                className="mx-0"
               />
               <p className="text-xs text-muted-foreground">
                 {busy ? r.sending : r.turnsLeft(attempt.turnsLeft ?? 0)}
@@ -219,6 +221,6 @@ export function RoleplayPanel({
           {attempt.status === 'done' && <DoneLine attempt={attempt} onNext={onNext} />}
         </div>
       )}
-    </section>
+    </Panel>
   );
 }

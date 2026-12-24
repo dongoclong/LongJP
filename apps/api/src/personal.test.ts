@@ -57,8 +57,11 @@ describe('Mining words become personal items (S8.3)', () => {
 
     const done = completeLesson(ctx, ['v:9100001']);
     const questions = questionsForCards(ctx, done.cardIds);
-    expect(questions.map((q) => q.cardType).sort()).toEqual(['vocab-meaning', 'vocab-reading']);
-    expect(questions.find((q) => q.cardType === 'vocab-reading')?.check.accepted).toEqual([
+    expect(questions.map((q) => q.cardType).sort()).toEqual([
+      'listening-dictation',
+      'vocab-meaning',
+    ]);
+    expect(questions.find((q) => q.cardType === 'listening-dictation')?.check.accepted).toEqual([
       'てすとご',
     ]);
     expect(addMiningWord(ctx, FAKE)).toBe('already-learning');

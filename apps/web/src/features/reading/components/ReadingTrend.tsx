@@ -25,11 +25,10 @@ export function ReadingTrend({ summary }: { summary: ReadingSummary }) {
 
   return (
     <figure className="flex flex-col gap-1">
-      <figcaption className="text-xs text-muted-foreground">{t.trend}</figcaption>
       <div className="flex flex-wrap items-end gap-4">
         <svg
           viewBox={`0 0 ${W} ${H}`}
-          className="h-12 w-60 text-primary"
+          className="h-12 w-60 max-w-full text-tab"
           role="img"
           aria-label={t.trend}
         >

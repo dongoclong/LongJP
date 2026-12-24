@@ -57,7 +57,9 @@ function checkKana(input: CheckInput, ctx: CheckContext | undefined): CheckResul
   const given = normalizeKana(input.given);
   if (anyVariantMatch(given, input.accepted.map(normalizeKana))) return { result: 'correct' };
   if (anyVariantMatch(given, (input.otherValid ?? []).map(normalizeKana))) {
-    return { result: 'other', hint: 'not-asked' };
+    // a word: the reading of another word written the same way (S4.4)
+    const word = input.cardType === 'vocab-reading';
+    return { result: 'other', hint: word ? 'same-spelling' : 'not-asked' };
   }
   return kanaNear(given, (input.acceptedReadings ?? input.accepted).map(normalizeKana), ctx);
 }
@@ -204,7 +206,8 @@ export function checkAnswer(input: CheckInput, ctx?: CheckContext): CheckResult 
     case 'grammar-contrast':
       return checkGrammar(input);
     case 'listening-dictation':
-      return checkDictation(input, ctx);
+      // a word written only in kana is typed in kana: the kana near-misses fit it, not a CER (S4.4)
+      return input.inputMode === 'kana' ? checkKana(input, ctx) : checkDictation(input, ctx);
     case 'phrase-recall':
       return checkPhrase(input, ctx);
     default:
@@ -215,5 +218,9 @@ export function checkAnswer(input: CheckInput, ctx?: CheckContext): CheckResult 
   }
 }
 
-/** Card types FE can grade before the server answers (S4.7). */
-export const SERVER_ONLY_CARD_TYPES: readonly CardType[] = ['listening-dictation', 'phrase-recall'];
+/** Cards only the server can grade – they need the reading of a sentence (S4.7). */
+export const gradedOnServer = ({
+  cardType,
+  inputMode,
+}: Pick<CheckInput, 'cardType' | 'inputMode'>): boolean =>
+  cardType === 'phrase-recall' || (cardType === 'listening-dictation' && inputMode !== 'kana');

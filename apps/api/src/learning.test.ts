@@ -50,7 +50,7 @@ describe('learning API end to end', () => {
     const dash0 = dashboardResponseSchema.parse(await (await get('/dashboard')).json());
     expect(dash0).toMatchObject({
       studyDay: '2026-12-01',
-      reviews: { dueNow: 0, dueLaterToday: 0 },
+      reviews: { dueNow: 0, dueLaterToday: 0, doneToday: 0 },
       lessons: { available: 3, nextBatchSize: 2, reason: null, quota: { used: 0, limit: 30 } },
     });
 
@@ -73,6 +73,9 @@ describe('learning API end to end', () => {
 
     const logs = ctx.user.select().from(userSchema.reviewLogs).all();
     expect(logs).toHaveLength(4);
+    // the day ring counts each finished card once (S20)
+    const dashAfter = dashboardResponseSchema.parse(await (await get('/dashboard')).json());
+    expect(dashAfter.reviews).toMatchObject({ dueNow: 0, doneToday: 4 });
     for (const log of logs) {
       expect(log).toMatchObject({
         mode: 'lesson',

@@ -14,7 +14,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { JapaneseText } from '@/components/common/JapaneseText';
 import { Kbd, Shortcut } from '@/components/common/Kbd';
-import { Panel } from '@/components/common/Panel';
+import { EmptyPanel, Panel } from '@/components/common/Panel';
 import { Skeleton, SkeletonGroup } from '@/components/common/Skeleton';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -61,18 +61,18 @@ export function TalkPanel() {
   }
   if (chosen)
     return <Talk key={chosen.exerciseId} scenario={chosen} onBack={() => setChosen(null)} />;
-  if (list.length === 0) return <p className="text-sm text-muted-foreground">{t.empty}</p>;
+  if (list.length === 0) return <EmptyPanel>{t.empty}</EmptyPanel>;
   return (
     <section className="flex flex-col gap-3">
       <p className="text-sm text-muted-foreground">{t.intro}</p>
       <h2 className="text-lg font-bold">{t.pick}</h2>
-      <ul className="flex flex-col gap-3">
+      <ul className="grid gap-3 sm:grid-cols-2">
         {list.map((s) => (
           <li key={s.exerciseId}>
             <button
               type="button"
               onClick={() => setChosen(s)}
-              className="flex w-full flex-col gap-1 rounded-lg bg-card p-5 text-left shadow-soft transition-colors duration-[var(--dur-fast)] hover:bg-tab-bg/40"
+              className="card-link flex h-full w-full flex-col gap-1 rounded-lg bg-card p-5 text-left shadow-small"
             >
               <span className="font-semibold">{s.promptVi}</span>
               <span className="text-sm text-muted-foreground">

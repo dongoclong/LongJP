@@ -64,6 +64,7 @@ function register(ctx: ServiceContext, itemId: string, data: MiningWordData, cre
   const vocab = fromDictionary(ctx, data);
   if (!vocab) return; // entry gone from JMdict → the card is suspended by syncSuspendedCards
   ctx.index.personalVocab.set(itemId, vocab);
+  ctx.index.putWord(itemId, vocab.form, vocab.readings);
   ctx.index.putItem(
     {
       id: itemId,

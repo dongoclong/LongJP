@@ -7,14 +7,18 @@ import type { JlptLevel, MeaningDraft } from '@nihongo/shared';
 import { useState } from 'react';
 import { JapaneseText } from '@/components/common/JapaneseText';
 import { Kbd } from '@/components/common/Kbd';
-import { PageHead, TABLIST_CLASS, tabClass } from '@/components/common/PageHead';
+import { PageHead } from '@/components/common/PageHead';
+import { EmptyPanel, Panel } from '@/components/common/Panel';
 import { JlptBadge } from '@/components/common/RegisterTag';
+import { TabList } from '@/components/common/Segmented';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { vi } from '@/i18n/vi';
+import { useJustShown } from '@/lib/just-shown';
 import { useMeaningDraftsQuery, useMeaningMutations } from '../api';
 
 const t = vi.meanings;
+const ALL = 'all' as const;
 const ON_PRIMARY = 'border-primary-foreground/30 bg-transparent text-primary-foreground';
 const keyOf = (d: { form: string; reading: string }) => `${d.form}|${d.reading}`;
 const split = (text: string) =>
@@ -38,34 +42,26 @@ export function MeaningsReviewPage() {
     .sort();
 
   return (
-    <div className="flex max-w-2xl flex-col gap-6">
+    <div className="flex flex-col gap-6">
       <PageHead title={t.title} intro={t.intro}>
         {drafts.data && (
           <p className="text-sm font-semibold">{t.left(total, drafts.data.reviewed)}</p>
         )}
         {levels.length > 0 && (
-          <div role="tablist" aria-label={t.title} className={TABLIST_CLASS}>
-            {[undefined, ...levels].map((l) => (
-              <button
-                key={l ?? 'all'}
-                type="button"
-                role="tab"
-                aria-selected={level === l}
-                onClick={() => {
-                  setLevel(l);
-                  setSkipped(new Set());
-                }}
-                className={tabClass(level === l)}
-              >
-                {l ?? t.all}
-              </button>
-            ))}
-          </div>
+          <TabList
+            label={t.title}
+            tabs={[ALL, ...levels].map((l) => ({ key: l, label: l === ALL ? t.all : l }))}
+            value={level ?? ALL}
+            onChange={(key) => {
+              setLevel(levels.find((l) => l === key));
+              setSkipped(new Set());
+            }}
+          />
         )}
       </PageHead>
 
       {drafts.isError && <p className="text-sm text-destructive">⚠ {t.error}</p>}
-      {drafts.data && !current && <p className="text-sm text-muted-foreground">{t.empty}</p>}
+      {drafts.data && !current && <EmptyPanel>{t.empty}</EmptyPanel>}
 
       {current && (
         // keyed by the word: a new word starts with its own draft in the box
@@ -78,7 +74,7 @@ export function MeaningsReviewPage() {
       )}
 
       {saved > 0 && (
-        <p className="border-t pt-4 text-sm" aria-live="polite">
+        <p className="text-sm" aria-live="polite">
           {t.saved(saved)}
         </p>
       )}
@@ -95,13 +91,17 @@ function DraftCard({
   onSaved: () => void;
   onSkip: () => void;
 }) {
-  const [text, setText] = useState(() => draft.meaningsVi.join('; '));
+  const [initial] = useState(() => draft.meaningsVi.join('; '));
+  const [text, setText] = useState(initial);
   const { review, reject } = useMeaningMutations();
   const busy = review.isPending || reject.isPending;
+  const justShown = useJustShown();
   const word = { form: draft.form, reading: draft.reading };
 
   function accept() {
     if (busy || split(text).length === 0) return;
+    // an edited draft was read; an untouched one must have been on screen for a moment
+    if (text === initial && justShown()) return;
     // mutateAsync: the card unmounts when the refreshed list shows the next word
     review
       .mutateAsync({ ...word, meaningsVi: split(text) })
@@ -110,7 +110,7 @@ function DraftCard({
   }
 
   return (
-    <section className="flex flex-col gap-4">
+    <Panel className="flex flex-col gap-4 sm:p-8">
       <div className="flex items-baseline gap-3">
         <JapaneseText study className="text-4xl">
           {draft.form}
@@ -145,7 +145,7 @@ function DraftCard({
           onKeyDown={(e) => {
             if (e.key === 'Enter' && !e.nativeEvent.isComposing) {
               e.preventDefault();
-              accept();
+              if (!e.repeat) accept();
             }
           }}
         />
@@ -164,6 +164,6 @@ function DraftCard({
       {(review.isError || reject.isError) && (
         <p className="text-sm text-destructive">⚠ {t.error}</p>
       )}
-    </section>
+    </Panel>
   );
 }

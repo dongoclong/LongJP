@@ -16,8 +16,8 @@ import {
   type CheckResult,
   type CheckResultKind,
   checkAnswer,
+  gradedOnServer,
   type QuestionDto,
-  SERVER_ONLY_CARD_TYPES,
 } from '@nihongo/shared';
 import { createStore } from 'zustand/vanilla';
 import type { SessionApi } from './api';
@@ -66,10 +66,17 @@ export interface SessionState {
   /** Graded questions and how many were right (overrides included). */
   answered: number;
   right: number;
+  /** Final result of each graded question, by its place in the queue. */
+  results: Record<number, boolean>;
+  startedAt: number;
   /** A server reply for an earlier question changed its result. */
   lateCorrection: boolean;
-  /** A request failed – the answer stays unsaved and the card comes back later. */
+  /** A request failed – said on this question only. */
   saveError: boolean;
+  /** Answers that never reached the server: their cards come back later (said at the end). */
+  unsaved: number;
+  /** Listening cards put off (no sound here) – not graded, still due. */
+  skipped: string[];
   current: Current;
 }
 
@@ -82,6 +89,8 @@ export interface SessionActions {
   override: () => Promise<void>;
   /** Leave the result: send what is left, go to the next question. false = session over. */
   next: () => boolean;
+  /** No sound here: every listening card leaves this session. false = nothing left to ask. */
+  skipListening: () => boolean;
   /** Add questions (prefetch); cards already waiting in the queue are skipped. */
   append: (questions: QuestionDto[]) => void;
   /** Send a pending right answer now (leaving the session). */
@@ -115,10 +124,33 @@ function freshCurrent(token: number): Current {
   };
 }
 
-const isRight = (s: Shown | null) => s?.kind === 'correct';
+const FIRST_TOKEN = 1;
+
+/** The counters always follow `results`, so they cannot drift apart. */
+function tally(results: Record<number, boolean>) {
+  const list = Object.values(results);
+  return { results, answered: list.length, right: list.filter(Boolean).length };
+}
+
+/** Right answers in a row up to the latest graded question. */
+export function currentRun(results: Record<number, boolean>): number {
+  const list = Object.values(results);
+  const lastWrong = list.lastIndexOf(false);
+  return list.length - 1 - lastWrong;
+}
+
+export function longestRun(results: Record<number, boolean>): number {
+  let best = 0;
+  let run = 0;
+  for (const right of Object.values(results)) {
+    run = right ? run + 1 : 0;
+    best = Math.max(best, run);
+  }
+  return best;
+}
 
 export function createSessionStore(mode: Mode, questions: QuestionDto[], api: SessionApi) {
-  let token = 1;
+  let token = FIRST_TOKEN;
   const inflight = new Set<Promise<unknown>>();
   const track = <T>(p: Promise<T>) => {
     inflight.add(p);
@@ -133,22 +165,25 @@ export function createSessionStore(mode: Mode, questions: QuestionDto[], api: Se
     function applyReply(forToken: number, given: string, reply: AnswerResponse) {
       const state = get();
       const cur = state.current;
+      const at = forToken - FIRST_TOKEN; // one token per question
       if (cur.token !== forToken) {
-        // already moved on: only worth a notice if the server graded differently
-        if (reply.graded && !reply.retry && reply.result !== 'correct') {
-          set({ lateCorrection: true });
+        // already moved on: count it, and say so if the server graded differently
+        if (reply.graded && !reply.retry) {
+          const right = reply.result === 'correct';
+          set({
+            ...tally({ ...state.results, [at]: right }),
+            lateCorrection: state.lateCorrection || !right,
+          });
         }
         return;
       }
-      const wasRight = cur.phase === 'result' && isRight(cur.shown);
       const wasGraded = cur.phase === 'result';
       if (reply.graded) {
         const kind = reply.result;
         const differs = cur.shown?.kind !== 'checking' && cur.shown?.kind !== kind;
         const nowRight = kind === 'correct';
         set({
-          answered: state.answered + (wasGraded ? 0 : 1),
-          right: state.right + (nowRight ? 1 : 0) - (wasRight ? 1 : 0),
+          ...tally({ ...state.results, [at]: nowRight }),
           current: {
             ...cur,
             phase: 'result',
@@ -174,8 +209,9 @@ export function createSessionStore(mode: Mode, questions: QuestionDto[], api: Se
       const kind = reply.result;
       if (cur.shown?.kind === kind || (wasGraded && cur.firstAttempt !== null)) return;
       set({
-        answered: state.answered - (wasGraded ? 1 : 0),
-        right: state.right - (wasRight ? 1 : 0),
+        ...tally(
+          Object.fromEntries(Object.entries(state.results).filter(([i]) => Number(i) !== at)),
+        ),
         current: {
           ...cur,
           phase:
@@ -207,7 +243,7 @@ export function createSessionStore(mode: Mode, questions: QuestionDto[], api: Se
       )
         .then((reply) => applyReply(forToken, given, reply))
         .catch(() => {
-          set({ saveError: true });
+          set({ saveError: true, unsaved: get().unsaved + 1 });
           const c = get().current;
           if (c.token === forToken) set({ current: { ...c, sync: 'error' } });
         });
@@ -219,7 +255,7 @@ export function createSessionStore(mode: Mode, questions: QuestionDto[], api: Se
       if (!q || cur.phase === 'result') return;
       const base = { ...cur, given: text, chosen, notice: null };
 
-      if (SERVER_ONLY_CARD_TYPES.includes(q.cardType)) {
+      if (gradedOnServer(q)) {
         set({ current: { ...base, phase: 'result', shown: { kind: 'checking' } } });
         send();
         return;
@@ -261,8 +297,7 @@ export function createSessionStore(mode: Mode, questions: QuestionDto[], api: Se
           }
         : { ...r, kind: r.result };
       set({
-        answered: get().answered + 1,
-        right: get().right + (right ? 1 : 0),
+        ...tally({ ...get().results, [get().index]: right }),
         current: {
           ...base,
           phase: 'result',
@@ -280,8 +315,12 @@ export function createSessionStore(mode: Mode, questions: QuestionDto[], api: Se
       index: 0,
       answered: 0,
       right: 0,
+      results: {},
+      startedAt: now(),
       lateCorrection: false,
       saveError: false,
+      unsaved: 0,
+      skipped: [],
       current: freshCurrent(token),
 
       setInput: (value) => set({ current: { ...get().current, input: value, notice: null } }),
@@ -317,7 +356,7 @@ export function createSessionStore(mode: Mode, questions: QuestionDto[], api: Se
         const c = get().current;
         if (c.token !== forToken) return;
         set({
-          right: get().right + (isRight(c.shown) ? 0 : 1),
+          ...tally({ ...get().results, [get().index]: true }),
           current: { ...c, overridden: true, shown: { kind: 'correct' } },
         });
       },
@@ -333,16 +372,33 @@ export function createSessionStore(mode: Mode, questions: QuestionDto[], api: Se
         state.flush();
         token += 1;
         const index = state.index + 1;
-        set({ index, current: freshCurrent(token), lateCorrection: false });
+        set({ index, current: freshCurrent(token), lateCorrection: false, saveError: false });
         return index < get().queue.length;
       },
 
       settled,
 
+      skipListening: () => {
+        const { queue, index, skipped, current } = get();
+        const waiting = queue.slice(index);
+        const quiet = waiting.filter((q) => !q.prompt.audioText);
+        const put = waiting.filter((q) => q.prompt.audioText).map((q) => q.cardId);
+        // same token: nothing was sent for this question, and tokens follow the places in the queue
+        set({
+          queue: [...queue.slice(0, index), ...quiet],
+          skipped: [...new Set([...skipped, ...put])],
+          current: freshCurrent(current.token),
+        });
+        return quiet.length > 0;
+      },
+
       append: (more) => {
-        const { queue, index } = get();
+        const { queue, index, skipped } = get();
         const waiting = new Set(queue.slice(index).map((q) => q.cardId));
-        const fresh = more.filter((q) => !waiting.has(q.cardId));
+        const silent = skipped.length > 0;
+        const put = silent ? more.filter((q) => q.prompt.audioText).map((q) => q.cardId) : [];
+        const fresh = more.filter((q) => !waiting.has(q.cardId) && !(silent && q.prompt.audioText));
+        if (put.length > 0) set({ skipped: [...new Set([...skipped, ...put])] });
         if (fresh.length > 0) set({ queue: [...queue, ...fresh] });
       },
     };

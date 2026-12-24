@@ -9,6 +9,7 @@ import { Furigana } from '@/components/common/Furigana';
 import { JapaneseText } from '@/components/common/JapaneseText';
 import { Pill } from '@/components/common/Pill';
 import { JlptBadge, RegisterTag } from '@/components/common/RegisterTag';
+import { GridBackdrop } from '@/components/common/StudyCard';
 import { TYPE_FLAVOR } from '@/components/common/tone';
 import { vi } from '@/i18n/vi';
 import { ROUTES } from '@/lib/routes';
@@ -40,7 +41,7 @@ export function ItemLink({
   const label = labels[id] ?? id;
   const to = id.startsWith('r:') ? ROUTES.rule(id) : ROUTES.item(id);
   return (
-    <Link to={to} className={cn('text-primary underline-offset-4 hover:underline', className)}>
+    <Link to={to} className={cn('tap text-primary underline-offset-4 hover:underline', className)}>
       {id.startsWith('r:') ? label : <JapaneseText>{label}</JapaneseText>}
     </Link>
   );
@@ -129,9 +130,9 @@ function WordExamples({
                 type="button"
                 onClick={() => tts.speak(ex.ja)}
                 aria-label={`${t.listen}: ${ex.ja}`}
-                className="shrink-0 rounded-md px-2 text-sm text-primary hover:bg-muted"
+                className="grid size-9 shrink-0 self-center place-items-center rounded-full text-matcha-ink hover:bg-matcha-bg"
               >
-                ▶ {t.listen}
+                <SpeakerIcon />
               </button>
             </p>
             {ex.vi && <p className="text-sm text-muted-foreground">{ex.vi}</p>}
@@ -139,6 +140,99 @@ function WordExamples({
         ))}
       </ul>
     </Section>
+  );
+}
+
+/** Type, level, register and status of an item; `children` on the right (a listen button). */
+function ItemTags({ item, children }: { item: ItemDetailDto; children?: ReactNode }) {
+  return (
+    <div className="flex min-h-10 flex-wrap items-center gap-2 text-xs text-muted-foreground">
+      <Pill tone={TYPE_FLAVOR[item.type]}>{t.type[item.type] ?? item.type}</Pill>
+      <JlptBadge level={item.jlptLevel} />
+      <RegisterTag register={item.register} />
+      {item.status && <span>· {t.status[item.status]}</span>}
+      {item.phrase && item.phrase.origin !== 'content' && (
+        <span>
+          · {t.phrase.personal} ({t.phrase.origin[item.phrase.origin] ?? item.phrase.origin})
+          {item.phrase.aiSuggested && ` · ${t.phrase.aiSuggested}`}
+        </span>
+      )}
+      {children && <span className="ml-auto">{children}</span>}
+    </div>
+  );
+}
+
+/** Japanese to read aloud for an item (R). */
+export function itemSpeech(item: ItemDetailDto): string | null {
+  if (item.vocab) return item.vocab.speech;
+  if (item.kanji) return item.kanji.char;
+  return item.phrase?.correct ?? item.grammar?.examples[0]?.ja ?? null;
+}
+
+/**
+ * The whole item on one sheet (design.md §5.4): a kanji stands on its 田字格 square with the
+ * readings next to it (below on phones); everything else is one column.
+ */
+export function ItemSheet({
+  item,
+  highlight,
+  shortcut,
+}: {
+  item: ItemDetailDto;
+  highlight?: string[];
+  /** Key shown on the listen button where the page binds one. */
+  shortcut?: ReactNode;
+}) {
+  const speech = itemSpeech(item);
+  const listen = speech && (
+    <button
+      type="button"
+      onClick={() => tts.speak(speech)}
+      className="inline-flex h-10 items-center gap-2 rounded-md bg-muted px-3.5 text-sm font-semibold text-matcha-ink transition-colors duration-[var(--dur-fast)] hover:bg-matcha-bg"
+    >
+      <SpeakerIcon />
+      {t.listen}
+      {shortcut}
+    </button>
+  );
+  if (!item.kanji) {
+    return (
+      <>
+        <ItemHeading item={item}>{listen}</ItemHeading>
+        <ItemBody item={item} highlight={highlight} />
+      </>
+    );
+  }
+  return (
+    <>
+      <ItemTags item={item}>{listen}</ItemTags>
+      <div className="grid items-center gap-6 sm:grid-cols-[auto_1fr] sm:gap-10">
+        <div className="relative mx-auto grid size-[clamp(120px,22vw,190px)] place-items-center">
+          <GridBackdrop />
+          <JapaneseText study className="relative text-study leading-none">
+            {item.kanji.char}
+          </JapaneseText>
+        </div>
+        <ItemBody item={item} highlight={highlight} />
+      </div>
+    </>
+  );
+}
+
+/** Loudspeaker; crossed out when the sound is `off`. */
+export function SpeakerIcon({ off = false }: { off?: boolean }) {
+  const cone = 'M2.5 6.2v3.6h2.3L8.3 13V3L4.8 6.2Z';
+  return (
+    <svg viewBox="0 0 16 16" aria-hidden="true" className="size-4">
+      <path
+        d={`${cone}${off ? 'M11 6l3.6 4M14.6 6L11 10' : 'M10.8 5.6a3.4 3.4 0 0 1 0 4.8M12.7 3.8a6 6 0 0 1 0 8.4'}`}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
   );
 }
 
@@ -178,19 +272,7 @@ export function ItemHeading({ item, children }: { item: ItemDetailDto; children?
   }
   return (
     <header className="flex flex-col gap-3">
-      <div className="flex items-center gap-2 text-xs text-muted-foreground">
-        <Pill tone={TYPE_FLAVOR[item.type]}>{t.type[item.type] ?? item.type}</Pill>
-        <JlptBadge level={item.jlptLevel} />
-        <RegisterTag register={item.register} />
-        {item.status && <span>· {t.status[item.status]}</span>}
-        {item.phrase && item.phrase.origin !== 'content' && (
-          <span>
-            · {t.phrase.personal} ({t.phrase.origin[item.phrase.origin] ?? item.phrase.origin})
-            {item.phrase.aiSuggested && ` · ${t.phrase.aiSuggested}`}
-          </span>
-        )}
-        {children}
-      </div>
+      <ItemTags item={item}>{children}</ItemTags>
       <div>{main}</div>
     </header>
   );

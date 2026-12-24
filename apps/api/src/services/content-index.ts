@@ -3,7 +3,7 @@
  * content.db only changes on rebuild (server restart), so this is loaded once and reused.
  */
 import { type ContentDb, contentSchema } from '@nihongo/db';
-import { CARD_TYPES, type ItemType, type JlptLevel } from '@nihongo/shared';
+import { CARD_TYPES, type ItemType, type JlptLevel, normalizeKana } from '@nihongo/shared';
 
 /** A personal phrase (S13): what Long noted and the right sentence his card asks for. */
 export interface PersonalPhrase {
@@ -55,6 +55,10 @@ export class ContentIndex {
   readonly personalVocab = new Map<string, unknown>();
   /** Personal phrases (`u:` items with a right sentence, specs.md S13) – services/personal.ts. */
   readonly personalPhrases = new Map<string, PersonalPhrase>();
+  /** Words whose own spelling is their reading (アパート) – no reading card (specs.md S5). */
+  readonly kanaWords = new Set<string>();
+  private readonly spelling = new Map<string, string>();
+  private readonly spelledAs = new Map<string, string[]>();
 
   constructor(db: ContentDb) {
     for (const row of db.select().from(contentSchema.items).all()) {
@@ -91,6 +95,25 @@ export class ContentIndex {
       push(this.rulesOfItem, ri.itemId, ri.ruleId);
       push(this.ruleMembers, ri.ruleId, { itemId: ri.itemId, role: ri.role, note: ri.note });
     }
+    const { itemId, form, readings } = contentSchema.vocab;
+    for (const w of db.select({ itemId, form, readings }).from(contentSchema.vocab).all()) {
+      this.putWord(w.itemId, w.form, w.readings);
+    }
+  }
+
+  /** Registers the spelling of a word (content words at load, Mining words at runtime). */
+  putWord(id: string, form: string, readings: string[]): void {
+    if (this.spelling.has(id)) return;
+    this.spelling.set(id, form);
+    this.spelledAs.set(form, [...(this.spelledAs.get(form) ?? []), id]);
+    if (readings.map(normalizeKana).includes(normalizeKana(form))) this.kanaWords.add(id);
+  }
+
+  /** Other words written exactly the same way (一日: いちにち / ついたち – specs.md S4.4). */
+  sameSpelling(id: string): string[] {
+    return (this.spelledAs.get(this.spelling.get(id) ?? '') ?? []).filter(
+      (other) => other !== id && this.isLearnable(other),
+    );
   }
 
   /** Adds or re-sorts an item at runtime (personal items, Mining "learn this next"). */

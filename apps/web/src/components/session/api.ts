@@ -28,5 +28,8 @@ export interface SessionApi {
 
 export const sessionApi: SessionApi = { answer: postAnswer, override: postOverride };
 
+export const getItemDetail = (id: string) =>
+  apiFetch<ItemDetailDto>(`/api/items/${encodeURIComponent(id)}`);
+
 export const getRuleDetail = (id: string) =>
   apiFetch<ItemDetailDto>(`/api/rules/${encodeURIComponent(id)}`);

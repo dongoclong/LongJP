@@ -1,10 +1,11 @@
 /**
  * Chuỗi ngày học (business.md §10.1, specs.md S3, S3.7): Ryū-chan, streak, 有給 tickets, rank,
- * secret title and the monthly stamp card (ラジオ体操-style). One reading column, ruled sections.
+ * secret title and the monthly stamp card (ラジオ体操-style): the card beside tickets and rank.
  */
 import { MAX_LEAVE_TICKETS, RANKS, SECRET_TITLE, type StreakResponse } from '@nihongo/shared';
 import { useState } from 'react';
 import { PageHead } from '@/components/common/PageHead';
+import { Section } from '@/components/common/Panel';
 import { useStreakQuery } from '@/components/streak/api';
 import {
   HankoStamp,
@@ -50,13 +51,13 @@ export function StreakPage() {
 
   const shown = s.month;
   return (
-    <div className="flex max-w-2xl flex-col gap-8">
+    <div className="flex flex-col gap-6">
       <PageHead title={t.title}>
-        <div className="flex flex-wrap items-center gap-6">
-          <RyuChan stage={s.stage} size={140} />
-          <div className="flex flex-col gap-1">
+        <div className="flex items-center gap-4 sm:gap-6">
+          <RyuChan stage={s.stage} size={140} className="max-sm:size-24" />
+          <div className="flex min-w-0 flex-col gap-1">
             <p className="text-sm font-semibold">{t.stage[s.stage]}</p>
-            <p className="flex items-baseline gap-3">
+            <p className="flex flex-wrap items-baseline gap-x-3">
               <span lang="ja" className="text-hero font-semibold tabular-nums leading-none">
                 {t.days(s.current)}
               </span>
@@ -71,62 +72,62 @@ export function StreakPage() {
 
       <Notice notice={s.notice} />
 
-      <section className="flex flex-col gap-3">
-        <h2 className="border-b pb-2 text-sm text-muted-foreground">
-          {t.tickets(s.tickets, MAX_LEAVE_TICKETS)}
-        </h2>
-        <div className="flex flex-wrap gap-3">
-          {Array.from({ length: MAX_LEAVE_TICKETS }, (_, i) => (
-            // biome-ignore lint/suspicious/noArrayIndexKey: fixed slots
-            <LeaveTicket key={i} dim={i >= s.tickets} />
-          ))}
-        </div>
-        <p className="text-sm text-muted-foreground">{t.ticketHint}</p>
-      </section>
-
-      <section className="flex flex-col gap-3">
-        <h2 className="border-b pb-2 text-sm text-muted-foreground">{t.rank.title}</h2>
-        <div className="flex flex-wrap items-center gap-3">
-          {s.rank ? (
-            <RankBadge title={s.rank} from={RANKS.find((r) => r.title === s.rank)?.from ?? 0} />
-          ) : (
-            <p className="text-sm">{t.rank.none}</p>
-          )}
-          {s.secretTitle && <SecretTitle title={SECRET_TITLE.title} />}
-        </div>
-        {s.nextRank && (
-          <p className="text-sm text-muted-foreground">
-            {t.nextRank(s.nextRank.title, s.nextRank.from - s.best)}
+      <div className="grid items-start gap-4 md:grid-cols-[3fr_2fr]">
+        <Section
+          title={t.card.title(monthLabel(shown))}
+          aside={
+            <div className="flex gap-1">
+              <Button variant="ghost" size="sm" onClick={() => setMonth(shiftMonth(shown, -1))}>
+                ← {t.card.prev}
+              </Button>
+              <Button
+                variant="ghost"
+                size="sm"
+                disabled={shown >= s.studyDay.slice(0, 7)}
+                onClick={() => setMonth(shiftMonth(shown, 1))}
+              >
+                {t.card.next} →
+              </Button>
+            </div>
+          }
+        >
+          <StampCard days={s.days} today={s.studyDay} />
+          <p className="mt-4 flex flex-wrap gap-4 text-xs text-muted-foreground">
+            <span className="flex items-center gap-1">
+              <HankoStamp size={18} /> {t.card.completed}
+            </span>
+            <span lang="ja">休 = {t.card.ticket}</span>
+            <span lang="ja">暇 = {t.card.vacation}</span>
           </p>
-        )}
-      </section>
+        </Section>
 
-      <section className="flex flex-col gap-3">
-        <div className="flex items-center justify-between border-b pb-2">
-          <h2 className="text-sm text-muted-foreground">{t.card.title(monthLabel(shown))}</h2>
-          <div className="flex gap-1">
-            <Button variant="ghost" size="sm" onClick={() => setMonth(shiftMonth(shown, -1))}>
-              ← {t.card.prev}
-            </Button>
-            <Button
-              variant="ghost"
-              size="sm"
-              disabled={shown >= s.studyDay.slice(0, 7)}
-              onClick={() => setMonth(shiftMonth(shown, 1))}
-            >
-              {t.card.next} →
-            </Button>
-          </div>
+        <div className="flex flex-col gap-4">
+          <Section title={t.rank.title}>
+            <div className="flex flex-wrap items-center gap-3">
+              {s.rank ? (
+                <RankBadge title={s.rank} from={RANKS.find((r) => r.title === s.rank)?.from ?? 0} />
+              ) : (
+                <p className="text-sm">{t.rank.none}</p>
+              )}
+              {s.secretTitle && <SecretTitle title={SECRET_TITLE.title} />}
+            </div>
+            {s.nextRank && (
+              <p className="mt-3 text-sm text-muted-foreground">
+                {t.nextRank(s.nextRank.title, s.nextRank.from - s.best)}
+              </p>
+            )}
+          </Section>
+          <Section title={t.tickets(s.tickets, MAX_LEAVE_TICKETS)}>
+            <div className="flex flex-wrap gap-3">
+              {Array.from({ length: MAX_LEAVE_TICKETS }, (_, i) => (
+                // biome-ignore lint/suspicious/noArrayIndexKey: fixed slots
+                <LeaveTicket key={i} dim={i >= s.tickets} />
+              ))}
+            </div>
+            <p className="mt-3 text-sm text-muted-foreground">{t.ticketHint}</p>
+          </Section>
         </div>
-        <StampCard days={s.days} today={s.studyDay} />
-        <p className="flex flex-wrap gap-4 text-xs text-muted-foreground">
-          <span className="flex items-center gap-1">
-            <HankoStamp size={18} /> {t.card.completed}
-          </span>
-          <span lang="ja">休 = {t.card.ticket}</span>
-          <span lang="ja">暇 = {t.card.vacation}</span>
-        </p>
-      </section>
+      </div>
     </div>
   );
 }
@@ -154,16 +155,16 @@ function StampCard({ days, today }: { days: StreakResponse['days']; today: strin
             key={d.day}
             aria-label={`${Number(d.day.slice(8))}${label ? ` – ${label}` : ''}`}
             className={cn(
-              'relative flex aspect-square flex-col items-center justify-center rounded-md border bg-card text-xs',
-              d.day === today && 'border-ring',
-              d.day > today && 'opacity-50',
+              'relative flex aspect-square flex-col items-center justify-center rounded-md text-xs',
+              d.day > today ? 'bg-muted/30' : 'bg-muted/70',
+              d.day === today && 'ring-2 ring-ring',
             )}
           >
-            <span className="absolute top-1 left-1.5 tabular-nums text-muted-foreground">
+            <span className="absolute top-0.5 left-1 leading-none tabular-nums text-muted-foreground sm:top-1.5 sm:left-1.5">
               {Number(d.day.slice(8))}
             </span>
             {/* below the day number, so a small cell (375px) never hides it */}
-            {d.completed && <HankoStamp size={28} className="mt-3" />}
+            {d.completed && <HankoStamp size={28} className="mt-3.5 max-sm:size-6" />}
             {!d.completed && d.ticket && (
               <span lang="ja" className="mt-3 font-ja text-base text-[var(--ticket-ink)]">
                 休

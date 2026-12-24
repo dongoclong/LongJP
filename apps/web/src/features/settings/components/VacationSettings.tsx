@@ -5,6 +5,7 @@
 import { addStudyDays, MAX_VACATION_DAYS } from '@nihongo/shared';
 import { useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
+import { Section } from '@/components/common/Panel';
 import { streakApi, useStreakQuery } from '@/components/streak/api';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -37,8 +38,7 @@ export function VacationSettings() {
   }
 
   return (
-    <section className="flex flex-col gap-3 border-t pt-6">
-      <h2 className="text-sm text-muted-foreground">{t.title}</h2>
+    <Section title={t.title} className="gap-3">
       <p className="text-sm text-muted-foreground">{t.hint}</p>
       {active ? (
         <div className="flex flex-wrap items-center gap-3">
@@ -93,6 +93,6 @@ export function VacationSettings() {
       <p className="min-h-5 text-sm text-destructive" aria-live="polite">
         {error && `⚠ ${error}`}
       </p>
-    </section>
+    </Section>
   );
 }

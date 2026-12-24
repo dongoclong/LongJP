@@ -15,6 +15,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useId, useState } from 'react';
 import { JapaneseText } from '@/components/common/JapaneseText';
 import { Kbd } from '@/components/common/Kbd';
+import { Section } from '@/components/common/Panel';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { vi } from '@/i18n/vi';
@@ -47,13 +48,12 @@ export function RealTalkPanel() {
   const saved = logs.find((l) => l.id === justSaved) ?? null;
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex flex-col gap-4">
       <p className="text-sm text-muted-foreground">{t.intro}</p>
       {list.isError && <p className="text-sm text-destructive">⚠ {t.error}</p>}
 
       {saved ? (
-        <section className="flex flex-col gap-3">
-          <h2 className="text-base font-semibold">{t.proposalsTitle}</h2>
+        <Section title={t.proposalsTitle} className="gap-3">
           <p className="text-sm text-muted-foreground">{t.proposalsHint}</p>
           <Proposals log={saved} onChange={refresh} />
           <div>
@@ -61,20 +61,21 @@ export function RealTalkPanel() {
               {t.newTitle}
             </Button>
           </div>
-        </section>
+        </Section>
       ) : (
-        <NewSession
-          onSaved={(log) => {
-            setJustSaved(log.id);
-            refresh();
-          }}
-        />
+        <Section title={t.newTitle}>
+          <NewSession
+            onSaved={(log) => {
+              setJustSaved(log.id);
+              refresh();
+            }}
+          />
+        </Section>
       )}
 
       <Pending items={list.data?.pending ?? []} onChange={refresh} />
 
-      <section className="flex flex-col gap-3">
-        <h2 className="text-base font-semibold">{t.historyTitle}</h2>
+      <Section title={t.historyTitle}>
         {logs.length === 0 ? (
           <p className="text-sm text-muted-foreground">{t.historyEmpty}</p>
         ) : (
@@ -83,7 +84,7 @@ export function RealTalkPanel() {
               .filter((l) => l.id !== justSaved)
               .map((l) => (
                 <li key={l.id}>
-                  <details className="rounded-md border bg-card px-3 py-2">
+                  <details className="rounded-md border px-4 py-3">
                     <summary className="cursor-pointer text-sm">
                       <span className="tabular-nums">{l.date}</span> · {l.context}{' '}
                       <span className="text-muted-foreground">
@@ -98,7 +99,7 @@ export function RealTalkPanel() {
               ))}
           </ul>
         )}
-      </section>
+      </Section>
     </div>
   );
 }
@@ -151,7 +152,6 @@ function NewSession({ onSaved }: { onSaved: (log: RealTalkLog) => void }) {
         }
       }}
     >
-      <h2 className="text-base font-semibold">{t.newTitle}</h2>
       <div className="flex flex-wrap gap-3">
         <label htmlFor={`${id}-date`} className="flex flex-col gap-1 text-sm">
           {t.date}
@@ -177,7 +177,7 @@ function NewSession({ onSaved }: { onSaved: (log: RealTalkLog) => void }) {
 
       <ol className="flex flex-col gap-4">
         {phrases.map((p, n) => (
-          <li key={p.key} className="flex flex-col gap-2 border-l-2 pl-3">
+          <li key={p.key} className="flex flex-col gap-2 rounded-lg border p-4">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-sm text-muted-foreground">{t.phrase(n + 1)}</span>
               <fieldset className="flex gap-1" aria-label={t.phrase(n + 1)}>
@@ -188,8 +188,10 @@ function NewSession({ onSaved }: { onSaved: (log: RealTalkLog) => void }) {
                     aria-pressed={p.kind === k}
                     onClick={() => update(p.key, { kind: k })}
                     className={cn(
-                      'min-h-9 rounded-md border px-3 text-sm transition-colors duration-[var(--dur-fast)]',
-                      p.kind === k ? 'border-ring text-foreground' : 'text-muted-foreground',
+                      'min-h-9 rounded-full border px-3.5 text-sm transition-colors duration-[var(--dur-fast)]',
+                      p.kind === k
+                        ? 'border-transparent bg-tab-bg font-semibold text-tab-ink'
+                        : 'text-muted-foreground hover:bg-muted',
                     )}
                   >
                     {t.kind[k]}
@@ -300,7 +302,7 @@ function Proposal({
   const added = phrase.itemId !== null;
 
   return (
-    <li className="flex flex-col gap-2 rounded-md border bg-card p-3">
+    <li className="flex flex-col gap-2 rounded-md border p-4">
       <span className="text-xs text-muted-foreground">{t.kind[phrase.kind]}</span>
       {added ? (
         <>
@@ -352,8 +354,7 @@ function Pending({
   onChange: () => void;
 }) {
   return (
-    <section className="flex flex-col gap-3">
-      <h2 className="text-base font-semibold">{t.pendingTitle}</h2>
+    <Section title={t.pendingTitle}>
       {items.length === 0 ? (
         <p className="text-sm text-muted-foreground">{t.pendingEmpty}</p>
       ) : (
@@ -363,7 +364,7 @@ function Pending({
           ))}
         </ul>
       )}
-    </section>
+    </Section>
   );
 }
 
@@ -380,7 +381,7 @@ function PendingItem({
     onSuccess: onChange,
   });
   return (
-    <li className="flex flex-col gap-2 rounded-md border bg-card p-3">
+    <li className="flex flex-col gap-2 rounded-md border p-4">
       <span className="text-xs text-muted-foreground">
         {item.situation} · {t.kind[item.kind]}
       </span>

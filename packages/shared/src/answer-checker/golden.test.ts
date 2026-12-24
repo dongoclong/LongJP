@@ -143,7 +143,7 @@ describe('listening-dictation', () => {
       const actual = checkAnswer(
         {
           cardType: 'listening-dictation',
-          inputMode: 'kana',
+          inputMode: 'ime', // a sentence, as in the app; 'kana' is for words written only in kana
           given: c.givenReading,
           accepted: [c.expectedReading],
         },

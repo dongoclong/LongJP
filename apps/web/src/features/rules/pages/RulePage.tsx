@@ -21,7 +21,7 @@ export function RulePage() {
   if (!r) return null;
 
   return (
-    <article className="flex max-w-[70ch] flex-col gap-6">
+    <article className="flex flex-col gap-6 rounded-xl bg-card p-5 shadow-soft sm:p-8">
       <ItemHeading item={d} />
       <p className="text-sm text-muted-foreground">
         {t.accuracy(d.accuracy?.correct ?? 0, d.accuracy?.total ?? 0)}
@@ -34,7 +34,7 @@ export function RulePage() {
               <li key={m.id} className="grid grid-cols-[4rem_1fr_auto] items-baseline gap-x-3 py-2">
                 <Link
                   to={ROUTES.item(m.id)}
-                  className="text-xl text-primary underline-offset-4 hover:underline"
+                  className="tap text-xl text-primary underline-offset-4 hover:underline"
                 >
                   <JapaneseText>{d.labels[m.id] ?? m.id}</JapaneseText>
                 </Link>
