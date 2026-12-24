@@ -1,6 +1,7 @@
 /**
  * Duyệt nội dung (specs.md S19) through the HTTP API, on a temporary copy of real content files
- * (content/grammar/n4.yaml, content/passages/n5.yaml – drafts) and content/_examples (reviewed).
+ * (content/grammar/n4.yaml, content/passages/n5.yaml – turned back into drafts, whatever has been
+ * approved in the repo) and content/_examples (reviewed).
  */
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -26,8 +27,16 @@ function setup(withDir = true) {
     mkdirSync(path.dirname(path.join(dir, to)), { recursive: true });
     cpSync(path.join(repo, from), path.join(dir, to));
   };
-  copy('content/grammar/n4.yaml', 'grammar/n4.yaml');
-  copy('content/passages/n5.yaml', 'passages/n5.yaml');
+  const copyAsDrafts = (from: string, to: string) => {
+    copy(from, to);
+    const file = path.join(dir, to);
+    writeFileSync(
+      file,
+      readFileSync(file, 'utf8').replace(/^( *)reviewed: true$/gm, '$1reviewed: false'),
+    );
+  };
+  copyAsDrafts('content/grammar/n4.yaml', 'grammar/n4.yaml');
+  copyAsDrafts('content/passages/n5.yaml', 'passages/n5.yaml');
   copy('content/_examples/rules.yaml', 'rules/examples.yaml'); // reviewed + draft rules
   copy('content/ids.snapshot.txt', 'ids.snapshot.txt');
   // passages count as never accepted, whatever the repo snapshot holds by now

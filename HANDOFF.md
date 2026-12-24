@@ -9,19 +9,20 @@
 - **Milestone:** duyệt nội dung nháp (chốt M7) → rồi **M9 – Hoàn thiện**. M8 đã merge (PR #27, 2026-12-24).
 - **Long giao 2026-12-24:** "bạn đứng làm giáo viên tiếng nhật rồi xem sửa xong tự duyệt => sau đó làm M9 đi" → Claude **được phép** soát, sửa và đặt `reviewed: true` thay Long cho nội dung `ai-draft` hiện có (giữ `source: ai-draft`; đầu file ghi "Claude duyệt thay Long 2026-12-24"). Phải **đọc từng mục**, mục nào không chắc thì để `false` và liệt kê cho Long.
 - **Branch:** `m9-finish` – một PR, mỗi file/mục một commit.
-- **Bước đang làm:** D4 (mẹo).
-- **Bước tiếp theo:** D4…, xong hết D → M9.
+- **Bước đang làm:** E1 (từ kana) – `scripts/build/lists.ts`, `content/lists/`, `content/syllabus/`.
+- **Bước tiếp theo:** E2 → E6.
 
 ## Kế hoạch của bước/task hiện tại
 
-Duyệt (đọc hết → sửa → `reviewed: true` → `content:validate` → commit):
-- [x] D1 Nghĩa Việt N5 (653), N4 (620), N3 (1638) – sửa ~45 mục; bộ chấm nhận phần trong ngoặc là ghi chú (specs S4.5)
-- [x] D2 Ngữ pháp N5 (124), N4 (86), N3 (120) – sửa 40 chỗ (câu sai, đáp án đúng bị thiếu)
-- [x] D3 Mẫu câu tình huống N5/N4/N3 (330) + BrSE (77) – sửa 50 chỗ (kính ngữ nói về sếp mình với khách, câu với khách quá suồng sã, thêm cách nói khác)
-- [ ] D4 Mẹo N5/N4/N3 (41)
-- [ ] D5 Câu hỏi JLPT N4 (82), bài đọc (12)
-- [ ] D6 Văn hóa (19), đề viết/email/nhập vai/dịch (31)
-- [ ] D7 `pnpm content:build --accept-ids`, thử đề thi N4 đầy đủ (M7 "Xong khi")
+Duyệt nội dung (D1–D7) **xong 2026-12-24**: mọi file `content/` ngoài `curriculum/` đã `reviewed: true`. Sửa ~150 chỗ. Đề N4 đầy đủ ghép được, 0 thiếu.
+
+M9 (branch `m9-finish`, một PR, mỗi mục một commit):
+- [ ] E1 Từ kana ghép nhầm mục JMdict (~23) + dòng list bị lỗi chữ (お金持ち, 素晴らしい, やっぱり…)
+- [ ] E2 Thi thử: ngày thi, nhắc đề rút gọn trên Dashboard, đồng hồ từng phần
+- [ ] E3 Mục nhỏ: xu hướng điểm test, tham số test kanji, truyện văn hóa chưa đọc (migration mới), "Học nhóm này" cho từ BrSE
+- [ ] E4 Read-aloud 3 cấp (business 9.2, specs S13)
+- [ ] E5 Ngân hàng câu hỏi N5 + N3 + 情報検索 (`ai-draft`)
+- [ ] E6 lint/typecheck/test/e2e, docs, mô tả PR
 
 ## Trạng thái code
 

@@ -22,7 +22,7 @@
 | M6c – Chạy 24/7 trên máy ảo (Azure for Students) | 🔨 Đang làm (`m6c-deploy-azure`) | M6b | Long chốt 2026-12-20 – ADR 011, R18, `docs/deploy.md` |
 | M7 – Nội dung N4, N3, BrSE + thi thử | 🟡 Code xong, đã merge (PR #26, 2026-12-24) – chờ Long duyệt nội dung | M5, M6 | specs S19; "Xong khi" đạt khi Long duyệt đủ câu hỏi N4 |
 | M8 – Đánh bóng UI/UX | 👀 Code xong 2026-12-24, chờ Long xem và mở PR (`m8-ui-polish`) | M7 | design.md; Long yêu cầu 2026-12-24 |
-| M9 – Hoàn thiện (hoãn) | ⏸ Long hoãn 2026-12-24 | M8 | danh sách ở mục M9 |
+| M9 – Hoàn thiện | 🔄 Đang làm (2026-12-24) | M8 | danh sách ở mục M9 |
 
 Test case chuẩn phải pass theo milestone:
 
@@ -209,7 +209,7 @@ Long chốt 2026-12-20 (specs S19): làm **màn Duyệt nội dung** trước, r
 - [x] Ngân hàng câu hỏi cần duyệt (文脈規定, 言い換え, 用法, 文法, ★, 読解, 聴解) theo specs.md S10 – 2026-12-23 (specs S19 "Chi tiết (g)"): loại nội dung `content/questions/` (không phải item, bảng `jlpt_questions`), tab Câu hỏi JLPT ở Duyệt nội dung; 82 câu nháp N4 (24 文字・語彙, 26 文法 gồm 2 bài 文章の文法, 32 聴解 có kịch bản nhiều giọng). 読解 dùng bài đọc đã duyệt
 - [x] Thi thử rút gọn 2 tuần + thi thử đầy đủ theo mốc (S9), màn kết quả so điểm sàn/điểm đỗ – 2026-12-23 (specs S19 "Chi tiết (h)"): màn `/mock` (từ Thống kê), đề N5/N4/N3 theo cấu trúc jlpt.jp ghép từ câu đã duyệt (漢字読み/表記 sinh tự động, 読解 từ bài đọc đã duyệt), nghe TTS nhiều giọng một lần/câu, điểm ước tính từng phần so điểm sàn + tổng so điểm đỗ. Kiểm tra trên bản sao db (mọi câu N4 coi như đã duyệt): đề N4 đầy đủ 86 câu làm và nộp được. **Còn chờ:** Long duyệt câu hỏi thì mới thi thật
 
-**Xong khi:** làm được một đề thi thử N4 đầy đủ chỉ từ câu hỏi `reviewed: true`.
+**Xong khi:** làm được một đề thi thử N4 đầy đủ chỉ từ câu hỏi `reviewed: true`. ✅ 2026-12-24: Long giao Claude duyệt nội dung thay; đề N4 đầy đủ tạo được từ câu đã duyệt, không thiếu phần nào. Checklist N5, N4 đặt `complete: true`; N3 để `false` (khung ngữ pháp còn thiếu – mục Đề xuất).
 **Không làm:** nội dung N2/N1 ngoài tag `spec`/`brse` (specs.md S8).
 
 ---
@@ -229,9 +229,9 @@ Long yêu cầu 2026-12-24: giao diện đẹp hơn, "xịn" hơn, trải nghi�
 **Xong khi:** mọi trang trong khung app cùng một bề ngang; chuyển tab không nháy trắng; không tràn ngang ở 375px; checklist design.md mục 12 đạt; mọi test xanh; Long xem và đồng ý.
 **Không làm:** đổi nghiệp vụ, đổi bảng màu gốc, thêm thư viện, nội dung mới, các mục của M9.
 
-## M9 – Hoàn thiện (hoãn)
+## M9 – Hoàn thiện
 
-Long bảo hoãn 2026-12-24 để làm UI/UX trước. Thứ tự agent đề xuất:
+Long bảo làm 2026-12-24 (sau khi giao Claude duyệt nội dung nháp thay). Một PR `m9-finish`:
 
 - [ ] Sửa ~23 từ kana ghép nhầm mục JMdict (mục Đề xuất "UI refresh") – agent lập bảng, Long xác nhận trước khi ghi
 - [ ] Read-aloud 3 cấp (G8d, business 9.2) – chưa có code cho cấp nào
@@ -242,6 +242,8 @@ Long bảo hoãn 2026-12-24 để làm UI/UX trước. Thứ tự agent đề xu
 ---
 
 ## Đề xuất (agent ghi vào đây thay vì tự làm)
+
+- (Duyệt nội dung, 2026-12-24) **Khung ngữ pháp N3 còn thiếu** (120 điểm, chưa đủ để đặt `complete: true`): ～おかげで／せいで, ～に比べて, ～につれて／に従って／とともに, ～はもちろん, ～ばよかった, ～ようがない, ～てほしい, ～だらけ／がち／気味, ～に決まっている, ～にすぎない, ～を通じて／を中心に, ～て以来, ～てからでないと, ～ごとに, ～向け／向き, ～たがる. Soạn thêm thì thêm cả vào `content/syllabus/n3.yaml` và `content/curriculum/n3.yaml`.
 
 - (M7, 2026-12-23) Thi thử: ô **ngày thi** trong Cài đặt để mở thi thử đầy đủ hằng tuần 6 tuần trước kỳ thi (S9); dòng "thi thử rút gọn đến hạn" trên Dashboard + thông báo; đồng hồ riêng từng phần như thi thật (hiện một đồng hồ chung).
 

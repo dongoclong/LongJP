@@ -4,7 +4,7 @@
 # List rows left out (no JMdict entry for this form + reading – check the source, add by hand):
 #   堅【かたい】, 硬【かたい】, お・金持ち【かねもち】, お・金持ち【おかねもち】, 真中【まんなか】, やはり【やっぱり】, やっぱり【やはり】
 level: N4
-complete: false
+complete: true
 source: "tanos.co.uk (Jonathan Waller, CC BY) via Bluskyo/JLPT_Vocabulary@4358f93 – kanji, vocab; grammar: outline of content/curriculum (ai-draft, chờ Long duyệt)"
 kanji:
   - "k:会"
