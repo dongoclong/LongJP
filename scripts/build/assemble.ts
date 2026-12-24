@@ -42,6 +42,7 @@ const isGroupTwo = (x: { tracks?: string[] | undefined; tags?: string[] | undefi
 
 export function assembleContent(authored: AuthoredContent, src: LoadedSources): BuildState {
   const state = new BuildState();
+  state.report.errors.push(...src.lists.aliasErrors);
   const rank = ruleOrder(authored);
 
   // --- kanji --------------------------------------------------------------------------------
@@ -94,6 +95,12 @@ export function assembleContent(authored: AuthoredContent, src: LoadedSources): 
         if (!listed.has(key)) listed.set(key, seq);
     }
   }
+  // an override of a BrSE term (リスク) belongs to the entry the term resolved to
+  const brseTerms = resolveBrseTerms(authored.brseTerms, src.index);
+  for (const t of brseTerms.terms) {
+    const key = listedKey(t.form, src.words.get(t.entSeq)?.kana[0]?.text ?? t.form);
+    if (!listed.has(key)) listed.set(key, t.entSeq);
+  }
   const vocabOverrides = resolveVocabOverrides(state, authored.vocabOverrides, src.index, listed);
   const candidates: VocabCandidate[] = [];
   for (const level of BUILD_ITEM_LEVELS) {
@@ -127,11 +134,7 @@ export function assembleContent(authored: AuthoredContent, src: LoadedSources): 
   }
   addVocabItems(state, { candidates, words: src.words, overrides: vocabOverrides, ruleRank: rank });
   // BrSE IT terms (S19): tag the JLPT words, add the others (reading/meanings from JMdict)
-  const brse = applyBrseTerms(
-    state,
-    resolveBrseTerms(authored.brseTerms, src.index),
-    src.lists.levelBySeq,
-  );
+  const brse = applyBrseTerms(state, brseTerms, src.lists.levelBySeq);
   addVocabItems(state, {
     candidates: brse,
     words: src.words,

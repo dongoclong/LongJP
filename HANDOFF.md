@@ -9,7 +9,7 @@
 - **Milestone:** duyệt nội dung nháp (chốt M7) → rồi **M9 – Hoàn thiện**. M8 đã merge (PR #27, 2026-12-24).
 - **Long giao 2026-12-24:** "bạn đứng làm giáo viên tiếng nhật rồi xem sửa xong tự duyệt => sau đó làm M9 đi" → Claude **được phép** soát, sửa và đặt `reviewed: true` thay Long cho nội dung `ai-draft` hiện có (giữ `source: ai-draft`; đầu file ghi "Claude duyệt thay Long 2026-12-24"). Phải **đọc từng mục**, mục nào không chắc thì để `false` và liệt kê cho Long.
 - **Branch:** `m9-finish` – một PR, mỗi file/mục một commit.
-- **Bước đang làm:** E1 (từ kana) – `scripts/build/lists.ts`, `content/lists/`, `content/syllabus/`.
+- **Bước đang làm:** E7a (khung N2) – `scripts/build/assemble.ts` (cấp build), `content/syllabus/n2.yaml`, `content/curriculum/n2.yaml`, specs S8; rồi quay lại E2.
 - **Bước tiếp theo:** E2 → E6.
 
 ## Kế hoạch của bước/task hiện tại
@@ -17,12 +17,13 @@
 Duyệt nội dung (D1–D7) **xong 2026-12-24**: mọi file `content/` ngoài `curriculum/` đã `reviewed: true`. Sửa ~150 chỗ. Đề N4 đầy đủ ghép được, 0 thiếu.
 
 M9 (branch `m9-finish`, một PR, mỗi mục một commit):
-- [ ] E1 Từ kana ghép nhầm mục JMdict (~23) + dòng list bị lỗi chữ (お金持ち, 素晴らしい, やっぱり…)
+- [x] E1 Từ kana ghép nhầm mục JMdict (~23) + dòng list bị lỗi chữ (お金持ち, 素晴らしい, やっぱり…)
 - [ ] E2 Thi thử: ngày thi, nhắc đề rút gọn trên Dashboard, đồng hồ từng phần
 - [ ] E3 Mục nhỏ: xu hướng điểm test, tham số test kanji, truyện văn hóa chưa đọc (migration mới), "Học nhóm này" cho từ BrSE
 - [ ] E4 Read-aloud 3 cấp (business 9.2, specs S13)
 - [ ] E5 Ngân hàng câu hỏi N5 + N3 + 情報検索 (`ai-draft`)
 - [ ] E6 lint/typecheck/test/e2e, docs, mô tả PR
+- [ ] E7 **Dữ liệu N2** (Long yêu cầu trong chat 2026-12-24: "làm luôn dữ liệu N2 được ko? theo hệ thống này?") – theo đúng hệ thống N5–N3: kanji/từ từ `content/lists/n2-*` + JMdict, syllabus, giáo trình, nghĩa Việt, ngữ pháp, câu hỏi. Làm sau E1 (dùng chung `aliases.tsv`).
 
 ## Trạng thái code
 

@@ -1,0 +1,26 @@
+# Applied once when the server starts (specs.md S6). The pairs were written by a script from
+# content/lists/aliases.tsv: the entry each corrected kana row matched before → the entry it means.
+id: 20261224-kana-words
+reason: "Từ chỉ viết kana trong danh sách tanos bị ghép nhầm mục JMdict (よい → 宵 thay vì 良い)"
+renames:
+  - { from: "v:1347600", to: "v:1605820" } # よい: 宵 → 良い
+  - { from: "v:1442500", to: "v:1920240" } # どの: 殿 → 何の
+  - { from: "v:1547320", to: "v:1605870" } # よく: 欲 → 良く
+  - { from: "v:1165660", to: "v:1165670" } # いっぱい: 一敗 → 一杯
+  - { from: "v:1498880", to: "v:1499230" } # ぶどう: 武道 → 葡萄
+  - { from: "v:1006610", to: "v:2137720" } # そう: そう → 然う
+  - { from: "v:1896380", to: "v:2028980" } # で: 出 → で
+  - { from: "v:1451960", to: "v:1632200" } # どうか: 同化 → 如何か
+  - { from: "v:1585980", to: "v:1457320" } # とん: 貪 → 屯
+  - { from: "v:1100090", to: "v:2849429" } # バン: バン → バン
+  - { from: "v:1046840", to: "v:1046340" } # グランド: グランド → グラウンド
+  - { from: "v:1597120", to: "v:1597125" } # たとえ: 例え → 仮令
+merges:
+  - { from: "v:1399760", to: "v:1607260" } # はく: 掃く → 履く
+  - { from: "v:1523040", to: "v:1523060" } # ほんとう: 本島 → 本当
+  - { from: "v:1267460", to: "v:1524930" } # また: 股 → 又
+  - { from: "v:1515620", to: "v:1516930" } # ほう: 報 → 方
+  - { from: "v:1238460", to: "v:1403830" } # そば: 蕎麦 → 側
+  - { from: "v:1196670", to: "v:2394370" } # あ: 我 → あっ
+  - { from: "v:1208680", to: "v:1590480" } # かっこう: 滑降 → 格好
+  - { from: "v:1241450", to: "v:1313580" } # こと: 琴 → 事

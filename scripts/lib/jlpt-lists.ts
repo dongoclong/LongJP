@@ -94,6 +94,26 @@ export function parseVocabList(text: string): ListVocabRow[] {
   });
 }
 
+/** One line of content/lists/aliases.tsv: a list row and the JMdict entry it means. */
+export interface ListAlias {
+  form: string;
+  reading: string;
+  target: { form: string; reading: string; gloss: string | null };
+}
+
+export function parseListAliases(text: string): ListAlias[] {
+  return dataLines(text).map((line) => {
+    const [form, reading, toForm, toReading, gloss] = line.split('\t');
+    if (!form || !reading || !toForm || !toReading)
+      throw new Error(`aliases.tsv: a line needs 4 or 5 columns: "${line}"`);
+    return {
+      form,
+      reading,
+      target: { form: toForm, reading: toReading, gloss: gloss?.trim() || null },
+    };
+  });
+}
+
 export function parseKanjiList(text: string): string[] {
   return dataLines(text).map((l) => l.trim());
 }

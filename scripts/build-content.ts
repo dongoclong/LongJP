@@ -170,6 +170,12 @@ time('kanji reference', () => {
   );
 });
 
+const move = sqlite.prepare(
+  'insert into content_migrations (migration_id, from_id, to_id) values (?, ?, ?)',
+);
+for (const m of authored.migrations)
+  for (const pair of [...m.renames, ...m.merges]) move.run(m.id, pair.from, pair.to);
+
 const lock = readLock();
 const info = sqlite.prepare('insert into build_info (key, value) values (?, ?)');
 info.run('jmdict', `${jmdict.version} (${jmdict.dictDate})`);

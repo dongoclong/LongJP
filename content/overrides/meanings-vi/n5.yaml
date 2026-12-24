@@ -3930,3 +3930,39 @@
   meaningsVi: [ hơn (so sánh), từ, ngoài … ra ]
   source: ai-draft
   reviewed: true
+
+- form: はし
+  reading: はし
+  meaningsVi: [ đũa ]
+  source: ai-draft
+  reviewed: false
+
+- form: よい
+  reading: よい
+  meaningsVi: [ tốt, hay, đủ rồi ]
+  source: ai-draft
+  reviewed: false
+
+- form: よく
+  reading: よく
+  meaningsVi: [ giỏi, hay (thường xuyên), kỹ ]
+  source: ai-draft
+  reviewed: false
+
+- form: つける
+  reading: つける
+  meaningsVi: [ "bật (đèn, máy)", "mở (đèn, máy)" ]
+  source: ai-draft
+  reviewed: false
+
+- form: どの
+  reading: どの
+  meaningsVi: [ nào, cái nào ]
+  source: ai-draft
+  reviewed: false
+
+- form: おじさん
+  reading: おじさん
+  meaningsVi: [ chú, bác, ông (người đàn ông trung niên) ]
+  source: ai-draft
+  reviewed: false

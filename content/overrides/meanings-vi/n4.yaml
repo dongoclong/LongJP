@@ -3728,3 +3728,39 @@
   meaningsVi: [ vỡ, nứt, chia rẽ (ý kiến) ]
   source: ai-draft
   reviewed: true
+
+- form: いっぱい
+  reading: いっぱい
+  meaningsVi: [ đầy, nhiều, một cốc ]
+  source: ai-draft
+  reviewed: false
+
+- form: 漬ける
+  reading: つける
+  meaningsVi: [ ngâm, muối (dưa), nhúng ]
+  source: ai-draft
+  reviewed: false
+
+- form: ぶどう
+  reading: ぶどう
+  meaningsVi: [ nho ]
+  source: ai-draft
+  reviewed: false
+
+- form: 真ん中
+  reading: まんなか
+  meaningsVi: [ chính giữa, ở giữa, trung tâm ]
+  source: ai-draft
+  reviewed: false
+
+- form: そう
+  reading: そう
+  meaningsVi: [ như thế, vậy, đúng vậy ]
+  source: ai-draft
+  reviewed: false
+
+- form: お金持ち
+  reading: おかねもち
+  meaningsVi: [ người giàu, người có tiền ]
+  source: ai-draft
+  reviewed: false

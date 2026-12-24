@@ -42,6 +42,7 @@ export interface ContentFixture {
   phrases?: Row[];
   cultureStories?: Row[];
   jlptQuestions?: Row[];
+  contentMigrations?: Row[];
 }
 
 const TABLES: Record<keyof ContentFixture, string> = {
@@ -67,6 +68,7 @@ const TABLES: Record<keyof ContentFixture, string> = {
   phrases: 'phrases',
   cultureStories: 'culture_stories',
   jlptQuestions: 'jlpt_questions',
+  contentMigrations: 'content_migrations',
 };
 
 const snake = (s: string) => s.replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`);

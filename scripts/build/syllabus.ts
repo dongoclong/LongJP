@@ -67,7 +67,8 @@ export function formatSyllabusYaml(s: GeneratedSyllabus, header: string[]): stri
     ...s.content.kanji.map((k) => `  - ${q(k)}`),
     'vocab:',
     ...s.content.vocab.map((v) => `  - { form: ${q(v.form)}, reading: ${q(v.reading)} }`),
-    `grammar: [${s.content.grammar.map(q).join(', ')}]`,
+    `grammar:${s.content.grammar.length ? '' : ' []'}`,
+    ...s.content.grammar.map((g) => `  - ${q(g)}`),
   ];
   return `${lines.join('\n')}\n`;
 }

@@ -9835,3 +9835,123 @@
   meaningsVi: [ vịnh ]
   source: ai-draft
   reviewed: true
+
+- form: たった
+  reading: たった
+  meaningsVi: [ chỉ, chỉ có, vỏn vẹn ]
+  source: ai-draft
+  reviewed: false
+
+- form: グランド
+  reading: グランド
+  meaningsVi: [ sân vận động, sân thể thao, sân chơi ]
+  source: ai-draft
+  reviewed: false
+
+- form: ジェット機
+  reading: ジェットき
+  meaningsVi: [ máy bay phản lực ]
+  source: ai-draft
+  reviewed: false
+
+- form: 根
+  reading: ね
+  meaningsVi: [ rễ, gốc rễ, căn nguyên ]
+  source: ai-draft
+  reviewed: false
+
+- form: すみません
+  reading: すみません
+  meaningsVi: [ xin lỗi, cảm ơn (vì đã làm phiền), cho tôi hỏi ]
+  source: ai-draft
+  reviewed: false
+
+- form: 持ち上げる
+  reading: もちあげる
+  meaningsVi: [ nâng lên, nhấc lên, tâng bốc ]
+  source: ai-draft
+  reviewed: false
+
+- form: 取り上げる
+  reading: とりあげる
+  meaningsVi: [ cầm lên, "đưa ra (bàn, đưa tin)", tịch thu ]
+  source: ai-draft
+  reviewed: false
+
+- form: したがって
+  reading: したがって
+  meaningsVi: [ do đó, vì vậy, cho nên ]
+  source: ai-draft
+  reviewed: false
+
+- form: 通り過ぎる
+  reading: とおりすぎる
+  meaningsVi: [ đi qua, đi ngang qua, đi quá ]
+  source: ai-draft
+  reviewed: false
+
+- form: トン
+  reading: トン
+  meaningsVi: [ tấn ]
+  source: ai-draft
+  reviewed: false
+
+- form: お目にかかる
+  reading: おめにかかる
+  meaningsVi: [ gặp (khiêm nhường), được gặp ]
+  source: ai-draft
+  reviewed: false
+
+- form: 尤も
+  reading: もっとも
+  meaningsVi: [ tuy nhiên, có lý, đương nhiên ]
+  source: ai-draft
+  reviewed: false
+
+- form: 立ち上がる
+  reading: たちあがる
+  meaningsVi: [ đứng dậy, đứng lên, gượng dậy ]
+  source: ai-draft
+  reviewed: false
+
+- form: 姉妹
+  reading: しまい
+  meaningsVi: [ chị em gái ]
+  source: ai-draft
+  reviewed: false
+
+- form: しまい
+  reading: しまい
+  meaningsVi: [ kết thúc, chấm dứt, phần cuối ]
+  source: ai-draft
+  reviewed: false
+
+- form: たとえ
+  reading: たとえ
+  meaningsVi: [ dù cho, cho dù, dẫu ]
+  source: ai-draft
+  reviewed: false
+
+- form: どうか
+  reading: どうか
+  meaningsVi: [ xin hãy, làm ơn, có … hay không ]
+  source: ai-draft
+  reviewed: false
+
+- form: で
+  reading: で
+  meaningsVi: [ ở, tại, bằng (phương tiện) ]
+  source: ai-draft
+  reviewed: false
+
+- form: ね
+  reading: ね
+  meaningsVi: [ nhỉ, nhé, này ]
+  source: ai-draft
+  reviewed: false
+
+- form: バン
+  reading: バン
+  meaningsVi: [ xe tải nhỏ, xe van ]
+  source: ai-draft
+  reviewed: false

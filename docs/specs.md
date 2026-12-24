@@ -344,6 +344,10 @@ Thẻ `rule-question` và `culture-quiz` (web và Telegram): tên mẹo / tên b
 
 `pnpm content:build` so với `content/ids.snapshot.txt`: ID biến mất mà không có migration hoặc `deprecated` → **build lỗi**.
 
+Cách server áp dụng migration (2026-12-24): build chép các cặp `from → to` vào bảng `content_migrations` của `content.db`; lúc khởi động, trước mọi bước khác, server chuyển `item_progress`, `cards`, `review_logs`, `test_answers`, `shadowing_logs`, `user_items` từ ID cũ sang ID mới trong một transaction. Nếu ID mới đã có tiến độ thì gộp: trạng thái đi xa hơn thắng, thẻ trùng type giữ thẻ có `last_review` mới hơn, lịch sử trả lời giữ đủ.
+
+**Dòng danh sách JLPT bị sai** (từ chỉ viết kana khớp nhiều mục JMdict, dòng bị cắt chữ): sửa ở `content/lists/aliases.tsv` – chỉ đúng mục bằng cách viết + cách đọc (thêm một nghĩa tiếng Anh nếu vẫn chưa duy nhất), không viết `ent_seq`. Dòng không khớp đúng **một** mục → build lỗi. Các file `n5…n1-vocab.tsv` giữ nguyên như nguồn.
+
 ---
 
 ## S7. Khi AI tắt, chạm giới hạn, hoặc lỗi; khi micro/nhận dạng giọng nói lỗi

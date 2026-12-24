@@ -363,6 +363,20 @@ export const dictForms = sqliteTable(
   (t) => [primaryKey({ columns: [t.text, t.entSeq] }), index('dict_forms_ent').on(t.entSeq)],
 );
 
+/**
+ * ID changes of content/migrations (specs.md S6). The server applies each migration once at start
+ * and records its id in `settings.applied_content_migrations` of user.db.
+ */
+export const contentMigrations = sqliteTable(
+  'content_migrations',
+  {
+    migrationId: text('migration_id').notNull(),
+    fromId: text('from_id').notNull(),
+    toId: text('to_id').notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.migrationId, t.fromId] })],
+);
+
 /** Key/value facts about the build (source versions, counts). */
 export const buildInfo = sqliteTable('build_info', {
   key: text('key').primaryKey(),

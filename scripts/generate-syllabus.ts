@@ -1,12 +1,14 @@
 /**
  * pnpm --filter @nihongo/scripts run generate-syllabus <N5|N4|…> [--force]
  * Writes the first version of content/syllabus/<level>.yaml from content/lists (specs.md S9).
- * The file is then edited by hand (grammar, `complete: true`), so an existing file is only
- * overwritten with --force.
+ * The file is then edited by hand (grammar, `complete: true`); --force rewrites the kanji and
+ * words of an existing file and keeps those hand-written parts.
  */
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { JLPT_LEVELS, type JlptLevel } from '@nihongo/shared';
+import { syllabusSchema } from '@nihongo/shared/content';
+import { parse } from 'yaml';
 import { loadJlptLists } from './build/lists';
 import { loadJmdict } from './build/sources';
 import { formatSyllabusYaml, syllabusFromLists } from './build/syllabus';
@@ -22,7 +24,7 @@ if (!level || !JLPT_LEVELS.includes(level)) {
 const target = path.join(contentDir, 'syllabus', `${level.toLowerCase()}.yaml`);
 if (existsSync(target) && !process.argv.includes('--force')) {
   console.error(
-    `${path.relative(process.cwd(), target)} already exists – use --force to overwrite.`,
+    `${path.relative(process.cwd(), target)} already exists – use --force to redo its kanji and words.`,
   );
   process.exit(1);
 }
@@ -36,6 +38,14 @@ const generated = syllabusFromLists(
   `tanos.co.uk (Jonathan Waller, CC BY) via ${lock.jlptLists.repo}@${lock.jlptLists.commit.slice(0, 7)} – kanji, vocab; grammar not entered yet`,
   (seq) => index.bySeq.get(seq)?.kana[0]?.text,
 );
+if (existsSync(target)) {
+  const old = syllabusSchema.parse(parse(readFileSync(target, 'utf8')));
+  Object.assign(generated.content, {
+    grammar: old.grammar,
+    complete: old.complete,
+    source: old.source,
+  });
+}
 
 mkdirSync(path.dirname(target), { recursive: true });
 writeFileSync(
