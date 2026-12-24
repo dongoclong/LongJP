@@ -74,10 +74,11 @@ afterEach(() => {
 
 describe('listing drafts', () => {
   it('counts drafts per kind; grammar in syllabus order; reviewed entries never listed', async () => {
-    const { list } = setup();
+    const { list, read } = setup();
     const g = await list('grammar');
     expect(g.available).toBe(true);
-    expect(g.counts).toMatchObject({ grammar: 86, passages: 5, exercises: 0 });
+    const passages = (parse(read('passages/n5.yaml')) as unknown[]).length;
+    expect(g.counts).toMatchObject({ grammar: 86, passages, exercises: 0 });
     expect(g.drafts[0]).toMatchObject({ id: 'g:n-desu', kind: 'grammar', file: 'grammar/n4.yaml' });
     expect(g.drafts.map((d) => d.data.syllabusOrder)).toEqual(
       [...g.drafts.map((d) => d.data.syllabusOrder)].sort((a, b) => Number(a) - Number(b)),
@@ -87,6 +88,19 @@ describe('listing drafts', () => {
     const rules = await list('rules');
     expect(rules.drafts.length).toBe(rules.counts.rules);
     expect(rules.drafts.every((d) => d.data.reviewed === false)).toBe(true);
+  });
+
+  it('questions from the easiest level up, in file order within a level', async () => {
+    const { list, dir } = setup();
+    mkdirSync(path.join(dir, 'questions'));
+    for (const level of ['N2', 'N3', 'N5']) {
+      const entry = (n: number) =>
+        `- id: q:${level}-${n}\n  jlptLevel: ${level}\n  reviewed: false\n`;
+      writeFileSync(path.join(dir, `questions/${level}.yaml`), entry(2) + entry(1));
+    }
+    expect((await list('questions')).drafts.map((d) => d.id)).toEqual(
+      ['N5', 'N3', 'N2'].flatMap((l) => [`q:${l}-2`, `q:${l}-1`]),
+    );
   });
 
   it('no content/ folder (the server on the internet) → nothing to review, nothing written', async () => {
