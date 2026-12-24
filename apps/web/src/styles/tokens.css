@@ -153,6 +153,7 @@
 
   /* app tokens (§10) */
   --mark: var(--shu);
+  --segment-track: light-dark(rgb(255 255 255 / 0.5), rgb(0 0 0 / 0.24));
   /* the open tab's flavor (§2.3) – AppLayout sets data-tone, Matcha by default */
   --tab-bg: var(--matcha-bg);
   --tab-ink: var(--matcha-ink);
@@ -179,6 +180,11 @@
   --dur-fast: 120ms;
   --dur-base: 180ms;
   --dur-mark: 260ms;
+  --dur-page: 220ms;
+  --dur-bar: 600ms;
+  /* ends softly past the target: the sliding highlight and small pops */
+  --ease-spring: cubic-bezier(0.3, 1.25, 0.4, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 [data-tone="sakura"] {
@@ -212,5 +218,7 @@
     --dur-fast: 0ms;
     --dur-base: 0ms;
     --dur-mark: 0ms;
+    --dur-page: 0ms;
+    --dur-bar: 0ms;
   }
 }

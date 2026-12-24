@@ -116,15 +116,129 @@
   }
 }
 
-/* page change: the new page fades in over --dur-base (§7.1) */
+/*
+ * Page change (§7.1): the old and the new page cross-fade (View Transitions API, started by the
+ * router). The nav stays put, and the colored head block turns into the next one: it keeps its
+ * place while its size and color change. Browsers without the API fade the new page in instead.
+ */
 @keyframes page-in {
   from {
     opacity: 0;
   }
 }
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+@supports not (view-transition-name: none) {
+  .page-in {
+    animation: page-in var(--dur-base) var(--ease-standard) both;
+  }
+}
+.app-nav {
+  view-transition-name: app-nav;
+}
+.page-head {
+  view-transition-name: page-head;
+}
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: var(--dur-page);
+  animation-timing-function: var(--ease-standard);
+}
+::view-transition-group(page-head) {
+  overflow: clip;
+  border-radius: 24px;
+}
+::view-transition-old(page-head),
+::view-transition-new(page-head) {
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+}
+/* the live nav shows at once, so its highlight is seen sliding; it fades only when it leaves */
+::view-transition-old(app-nav) {
+  display: none;
+}
+::view-transition-new(app-nav) {
+  animation: none;
+}
+::view-transition-old(app-nav):only-child {
+  display: block;
+  animation: page-out var(--dur-page) var(--ease-standard) both;
+}
 
-.page-in {
-  animation: page-in var(--dur-base) var(--ease-standard) both;
+/* a page whose code is still downloading: a thin bar, only after a moment (slow phone network) */
+@keyframes nav-progress {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(-12%);
+  }
+}
+.nav-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  height: 3px;
+  background: var(--tab-strong);
+  animation: nav-progress 6s var(--ease-out) 250ms both;
+}
+
+/* the highlight behind the open tab / chosen segment slides (§7.1) */
+.slider {
+  transition:
+    transform 260ms var(--ease-spring),
+    width 200ms var(--ease-standard),
+    height 200ms var(--ease-standard),
+    background-color var(--dur-base) var(--ease-standard);
+}
+
+/* the chosen segment: white paper in light, a lighter shade of the block in dark */
+.segment-thumb {
+  background-color: light-dark(
+    var(--shiro),
+    color-mix(in oklab, var(--tab-ink) 24%, var(--tab-bg))
+  );
+}
+
+/* bars fill once when they appear, then follow their value */
+@keyframes bar-in {
+  from {
+    transform: translateX(-100%);
+  }
+}
+.bar {
+  animation: bar-in var(--dur-bar) var(--ease-out) backwards;
+  transition: transform var(--dur-bar) var(--ease-out);
+}
+
+/* 和柄 on head blocks (§2.4): in the block's ink, gone under the text on the left */
+.wagara {
+  opacity: 0.13;
+  mask-image: linear-gradient(100deg, transparent 30%, #000 95%);
+}
+
+/* small sheets and menus rise into place */
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+.sheet-in {
+  animation: sheet-in 220ms var(--ease-out) both;
+}
+
+/* touch screens have no keys to press */
+@media (hover: none) and (pointer: coarse) {
+  .kbd,
+  .shortcut {
+    display: none;
+  }
 }
 
 /* question change: old fades up 8px, new fades in (§7.1) */
@@ -184,14 +298,24 @@
   }
 }
 
-/* skeleton breathes on opacity only (design.md §6 Skeleton), still when motion is reduced */
+/*
+ * Skeleton (design.md §6): appears only when the data takes longer than a blink, then breathes on
+ * opacity. Data already there or a few milliseconds away never flashes grey blocks.
+ */
+@keyframes skeleton-in {
+  from {
+    opacity: 0;
+  }
+}
 @keyframes skeleton-pulse {
   50% {
     opacity: 0.55;
   }
 }
 .skeleton {
-  animation: skeleton-pulse 1.2s var(--ease-standard) infinite;
+  animation:
+    skeleton-in 160ms var(--ease-standard) 120ms backwards,
+    skeleton-pulse 1.2s var(--ease-standard) 280ms infinite;
 }
 @media (prefers-reduced-motion: reduce) {
   .skeleton {

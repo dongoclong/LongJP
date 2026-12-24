@@ -6,13 +6,15 @@
 import { EXERCISE_KINDS, type ExerciseKind } from '@nihongo/shared';
 import { useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
-import { PageHead, TABLIST_CLASS, tabClass } from '@/components/common/PageHead';
+import { PageHead } from '@/components/common/PageHead';
+import { TabList } from '@/components/common/Segmented';
 import { vi } from '@/i18n/vi';
 import { ExercisePanel } from '../components/ExercisePanel';
 import { RoleplayPanel } from '../components/RoleplayPanel';
 import { useNextExerciseQuery, useWritingSummaryQuery } from '../hooks/useWriting';
 
 const t = vi.writing;
+const ALL = 'all' as const;
 
 export function WritingPage() {
   const queryClient = useQueryClient();
@@ -45,7 +47,7 @@ export function WritingPage() {
   const exercise = next.data?.exercise ?? null;
 
   return (
-    <div className="flex max-w-2xl flex-col gap-6">
+    <div className="flex flex-col gap-6">
       <PageHead title={t.title} intro={t.intro}>
         {s && (
           <p className="text-sm font-semibold">
@@ -54,23 +56,16 @@ export function WritingPage() {
           </p>
         )}
 
-        <div role="tablist" aria-label={t.title} className={TABLIST_CLASS}>
-          {tabs.map((tab) => (
-            <button
-              key={tab.kind ?? 'all'}
-              type="button"
-              role="tab"
-              aria-selected={kind === tab.kind}
-              onClick={() => setKind(tab.kind)}
-              className={tabClass(kind === tab.kind)}
-            >
-              <span>{tab.label}</span>
-              <span className="text-xs font-normal tabular-nums opacity-80">
-                {t.counts(tab.due, tab.fresh)}
-              </span>
-            </button>
-          ))}
-        </div>
+        <TabList
+          label={t.title}
+          tabs={tabs.map((tab) => ({
+            key: tab.kind ?? ALL,
+            label: tab.label,
+            sub: t.counts(tab.due, tab.fresh),
+          }))}
+          value={kind ?? ALL}
+          onChange={(key) => setKind(key === ALL ? null : key)}
+        />
       </PageHead>
       {hiddenForAi ? (
         <p className="text-sm text-muted-foreground">{t.needsAi(hiddenForAi)}</p>

@@ -20,7 +20,9 @@
 | M6.5 – Giáo trình theo bài + dữ liệu N5–N3 | ✅ Merge (PR #10, 2026-12-07) | M6 phần 1 | specs S17 – Long ưu tiên trước M6 phần 2 |
 | M6b – Lấp khoảng trống BrSE | ✅ Phần 1 merge (PR #14, #15, 2026-12-20): G1, G2, G3, G8a, G8c; nhãn Việt + Nhật trên thanh điều hướng (`m6b-nav-labels`) | M6 | specs S18. Phần 2 (G8b, G8d, G4–G6) hoãn tới N3 – Long chốt 2026-12-20 |
 | M6c – Chạy 24/7 trên máy ảo (Azure for Students) | 🔨 Đang làm (`m6c-deploy-azure`) | M6b | Long chốt 2026-12-20 – ADR 011, R18, `docs/deploy.md` |
-| M7 – Nội dung N4, N3, BrSE + thi thử | 🔨 Đang làm (`m7-content-review` trước) | M5, M6 | specs S19 – màn duyệt → BrSE → mẹo, câu hỏi, thi thử, Culture |
+| M7 – Nội dung N4, N3, BrSE + thi thử | 🟡 Code xong, đã merge (PR #26, 2026-12-24) – chờ Long duyệt nội dung | M5, M6 | specs S19; "Xong khi" đạt khi Long duyệt đủ câu hỏi N4 |
+| M8 – Đánh bóng UI/UX | 🔨 Đang làm (`m8-ui-polish`) | M7 | design.md; Long yêu cầu 2026-12-24 |
+| M9 – Hoàn thiện (hoãn) | ⏸ Long hoãn 2026-12-24 | M8 | danh sách ở mục M9 |
 
 Test case chuẩn phải pass theo milestone:
 
@@ -209,6 +211,31 @@ Long chốt 2026-12-20 (specs S19): làm **màn Duyệt nội dung** trước, r
 
 **Xong khi:** làm được một đề thi thử N4 đầy đủ chỉ từ câu hỏi `reviewed: true`.
 **Không làm:** nội dung N2/N1 ngoài tag `spec`/`brse` (specs.md S8).
+
+---
+
+## M8 – Đánh bóng UI/UX
+
+Long yêu cầu 2026-12-24: giao diện đẹp hơn, "xịn" hơn, trải nghiệm mượt hơn; agent tự lên ý tưởng và làm. Giữ bố cục A + màu 桜×抹茶 (Long duyệt 2026-12-23), chỉ thêm chất liệu, sự nhất quán và chuyển động. Một branch, một PR, mỗi mục một commit.
+
+- [x] P1 Nền: họa tiết 和柄 theo vị của tab, thanh chọn/nav trượt, chuyển trang mờ chéo không nháy trắng, tải sẵn trang + font, phím tắt đọc được (ẩn trên máy cảm ứng)
+- [ ] P2 Hôm nay: vòng tiến độ trong ngày quanh Ryū-chan, dải 7 ngày trong tuần
+- [ ] P3 Phiên ôn/học: nhãn loại thẻ + cấp, đáp án to rõ khi sai, chuỗi câu đúng, màn kết thúc có thống kê và danh sách câu sai
+- [ ] P4 Các tab còn lại: một bề ngang cho mọi trang, nội dung vào khối trắng, 2 cột trên desktop (Giáo trình, Bài học, Thống kê, Chuỗi ngày, Đọc, Cài đặt, Thi thử, Văn hóa, Nói, Viết, Đào từ)
+- [ ] P5 Soát: 375 / 768 / 1360px, sáng/tối, giảm chuyển động, tương phản, tốc độ; lint/typecheck/test/e2e
+
+**Xong khi:** mọi trang trong khung app cùng một bề ngang; chuyển tab không nháy trắng; không tràn ngang ở 375px; checklist design.md mục 12 đạt; mọi test xanh; Long xem và đồng ý.
+**Không làm:** đổi nghiệp vụ, đổi bảng màu gốc, thêm thư viện, nội dung mới, các mục của M9.
+
+## M9 – Hoàn thiện (hoãn)
+
+Long bảo hoãn 2026-12-24 để làm UI/UX trước. Thứ tự agent đề xuất:
+
+- [ ] Sửa ~23 từ kana ghép nhầm mục JMdict (mục Đề xuất "UI refresh") – agent lập bảng, Long xác nhận trước khi ghi
+- [ ] Read-aloud 3 cấp (G8d, business 9.2) – chưa có code cho cấp nào
+- [ ] Thi thử: ô ngày thi, nhắc đề rút gọn đến hạn trên Dashboard, đồng hồ riêng từng phần
+- [ ] Ngân hàng câu hỏi JLPT N5, N3 (nháp chờ duyệt) + bài 情報検索
+- [ ] Mục nhỏ: xu hướng điểm test, ô chỉnh tham số test kanji, truyện văn hóa chưa đọc, nút "Học nhóm này" cho từ BrSE
 
 ---
 

@@ -8,8 +8,9 @@ import { type ContentDraft, REVIEW_KINDS, type ReviewKind } from '@nihongo/share
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Kbd, Shortcut } from '@/components/common/Kbd';
-import { PageHead, TABLIST_CLASS, tabClass } from '@/components/common/PageHead';
+import { PageHead } from '@/components/common/PageHead';
 import { JlptBadge } from '@/components/common/RegisterTag';
+import { TabList } from '@/components/common/Segmented';
 import { Button } from '@/components/ui/button';
 import { vi } from '@/i18n/vi';
 import { ApiError } from '@/lib/api-client';
@@ -34,25 +35,18 @@ export function ContentReviewPage() {
   const current = left[0] ?? null;
 
   return (
-    <div className="flex max-w-2xl flex-col gap-6">
+    <div className="flex flex-col gap-6">
       <PageHead title={t.title} intro={t.intro}>
-        <div role="tablist" aria-label={t.title} className={TABLIST_CLASS}>
-          {REVIEW_KINDS.map((k) => (
-            <button
-              key={k}
-              type="button"
-              role="tab"
-              aria-selected={kind === k}
-              onClick={() => setKind(k)}
-              className={tabClass(kind === k)}
-            >
-              <span>{t.kinds[k]}</span>
-              <span className="text-xs font-normal tabular-nums opacity-80">
-                {data ? t.counts(data.counts[k]) : ' '}
-              </span>
-            </button>
-          ))}
-        </div>
+        <TabList
+          label={t.title}
+          tabs={REVIEW_KINDS.map((k) => ({
+            key: k,
+            label: t.kinds[k],
+            sub: data ? t.counts(data.counts[k]) : '\u00a0',
+          }))}
+          value={kind}
+          onChange={setKind}
+        />
       </PageHead>
 
       {drafts.isError && <p className="text-sm text-destructive">⚠ {t.error}</p>}

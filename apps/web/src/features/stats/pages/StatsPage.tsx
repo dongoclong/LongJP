@@ -9,16 +9,16 @@ import { AccuracyRow } from '@/components/common/AccuracyRow';
 import { JapaneseText } from '@/components/common/JapaneseText';
 import { PageHead } from '@/components/common/PageHead';
 import { ProgressRule } from '@/components/common/ProgressRule';
+import { Segmented } from '@/components/common/Segmented';
 import { Skeleton, SkeletonGroup } from '@/components/common/Skeleton';
 import { TYPE_FLAVOR } from '@/components/common/tone';
 import { Button } from '@/components/ui/button';
 import { vi } from '@/i18n/vi';
 import { ROUTES } from '@/lib/routes';
-import { cn } from '@/lib/utils';
 import { useCoverageQuery, useStatsQuery } from '../hooks/useStats';
 
 const t = vi.stats;
-const WINDOWS = [7, 30] as const;
+const WINDOWS = ['7', '30'] as const;
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -41,8 +41,8 @@ function skills(stats: StatsResponse) {
 }
 
 export function StatsPage() {
-  const [days, setDays] = useState<(typeof WINDOWS)[number]>(7);
-  const stats = useStatsQuery(days);
+  const [days, setDays] = useState<(typeof WINDOWS)[number]>('7');
+  const stats = useStatsQuery(Number(days));
   const coverage = useCoverageQuery();
   const s = stats.data;
   const levels = (coverage.data?.levels ?? []).filter(
@@ -55,27 +55,13 @@ export function StatsPage() {
         title={t.title}
         intro={s ? t.range(s.from, s.to) : ' '}
         aside={
-          <fieldset className="inline-flex rounded-full bg-card/50 p-1">
-            <legend className="sr-only">{t.window}</legend>
-            {WINDOWS.map((w) => (
-              <label
-                key={w}
-                className={cn(
-                  'flex min-h-10 cursor-pointer items-center rounded-full px-4 text-sm font-semibold has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-ring',
-                  days === w ? 'bg-card text-tab-ink shadow-small' : 'hover:bg-card/60',
-                )}
-              >
-                <input
-                  type="radio"
-                  name="stats-window"
-                  checked={days === w}
-                  onChange={() => setDays(w)}
-                  className="sr-only"
-                />
-                {t.days(w)}
-              </label>
-            ))}
-          </fieldset>
+          <Segmented
+            label={t.window}
+            name="stats-window"
+            options={WINDOWS.map((w) => ({ key: w, label: t.days(Number(w)) }))}
+            value={days}
+            onChange={setDays}
+          />
         }
       />
 

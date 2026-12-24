@@ -28,11 +28,13 @@ describe('Progress', () => {
   it('draws the learned share under the solid one, clamped to 0–100%', () => {
     const { container } = render(<Progress value={3} secondary={12} total={10} />);
     const bars = container.querySelectorAll<HTMLElement>('[aria-hidden] > div');
-    expect([...bars].map((b) => b.style.width)).toEqual(['100%', '30%']);
+    expect([...bars].map((b) => b.style.transform)).toEqual(['translateX(0%)', 'translateX(-70%)']);
   });
 
   it('is empty when there is nothing to learn', () => {
     const { container } = render(<Progress value={0} total={0} />);
-    expect(container.querySelector<HTMLElement>('[aria-hidden] > div')?.style.width).toBe('0%');
+    expect(container.querySelector<HTMLElement>('[aria-hidden] > div')?.style.transform).toBe(
+      'translateX(-100%)',
+    );
   });
 });

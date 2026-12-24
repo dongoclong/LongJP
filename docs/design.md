@@ -4,7 +4,7 @@
 > Đọc cùng `docs/business.md` mục 11 (danh sách màn hình) và skill `frontend-dev`.
 > **Mockup** (Claude Design canvas, chỉ chủ tài khoản mở được): https://claude.ai/artifact/AvAbGd2SoNrYBV8DRvRcVc – hàng **D** (Dashboard desktop + mobile, Ôn mobile) là bản Long duyệt; hàng **E/F** vẽ lại các tab (Ôn, Giáo trình, Nói, Đọc, Viết, Thống kê, Đào từ, Cài đặt). Hàng A/B/C là các hướng đã loại. Mockup và file này phải khớp nhau; lệch thì file này thắng, rồi sửa mockup.
 
-Cập nhật lần cuối: 2026-12-23 – làm mới toàn bộ giao diện: **bố cục A + màu B "桜×抹茶"** (Long chốt và duyệt bản D 2026-12-23). Bản cũ "vở chàm" xem git history.
+Cập nhật lần cuối: 2026-12-24 – M8 đánh bóng (họa tiết 和柄 §2.4, một bề ngang §5.1, vòng ngày + dải tuần §5.2, chuyển động §7.1; agent chọn chi tiết, chờ Long xem). 2026-12-23 – làm mới toàn bộ giao diện: **bố cục A + màu B "桜×抹茶"** (Long chốt và duyệt bản D 2026-12-23). Bản cũ "vở chàm" xem git history.
 
 ---
 
@@ -17,6 +17,7 @@ Long ngồi học mỗi ngày, nên app phải **dễ chịu, có màu, có nh�
 - **Giấy washi ấm** (`#FBF6F1`) làm nền, các khối trắng nổi lên bằng **bóng mềm** màu nâu ấm.
 - **Matcha (抹茶)** là màu chính: nút chính, việc hôm nay, tiến độ.
 - **Mỗi kỹ năng/tab một màu pastel** (mục 2.3) để nhìn là biết mình đang ở đâu: Nói hồng anh đào, Đọc tím hoa tử đằng, Thống kê vàng hoa hoàng bá, Đào từ xanh trời.
+- **Giấy gói hoa văn 和柄** in rất nhạt trên khối đầu trang – mỗi tab một họa tiết (mục 2.4), như nắp hộp bánh.
 - **Font kiểu sách giáo khoa (Klee One)** cho chữ đang học, ô **田字格** sau kanji to – giữ từ bản cũ.
 - **Bút đỏ chấm bài** ○ △ × (Shu) – vẫn là thứ duy nhất màu đỏ trong app.
 
@@ -92,6 +93,19 @@ Màu tab dùng cho: mục nav đang chọn (nền + mực), khối đầu trang,
 
 Cấp JLPT (`N4`) là nhãn **viền** (viền đậm, chữ Hai), không nền. Văn phong **không dùng màu**: nhãn chữ ngắn có ký hiệu `書` văn viết · `話` văn nói công việc · `チャ` chat · `カジュ` đời thường · `標` trung tính.
 
+### 2.4 Họa tiết 和柄 (khối đầu trang)
+
+| Vị | Họa tiết | Vì sao |
+|---|---|---|
+| Matcha | 麻の葉 lá gai | Cây gai mọc nhanh và thẳng – học, tiến bộ |
+| Sakura | 小桜 hoa anh đào nhỏ | Nói |
+| Fuji | 立涌 sóng hơi nước | Các dòng chữ chạy dọc – đọc |
+| Kihada | 七宝 vòng tròn nối nhau | Chuỗi ngày, số liệu, thi |
+| Sora | 青海波 sóng biển | Đào từ |
+| trung tính | không có | Cài đặt |
+
+- Vẽ bằng SVG `<pattern>` (`Wagara`), nét 1.2px màu **mực** của khối, mờ 13%, tan dần về phía chữ (trái). Chỉ trên khối đầu trang; không dùng trên khối trắng, mặt giấy ôn hay sau chữ đang học.
+
 ---
 
 ## 3. Chữ
@@ -149,7 +163,8 @@ Mọi phần tử chứa tiếng Nhật có `lang="ja"`.
 
 ### 5.1 Khung app
 
-- **Desktop (≥ 1024px):** nav dọc bên trái rộng **96px**, nền Shiro, viền phải Sen, **dính cao hết màn** (`position: sticky; top: 0; height: 100dvh`) – trang dài không bị hở. Mỗi mục: icon 22px + tên tiếng Việt (12px/600) + tên tiếng Nhật (10px, 70%), bo `radius-md`; mục đang chọn tô **nền + mực của vị tab đó** (2.3). Tooltip có phím tắt `g d`, `g r`… Nội dung ở giữa, rộng tối đa **1040px**, lề 32px trên / 40px hai bên.
+- **Một bề ngang cho mọi trang:** khối đầu trang và nội dung luôn rộng hết cột 960px – đổi tab khung không nhảy. Trang ít nội dung thì chia 2 cột hoặc đặt nội dung vào khối trắng rộng hết cột; không để cột hẹp dạt trái, trống bên phải.
+- **Desktop (≥ 1024px):** nav dọc bên trái rộng **96px**, nền Shiro, viền phải Sen, **dính cao hết màn** (`position: sticky; top: 0; height: 100dvh`) – trang dài không bị hở. Mỗi mục: icon 22px + tên tiếng Việt (12px/600) + tên tiếng Nhật (10px, 70%), bo `radius-md`; mục đang chọn có **ô nền trượt** tới, mang nền + mực của vị tab đó (2.3). Trang con giữ sáng tab mẹ (Văn hóa → Đọc, Thi thử/Chuỗi ngày → Thống kê, Duyệt → Cài đặt). Tooltip có phím tắt `g d`, `g r`… Nội dung ở giữa, rộng tối đa **1040px**, lề 32px trên / 40px hai bên.
 - **Tablet (640–1023px):** như desktop, nội dung full width có lề 24px.
 - **Mobile (< 640px):** nav dưới cùng 5 mục (Hôm nay, Ôn, Học, Nói, Thêm) dạng lưới 5 cột, nền Shiro, viền trên Sen, mục đang chọn tô màu như desktop, vùng bấm ≥ 44px. Màn Review/Lesson ẩn nav để tập trung.
 - Căn **trái** cho mọi màn có danh sách/nội dung đọc. Căn **giữa** chỉ cho câu hỏi trong Review/Lesson/Shadowing.
@@ -256,6 +271,9 @@ Thứ tự trên thẻ từ vựng (specs S20 ý 3): chữ học (Klee One) + c�
 |---|---|
 | `Button` | Chính: nền Matcha `#2F6B4F`, chữ trắng 16px/600, `radius-md`, padding 14/24, gờ 4px; phụ: nền trắng, chữ mực Matcha (trên nền màu) hoặc `shadow-sm` (trên nền giấy); nút chữ: trong suốt, chữ mực của khối. Phím tắt `Kbd` nằm trong nút |
 | `Panel` (khối) | `tone="plain"`: Shiro + `shadow-soft` + `radius-lg`; `tone="<vị>"`: nền vị, chữ mực vị, không bóng, `radius-xl` cho khối đầu trang |
+| `Section` | Khối trắng có tiêu đề 18px/600 – chỗ mặc định cho danh sách, biểu mẫu trong trang |
+| `Segmented`, `TabList` | Rãnh mờ bo 22px, ô chọn màu trắng (tối: sáng hơn nền khối một bậc) **trượt** tới lựa chọn mới |
+| `Slider` | Ô nền trượt dùng chung cho nav và thanh chọn |
 | `Pill` (nhãn) | `radius-full`, 12px/600, padding 4/10; loại nội dung theo 2.3; `variant="outline"` cho cấp JLPT |
 | `StudyCard` | Nền Shiro, `radius-xl`, `shadow-soft`; ô 田字格 SVG chỉ khi đang hỏi một kanji đơn |
 | `AnswerInput` | Trạng thái: chờ · đang gõ IME (gạch chân Matcha dưới phần đang chuyển) · đúng (○ đỏ cuối ô, viền Matcha) · gần đúng (△, nền Kihada nhạt, rung nhẹ 2 lần 4px) · sai (×, hiện đáp án bên dưới) |
@@ -263,7 +281,7 @@ Thứ tự trên thẻ từ vựng (specs S20 ý 3): chữ học (Klee One) + c�
 | `Progress` | Thanh 10px bo tròn, nền Mizo, phần đạt dùng màu **đậm** của vị (kanji Sakura, ngữ pháp Fuji, từ Matcha) |
 | `NavItem` | Icon + tên Việt + tên Nhật; đang chọn = nền + mực vị của tab |
 | `StreakChip` | Nền trắng `radius-full`, `shadow-soft`, sticker 32–36px + `N日` 700 |
-| `Kbd` | 11px/600, viền 1px `currentColor`, mờ 75%, `radius-sm` – theo màu chữ của nút chứa nó |
+| `Kbd` | ↵ ← → ↑ ↓ vẽ bằng icon (font giao diện không có ký tự này); **ẩn trên màn cảm ứng**. 11px/600, viền 1px `currentColor`, mờ 75%, `radius-sm` – theo màu chữ của nút chứa nó |
 | `RegisterTag` | Ký hiệu Nhật + tooltip tiếng Việt, không màu |
 | `Furigana` | `<ruby>` với `rt` 50% cỡ chữ, chữ Hai; công tắc ẩn/hiện toàn cục phím `H` |
 | `HankoStamp` | Vòng tròn viền Shu 2.5px, chữ 龍 bên trong, xoay -12° |
@@ -288,8 +306,10 @@ shadcn/ui được dùng làm **khung hành vi** (dialog, dropdown, tooltip, toa
 
 - **Chuyển câu:** câu cũ mờ đi + dịch lên 8px (120ms) → câu mới hiện ra (180ms). Không trượt ngang cả màn. (Đã có: `question-in`.)
 - **Chấm bài:** nét bút ○ tự vẽ 260ms – chuyển động đáng chú ý duy nhất trong phiên ôn. (Đã có: `draw-mark`.)
-- **Chuyển trang:** nội dung mới hiện mờ dần 180ms; nav không chuyển động.
-- Chỉ animate `opacity` và `transform` (không animate width/height/top/left).
+- **Chuyển trang** (`dur-page` 220ms): trang cũ đứng yên tới khi trang mới tải xong code, rồi hai trang mờ chéo (View Transitions API); **khối đầu trang giữ chỗ và đổi màu/cỡ** thành khối của trang mới; ô nền ở nav trượt tới tab mới. Trình duyệt không hỗ trợ → trang mới hiện mờ dần. Đổi tab con/cấp trong trang không mờ chéo.
+- **Ô chọn trượt** (nav, thanh chọn): 260ms, `ease-spring` (vượt đích rất nhẹ).
+- **Thanh và vòng tiến độ** chạy đầy một lần khi hiện ra (`dur-bar` 600ms), sau đó trượt theo số mới.
+- Chỉ animate `opacity` và `transform` (không animate width/height/top/left). Ngoại lệ: nét vẽ (`stroke-dashoffset`) và cỡ của ô chọn trượt (phần tử tuyệt đối, không đẩy ai).
 - Không có hiệu ứng xuất hiện cho từng khối khi mở trang. Không hover-nhảy card (hover chỉ đổi nền/bóng).
 - `prefers-reduced-motion: reduce` → bỏ mọi dịch chuyển; dấu ○△× hiện ngay, không vẽ nét; skeleton không nhấp nháy.
 
@@ -308,8 +328,10 @@ Cách đạt:
 - **Tải trước** 10 câu tiếp theo + audio của chúng khi bắt đầu phiên; khi còn 3 câu thì tải tiếp.
 - **Giao diện lạc quan:** hiện kết quả ngay theo chấm sơ bộ; nếu server chấm khác (hiếm) thì sửa lại kèm thông báo nhỏ.
 - **Chừa chỗ sẵn** cho furigana, vùng kết quả, ảnh Ryū-chan (kích thước cố định) → không nhảy layout.
-- Chia code theo route; màn Review không tải thư viện biểu đồ.
-- Font: preload Be Vietnam Pro; font Nhật tải theo `unicode-range`; `font-display: swap`.
+- Chia code theo route; router tải code trang mới **trước khi** đổi màn (không nháy trắng); lúc rảnh tải sẵn mọi trang. Mạng chậm > 250ms → vạch tiến độ 3px trên cùng.
+- Skeleton chỉ hiện khi dữ liệu tới chậm hơn 120ms.
+- Quay lại trang cũ → về đúng vị trí đang cuộn.
+- Font: preload Be Vietnam Pro 400/600/700; CSS của font Nhật tải sau lần vẽ đầu (hàng trăm `@font-face`); font Nhật tải theo `unicode-range`; `font-display: swap`.
 - Dữ liệu đang tải dùng `Skeleton` đúng kích thước nội dung thật, không dùng spinner hay chữ "đang tải" giữa màn.
 
 ---

@@ -129,7 +129,8 @@ describe('TalkPanel', () => {
     fireEvent.click(await screen.findByText('Gọi đồ uống ở quán cà phê', {}, WAIT));
     fireEvent.keyDown(window, { key: 'Enter' });
     await screen.findByText('いらっしゃいませ。ご注文は？', {}, WAIT);
-    expect(tts.speak).toHaveBeenCalledWith('いらっしゃいませ。ご注文は？');
+    // read aloud in an effect, just after the line shows
+    await waitFor(() => expect(tts.speak).toHaveBeenCalledWith('いらっしゃいませ。ご注文は？'));
 
     fireEvent.keyDown(window, { key: ' ' });
     const input = screen.getByLabelText(/Câu bạn nói/) as HTMLInputElement;

@@ -6,34 +6,18 @@
 
 ## Đang làm
 
-- **Milestone:** M7 – Nội dung N4, N3, BrSE + thi thử. PR #25 `m7-grammar-usage` đã merge 2026-12-23.
-- **Branch:** `m7-content` – **Long chốt 2026-12-23: phần còn lại của M7 làm hết trên branch này, một PR, mỗi mục một commit** (không tách PR nhỏ; Long bảo làm liên tục, không cần confirm từng bước – chi tiết agent chọn mặc định, ghi vào specs).
-- **Bước đang làm:** không – code M7 xong trên `m7-content`, chờ Long mở PR (lint/typecheck/test/e2e xanh 2026-12-23).
-- **Bước tiếp theo:** Long mở PR `m7-content` → merge; Long duyệt nháp M7 (câu hỏi JLPT trước, để thi thử N4 đầy đủ chạy được – roadmap "Xong khi").
+- **Milestone:** M8 – Đánh bóng UI/UX (Long yêu cầu 2026-12-24). M7 đã merge (PR #26), còn chờ Long duyệt nội dung. M9 (từ ghép nhầm, Read-aloud, thi thử, N5/N3…) Long **hoãn** 2026-12-24.
+- **Branch:** `m8-ui-polish` – một PR, mỗi mục một commit. Long: "bạn hãy lên ý tưởng và cải thiện nó" → agent tự chọn chi tiết, ghi vào design.md.
+- **Bước đang làm:** P2 – Hôm nay (`features/dashboard`, `components/streak`, `services/dashboard.ts`, `schemas/learning.ts`).
+- **Bước tiếp theo:** P2 → P5 (roadmap M8), rồi Long mở PR.
 
 ## Kế hoạch của bước/task hiện tại
 
-Thứ tự theo roadmap M7; mỗi mục: specs (nếu cần chốt chi tiết) → code/nội dung → test → commit → HANDOFF.
-
-- [x] B1 (b) `phrases:` trong giáo trình + gắn 37 mẫu câu BrSE vào bài
-- [x] B2 Nói với AI (G8b)
-- [x] B3 Danh sách + rule + checklist N4, rồi N3 (specs S19 "Chi tiết (d)")
-  - [x] B3a mẹo N4 (11 mẹo: 4 bộ thủ, 2 thành phần chỉ âm, 5 ngữ pháp dễ nhầm) (`content/rules/n4.yaml`) + gắn vào `content/curriculum/n4.yaml`
-  - [x] B3b mẹo N3 (12 mẹo: 5 bộ thủ, 3 thành phần chỉ âm, 4 ngữ pháp dễ nhầm) (`content/rules/n3.yaml`) + gắn vào giáo trình N3
-  - [x] B3c ngữ pháp N3 nháp (`content/grammar/n3.yaml`, 120 điểm, theo nhóm bài)
-  - [x] B3d mẫu câu tình huống N3 (`content/phrases/usage-n3.yaml`)
-- [x] B4 Track BrSE còn lại: email mẫu, câu họp, 報連相, kính ngữ
-- [x] B5 Culture: màn + 15–20 câu chuyện nháp
-- [x] B6 Ngân hàng câu hỏi JLPT (S10) nháp (specs S19 "Chi tiết (g)")
-  - [x] B6a schema `questions` + bảng `jlpt_questions` + tab Câu hỏi JLPT ở màn duyệt
-  - [x] B6b nháp N4 文字・語彙 (12 文脈規定, 6 言い換え, 6 用法) (文脈規定, 言い換え, 用法) – `content/questions/n4-vocab.yaml`
-  - [x] B6c nháp N4 文法 (18 文法形式, 6 ★, 2 文章の文法 × 4 chỗ trống) – `n4-grammar.yaml`
-  - [x] B6d nháp N4 聴解 (9 課題理解, 8 ポイント理解, 6 発話表現, 9 即時応答) – `n4-listening.yaml`
-- [x] B7 Thi thử rút gọn + đầy đủ (S9), màn kết quả (specs S19 "Chi tiết (h)")
-  - [x] B7a shared: cấu trúc đề + điểm ước tính (`schemas/mock.ts`), mở rộng schema bài test
-  - [x] B7b API: ghép đề từ ngân hàng đã duyệt (`services/mock-tests.ts`), `POST /api/tests {kind, level}`, `GET /api/tests/mocks`, chấm + S10.1
-  - [x] B7c web: màn `/mock`, câu dạng JLPT + nghe TTS trong màn test, màn kết quả điểm ước tính
-- [x] B8 Kiểm tra toàn bộ, roadmap → Long mở PR `m7-content`
+- [x] P1 Nền: 和柄, nav/thanh chọn trượt, chuyển trang, tải sẵn, `Kbd`
+- [ ] P2 Hôm nay: vòng tiến độ + dải tuần (`reviews.doneToday` trong `/api/dashboard`)
+- [ ] P3 Phiên ôn/học + màn kết thúc
+- [ ] P4 Các tab còn lại (một bề ngang, khối trắng, 2 cột)
+- [ ] P5 Soát + test → Long mở PR
 
 ## Trạng thái code
 

@@ -29,13 +29,13 @@ export function Progress({
     >
       {secondary !== undefined && (
         <div
-          className={cn('absolute inset-y-0 left-0 rounded-full opacity-40', TONE_STRONG[tone])}
-          style={{ width: `${pct(secondary, total)}%` }}
+          className={cn('bar absolute inset-0 rounded-full opacity-40', TONE_STRONG[tone])}
+          style={{ transform: `translateX(${pct(secondary, total) - 100}%)` }}
         />
       )}
       <div
-        className={cn('absolute inset-y-0 left-0 rounded-full', TONE_STRONG[tone])}
-        style={{ width: `${pct(value, total)}%` }}
+        className={cn('bar absolute inset-0 rounded-full', TONE_STRONG[tone])}
+        style={{ transform: `translateX(${pct(value, total) - 100}%)` }}
       />
     </div>
   );

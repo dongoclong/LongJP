@@ -6,6 +6,7 @@ import { JLPT_LEVELS, type JlptLevel } from '@nihongo/shared';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import { Kbd, Shortcut } from '@/components/common/Kbd';
 import { PageHead } from '@/components/common/PageHead';
+import { Segmented } from '@/components/common/Segmented';
 import { Skeleton, SkeletonGroup } from '@/components/common/Skeleton';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { vi } from '@/i18n/vi';
@@ -28,7 +29,8 @@ export function CurriculumPage() {
   const data = curriculum.data;
   const current = data?.lessons.find((l) => l.counts.available > 0);
 
-  const chooseLevel = (level: JlptLevel) => setParams({ level }, { replace: true });
+  const chooseLevel = (level: JlptLevel) =>
+    setParams({ level }, { replace: true, preventScrollReset: true });
 
   useHotkeys({
     ...Object.fromEntries(
@@ -49,28 +51,21 @@ export function CurriculumPage() {
         aside={
           data &&
           data.levels.length > 1 && (
-            <fieldset className="inline-flex rounded-full bg-card/50 p-1">
-              <legend className="sr-only">{t.levels}</legend>
-              {data.levels.map((level, i) => (
-                <label
-                  key={level}
-                  className={cn(
-                    'flex min-h-10 cursor-pointer items-center gap-2 rounded-full px-4 text-sm font-semibold has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-ring',
-                    data.level === level ? 'bg-card text-tab-ink shadow-small' : 'hover:bg-card/60',
-                  )}
-                >
-                  <input
-                    type="radio"
-                    name="curriculum-level"
-                    checked={data.level === level}
-                    onChange={() => chooseLevel(level)}
-                    className="sr-only"
-                  />
-                  {level}
-                  <Kbd className="hidden sm:inline-flex">{i + 1}</Kbd>
-                </label>
-              ))}
-            </fieldset>
+            <Segmented
+              label={t.levels}
+              name="curriculum-level"
+              options={data.levels.map((level, i) => ({
+                key: level,
+                label: (
+                  <>
+                    {level}
+                    <Kbd>{i + 1}</Kbd>
+                  </>
+                ),
+              }))}
+              value={asLevel(params.get('level')) ?? data.level}
+              onChange={chooseLevel}
+            />
           )
         }
       />

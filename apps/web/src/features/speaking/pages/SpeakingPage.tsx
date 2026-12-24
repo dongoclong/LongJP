@@ -4,7 +4,8 @@
  */
 import { useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
-import { PageHead, TabList } from '@/components/common/PageHead';
+import { PageHead } from '@/components/common/PageHead';
+import { TabList } from '@/components/common/Segmented';
 import { vi } from '@/i18n/vi';
 import { RealTalkPanel } from '../components/RealTalkPanel';
 import { ShadowingPanel } from '../components/ShadowingPanel';
@@ -27,7 +28,7 @@ export function SpeakingPage() {
   };
 
   return (
-    <div className="flex max-w-2xl flex-col gap-6">
+    <div className="flex flex-col gap-6">
       <PageHead title={t.title} intro={t.intro}>
         <TabList
           label={t.title}
