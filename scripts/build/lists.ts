@@ -58,9 +58,11 @@ export function loadJlptLists(contentDir: string, index: WordIndex): JlptLists {
   const vocabByLevel = new Map<JlptLevel, ResolvedListRow[]>();
   const levelBySeq = new Map<number, JlptLevel>();
   const levelByKanji = new Map<string, JlptLevel>();
-  const aliasErrors = index.addAliases(
-    parseListAliases(readFileSync(path.join(contentDir, 'lists', 'aliases.tsv'), 'utf8')),
+  const aliases = parseListAliases(
+    readFileSync(path.join(contentDir, 'lists', 'aliases.tsv'), 'utf8'),
   );
+  const aliasErrors = index.addAliases(aliases);
+  const dropped = new Set(aliases.filter((a) => !a.target).map((a) => `${a.form}|${a.reading}`));
 
   for (const level of JLPT_LEVELS) {
     const dir = path.join(contentDir, 'lists');
@@ -72,10 +74,12 @@ export function loadJlptLists(contentDir: string, index: WordIndex): JlptLists {
 
     const rows = parseVocabList(
       readFileSync(path.join(dir, `n${levelNumber(level)}-vocab.tsv`), 'utf8'),
-    ).map((row) => {
-      const resolution = resolveListRow(index, row);
-      return { ...shownRow(index, row, resolution.entSeq), level, resolution };
-    });
+    )
+      .filter((row) => !dropped.has(`${row.form}|${row.reading}`))
+      .map((row) => {
+        const resolution = resolveListRow(index, row);
+        return { ...shownRow(index, row, resolution.entSeq), level, resolution };
+      });
     vocabByLevel.set(level, rows);
     for (const row of rows) {
       const seq = row.resolution.entSeq;

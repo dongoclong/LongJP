@@ -4,6 +4,7 @@
 # when that is still not unique, by one English gloss copied from JMdict. Never an ent_seq (CLAUDE.md).
 # The build fails when a line does not match exactly one entry.
 # Columns: list form<TAB>list reading<TAB>JMdict spelling<TAB>JMdict reading<TAB>gloss (optional)
+# A spelling of `-` drops the row: the second half of a cut-off word (おまたせしまし + た), not a word.
 # --- kana rows matched to the wrong word
 よい	よい	良い	よい
 つける	つける	点ける	つける
@@ -52,3 +53,35 @@
 伯父	おじさん	おじさん	おじさん
 叔父	おじさん	おじさん	おじさん
 ゆっくりと	ゆっくりと	ゆっくり	ゆっくり
+# --- N2: same two kinds
+ついで	ついで	序で	ついで
+あひら	あひら	あひる	あひる
+一段と	いちだんと	一段	いちだん
+いっていらっし	いっていらっし	いってらっしゃい	いってらっしゃい
+いってらっしゃ	いってらっしゃ	いってらっしゃい	いってらっしゃい
+いってまいりま	いってまいりま	行ってまいります	いってまいります
+オートメーショ	オートメーショ	オートメーション	オートメーション
+お手伝いさ	おてつだいさん	お手伝いさん	おてつだいさん
+おまたせしまし	おまたせしまし	お待たせしました	おまたせしました
+思い掛けな	おもいがけない	思いがけない	おもいがけない
+かしこまりまし	かしこまりまし	かしこまりました	かしこまりました
+ごぞんじですか	ごぞんじですか	ご存じ	ごぞんじ
+塵芥	ごみ	ごみ	ごみ	rubbish
+しいんと	しいんと	しいん	しいん	silently (as the grave)
+消極的	しょうきょくて	消極的	しょうきょくてき
+滑れる	ずれる	ずれる	ずれる
+田ぼ	たんぼ	田んぼ	たんぼ
+傾らか	なだらか	なだらか	なだらか
+×	ばつ	ばつ	ばつ	x (mark)
+引っ繰り返	ひっくりかえす	ひっくり返す	ひっくりかえす
+引っ繰り返	ひっくりかえる	ひっくり返る	ひっくりかえる
+待ち合わせ	まちあわせる	待ち合わせる	まちあわせる
+やたらに	やたらに	やたら	やたら
+レクリェーショ	レクリェーショ	レクリエーション	レクリエーション
+アイ	アイ	-
+ディア	ディア	-
+い	い	-
+ゃい	ゃい	-
+す	す	-
+た	た	-
+ぺん	ぺん	-

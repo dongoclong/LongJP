@@ -9,7 +9,7 @@
 - **Milestone:** duyệt nội dung nháp (chốt M7) → rồi **M9 – Hoàn thiện**. M8 đã merge (PR #27, 2026-12-24).
 - **Long giao 2026-12-24:** "bạn đứng làm giáo viên tiếng nhật rồi xem sửa xong tự duyệt => sau đó làm M9 đi" → Claude **được phép** soát, sửa và đặt `reviewed: true` thay Long cho nội dung `ai-draft` hiện có (giữ `source: ai-draft`; đầu file ghi "Claude duyệt thay Long 2026-12-24"). Phải **đọc từng mục**, mục nào không chắc thì để `false` và liệt kê cho Long.
 - **Branch:** `m9-finish` – một PR, mỗi file/mục một commit.
-- **Bước đang làm:** E7a (khung N2) – `scripts/build/assemble.ts` (cấp build), `content/syllabus/n2.yaml`, `content/curriculum/n2.yaml`, specs S8; rồi quay lại E2.
+- **Bước đang làm:** E7 (N2). Xong: khung (build cấp N2, checklist, giáo trình 28 bài, 127 điểm ngữ pháp `reviewed: false`). Đang: nghĩa Việt ~1740 từ → `content/overrides/meanings-vi/n2.yaml`; sau đó specs S8 + build + test.
 - **Bước tiếp theo:** E2 → E6.
 
 ## Kế hoạch của bước/task hiện tại

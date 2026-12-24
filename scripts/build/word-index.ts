@@ -37,6 +37,7 @@ export class WordIndex {
   addAliases(aliases: ListAlias[]): string[] {
     const errors: string[] = [];
     for (const alias of aliases) {
+      if (!alias.target) continue;
       const { form, reading, gloss } = alias.target;
       const found = this.entriesWithText(form).filter(
         (w) =>
