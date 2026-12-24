@@ -21,8 +21,8 @@
 | M6b – Lấp khoảng trống BrSE | ✅ Phần 1 merge (PR #14, #15, 2026-12-20): G1, G2, G3, G8a, G8c; nhãn Việt + Nhật trên thanh điều hướng (`m6b-nav-labels`) | M6 | specs S18. Phần 2 (G8b, G8d, G4–G6) hoãn tới N3 – Long chốt 2026-12-20 |
 | M6c – Chạy 24/7 trên máy ảo (Azure for Students) | 🔨 Đang làm (`m6c-deploy-azure`) | M6b | Long chốt 2026-12-20 – ADR 011, R18, `docs/deploy.md` |
 | M7 – Nội dung N4, N3, BrSE + thi thử | 🟡 Code xong, đã merge (PR #26, 2026-12-24) – chờ Long duyệt nội dung | M5, M6 | specs S19; "Xong khi" đạt khi Long duyệt đủ câu hỏi N4 |
-| M8 – Đánh bóng UI/UX | 👀 Code xong 2026-12-24, chờ Long xem và mở PR (`m8-ui-polish`) | M7 | design.md; Long yêu cầu 2026-12-24 |
-| M9 – Hoàn thiện | 🔄 Đang làm (2026-12-24) | M8 | danh sách ở mục M9 |
+| M8 – Đánh bóng UI/UX | ✅ Merge (PR #27, 2026-12-24) | M7 | design.md; Long yêu cầu 2026-12-24 |
+| M9 – Hoàn thiện | 👀 Code xong 2026-12-24, chờ Long mở PR (`m9-finish`) | M8 | specs S19 h2, S21; nội dung mới soạn chờ duyệt |
 
 Test case chuẩn phải pass theo milestone:
 
@@ -174,7 +174,7 @@ Long chốt 2026-12-07 (specs S18): G1 = nháp đủ 86 điểm ngữ pháp N4 (
 - [x] G1: checklist ngữ pháp N4 đầy đủ theo khung giáo trình; độ phủ N4 – 2026-12-07: `content/grammar/n4.yaml` đủ 86/86 điểm (bài 26–50, có câu hỏi + nearMiss), tất cả `ai-draft`; vào Lesson sau khi Long duyệt
 - [x] G2: module Reading (passage, đồng hồ, tốc độ đọc) – 2026-12-07: màn `/reading` (`g o`), API `/api/reading/*`, lịch FSRS riêng (`reading_cards`), tốc độ + xu hướng; 12 bài nháp N5/N4 trong `content/passages/` chờ Long duyệt
 - [x] G3: bài dịch Nhật → Việt có AI chấm – 2026-12-20: loại đề `translate-ja` trong Luyện viết, 978 câu Tatoeba đổi chiều + 8 đoạn spec/email/ticket nháp (`content/exercises/translate-ja.yaml`, chờ Long duyệt); AI chấm ý chính + thuật ngữ, AI tắt → bản dịch mẫu + tự chấm
-- [~] (Long chốt 2026-12-20: M6b làm G8a + G8c; G8b, G8d tách PR sau, Chrome trên Mac) – 2026-12-20: **G8a Shadowing ✓**, **G8c Real-talk log ✓** (màn Nói `/speaking`, `g n`; câu real-talk → thẻ `phrase-recall`, không ra bot) · còn lại (PR sau): G8b: Nói với AI (`SttProvider`, fallback S7.2) · G8d: Read-aloud cấp 1 → 2–3; câu đề xuất → item cá nhân theo specs.md S13
+- [x] (Long chốt 2026-12-20: M6b làm G8a + G8c; G8b, G8d tách PR sau, Chrome trên Mac) – 2026-12-20: **G8a Shadowing ✓**, **G8c Real-talk log ✓** (màn Nói `/speaking`, `g n`; câu real-talk → thẻ `phrase-recall`, không ra bot) · G8b Nói với AI ✓ (M7, 2026-12-23) · G8d Read-aloud 3 cấp ✓ (M9, 2026-12-24)
 - [ ] (Hoãn tới N3 – Long chốt 2026-12-20; G4 dùng giọng macOS) G4/G5: hội thoại họp nhiều giọng + nghe họp → viết 議事録 · G6: `template` + bài viết theo template (khi Long vào N3)
 - [ ] (Tùy chọn) HTTPS cho LAN (R9)
 
@@ -233,11 +233,16 @@ Long yêu cầu 2026-12-24: giao diện đẹp hơn, "xịn" hơn, trải nghi�
 
 Long bảo làm 2026-12-24 (sau khi giao Claude duyệt nội dung nháp thay). Một PR `m9-finish`:
 
-- [ ] Sửa ~23 từ kana ghép nhầm mục JMdict (mục Đề xuất "UI refresh") – agent lập bảng, Long xác nhận trước khi ghi
-- [ ] Read-aloud 3 cấp (G8d, business 9.2) – chưa có code cho cấp nào
-- [ ] Thi thử: ô ngày thi, nhắc đề rút gọn đến hạn trên Dashboard, đồng hồ riêng từng phần
-- [ ] Ngân hàng câu hỏi JLPT N5, N3 (nháp chờ duyệt) + bài 情報検索
-- [ ] Mục nhỏ: xu hướng điểm test, ô chỉnh tham số test kanji, truyện văn hóa chưa đọc, nút "Học nhóm này" cho từ BrSE
+- [x] Từ kana ghép nhầm mục JMdict (2026-12-24): bảng tay `content/lists/aliases.tsv` (chỉ đúng mục bằng cách viết + nghĩa JMdict, không viết `ent_seq`), sửa luôn các dòng list bị cắt chữ; thẻ đã học chuyển sang từ đúng (`content/migrations/20261224-kana-words.yaml`); 66 nghĩa Việt nháp cho từ sửa lại
+- [x] Đọc to 3 cấp (specs S21, 2026-12-24): tab "Đọc to" ở màn Nói – đọc từng câu (so theo âm, tốc độ, chỗ ngắt), kể lại (đồng hồ, tài liệu ẩn), trình bày (chuẩn bị 1 phút, nói 45–150 giây); AI nhận xét chữ đã nhận dạng hoặc tự chấm theo checklist; bản ghi giữ trên máy chủ của Long (mặc định 3 lần gần nhất mỗi bài), không gửi đi đâu; câu sai → đề xuất thẻ từng câu. 8 đề cấp 3 chờ duyệt
+- [x] Thi thử (specs S19 h2, 2026-12-24): ngày thi trong Cài đặt, nhắc đề đến hạn trên Dashboard + bot, đồng hồ riêng từng phần, thêm đề N2 (số câu ước lượng)
+- [x] Ngân hàng câu hỏi JLPT (2026-12-24, nháp chờ duyệt): N5 62 câu, N3 82, N2 84 + 23 bài đọc (có 情報検索 ở cả 3 cấp) – đủ ghép đề đầy đủ và rút gọn N5–N2 khi duyệt xong (đã thử trên bản sao)
+- [x] Mục nhỏ (2026-12-24): xu hướng điểm test, ô chỉnh tham số test kanji, chuyện văn hóa chưa đọc, trang từ IT theo giai đoạn với "Học nhóm này", màn Duyệt xếp N5 trước
+- [x] Dữ liệu N2 (Long yêu cầu 2026-12-24: "làm luôn dữ liệu N2 được ko? theo hệ thống này?"): checklist (367 kanji, 1810 từ), giáo trình 28 bài, 127 điểm ngữ pháp + 1738 nghĩa Việt nháp chờ duyệt
+- [x] Duyệt nội dung nháp cũ thay Long (Long giao 2026-12-24): đọc soát hết, sửa ~150 chỗ; checklist N5, N4 `complete: true`
+
+**Xong khi:** mọi mục trên có trong app, test xanh; Long merge PR. Phần nội dung mới soạn chỉ hiện sau khi duyệt.
+**Không làm:** nội dung N1, chấm phát âm trả phí, G4–G6 (hoãn tới khi Long vào N3)
 
 ---
 
@@ -245,20 +250,15 @@ Long bảo làm 2026-12-24 (sau khi giao Claude duyệt nội dung nháp thay). 
 
 - (Duyệt nội dung, 2026-12-24) **Khung ngữ pháp N3 còn thiếu** (120 điểm, chưa đủ để đặt `complete: true`): ～おかげで／せいで, ～に比べて, ～につれて／に従って／とともに, ～はもちろん, ～ばよかった, ～ようがない, ～てほしい, ～だらけ／がち／気味, ～に決まっている, ～にすぎない, ～を通じて／を中心に, ～て以来, ～てからでないと, ～ごとに, ～向け／向き, ～たがる. Soạn thêm thì thêm cả vào `content/syllabus/n3.yaml` và `content/curriculum/n3.yaml`.
 
-- (M7, 2026-12-23) Thi thử: ô **ngày thi** trong Cài đặt để mở thi thử đầy đủ hằng tuần 6 tuần trước kỳ thi (S9); dòng "thi thử rút gọn đến hạn" trên Dashboard + thông báo; đồng hồ riêng từng phần như thi thật (hiện một đồng hồ chung).
+- (M7, 2026-12-23) Ngân hàng câu hỏi: sinh nhiễu tự động (文脈規定 cùng loại từ/cấp, 文法 từ nhóm dễ nhầm), ★ tách cụm bằng kuromoji + AI kiểm tra một thứ tự đúng (bảng S10) – hiện mọi câu soạn sẵn đủ lựa chọn. Mỗi cấp mới đủ ~1 đề đầy đủ không trùng câu: thi nhiều lần thì cần soạn thêm.
 
-- (M7, 2026-12-23) Ngân hàng câu hỏi: sinh nhiễu tự động (文脈規定 cùng loại từ/cấp, 文法 từ nhóm dễ nhầm), ★ tách cụm bằng kuromoji + AI kiểm tra một thứ tự đúng (bảng S10) – M7 soạn sẵn đủ lựa chọn; nháp ngân hàng N5 và N3; bài đọc 情報検索 (bảng, thông báo) riêng cho thi thử.
-
-- (M7, 2026-12-23) Dòng "câu chuyện văn hóa chưa đọc / đọc đã lâu" trên Dashboard + thông báo (business mục 8, 10): cần lưu "đã đọc" trong user.db (migration mới).
-
-- (UI refresh, 2026-12-23) **Từ kana ghép nhầm mục JMdict** (N5 8 từ, N4 5 từ, N3 6 từ) – lộ ra khi dịch nghĩa Việt: よい → 宵 (chập tối), つける → 漬ける, どの → 殿, はく → 掃く, ほんとう → 本島, また → 股, よく → 欲, ほう → 報. N4 thêm 5: あ → 吾 (tôi), いっぱい → 一敗, かっこう → 滑降, こと → 琴, ぶどう → 武道. N3 thêm 6: しまい → 姉妹, で → 出 (sự ra), どうか → 同化, とん → 貪, ね → 根, バン → búi tóc. Long soát thêm 2026-12-23 (đã xóa nháp): N5 そば → 蕎麦 (cần 側 bên cạnh), N4 そう → 様 "trông có vẻ" (cần "như vậy"), N3 グランド → grand (cần sân vận động), たとえ → 例え (cần "dù cho"). Nghĩa thuộc entry khác nên không thêm vào nháp: コード "dây điện" (entry cord riêng), 付ける "bật đèn" (là 点ける). Thẻ học đang dạy sai nghĩa; không dịch các từ này. Long quyết: thêm override `form` + `reading` chỉ đúng mục (cùng việc "25 từ kana nhiều entry" bên dưới).
+- (M9, 2026-12-24) **Cách viết kanji của từ kana cấp dễ:** ~70 từ N5–N4 học bằng kana (いす, かばん…) có dạng kanji hay gặp trong tài liệu công việc – có thể thêm vào bài N3/N2 như "cách viết khác" cần nhận mặt.
 - (UI refresh, 2026-12-23) **Từ cơ bản thiếu thẻ riêng** (Long soát): 枚, 冊 không có trong danh sách tanos N5 (chỉ có trong mẫu ngữ pháp g:counters); 速い cùng entry JMdict với 早い nên chỉ hiện ở "Cách viết khác" của 早い; おじさん xem mục "16 dòng list N5". Long quyết: thêm tay vào syllabus hay để vậy.
 
-- (M7, 2026-12-20) Trang "Từ BrSE" theo giai đoạn với nút "Học nhóm này" (như "Học bài này" S17) – hiện từ IT nằm cuối hàng Học mới. 11 từ ghép không có trong JMdict cần vocab override có cách đọc (Long duyệt).
+- (M7, 2026-12-20) 11 từ IT ghép không có trong JMdict cần vocab override có cách đọc (Long duyệt).
 
 - ~~(M7, 2026-12-20) Gắn mẫu câu BrSE vào từng bài giáo trình~~ → đã đưa vào kế hoạch M7 (business.md nguyên tắc 8).
 
-- (M2) **25 từ kana có nhiều entry JMdict** (ví dụ はし) đang được chọn tự động (entry common, `ent_seq` nhỏ nhất). Cần Long xem `data/content-build-report.json` → `listAmbiguous`, từ nào sai thì thêm override `form` + `reading` (có kanji) để chỉ đúng entry. Có thể cần thêm trường chọn entry khi form chỉ có kana.
 - (M2) **16 dòng list N5 không vào checklist** (ghi ở đầu `content/syllabus/n5.yaml`, ví dụ 伯父【おじさん】, ゆっくりと): lỗi ghép cột của nguồn. Long quyết từng từ: thêm tay vào syllabus/overrides hay bỏ.
 - (M2) **11 kanji lấy Hán Việt từ KANJIDIC2** (vd 雨, 何, 電 – Unihan 18 không có `kVietnamese`): nên duyệt qua `content/overrides/han-viet.yaml`.
 - (M3) **Quota 30 thẻ/ngày + lô 10 kanji (20 thẻ)** → mỗi ngày chỉ học được 1 lô kanji, 10 thẻ còn lại bỏ phí (S5.1 yêu cầu đủ quota cho cả lô). Long chọn: giữ như vậy, đổi mặc định thẻ/ngày (40), hay cho phép lô nhỏ hơn khi quota còn ít.
@@ -275,9 +275,7 @@ Long bảo làm 2026-12-24 (sau khi giao Claude duyệt nội dung nháp thay). 
 - (Sau) `cards.suspended` hiện chỉ do nội dung (item deprecated/mất) và tự bỏ khi item quay lại; nếu thêm "tạm ẩn thẻ" thủ công thì cần cột riêng.
 - (M6) Tra tiếng Anh trong từ điển (FTS trên gloss) xếp hạng còn kém – cải thiện khi làm Mining.
 - (M5) Nút "Thêm vào hàng ôn" của Mẹo hôm nay (business 7.2) chưa làm: chưa rõ nghĩa (đặt `due = now` cho thẻ của các item thuộc rule? hay thẻ `rule-question`?). Dòng "câu chuyện văn hóa" trên Dashboard đợi màn Culture (M7).
-- (M5) Tham số test kanji (khoảng cách, số câu, thời gian, tối thiểu kanji) đã đọc từ `settings.kanjiTest` nhưng chưa có ô trong Settings (S12 ghi "chỉnh được"). Thêm UI khi Long cần.
 - (M5) Test kanji khi Long mới học kanji (chưa học từ chứa nó) hỏi kanji lẻ – ít giống đề thật; sẽ tự tốt lên khi học từ vựng. Có thể ưu tiên kanji đã có từ đã học.
-- (M5) Màn kết quả test chưa có biểu đồ xu hướng qua các lần (business 8.1b) – làm cùng thi thử M7.
 - (M5b) **Lời chúc theo văn phong của Ryū-chan** (business 10.1: câu tiếng Nhật có furigana + nghĩa + nhãn văn phong ở mỗi mốc, kính ngữ "quá đà" ở mốc cao) chưa làm: là nội dung tự soạn → cần loại YAML mới (vd `content/streak/messages.yaml`) + Long duyệt (`reviewed: true`) trước khi hiện.
 - (M5b) **Cần Long xác nhận:** design.md §6 tả `HankoStamp` vẽ bằng code (vòng viền Shu 2.5px, chữ 龍); `design/stickers/README.md` nói dùng ảnh `hanko-ryu`. Đang dùng ảnh của Long (xoay -12°). Nếu chọn bản vẽ code thì sửa design.md hoặc README cho khớp.
 - (M5b) Đoạn nghỉ có ngày kỳ nghỉ chen giữa đang tính là hai đoạn riêng; S3.4 nói "liên tiếp" nên hiểu theo nghĩa đen.
@@ -285,7 +283,7 @@ Long bảo làm 2026-12-24 (sau khi giao Claude duyệt nội dung nháp thay). 
 - (M5c) Bot chưa hỏi được thẻ nghe chép (`listening-dictation` – cần âm thanh; có thể gửi file giọng đọc khi có TTS phía server/VOICEVOX).
 - (M6) kuromoji tách từ viết hoàn toàn bằng kana không có trong từ điển IPADIC theo cách khác JMdict (vd かいぎ → かい + ぎ); câu bình thường (kanji + kana) không sao. Nếu Long hay dán văn bản toàn kana thì xem xét tra thêm theo cụm.
 - (M6) `toReading` của nghe chép / `phrase-recall` (đề xuất M4) giờ có thể dùng `providers/tokenizer` – làm cùng bài luyện phần 2.
-- (M6.5) **22 dòng danh sách tanos N4/N3 không tra được JMdict** vì nguồn CSV cắt chữ (お目に掛【おめにかかる】, 素晴らし【すばらしい】, 立ち上が【たちあがる】, 発生）…) – xem `data/content-build-report.json` → `listNotFound`; sửa bằng override form + reading hoặc thêm tay vào syllabus. 65 dòng khớp nhiều mục JMdict (`listAmbiguous`) cũng nên duyệt.
+- (M9, 2026-12-24) **5 dòng danh sách tanos còn không tra được JMdict** (N3 発生）, よると; N2 アイ, おげんきで, おまちください) và 45 dòng kana khớp nhiều mục được chọn tự động – `data/content-build-report.json` → `listNotFound`, `listAmbiguous`. Các dòng sai đã thấy thì sửa rồi; khi học gặp từ kana sai nghĩa → thêm một dòng vào `content/lists/aliases.tsv`.
 - (M7) `content.db` ~145 MB chủ yếu do từ điển đầy đủ; nếu chậm/khó đóng gói release thì xem lại (chỉ giữ entry common, hoặc tách `dict.db`).
 
 ---
