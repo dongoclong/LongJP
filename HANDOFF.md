@@ -8,13 +8,13 @@
 
 - **Milestone:** M8 – Đánh bóng UI/UX (Long yêu cầu 2026-12-24). M7 đã merge (PR #26), còn chờ Long duyệt nội dung. M9 (từ ghép nhầm, Read-aloud, thi thử, N5/N3…) Long **hoãn** 2026-12-24.
 - **Branch:** `m8-ui-polish` – một PR, mỗi mục một commit. Long: "bạn hãy lên ý tưởng và cải thiện nó" → agent tự chọn chi tiết, ghi vào design.md.
-- **Bước đang làm:** P2 – Hôm nay (`features/dashboard`, `components/streak`, `services/dashboard.ts`, `schemas/learning.ts`).
+- **Bước đang làm:** P3 – phiên ôn/học (`components/session`, `components/common/{StudyCard,AnswerInput}`, `features/lesson`, `components/item`).
 - **Bước tiếp theo:** P2 → P5 (roadmap M8), rồi Long mở PR.
 
 ## Kế hoạch của bước/task hiện tại
 
 - [x] P1 Nền: 和柄, nav/thanh chọn trượt, chuyển trang, tải sẵn, `Kbd`
-- [ ] P2 Hôm nay: vòng tiến độ + dải tuần (`reviews.doneToday` trong `/api/dashboard`)
+- [x] P2 Hôm nay: vòng tiến độ + dải tuần (`reviews.doneToday` trong `/api/dashboard`)
 - [ ] P3 Phiên ôn/học + màn kết thúc
 - [ ] P4 Các tab còn lại (một bề ngang, khối trắng, 2 cột)
 - [ ] P5 Soát + test → Long mở PR

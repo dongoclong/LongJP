@@ -197,7 +197,8 @@ Mọi phần tử chứa tiếng Nhật có `lang="ja"`.
 └──────┴──────────────────────────────────────────────────────────────┘
 ```
 
-- Khối **Matcha** (`radius-xl`, padding 32px) chứa hai số `big-number`: "thẻ cần ôn" và "mục mới · lô tiếp theo" (số = cỡ lô tiếp theo, specs S20 ý 4) + dòng nhỏ "còn N mục chờ học"; Ryū-chan 150px bên phải (mobile 76px góc trên phải).
+- Khối **Matcha** (`radius-xl`, padding 32px) chứa hai số `big-number`: "thẻ cần ôn" và "mục mới · lô tiếp theo" (số = cỡ lô tiếp theo, specs S20 ý 4) + dòng nhỏ "còn N mục chờ học"; bên phải là Ryū-chan 150px (mobile 74px góc trên phải) trong **vòng tiến độ ngày** (`Ring`, nét Matcha đậm trên nền trắng) + dòng "Hôm nay xong 9/23 thẻ" (specs S20 ý 6).
+- Cuối khối, sau đường kẻ mờ: **dải tuần** T2 → CN, mỗi ngày một ô tròn 36px: đã học = hanko 龍, dùng vé 休, kỳ nghỉ 暇, hôm nay chưa học = vòng nét đứt; bấm mở Chuỗi ngày.
 - Nút chính **Bắt đầu ôn** (Matcha, có gờ); nút phụ **Học mới** nền trắng chữ mực Matcha. Không có gì để ôn → **Học mới** thành nút chính.
 - Test đến hạn là khối **Kihada** mỏng (`radius-lg`, padding 16/20), chỉ hiện khi có test.
 - Hai khối trắng cạnh nhau (mobile xếp dọc): **Mẹo hôm nay** (nhãn Fuji, chữ ví dụ Klee One trong ô Fuji nhạt) và **Luyện thêm** (4 ô vị: 読 Đọc hiểu Fuji, 書 Viết Matcha, 話 Nói Sakura, 課 Giáo trình Sora).
@@ -274,6 +275,8 @@ Thứ tự trên thẻ từ vựng (specs S20 ý 3): chữ học (Klee One) + c�
 | `Section` | Khối trắng có tiêu đề 18px/600 – chỗ mặc định cho danh sách, biểu mẫu trong trang |
 | `Segmented`, `TabList` | Rãnh mờ bo 22px, ô chọn màu trắng (tối: sáng hơn nền khối một bậc) **trượt** tới lựa chọn mới |
 | `Slider` | Ô nền trượt dùng chung cho nav và thanh chọn |
+| `Ring` | Vòng tiến độ 5/100 nét tròn đầu, chạy đầy một lần 900ms; bên trong là Ryū-chan hoặc số % |
+| `WeekStrip` | Dải tuần (5.2) |
 | `Pill` (nhãn) | `radius-full`, 12px/600, padding 4/10; loại nội dung theo 2.3; `variant="outline"` cho cấp JLPT |
 | `StudyCard` | Nền Shiro, `radius-xl`, `shadow-soft`; ô 田字格 SVG chỉ khi đang hỏi một kanji đơn |
 | `AnswerInput` | Trạng thái: chờ · đang gõ IME (gạch chân Matcha dưới phần đang chuyển) · đúng (○ đỏ cuối ô, viền Matcha) · gần đúng (△, nền Kihada nhạt, rung nhẹ 2 lần 4px) · sai (×, hiện đáp án bên dưới) |

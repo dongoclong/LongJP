@@ -23,6 +23,9 @@ export function StreakCorner() {
           <span lang="ja" className="text-lg font-bold tabular-nums">
             {vi.streak.days(data.current)}
           </span>
+          <span className="text-sm text-muted-foreground max-sm:hidden">
+            {data.todayCompleted ? vi.streak.todayDone : vi.streak.todayNot}
+          </span>
         </>
       )}
     </Link>

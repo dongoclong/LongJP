@@ -219,7 +219,7 @@ Long chốt 2026-12-20 (specs S19): làm **màn Duyệt nội dung** trước, r
 Long yêu cầu 2026-12-24: giao diện đẹp hơn, "xịn" hơn, trải nghiệm mượt hơn; agent tự lên ý tưởng và làm. Giữ bố cục A + màu 桜×抹茶 (Long duyệt 2026-12-23), chỉ thêm chất liệu, sự nhất quán và chuyển động. Một branch, một PR, mỗi mục một commit.
 
 - [x] P1 Nền: họa tiết 和柄 theo vị của tab, thanh chọn/nav trượt, chuyển trang mờ chéo không nháy trắng, tải sẵn trang + font, phím tắt đọc được (ẩn trên máy cảm ứng)
-- [ ] P2 Hôm nay: vòng tiến độ trong ngày quanh Ryū-chan, dải 7 ngày trong tuần
+- [x] P2 Hôm nay: vòng tiến độ trong ngày quanh Ryū-chan, dải 7 ngày trong tuần
 - [ ] P3 Phiên ôn/học: nhãn loại thẻ + cấp, đáp án to rõ khi sai, chuỗi câu đúng, màn kết thúc có thống kê và danh sách câu sai
 - [ ] P4 Các tab còn lại: một bề ngang cho mọi trang, nội dung vào khối trắng, 2 cột trên desktop (Giáo trình, Bài học, Thống kê, Chuỗi ngày, Đọc, Cài đặt, Thi thử, Văn hóa, Nói, Viết, Đào từ)
 - [ ] P5 Soát: 375 / 768 / 1360px, sáng/tối, giảm chuyển động, tương phản, tốc độ; lint/typecheck/test/e2e

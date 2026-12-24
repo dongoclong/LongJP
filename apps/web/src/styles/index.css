@@ -216,10 +216,25 @@
   transition: transform var(--dur-bar) var(--ease-out);
 }
 
+@keyframes ring-in {
+  from {
+    stroke-dashoffset: var(--ring-length);
+  }
+}
+.ring-in {
+  animation: ring-in 900ms var(--ease-out) backwards;
+  transition: stroke-dashoffset var(--dur-bar) var(--ease-out);
+}
+
 /* 和柄 on head blocks (§2.4): in the block's ink, gone under the text on the left */
 .wagara {
-  opacity: 0.13;
+  opacity: 0.09;
   mask-image: linear-gradient(100deg, transparent 30%, #000 95%);
+}
+@media (min-width: 640px) {
+  .wagara {
+    opacity: 0.13;
+  }
 }
 
 /* small sheets and menus rise into place */

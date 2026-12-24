@@ -305,7 +305,12 @@ export type UpdateSettingsRequest = z.infer<typeof updateSettingsRequestSchema>;
 
 export const dashboardResponseSchema = z.object({
   studyDay: z.string(),
-  reviews: z.object({ dueNow: z.number(), dueLaterToday: z.number() }),
+  reviews: z.object({
+    dueNow: z.number(),
+    dueLaterToday: z.number(),
+    /** Cards answered this study day (Review + Lesson quiz) and not due again – the day ring (S20). */
+    doneToday: z.number(),
+  }),
   lessons: z.object({
     available: z.number(),
     nextBatchSize: z.number(),
