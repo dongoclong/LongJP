@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { apiFetch } from '@/lib/api-client';
+import { JUST_SHOWN_MS } from '@/lib/just-shown';
 import { MeaningsReviewPage } from './MeaningsReviewPage';
 
 vi.mock('@/lib/api-client', async (orig) => ({
@@ -54,5 +55,29 @@ describe('MeaningsReviewPage', () => {
       }),
     );
     expect(await screen.findByText(/Đã ghi 1 nghĩa/)).toBeInTheDocument();
+  });
+
+  it('an Enter right as the draft appears does not approve it unread', async () => {
+    vi.mocked(apiFetch).mockReset();
+    vi.mocked(apiFetch).mockImplementation(async (p: string) =>
+      p.startsWith('/api/meanings/drafts') ? DRAFTS : { file: 'n5.yaml' },
+    );
+    const clock = vi.spyOn(performance, 'now').mockReturnValue(1000);
+    render(
+      <QueryClientProvider client={new QueryClient()}>
+        <MeaningsReviewPage />
+      </QueryClientProvider>,
+    );
+    const box = await screen.findByRole('textbox', { name: /Nghĩa tiếng Việt/ });
+    const reviewed = () =>
+      vi.mocked(apiFetch).mock.calls.filter(([p]) => p === '/api/meanings/review').length;
+    fireEvent.keyDown(box, { key: 'Enter' });
+    expect(reviewed()).toBe(0);
+    clock.mockReturnValue(1000 + JUST_SHOWN_MS);
+    fireEvent.keyDown(box, { key: 'Enter', repeat: true });
+    expect(reviewed()).toBe(0);
+    fireEvent.keyDown(box, { key: 'Enter' });
+    await waitFor(() => expect(reviewed()).toBe(1));
+    clock.mockRestore();
   });
 });

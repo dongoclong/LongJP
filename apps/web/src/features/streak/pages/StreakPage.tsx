@@ -155,9 +155,9 @@ function StampCard({ days, today }: { days: StreakResponse['days']; today: strin
             key={d.day}
             aria-label={`${Number(d.day.slice(8))}${label ? ` – ${label}` : ''}`}
             className={cn(
-              'relative flex aspect-square flex-col items-center justify-center rounded-md bg-muted/60 text-xs',
+              'relative flex aspect-square flex-col items-center justify-center rounded-md text-xs',
+              d.day > today ? 'bg-muted/30' : 'bg-muted/70',
               d.day === today && 'ring-2 ring-ring',
-              d.day > today && 'opacity-50',
             )}
           >
             <span className="absolute top-0.5 left-1 leading-none tabular-nums text-muted-foreground sm:top-1.5 sm:left-1.5">

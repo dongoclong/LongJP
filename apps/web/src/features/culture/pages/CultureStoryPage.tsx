@@ -26,7 +26,7 @@ export function CultureStoryPage() {
     <div className="flex flex-col gap-6">
       <Link
         to={ROUTES.culture}
-        className="w-fit text-sm text-muted-foreground hover:text-foreground"
+        className="tap w-fit text-sm text-muted-foreground hover:text-foreground"
       >
         ← {t.title}
       </Link>

@@ -128,7 +128,7 @@ function EntryRow({ entry }: { entry: Entry }) {
         <Link
           {...{ [ROW]: '' }}
           to={entry.kind === 'rule' ? ROUTES.rule(entry.itemId) : ROUTES.item(entry.itemId)}
-          className="underline-offset-4 hover:underline focus-visible:underline"
+          className="tap underline-offset-4 hover:underline focus-visible:underline"
         >
           {label}
         </Link>
@@ -144,6 +144,40 @@ function EntryRow({ entry }: { entry: Entry }) {
         <StatusTag status={entry.status} itemId={entry.itemId} />
       </span>
     </li>
+  );
+}
+
+function StepButton({
+  label,
+  to,
+  path,
+  go,
+}: {
+  label: string;
+  to: string | null | undefined;
+  path: string;
+  go: (to: string | null | undefined) => void;
+}) {
+  return (
+    <Button
+      variant="outline"
+      aria-label={label}
+      title={label}
+      disabled={!to}
+      onClick={() => go(to)}
+      className="size-11 rounded-full px-0"
+    >
+      <svg viewBox="0 0 16 16" aria-hidden="true" className="size-4">
+        <path
+          d={path}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </Button>
   );
 }
 
@@ -186,17 +220,13 @@ export function CurriculumLessonPage() {
       <nav className="flex items-center justify-between gap-4 text-sm">
         <Link
           to={ROUTES.curriculumLevel(d.level)}
-          className="text-muted-foreground hover:text-foreground"
+          className="tap text-muted-foreground hover:text-foreground"
         >
           ← {t.back(d.level)} <Kbd className="ml-1 hidden sm:inline-flex">Esc</Kbd>
         </Link>
         <span className="flex gap-1">
-          <Button variant="ghost" size="sm" disabled={!d.prevId} onClick={() => go(d.prevId)}>
-            <Kbd>←</Kbd>
-          </Button>
-          <Button variant="ghost" size="sm" disabled={!d.nextId} onClick={() => go(d.nextId)}>
-            <Kbd>→</Kbd>
-          </Button>
+          <StepButton label={t.prevLesson} to={d.prevId} path="M10 3.5 5.5 8l4.5 4.5" go={go} />
+          <StepButton label={t.nextLesson} to={d.nextId} path="M6 3.5 10.5 8 6 12.5" go={go} />
         </span>
       </nav>
 

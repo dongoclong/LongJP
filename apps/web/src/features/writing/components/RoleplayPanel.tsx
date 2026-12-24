@@ -131,9 +131,7 @@ export function RoleplayPanel({
                       : 'self-start bg-muted',
                   )}
                 >
-                  <span className="text-xs opacity-75">
-                    {turn.role === 'user' ? r.you : r.partner}
-                  </span>
+                  <span className="text-xs">{turn.role === 'user' ? r.you : r.partner}</span>
                   <JapaneseText className="text-base">{turn.text}</JapaneseText>
                 </li>
                 {model && (

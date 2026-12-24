@@ -5,6 +5,7 @@
  */
 import type { QueryClient } from '@tanstack/react-query';
 import { streakQuery } from '@/components/streak/api';
+import { testsDueQuery } from '@/components/tests/api';
 import { curriculumQuery } from '@/features/curriculum/hooks/useCurriculum';
 import { dashboardQuery } from '@/features/dashboard/hooks/useDashboard';
 import { readingSummaryQuery } from '@/features/reading/hooks/useReading';
@@ -19,6 +20,7 @@ const FRESH_MS = 30_000;
 const PREFETCH: Record<string, (qc: QueryClient) => Promise<void>[]> = {
   [ROUTES.dashboard]: (qc) => [
     qc.prefetchQuery({ ...dashboardQuery(), staleTime: FRESH_MS }),
+    qc.prefetchQuery({ ...testsDueQuery(), staleTime: FRESH_MS }),
     qc.prefetchQuery({ ...streakQuery(), staleTime: FRESH_MS }),
   ],
   [ROUTES.stats]: (qc) => [

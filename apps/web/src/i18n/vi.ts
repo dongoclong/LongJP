@@ -534,6 +534,8 @@ export const vi = {
     pendingCount: (n: number) => `${n} nháp / chưa có nội dung`,
     back: (level: string) => `Giáo trình ${level}`,
     draft: 'nháp – chờ duyệt',
+    prevLesson: 'Bài trước',
+    nextLesson: 'Bài sau',
     learnThis: 'Học bài này',
     nothingToLearn:
       'Bài này chưa có mục nào chờ học: các mục còn lại đang khóa (bấm "Học vượt" để học trước) hoặc chưa có nội dung.',

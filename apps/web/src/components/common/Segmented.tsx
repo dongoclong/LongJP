@@ -13,7 +13,7 @@ const THUMB = 'segment-thumb rounded-[18px] shadow-small';
 const segment = (active: boolean) =>
   cn(
     'relative flex min-h-10 cursor-pointer flex-col items-center justify-center rounded-[18px] px-4 py-1 text-sm font-semibold leading-tight transition-opacity duration-[var(--dur-fast)]',
-    active ? 'text-tab-ink' : 'opacity-80 hover:opacity-100',
+    active ? 'text-tab-ink' : 'opacity-85 hover:opacity-100',
   );
 
 export interface SegmentOption<K extends string> {
@@ -53,7 +53,7 @@ export function TabList<K extends string>({
         >
           <span>{tab.label}</span>
           {tab.sub !== undefined && (
-            <span className="text-xs font-normal tabular-nums opacity-80">{tab.sub}</span>
+            <span className="text-xs font-normal tabular-nums">{tab.sub}</span>
           )}
         </button>
       ))}

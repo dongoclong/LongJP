@@ -21,7 +21,7 @@ export function AiSettings() {
   const s = status.data;
   return (
     <Section title={t.title} className="gap-3">
-      <p className="min-h-5 text-sm text-muted-foreground">
+      <p className="min-h-15 text-sm md:max-lg:min-h-20 text-muted-foreground">
         {s ? (s.enabled ? t.on(s.model ?? '', s.usedToday, s.dailyLimit) : t.off) : ''}
       </p>
       <form

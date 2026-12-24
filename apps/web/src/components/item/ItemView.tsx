@@ -41,7 +41,7 @@ export function ItemLink({
   const label = labels[id] ?? id;
   const to = id.startsWith('r:') ? ROUTES.rule(id) : ROUTES.item(id);
   return (
-    <Link to={to} className={cn('text-primary underline-offset-4 hover:underline', className)}>
+    <Link to={to} className={cn('tap text-primary underline-offset-4 hover:underline', className)}>
       {id.startsWith('r:') ? label : <JapaneseText>{label}</JapaneseText>}
     </Link>
   );

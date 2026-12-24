@@ -123,7 +123,7 @@ export function MockPage() {
         ))}
       </div>
       {anyShortage && (
-        <Link to={ROUTES.contentReview} className="w-fit text-sm hover:underline">
+        <Link to={ROUTES.contentReview} className="tap w-fit text-sm hover:underline">
           {t.review} →
         </Link>
       )}

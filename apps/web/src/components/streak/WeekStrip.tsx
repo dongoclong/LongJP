@@ -52,7 +52,7 @@ export function WeekStrip() {
         const text = label(day);
         return (
           <span key={name} className="flex w-10 flex-col items-center gap-1 text-xs">
-            <span className={cn(isToday ? 'font-bold' : 'opacity-75')}>{name}</span>
+            <span className={cn(isToday ? 'font-bold' : 'opacity-85')}>{name}</span>
             <span
               className={cn(
                 'grid size-9 place-items-center rounded-full',

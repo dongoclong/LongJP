@@ -29,16 +29,19 @@ export function VoiceCheck() {
 
   return (
     <Section title={t.title} className="gap-3">
-      {ok ? (
-        <div className="flex items-center gap-3">
-          <p className="text-sm">{t.ok}</p>
-          <Button variant="outline" size="sm" onClick={() => tts.speak('こんにちは')}>
-            {t.test}
-          </Button>
-        </div>
-      ) : (
-        <p className="text-sm text-muted-foreground">{t.missing}</p>
-      )}
+      {/* Chrome finds its voices a moment later: keep the room of the longer text */}
+      <div className="flex min-h-16 flex-col justify-center">
+        {ok ? (
+          <div className="flex items-center gap-3">
+            <p className="text-sm">{t.ok}</p>
+            <Button variant="outline" size="sm" onClick={() => tts.speak('こんにちは')}>
+              {t.test}
+            </Button>
+          </div>
+        ) : (
+          <p className="text-sm text-muted-foreground">{t.missing}</p>
+        )}
+      </div>
       <div className="flex flex-col gap-2">
         <p className="text-sm">{t.speed}</p>
         <Segmented

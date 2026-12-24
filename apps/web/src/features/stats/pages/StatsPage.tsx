@@ -109,7 +109,7 @@ export function StatsPage() {
                   answers={r.answers}
                   label={
                     r.title ? (
-                      <Link to={ROUTES.rule(r.ruleId)} className="hover:underline">
+                      <Link to={ROUTES.rule(r.ruleId)} className="tap hover:underline">
                         {r.title}
                       </Link>
                     ) : (
@@ -132,7 +132,7 @@ export function StatsPage() {
                     key={r.itemId}
                     className="flex items-center justify-between border-b py-2 last:border-b-0"
                   >
-                    <Link to={ROUTES.item(r.itemId)} className="text-lg hover:underline">
+                    <Link to={ROUTES.item(r.itemId)} className="tap text-lg hover:underline">
                       <JapaneseText>{r.label}</JapaneseText>
                     </Link>
                     <span className="text-sm tabular-nums text-muted-foreground">

@@ -180,7 +180,7 @@ function NavLabel({ vi: label, ja }: { vi: string; ja: string | undefined }) {
     <span className="flex flex-col items-center whitespace-nowrap">
       <span className="text-[11px] font-semibold sm:text-xs">{label}</span>
       {ja && (
-        <span lang="ja" className="font-ja text-[10px] opacity-70">
+        <span lang="ja" className="font-ja text-[10px]">
           {ja}
         </span>
       )}

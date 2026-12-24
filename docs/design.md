@@ -164,7 +164,7 @@ Mọi phần tử chứa tiếng Nhật có `lang="ja"`.
 ### 5.1 Khung app
 
 - **Một bề ngang cho mọi trang:** khối đầu trang và nội dung luôn rộng hết cột 960px – đổi tab khung không nhảy. Trang ít nội dung thì chia 2 cột hoặc đặt nội dung vào khối trắng rộng hết cột; không để cột hẹp dạt trái, trống bên phải.
-- **Desktop (≥ 1024px):** nav dọc bên trái rộng **96px**, nền Shiro, viền phải Sen, **dính cao hết màn** (`position: sticky; top: 0; height: 100dvh`) – trang dài không bị hở. Mỗi mục: icon 22px + tên tiếng Việt (12px/600) + tên tiếng Nhật (10px, 70%), bo `radius-md`; mục đang chọn có **ô nền trượt** tới, mang nền + mực của vị tab đó (2.3). Trang con giữ sáng tab mẹ (Văn hóa → Đọc, Thi thử/Chuỗi ngày → Thống kê, Duyệt → Cài đặt). Tooltip có phím tắt `g d`, `g r`… Nội dung ở giữa, rộng tối đa **1040px**, lề 32px trên / 40px hai bên.
+- **Desktop (≥ 1024px):** nav dọc bên trái rộng **96px**, nền Shiro, viền phải Sen, **dính cao hết màn** (`position: sticky; top: 0; height: 100dvh`) – trang dài không bị hở. Mỗi mục: icon 22px + tên tiếng Việt (12px/600) + tên tiếng Nhật (10px, cùng màu – không làm mờ, xem §8), bo `radius-md`; mục đang chọn có **ô nền trượt** tới, mang nền + mực của vị tab đó (2.3). Trang con giữ sáng tab mẹ (Văn hóa → Đọc, Thi thử/Chuỗi ngày → Thống kê, Duyệt → Cài đặt). Tooltip có phím tắt `g d`, `g r`… Nội dung ở giữa, rộng tối đa **1040px**, lề 32px trên / 40px hai bên.
 - **Tablet (640–1023px):** như desktop, nội dung full width có lề 24px.
 - **Mobile (< 640px):** nav dưới cùng 5 mục (Hôm nay, Ôn, Học, Nói, Thêm) dạng lưới 5 cột, nền Shiro, viền trên Sen, mục đang chọn tô màu như desktop, vùng bấm ≥ 44px. Màn Review/Lesson ẩn nav để tập trung.
 - Căn **trái** cho mọi màn có danh sách/nội dung đọc. Căn **giữa** chỉ cho câu hỏi trong Review/Lesson/Shadowing.
@@ -275,6 +275,7 @@ Thứ tự trên thẻ từ vựng (specs S20 ý 3): chữ học (Klee One) + c�
 - **Kết quả test:** điểm từng phần là thanh ngang có vạch điểm sàn và điểm đỗ; dưới là xu hướng các lần trước (đường một màu Kihada đậm), rồi danh sách câu sai.
 - **Culture:** như trang truyện ngắn trong khối trắng: tiêu đề, đoạn truyện, câu thoại Nhật Noto Sans JP lớn hơn, khối "Bài học" nền Sora nhạt.
 - **Cài đặt:** các nhóm là khối trắng, 2 cột từ 768px, mỗi dòng một cài đặt có đường kẻ Sen; công tắc bật là Matcha.
+- **Duyệt nháp (nội dung, nghĩa):** mỗi nháp một khối trắng. Nháp vừa hiện < 0,4 giây hoặc phím Enter đang giữ → Enter **không** duyệt (bấm thừa một lần không được duyệt luôn mục kế khi chưa đọc); nháp đã sửa thì duyệt được ngay.
 - **Trang trống / chưa có dữ liệu:** sticker `ryu-sleeping` + một câu + một nút (nếu có việc để làm).
 
 ---
@@ -300,7 +301,7 @@ Thứ tự trên thẻ từ vựng (specs S20 ý 3): chữ học (Klee One) + c�
 | `Progress` | Thanh 10px bo tròn, nền Mizo, phần đạt dùng màu **đậm** của vị (kanji Sakura, ngữ pháp Fuji, từ Matcha) |
 | `NavItem` | Icon + tên Việt + tên Nhật; đang chọn = nền + mực vị của tab |
 | `StreakChip` | Nền trắng `radius-full`, `shadow-soft`, sticker 32–36px + `N日` 700 |
-| `Kbd` | ↵ ← → ↑ ↓ vẽ bằng icon (font giao diện không có ký tự này); **ẩn trên màn cảm ứng**. 11px/600, viền 1px `currentColor`, mờ 75%, `radius-sm` – theo màu chữ của nút chứa nó |
+| `Kbd` | ↵ ← → ↑ ↓ vẽ bằng icon (font giao diện không có ký tự này); **ẩn trên màn cảm ứng**. 11px/600, viền 1px `currentColor` mờ 50%, chữ không mờ, `radius-sm` – theo màu chữ của nút chứa nó |
 | `RegisterTag` | Ký hiệu Nhật + tooltip tiếng Việt, không màu |
 | `Furigana` | `<ruby>` với `rt` 50% cỡ chữ, chữ Hai; công tắc ẩn/hiện toàn cục phím `H` |
 | `HankoStamp` | Vòng tròn viền Shu 2.5px, chữ 龍 bên trong, xoay -12° |
@@ -349,6 +350,7 @@ Cách đạt:
 - **Chừa chỗ sẵn** cho furigana, vùng kết quả, ảnh Ryū-chan (kích thước cố định) → không nhảy layout.
 - Chia code theo route; router tải code trang mới **trước khi** đổi màn (không nháy trắng); lúc rảnh tải sẵn mọi trang. Mạng chậm > 250ms → vạch tiến độ 3px trên cùng.
 - Skeleton chỉ hiện khi dữ liệu tới chậm hơn 120ms.
+- Khối nằm **phía trên** nội dung khác mà có thể vắng mặt (băng test đến hạn ở Hôm nay) → chờ biết có hay không rồi mới hiện phần bên dưới, không chen vào sau.
 - Quay lại trang cũ → về đúng vị trí đang cuộn.
 - Font: preload Be Vietnam Pro 400/600/700; CSS của font Nhật tải sau lần vẽ đầu (hàng trăm `@font-face`); font Nhật tải theo `unicode-range`; `font-display: swap`.
 - Dữ liệu đang tải dùng `Skeleton` đúng kích thước nội dung thật, không dùng spinner hay chữ "đang tải" giữa màn.
@@ -416,4 +418,6 @@ Token riêng: `--washi`, `--shiro`, `--sumi`, `--hai`, `--sen`, `--sen-strong`, 
 - [ ] Dùng hết bằng bàn phím; phím tắt hiển thị
 - [ ] Đúng ở 375px, 1024px, 1440px; đúng ở light và dark; nav trái cao hết trang
 - [ ] `prefers-reduced-motion` đã xử lý
+- [ ] Chữ phụ dùng màu có sẵn, **không làm mờ bằng `opacity`** (dễ tụt dưới 4.5:1); link chữ ngắn có class `tap` (vùng bấm lớn trên màn cảm ứng)
+- [ ] Nút chỉ có phím tắt (`Kbd`) sẽ trống trên điện thoại → phải có icon hoặc chữ
 - [ ] Tiếng Nhật có `lang="ja"`, chữ đang học dùng `--font-study`

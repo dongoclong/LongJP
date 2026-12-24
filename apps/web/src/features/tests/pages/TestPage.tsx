@@ -17,6 +17,8 @@ import { ChoiceList } from '@/components/common/ChoiceList';
 import { JapaneseText } from '@/components/common/JapaneseText';
 import { Kbd, Shortcut } from '@/components/common/Kbd';
 import { Panel, Section } from '@/components/common/Panel';
+import { Ring } from '@/components/common/Ring';
+import { SessionHeader } from '@/components/session/SessionHeader';
 import { testsApi } from '@/components/tests/api';
 import { Button } from '@/components/ui/button';
 import { vi } from '@/i18n/vi';
@@ -194,40 +196,28 @@ function TestRunner({ paper, onDone }: { paper: TestPaper; onDone: (r: TestRespo
 
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="flex items-center gap-4 px-4 py-3 sm:px-6">
-        <button
-          type="button"
-          onClick={() => navigate(exitTo)}
-          aria-label={`${t.exit} (Esc)`}
-          className="flex min-h-11 items-center gap-2 rounded-md px-2 text-muted-foreground hover:text-foreground"
-        >
-          <span aria-hidden="true">✕</span>
-          <Kbd className="hidden sm:inline-flex">Esc</Kbd>
-        </button>
-        <div className="h-1 flex-1 overflow-hidden rounded-sm bg-border" aria-hidden="true">
-          <div
-            className="h-full origin-left bg-matcha transition-transform duration-[var(--dur-base)]"
-            style={{ transform: `scaleX(${(total - unanswered) / total})` }}
-          />
-        </div>
-        <span className="w-14 text-right text-sm tabular-nums text-muted-foreground">
-          {t.progress(index + 1, total)}
-        </span>
-        {left !== null && (
-          <span
-            className={cn(
-              'w-14 text-right text-sm tabular-nums',
-              caution ? 'font-semibold text-kihada-ink' : 'text-muted-foreground',
-            )}
-            role="timer"
-            aria-label={t.timeLeft}
-          >
-            {mmss(left)}
-          </span>
-        )}
-      </header>
+      <SessionHeader
+        onExit={() => navigate(exitTo)}
+        exitLabel={t.exit}
+        progress={(total - unanswered) / total}
+        label={t.progress(index + 1, total)}
+        aside={
+          left !== null && (
+            <span
+              className={cn(
+                'min-w-16 rounded-full px-3 py-1.5 text-center text-sm font-semibold tabular-nums',
+                caution ? 'bg-kihada-bg text-kihada-ink' : 'bg-card shadow-small',
+              )}
+              role="timer"
+              aria-label={t.timeLeft}
+            >
+              {mmss(left)}
+            </span>
+          )
+        }
+      />
 
-      <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col items-center gap-6 px-4 pt-6 sm:pt-12">
+      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center gap-6 px-4 pt-6 sm:pt-10">
         <p className="min-h-5 text-center text-sm text-muted-foreground">
           {q.section && <span lang="ja">{q.section} · </span>}
           {q.listening && <span lang="ja">{q.listening} · </span>}
@@ -382,15 +372,33 @@ function TestResultView({ result }: { result: TestResult }) {
 
   return (
     <main className="mx-auto flex min-h-dvh max-w-3xl flex-col gap-6 px-4 py-8 sm:px-6">
-      <header className="flex flex-col gap-2 rounded-xl bg-kihada-bg p-5 text-kihada-ink sm:p-8">
-        <h1 className="text-xl font-bold">
-          {t.kind[result.kind]}
-          {result.jlptLevel && ` ${result.jlptLevel}`} · {r.title}
-        </h1>
-        <p className="text-hero font-semibold tabular-nums leading-none" aria-live="polite">
-          {r.total(result.score.correct, result.score.total)}
-        </p>
-      </header>
+      <Panel tone="kihada" head>
+        <div className="flex items-center justify-between gap-6">
+          <div className="flex flex-col gap-2">
+            <h1 className="text-xl font-bold">
+              {t.kind[result.kind]}
+              {result.jlptLevel && ` ${result.jlptLevel}`} · {r.title}
+            </h1>
+            <p
+              className="text-4xl font-semibold tabular-nums leading-tight sm:text-5xl"
+              aria-live="polite"
+            >
+              {r.total(result.score.correct, result.score.total)}
+            </p>
+          </div>
+          <Ring
+            value={result.score.total === 0 ? 0 : result.score.correct / result.score.total}
+            size={112}
+            className="max-sm:hidden"
+          >
+            <span className="text-2xl font-bold tabular-nums text-kihada-ink">
+              {result.score.total === 0
+                ? '–'
+                : `${Math.round((result.score.correct / result.score.total) * 100)}%`}
+            </span>
+          </Ring>
+        </div>
+      </Panel>
 
       {result.score.jlpt && <EstimateCard estimate={result.score.jlpt} />}
 

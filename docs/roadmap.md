@@ -21,7 +21,7 @@
 | M6b – Lấp khoảng trống BrSE | ✅ Phần 1 merge (PR #14, #15, 2026-12-20): G1, G2, G3, G8a, G8c; nhãn Việt + Nhật trên thanh điều hướng (`m6b-nav-labels`) | M6 | specs S18. Phần 2 (G8b, G8d, G4–G6) hoãn tới N3 – Long chốt 2026-12-20 |
 | M6c – Chạy 24/7 trên máy ảo (Azure for Students) | 🔨 Đang làm (`m6c-deploy-azure`) | M6b | Long chốt 2026-12-20 – ADR 011, R18, `docs/deploy.md` |
 | M7 – Nội dung N4, N3, BrSE + thi thử | 🟡 Code xong, đã merge (PR #26, 2026-12-24) – chờ Long duyệt nội dung | M5, M6 | specs S19; "Xong khi" đạt khi Long duyệt đủ câu hỏi N4 |
-| M8 – Đánh bóng UI/UX | 🔨 Đang làm (`m8-ui-polish`) | M7 | design.md; Long yêu cầu 2026-12-24 |
+| M8 – Đánh bóng UI/UX | 👀 Code xong 2026-12-24, chờ Long xem và mở PR (`m8-ui-polish`) | M7 | design.md; Long yêu cầu 2026-12-24 |
 | M9 – Hoàn thiện (hoãn) | ⏸ Long hoãn 2026-12-24 | M8 | danh sách ở mục M9 |
 
 Test case chuẩn phải pass theo milestone:
@@ -222,7 +222,7 @@ Long yêu cầu 2026-12-24: giao diện đẹp hơn, "xịn" hơn, trải nghi�
 - [x] P2 Hôm nay: vòng tiến độ trong ngày quanh Ryū-chan, dải 7 ngày trong tuần
 - [x] P3 Phiên ôn/học: nhãn loại thẻ + cấp, đáp án to rõ khi sai, chuỗi câu đúng, màn kết thúc có thống kê và danh sách câu sai (2026-12-24; sửa luôn lỗi câu nghe chép/nhớ mẫu câu không được tính vào "đã trả lời")
 - [x] P4 Các tab còn lại: một bề ngang cho mọi trang, nội dung vào khối trắng, 2 cột trên desktop (Giáo trình, Bài học, Thống kê, Chuỗi ngày, Đọc, Cài đặt, Thi thử, Văn hóa, Nói, Viết, Đào từ) (2026-12-24)
-- [ ] P5 Soát: 375 / 768 / 1360px, sáng/tối, giảm chuyển động, tương phản, tốc độ; lint/typecheck/test/e2e
+- [x] P5 Soát: 375 / 768 / 1360px, sáng/tối, giảm chuyển động, tương phản, tốc độ; lint/typecheck/test/e2e (2026-12-24: 19 trang × 5 kiểu màn hình không tràn ngang; đổi tab 24–98ms, Enter → dấu chấm 11–27ms; 437 test + 9 luồng e2e xanh. Sửa lỗi có sẵn: Enter thừa ở màn duyệt nháp duyệt luôn mục kế, Hôm nay nhảy bố cục khi băng test hiện trễ, ô chọn Telegram trùng `id`, viền focus mất ở bản tối)
 
 **Xong khi:** mọi trang trong khung app cùng một bề ngang; chuyển tab không nháy trắng; không tràn ngang ở 375px; checklist design.md mục 12 đạt; mọi test xanh; Long xem và đồng ý.
 **Không làm:** đổi nghiệp vụ, đổi bảng màu gốc, thêm thư viện, nội dung mới, các mục của M9.

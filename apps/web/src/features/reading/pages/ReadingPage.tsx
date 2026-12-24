@@ -6,6 +6,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { Link } from 'react-router';
 import { PageHead } from '@/components/common/PageHead';
 import { EmptyPanel, Section } from '@/components/common/Panel';
+import { Skeleton, SkeletonGroup } from '@/components/common/Skeleton';
 import { buttonVariants } from '@/components/ui/button';
 import { vi } from '@/i18n/vi';
 import { ROUTES } from '@/lib/routes';
@@ -41,6 +42,12 @@ export function ReadingPage() {
         </Link>
       </PageHead>
 
+      {next.isPending && (
+        <SkeletonGroup className="grid min-h-96 gap-4 lg:grid-cols-[3fr_2fr]">
+          <Skeleton className="h-72 rounded-lg" />
+          <Skeleton className="h-96 rounded-lg" />
+        </SkeletonGroup>
+      )}
       {next.isError && <p className="text-sm text-destructive">⚠ {t.error}</p>}
       {next.data && !passage && (
         <EmptyPanel>
@@ -59,7 +66,8 @@ export function ReadingPage() {
           onNext={onNext}
         />
       )}
-      {s && (
+      {/* after the passage has its place, or it would jump down */}
+      {s && !next.isPending && (
         <Section title={t.trend}>
           <ReadingTrend summary={s} />
         </Section>

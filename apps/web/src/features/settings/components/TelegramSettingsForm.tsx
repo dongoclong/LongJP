@@ -86,13 +86,17 @@ export function TelegramSettingsForm() {
         <fieldset className="flex flex-col gap-2">
           <legend className="mb-1 text-sm">{t.kindsTitle}</legend>
           {PROACTIVE_KINDS.map((k) => (
-            <label key={k} htmlFor={`tg-${k}`} className="flex min-h-11 items-center gap-3 text-sm">
+            <label
+              key={k}
+              htmlFor={`tg-kind-${k}`}
+              className="flex min-h-11 items-center gap-3 text-sm"
+            >
               <input
-                id={`tg-${k}`}
+                id={`tg-kind-${k}`}
                 type="checkbox"
                 checked={form.kinds[k]}
                 onChange={(e) => setKind(k, e.target.checked)}
-                className="size-4 accent-[var(--primary)]"
+                className="size-4 shrink-0 accent-[var(--primary)]"
               />
               {t.kinds[k]}
             </label>

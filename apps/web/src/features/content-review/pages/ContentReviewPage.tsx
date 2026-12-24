@@ -9,12 +9,14 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Kbd, Shortcut } from '@/components/common/Kbd';
 import { PageHead } from '@/components/common/PageHead';
+import { EmptyPanel, Panel } from '@/components/common/Panel';
 import { JlptBadge } from '@/components/common/RegisterTag';
 import { TabList } from '@/components/common/Segmented';
 import { Button } from '@/components/ui/button';
 import { vi } from '@/i18n/vi';
 import { ApiError } from '@/lib/api-client';
 import { useHotkeys } from '@/lib/hotkeys';
+import { useJustShown } from '@/lib/just-shown';
 import { ROUTES } from '@/lib/routes';
 import { useApproveDraft, useDraftsQuery } from '../api';
 import { DraftPreview } from '../components/DraftPreview';
@@ -52,9 +54,7 @@ export function ContentReviewPage() {
       {drafts.isError && <p className="text-sm text-destructive">⚠ {t.error}</p>}
       {data && !data.available && <p className="text-sm text-muted-foreground">{t.unavailable}</p>}
       {data?.available && !current && (
-        <p className="text-sm text-muted-foreground">
-          {data.drafts.length > 0 ? t.allSkipped : t.empty}
-        </p>
+        <EmptyPanel>{data.drafts.length > 0 ? t.allSkipped : t.empty}</EmptyPanel>
       )}
       {current && (
         // keyed by the draft: the next one starts fresh (no edit box left open)
@@ -71,7 +71,7 @@ export function ContentReviewPage() {
       )}
 
       {approved > 0 && (
-        <div className="flex flex-col gap-1 border-t pt-4 text-sm" aria-live="polite">
+        <div className="flex flex-col gap-1 text-sm" aria-live="polite">
           <p>{t.done(approved)}</p>
           {newIds.length > 0 && (
             <p className="text-muted-foreground">{t.newIds(newIds.join(', '))}</p>
@@ -94,6 +94,7 @@ function DraftCard({
   onLeave: () => void;
 }) {
   const approve = useApproveDraft();
+  const justShown = useJustShown();
   const [editing, setEditing] = useState(false);
   const [text, setText] = useState(draft.yaml);
   const area = useRef<HTMLTextAreaElement>(null);
@@ -104,7 +105,8 @@ function DraftCard({
   }, [editing]);
 
   const run = (yaml?: string) => {
-    if (busy) return;
+    // an edited draft was read; an untouched one must have been on screen for a moment
+    if (busy || (yaml === undefined && justShown())) return;
     approve
       .mutateAsync({ id: draft.id, ...(yaml !== undefined && { yaml }) })
       .then((r) => onApproved(r.newId))
@@ -113,7 +115,7 @@ function DraftCard({
 
   useHotkeys(
     {
-      [ENTER]: () => run(),
+      [ENTER]: (event) => !event.repeat && run(),
       e: () => setEditing(true),
       [RIGHT]: onSkip,
       [ESC]: onLeave,
@@ -125,7 +127,7 @@ function DraftCard({
     approve.error instanceof ApiError ? approve.error.message : approve.isError ? t.error : null;
 
   return (
-    <section className="flex flex-col gap-4">
+    <Panel className="flex flex-col gap-4 sm:p-8">
       <header className="flex flex-col gap-1">
         <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
           <span className="font-mono">{draft.id}</span>
@@ -201,6 +203,6 @@ function DraftCard({
           <Shortcut keys="→" label={t.keys.skip} />
         </p>
       )}
-    </section>
+    </Panel>
   );
 }

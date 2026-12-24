@@ -33,14 +33,14 @@ function KeyFace({ children }: { children: string }) {
 }
 
 /**
- * A key cap (design.md §6): 11px/600, a currentColor border, 75% opacity – it takes the color of
- * what holds it. Hidden on touch screens, which have no keys (`.kbd`, index.css).
+ * A key cap (design.md §6): 11px/600, a half-transparent currentColor border – it takes the color
+ * of what holds it. Hidden on touch screens, which have no keys (`.kbd`, index.css).
  */
 export function Kbd({ children, className }: { children: ReactNode; className?: string }) {
   return (
     <kbd
       className={cn(
-        'kbd inline-flex min-w-5 items-center justify-center gap-0.5 rounded-sm border border-current px-1 font-sans text-[11px] leading-5 font-semibold opacity-75',
+        'kbd inline-flex min-w-5 items-center justify-center gap-0.5 rounded-sm border border-current/50 px-1 font-sans text-[11px] leading-5 font-semibold',
         className,
       )}
     >

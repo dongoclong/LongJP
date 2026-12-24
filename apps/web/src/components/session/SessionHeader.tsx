@@ -8,17 +8,22 @@ const t = vi.session;
 
 export function SessionHeader({
   onExit,
+  exitLabel = t.exit,
   progress,
   label,
   title,
+  aside,
   children,
 }: {
   onExit: () => void;
+  exitLabel?: string;
   /** 0–1 */
   progress: number;
   label: string;
   /** Before the bar (Học mới). */
   title?: ReactNode;
+  /** After the position (the clock of a test). */
+  aside?: ReactNode;
   /** Hangs under the bar on the right without taking room (a streak of right answers). */
   children?: ReactNode;
 }) {
@@ -27,7 +32,7 @@ export function SessionHeader({
       <button
         type="button"
         onClick={onExit}
-        aria-label={`${t.exit} (Esc)`}
+        aria-label={`${exitLabel} (Esc)`}
         className="flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-md bg-card px-3 text-muted-foreground shadow-small transition-colors duration-[var(--dur-fast)] hover:text-foreground"
       >
         <svg viewBox="0 0 16 16" aria-hidden="true" className="size-4">
@@ -46,6 +51,7 @@ export function SessionHeader({
       <span className="min-w-14 text-right text-sm font-semibold tabular-nums text-matcha-ink">
         {label}
       </span>
+      {aside}
       {children && (
         <div className="pointer-events-none absolute top-full right-4 -translate-y-1">
           {children}
