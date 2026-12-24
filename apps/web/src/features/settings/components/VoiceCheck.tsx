@@ -8,6 +8,7 @@ import { Segmented } from '@/components/common/Segmented';
 import { Button } from '@/components/ui/button';
 import { vi } from '@/i18n/vi';
 import { tts } from '@/lib/tts';
+import { useTtsAuto } from '@/lib/tts-auto';
 import { formatRate, TTS_RATES, type TtsRate, useTtsRate } from '@/lib/tts-rate';
 
 const t = vi.settings.voice;
@@ -15,6 +16,7 @@ const t = vi.settings.voice;
 export function VoiceCheck() {
   const [ok, setOk] = useState(tts.isAvailable());
   const { rate, setRate } = useTtsRate();
+  const { auto, setAuto } = useTtsAuto();
   useEffect(() => {
     if (typeof speechSynthesis === 'undefined') return;
     const update = () => setOk(tts.isAvailable());
@@ -53,6 +55,19 @@ export function VoiceCheck() {
           onChange={(key) => choose(Number(key) as TtsRate)}
         />
         <p className="text-xs text-muted-foreground">{t.speedHint}</p>
+      </div>
+      <div>
+        <label htmlFor="tts-auto" className="flex min-h-11 items-center gap-3 text-sm">
+          <input
+            id="tts-auto"
+            type="checkbox"
+            checked={auto}
+            onChange={(e) => setAuto(e.target.checked)}
+            className="size-4 shrink-0 accent-[var(--primary)]"
+          />
+          {t.auto}
+        </label>
+        <p className="text-xs text-muted-foreground">{t.autoHint}</p>
       </div>
     </Section>
   );

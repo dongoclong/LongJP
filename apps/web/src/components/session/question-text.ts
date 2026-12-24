@@ -16,16 +16,39 @@ export function cardTypeLabel(q: QuestionDto): string {
   return labels[q.cardType] ?? '';
 }
 
-/** What R reads aloud: the Japanese of the question, or of the answer when the prompt is not Japanese. */
+const BLANK = /＿+/g;
+/** Vietnamese notes in a sentence with a blank: （書く – thể khả năng）. */
+const NOTE = /[（(][^）)]*[）)]/g;
+
+/** Read aloud after the answer: the word, or the whole sentence with its blank filled in. */
 export function speechText(q: QuestionDto): string | null {
-  if (q.prompt.audioText) return q.prompt.audioText;
+  const { text, sub, audioText } = q.prompt;
+  if (audioText) return audioText;
   const answer = q.check.accepted[0] ?? '';
-  if (q.inputMode === 'kana' && isJapanese(answer)) return answer;
-  if (isJapanese(q.prompt.text)) return q.prompt.text;
-  return isJapanese(answer) ? answer : null;
+  switch (q.cardType) {
+    case 'grammar-cloze':
+    case 'grammar-contrast':
+      return text.replace(NOTE, '').replace(BLANK, answer);
+    case 'vocab-meaning':
+      // the reading comes with words that are spelled like another one
+      return sub && isJapanese(sub) ? sub : text;
+    case 'kanji-meaning':
+    case 'vocab-writing':
+      return text;
+    case 'culture-quiz':
+      return null;
+    default:
+      // the answer is the Japanese; the question may be Vietnamese with some kanji in it
+      return isJapanese(answer) ? answer : null;
+  }
 }
 
-const MEANING_CARDS: string[] = ['vocab-recall', 'vocab-writing'];
+const MEANING_CARDS: string[] = [
+  'vocab-recall',
+  'vocab-writing',
+  'vocab-reading',
+  'listening-dictation',
+];
 /** Glosses shown of a word (specs.md S20): JMdict can have twenty of them. */
 const GLOSSES_SHOWN = 3;
 
@@ -39,9 +62,9 @@ export function shortMeaning(text: string): string {
 /** Text and small line of the study card, long meanings cut; `after` is for the result only. */
 export function shownPrompt(q: QuestionDto): { text: string; sub?: string; after?: string } {
   const { text, sub } = q.prompt;
-  if (SUB_TELLS_ANSWER.includes(q.cardType)) return { text, after: sub };
-  if (!MEANING_CARDS.includes(q.cardType)) return { text, sub };
-  return { text: shortMeaning(text), sub: sub && shortMeaning(sub) };
+  const line = sub && MEANING_CARDS.includes(q.cardType) ? shortMeaning(sub) : sub;
+  if (SUB_TELLS_ANSWER.includes(q.cardType)) return { text, after: line };
+  return { text: q.cardType === 'vocab-recall' ? shortMeaning(text) : text, sub: line };
 }
 
 export const shownChoice = (q: QuestionDto, choice: string) =>
@@ -49,10 +72,9 @@ export const shownChoice = (q: QuestionDto, choice: string) =>
 
 /** A wrong question as one line: the Japanese to remember, then its reading / meaning / kind. */
 export function missedLine(q: QuestionDto): { main: string; note: string } {
-  const prompt = q.prompt.text ? shownPrompt(q).text : (q.prompt.audioText ?? '');
+  const { text: prompt, after } = shownPrompt(q);
   const answer = q.check.accepted[0] ?? '';
-  // nothing to add (dictation, a kana word): say what was asked
-  if (prompt === answer) return { main: prompt, note: cardTypeLabel(q) };
+  if (q.prompt.audioText) return { main: answer, note: after ?? cardTypeLabel(q) };
   const answerFirst = isJapanese(answer) && (!isJapanese(prompt) || q.cardType === 'vocab-writing');
   return answerFirst ? { main: answer, note: prompt } : { main: prompt, note: answer };
 }

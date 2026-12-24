@@ -16,8 +16,8 @@ import {
   type CheckResult,
   type CheckResultKind,
   checkAnswer,
+  gradedOnServer,
   type QuestionDto,
-  SERVER_ONLY_CARD_TYPES,
 } from '@nihongo/shared';
 import { createStore } from 'zustand/vanilla';
 import type { SessionApi } from './api';
@@ -75,6 +75,8 @@ export interface SessionState {
   saveError: boolean;
   /** Answers that never reached the server: their cards come back later (said at the end). */
   unsaved: number;
+  /** Listening cards put off (no sound here) – not graded, still due. */
+  skipped: string[];
   current: Current;
 }
 
@@ -87,6 +89,8 @@ export interface SessionActions {
   override: () => Promise<void>;
   /** Leave the result: send what is left, go to the next question. false = session over. */
   next: () => boolean;
+  /** No sound here: every listening card leaves this session. false = nothing left to ask. */
+  skipListening: () => boolean;
   /** Add questions (prefetch); cards already waiting in the queue are skipped. */
   append: (questions: QuestionDto[]) => void;
   /** Send a pending right answer now (leaving the session). */
@@ -251,7 +255,7 @@ export function createSessionStore(mode: Mode, questions: QuestionDto[], api: Se
       if (!q || cur.phase === 'result') return;
       const base = { ...cur, given: text, chosen, notice: null };
 
-      if (SERVER_ONLY_CARD_TYPES.includes(q.cardType)) {
+      if (gradedOnServer(q)) {
         set({ current: { ...base, phase: 'result', shown: { kind: 'checking' } } });
         send();
         return;
@@ -316,6 +320,7 @@ export function createSessionStore(mode: Mode, questions: QuestionDto[], api: Se
       lateCorrection: false,
       saveError: false,
       unsaved: 0,
+      skipped: [],
       current: freshCurrent(token),
 
       setInput: (value) => set({ current: { ...get().current, input: value, notice: null } }),
@@ -373,10 +378,27 @@ export function createSessionStore(mode: Mode, questions: QuestionDto[], api: Se
 
       settled,
 
+      skipListening: () => {
+        const { queue, index, skipped, current } = get();
+        const waiting = queue.slice(index);
+        const quiet = waiting.filter((q) => !q.prompt.audioText);
+        const put = waiting.filter((q) => q.prompt.audioText).map((q) => q.cardId);
+        // same token: nothing was sent for this question, and tokens follow the places in the queue
+        set({
+          queue: [...queue.slice(0, index), ...quiet],
+          skipped: [...new Set([...skipped, ...put])],
+          current: freshCurrent(current.token),
+        });
+        return quiet.length > 0;
+      },
+
       append: (more) => {
-        const { queue, index } = get();
+        const { queue, index, skipped } = get();
         const waiting = new Set(queue.slice(index).map((q) => q.cardId));
-        const fresh = more.filter((q) => !waiting.has(q.cardId));
+        const silent = skipped.length > 0;
+        const put = silent ? more.filter((q) => q.prompt.audioText).map((q) => q.cardId) : [];
+        const fresh = more.filter((q) => !waiting.has(q.cardId) && !(silent && q.prompt.audioText));
+        if (put.length > 0) set({ skipped: [...new Set([...skipped, ...put])] });
         if (fresh.length > 0) set({ queue: [...queue, ...fresh] });
       },
     };

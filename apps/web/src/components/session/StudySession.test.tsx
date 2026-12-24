@@ -5,7 +5,13 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { JUST_SHOWN_MS } from '@/lib/just-shown';
+import { tts } from '@/lib/tts';
+import { useTtsAuto } from '@/lib/tts-auto';
 import { StudySession } from './StudySession';
+
+vi.mock('@/lib/tts', () => ({
+  tts: { speak: vi.fn(), stop: vi.fn(), isAvailable: vi.fn(() => true) },
+}));
 
 const word: QuestionDto = {
   cardId: 'v:9000002#vocab-reading',
@@ -173,5 +179,56 @@ describe('StudySession – hasty keys', () => {
     await enter();
     expect(onExit).toHaveBeenCalledOnce();
     vi.unstubAllGlobals();
+  });
+});
+
+describe('StudySession – sound', () => {
+  beforeEach(() => {
+    vi.mocked(tts.speak).mockClear();
+    useTtsAuto.getState().setAuto(true);
+  });
+  const said = () => vi.mocked(tts.speak).mock.calls.map(([text]) => text);
+
+  it('reads the Japanese after an answer, once; key A turns it off', async () => {
+    setup([word, reading], async () => graded({ result: 'correct' }));
+    expect(said()).toEqual([]);
+    type('がっこう');
+    await enter();
+    expect(said()).toEqual(['がっこう']);
+    await act(async () => {
+      fireEvent.keyDown(box(), { key: 'a' });
+    });
+    await enter();
+    type('せい');
+    await enter();
+    expect(said()).toEqual(['がっこう']);
+    expect(screen.getByRole('button', { name: 'tự đọc sau khi trả lời' })).toHaveAttribute(
+      'aria-pressed',
+      'false',
+    );
+  });
+
+  it('a near answer is not read: that would give it away', async () => {
+    setup([word], async () => graded({ result: 'near', graded: false, retry: true }));
+    type('がこう');
+    await enter();
+    expect(said()).toEqual([]);
+  });
+
+  it('no sound here: every listening card waits for another session', async () => {
+    const kana: QuestionDto = {
+      ...dictation,
+      cardId: 'v:9000003#listening-dictation',
+      inputMode: 'kana',
+    };
+    const { api } = setup([dictation, word, kana]);
+    fireEvent.click(screen.getAllByRole('button', { name: /để câu nghe lại sau/ })[0] as Element);
+    expect(screen.getByText('学校')).toBeInTheDocument();
+    expect(screen.getByText('0 / 1')).toBeInTheDocument();
+    type('がっこう');
+    await enter();
+    await enter();
+    expect(screen.getByText('2 câu nghe để lại – vẫn còn trong Ôn.')).toBeInTheDocument();
+    expect(api.answer.mock.calls.map(([id]) => id)).toEqual([word.cardId]);
   });
 });

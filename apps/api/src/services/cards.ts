@@ -2,7 +2,8 @@
  * Cards per item – specs.md S5. Core cards are created when a lesson is completed; extra cards
  * open one step at a time (S5): vocab-writing once the word is solid, vocab-recall and
  * listening-dictation once vocab-writing is solid, grammar-contrast once the grammar is solid and
- * has a contrastWith question. Every new card counts against the daily new-card limit (S5.1).
+ * has a contrastWith question. A word written only in kana is heard instead of read: its dictation
+ * is a core card, vocab-recall opens once it is solid. Every new card counts against the daily new-card limit (S5.1).
  */
 import { userSchema } from '@nihongo/db';
 import type { CardType } from '@nihongo/shared';
@@ -26,7 +27,9 @@ export function coreCardTypes(ctx: ServiceContext, itemId: string): CardType[] {
     case 'kanji':
       return ['kanji-reading', 'kanji-meaning'];
     case 'vocab':
-      return ['vocab-reading', 'vocab-meaning'];
+      return ctx.index.kanaWords.has(itemId)
+        ? ['listening-dictation', 'vocab-meaning']
+        : ['vocab-reading', 'vocab-meaning'];
     case 'grammar':
       return (getGrammar(ctx, itemId)?.questions.length ?? 0) > 0 ? ['grammar-cloze'] : [];
     case 'phrase':
@@ -39,6 +42,12 @@ export function coreCardTypes(ctx: ServiceContext, itemId: string): CardType[] {
       return [];
   }
 }
+
+/** A card this item no longer has: the reading of a word written in kana (S5). */
+export const isRetiredCard = (
+  ctx: ServiceContext,
+  card: { itemId: string; cardType: CardType },
+): boolean => card.cardType === 'vocab-reading' && ctx.index.kanaWords.has(card.itemId);
 
 export interface Quota {
   limit: number;
@@ -99,7 +108,11 @@ export function pendingExtraCards(ctx: ServiceContext): { itemId: string; cardTy
   for (const itemId of items) {
     if (!ctx.index.isLearnable(itemId)) continue;
     const type = ctx.index.items.get(itemId)?.type;
-    if (type === 'vocab' && solid.has(itemId)) {
+    if (type === 'vocab' && ctx.index.kanaWords.has(itemId)) {
+      // missing on words learned before they were asked by ear (S6)
+      if (!have.has(cardId(itemId, 'listening-dictation'))) want(itemId, 'listening-dictation');
+      else if (solid.has(itemId)) want(itemId, 'vocab-recall');
+    } else if (type === 'vocab' && solid.has(itemId)) {
       // 表記 only makes sense for words written with kanji
       const vocab = getVocab(ctx, itemId);
       if (!vocab || !KANJI.test(vocab.form)) continue;

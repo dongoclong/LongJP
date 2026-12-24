@@ -3,7 +3,7 @@
  * file and content/_examples; sentences in the phrase tests are synthetic placeholders (not content).
  */
 import { describe, expect, it } from 'vitest';
-import { checkAnswer } from './check';
+import { checkAnswer, gradedOnServer } from './check';
 import { cer, diffChars, levenshtein } from './distance';
 import { kanjiReadingQuestion } from './kanji-reading';
 import { normalizeKana, normalizeVi } from './normalize';
@@ -166,5 +166,23 @@ describe('finalRating', () => {
     expect(finalRating(['correct'], { easy: true })).toBe('Easy');
     expect(finalRating(['other', 'other', 'wrong'])).toBe('Again');
     expect(finalRating([])).toBeNull();
+  });
+});
+
+describe('dictation of a word written only in kana (S4.4, S5)', () => {
+  const hear = (given: string) =>
+    checkAnswer({
+      cardType: 'listening-dictation',
+      inputMode: 'kana',
+      given,
+      accepted: ['コーヒー'],
+    });
+
+  it('needs no sentence reading, so the web app can grade it first', () => {
+    expect(hear('こーひー').result).toBe('correct');
+    expect(hear('こひー')).toMatchObject({ result: 'near', errorType: 'long-vowel' });
+    expect(gradedOnServer({ cardType: 'listening-dictation', inputMode: 'kana' })).toBe(false);
+    expect(gradedOnServer({ cardType: 'listening-dictation', inputMode: 'ime' })).toBe(true);
+    expect(gradedOnServer({ cardType: 'phrase-recall', inputMode: 'ime' })).toBe(true);
   });
 });

@@ -23,6 +23,7 @@ const VOCAB: NonNullable<ItemDetailDto['vocab']> = {
   synonymsVi: null,
   meaningsEn: ['en:1', 'en:2', 'en:3', 'en:4', 'en:5'],
   pos: ['n'],
+  speech: '晴れ',
   kanjiHanViet: [{ char: '晴', hanViet: ['tình'] }],
   examples: [
     { id: 's:tatoeba:1', ja: '今日は晴れています。', vi: 'vi:placeholder', start: 3, length: 2 },

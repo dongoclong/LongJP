@@ -57,7 +57,8 @@ export function LessonPage() {
   useHotkeys(
     {
       [ESC]: leave,
-      [ENTER]: forward,
+      // held down it would run through the whole lesson
+      [ENTER]: (e) => !e.repeat && forward(),
       [RIGHT]: forward,
       [LEFT]: () => setStep((s) => Math.max(0, s - 1)),
       r: () => {

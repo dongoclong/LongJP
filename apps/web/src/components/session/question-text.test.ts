@@ -1,7 +1,7 @@
 /** What a question shows, and when. Data from content/_examples (晴, 学校); English glosses are made up. */
 import type { CardType, QuestionDto } from '@nihongo/shared';
 import { describe, expect, it } from 'vitest';
-import { cardTypeLabel, missedLine, shortMeaning, shownPrompt } from './question-text';
+import { cardTypeLabel, missedLine, shortMeaning, shownPrompt, speechText } from './question-text';
 
 const question = (
   cardType: CardType,
@@ -32,6 +32,29 @@ describe('question text', () => {
     expect(cardTypeLabel(culture)).toBe('Chọn cách xử lý');
   });
 
+  it('reads the answer aloud, never the Vietnamese of the question', () => {
+    const say = (...args: Parameters<typeof question>) => speechText(question(...args));
+    expect(say('vocab-reading', { text: '学校' }, ['がっこう'])).toBe('がっこう');
+    expect(say('vocab-meaning', { text: '学校' }, ['a'], 'choice')).toBe('学校');
+    // spelled like another word: the reading says which one
+    expect(say('vocab-meaning', { text: '一日', sub: 'ついたち' }, ['a'], 'choice')).toBe(
+      'ついたち',
+    );
+    // the whole sentence, without the Vietnamese note
+    expect(
+      say(
+        'grammar-cloze',
+        { text: 'メールが ＿＿＿＿＿。（書く – thể khả năng）' },
+        ['書けます'],
+        'ime',
+      ),
+    ).toBe('メールが 書けます。');
+    expect(say('phrase-recall', { text: 'Mời ai đó (dùng の)' }, ['学校です。'], 'ime')).toBe(
+      '学校です。',
+    );
+    expect(say('culture-quiz', { text: '佐藤さん nhắn. Bạn làm gì?' }, ['A'], 'choice')).toBeNull();
+  });
+
   it('long meanings show their first three glosses', () => {
     expect(shortMeaning('a; b; c')).toBe('a; b; c');
     expect(shortMeaning('a; b; c; d; e')).toBe('a; b; c; …');
@@ -58,7 +81,14 @@ describe('question text', () => {
       note: 'a; b; c; …',
     });
     expect(
-      missedLine(question('listening-dictation', { text: '', audioText: '学校' }, ['学校'], 'ime')),
-    ).toEqual({ main: '学校', note: 'Nghe và gõ lại' });
+      missedLine(
+        question(
+          'listening-dictation',
+          { text: '', audioText: '学校', sub: 'a; b; c; d' },
+          ['学校', 'がっこう'],
+          'ime',
+        ),
+      ),
+    ).toEqual({ main: '学校', note: 'a; b; c; …' });
   });
 });

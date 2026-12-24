@@ -84,7 +84,9 @@ export function SessionSummary({
   if (answered === 0) {
     return (
       <div className="flex flex-col items-center gap-5 pt-16 text-center" aria-live="polite">
-        <h1 className="text-xl font-semibold">{vi.session.empty}</h1>
+        <h1 className="text-xl font-semibold">
+          {state.skipped.length > 0 ? t.skipped(state.skipped.length) : vi.session.empty}
+        </h1>
         <LeaveButton onLeave={onLeave} />
       </div>
     );
@@ -136,6 +138,9 @@ export function SessionSummary({
         </Section>
       )}
 
+      {state.skipped.length > 0 && (
+        <p className="text-muted-foreground">{t.skipped(state.skipped.length)}</p>
+      )}
       {state.unsaved > 0 && <p className="text-primary">⚠ {t.unsaved(state.unsaved)}</p>}
       <LeaveButton onLeave={onLeave} />
       {children}

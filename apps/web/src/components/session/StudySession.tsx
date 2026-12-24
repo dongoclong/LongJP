@@ -5,7 +5,8 @@
  * Keys (frontend-dev skill, two phases):
  * - answering: only Enter (submit, handled by the box) and Esc (leave) – letters are for typing;
  *   choice questions take 1–4.
- * - result: Enter next · R listen · S speed · F tip · E easy · Z "Tôi đúng" · H furigana · ? keys · Esc.
+ * - result: Enter next · R listen · A read aloud on/off · S speed · F tip · E easy · Z "Tôi đúng" ·
+ *   H furigana · ? keys · Esc.
  * - listening cards: Enter on the empty box plays the sentence again (answering phase).
  * A double or held Enter never skips a wrong answer, uses up the retry of a near one or closes the
  * end screen: those need a key press of their own.
@@ -23,6 +24,7 @@ import { Kbd, Shortcut } from '@/components/common/Kbd';
 import { Pill } from '@/components/common/Pill';
 import { StudyCard } from '@/components/common/StudyCard';
 import { TYPE_FLAVOR } from '@/components/common/tone';
+import { SpeakerIcon } from '@/components/item/ItemView';
 import { CelebrationHost } from '@/components/streak/CelebrationHost';
 import { recordSessionEnd } from '@/components/streak/celebration';
 import { Button } from '@/components/ui/button';
@@ -31,6 +33,7 @@ import { useHotkeys } from '@/lib/hotkeys';
 import { useJustShown } from '@/lib/just-shown';
 import { ROUTES } from '@/lib/routes';
 import { tts } from '@/lib/tts';
+import { useTtsAuto } from '@/lib/tts-auto';
 import { formatRate, TTS_RATES, useTtsRate } from '@/lib/tts-rate';
 import { cn } from '@/lib/utils';
 import { getRuleDetail, type SessionApi, sessionApi } from './api';
@@ -93,7 +96,10 @@ export function StudySession({
   const inResult = cur.phase === 'result';
   const remaining = state.queue.length - state.index;
   // the current question counts once: as answered once graded, as waiting before that
-  const shownTotal = Math.max(total ?? 0, state.answered + remaining - (inResult ? 1 : 0));
+  const shownTotal = Math.max(
+    (total ?? 0) - state.skipped.length,
+    state.answered + remaining - (inResult ? 1 : 0),
+  );
 
   const justShown = useJustShown(`${cur.token}|${cur.phase}|${cur.shown?.kind}`);
 
@@ -129,6 +135,17 @@ export function StudySession({
     if (q?.prompt.audioText && cur.phase === 'answering') tts.speak(q.prompt.audioText);
   }, [q, cur.phase]);
 
+  // the Japanese is read aloud once the answer is graded (specs.md S12)
+  const auto = useTtsAuto((s) => s.auto);
+  const verdict = cur.shown?.kind === 'correct' || cur.shown?.kind === 'wrong';
+  const readFor = useRef(0);
+  useEffect(() => {
+    if (!q || !inResult || !verdict || readFor.current === cur.token) return;
+    readFor.current = cur.token;
+    const text = speechText(q);
+    if (auto && text) tts.speak(text);
+  }, [q, inResult, verdict, cur.token, auto]);
+
   // leaving the page sends a pending right answer
   useEffect(() => () => store.getState().flush(), [store]);
 
@@ -156,7 +173,12 @@ export function StudySession({
 
   function next() {
     setPanel(null);
-    const more = store.getState().next();
+    tts.stop(); // the word before must not be heard over the next question
+    goOn(store.getState().next());
+  }
+
+  /** `more` = there is a question on screen now. */
+  function goOn(more: boolean) {
     if (!more && exhausted.current) setFinished(true);
     else if (!more) {
       // waiting for the prefetch: finish if nothing arrives
@@ -185,6 +207,11 @@ export function StudySession({
     if (text) tts.speak(text);
   };
 
+  const skipListening = () => {
+    tts.stop();
+    goOn(store.getState().skipListening());
+  };
+
   const cycleSpeed = () => {
     useTtsRate.getState().cycle();
     speak();
@@ -204,6 +231,7 @@ export function StudySession({
         f: toggleRule,
         e: () => store.getState().toggleEasy(),
         z: () => void store.getState().override(),
+        a: toggleAuto,
         h: toggleFurigana,
         '?': toggleHelp,
       }),
@@ -237,7 +265,9 @@ export function StudySession({
   const prompt = shownPrompt(q);
   const japanesePrompt = isJapanese(prompt.text);
   const choice = q.inputMode === 'choice';
-  const line = prompt.sub ?? (inResult ? prompt.after : undefined);
+  const listening = !!q.prompt.audioText;
+  const silent = listening && !tts.isAvailable() ? t.noVoice : undefined;
+  const line = prompt.sub ?? (inResult ? prompt.after : silent);
   const shownKind = cur.shown?.kind;
   const inputState =
     shownKind === 'correct' ||
@@ -368,9 +398,15 @@ export function StudySession({
             ) : (
               <Shortcut keys="↵" label={t.keys.submit} />
             )}
+            {listening && cur.phase === 'answering' && (
+              <SkipListening onSkip={skipListening} className="ml-5" />
+            )}
           </span>
         )}
       </div>
+      {listening && cur.phase === 'answering' && (
+        <SkipListening onSkip={skipListening} className="sm:hidden" />
+      )}
 
       {panel === 'rule' && <RulePanel rules={q.rules} onClose={() => setPanel(null)} />}
       {panel === 'help' && <HelpPanel onClose={() => setPanel(null)} />}
@@ -435,6 +471,22 @@ function PhoneActions({
   );
 }
 
+/** No sound here (office, train): the listening cards wait for another session. */
+function SkipListening({ onSkip, className }: { onSkip: () => void; className?: string }) {
+  return (
+    <button
+      type="button"
+      onClick={onSkip}
+      className={cn(
+        'tap text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground',
+        className,
+      )}
+    >
+      {t.skipListening}
+    </button>
+  );
+}
+
 /** One action of the result, clickable and with its key (desktop). */
 function KeyButton({
   keys,
@@ -486,6 +538,32 @@ const ITEM_TYPE: Record<string, string> = {
 const CHOICE_CARD =
   '[--card-h:clamp(200px,27dvh,300px)] sm:[--card-h:clamp(220px,calc(100dvh-560px),300px)] low:[--card-h:clamp(240px,calc(100dvh-300px),340px)]';
 
+const toggleAuto = () => {
+  const { auto, setAuto } = useTtsAuto.getState();
+  if (auto) tts.stop();
+  setAuto(!auto);
+};
+
+/** Read aloud after each answer, on or off – one tap away for when the phone is not alone. */
+function ReadAloudToggle() {
+  const auto = useTtsAuto((s) => s.auto);
+  return (
+    <button
+      type="button"
+      aria-pressed={auto}
+      aria-label={t.keys.auto}
+      title={`${t.keys.auto} (A)`}
+      onClick={toggleAuto}
+      className={cn(
+        '-ml-2 grid size-11 shrink-0 place-items-center rounded-md transition-colors duration-[var(--dur-fast)] hover:bg-muted',
+        auto ? 'text-matcha-ink' : 'text-muted-foreground',
+      )}
+    >
+      <SpeakerIcon off={!auto} />
+    </button>
+  );
+}
+
 /** From this many right answers in a row the run is worth showing. */
 const RUN_FROM = 3;
 /** The chip pops at 3, 5, 10, 20… – not at every answer, that would only distract. */
@@ -508,7 +586,7 @@ function SessionFrame({
 }) {
   return (
     <div className="flex min-h-dvh flex-col">
-      <SessionHeader onExit={onExit} progress={progress} label={label}>
+      <SessionHeader onExit={onExit} progress={progress} label={label} aside={<ReadAloudToggle />}>
         {run >= RUN_FROM && (
           <Pill key={runStep(run)} tone="kihada" className="pop-in">
             {t.run(run)}
@@ -720,6 +798,7 @@ const HELP_KEYS: [string, string][] = [
   ['F', t.keys.rule],
   ['E', t.keys.easy],
   ['Z', t.keys.override],
+  ['A', t.keys.auto],
   ['H', t.keys.furigana],
   ['1–4', t.keys.choose],
   ['Esc', t.keys.exit],

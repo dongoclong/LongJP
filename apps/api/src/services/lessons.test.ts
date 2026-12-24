@@ -154,7 +154,7 @@ describe('forgotten prerequisite (S2)', () => {
 });
 
 describe('extra cards open step by step (S5)', () => {
-  it('vocab-writing once the word is solid (only words with kanji), then recall + dictation', () => {
+  it('vocab-writing once the word is solid, then recall + dictation; a kana word goes straight to recall', () => {
     const fixture: ContentFixture = {
       ...EXAMPLE_CONTENT,
       items: [...(EXAMPLE_CONTENT.items ?? []), item('v:9000004', 'vocab', '1-2-0004')],
@@ -166,8 +166,14 @@ describe('extra cards open step by step (S5)', () => {
     makeSolid(ctx, 'v:9000003');
     makeSolid(ctx, 'v:9000004');
 
-    expect(pendingExtraCards(ctx)).toEqual([{ itemId: 'v:9000003', cardType: 'vocab-writing' }]);
-    expect(openExtraCards(ctx)).toEqual([cardId('v:9000003', 'vocab-writing')]);
+    expect(pendingExtraCards(ctx)).toEqual([
+      { itemId: 'v:9000003', cardType: 'vocab-writing' },
+      { itemId: 'v:9000004', cardType: 'vocab-recall' },
+    ]);
+    expect(openExtraCards(ctx)).toEqual([
+      cardId('v:9000003', 'vocab-writing'),
+      cardId('v:9000004', 'vocab-recall'),
+    ]);
 
     makeSolid(ctx, 'v:9000003');
     expect(openExtraCards(ctx)).toEqual([

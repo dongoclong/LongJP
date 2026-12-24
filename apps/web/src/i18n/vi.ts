@@ -69,6 +69,8 @@ export const vi = {
     },
     choicesLabel: 'Các lựa chọn',
     play: 'Nghe',
+    skipListening: 'Chưa nghe được – để câu nghe lại sau',
+    noVoice: 'Máy này chưa có giọng đọc tiếng Nhật – xem Cài đặt.',
     result: {
       correct: 'Đúng',
       secondTry: 'Đúng ở lần gõ lại',
@@ -85,6 +87,7 @@ export const vi = {
       otherWord: (given: string, word: string) => `${given} là từ khác (${word})`,
       other: {
         'not-asked': 'Đúng, nhưng đang hỏi âm khác – gõ lại.',
+        'same-spelling': 'Đúng, nhưng đang hỏi từ khác viết giống vậy – gõ lại.',
         'use-kanji': 'Hãy chuyển sang kanji rồi gõ lại.',
         default: 'Cách viết hợp lệ nhưng không phải cái đang hỏi – gõ lại.',
       } as Record<string, string>,
@@ -126,6 +129,7 @@ export const vi = {
       easy: 'dễ',
       furigana: 'furigana',
       override: 'tôi đúng',
+      auto: 'tự đọc sau khi trả lời',
       help: 'phím tắt',
       choose: 'chọn',
       speed: 'tốc độ',
@@ -153,6 +157,7 @@ export const vi = {
       run: 'câu đúng liền dài nhất',
       missed: (n: number) => `Cần xem lại (${n})`,
       summary: (right: number, total: number) => `${right} / ${total} câu đúng`,
+      skipped: (n: number) => `${n} câu nghe để lại – vẫn còn trong Ôn.`,
       unsaved: (n: number) => `${n} câu chưa lưu được – các thẻ đó sẽ quay lại sau.`,
       back: 'Về Hôm nay',
     },
@@ -638,6 +643,8 @@ export const vi = {
       speed: 'Tốc độ đọc',
       speedHint:
         'Dùng cho bài nghe. Trong phiên ôn: phím S đổi tốc độ, Enter khi ô trống để nghe lại.',
+      auto: 'Tự đọc to sau mỗi câu trả lời',
+      autoHint: 'Trong phiên ôn: nút loa ở góc trên hoặc phím A để tắt nhanh.',
     },
   },
   writing: {

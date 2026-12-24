@@ -145,6 +145,8 @@ export const itemDetailSchema = z.object({
       synonymsVi: strings.nullable(),
       meaningsEn: strings,
       pos: strings,
+      /** Read aloud: the spelling, or the reading when another word is spelled the same (S4.4). */
+      speech: z.string(),
       /** Hán Việt of each kanji of the word that the kanji table has (specs.md S20). */
       kanjiHanViet: z.array(z.object({ char: z.string(), hanViet: strings })),
       /** Up to 2 Tatoeba sentences, ones with Vietnamese first; word at `start`/`length` of `ja`. */

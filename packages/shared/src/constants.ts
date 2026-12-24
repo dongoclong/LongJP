@@ -117,6 +117,13 @@ export const CARD_TYPES = {
 export type CardType = keyof typeof CARD_TYPES;
 
 /**
+ * Core card of an item (S1.2, S5). A word written only in kana has no reading card – the answer
+ * would be on it – so hearing it is its core card.
+ */
+export const isCoreCard = (type: CardType, kanaWord = false): boolean =>
+  CARD_TYPES[type].core || (kanaWord && type === 'listening-dictation');
+
+/**
  * Skill of each card type for Stats "theo kỹ năng" (business.md §9: reading/meaning → Đọc,
  * 表記 and typing words/phrases → Viết, dictation → Nghe, grammar on its own).
  */
@@ -140,10 +147,14 @@ export const CARD_SKILL: Record<CardType, StatSkill> = {
 };
 
 /**
- * Cards whose small line (`prompt.sub`) names the tip or the lesson: it gives the answer away, so
- * it is shown only once the card is answered (specs.md S5.3).
+ * Cards whose small line (`prompt.sub`) names the tip, the lesson or the meaning of what is heard:
+ * it gives the answer away, so it is shown only once the card is answered (specs.md S5.3).
  */
-export const SUB_TELLS_ANSWER: readonly CardType[] = ['rule-question', 'culture-quiz'];
+export const SUB_TELLS_ANSWER: readonly CardType[] = [
+  'rule-question',
+  'culture-quiz',
+  'listening-dictation',
+];
 
 /** specs.md S1.4 – one-way: locked → available → learning → learned. */
 export const ITEM_STATUSES = ['locked', 'available', 'learning', 'learned'] as const;

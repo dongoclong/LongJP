@@ -164,7 +164,7 @@ function ItemTags({ item, children }: { item: ItemDetailDto; children?: ReactNod
 
 /** Japanese to read aloud for an item (R). */
 export function itemSpeech(item: ItemDetailDto): string | null {
-  if (item.vocab) return item.vocab.form;
+  if (item.vocab) return item.vocab.speech;
   if (item.kanji) return item.kanji.char;
   return item.phrase?.correct ?? item.grammar?.examples[0]?.ja ?? null;
 }
@@ -219,11 +219,13 @@ export function ItemSheet({
   );
 }
 
-export function SpeakerIcon() {
+/** Loudspeaker; crossed out when the sound is `off`. */
+export function SpeakerIcon({ off = false }: { off?: boolean }) {
+  const cone = 'M2.5 6.2v3.6h2.3L8.3 13V3L4.8 6.2Z';
   return (
     <svg viewBox="0 0 16 16" aria-hidden="true" className="size-4">
       <path
-        d="M2.5 6.2v3.6h2.3L8.3 13V3L4.8 6.2ZM10.8 5.6a3.4 3.4 0 0 1 0 4.8M12.7 3.8a6 6 0 0 1 0 8.4"
+        d={`${cone}${off ? 'M11 6l3.6 4M14.6 6L11 10' : 'M10.8 5.6a3.4 3.4 0 0 1 0 4.8M12.7 3.8a6 6 0 0 1 0 8.4'}`}
         fill="none"
         stroke="currentColor"
         strokeWidth="1.5"

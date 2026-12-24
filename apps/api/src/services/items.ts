@@ -51,6 +51,7 @@ export interface VocabExample {
 
 /** Word as shown on study cards (specs.md S20): plus Hán Việt per kanji and example sentences. */
 export interface VocabDetail extends VocabData {
+  speech: string;
   kanjiHanViet: CharHanViet[];
   examples: VocabExample[];
 }
@@ -348,6 +349,7 @@ export function getItemDetail(ctx: ServiceContext, id: string): ItemDetail | und
   const word = indexed.type === 'vocab' ? getVocab(ctx, id) : undefined;
   const vocab: VocabDetail | undefined = word && {
     ...word,
+    speech: ctx.index.sameSpelling(id).length > 0 ? word.reading : word.form,
     kanjiHanViet: kanjiHanViet(ctx, word.form),
     examples: vocabExamples(ctx, id),
   };

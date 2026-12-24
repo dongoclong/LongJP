@@ -175,13 +175,13 @@ Khác đúng 1 ký tự mà `given` là một từ có thật khác và không t
 | `kanji-reading` | Thẻ hỏi **một loại âm**: On nếu kanji có âm On đã dạy, ngược lại Kun (ghi rõ trên câu hỏi). `accepted` = các âm **đã dạy** thuộc loại đang hỏi (`taughtReadings` trong YAML) | S4.3 | Âm thuộc loại kia, hoặc âm hợp lệ chưa dạy (theo KANJIDIC2, kể cả dạng có okurigana như はれ của 晴) → `other` |
 | `radical-meaning` | `meaning_vi` của bộ thủ | S4.5 | |
 | `kanji-meaning` | `meanings_vi` (+ đồng nghĩa) | S4.5 | Chưa có nghĩa tiếng Việt đã duyệt → trắc nghiệm 4 lựa chọn tiếng Anh (S8.2) |
-| `vocab-reading` | Mọi cách đọc của từ | S4.3 | |
-| `vocab-meaning` | `meanings_vi` | S4.5 | Chưa có nghĩa tiếng Việt đã duyệt → chuyển sang trắc nghiệm 4 lựa chọn tiếng Anh |
+| `vocab-reading` | Mọi cách đọc của từ | S4.3 | **Từ trùng cách viết** (一日 = いちにち / ついたち; Long chốt 2026-12-24): gõ cách đọc của từ kia → `other` (gõ lại, không ghi lỗi); thẻ hiện kèm nghĩa để biết đang hỏi từ nào |
+| `vocab-meaning` | `meanings_vi` | S4.5 | Từ trùng cách viết → hiện kèm cách đọc. Chưa có nghĩa tiếng Việt đã duyệt → chuyển sang trắc nghiệm 4 lựa chọn tiếng Anh |
 | `vocab-writing` (表記, gõ qua IME) | Mọi cách viết trong JMdict của từ | `confusable-kanji` nếu khác đúng 1 kanji và kanji đó nằm trong nhóm dễ nhầm; `wrong-okurigana` nếu phần kanji đúng, okurigana khác | Gõ toàn kana khi đáp án có kanji → `other` ("hãy chuyển sang kanji") |
-| `vocab-recall` (nghĩa → gõ từ) | Cách viết + cách đọc | S4.3 trên cách đọc | Chấp nhận gõ kana thuần |
+| `vocab-recall` (nghĩa → gõ từ) | Cách viết + cách đọc | S4.3 trên cách đọc | Chấp nhận gõ kana thuần. Từ chỉ có kana: ô `kana` (gõ romaji) |
 | `grammar-cloze` | `accepted` trong YAML câu hỏi | `nearMiss` khai báo trong YAML (kèm gợi ý) → `grammar-near` | Không tự suy luận chia thể |
 | `grammar-contrast` | Như `grammar-cloze`, dùng các câu hỏi có `contrastWith` | Như trên | Câu hỏi hiện 2 mẫu dễ nhầm làm gợi ý, Long **gõ** mẫu đã chia vào chỗ trống |
-| `listening-dictation` | Câu gốc | Đổi cả hai về cách đọc (kuromoji) rồi tính tỉ lệ lỗi ký tự (CER) | CER ≤ 5% correct · ≤ 15% near (`dictation-minor`) · còn lại wrong. Luôn hiện so sánh khác biệt |
+| `listening-dictation` | Câu gốc | Đổi cả hai về cách đọc (kuromoji) rồi tính tỉ lệ lỗi ký tự (CER) | CER ≤ 5% correct · ≤ 15% near (`dictation-minor`) · còn lại wrong. Luôn hiện so sánh khác biệt. **Từ chỉ có kana** (S5): ô `kana`, chấm như `vocab-reading` (S4.3), FE chấm trước được. Nghĩa hiện sau khi trả lời |
 | `phrase-recall` | `ja` + `accepted` (biến thể tự nhiên cùng văn phong) trong YAML phrase | Xem dưới bảng | Luôn hiện câu mẫu + so sánh khác biệt sau khi chấm |
 | `rule-question` | `accepted` trong YAML rule | S4.3 / S4.5 tùy kiểu | |
 | Trắc nghiệm (test) | Một đáp án đúng | Không có | Chấm ở cuối bài |
@@ -255,7 +255,7 @@ CheckResult = {
 ```
 
 - **FE chấm trước** (phản hồi < 50ms – design.md 7.2) cho mọi card type không cần `ctx`: `radical-meaning`, `kanji-*`, `vocab-*`, `grammar-*`, `rule-question`. Thiếu `lookupWord` nên FE có thể khác server ở `typo-kana` / "từ khác" → hiện kết quả FE ngay, server trả khác thì sửa lại kèm thông báo nhỏ.
-- **Chỉ server chấm**: `listening-dictation`, `phrase-recall` (cần `toReading`). FE hiện trạng thái "đang chấm" trong vùng kết quả đã chừa sẵn chỗ (không nhảy layout); mục tiêu < 300ms trên localhost.
+- **Chỉ server chấm**: `listening-dictation` (trừ ô `kana`), `phrase-recall` (cần `toReading`). FE hiện trạng thái "đang chấm" trong vùng kết quả đã chừa sẵn chỗ (không nhảy layout); mục tiêu < 300ms trên localhost.
 - Kết quả cuối cùng luôn là kết quả server.
 
 ---
@@ -269,17 +269,21 @@ Thẻ được tạo khi item được học (hoàn thành lesson), không tạo
 | radical | `radical-meaning` | ✔ | vi |
 | kanji | `kanji-reading` | ✔ | kana |
 | kanji | `kanji-meaning` | ✔ | vi |
-| vocab | `vocab-reading` | ✔ | kana |
+| vocab | `vocab-reading` – chỉ từ có kanji | ✔ | kana |
 | vocab | `vocab-meaning` | ✔ | vi |
 | vocab | `vocab-writing` (表記) | | ime |
 | vocab | `vocab-recall` | | ime/kana |
-| vocab | `listening-dictation` | | ime/kana |
+| vocab | `listening-dictation` | ✔ với từ chỉ có kana | ime/kana |
 | grammar | `grammar-cloze` | ✔ | ime/kana |
 | grammar | `grammar-contrast` (gõ đúng mẫu trong cặp dễ nhầm) | | ime/kana |
 | phrase | `phrase-recall` (tình huống → gõ câu) | ✔ | ime |
 | phrase | `phrase-register` | | ime – cần AI hoặc đáp án mẫu |
 | rule | `rule-question` | ✔ | theo YAML |
 | culture | `culture-quiz` | ✔ | chọn |
+
+**Từ chỉ có kana** (アパート, あそこ; Long chốt 2026-12-24): không có thẻ `vocab-reading` vì đáp án nằm ngay trên thẻ. Thẻ cốt lõi là **nghe → gõ** (`listening-dictation`) + `vocab-meaning`; `vocab-recall` mở khi item vững. Không lấy "nghĩa → gõ từ" làm thẻ đầu vì nghĩa của từ chức năng (あれ/それ, もう/まだ) quá mơ hồ. Thẻ `vocab-reading` cũ của các từ này bị `suspended` lúc khởi động (lịch sử giữ nguyên), thẻ nghe được tạo thêm ở trạng thái New, tính vào giới hạn/ngày (S6).
+
+**Chưa nghe được** (đang ở công ty, không có tai nghe): thẻ nghe có nút "Để câu nghe lại sau" → mọi thẻ nghe rời khỏi phiên này, không chấm, vẫn đến hạn.
 
 Thẻ không cốt lõi được mở dần, không dội nhiều thẻ cùng lúc:
 - vocab: `vocab-writing` khi item vững; `vocab-recall`, `listening-dictation` khi `vocab-writing` vững.
@@ -507,6 +511,7 @@ Kỹ thuật: `AiProvider` nhận dữ liệu qua kiểu `SafeText` (chỉ tạo
 | Kỳ nghỉ dài tối đa | 14 ngày | – |
 | Test kanji | 3 ngày học, 25 câu, 12 phút, ≥ 5 kanji (S10.2) | có |
 | Tốc độ đọc (TTS) | 1.0 | 0.75 / 1.0 / 1.25 |
+| Tự đọc to sau khi trả lời (Long chốt 2026-12-24) | Bật | Bật / tắt – Cài đặt hoặc nút loa trong phiên (phím `A`), lưu theo trình duyệt; câu điền chỗ trống đọc cả câu đã điền |
 | Quiz cuối buổi | 8–10 câu | có |
 | Ngưỡng mở thi thử | 80% đã học (cả 3 phần) | có |
 | `AI_DAILY_LIMIT` | 50 | có |
