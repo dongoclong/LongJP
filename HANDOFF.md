@@ -9,7 +9,7 @@
 - **Milestone:** duyệt nội dung nháp (chốt M7) → rồi **M9 – Hoàn thiện**. M8 đã merge (PR #27, 2026-12-24).
 - **Long giao 2026-12-24:** "bạn đứng làm giáo viên tiếng nhật rồi xem sửa xong tự duyệt => sau đó làm M9 đi" → Claude **được phép** soát, sửa và đặt `reviewed: true` thay Long cho nội dung `ai-draft` hiện có (giữ `source: ai-draft`; đầu file ghi "Claude duyệt thay Long 2026-12-24"). Phải **đọc từng mục**, mục nào không chắc thì để `false` và liệt kê cho Long.
 - **Branch:** `m9-finish` – một PR, mỗi file/mục một commit.
-- **Bước đang làm:** E7 (N2). Xong: khung (build cấp N2, checklist, giáo trình 28 bài, 127 điểm ngữ pháp `reviewed: false`). Đang: nghĩa Việt ~1740 từ → `content/overrides/meanings-vi/n2.yaml`; sau đó specs S8 + build + test.
+- **Bước đang làm:** E2 (thi thử: ngày thi, nhắc đề rút gọn, đồng hồ từng phần) – `apps/api/src/services/mock-tests.ts`, `apps/web/src/features/mock`, Cài đặt, Dashboard.
 - **Bước tiếp theo:** E2 → E6.
 
 ## Kế hoạch của bước/task hiện tại
@@ -23,7 +23,7 @@ M9 (branch `m9-finish`, một PR, mỗi mục một commit):
 - [ ] E4 Read-aloud 3 cấp (business 9.2, specs S13)
 - [ ] E5 Ngân hàng câu hỏi N5 + N3 + 情報検索 (`ai-draft`)
 - [ ] E6 lint/typecheck/test/e2e, docs, mô tả PR
-- [ ] E7 **Dữ liệu N2** (Long yêu cầu trong chat 2026-12-24: "làm luôn dữ liệu N2 được ko? theo hệ thống này?") – theo đúng hệ thống N5–N3: kanji/từ từ `content/lists/n2-*` + JMdict, syllabus, giáo trình, nghĩa Việt, ngữ pháp, câu hỏi. Làm sau E1 (dùng chung `aliases.tsv`).
+- [x] E7a **Dữ liệu N2** (kanji 367, từ 1740, ngữ pháp 127, giáo trình 28 bài, nghĩa Việt nháp 1738 – mọi thứ Claude soạn đều `reviewed: false`; câu hỏi N2 làm cùng E5) ** (Long yêu cầu trong chat 2026-12-24: "làm luôn dữ liệu N2 được ko? theo hệ thống này?") – theo đúng hệ thống N5–N3: kanji/từ từ `content/lists/n2-*` + JMdict, syllabus, giáo trình, nghĩa Việt, ngữ pháp, câu hỏi. Làm sau E1 (dùng chung `aliases.tsv`).
 
 ## Trạng thái code
 

@@ -49,8 +49,8 @@ function shownRow(index: WordIndex, row: ListVocabRow, entSeq: number | null): L
   const target = index.alias(row.form, row.reading)?.alias.target;
   const word = entSeq === null ? undefined : index.bySeq.get(entSeq);
   if (!target || !word) return row;
-  const known = [...word.kanji, ...word.kana].some((k) => k.text === row.form);
-  return known ? row : { ...row, form: target.form, reading: target.reading };
+  const keepKana = word.kana.some((k) => k.text === row.form);
+  return keepKana ? row : { ...row, form: target.form, reading: target.reading };
 }
 
 export function loadJlptLists(contentDir: string, index: WordIndex): JlptLists {

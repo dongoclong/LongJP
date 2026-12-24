@@ -52,6 +52,12 @@ export class WordIndex {
           `aliases.tsv ${alias.form}【${alias.reading}】 → ${form}【${reading}】 matches ${found.length} entries (${found.map((w) => w.entSeq).join(', ')})`,
         );
     }
+    // the corrected spelling, as the syllabus and curriculum write it, names the same entry
+    for (const found of [...this.aliases.values()]) {
+      const t = found.alias.target;
+      const key = `${t?.form}|${t?.reading}`;
+      if (!this.aliases.has(key)) this.aliases.set(key, found);
+    }
     return errors;
   }
 

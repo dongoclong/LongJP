@@ -3,7 +3,7 @@
  * tested and run twice to compare (ID stability).
  *
  * Scope (specs.md S8.1): items for BUILD_ITEM_LEVELS from content/lists, plus "group 2" items
- * (track brse or tag spec) at any level. M2 builds N5 only; N4/N3 come with M7.
+ * (track brse or tag spec) at any level. N2 joined on 2026-12-24 (Long's request).
  */
 import type { JlptLevel } from '@nihongo/shared';
 import type { HanVietOverride, KanjiOverride } from '@nihongo/shared/content';

@@ -202,7 +202,7 @@ Mọi phần tử chứa tiếng Nhật có `lang="ja"`.
 - Nút chính **Bắt đầu ôn** (Matcha, có gờ); nút phụ **Học mới** nền trắng chữ mực Matcha. Không có gì để ôn → **Học mới** thành nút chính.
 - Test đến hạn là khối **Kihada** mỏng (`radius-lg`, padding 16/20), chỉ hiện khi có test.
 - Hai khối trắng cạnh nhau (mobile xếp dọc): **Mẹo hôm nay** (nhãn Fuji, chữ ví dụ Klee One trong ô Fuji nhạt) và **Luyện thêm** (4 ô vị: 読 Đọc hiểu Fuji, 書 Viết Matcha, 話 Nói Sakura, 課 Giáo trình Sora).
-- **Tiến độ JLPT**: 3 thẻ trắng N5/N4/N3 (mobile chỉ cấp hiện tại), mỗi thẻ 3 thanh 10px bo tròn: Kanji Sakura, Ngữ pháp Fuji, Từ vựng Matcha; số dạng tabular.
+- **Tiến độ JLPT**: 4 thẻ trắng N5/N4/N3/N2 (mobile chỉ cấp hiện tại), mỗi thẻ 3 thanh 10px bo tròn: Kanji Sakura, Ngữ pháp Fuji, Từ vựng Matcha; số dạng tabular.
 - Chip **chuỗi ngày** góc phải trên: nền trắng bo tròn, `shadow-soft`, sticker + `N日` + câu ngắn.
 - Dòng **Chờ duyệt** (S20 ý 5) cuối trang, chữ Hai, link tới Duyệt nội dung.
 - Thứ tự cố định: việc hôm nay → test → mẹo + luyện thêm → tiến độ → chờ duyệt.

@@ -296,4 +296,11 @@ describe('list corrections (content/lists/aliases.tsv)', () => {
     expect(i.addAliases([alias('てすと', 'en:kana')])).toEqual([]);
     expect(resolveListRow(i, row).entSeq).toBe(3);
   });
+
+  it('resolves the corrected spelling of a cut-off row to the same entry', () => {
+    const i = index();
+    i.addAliases([{ ...alias('てすと', 'en:kana'), form: 'てす', reading: 'てす' }]);
+    expect(resolveListRow(i, { form: 'てす', reading: 'てす', note: '' }).entSeq).toBe(3);
+    expect(resolveListRow(i, row).entSeq).toBe(3);
+  });
 });

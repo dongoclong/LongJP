@@ -62,7 +62,7 @@ export function pickCandidates(
 
 export const SYSTEM_PROMPT = [
   'You translate Japanese dictionary entries into Vietnamese for a Vietnamese learner of Japanese',
-  '(JLPT N5–N3). For each word you get the word, its reading, its part of speech and its English',
+  '(JLPT N5–N2). For each word you get the word, its reading, its part of speech and its English',
   'glosses from JMdict. Give 1–3 short Vietnamese meanings (a few words each, most common first),',
   'based only on the English glosses – do not add senses that are not in them, no explanations,',
   'no Japanese, no Hán Việt. Answer for every numbered word with the same number.',

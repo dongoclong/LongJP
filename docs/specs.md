@@ -383,9 +383,9 @@ AI trả về JSON cố định: `{ "verdict": "correct" | "near" | "wrong", "is
 
 - **Mô hình dữ liệu** hỗ trợ đủ N5–N1 (không hardcode).
 - **Nội dung build** giai đoạn 1 gồm:
-  1. Toàn bộ item trong danh sách N5, N4, N3 (`content/lists/`);
+  1. Toàn bộ item trong danh sách N5, N4, N3 và **N2** (`content/lists/`) – N2 thêm 2026-12-24 theo yêu cầu của Long, xếp sau N3 trong hàng đợi Lesson;
   2. **Cộng thêm** item mang tag `spec` hoặc thuộc track `brse`, **bất kể cấp** (có thể là N2/N1/null).
-- Item nhóm 2 hiển thị đúng cấp thật (huy hiệu `N2`), **không** tính vào độ phủ giáo trình N5–N3, **không** xuất hiện trong bài test của cấp thấp hơn cấp của nó; chỉ xuất hiện trong Lesson/Review/Practice và bài test track BrSE.
+- Item nhóm 2 hiển thị đúng cấp thật (huy hiệu `N2`), **không** tính vào độ phủ giáo trình N5–N2, **không** xuất hiện trong bài test của cấp thấp hơn cấp của nó; chỉ xuất hiện trong Lesson/Review/Practice và bài test track BrSE.
 - Bài test cấp X chỉ lấy item có `jlptLevel ≤ X` (N5 là cấp thấp nhất).
 
 ### S8.2 Cổng duyệt nội dung (`reviewed`)
@@ -634,7 +634,7 @@ Long chốt 2026-12-05: **business không đổi** – Lesson vẫn chia lô the
 
 **Học theo bài**
 - Thứ tự hàng đợi Lesson trong một cấp (thay bước 2 của S5.2): **số bài trước**, trong bài: mẹo → kanji → từ → ngữ pháp, rồi các tiêu chí cũ của S5.2. Item không thuộc bài nào xếp sau bài cuối của cấp.
-- Màn **Giáo trình**: chọn cấp N5/N4/N3 → danh sách bài (số bài, tên, tiến độ: đã học / tổng mục, đang học) → vào bài: mẹo, kanji, từ, ngữ pháp với trạng thái từng mục → **"Học bài này"** mở Lesson với lô lấy từ chính bài đó (vẫn chia lô theo mẹo, vẫn tính quota thẻ mới). Mục còn khóa vì item nền chưa vững hiện 🔒; học được khi mở khóa hoặc "học vượt" (S1.3).
+- Màn **Giáo trình**: chọn cấp N5/N4/N3/N2 → danh sách bài (số bài, tên, tiến độ: đã học / tổng mục, đang học) → vào bài: mẹo, kanji, từ, ngữ pháp với trạng thái từng mục → **"Học bài này"** mở Lesson với lô lấy từ chính bài đó (vẫn chia lô theo mẹo, vẫn tính quota thẻ mới). Mục còn khóa vì item nền chưa vững hiện 🔒; học được khi mở khóa hoặc "học vượt" (S1.3).
 - Chọn bài bất kỳ, không bắt học tuần tự; "Học mới" trên Dashboard vẫn lấy đầu hàng đợi (= bài đang dở sớm nhất).
 - Từ Mining (S8.3) không thuộc bài nào, vẫn ở đầu hàng đợi.
 

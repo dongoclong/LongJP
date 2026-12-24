@@ -113,7 +113,6 @@ lessons:
       - { form: "一応", reading: "いちおう" }
       - { form: "一段", reading: "いちだん" }
       - { form: "一流", reading: "いちりゅう" }
-      - { form: "佚", reading: "いつ" }
       - { form: "一昨日", reading: "いっさくじつ" }
       - { form: "一昨年", reading: "いっさくねん" }
       - { form: "一斉", reading: "いっせい" }
@@ -159,6 +158,7 @@ lessons:
       - { form: "売り切れる", reading: "うりきれる" }
       - { form: "売行き", reading: "うれゆき" }
       - { form: "うろうろ", reading: "うろうろ" }
+      - { form: "うんと", reading: "うんと" }
   - number: 3
     title: "Khoảng thời gian, phạm vi"
     grammar:
@@ -195,7 +195,6 @@ lessons:
       - { form: "輸送", reading: "ゆそう" }
       - { form: "流域", reading: "りゅういき" }
       - { form: "割算", reading: "わりざん" }
-      - { form: "うんと", reading: "うんと" }
       - { form: "英文", reading: "えいぶん" }
       - { form: "英和", reading: "えいわ" }
       - { form: "ええと", reading: "ええと" }
@@ -218,7 +217,6 @@ lessons:
       - { form: "おおざっぱ", reading: "おおざっぱ" }
       - { form: "大通り", reading: "おおどおり" }
       - { form: "オートメーション", reading: "オートメーション" }
-      - { form: "ン", reading: "ン" }
       - { form: "オーバーコート", reading: "オーバーコート" }
       - { form: "大凡", reading: "おおよそ" }
       - { form: "お帰り", reading: "おかえり" }
@@ -246,6 +244,8 @@ lessons:
       - { form: "御手洗", reading: "おてあらい" }
       - { form: "お出掛け", reading: "おでかけ" }
       - { form: "お手伝いさん", reading: "おてつだいさん" }
+      - { form: "おどかす", reading: "おどかす" }
+      - { form: "落し物", reading: "おとしもの" }
   - number: 4
     title: "Không chỉ …"
     grammar:
@@ -277,8 +277,6 @@ lessons:
       - { form: "低下", reading: "ていか" }
       - { form: "日課", reading: "にっか" }
       - { form: "標準", reading: "ひょうじゅん" }
-      - { form: "おどかす", reading: "おどかす" }
-      - { form: "落し物", reading: "おとしもの" }
       - { form: "おとなしい", reading: "おとなしい" }
       - { form: "驚かす", reading: "おどろかす" }
       - { form: "おねがいします", reading: "おねがいします" }
@@ -320,7 +318,7 @@ lessons:
       - { form: "帰す", reading: "かえす" }
       - { form: "却って", reading: "かえって" }
       - { form: "代える", reading: "かえる" }
-      - { form: "反る", reading: "かえる" }
+      - { form: "返る", reading: "かえる" }
       - { form: "家屋", reading: "かおく" }
       - { form: "係わる", reading: "かかわる" }
       - { form: "書留", reading: "かきとめ" }
@@ -328,6 +326,7 @@ lessons:
       - { form: "掻く", reading: "かく" }
       - { form: "嗅ぐ", reading: "かぐ" }
       - { form: "架空", reading: "かくう" }
+      - { form: "拡充", reading: "かくじゅう" }
   - number: 5
     title: "Thêm vào, liệt kê"
     grammar:
@@ -339,7 +338,7 @@ lessons:
     kanji: ["k:極", "k:含", "k:蔵", "k:量", "k:型", "k:況", "k:針", "k:専", "k:谷", "k:史", "k:階", "k:管", "k:兵"]
     vocab:
       - { form: "重量", reading: "じゅうりょう" }
-      - { form: "消極的", reading: "しょうきょくて" }
+      - { form: "消極的", reading: "しょうきょくてき" }
       - { form: "針路", reading: "しんろ" }
       - { form: "専制", reading: "せんせい" }
       - { form: "段階", reading: "だんかい" }
@@ -351,7 +350,6 @@ lessons:
       - { form: "兵隊", reading: "へいたい" }
       - { form: "方針", reading: "ほうしん" }
       - { form: "北極", reading: "ほっきょく" }
-      - { form: "拡充", reading: "かくじゅう" }
       - { form: "学術", reading: "がくじゅつ" }
       - { form: "拡張", reading: "かくちょう" }
       - { form: "学年", reading: "がくねん" }
@@ -401,6 +399,8 @@ lessons:
       - { form: "剃刀", reading: "かみそり" }
       - { form: "ガム", reading: "ガム" }
       - { form: "かゆい", reading: "かゆい" }
+      - { form: "歌謡", reading: "かよう" }
+      - { form: "殻", reading: "から" }
   - number: 6
     title: "Theo chuẩn, dựa vào"
     grammar:
@@ -428,8 +428,6 @@ lessons:
       - { form: "面接", reading: "めんせつ" }
       - { form: "木材", reading: "もくざい" }
       - { form: "録音", reading: "ろくおん" }
-      - { form: "歌謡", reading: "かよう" }
-      - { form: "殻", reading: "から" }
       - { form: "カラー", reading: "カラー" }
       - { form: "からかう", reading: "からかう" }
       - { form: "空っぽ", reading: "からっぽ" }
@@ -479,6 +477,8 @@ lessons:
       - { form: "行列", reading: "ぎょうれつ" }
       - { form: "斬る", reading: "きる" }
       - { form: "気を付ける", reading: "きをつける" }
+      - { form: "金魚", reading: "きんぎょ" }
+      - { form: "偶数", reading: "ぐうすう" }
   - number: 7
     title: "Thay đổi cùng nhau"
     grammar:
@@ -506,8 +506,6 @@ lessons:
       - { form: "並木", reading: "なみき" }
       - { form: "並行", reading: "へいこう" }
       - { form: "編集", reading: "へんしゅう" }
-      - { form: "金魚", reading: "きんぎょ" }
-      - { form: "偶数", reading: "ぐうすう" }
       - { form: "空想", reading: "くうそう" }
       - { form: "空中", reading: "くうちゅう" }
       - { form: "クーラー", reading: "クーラー" }
@@ -557,6 +555,7 @@ lessons:
       - { form: "削る", reading: "けずる" }
       - { form: "桁", reading: "けた" }
       - { form: "下駄", reading: "げた" }
+      - { form: "月給", reading: "げっきゅう" }
   - number: 8
     title: "So sánh, đối lập"
     grammar:
@@ -575,7 +574,6 @@ lessons:
       - { form: "将棋", reading: "しょうぎ" }
       - { form: "森林", reading: "しんりん" }
       - { form: "全般", reading: "ぜんぱん" }
-      - { form: "月給", reading: "げっきゅう" }
       - { form: "傑作", reading: "けっさく" }
       - { form: "月末", reading: "げつまつ" }
       - { form: "気配", reading: "けはい" }
@@ -626,6 +624,7 @@ lessons:
       - { form: "合流", reading: "ごうりゅう" }
       - { form: "コース", reading: "コース" }
       - { form: "コーラス", reading: "コーラス" }
+      - { form: "焦がす", reading: "こがす" }
   - number: 9
     title: "Bất kể, bất chấp"
     grammar:
@@ -657,7 +656,6 @@ lessons:
       - { form: "目印", reading: "めじるし" }
       - { form: "矢印", reading: "やじるし" }
       - { form: "油断", reading: "ゆだん" }
-      - { form: "焦がす", reading: "こがす" }
       - { form: "国王", reading: "こくおう" }
       - { form: "国立", reading: "こくりつ" }
       - { form: "ごくろうさま", reading: "ごくろうさま" }
@@ -708,6 +706,7 @@ lessons:
       - { form: "サイレン", reading: "サイレン" }
       - { form: "遡る", reading: "さかのぼる" }
       - { form: "酒場", reading: "さかば" }
+      - { form: "さきおととい", reading: "さきおととい" }
   - number: 10
     title: "Nhượng bộ"
     grammar:
@@ -733,7 +732,6 @@ lessons:
       - { form: "停電", reading: "ていでん" }
       - { form: "電波", reading: "でんぱ" }
       - { form: "文芸", reading: "ぶんげい" }
-      - { form: "さきおととい", reading: "さきおととい" }
       - { form: "先程", reading: "さきほど" }
       - { form: "裂く", reading: "さく" }
       - { form: "索引", reading: "さくいん" }
@@ -783,6 +781,8 @@ lessons:
       - { form: "磁石", reading: "じしゃく" }
       - { form: "始終", reading: "しじゅう" }
       - { form: "自習", reading: "じしゅう" }
+      - { form: "静まる", reading: "しずまる" }
+      - { form: "自然科学", reading: "しぜんかがく" }
   - number: 11
     title: "Nguyên nhân (1)"
     grammar:
@@ -811,8 +811,6 @@ lessons:
       - { form: "法則", reading: "ほうそく" }
       - { form: "乱暴", reading: "らんぼう" }
       - { form: "略す", reading: "りゃくす" }
-      - { form: "静まる", reading: "しずまる" }
-      - { form: "自然科学", reading: "しぜんかがく" }
       - { form: "時速", reading: "じそく" }
       - { form: "死体", reading: "したい" }
       - { form: "下書き", reading: "したがき" }
@@ -862,6 +860,7 @@ lessons:
       - { form: "終点", reading: "しゅうてん" }
       - { form: "重点", reading: "じゅうてん" }
       - { form: "就任", reading: "しゅうにん" }
+      - { form: "重役", reading: "じゅうやく" }
   - number: 12
     title: "Nguyên nhân (2)"
     grammar:
@@ -891,7 +890,6 @@ lessons:
       - { form: "街角", reading: "まちかど" }
       - { form: "道順", reading: "みちじゅん" }
       - { form: "四つ角", reading: "よつかど" }
-      - { form: "重役", reading: "じゅうやく" }
       - { form: "重力", reading: "じゅうりょく" }
       - { form: "熟語", reading: "じゅくご" }
       - { form: "縮小", reading: "しゅくしょう" }
@@ -942,6 +940,7 @@ lessons:
       - { form: "素人", reading: "しろうと" }
       - { form: "芯", reading: "しん" }
       - { form: "真空", reading: "しんくう" }
+      - { form: "信ずる", reading: "しんずる" }
   - number: 13
     title: "Đứng từ góc nhìn, phán đoán"
     grammar:
@@ -969,7 +968,6 @@ lessons:
       - { form: "混じる", reading: "まじる" }
       - { form: "混ぜる", reading: "まぜる" }
       - { form: "輸血", reading: "ゆけつ" }
-      - { form: "信ずる", reading: "しんずる" }
       - { form: "心身", reading: "しんしん" }
       - { form: "申請", reading: "しんせい" }
       - { form: "寝台", reading: "しんだい" }
@@ -1020,6 +1018,7 @@ lessons:
       - { form: "すまない", reading: "すまない" }
       - { form: "墨", reading: "すみ" }
       - { form: "澄む", reading: "すむ" }
+      - { form: "相撲", reading: "すもう" }
   - number: 14
     title: "Khó mà, có thể"
     grammar:
@@ -1041,7 +1040,6 @@ lessons:
       - { form: "永い", reading: "ながい" }
       - { form: "分布", reading: "ぶんぷ" }
       - { form: "夕刊", reading: "ゆうかん" }
-      - { form: "相撲", reading: "すもう" }
       - { form: "スライド", reading: "スライド" }
       - { form: "ずらす", reading: "ずらす" }
       - { form: "ずらり", reading: "ずらり" }
@@ -1091,6 +1089,7 @@ lessons:
       - { form: "扇風機", reading: "せんぷうき" }
       - { form: "相違", reading: "そうい" }
       - { form: "そういえば", reading: "そういえば" }
+      - { form: "雑巾", reading: "ぞうきん" }
   - number: 15
     title: "Buộc phải, không kìm được"
     grammar:
@@ -1111,7 +1110,6 @@ lessons:
       - { form: "枚数", reading: "まいすう" }
       - { form: "郵送", reading: "ゆうそう" }
       - { form: "汚す", reading: "よごす" }
-      - { form: "雑巾", reading: "ぞうきん" }
       - { form: "相互", reading: "そうご" }
       - { form: "創作", reading: "そうさく" }
       - { form: "葬式", reading: "そうしき" }
@@ -1141,7 +1139,7 @@ lessons:
       - { form: "揃える", reading: "そろえる" }
       - { form: "存じる", reading: "ぞんじる" }
       - { form: "存ずる", reading: "ぞんずる" }
-      - { form: "田ぼ", reading: "たんぼ" }
+      - { form: "田んぼ", reading: "たんぼ" }
       - { form: "だいいち", reading: "だいいち" }
       - { form: "退院", reading: "たいいん" }
       - { form: "大学院", reading: "だいがくいん" }
@@ -1162,6 +1160,7 @@ lessons:
       - { form: "ダイヤモンド", reading: "ダイヤモンド" }
       - { form: "ダイヤル", reading: "ダイヤル" }
       - { form: "対立", reading: "たいりつ" }
+      - { form: "絶えず", reading: "たえず" }
   - number: 16
     title: "Cảm thán, cảm xúc"
     grammar:
@@ -1181,7 +1180,6 @@ lessons:
       - { form: "包帯", reading: "ほうたい" }
       - { form: "巻く", reading: "まく" }
       - { form: "燃やす", reading: "もやす" }
-      - { form: "絶えず", reading: "たえず" }
       - { form: "楕円", reading: "だえん" }
       - { form: "高める", reading: "たかめる" }
       - { form: "滝", reading: "たき" }
@@ -1232,6 +1230,7 @@ lessons:
       - { form: "茶碗", reading: "ちゃわん" }
       - { form: "中間", reading: "ちゅうかん" }
       - { form: "中旬", reading: "ちゅうじゅん" }
+      - { form: "中世", reading: "ちゅうせい" }
   - number: 17
     title: "Khuyên bảo, ý chí"
     grammar:
@@ -1253,7 +1252,6 @@ lessons:
       - { form: "照らす", reading: "てらす" }
       - { form: "照る", reading: "てる" }
       - { form: "群れ", reading: "むれ" }
-      - { form: "中世", reading: "ちゅうせい" }
       - { form: "中性", reading: "ちゅうせい" }
       - { form: "中途", reading: "ちゅうと" }
       - { form: "中年", reading: "ちゅうねん" }
@@ -1304,6 +1302,7 @@ lessons:
       - { form: "綱", reading: "つな" }
       - { form: "繋がり", reading: "つながり" }
       - { form: "繋がる", reading: "つながる" }
+      - { form: "繋げる", reading: "つなげる" }
   - number: 18
     title: "Phủ định mạnh"
     grammar:
@@ -1334,7 +1333,6 @@ lessons:
       - { form: "皮肉", reading: "ひにく" }
       - { form: "名刺", reading: "めいし" }
       - { form: "漁師", reading: "りょうし" }
-      - { form: "繋げる", reading: "つなげる" }
       - { form: "潰す", reading: "つぶす" }
       - { form: "潰れる", reading: "つぶれる" }
       - { form: "つまずく", reading: "つまずく" }
@@ -1459,6 +1457,7 @@ lessons:
       - { form: "亡くす", reading: "なくす" }
       - { form: "なぐる", reading: "なぐる" }
       - { form: "為す", reading: "なす" }
+      - { form: "謎謎", reading: "なぞなぞ" }
   - number: 20
     title: "Trạng thái, xu hướng"
     grammar:
@@ -1479,7 +1478,6 @@ lessons:
       - { form: "床屋", reading: "とこや" }
       - { form: "濃度", reading: "のうど" }
       - { form: "羊毛", reading: "ようもう" }
-      - { form: "謎謎", reading: "なぞなぞ" }
       - { form: "なだらか", reading: "なだらか" }
       - { form: "懐かしい", reading: "なつかしい" }
       - { form: "撫でる", reading: "なでる" }
@@ -1530,6 +1528,7 @@ lessons:
       - { form: "上る", reading: "のぼる" }
       - { form: "糊", reading: "のり" }
       - { form: "載る", reading: "のる" }
+      - { form: "のろのろ", reading: "のろのろ" }
   - number: 21
     title: "Kết cục, làm đến cùng"
     grammar:
@@ -1552,7 +1551,6 @@ lessons:
       - { form: "幼稚", reading: "ようち" }
       - { form: "幼稚園", reading: "ようちえん" }
       - { form: "零点", reading: "れいてん" }
-      - { form: "のろのろ", reading: "のろのろ" }
       - { form: "呑気", reading: "のんき" }
       - { form: "俳句", reading: "はいく" }
       - { form: "売店", reading: "ばいてん" }
@@ -1817,6 +1815,7 @@ lessons:
       - { form: "ぼろ", reading: "ぼろ" }
       - { form: "盆", reading: "ぼん" }
       - { form: "盆地", reading: "ぼんち" }
+      - { form: "本部", reading: "ほんぶ" }
   - number: 25
     title: "Điều kiện"
     grammar:
@@ -1837,7 +1836,6 @@ lessons:
       - { form: "銅", reading: "どう" }
       - { form: "瓶詰", reading: "びんづめ" }
       - { form: "薬缶", reading: "やかん" }
-      - { form: "本部", reading: "ほんぶ" }
       - { form: "本来", reading: "ほんらい" }
       - { form: "まあまあ", reading: "まあまあ" }
       - { form: "毎度", reading: "まいど" }

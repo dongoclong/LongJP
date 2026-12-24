@@ -448,7 +448,6 @@ vocab:
   - { form: "一応", reading: "いちおう" }
   - { form: "一段", reading: "いちだん" }
   - { form: "一流", reading: "いちりゅう" }
-  - { form: "佚", reading: "いつ" }
   - { form: "一昨日", reading: "いっさくじつ" }
   - { form: "一昨年", reading: "いっさくねん" }
   - { form: "一斉", reading: "いっせい" }
@@ -537,7 +536,6 @@ vocab:
   - { form: "おおざっぱ", reading: "おおざっぱ" }
   - { form: "大通り", reading: "おおどおり" }
   - { form: "オートメーション", reading: "オートメーション" }
-  - { form: "ン", reading: "ン" }
   - { form: "オーバーコート", reading: "オーバーコート" }
   - { form: "大凡", reading: "おおよそ" }
   - { form: "お帰り", reading: "おかえり" }
@@ -621,7 +619,7 @@ vocab:
   - { form: "帰す", reading: "かえす" }
   - { form: "却って", reading: "かえって" }
   - { form: "代える", reading: "かえる" }
-  - { form: "反る", reading: "かえる" }
+  - { form: "返る", reading: "かえる" }
   - { form: "家屋", reading: "かおく" }
   - { form: "係わる", reading: "かかわる" }
   - { form: "書留", reading: "かきとめ" }
@@ -1131,7 +1129,7 @@ vocab:
   - { form: "定規", reading: "じょうぎ" }
   - { form: "上級", reading: "じょうきゅう" }
   - { form: "商業", reading: "しょうぎょう" }
-  - { form: "消極的", reading: "しょうきょくて" }
+  - { form: "消極的", reading: "しょうきょくてき" }
   - { form: "き", reading: "き" }
   - { form: "賞金", reading: "しょうきん" }
   - { form: "上下", reading: "じょうげ" }
@@ -1341,7 +1339,7 @@ vocab:
   - { form: "存じる", reading: "ぞんじる" }
   - { form: "存ずる", reading: "ぞんずる" }
   - { form: "損得", reading: "そんとく" }
-  - { form: "田ぼ", reading: "たんぼ" }
+  - { form: "田んぼ", reading: "たんぼ" }
   - { form: "だいいち", reading: "だいいち" }
   - { form: "退院", reading: "たいいん" }
   - { form: "大学院", reading: "だいがくいん" }

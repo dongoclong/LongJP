@@ -167,7 +167,7 @@ export function DashboardPage() {
   const levels = (coverage.data?.levels ?? []).filter(
     (l) => l.kanji.total + l.vocab.total + l.grammar.total > 0,
   );
-  // the first level (N5 → N3) with something still to learn
+  // the first level (N5 → N2) with something still to learn
   const studying = (
     levels.find((l) =>
       (['kanji', 'grammar', 'vocab'] as const).some((p) => l[p].learned < l[p].total),
