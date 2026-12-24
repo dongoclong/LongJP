@@ -181,7 +181,7 @@ Khác đúng 1 ký tự mà `given` là một từ có thật khác và không t
 | `vocab-recall` (nghĩa → gõ từ) | Cách viết + cách đọc | S4.3 trên cách đọc | Chấp nhận gõ kana thuần. Từ chỉ có kana: ô `kana` (gõ romaji) |
 | `grammar-cloze` | `accepted` trong YAML câu hỏi | `nearMiss` khai báo trong YAML (kèm gợi ý) → `grammar-near` | Không tự suy luận chia thể |
 | `grammar-contrast` | Như `grammar-cloze`, dùng các câu hỏi có `contrastWith` | Như trên | Câu hỏi hiện 2 mẫu dễ nhầm làm gợi ý, Long **gõ** mẫu đã chia vào chỗ trống |
-| `listening-dictation` | Câu gốc | Đổi cả hai về cách đọc (kuromoji) rồi tính tỉ lệ lỗi ký tự (CER) | CER ≤ 5% correct · ≤ 15% near (`dictation-minor`) · còn lại wrong. Luôn hiện so sánh khác biệt. **Từ chỉ có kana** (S5): ô `kana`, chấm như `vocab-reading` (S4.3), FE chấm trước được. Nghĩa hiện sau khi trả lời |
+| `listening-dictation` | Câu gốc | Đổi cả hai về cách đọc (kuromoji) rồi tính tỉ lệ lỗi ký tự (CER) | CER ≤ 5% correct · ≤ 15% near (`dictation-minor`) · còn lại wrong. Luôn hiện so sánh khác biệt. **Từ chỉ có kana** (S5): ô `kana`, chấm như `vocab-reading` (S4.3), FE chấm trước được. Cách viết của từ (エレベーター) và nghĩa hiện sau khi trả lời, **cả khi đúng** |
 | `phrase-recall` | `ja` + `accepted` (biến thể tự nhiên cùng văn phong) trong YAML phrase | Xem dưới bảng | Luôn hiện câu mẫu + so sánh khác biệt sau khi chấm |
 | `rule-question` | `accepted` trong YAML rule | S4.3 / S4.5 tùy kiểu | |
 | Trắc nghiệm (test) | Một đáp án đúng | Không có | Chấm ở cuối bài |
@@ -511,7 +511,7 @@ Kỹ thuật: `AiProvider` nhận dữ liệu qua kiểu `SafeText` (chỉ tạo
 | Kỳ nghỉ dài tối đa | 14 ngày | – |
 | Test kanji | 3 ngày học, 25 câu, 12 phút, ≥ 5 kanji (S10.2) | có |
 | Tốc độ đọc (TTS) | 1.0 | 0.75 / 1.0 / 1.25 |
-| Tự đọc to sau khi trả lời (Long chốt 2026-12-24) | Bật | Bật / tắt – Cài đặt hoặc nút loa trong phiên (phím `A`), lưu theo trình duyệt; câu điền chỗ trống đọc cả câu đã điền |
+| Tự đọc to sau khi trả lời (Long chốt 2026-12-24) | Bật | Bật / tắt – Cài đặt hoặc nút loa trong phiên (phím `A`), lưu theo trình duyệt; câu điền chỗ trống đọc cả câu đã điền; từ trùng cách viết đọc theo **cách đọc** (`speech` trong câu hỏi), không để máy tự đoán từ mặt chữ |
 | Quiz cuối buổi | 8–10 câu | có |
 | Ngưỡng mở thi thử | 80% đã học (cả 3 phần) | có |
 | `AI_DAILY_LIMIT` | 50 | có |

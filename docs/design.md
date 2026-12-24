@@ -211,7 +211,7 @@ Mọi phần tử chứa tiếng Nhật có `lang="ja"`.
 
 ```
 ┌──────────────────────────────────────────────┐
-│ [✕]  ▓▓▓▓▓▓▓░░░░░░░░░░░ (Matcha)     17/42    │
+│ [✕]  ▓▓▓▓▓▓▓░░░░░░░░░░░ (Matcha)  17/42 [loa] │
 │ ┌──────────────────────────────────────────┐ │
 │ │ (kanji)(N4)                              │ │  ← nhãn Sakura + nhãn viền
 │ │          ┌ 田字格 nét đứt ┐               │ │
@@ -239,6 +239,9 @@ Mọi phần tử chứa tiếng Nhật có `lang="ja"`.
 - **Một màn, không cuộn:** cao thẻ theo cao màn hình (`--card-h`), nên thẻ + ô nhập / 4 lựa chọn + kết quả + nút nằm gọn từ cao 640px trở lên. Màn máy tính thấp (< 760px): thẻ trắc nghiệm để lựa chọn **cạnh** thẻ. Điện thoại thấp: có kết quả thì trang tự cuộn vừa đủ để thấy.
 - **Không để lỡ đáp án vì bấm vội:** Enter đúp (< 400ms) hoặc giữ Enter không bỏ qua câu sai, không ăn mất lượt gõ lại của câu gần đúng, không đóng màn kết thúc hay màn chúc mừng. Câu đang chờ server chấm: Enter đợi có kết quả. Trả lời đúng thì Enter đi tiếp ngay.
 - **Không lộ đáp án:** thẻ mẹo và thẻ văn hóa chỉ hiện tên mẹo / tên bài học **sau** khi trả lời. Nghĩa dài chỉ hiện 3 nghĩa đầu.
+- **Câu nghe:** dưới ô nhập có link "Chưa nghe được – để câu nghe lại sau" (mọi câu nghe rời phiên, màn kết thúc ghi còn lại mấy câu). Máy không có giọng Nhật thì nói rõ ngay dưới thẻ. Trả lời xong luôn hiện **mặt chữ** của từ (to, như đáp án khi sai) + nghĩa, kể cả khi đúng.
+- **Tự đọc to** tiếng Nhật một lần sau mỗi câu đã chấm (không đọc khi "gần đúng" / "âm khác" – sẽ lộ đáp án); sang câu mới thì ngừng đọc. Nút loa 44px cạnh số đếm bật/tắt (phím `A`), loa gạch chéo = đang tắt.
+- **Từ trùng cách viết** (一日 いちにち / ついたち): thẻ cách đọc kèm nghĩa, thẻ nghĩa kèm cách đọc, ở dòng phụ dưới thẻ.
 - Mất mạng: báo "không lưu được" ở đúng câu đó (không bám sang câu sau), màn kết thúc ghi tổng số câu chưa lưu.
 - Trả lời sai: đáp án đúng hiện to (`text-2xl`, từ ngắn dùng Klee One) trong vùng kết quả, các cách viết/đọc khác cũng được nhận thì nhỏ và nhạt bên cạnh (có chữ hiếm); trả lời đúng: nền ô nhập Matcha nhạt.
 - Đang gõ thì cuối ô có nút tròn "Nộp" (đúng chỗ sẽ hiện dấu chấm) – điện thoại không cần phím Enter của bàn phím ảo.

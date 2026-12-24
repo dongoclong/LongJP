@@ -215,6 +215,20 @@ describe('StudySession – sound', () => {
     expect(said()).toEqual([]);
   });
 
+  it('a heard word shows how it is written, also after a right answer', async () => {
+    const coffee: QuestionDto = {
+      ...dictation,
+      inputMode: 'kana',
+      prompt: { text: '', audioText: 'コーヒー' },
+      check: { ...dictation.check, inputMode: 'kana', accepted: ['コーヒー'] },
+    };
+    setup([coffee], async () => graded({ result: 'correct', accepted: ['コーヒー'] }));
+    expect(screen.queryByText('コーヒー')).not.toBeInTheDocument();
+    type('こーひー');
+    await enter();
+    expect(screen.getByText('コーヒー')).toBeInTheDocument();
+  });
+
   it('no sound here: every listening card waits for another session', async () => {
     const kana: QuestionDto = {
       ...dictation,

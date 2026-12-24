@@ -37,9 +37,12 @@ describe('question text', () => {
     expect(say('vocab-reading', { text: '学校' }, ['がっこう'])).toBe('がっこう');
     expect(say('vocab-meaning', { text: '学校' }, ['a'], 'choice')).toBe('学校');
     // spelled like another word: the reading says which one
-    expect(say('vocab-meaning', { text: '一日', sub: 'ついたち' }, ['a'], 'choice')).toBe(
-      'ついたち',
-    );
+    expect(
+      speechText({
+        ...question('vocab-recall', { text: 'a' }, ['一日'], 'ime'),
+        speech: 'ついたち',
+      }),
+    ).toBe('ついたち');
     // the whole sentence, without the Vietnamese note
     expect(
       say(

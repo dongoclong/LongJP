@@ -642,13 +642,6 @@ function ResultArea({ question, store }: { question: QuestionDto; store: Session
   const cur = useStore(store, (s) => s.current);
   const graded = cur.phase === 'result';
 
-  // small phones: the buttons held at the bottom would cover it. Does nothing where it already shows.
-  useEffect(() => {
-    if (!graded) return;
-    const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    ref.current?.scrollIntoView?.({ block: 'nearest', behavior: still ? 'auto' : 'smooth' });
-  }, [graded]);
-
   const lateCorrection = useStore(store, (s) => s.lateCorrection);
   const saveError = useStore(store, (s) => s.saveError);
   const shown = cur.shown;
@@ -672,6 +665,26 @@ function ResultArea({ question, store }: { question: QuestionDto; store: Session
   if (cur.phase === 'result' && (shown?.kind === 'correct' || shown?.kind === 'wrong')) {
     const accepted = cur.outcome?.accepted ?? question.check.accepted;
     const [answer = '', ...others] = accepted;
+    // the word itself big, other accepted spellings small: some of them are rare
+    const word = (
+      <span key="answer" className="text-2xl leading-snug font-semibold">
+        {isJapanese(answer) ? (
+          <JapaneseText study={[...answer].length <= 6}>{answer}</JapaneseText>
+        ) : (
+          answer
+        )}
+        {others.length > 0 && (
+          <span className="text-base font-normal text-muted-foreground">
+            {' / '}
+            <JapaneseText>{others.join(' / ')}</JapaneseText>
+          </span>
+        )}
+      </span>
+    );
+    // heard, or typed in hiragana: how the word is written (エレベーター) has not been on screen yet
+    const unseen =
+      !!question.prompt.audioText ||
+      (question.cardType === 'vocab-recall' && question.inputMode === 'kana');
     if (cur.overridden) {
       lines.push(<strong className="font-semibold">{t.result.overridden}</strong>);
     } else if (shown.kind === 'correct') {
@@ -681,7 +694,7 @@ function ResultArea({ question, store }: { question: QuestionDto; store: Session
             {shown.secondTry ? t.result.secondTry : t.result.correct}
           </strong>
           {cur.easy && ` · ${t.result.easy}`}
-          {question.inputMode !== 'choice' && accepted.length > 1 && (
+          {question.inputMode !== 'choice' && accepted.length > 1 && !unseen && (
             <span className="text-muted-foreground">
               {' · '}
               <JapaneseText>{accepted.join(' / ')}</JapaneseText>
@@ -689,6 +702,7 @@ function ResultArea({ question, store }: { question: QuestionDto; store: Session
           )}
         </>,
       );
+      if (unseen) lines.push(word);
     } else if (question.inputMode === 'choice') {
       // the right row already has its ○
       lines.push(
@@ -707,20 +721,7 @@ function ResultArea({ question, store }: { question: QuestionDto; store: Session
           {' · '}
           {t.result.answer}:
         </>,
-        // the word itself big, other accepted spellings small: some of them are rare
-        <span key="answer" className="text-2xl leading-snug font-semibold">
-          {isJapanese(answer) ? (
-            <JapaneseText study={[...answer].length <= 6}>{answer}</JapaneseText>
-          ) : (
-            answer
-          )}
-          {others.length > 0 && (
-            <span className="text-base font-normal text-muted-foreground">
-              {' / '}
-              <JapaneseText>{others.join(' / ')}</JapaneseText>
-            </span>
-          )}
-        </span>,
+        word,
       );
     }
     const kanjiFoundations = (cur.outcome?.foundations ?? [])
@@ -748,6 +749,15 @@ function ResultArea({ question, store }: { question: QuestionDto; store: Session
   if (cur.corrected) lines.push(<span className="text-primary">{t.result.corrected}</span>);
   if (lateCorrection) lines.push(<span className="text-primary">{t.result.lateCorrection}</span>);
   if (saveError) lines.push(<span className="text-primary">⚠ {t.result.saveError}</span>);
+
+  // small phones: the buttons held at the bottom would cover it. Does nothing where it already shows.
+  // Again when lines are added: the answer of a sentence only comes back from the server.
+  const count = graded ? lines.length : 0;
+  useEffect(() => {
+    if (count === 0) return;
+    const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    ref.current?.scrollIntoView?.({ block: 'nearest', behavior: still ? 'auto' : 'smooth' });
+  }, [count]);
 
   return (
     <div

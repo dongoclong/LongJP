@@ -8,7 +8,7 @@
 
 - **Milestone:** M8 – Đánh bóng UI/UX (Long yêu cầu 2026-12-24). M7 đã merge (PR #26), còn chờ Long duyệt nội dung. M9 (từ ghép nhầm, Read-aloud, thi thử, N5/N3…) Long **hoãn** 2026-12-24.
 - **Branch:** `m8-ui-polish` – một PR, mỗi mục một commit. Long: "bạn hãy lên ý tưởng và cải thiện nó" → agent tự chọn chi tiết, ghi vào design.md.
-- **Bước đang làm:** P7 – ba đề xuất từ lần dùng thử (Long duyệt 2026-12-24): server (`content-index`, `cards`, `questions`, `reviews`, `unlock`) → web (phiên ôn, cài đặt giọng đọc) → test. Specs đã ghi xong.
+- **Bước đang làm:** không có – P1–P7 xong, đã push. Chờ Long mở và merge PR `m8-ui-polish` → `main`.
 - **Bước tiếp theo:** Long merge PR rồi chọn việc tiếp (M9 đang hoãn; hoặc duyệt nháp để M7 đạt "Xong khi"). Không tự sang M9.
 
 ## Kế hoạch của bước/task hiện tại
@@ -19,7 +19,7 @@
 - [x] P4 Các tab còn lại (một bề ngang, khối trắng, 2 cột)
 - [x] P5 Soát + test
 - [x] P6 Dùng thử như người học, sửa chỗ hỏng / khó chịu
-- [ ] P7 Ba đề xuất (specs S4.4, S5, S12) → Long mở PR
+- [x] P7 Ba đề xuất (specs S4.4, S5, S12) → Long mở PR
 
 ## Trạng thái code
 
@@ -29,7 +29,7 @@
 - `scripts/` giờ là package `@nihongo/scripts` trong workspace (có typecheck + vitest riêng); `@nihongo/shared/content` = zod schema YAML.
 - `packages/db`: migration user.db ở `packages/db/migrations/0000_user_db.sql` (**đã commit → không sửa**, đổi schema thì `pnpm db:generate` sinh file mới); `content-sql/schema.sql` sinh lại được. `better-sqlite3` được phép build trong `pnpm-workspace.yaml`.
 - `pnpm content:build` hiện ~1 phút (vacuum chiếm phần lớn), `content.db` ~145 MB. Tra tiếng Anh (FTS trên gloss) xếp hạng còn kém – để M6 (Mining).
-- **Kiểm tra lần cuối:** 2026-12-24 trên Windows, nhánh `m8-ui-polish`: lint/typecheck xanh, 447 test (shared 71, db 12, web 71, api 211, scripts 82), e2e 9 luồng xanh. M8 không có migration mới; `/api/dashboard` thêm `reviews.doneToday`, câu hỏi thêm `level`.
+- **Kiểm tra lần cuối:** 2026-12-24 trên Windows, nhánh `m8-ui-polish`: lint/typecheck xanh, 459 test (shared 72, db 12, web 76, api 217, scripts 82), e2e 9 luồng xanh. M8 không có migration mới; `/api/dashboard` thêm `reviews.doneToday`, câu hỏi thêm `level`, `speech`. Lần khởi động đầu sau P7: thẻ `vocab-reading` của từ chỉ có kana bị `suspended`, thẻ nghe được tạo thêm (tính vào quota thẻ mới). `golden.test.ts` chạy ca nghe chép với `inputMode: 'ime'` như app (file YAML không đổi). Chưa thử: macOS, điện thoại thật, IME thật.
 
 ## Đang chờ Long
 

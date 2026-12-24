@@ -35,6 +35,8 @@ export interface Question {
   cardType: CardType;
   inputMode: InputMode;
   prompt: QuestionPrompt;
+  /** Read aloud after the answer, for a word spelled like another one (S4.4). */
+  speech?: string;
   /** Options for `choice` cards, in display order. */
   choices?: string[];
   /** Grading input without `given` – for grading on the web app first. */
@@ -195,10 +197,11 @@ function questionBody(ctx: ServiceContext, card: CardRef): Omit<Question, 'rules
       .flatMap((id) => getVocab(ctx, id)?.readings ?? [])
       .filter((r) => !v.readings.includes(r));
     const twins = twinReadings.length > 0;
+    const word = { ...base, ...(twins && { speech: v.reading }) };
     switch (t) {
       case 'vocab-reading':
         return {
-          ...base,
+          ...word,
           inputMode: 'kana',
           prompt: { text: v.form, ...(twins && { sub: meaning }) },
           check: {
@@ -212,11 +215,11 @@ function questionBody(ctx: ServiceContext, card: CardRef): Omit<Question, 'rules
         // synonyms count only alongside a reviewed meaning (S4.4)
         const vi = v.meaningsVi ? [...v.meaningsVi, ...(v.synonymsVi ?? [])] : null;
         const q = meaningQuestion(ctx, card, v.form, vi, v.meaningsEn);
-        return { ...base, ...q, prompt: { ...q.prompt, ...(twins && { sub: v.reading }) } };
+        return { ...word, ...q, prompt: { ...q.prompt, ...(twins && { sub: v.reading }) } };
       }
       case 'vocab-writing':
         return {
-          ...base,
+          ...word,
           inputMode: 'ime',
           prompt: { text: v.reading, sub: meaning },
           check: {
@@ -228,7 +231,7 @@ function questionBody(ctx: ServiceContext, card: CardRef): Omit<Question, 'rules
         };
       case 'vocab-recall':
         return {
-          ...base,
+          ...word,
           inputMode: kanaWord ? 'kana' : 'ime',
           prompt: { text: meaning },
           check: {
@@ -240,7 +243,7 @@ function questionBody(ctx: ServiceContext, card: CardRef): Omit<Question, 'rules
         };
       default:
         return {
-          ...base,
+          ...word,
           inputMode: kanaWord ? 'kana' : 'ime',
           // the spelling gives the voice the right accent, but only the reading tells twins apart
           prompt: { text: '', audioText: twins ? v.reading : v.form, sub: meaning },

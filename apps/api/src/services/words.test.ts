@@ -9,7 +9,7 @@ import { createTestContext, EXAMPLE_CONTENT, item, vocabRow } from '../test-supp
 import { openExtraCards } from './cards';
 import { getItemDetail } from './items';
 import { completeLesson } from './lessons';
-import { answerCard, dueReviews } from './reviews';
+import { answerCard, dueReviews, questionsForCards } from './reviews';
 import { CARD_STATE, newSrsState } from './srs';
 import { onServerStart } from './startup';
 import { solidItemIds, syncItemProgress } from './unlock';
@@ -150,13 +150,22 @@ describe('words spelled the same (S4.4)', () => {
   it('the meaning card shows the reading, and the voice reads the reading', () => {
     const ctx = words();
     completeLesson(ctx, [FIRST, 'v:9000003']);
-    expect(question(ctx, `${FIRST}#vocab-meaning`)?.prompt).toEqual({
-      text: '一日',
-      sub: 'ついたち',
+    expect(question(ctx, `${FIRST}#vocab-meaning`)).toMatchObject({
+      prompt: { text: '一日', sub: 'ついたち' },
+      speech: 'ついたち',
     });
+    // meaning → 一日 as well: the spelling alone would be read いちにち
+    const recall = `${FIRST}#vocab-recall`;
+    expect(questionsForCards(ctx, [recall])).toEqual([]);
+    solidify(ctx, FIRST);
+    expect(openExtraCards(ctx)).toEqual([`${FIRST}#vocab-writing`]);
+    solidify(ctx, FIRST);
+    expect(openExtraCards(ctx)).toContain(recall);
+    expect(questionsForCards(ctx, [recall])[0]?.speech).toBe('ついたち');
     expect(getItemDetail(ctx, FIRST)?.vocab?.speech).toBe('ついたち');
     // 会議 has no twin: nothing extra
-    expect(question(ctx, 'v:9000003#vocab-meaning')?.prompt).toEqual({ text: '会議' });
+    const plain = question(ctx, 'v:9000003#vocab-meaning');
+    expect([plain?.prompt, plain?.speech]).toEqual([{ text: '会議' }, undefined]);
     expect(getItemDetail(ctx, 'v:9000003')?.vocab?.speech).toBe('会議');
   });
 });

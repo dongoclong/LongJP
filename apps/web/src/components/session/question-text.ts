@@ -22,16 +22,15 @@ const NOTE = /[（(][^）)]*[）)]/g;
 
 /** Read aloud after the answer: the word, or the whole sentence with its blank filled in. */
 export function speechText(q: QuestionDto): string | null {
-  const { text, sub, audioText } = q.prompt;
+  const { text, audioText } = q.prompt;
   if (audioText) return audioText;
+  if (q.speech) return q.speech;
   const answer = q.check.accepted[0] ?? '';
   switch (q.cardType) {
     case 'grammar-cloze':
     case 'grammar-contrast':
       return text.replace(NOTE, '').replace(BLANK, answer);
     case 'vocab-meaning':
-      // the reading comes with words that are spelled like another one
-      return sub && isJapanese(sub) ? sub : text;
     case 'kanji-meaning':
     case 'vocab-writing':
       return text;

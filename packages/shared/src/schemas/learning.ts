@@ -43,6 +43,8 @@ export const questionSchema = z.object({
     asking: z.enum(['on', 'kun']).optional(),
     audioText: z.string().optional(),
   }),
+  /** Read aloud after the answer, for a word spelled like another one: its reading (S4.4). */
+  speech: z.string().optional(),
   choices: z.array(z.string()).optional(),
   check: checkInputSchema,
   questionId: z.string().optional(),
