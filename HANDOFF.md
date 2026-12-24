@@ -6,20 +6,22 @@
 
 ## Đang làm
 
-- **Milestone:** M8 – Đánh bóng UI/UX (Long yêu cầu 2026-12-24). M7 đã merge (PR #26), còn chờ Long duyệt nội dung. M9 (từ ghép nhầm, Read-aloud, thi thử, N5/N3…) Long **hoãn** 2026-12-24.
-- **Branch:** `m8-ui-polish` – một PR, mỗi mục một commit. Long: "bạn hãy lên ý tưởng và cải thiện nó" → agent tự chọn chi tiết, ghi vào design.md.
-- **Bước đang làm:** không có – P1–P7 xong, đã push. Chờ Long mở và merge PR `m8-ui-polish` → `main`.
-- **Bước tiếp theo:** Long merge PR rồi chọn việc tiếp (M9 đang hoãn; hoặc duyệt nháp để M7 đạt "Xong khi"). Không tự sang M9.
+- **Milestone:** duyệt nội dung nháp (chốt M7) → rồi **M9 – Hoàn thiện**. M8 đã merge (PR #27, 2026-12-24).
+- **Long giao 2026-12-24:** "bạn đứng làm giáo viên tiếng nhật rồi xem sửa xong tự duyệt => sau đó làm M9 đi" → Claude **được phép** soát, sửa và đặt `reviewed: true` thay Long cho nội dung `ai-draft` hiện có (giữ `source: ai-draft`; đầu file ghi "Claude duyệt thay Long 2026-12-24"). Phải **đọc từng mục**, mục nào không chắc thì để `false` và liệt kê cho Long.
+- **Branch:** `m9-finish` – một PR, mỗi file/mục một commit.
+- **Bước đang làm:** D1.
+- **Bước tiếp theo:** D2…, xong hết D → M9.
 
 ## Kế hoạch của bước/task hiện tại
 
-- [x] P1 Nền: 和柄, nav/thanh chọn trượt, chuyển trang, tải sẵn, `Kbd`
-- [x] P2 Hôm nay: vòng tiến độ + dải tuần (`reviews.doneToday` trong `/api/dashboard`)
-- [x] P3 Phiên ôn/học + màn kết thúc
-- [x] P4 Các tab còn lại (một bề ngang, khối trắng, 2 cột)
-- [x] P5 Soát + test
-- [x] P6 Dùng thử như người học, sửa chỗ hỏng / khó chịu
-- [x] P7 Ba đề xuất (specs S4.4, S5, S12) → Long mở PR
+Duyệt (đọc hết → sửa → `reviewed: true` → `content:validate` → commit):
+- [ ] D1 Nghĩa Việt N5 (653), N4 (620), N3 (1638)
+- [ ] D2 Ngữ pháp N5 (124), N4 (86), N3 (120)
+- [ ] D3 Mẫu câu tình huống N5/N4/N3 (330) + BrSE (77)
+- [ ] D4 Mẹo N5/N4/N3 (41)
+- [ ] D5 Câu hỏi JLPT N4 (82), bài đọc (12)
+- [ ] D6 Văn hóa (19), đề viết/email/nhập vai/dịch (31)
+- [ ] D7 `pnpm content:build --accept-ids`, thử đề thi N4 đầy đủ (M7 "Xong khi")
 
 ## Trạng thái code
 
