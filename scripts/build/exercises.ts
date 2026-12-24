@@ -6,14 +6,14 @@
  * words (jpn_indices headwords matched to built vocab, one-kana particles skipped); a sentence with a kanji word outside the
  * built levels, or without an index line, is left out.
  */
-import type { ExerciseKind, JlptLevel, Register, Track } from '@nihongo/shared';
+import type { ContentExerciseKind, JlptLevel, Register, Track } from '@nihongo/shared';
 import type { ExerciseContent } from '@nihongo/shared/content';
 import { levelRank, pad } from './model';
 import { parseIndexLine, SENTENCE_LIMITS } from './sentences';
 
 export interface ExerciseRow {
   id: string;
-  kind: ExerciseKind;
+  kind: ContentExerciseKind;
   jlptLevel: JlptLevel | null;
   register: Register;
   tracks: Track[];
@@ -140,7 +140,9 @@ export function authoredExercises(list: ExerciseContent[]): ExerciseRow[] {
             ? { terms: x.terms }
             : x.kind === 'roleplay' && x.roleplay
               ? { ...x.roleplay }
-              : null,
+              : x.kind === 'present'
+                ? { facts: x.facts ?? [], checklist: x.checklist ?? [] }
+                : null,
       sortKey: `${levelRank(x.jlptLevel)}-a-${pad(i)}`,
       reviewed: x.reviewed,
       source: x.source,

@@ -32,8 +32,16 @@ function mergedProgress(from: Progress, to: Progress | undefined): Omit<Progress
 }
 
 function moveItem(tx: Tx, from: string, to: string): void {
-  const { itemProgress, cards, reviewLogs, testAnswers, shadowingLogs, userItems, cultureReads } =
-    userSchema;
+  const {
+    itemProgress,
+    cards,
+    reviewLogs,
+    testAnswers,
+    shadowingLogs,
+    userItems,
+    cultureReads,
+    readAloudAttempts,
+  } = userSchema;
 
   const progress = (id: string) =>
     tx.select().from(itemProgress).where(eq(itemProgress.itemId, id)).get();
@@ -68,6 +76,10 @@ function moveItem(tx: Tx, from: string, to: string): void {
       .run();
     tx.delete(cultureReads).where(eq(cultureReads.storyId, from)).run();
   }
+  tx.update(readAloudAttempts)
+    .set({ passageId: to })
+    .where(eq(readAloudAttempts.passageId, from))
+    .run();
   tx.update(shadowingLogs).set({ itemId: to }).where(eq(shadowingLogs.itemId, from)).run();
   const personal = (id: string) =>
     tx.select().from(userItems).where(eq(userItems.itemId, id)).get();

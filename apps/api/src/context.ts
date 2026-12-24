@@ -8,6 +8,7 @@ import {
   migrateUserDb,
   openContentDb,
   openUserDb,
+  recordingsDir,
   type UserDb,
   userDbPath,
 } from '@nihongo/db';
@@ -32,6 +33,8 @@ export interface ServiceContext {
    * phrase-recall (S4.4). Until then sentences are compared as written.
    */
   sentenceReading?: (text: string) => string;
+  /** Folder of the read-aloud recordings (specs.md S21); unset = recordings are not stored. */
+  recordingsDir?: string;
 }
 
 export function createServiceContext(
@@ -58,5 +61,7 @@ export function openServiceContext(config: Config): ServiceContext {
   const content = openContentDb(contentDbPath(env));
   const user = openUserDb(userDbPath(env));
   migrateUserDb(user.db);
-  return createServiceContext({ content, user }, config);
+  const ctx = createServiceContext({ content, user }, config);
+  ctx.recordingsDir = recordingsDir(env);
+  return ctx;
 }

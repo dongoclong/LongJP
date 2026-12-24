@@ -277,7 +277,7 @@ Thứ tự trên thẻ từ vựng (specs S20 ý 3): chữ học (Klee One) + c�
 - **Stats:** khối Kihada tóm tắt trên cùng (số câu đúng + vòng %); hai cột khối trắng: mẹo (yếu nhất ở trên), lỗi lặp lại | kỹ năng, cấp, dạng câu; cuối trang là độ phủ mỗi cấp một khối. Thanh ngang bo tròn, nhãn và số ở trên thanh.
 - **Chuỗi ngày:** thẻ tem tháng bên trái, cấp bậc và vé nghỉ phép bên phải.
 - **Đọc hiểu:** bài đọc bên trái (đứng yên khi cuộn câu hỏi), câu hỏi bên phải từ 1024px; mobile xếp dọc.
-- **Speaking / Read-aloud:** văn bản ở giữa trong mặt giấy trắng, nút ghi âm tròn lớn nền Sakura đậm (giữ Space để nói), sóng âm một màu Sakura.
+- **Speaking / Read-aloud:** văn bản ở giữa trong mặt giấy trắng, nút ghi âm tròn lớn nền Sakura đậm (`Space`: bắt đầu / câu sau / xong), sóng âm một màu Sakura. Câu đang đọc có nền màu tab, câu khác mờ đi; từ máy nghe sai: nền Kihada nhạt + gạch chân (không dùng Shu – đây không phải dấu chấm).
 - **Test trắc nghiệm:** giống Review nhưng 4 lựa chọn là 4 hàng trắng bo `radius-md` có số 1–4 bên trái; đồng hồ đếm ngược là chip góc phải trên (đổi sang Kihada khi còn < 20% thời gian). **Không** hiện ○△× từng câu – chỉ chấm ở màn kết quả. Thi thử đầy đủ: đồng hồ của **phần đang làm**; giữa hai phần là màn nghỉ căn giữa (tên phần sắp tới, số câu, số phút, các phần đã xong) với một nút chính.
 - **Kết quả test:** điểm từng phần là thanh ngang có vạch điểm sàn và điểm đỗ; dưới là xu hướng các lần trước (`TrendLine`: đường 2px một màu Kihada đậm, chấm 8px bấm được, vạch điểm đỗ nét đứt có nhãn, chỉ ghi số ở điểm cuối, rê chuột/focus hiện ngày + điểm), rồi danh sách câu sai.
 - **Culture:** như trang truyện ngắn trong khối trắng: tiêu đề, đoạn truyện, câu thoại Nhật Noto Sans JP lớn hơn, khối "Bài học" nền Sora nhạt.

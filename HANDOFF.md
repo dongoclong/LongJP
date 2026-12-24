@@ -9,7 +9,7 @@
 - **Milestone:** duyệt nội dung nháp (chốt M7) → rồi **M9 – Hoàn thiện**. M8 đã merge (PR #27, 2026-12-24).
 - **Long giao 2026-12-24:** "bạn đứng làm giáo viên tiếng nhật rồi xem sửa xong tự duyệt => sau đó làm M9 đi" → Claude **được phép** soát, sửa và đặt `reviewed: true` thay Long cho nội dung `ai-draft` hiện có (giữ `source: ai-draft`; đầu file ghi "Claude duyệt thay Long 2026-12-24"). Phải **đọc từng mục**, mục nào không chắc thì để `false` và liệt kê cho Long.
 - **Branch:** `m9-finish` – một PR, mỗi file/mục một commit.
-- **Bước đang làm:** E4 Read-aloud 3 cấp (business 9.2, specs S13) – tab mới ở `/speaking`, `apps/api/src/services/read-aloud.ts`, bảng `read_aloud_attempts` đã có.
+- **Bước đang làm:** E4 Read-aloud 3 cấp (specs **S21**): API xong (`services/read-aloud*.ts`, `recordings.ts`, `ai-call.ts`, `routes/read-aloud.ts`, test xanh). Đang làm web: tab "Đọc to" ở `/speaking` (`features/speaking/components/read-aloud/`, `lib/recorder.ts`), Cài đặt → Bản ghi âm, đề cấp 3 `content/exercises/present.yaml`, e2e.
 - **Bước tiếp theo:** E4 → E5 (câu hỏi N5, N3, N2) → E6. Long nhắc lại 2026-12-24: "ko cần tôi acpt, cứ auto chủ động làm" → không dừng xin xác nhận từng bước.
 
 ## Kế hoạch của bước/task hiện tại

@@ -96,6 +96,8 @@ export const EXERCISE_KINDS = [
   'roleplay',
 ] as const;
 export type ExerciseKind = (typeof EXERCISE_KINDS)[number];
+/** Kinds in content/exercises: `present` is spoken, not written – Read-aloud level 3 (specs.md S21). */
+export type ContentExerciseKind = ExerciseKind | 'present';
 
 /** specs.md S5 – `core` cards decide when an item is solid (S1.2). */
 export const CARD_TYPES = {

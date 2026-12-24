@@ -3,7 +3,7 @@
  * No incremental migrations: `pnpm db:generate` writes content-sql/schema.sql from this file.
  * JSON columns hold arrays/objects; IDs are stable strings (§4.3), never SQLite rowids.
  */
-import type { ExerciseKind, JlptLevel, Register, RuleType, Track } from '@nihongo/shared';
+import type { ContentExerciseKind, JlptLevel, Register, RuleType, Track } from '@nihongo/shared';
 import { index, integer, primaryKey, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 
 const json = <T>(name: string) => text(name, { mode: 'json' }).$type<T>();
@@ -200,7 +200,7 @@ export const exercises = sqliteTable(
   'exercises',
   {
     id: text('id').primaryKey(),
-    kind: text('kind').$type<ExerciseKind>().notNull(),
+    kind: text('kind').$type<ContentExerciseKind>().notNull(),
     jlptLevel: text('jlpt_level').$type<JlptLevel | null>(),
     register: text('register').$type<Register>().notNull(),
     tracks: json<Track[]>('tracks').notNull(),
@@ -212,7 +212,7 @@ export const exercises = sqliteTable(
     sourceJa: text('source_ja'),
     /** Model answers for self-grading when AI is off (S7.1); empty → the exercise needs AI. */
     modelAnswers: json<string[]>('model_answers').notNull(),
-    /** Kind-specific: email checklist, role-play scenario (roles, opening line, model turns). */
+    /** Kind-specific: email checklist, role-play scenario (roles, opening line, model turns), facts + checklist of a presentation. */
     data: json<Record<string, unknown>>('data'),
     sortKey: text('sort_key').notNull(),
     reviewed: bool('reviewed').notNull(),

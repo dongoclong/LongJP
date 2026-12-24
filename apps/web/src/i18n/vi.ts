@@ -989,6 +989,7 @@ export const vi = {
       models: 'Đáp án mẫu',
       terms: 'Thuật ngữ',
       checklist: 'Cần có',
+      facts: 'Dữ kiện',
       prompt: 'Đề',
       situation: 'Tình huống',
       sentence: 'Câu',

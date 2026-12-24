@@ -356,7 +356,7 @@ Cách server áp dụng migration (2026-12-24): build chép các cặp `from →
 
 | Tình huống | Hành vi |
 |---|---|
-| `AI_ENABLED=false` | Bài cần AI (dịch, chuyển văn phong, email, nhập vai, Speaking, Read-aloud cấp 2–3, bot cấp 3) **vẫn hiện** nhưng ở chế độ **tự chấm**: Long làm bài → app hiện đáp án mẫu (có trong YAML) → Long tự đánh giá Tốt/Tạm/Chưa → map sang `Good`/`Hard`/`Again`. Bài không có đáp án mẫu → ẩn khỏi hàng đợi, ghi chú "cần AI" |
+| `AI_ENABLED=false` | Bài cần AI (dịch, chuyển văn phong, email, nhập vai, Speaking, Read-aloud cấp 2–3, bot cấp 3) **vẫn hiện** nhưng ở chế độ **tự chấm**: Long làm bài → app hiện đáp án mẫu (có trong YAML) → Long tự đánh giá Tốt/Tạm/Chưa → map sang `Good`/`Hard`/`Again`. Bài không có đáp án mẫu → ẩn khỏi hàng đợi, ghi chú "cần AI". Riêng Read-aloud tự chấm bằng checklist (S21) |
 | Chạm `AI_DAILY_LIMIT` | Như trên (tự chấm) + thông báo "Hết lượt AI hôm nay, mở lại lúc 04:00". Không chặn phần còn lại của app |
 | Lỗi mạng / timeout (`AI_TIMEOUT_MS`, mặc định 20000) | Thử lại 1 lần; vẫn lỗi → tự chấm. **Bài làm của Long luôn được lưu trước khi gọi AI**, không bao giờ mất |
 | AI trả kết quả sai định dạng | Kiểm tra bằng zod; sai → coi như lỗi, tự chấm |
@@ -525,6 +525,7 @@ Kỹ thuật: `AiProvider` nhận dữ liệu qua kiểu `SafeText` (chỉ tạo
 | `AI_DAILY_LIMIT` | 50 | có |
 | `AI_TIMEOUT_MS` | 20000 | có |
 | Im lặng khi ghi âm | 8 giây | – |
+| Bản ghi âm giữ lại (S21) | 3 lần gần nhất mỗi bài | 0–10 (Cài đặt) |
 | CER nghe chép | ≤ 5% đúng, ≤ 15% gần đúng | – |
 | CER `phrase-recall` (gần đúng) | ≤ 10% | – |
 | Số lần trả lời tối thiểu để tính "mẹo yếu" | 5 lần / 7 ngày | – |
@@ -671,7 +672,7 @@ Long chốt 2026-12-07 (brse-competency mục 6):
 - **AI tắt / hết lượt / lỗi:** hiện bản dịch mẫu (+ thuật ngữ) → tự chấm Tốt/Tạm/Chưa.
 
 **Chi tiết G8a – Shadowing** (mặc định agent chọn 2026-12-20, Long đổi được):
-- Màn **Nói** (`/speaking`, phím `g n`, một mục trên thanh điều hướng – design.md §5.1 "Nói") có tab **Shadowing** và **Buổi nói thật**; Nói với AI, Read-aloud thêm tab sau.
+- Màn **Nói** (`/speaking`, phím `g n`, một mục trên thanh điều hướng – design.md §5.1 "Nói") có tab **Shadowing** và **Buổi nói thật**; Nói với AI (S19 c) và Đọc to (S21) thêm tab sau.
 - **Câu luyện:** (1) câu ví dụ Tatoeba của từ đã học (`status ∈ {learning, learned}`); (2) item cá nhân `u:` đã có câu đúng (S13). Không cần micro, không chấm tự động, không AI.
 - **Phiên:** 10 câu (`settings.shadowingPerSession`, 5–30), mỗi câu một lần. Thứ tự: câu có lần tự chấm gần nhất là **Chưa** → câu chưa luyện bao giờ (theo thứ tự học của từ) → **Tạm** → **Tốt** (luyện lâu nhất trước).
 - **Một câu:** câu tiếng Nhật giữa màn (furigana khi có, `H`), nghĩa tiếng Việt nếu có. Tự phát giọng đọc khi hiện câu; `R` nghe lại; `S` đổi tốc độ 0.75 → 1.0 → 1.25 (cùng phím, cùng lựa chọn tốc độ với Review/Settings); `1`/`2`/`3` = Tốt/Tạm/Chưa → ghi `shadowing_logs` (`item_id` = ID câu `s:…` hoặc `u:…`) → câu tiếp; `Esc` thoát. Không có giọng ja-JP → hiện hướng dẫn, vẫn tự chấm được.
@@ -785,3 +786,41 @@ Long đồng ý 5 ý 2026-12-23 ("5 ý oke, triển khai đi"). Chỉ hiển th�
 - **(4) Số "mục mới" trên Dashboard:** số to là **cỡ lô tiếp theo** (S5.2), nhãn "mục mới · lô tiếp theo"; số mục đang mở chờ học (`available`) hiện chữ nhỏ ("còn 1589 mục chờ học"). Hết quota / hết mục → số to là 0 kèm lý do như cũ.
 - **(5) Nhắc duyệt nội dung trên Dashboard:** máy có `content/` (Mac dev, S19) và còn nháp → một dòng "Chờ duyệt: 124 ngữ pháp · 18 mẹo · …" (chỉ loại có nháp, đếm như màn Duyệt nội dung), bấm mở `/content-review`. Không có `content/` (máy ảo) hoặc hết nháp → ẩn dòng.
 - **(6) Vòng ngày + dải tuần trên Dashboard (M8, 2026-12-24, mặc định agent chọn):** vòng quanh Ryū-chan = `doneToday / (doneToday + dueNow)`; `doneToday` = số **thẻ khác nhau** đã trả lời trong ngày học (Review + quiz của Lesson) mà không đến hạn lại – thẻ sai đang chờ hỏi lại chưa tính là xong. Dải tuần thứ Hai → Chủ nhật dùng dữ liệu thẻ tem (S3): 龍 đã học, 休 dùng vé, 暇 kỳ nghỉ, vòng nét đứt = hôm nay chưa học.
+
+---
+
+## S21. Đọc to & trình bày (Read-aloud, M9)
+
+Business 9.2. Tab **Đọc to** ở màn Nói (`/speaking`), 3 cấp. Chi tiết là mặc định agent chọn 2026-12-24 (Long: "cứ auto chủ động làm"), Long đổi được. Không có thẻ FSRS, không tính vào chuỗi ngày học (như Shadowing).
+
+**Cấp 1 – Đọc to theo bản (音読)**
+- **Bài:** bài đọc `content/passages/` (`reading`) và đoạn Nhật của đề dịch Nhật → Việt tự soạn (`content/exercises/translate-ja.yaml`: spec, email, ticket, biên bản) – chỉ mục `reviewed: true`. Câu Tatoeba không dùng ở đây (đã có Shadowing).
+- **Furigana** (tùy chọn, `H`): cách đọc do kuromoji tách trên máy chủ, ghi rõ "máy tách – tên riêng có thể sai". Số và chữ đếm đứng sau số **không** hiện cách đọc (máy hay đọc sai: 3日, 四時).
+- **Đọc:** bài chia theo câu (xuống dòng, 。！？). `Space` bắt đầu ghi → đọc câu đang sáng → `Space` sang câu sau → câu cuối `Space` là xong. Nhờ vậy bản ghi tách theo câu, nghe lại xen kẽ được. `R` nghe giọng mẫu cả bài, bấm một câu để nghe câu đó.
+- **% khớp** (máy chủ chấm): so **âm đọc** của chữ nhận dạng với âm đọc của bản gốc (kuromoji, theo cách phát âm: は trợ từ = わ, おう = おお), nên 下さい/ください, 二時/2時 không bị tính sai. Một từ đúng khi mọi âm của nó khớp liền nhau; % = số âm của các từ đúng / tổng số âm. Dấu câu, ký hiệu, chữ Latin **không chấm**. Từ không khớp tô nền Kihada + gạch chân, kèm "máy nghe thành …" theo câu.
+- **Tốc độ** = thời gian giọng mẫu 1.0x / thời gian Long đọc (không tính im lặng đầu và cuối). Giọng mẫu đã nghe → lấy thời gian đo thật; chưa nghe → ước lượng 300 chữ/phút.
+- **Ngắt lâu:** số lần im lặng ≥ 2 giây giữa bài.
+- **Nghe lại:** từng câu – bản của mình, giọng mẫu, hoặc xen kẽ cả bài (mẫu → mình).
+- Câu khớp < 80% → đề xuất thêm vào hàng ôn.
+
+**Cấp 2 – Đọc rồi trình bày lại**
+- Cùng các bài của cấp 1. Đọc thầm có giờ (200 chữ/phút, từ 1 đến 5 phút; xong sớm bấm `Enter`) → ẩn bài → nói lại cho **khách hàng** (tiếng Nhật) hoặc cho **team** (tiếng Việt); chọn trước khi đọc.
+- 3 ý kiểm tra cố định: đủ ý chính · không sai số liệu/ngày/tên · đúng văn phong với người nghe.
+- Đáp án mẫu: cho khách → chính bài gốc; cho team → bản dịch/tóm tắt tiếng Việt đã duyệt.
+
+**Cấp 3 – Trình bày theo tình huống**
+- Đề ở `content/exercises/present.yaml` (`kind: present`): tình huống, dữ kiện (`facts`), checklist, bài nói mẫu. Đề do agent soạn → chưa duyệt thì không hiện (S8.2).
+- 1 phút chuẩn bị (xong sớm bấm `Enter`) → nói 1–2 phút. Độ dài hợp lý = 45–150 giây, chỉ nhắc, không trừ điểm.
+
+**Chung cấp 2–3**
+- Nói xong hiện chữ đã nhận dạng để **sửa trước khi gửi** (R13). Tự dừng sau 3 phút.
+- AI bật và còn lượt: AI đánh dấu từng ý trong checklist, nhận xét, câu tự nhiên hơn (cho team bằng tiếng Việt thì không có câu Nhật để thêm). AI tắt/hết lượt/lỗi, hoặc không có chữ: hiện đáp án mẫu + checklist, Long tự tích ý đã nói được. Điểm = số ý đạt / tổng số ý. Tự chấm bằng checklist thay cho nút Tốt/Tạm/Chưa của S7.1 (đủ ý = Tốt, từ một nửa = Tạm, ít hơn = Chưa).
+- Bài làm lưu trước khi gọi AI (S7.1). AI chỉ nhận chữ + nội dung đã duyệt trong `content/` (S11).
+
+**Bản ghi âm:** lưu ở `data/recordings/<id lần làm>/` trên máy chủ của Long, không gửi đi đâu (S11), không nằm trong backup. Giữ **3 lần gần nhất mỗi bài** (Cài đặt: 0–10, 0 = không lưu); Cài đặt có nút xóa hết. Lần cũ hơn bị xóa file, điểm vẫn giữ.
+
+**Thiếu micro/nhận dạng (S7.2):** không có nhận dạng → vẫn ghi âm, nghe lại, tốc độ, ngắt; không có % khớp. Không có micro (http qua IP LAN, từ chối quyền) → cấp 1 chỉ còn nghe mẫu và tự đọc, cấp 2–3 gõ. Không nghe thấy gì trong 8 giây đầu → dừng ghi, nhắc nói lại (im lặng giữa chừng để suy nghĩ thì không dừng). Chrome Android không cho ghi âm và nhận dạng cùng lúc: nhận dạng rỗng → coi như không có nhận dạng.
+
+**Lịch sử:** mỗi cấp một đường xu hướng 10 lần gần nhất; trong bài có các lần trước (ngày, điểm, tốc độ, nghe lại nếu còn bản ghi).
+
+**Đề xuất vào hàng ôn (S13):** origin `read-aloud`, Long bấm từng câu, sửa được; tình huống trên thẻ = "Đọc to: <tên bài>" (cấp 1) hoặc tên đề; câu do AI sửa mang nhãn "AI gợi ý".

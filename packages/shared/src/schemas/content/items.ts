@@ -310,11 +310,13 @@ export type PassageContent = z.infer<typeof passageSchema>;
  *   `modelAnswers` optional (none → the exercise needs AI, S7.1).
  * - roleplay: a typed conversation; AI plays `roleplay.aiRole` and opens with `opening`;
  *   `turns[].modelJa` = a model reply for Long's n-th turn (self-grading when AI is off).
+ * - present (S21 level 3): speak for 1–2 minutes from the situation in `promptVi` and the `facts`;
+ *   `checklist` = what a good talk does; `modelAnswers` ≥ 1 = a model talk.
  */
 export const exerciseSchema = z
   .strictObject({
     id: exerciseId,
-    kind: z.enum(['translate-ja', 'register', 'email', 'roleplay']),
+    kind: z.enum(['translate-ja', 'register', 'email', 'roleplay', 'present']),
     jlptLevel: nullableJlptLevel,
     tracks,
     /** Target register: what Long's answer should be written in. */
@@ -325,6 +327,7 @@ export const exerciseSchema = z
     modelAnswers: z.array(nonEmpty).optional(),
     checklist: z.array(nonEmpty).optional(),
     terms: z.array(z.strictObject({ ja: nonEmpty, vi: nonEmpty })).optional(),
+    facts: z.array(nonEmpty).max(8).optional(),
     roleplay: z
       .strictObject({
         aiRole: nonEmpty,
@@ -348,13 +351,16 @@ export const exerciseSchema = z
     need(withSource || x.sourceJa === undefined, 'sourceJa', 'only for register / translate-ja');
     need(!withSource || x.sourceJa !== undefined, 'sourceJa', `required for ${x.kind}`);
     need(
-      !withSource || (x.modelAnswers?.length ?? 0) > 0,
+      !(withSource || x.kind === 'present') || (x.modelAnswers?.length ?? 0) > 0,
       'modelAnswers',
       `${x.kind} needs at least one model answer`,
     );
     need(x.kind === 'translate-ja' || x.terms === undefined, 'terms', 'only for kind translate-ja');
-    need(x.kind === 'email' || x.checklist === undefined, 'checklist', 'only for kind email');
-    need(x.kind !== 'email' || (x.checklist?.length ?? 0) > 0, 'checklist', 'required for email');
+    const withChecklist = x.kind === 'email' || x.kind === 'present';
+    need(withChecklist || x.checklist === undefined, 'checklist', 'only for email / present');
+    need(!withChecklist || (x.checklist?.length ?? 0) > 0, 'checklist', `required for ${x.kind}`);
+    need(x.kind === 'present' || x.facts === undefined, 'facts', 'only for kind present');
+    need(x.kind !== 'present' || (x.facts?.length ?? 0) > 0, 'facts', 'required for present');
     need(x.kind === 'roleplay' || x.roleplay === undefined, 'roleplay', 'only for kind roleplay');
     need(x.kind !== 'roleplay' || x.roleplay !== undefined, 'roleplay', 'required for roleplay');
     need(

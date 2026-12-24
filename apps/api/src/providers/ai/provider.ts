@@ -11,17 +11,27 @@ import {
   roleplayReplySchema,
   roleplayReviewSchema,
   type SentenceExplanation,
+  type SpokenReview,
   sentenceExplanationSchema,
+  spokenReviewSchema,
 } from '@nihongo/shared';
 import type { SafeText } from './safe-text';
 
-export type { AiGrade, AskAnswer, RoleplayReply, RoleplayReview, SentenceExplanation };
+export type {
+  AiGrade,
+  AskAnswer,
+  RoleplayReply,
+  RoleplayReview,
+  SentenceExplanation,
+  SpokenReview,
+};
 export {
   aiGradeSchema,
   askAnswerSchema,
   roleplayReplySchema,
   roleplayReviewSchema,
   sentenceExplanationSchema,
+  spokenReviewSchema,
 };
 
 export interface AiUsage {
@@ -63,6 +73,20 @@ export interface RoleplayTurn {
   text: SafeText;
 }
 
+/** A talk Long gave (specs.md S21 levels 2–3) – what it was about, from reviewed content/ only. */
+export interface SpokenTask {
+  /** retell: a text read a moment ago; present: a situation with facts. */
+  kind: 'retell' | 'present';
+  /** The team listens in Vietnamese, everyone else in Japanese. */
+  language: 'ja' | 'vi';
+  register: Register;
+  promptVi: SafeText | null;
+  sourceJa: SafeText | null;
+  facts: SafeText[];
+  checklist: SafeText[];
+  modelAnswers: SafeText[];
+}
+
 export interface AiProvider {
   readonly model: string;
   /** A Japanese sentence explained for a Vietnamese learner (Mining, after redaction). */
@@ -79,6 +103,8 @@ export interface AiProvider {
     scenario: RoleplayScenario,
     turns: RoleplayTurn[],
   ): Promise<AiResult<RoleplayReview>>;
+  /** Review of a talk from its recognized text – never the audio (S11). */
+  reviewSpoken(task: SpokenTask, transcript: SafeText): Promise<AiResult<SpokenReview>>;
   /** A free question about Japanese from Long (Telegram /ask), answered in Vietnamese. */
   answerQuestion(question: SafeText): Promise<AiResult<AskAnswer>>;
 }

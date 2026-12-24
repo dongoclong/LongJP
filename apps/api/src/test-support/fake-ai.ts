@@ -29,6 +29,10 @@ export function fakeAi(handlers: Handlers = {}) {
       sent.push(question);
       return (handlers.answerQuestion ?? missing('answerQuestion'))(question);
     },
+    reviewSpoken: async (task, transcript) => {
+      sent.push(JSON.stringify(task), transcript);
+      return (handlers.reviewSpoken ?? missing('reviewSpoken'))(task, transcript);
+    },
     reviewRoleplay: async (scenario, turns) => {
       sent.push(JSON.stringify(scenario), ...turns.map((t) => t.text));
       return (handlers.reviewRoleplay ?? missing('reviewRoleplay'))(scenario, turns);
