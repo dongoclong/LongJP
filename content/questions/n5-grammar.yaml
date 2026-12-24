@@ -1,0 +1,305 @@
+# Câu hỏi JLPT N5 – 文法 (specs.md S10, S19 "Chi tiết (g)"): 文法形式の判断, 文の組み立て (★), 文章の文法.
+# Do agent soạn (source: ai-draft, reviewed: false) – không chép đề thi, sách hay website luyện thi. Chưa duyệt thì không vào bài test (S10).
+# `grammar` = điểm ngữ pháp đang hỏi (S10.1: câu sai → thẻ grammar-cloze đến hạn).
+# answer: số thứ tự lựa chọn đúng, từ 1. ★: `order` = số của lựa chọn ở ô 1→4; đáp án là lựa chọn ở ô [★].
+
+# --- 文法形式の判断 (chọn mẫu điền vào chỗ trống) ----------------------------------------
+
+- id: q:n5-bunpou-wo-wataru
+  type: 文法形式の判断
+  jlptLevel: N5
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:wo-movement
+  sentenceJa: "この　はし（　）　わたって、右に　まがって　ください。"
+  choices: ["に", "で", "を", "が"]
+  answer: 3
+  explanationVi: "Đi qua (cầu, đường) dùng を: はしを わたります."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n5-bunpou-de-basho
+  type: 文法形式の判断
+  jlptLevel: N5
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:de-place
+  sentenceJa: "わたしは　いつも　としょかん（　）　べんきょうします。"
+  choices: ["で", "に", "を", "へ"]
+  answer: 1
+  explanationVi: "Nơi xảy ra hành động: で. に dùng cho nơi có/ở (あります・います) và đích đến."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n5-bunpou-ni-iku
+  type: 文法形式の判断
+  jlptLevel: N5
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:ni-iku-purpose
+  sentenceJa: "あした　デパートへ　くつを　（　）　行きます。"
+  choices: ["かうに", "かいで", "かわない", "かいに"]
+  answer: 4
+  explanationVi: "Đi để làm gì: Vます-stem + に 行きます → かいに 行きます."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n5-bunpou-te-mo-ii
+  type: 文法形式の判断
+  jlptLevel: N5
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:te-mo-ii
+  sentenceJa: "すみません、ここで　しゃしんを　（　）　いいですか。"
+  choices: ["とっては", "とっても", "とるも", "とりても"]
+  answer: 2
+  explanationVi: "Xin phép: Vて + も いいですか → とっても いいですか. とっては いけません mới là cấm."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n5-bunpou-kara-riyuu
+  type: 文法形式の判断
+  jlptLevel: N5
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:kara-reason
+  sentenceJa: "きょうは　あめです（　）、タクシーで　行きましょう。"
+  choices: ["まで", "より", "など", "から"]
+  answer: 4
+  explanationVi: "Lý do: câu + から, … (vì trời mưa nên…)."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n5-bunpou-te-kara
+  type: 文法形式の判断
+  jlptLevel: N5
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:te-kara
+  sentenceJa: "はを　みがいて（　）　ねて　ください。"
+  choices: ["から", "まえに", "まで", "より"]
+  answer: 1
+  explanationVi: "Làm xong A rồi mới B: Vて + から. まえに đi với thể từ điển (ねる まえに)."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n5-bunpou-mae-ni
+  type: 文法形式の判断
+  jlptLevel: N5
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:mae-ni
+  sentenceJa: "ごはんを　（　）　まえに、てを　あらいます。"
+  choices: ["たべた", "たべる", "たべて", "たべない"]
+  answer: 2
+  explanationVi: "Trước khi làm: V từ điển + まえに. Vた đi với あとで."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n5-bunpou-naide-kudasai
+  type: 文法形式の判断
+  jlptLevel: N5
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:naide-kudasai
+  sentenceJa: "あぶないですから、この　川で　（　）　ください。"
+  choices: ["およがなくて", "およぎないで", "およがないで", "およがない"]
+  answer: 3
+  explanationVi: "Đừng làm: Vない + で ください. およぐ → およがない (nhóm 1: ぐ → が)."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n5-bunpou-koto-ga-dekiru
+  type: 文法形式の判断
+  jlptLevel: N5
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:koto-ga-dekiru
+  sentenceJa: "ミンさんは　日本語で　でんわを　かける　（　）　できます。"
+  choices: ["ものが", "ことを", "ものを", "ことが"]
+  answer: 4
+  explanationVi: "Có thể làm: V từ điển + ことが できます."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n5-bunpou-yori
+  type: 文法形式の判断
+  jlptLevel: N5
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:yori
+  sentenceJa: "でんしゃは　バス（　）　はやいです。"
+  choices: ["より", "から", "まで", "ほど"]
+  answer: 1
+  explanationVi: "So sánh hơn: A は B より …. ほど chỉ dùng với phủ định (バスほど はやくない)."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n5-bunpou-ta-koto
+  type: 文法形式の判断
+  jlptLevel: N5
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:ta-koto-ga-aru
+  sentenceJa: "わたしは　一どだけ　ふじさんに　（　）　ことが　あります。"
+  choices: ["のぼる", "のぼって", "のぼった", "のぼり"]
+  answer: 3
+  explanationVi: "Đã từng: Vた ことが あります. \"一どだけ\" cho biết là kinh nghiệm đã qua."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n5-bunpou-morau-ni
+  type: 文法形式の判断
+  jlptLevel: N5
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:ni-moraimasu
+  sentenceJa: "たんじょう日に　友だち（　）　とけいを　もらいました。"
+  choices: ["を", "に", "で", "へ"]
+  answer: 2
+  explanationVi: "Nhận từ ai: người に もらいます."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n5-bunpou-kute
+  type: 文法形式の判断
+  jlptLevel: N5
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:kute-de
+  sentenceJa: "この　みせの　パンは　（　）　おいしいです。"
+  choices: ["やすいで", "やすいくて", "やすで", "やすくて"]
+  answer: 4
+  explanationVi: "Nối hai tính chất: い → くて: やすくて おいしい."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n5-bunpou-masenka
+  type: 文法形式の判断
+  jlptLevel: N5
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:masenka
+  sentenceJa: "A「いっしょに　ひるごはんを　（　）。」　B「ええ、いいですね。どこへ　行きますか。」"
+  choices: ["たべましたか", "たべて　いましたか", "たべませんか", "たべませんでした"]
+  answer: 3
+  explanationVi: "Rủ: Vませんか. B trả lời いいですね → là lời mời, không phải câu hỏi về việc đã làm."
+  source: ai-draft
+  reviewed: false
+
+# --- 文の組み立て (xếp câu, chọn phần ở ô ★) ----------------------------------------
+
+- id: q:n5-kumitate-yonde-iru
+  type: 文の組み立て
+  jlptLevel: N5
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:noun-modifier
+  sentenceJa: "あそこで　[_]　[_]　[★]　[_]は　田中さんです。"
+  choices: ["本を", "いる", "人", "よんで"]
+  order: [1, 4, 2, 3]
+  explanationVi: "本を よんで いる 人 = người đang đọc sách. Cả cụm よんで いる đứng trước 人 để bổ nghĩa."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n5-kumitate-ue-ni-aru
+  type: 文の組み立て
+  jlptLevel: N5
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:noun-modifier
+  sentenceJa: "つくえの　[_]　[_]　[★]　[_]を　とって　ください。"
+  choices: ["本", "に", "上", "ある"]
+  order: [3, 2, 4, 1]
+  explanationVi: "つくえの 上に ある 本 = quyển sách ở trên bàn. Vị trí + に ある + danh từ."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n5-kumitate-mita-koto
+  type: 文の組み立て
+  jlptLevel: N5
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:ta-koto-ga-aru
+  sentenceJa: "日本の　えいがを　[_]　[★]　[_]　[_]か。"
+  choices: ["こと", "見た", "が", "あります"]
+  order: [2, 1, 3, 4]
+  explanationVi: "Đã từng xem: 見た こと が あります."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n5-kumitate-dochira
+  type: 文の組み立て
+  jlptLevel: N5
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:dochira-ga
+  sentenceJa: "コーヒーと　こうちゃと　[_]　[★]　[_]　[_]ですか。"
+  choices: ["どちらの", "が", "ほう", "すき"]
+  order: [1, 3, 2, 4]
+  explanationVi: "So sánh hai thứ: A と B と どちらの ほう が すき ですか."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n5-kumitate-ato-de
+  type: 文の組み立て
+  jlptLevel: N5
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:ta-form
+  sentenceJa: "この　くすりは　[_]　[_]　[★]　[_]　ください。"
+  choices: ["のんで", "たべた", "ごはんを", "あとで"]
+  order: [3, 2, 4, 1]
+  explanationVi: "Sau khi ăn rồi uống: たべた あとで のんで ください (Vた + あとで)."
+  source: ai-draft
+  reviewed: false
+
+# --- 文章の文法 (điền vào đoạn văn) ----------------------------------------
+
+- id: q:n5-bunshou-tonari
+  type: 文章の文法
+  jlptLevel: N5
+  register: neutral
+  tracks: [jlpt]
+  title: "となりの　友だち"
+  passageJa: |
+    わたしは　ベトナムから　来ました。いま、大学の　ちかくの　アパートに　（1）。
+    となりの　へやの　田中さんは　わたしの　友だちです。田中さんは　りょうりが　とても　（2）。
+    先週の　日よう日に、二人で　ばんごはんを　つくりました。田中さんは　ベトナムりょうりを　たべた　ことが　ありません（3）、わたしが　つくりかたを　おしえました。
+    （4）　日よう日は、田中さんが　わたしに　日本りょうりを　おしえて　くれます。とても　たのしみです。
+  blanks:
+    - choices: ["すんで　います", "すんで　いました", "すんで　ください", "すみませんか"]
+      answer: 1
+    - choices: ["じょうずに", "じょうずです", "じょうずな", "じょうずで"]
+      answer: 2
+    - choices: ["まで", "より", "から", "だけ"]
+      answer: 3
+    - choices: ["まえの", "きのうの", "先週の", "つぎの"]
+      answer: 4
+  explanationVi: "（1）いま + trạng thái hiện tại → すんで います. （2）Hết câu với tính từ な → じょうずです. （3）Chưa từng ăn nên mình chỉ → lý do: から. （4）おしえて くれます là việc sắp tới → つぎの 日よう日."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n5-bunshou-hokkaido
+  type: 文章の文法
+  jlptLevel: N5
+  register: neutral
+  tracks: [jlpt]
+  title: "なつの　りょこう"
+  passageJa: |
+    きょねんの　なつ、かぞく（1）　ほっかいどうへ　行きました。ひこうきで　二時間（2）　かかりました。
+    ほっかいどうは　すずしくて、さかなが　とても　（3）。まいにち　たくさん　たべました。
+    母は　はなが　すきですから、大きい　こうえんで　はなの　しゃしんを　たくさん　とりました。
+    とても　たのしかったですから、らいねんも　（4）。
+  blanks:
+    - choices: ["を", "に", "と", "へ"]
+      answer: 3
+    - choices: ["など", "ごろ", "しか", "ぐらい"]
+      answer: 4
+    - choices: ["おいしかったです", "おいしいでした", "おいしくでした", "おいしかったでした"]
+      answer: 1
+    - choices: ["行きました", "行きたいです", "行って　いました", "行きませんでした"]
+      answer: 2
+  explanationVi: "（1）Đi cùng ai: かぞくと. （2）Khoảng (độ dài thời gian): 二時間ぐらい; ごろ chỉ dùng cho thời điểm. （3）い → quá khứ かったです: おいしかったです. （4）らいねん → mong muốn: 行きたいです."
+  source: ai-draft
+  reviewed: false
