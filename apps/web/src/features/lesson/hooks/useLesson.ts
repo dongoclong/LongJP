@@ -1,10 +1,10 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { completeLesson, getNextLesson } from '../api';
+import { completeLesson, getNextLesson, type LessonSource } from '../api';
 
-export function useNextLessonQuery(lessonId?: string) {
+export function useNextLessonQuery(source: LessonSource) {
   return useQuery({
-    queryKey: ['lesson', 'next', lessonId ?? null],
-    queryFn: () => getNextLesson(lessonId),
+    queryKey: ['lesson', 'next', source.lesson ?? source.stage ?? null],
+    queryFn: () => getNextLesson(source),
     gcTime: 0,
     retry: false,
   });

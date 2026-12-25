@@ -1,0 +1,241 @@
+# Đọc hiểu N3 (specs.md S18 G2, S19 "Chi tiết (h)").
+# Do agent soạn (source: ai-draft, reviewed: false): đoạn văn, câu hỏi, tóm tắt đều tự soạn, không chép đề thi hay sách.
+# Tên người, công ty, địa điểm là hư cấu. Chưa duyệt thì màn Đọc hiểu và đề thi thử không lấy bài (S8.2).
+# answer: số thứ tự lựa chọn đúng, bắt đầu từ 1.
+
+- id: rd:n3-chat-lunch
+  kind: reading
+  jlptLevel: N3
+  tracks: [jlpt, life]
+  register: neutral
+  ja: |
+    林さん
+    明日の昼ご飯ですが、いつもの店は、明日から三日間休みだそうです。
+    駅の反対側に、先週新しいカレーの店ができたので、そこに行ってみませんか。
+    ただ、とても人気があって、十二時を過ぎると並ばなければならないようです。少し早いですが、十一時半に会社の一階で会うのはどうでしょうか。
+    都合が悪ければ、今日中に連絡してください。返事がなければ、この予定で行きますね。
+    ミン
+  vi: "Tin nhắn hẹn ăn trưa: quán quen nghỉ 3 ngày nên rủ sang quán cà ri mới bên kia ga; đông nên hẹn 11 rưỡi ở tầng 1 công ty. Không tiện thì báo trong hôm nay, không trả lời nghĩa là đồng ý."
+  questions:
+    - id: rd:n3-chat-lunch#q1
+      promptJa: "林さんは、明日の予定がこのままで問題がない場合、どうすればいいか。"
+      choices: ["今日中にミンさんに返事をする", "何も連絡しないで、十一時半に会社の一階へ行く", "十二時に駅の反対側の店へ行く", "店に電話して予約をする"]
+      answer: 2
+  source: ai-draft
+  reviewed: false
+
+- id: rd:n3-short-memo-habit
+  kind: reading
+  jlptLevel: N3
+  tracks: [jlpt]
+  register: neutral
+  ja: |
+    私は、何かを思いつくと、すぐに小さいノートに書くことにしている。スマートフォンにも同じような機能があるが、私には紙のほうが合っている。
+    書いたことを、あとで全部使うわけではない。実は、半分以上は読み返しもしない。それでも書くのは、書いてしまえば安心して忘れられるからだ。頭の中に「覚えておかなければならないこと」が多いと、目の前の仕事に集中できない。
+    私にとってノートは、覚えるための道具ではなく、忘れるための道具なのだ。
+  vi: "Người viết luôn ghi ý tưởng vào sổ nhỏ, dù hơn nửa không đọc lại: ghi ra rồi thì yên tâm mà quên, đầu óc tập trung được vào việc trước mắt. Sổ là \"công cụ để quên\"."
+  questions:
+    - id: rd:n3-short-memo-habit#q1
+      promptJa: "筆者がノートに書くいちばんの理由は何か。"
+      choices: ["あとで読み返して、全部使うから", "スマートフォンの使い方がよくわからないから", "書けば安心して忘れることができ、仕事に集中できるから", "大切なことを長く覚えておきたいから"]
+      answer: 3
+  source: ai-draft
+  reviewed: false
+
+- id: rd:n3-short-notice-elevator
+  kind: reading
+  jlptLevel: N3
+  tracks: [jlpt, life]
+  register: formal-written
+  ja: |
+    お住まいの皆様へ
+
+    エレベーターの点検のお知らせ
+
+    十月十五日（水）の午前九時から午後三時まで、エレベーターの点検を行います。この間、エレベーターは使えませんので、階段をご利用ください。
+    お年寄りの方や、体の具合が悪い方で、お手伝いが必要な場合は、前の日までに管理室にお知らせください。係の者がお手伝いします。
+    なお、点検が早く終わった場合は、その時間からお使いいただけます。
+    ご不便をおかけしますが、よろしくお願いいたします。
+
+    管理室
+  vi: "Thông báo ở chung cư: 15/10 (thứ Tư) 9:00–15:00 kiểm tra thang máy, dùng cầu thang bộ. Ai cần giúp (người già, người không khỏe) báo phòng quản lý trước hôm đó một ngày. Xong sớm thì dùng được sớm."
+  questions:
+    - id: rd:n3-short-notice-elevator#q1
+      promptJa: "このお知らせの内容と合っているものはどれか。"
+      choices: ["手伝いが必要な人は、十四日までに管理室に知らせる", "点検の日は、一日中エレベーターが使えない", "点検が終わっても、三時まではエレベーターが使えない", "お年寄りだけは、点検の間もエレベーターを使ってもいい"]
+      answer: 1
+  source: ai-draft
+  reviewed: false
+
+- id: rd:n3-short-mail-estimate
+  kind: reading
+  jlptLevel: N3
+  tracks: [jlpt, brse]
+  register: formal-written
+  ja: |
+    佐藤様
+
+    いつもお世話になっております。ＡＢＣシステムのグエンです。
+    先日お話のあった、注文画面の変更についてご連絡します。
+    社内で確認したところ、ボタンの追加だけでしたら、今月中に対応できます。しかし、メールを自動で送る機能は、別のシステムも直す必要があるため、来月の終わりまでお時間をいただきたいと考えております。
+    ボタンの追加だけを先に行うか、二つを一緒に来月行うか、ご希望をお聞かせください。
+    よろしくお願いいたします。
+  vi: "Mail cho khách: thêm nút thì xong trong tháng này; chức năng tự gửi mail phải sửa cả hệ thống khác nên cần đến cuối tháng sau. Hỏi khách muốn làm nút trước hay làm cả hai cùng lúc vào tháng sau."
+  questions:
+    - id: rd:n3-short-mail-estimate#q1
+      promptJa: "このメールで、グエンさんが佐藤さんにいちばん聞きたいことは何か。"
+      choices: ["メールを送る機能が必要かどうか", "別のシステムを直してもいいかどうか", "ボタンをどこに追加するか", "変更を二回に分けるか、一度に行うか"]
+      answer: 4
+  source: ai-draft
+  reviewed: false
+
+- id: rd:n3-mid-walking-meeting
+  kind: reading
+  jlptLevel: N3
+  tracks: [jlpt, brse]
+  register: neutral
+  ja: |
+    ある会社では、週に一度、「歩く会議」をしている。会議室ではなく、会社の近くの公園を歩きながら話すのだ。参加するのは二人か三人で、時間は三十分だけである。
+    始めたのは社長の森さんだ。森さんは、会議室で長い時間座っていても、新しい考えがなかなか出ないことに困っていた。ある日、社員と昼ご飯を食べに行く途中で、仕事の話になり、会議では出なかったいい案が次々に出てきた。「①これだ」と思ったそうだ。
+    歩く会議には、ほかにもよい点がある。向かい合って座ると、相手の顔が気になって、言いたいことが言えない人もいる。しかし、並んで同じ方向を見て歩いていると、不思議と話しやすくなる。若い社員からも「社長に意見を言いやすくなった」という声が多いという。
+    もちろん、すべての会議に向いているわけではない。資料を見ながら細かい数字を確認するような会議は、やはり会議室のほうがいい。森さんも「大切なのは、目的に合わせて場所を選ぶことだ」と話している。
+  vi: "Một công ty họp bằng cách đi bộ trong công viên mỗi tuần một lần, 2–3 người, 30 phút. Giám đốc Mori nảy ra ý này khi thấy ý hay xuất hiện lúc đi ăn trưa. Đi cạnh nhau cùng nhìn một hướng thì dễ nói hơn; nhưng họp xem số liệu thì phòng họp vẫn hợp hơn – chọn chỗ theo mục đích."
+  questions:
+    - id: rd:n3-mid-walking-meeting#q1
+      promptJa: "①「これだ」とあるが、森さんはどう思ったのか。"
+      choices: ["昼ご飯は社員と一緒に食べたほうがいい", "会議の時間をもっと長くしたほうがいい", "会議室を新しくしたほうがいい", "歩きながら話すと、いい案が出る"]
+      answer: 4
+    - id: rd:n3-mid-walking-meeting#q2
+      promptJa: "歩く会議で意見が言いやすくなるのは、どうしてか。"
+      choices: ["公園にはほかの社員がいないから", "時間が短くて、すぐに終わるから", "相手の顔を正面から見なくてもいいから", "資料を見ながら話せるから"]
+      answer: 3
+    - id: rd:n3-mid-walking-meeting#q3
+      promptJa: "この文章の内容と合っているものはどれか。"
+      choices: ["会議の目的によって、合う場所は違う", "すべての会議を歩きながらするべきだ", "歩く会議は、人数が多いほうがいい", "数字を確認する会議も、公園でしたほうがいい"]
+      answer: 1
+  source: ai-draft
+  reviewed: false
+
+- id: rd:n3-mid-secondhand
+  kind: reading
+  jlptLevel: N3
+  tracks: [jlpt, life]
+  register: neutral
+  ja: |
+    先月、引っ越しをしたとき、使わなくなった本や服がたくさん出てきた。捨てるのはもったいないので、インターネットで売ってみることにした。
+    最初は、本当に買う人がいるのだろうかと思っていた。ところが、写真をのせてから一時間もしないうちに、古い料理の本が売れた。買ったのは、遠い町に住んでいる学生だった。「母が昔持っていた本で、ずっと探していました」というメッセージをもらって、①とてもうれしくなった。
+    もちろん、いいことばかりではない。物を包んだり、送ったりするのは思ったより時間がかかる。送る料金を引くと、もうけはほとんど残らない。値段だけを考えれば、店にまとめて売ったほうが楽だろう。
+    それでも、私はこれからも続けるつもりだ。自分には必要がなくなった物でも、どこかにそれを大切にしてくれる人がいる。そう思うと、物を買うときにも、次に使う人のことを考えて、長く使える物を選ぶようになった。
+  vi: "Người viết bán đồ cũ trên mạng khi chuyển nhà. Cuốn sách nấu ăn cũ bán được cho một sinh viên đang tìm lại quyển mẹ từng có. Gói và gửi tốn công, gần như không lời, nhưng vẫn muốn tiếp tục vì có người trân trọng món đồ; từ đó mua đồ cũng chọn thứ dùng được lâu."
+  questions:
+    - id: rd:n3-mid-secondhand#q1
+      promptJa: "①「とてもうれしくなった」とあるが、どうしてか。"
+      choices: ["本が思っていたより高い値段で売れたから", "自分の本が、それを探していた人の役に立ったから", "一時間もしないうちに全部売れたから", "昔の友達からメッセージをもらったから"]
+      answer: 2
+    - id: rd:n3-mid-secondhand#q2
+      promptJa: "インターネットで物を売ることについて、筆者が大変だと言っていることは何か。"
+      choices: ["包んだり送ったりするのに時間がかかること", "買う人がなかなか見つからないこと", "写真を上手にとること", "買った人に返事を書くこと"]
+      answer: 1
+    - id: rd:n3-mid-secondhand#q3
+      promptJa: "物を売るようになってから、筆者はどう変わったか。"
+      choices: ["安い物をたくさん買うようになった", "長く使える物を選んで買うようになった", "物をほとんど買わなくなった", "必要がない物をすぐに捨てるようになった"]
+      answer: 2
+  source: ai-draft
+  reviewed: false
+
+- id: rd:n3-long-language-mistakes
+  kind: reading
+  jlptLevel: N3
+  tracks: [jlpt, brse]
+  register: neutral
+  ja: |
+    私は五年前から、日本の会社で働いている。今では日本語で会議もできるようになったが、最初の一年は、ほとんど話すことができなかった。
+    言葉を知らなかったわけではない。大学で四年間勉強し、試験にも合格していた。それなのに話せなかったのは、間違えるのが怖かったからだ。頭の中で正しい文を作ろうとしている間に、会議の話はどんどん先に進んでしまう。やっと文ができたときには、もう別の話題になっていた。そんなことが何度も続いて、私は会議でますます静かになっていった。
+    変わったのは、ある日の出来事がきっかけだった。お客様との会議で、相手が大きな勘違いをしていることに気がついた。このままでは、次の日から間違ったものを作り始めてしまう。私は文を考える時間もなく、「待ってください。違います。画面、二つです」と言った。文法も敬語もひどいものだったと思う。しかし、お客様は驚いた顔をしたあと、「ああ、そうでしたか。言ってくれて助かりました」と頭を下げた。
+    そのとき、①私は大切なことに気がついた。相手が聞きたいのは、きれいな日本語ではなく、私が知っていることなのだ。会議が終わってから、先輩にも「今日の一言がいちばん役に立ったよ」と言われた。
+    それからは、まず短い言葉で言ってみることにした。足りないところは、相手が質問してくれる。間違えたら、直してもらえばいい。そうして話しているうちに、少しずつ長い文も話せるようになった。
+    もちろん、正しい日本語を勉強することは今でも続けている。しかし、完全になるまで待っていたら、私はきっと今も会議で黙ったままだっただろう。言葉は、使えるようになってから使うのではなく、使っているうちに使えるようになるものだと思う。
+  vi: "Người viết làm ở công ty Nhật 5 năm; năm đầu hầu như không nói được trong họp vì sợ sai, câu nghĩ xong thì đã sang chuyện khác. Một lần phải ngắt lời khách vì họ hiểu nhầm, chỉ nói được câu cụt nhưng khách cảm ơn. Từ đó nói câu ngắn trước, sai thì sửa; ngôn ngữ dùng rồi mới thành thạo."
+  questions:
+    - id: rd:n3-long-language-mistakes#q1
+      promptJa: "最初の一年、筆者が会議で話せなかったのはどうしてか。"
+      choices: ["日本語の言葉をほとんど知らなかったから", "会議の話題に興味がなかったから", "間違えることを怖がって、文を考えすぎていたから", "先輩に話さないように言われていたから"]
+      answer: 3
+    - id: rd:n3-long-language-mistakes#q2
+      promptJa: "お客様が「助かりました」と言ったのは、どうしてか。"
+      choices: ["筆者が、画面を早く作ってくれたから", "筆者が、丁寧な日本語で説明してくれたから", "筆者が、会議の時間を短くしてくれたから", "筆者が、間違ったものを作る前に勘違いを教えたから"]
+      answer: 4
+    - id: rd:n3-long-language-mistakes#q3
+      promptJa: "①「私は大切なことに気がついた」とあるが、どんなことか。"
+      choices: ["お客様と話すときは、敬語を使わなくてもいいこと", "相手は、正しい日本語より話の内容を知りたいと思っていること", "会議の前に、文を準備しておいたほうがいいこと", "先輩に手伝ってもらえば、会議で話せること"]
+      answer: 2
+    - id: rd:n3-long-language-mistakes#q4
+      promptJa: "この文章で筆者がいちばん言いたいことは何か。"
+      choices: ["言葉は、完全でなくても使っているうちに上手になる", "正しい日本語が話せるまで、会議では話さないほうがいい", "言葉の勉強より、仕事の知識のほうが大切だ", "試験に合格すれば、会議で話せるようになる"]
+      answer: 1
+  source: ai-draft
+  reviewed: false
+
+- id: rd:n3-info-volunteer
+  kind: reading
+  jlptLevel: N3
+  tracks: [jlpt, life]
+  register: formal-written
+  ja: |
+    みどり市　日本語ボランティア教室　春の案内
+
+    市内に住んでいる、または働いている外国人の方のための教室です。
+
+    【クラス】
+    ・A「はじめての日本語」：火曜日　午後七時～八時半（全十回）
+    ・B「生活の会話」：木曜日　午前十時～十一時半（全十回）
+    ・C「仕事の日本語」：木曜日　午後七時～八時半（全八回）
+    ・D「漢字を楽しむ」：土曜日　午後二時～三時半（全八回）
+
+    【料金】
+    ・A・B：無料（本の料金五百円は必要です）
+    ・C・D：二千円（本の料金を含みます）
+
+    【申し込み】
+    ・三月一日から二十日までに、市民センターの受付に来るか、ホームページから申し込んでください。電話では受け付けていません。
+    ・C・Dは、簡単なテストを受けていただきます。テストは三月二十二日の午前十時からです。テストに来られない方は、申し込むときに相談してください。
+    ・二つのクラスに申し込むこともできます。
+  vi: "Tờ hướng dẫn lớp tiếng Nhật tình nguyện (tìm thông tin): 4 lớp A–D với thứ, giờ, số buổi; A, B miễn phí nhưng mất 500 yên tiền sách, C, D 2000 yên đã gồm sách; đăng ký 1–20/3 tại quầy hoặc trang web, không nhận qua điện thoại; C, D phải làm bài kiểm tra 22/3."
+  questions:
+    - id: rd:n3-info-volunteer#q1
+      promptJa: "ラムさんは、平日の昼間は会社で働いている。仕事で使う日本語を勉強したい。ラムさんは、申し込みのほかに何をしなければならないか。"
+      choices: ["本の料金五百円を別に払う", "市民センターに電話をする", "三月一日に説明を聞きに行く", "三月二十二日の簡単なテストを受ける"]
+      answer: 4
+    - id: rd:n3-info-volunteer#q2
+      promptJa: "アンさんは、AとDの両方のクラスに申し込みたい。全部でいくらかかるか。"
+      choices: ["二千円", "五百円", "二千五百円", "三千円"]
+      answer: 3
+  source: ai-draft
+  reviewed: false
+
+- id: rd:n3-info-recycle
+  kind: reading
+  jlptLevel: N3
+  tracks: [jlpt, life]
+  register: formal-written
+  ja: |
+    さくらマンション　大きいごみの出し方
+
+    ・大きいごみ（机、いす、自転車、ふとんなど）は、毎月第二・第四水曜日の朝八時までに、裏の入り口の横に出してください。
+    ・出す三日前までに、管理室で申し込んで、シールを買ってください。
+    　　いす・ふとん　五百円　／　机・自転車　千円
+    ・シールには、部屋の番号と名前を書いて、ごみのよく見える所にはってください。
+    ・テレビ、冷蔵庫、洗濯機、エアコンは出せません。買った店か、市の電話センターに相談してください。
+    ・まだ使える物は、一階の「ゆずりますコーナー」に一週間置くことができます。シールはいりませんが、管理室に知らせてください。一週間たっても残っている場合は、自分の部屋に持って帰ってください。
+  vi: "Hướng dẫn bỏ rác to ở chung cư (tìm thông tin): thứ Tư tuần 2 và 4, trước 8 giờ sáng; đăng ký và mua tem trước 3 ngày (ghế, chăn 500; bàn, xe đạp 1000). Tivi, tủ lạnh, máy giặt, điều hòa không nhận. Đồ còn dùng được để góc \"cho lại\" một tuần, chỉ cần báo phòng quản lý."
+  questions:
+    - id: rd:n3-info-recycle#q1
+      promptJa: "古い机一つと、いす二つを捨てたい。シールの料金は全部でいくらか。"
+      choices: ["千五百円", "二千円", "千円", "二千五百円"]
+      answer: 2
+    - id: rd:n3-info-recycle#q2
+      promptJa: "まだ使える本棚を、だれかに使ってほしい。どうすればいいか。"
+      choices: ["管理室に知らせて、一階のコーナーに置く", "シールを買って、裏の入り口の横に置く", "市の電話センターに相談する", "水曜日の朝八時までに、部屋の前に出す"]
+      answer: 1
+  source: ai-draft
+  reviewed: false

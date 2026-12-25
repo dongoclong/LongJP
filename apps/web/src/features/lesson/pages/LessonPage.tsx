@@ -27,8 +27,11 @@ export function LessonPage() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   // "Học bài này" (specs.md S17): ?lesson=l:n5-03 → batch from that lesson, back to it after
-  const lessonId = useSearchParams()[0].get('lesson') ?? undefined;
-  const next = useNextLessonQuery(lessonId);
+  // "Học nhóm này": ?stage=stage-test → batch of that IT stage
+  const [params] = useSearchParams();
+  const lessonId = params.get('lesson') ?? undefined;
+  const stage = params.get('stage') ?? undefined;
+  const next = useNextLessonQuery({ lesson: lessonId, stage });
   const complete = useCompleteLessonMutation();
   const toggleFurigana = useFuriganaStore((s) => s.toggle);
   const [step, setStep] = useState(0);
@@ -41,7 +44,8 @@ export function LessonPage() {
   const leave = () => {
     void queryClient.invalidateQueries({ queryKey: ['dashboard'] });
     void queryClient.invalidateQueries({ queryKey: ['curriculum'] });
-    navigate(lessonId ? ROUTES.curriculumLesson(lessonId) : ROUTES.dashboard);
+    if (stage) navigate(ROUTES.curriculumBrse);
+    else navigate(lessonId ? ROUTES.curriculumLesson(lessonId) : ROUTES.dashboard);
   };
 
   function finish() {

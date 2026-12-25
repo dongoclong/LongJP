@@ -14,6 +14,8 @@ import { Ring } from '@/components/common/Ring';
 import { Segmented } from '@/components/common/Segmented';
 import { Skeleton, SkeletonGroup } from '@/components/common/Skeleton';
 import { TYPE_FLAVOR } from '@/components/common/tone';
+import { useTestHistoryQuery } from '@/components/tests/api';
+import { TestTrendChart, trendTitle } from '@/components/tests/TestTrendChart';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { vi } from '@/i18n/vi';
 import { ROUTES } from '@/lib/routes';
@@ -37,6 +39,7 @@ export function StatsPage() {
   const [days, setDays] = useState<(typeof WINDOWS)[number]>('7');
   const stats = useStatsQuery(Number(days));
   const coverage = useCoverageQuery();
+  const trends = useTestHistoryQuery().data?.trends ?? [];
   const s = stats.data;
   const answers = s?.cardTypes.reduce((n, c) => n + c.answers, 0) ?? 0;
   const correct = s?.cardTypes.reduce((n, c) => n + c.correct, 0) ?? 0;
@@ -195,8 +198,18 @@ export function StatsPage() {
         </div>
       )}
 
+      {trends.length > 0 && (
+        <div className="grid items-start gap-4 md:grid-cols-2">
+          {trends.map((trend) => (
+            <Section key={`${trend.kind}-${trend.jlptLevel ?? ''}`} title={trendTitle(trend)}>
+              <TestTrendChart trend={trend} />
+            </Section>
+          ))}
+        </div>
+      )}
+
       {levels.length > 0 && (
-        <div className="grid items-start gap-4 md:grid-cols-3">
+        <div className="grid items-start gap-4 md:grid-cols-2">
           {levels.map((level) => (
             <Section key={level.level} title={t.coverage.title(level.level)}>
               {(['kanji', 'grammar', 'vocab'] as const).map((part) =>

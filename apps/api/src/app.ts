@@ -14,6 +14,7 @@ import { healthRoutes } from './routes/health';
 import { itemRoutes } from './routes/items';
 import { lessonRoutes } from './routes/lessons';
 import { meaningRoutes } from './routes/meanings';
+import { readAloudRoutes } from './routes/read-aloud';
 import { readingRoutes } from './routes/reading';
 import { realTalkRoutes } from './routes/real-talk';
 import { reviewRoutes } from './routes/reviews';
@@ -50,6 +51,7 @@ const LEARNING_PATHS = [
   '/settings',
   '/writing',
   '/reading',
+  '/read-aloud',
   '/shadowing',
   '/real-talk',
   '/meanings',
@@ -76,6 +78,7 @@ function learningRoutes(
     .route('/settings', settingsRoutes(ctx, config.TELEGRAM_ENABLED))
     .route('/writing', writingRoutes(ctx, config, ai))
     .route('/reading', readingRoutes(ctx))
+    .route('/read-aloud', readAloudRoutes(ctx, config, ai))
     .route('/culture', cultureRoutes(ctx))
     .route('/shadowing', shadowingRoutes(ctx))
     .route('/real-talk', realTalkRoutes(ctx))

@@ -1,4 +1,4 @@
-# Mẹo N4 (specs.md S19 "Chi tiết (d)"). Nháp do agent soạn – chờ Long duyệt (reviewed: false → chưa vào Lesson).
+# Mẹo N4 (specs.md S19 "Chi tiết (d)"). Agent soạn; Claude đọc soát và duyệt thay Long 2026-12-24 (Long giao).
 # Mẹo Hán Việt → On của N5 đã tự áp cho kanji mọi cấp nên không lặp lại ở đây. Thành viên bộ thủ: build tự tìm
 # theo `match.kanji.component` (KRADFILE: 氵 = 汁, 辶 = 込); chữ chỉ trùng nét mà không mang nghĩa bộ → exceptions.
 # Âm On trong ghi chú chép từ content.db (KANJIDIC2). Bài của mỗi mẹo: `rules:` trong content/curriculum/n4.yaml
@@ -28,7 +28,7 @@
     input: vi
     accepted: ["nước"]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: r:radical-heart
   ruleType: semantic-radical
@@ -54,7 +54,7 @@
     input: vi
     accepted: ["suy nghĩ", "cảm xúc", "lòng", "tâm"]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: r:radical-walk
   ruleType: semantic-radical
@@ -78,7 +78,7 @@
     input: vi
     accepted: ["đi lại", "di chuyển", "đi"]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: r:radical-thread
   ruleType: semantic-radical
@@ -101,7 +101,7 @@
     input: vi
     accepted: ["sợi", "sợi tơ", "tơ", "chỉ"]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Thành phần chỉ âm (business §5.1) -----------------------------------------------------------------
 
@@ -128,7 +128,7 @@
     input: kana
     accepted: ["せい"]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: r:phonetic-ji-tera
   ruleType: phonetic-component
@@ -150,7 +150,7 @@
     input: kana
     accepted: ["じ"]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Ngữ pháp dễ nhầm (business §5.3) --------------------------------------------------------------------
 
@@ -176,7 +176,7 @@
     input: kana
     accepted: ["なら"]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: r:grammar-giving
   ruleType: grammar-confusable
@@ -199,7 +199,7 @@
     input: kana
     accepted: ["くれました", "くれた"]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: r:grammar-tame-you-ni
   ruleType: grammar-confusable
@@ -220,7 +220,7 @@
     input: kana
     accepted: ["ように"]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: r:grammar-sou
   ruleType: grammar-confusable
@@ -241,7 +241,7 @@
     input: vi
     accepted: ["nghe nói", "nghe nói sẽ mưa"]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: r:grammar-rareru
   ruleType: grammar-confusable
@@ -263,4 +263,4 @@
     input: vi
     accepted: ["tôn kính", "kính ngữ"]
   source: ai-draft
-  reviewed: false
+  reviewed: true

@@ -42,6 +42,7 @@ export interface ContentFixture {
   phrases?: Row[];
   cultureStories?: Row[];
   jlptQuestions?: Row[];
+  contentMigrations?: Row[];
 }
 
 const TABLES: Record<keyof ContentFixture, string> = {
@@ -67,6 +68,7 @@ const TABLES: Record<keyof ContentFixture, string> = {
   phrases: 'phrases',
   cultureStories: 'culture_stories',
   jlptQuestions: 'jlpt_questions',
+  contentMigrations: 'content_migrations',
 };
 
 const snake = (s: string) => s.replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`);
@@ -471,6 +473,27 @@ export const TRANSLATE_JA_CONTENT: ContentFixture = {
       modelAnswers: ['vi:mẫu đoạn'],
       data: { terms: [{ ja: 'リリース', vi: 'vi:thuật ngữ' }] },
       sortKey: '1-a-000002',
+    }),
+  ],
+};
+
+/**
+ * Read-aloud (specs.md S21): the document of TRANSLATE_JA_CONTENT for levels 1–2 and one situation
+ * for level 3 (placeholders for the Vietnamese; the model talk is a line of the document).
+ */
+export const READ_ALOUD_CONTENT: ContentFixture = {
+  exercises: [
+    ...(TRANSLATE_JA_CONTENT.exercises ?? []),
+    exercise({
+      id: 'x:example-present',
+      kind: 'present',
+      jlptLevel: 'N3',
+      register: 'business-spoken',
+      title: 'vi:tình huống',
+      promptVi: 'vi:báo khách ngày phát hành',
+      modelAnswers: ['リリースの日は変わりません。'],
+      data: { facts: ['vi:dữ kiện'], checklist: ['vi:kết luận trước', 'vi:có ngày'] },
+      sortKey: '3-a-000001',
     }),
   ],
 };

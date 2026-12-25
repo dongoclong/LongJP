@@ -1,0 +1,691 @@
+# Câu hỏi JLPT N3 – 聴解 (specs.md S10, S19 "Chi tiết (g)"): 課題理解, ポイント理解, 概要理解, 発話表現, 即時応答.
+# Do agent soạn (source: ai-draft, reviewed: false) – không chép đề thi, sách hay website luyện thi. Chưa duyệt thì không vào bài test (S10).
+# Tên người, công ty là hư cấu. Mỗi người nói một giọng TTS; `n` là người dẫn (đọc tình huống + câu hỏi).
+
+# --- 課題理解 (nghe xong, người đó phải làm gì) ----------------------------------------
+
+- id: q:n3-kadai-meeting-room
+  type: 聴解
+  section: 課題理解
+  jlptLevel: N3
+  register: business-spoken
+  tracks: [jlpt, brse]
+  speakers:
+    - { id: n, name: "ナレーター" }
+    - { id: m, name: "男の人" }
+    - { id: f, name: "女の人" }
+  lines:
+    - { speaker: n, ja: "会社で男の人と女の人が話しています。女の人はこのあとまず何をしますか。" }
+    - { speaker: m, ja: "明日の会議のことなんだけど、参加する人が増えて、十五人になったんだ。" }
+    - { speaker: f, ja: "そうですか。今の会議室は十人までですから、大きい部屋に変えないといけませんね。" }
+    - { speaker: m, ja: "うん。資料も五人分足りないから、あとでコピーしておいて。" }
+    - { speaker: f, ja: "はい。部屋が変わったら、みんなにメールで知らせますね。" }
+    - { speaker: m, ja: "そうだね。まず、広い部屋が空いているか調べてくれる？" }
+    - { speaker: f, ja: "わかりました。すぐに見てみます。" }
+  questionJa: "女の人はこのあとまず何をしますか。"
+  choices: ["資料をコピーする", "広い部屋が空いているか調べる", "みんなにメールを送る", "参加する人の数を数える"]
+  answer: 2
+  explanationVi: "まず、広い部屋が空いているか調べてくれる？ → kiểm tra phòng trước; photo tài liệu làm sau, gửi mail sau khi đổi phòng."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-kadai-hospital-forms
+  type: 聴解
+  section: 課題理解
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt, life]
+  speakers:
+    - { id: n, name: "ナレーター" }
+    - { id: m, name: "男の人" }
+    - { id: f, name: "係の人" }
+  lines:
+    - { speaker: n, ja: "病院の受付で、男の人が係の人と話しています。男の人はこのあとまず何をしなければなりませんか。" }
+    - { speaker: m, ja: "すみません、初めてなんですが。" }
+    - { speaker: f, ja: "初めての方ですね。今日は保険証をお持ちですか。" }
+    - { speaker: m, ja: "はい、これです。" }
+    - { speaker: f, ja: "ありがとうございます。では、こちらの紙に、どこが悪いか書いてください。書き終わったら、熱を測っていただきます。" }
+    - { speaker: m, ja: "熱はさっき家で測りました。三十八度ありました。" }
+    - { speaker: f, ja: "そうですか。では、もう測らなくて大丈夫です。紙を書いたら、二階の三番の部屋の前でお待ちください。" }
+  questionJa: "男の人はこのあとまず何をしなければなりませんか。"
+  choices: ["熱を測る", "二階へ行く", "保険証を取りに帰る", "紙に悪いところを書く"]
+  answer: 4
+  explanationVi: "Đã đưa thẻ bảo hiểm, đo nhiệt độ ở nhà rồi → việc đầu tiên là điền giấy, xong mới lên tầng 2."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-kadai-part-time-shift
+  type: 聴解
+  section: 課題理解
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt, life]
+  speakers:
+    - { id: n, name: "ナレーター" }
+    - { id: m, name: "店長" }
+    - { id: f, name: "学生" }
+  lines:
+    - { speaker: n, ja: "店で、店長とアルバイトの学生が話しています。学生は今週、何曜日に働きますか。" }
+    - { speaker: m, ja: "リンさん、今週は水曜日と金曜日だよね。" }
+    - { speaker: f, ja: "はい。あのう、店長、金曜日に大学の試験が入ってしまったんです。ほかの日に変えていただけませんか。" }
+    - { speaker: m, ja: "そうか。木曜日はどう？" }
+    - { speaker: f, ja: "木曜日は五時まで授業があるので、六時からなら大丈夫です。" }
+    - { speaker: m, ja: "六時からじゃ、ちょっと遅いな。じゃ、土曜日は？" }
+    - { speaker: f, ja: "土曜日なら一日中空いています。" }
+    - { speaker: m, ja: "じゃ、そうしよう。水曜日はそのままでお願いね。" }
+  questionJa: "学生は今週、何曜日に働きますか。"
+  choices: ["水曜日と土曜日", "水曜日と金曜日", "水曜日と木曜日", "金曜日と土曜日"]
+  answer: 1
+  explanationVi: "Thứ Sáu vướng thi, thứ Năm 6 giờ thì muộn quá → đổi sang thứ Bảy; thứ Tư giữ nguyên (そのまま)."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-kadai-old-desk
+  type: 聴解
+  section: 課題理解
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt, life]
+  speakers:
+    - { id: n, name: "ナレーター" }
+    - { id: f, name: "女の人" }
+    - { id: m, name: "管理人" }
+  lines:
+    - { speaker: n, ja: "女の人が、アパートの管理人と話しています。女の人は、古い机をどうしますか。" }
+    - { speaker: f, ja: "すみません、古い机を捨てたいんですが、ごみ置き場に出してもいいですか。" }
+    - { speaker: m, ja: "机のような大きいごみは、普通のごみと一緒に出せないんですよ。市役所に電話して、取りに来てもらってください。" }
+    - { speaker: f, ja: "お金がかかりますか。" }
+    - { speaker: m, ja: "ええ、机は千円ぐらいです。まだ使えるなら、店に売るのもいいですよ。" }
+    - { speaker: f, ja: "でも、足が一本壊れているので、売れないと思います。" }
+    - { speaker: m, ja: "それなら、やっぱり市役所ですね。" }
+    - { speaker: f, ja: "わかりました。そうします。" }
+  questionJa: "女の人は、古い机をどうしますか。"
+  choices: ["ごみ置き場に出す", "店に売る", "市役所に電話して、取りに来てもらう", "足を直して使う"]
+  answer: 3
+  explanationVi: "Rác to không bỏ chung, bàn hỏng chân nên không bán được → gọi 市役所 đến lấy."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-kadai-presentation-fix
+  type: 聴解
+  section: 課題理解
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  speakers:
+    - { id: n, name: "ナレーター" }
+    - { id: f, name: "先生" }
+    - { id: m, name: "学生" }
+  lines:
+    - { speaker: n, ja: "大学で、先生と男の学生が話しています。学生は、発表の資料のどこを直しますか。" }
+    - { speaker: f, ja: "発表の資料、見ましたよ。内容はとてもおもしろいですね。" }
+    - { speaker: m, ja: "ありがとうございます。写真が少し多すぎるでしょうか。" }
+    - { speaker: f, ja: "いえ、写真はわかりやすくていいと思いますよ。ただ、字が小さいので、後ろの人は読めないかもしれませんね。" }
+    - { speaker: m, ja: "では、字を大きくします。グラフの色はどうですか。" }
+    - { speaker: f, ja: "色もきれいですよ。このままで大丈夫です。" }
+    - { speaker: m, ja: "わかりました。すぐに直します。" }
+  questionJa: "学生は、発表の資料のどこを直しますか。"
+  choices: ["写真の数", "グラフの色", "発表の内容", "字の大きさ"]
+  answer: 4
+  explanationVi: "ただ、字が小さい → phóng to chữ. Ảnh, màu biểu đồ, nội dung đều được khen/giữ nguyên."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-kadai-gift
+  type: 聴解
+  section: 課題理解
+  jlptLevel: N3
+  register: casual
+  tracks: [jlpt]
+  speakers:
+    - { id: n, name: "ナレーター" }
+    - { id: f, name: "女の人" }
+    - { id: m, name: "男の人" }
+  lines:
+    - { speaker: n, ja: "男の人と女の人が、友達の結婚のお祝いについて話しています。二人は何を買うことにしましたか。" }
+    - { speaker: f, ja: "田中さんの結婚のお祝い、何がいいかな。" }
+    - { speaker: m, ja: "皿とかコップとかは？" }
+    - { speaker: f, ja: "うーん、それは先輩たちがあげるって言ってたよ。" }
+    - { speaker: m, ja: "じゃ、時計は？" }
+    - { speaker: f, ja: "時計もいいけど、好みがあるからね。そういえば、田中さん、コーヒーが好きで、家でもよく入れるって言ってたな。" }
+    - { speaker: m, ja: "じゃ、コーヒーを入れる機械はどう？ちょっと高いけど、二人で出せば大丈夫だよ。" }
+    - { speaker: f, ja: "いいね。そうしよう。" }
+  questionJa: "二人は何を買うことにしましたか。"
+  choices: ["皿とコップ", "時計", "コーヒーを入れる機械", "コーヒーカップ"]
+  answer: 3
+  explanationVi: "Bát đĩa đàn anh đã tặng, đồng hồ tùy sở thích → chọn máy pha cà phê, hai người góp tiền."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-kadai-server-check
+  type: 聴解
+  section: 課題理解
+  jlptLevel: N3
+  register: business-spoken
+  tracks: [jlpt, brse]
+  speakers:
+    - { id: n, name: "ナレーター" }
+    - { id: f, name: "女の人" }
+    - { id: m, name: "男の人" }
+  lines:
+    - { speaker: n, ja: "会社で、女の人と男の人が話しています。男の人は今日、何をしますか。" }
+    - { speaker: f, ja: "ミンさん、お客様から、ログインの画面が遅いという連絡がありました。" }
+    - { speaker: m, ja: "そうですか。昨日のリリースと関係があるかもしれませんね。" }
+    - { speaker: f, ja: "ええ。直すのは明日でいいそうですが、原因だけは今日中に知りたいそうです。" }
+    - { speaker: m, ja: "わかりました。では、まずログを調べます。" }
+    - { speaker: f, ja: "お願いします。お客様への返事は私が書きますから、原因がわかったら教えてください。" }
+  questionJa: "男の人は今日、何をしますか。"
+  choices: ["画面を直す", "原因を調べる", "お客様に返事を書く", "新しい画面をリリースする"]
+  answer: 2
+  explanationVi: "Sửa thì mai cũng được, thư trả lời cô ấy viết; hôm nay chỉ cần tìm nguyên nhân (原因だけは今日中に)."
+  source: ai-draft
+  reviewed: false
+
+# --- ポイント理解 (nghe đúng ý được hỏi) ----------------------------------------
+
+- id: q:n3-point-late-reason
+  type: 聴解
+  section: ポイント理解
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  speakers:
+    - { id: n, name: "ナレーター" }
+    - { id: f, name: "女の人" }
+    - { id: m, name: "男の人" }
+  lines:
+    - { speaker: n, ja: "会社で、女の人と男の人が話しています。男の人は、どうして遅れましたか。" }
+    - { speaker: f, ja: "遅かったですね。電車が止まったんですか。" }
+    - { speaker: m, ja: "いえ、電車はいつもどおりでした。目覚まし時計もちゃんと鳴ったんですが…。" }
+    - { speaker: f, ja: "じゃ、どうしたんですか。" }
+    - { speaker: m, ja: "駅まで来てから、会社のかぎを忘れたことに気がついて、家に取りに帰ったんです。" }
+    - { speaker: f, ja: "それは大変でしたね。" }
+  questionJa: "男の人は、どうして遅れましたか。"
+  choices: ["電車が止まったから", "朝、起きられなかったから", "道に迷ったから", "忘れ物を取りに帰ったから"]
+  answer: 4
+  explanationVi: "Tàu bình thường, đồng hồ vẫn reo; quên chìa khóa nên quay về lấy."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-point-choose-apartment
+  type: 聴解
+  section: ポイント理解
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt, life]
+  speakers:
+    - { id: n, name: "ナレーター" }
+    - { id: m, name: "男の人" }
+    - { id: f, name: "女の人" }
+  lines:
+    - { speaker: n, ja: "女の人が、新しいアパートについて話しています。女の人がこのアパートを選んだいちばんの理由は何ですか。" }
+    - { speaker: m, ja: "新しいアパートはどうですか。駅から近いんですか。" }
+    - { speaker: f, ja: "いいえ、駅からは十五分もかかるんです。部屋も前より少し狭くなりました。" }
+    - { speaker: m, ja: "えっ、じゃ、どうしてそこにしたんですか。家賃が安いからですか。" }
+    - { speaker: f, ja: "家賃は前と同じぐらいです。実は、前の部屋は夜も車の音がうるさくて、よく眠れなかったんです。今の所はとても静かで、それで決めました。" }
+    - { speaker: m, ja: "それは大切ですね。" }
+  questionJa: "女の人がこのアパートを選んだいちばんの理由は何ですか。"
+  choices: ["駅から近いから", "静かだから", "家賃が安いから", "部屋が広いから"]
+  answer: 2
+  explanationVi: "Xa ga, hẹp hơn, tiền nhà như cũ; quyết định vì yên tĩnh (とても静かで、それで決めました)."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-point-restaurant-opinion
+  type: 聴解
+  section: ポイント理解
+  jlptLevel: N3
+  register: casual
+  tracks: [jlpt]
+  speakers:
+    - { id: n, name: "ナレーター" }
+    - { id: m, name: "男の人" }
+    - { id: f, name: "女の人" }
+  lines:
+    - { speaker: n, ja: "男の人と女の人が、昨日行ったレストランについて話しています。女の人は、何がよくなかったと言っていますか。" }
+    - { speaker: m, ja: "昨日のレストラン、どうだった？" }
+    - { speaker: f, ja: "料理はすごくおいしかったよ。値段もそんなに高くなかったし。" }
+    - { speaker: m, ja: "へえ、よかったね。でも、人気の店だから、待ったんじゃない？" }
+    - { speaker: f, ja: "ううん、予約しておいたから、すぐ座れたの。ただ、店の人がね…。注文を二回も間違えたのに、謝らなかったんだよ。" }
+    - { speaker: m, ja: "それはちょっとひどいね。" }
+  questionJa: "女の人は、何がよくなかったと言っていますか。"
+  choices: ["料理の味", "料理の値段", "店の人の態度", "待つ時間"]
+  answer: 3
+  explanationVi: "ただ、店の人がね… nhầm món hai lần mà không xin lỗi → thái độ nhân viên."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-point-start-running
+  type: 聴解
+  section: ポイント理解
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  speakers:
+    - { id: n, name: "ナレーター" }
+    - { id: f, name: "女の人" }
+    - { id: m, name: "男の人" }
+  lines:
+    - { speaker: n, ja: "女の人と男の人が話しています。男の人は、どうして走ることを始めましたか。" }
+    - { speaker: f, ja: "最近、毎朝走っているそうですね。ダイエットですか。" }
+    - { speaker: m, ja: "よく言われるんですが、違うんです。" }
+    - { speaker: f, ja: "じゃ、大会に出るんですか。" }
+    - { speaker: m, ja: "いえいえ、そんなに速くないですよ。実は、娘が学校で走るのが苦手で、一緒に練習してほしいと頼まれたんです。" }
+    - { speaker: f, ja: "そうなんですか。いいお父さんですね。" }
+    - { speaker: m, ja: "今では、私のほうが楽しくなってしまいました。" }
+  questionJa: "男の人は、どうして走ることを始めましたか。"
+  choices: ["娘に頼まれたから", "やせたいから", "大会に出たいから", "医者に言われたから"]
+  answer: 1
+  explanationVi: "Không phải giảm cân, không phải thi đấu; con gái nhờ tập cùng (一緒に練習してほしいと頼まれた)."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-point-meeting-change
+  type: 聴解
+  section: ポイント理解
+  jlptLevel: N3
+  register: business-spoken
+  tracks: [jlpt, brse]
+  speakers:
+    - { id: n, name: "ナレーター" }
+    - { id: m, name: "男の人" }
+    - { id: f, name: "女の人" }
+  lines:
+    - { speaker: n, ja: "会社で、男の人と女の人が話しています。会議は、いつになりましたか。" }
+    - { speaker: m, ja: "木曜日の会議のことなんですが、お客様の都合が悪くなったそうです。" }
+    - { speaker: f, ja: "そうですか。では、来週にしますか。" }
+    - { speaker: m, ja: "いえ、できれば今週中にしたいそうです。水曜日の午後か、金曜日の午前はどうかと聞かれました。" }
+    - { speaker: f, ja: "水曜日の午後は、私がほかの会議なんです。" }
+    - { speaker: m, ja: "では、金曜日ですね。" }
+    - { speaker: f, ja: "ええ、お願いします。十時からなら大丈夫です。" }
+  questionJa: "会議は、いつになりましたか。"
+  choices: ["水曜日の午後", "木曜日の午前", "金曜日の午前", "来週の木曜日"]
+  answer: 3
+  explanationVi: "Khách đưa hai lựa chọn: chiều thứ Tư (cô ấy bận họp) và sáng thứ Sáu → thứ Sáu 10 giờ."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-point-surprised-japan
+  type: 聴解
+  section: ポイント理解
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  speakers:
+    - { id: n, name: "ナレーター" }
+    - { id: m, name: "男の人" }
+    - { id: f, name: "留学生" }
+  lines:
+    - { speaker: n, ja: "留学生の女の人が話しています。女の人は、日本に来て何にいちばん驚いたと言っていますか。" }
+    - { speaker: m, ja: "日本に来て、何かびっくりしたことがありますか。" }
+    - { speaker: f, ja: "そうですね。電車が時間どおりに来ることは、国にいるときから聞いていたので、あまり驚きませんでした。物の値段も、思ったより高くなかったです。" }
+    - { speaker: m, ja: "じゃ、何に驚きましたか。" }
+    - { speaker: f, ja: "小さい子どもが、一人で電車に乗って学校に行くことです。私の国では考えられません。" }
+    - { speaker: m, ja: "ああ、そうですか。" }
+  questionJa: "女の人は、日本に来て何にいちばん驚いたと言っていますか。"
+  choices: ["電車が時間どおりに来ること", "子どもが一人で学校に行くこと", "物の値段が高いこと", "電車が込んでいること"]
+  answer: 2
+  explanationVi: "Tàu đúng giờ đã nghe trước, giá không cao như nghĩ; ngạc nhiên nhất là trẻ nhỏ tự đi tàu đến trường."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-point-quit-job
+  type: 聴解
+  section: ポイント理解
+  jlptLevel: N3
+  register: casual
+  tracks: [jlpt]
+  speakers:
+    - { id: n, name: "ナレーター" }
+    - { id: m, name: "男の学生" }
+    - { id: f, name: "女の学生" }
+  lines:
+    - { speaker: n, ja: "男の学生と女の学生が話しています。女の学生は、どうしてアルバイトをやめますか。" }
+    - { speaker: m, ja: "アルバイト、今月でやめるんだって？時給が安かったの？" }
+    - { speaker: f, ja: "ううん、時給は悪くなかったよ。店の人も親切だったし。" }
+    - { speaker: m, ja: "勉強が忙しくなったとか？" }
+    - { speaker: f, ja: "勉強は何とかなるんだけど、来月、今の家から引っ越すの。そこから店まで一時間半もかかるんだ。" }
+    - { speaker: m, ja: "それじゃ、続けるのは無理だね。" }
+  questionJa: "女の学生は、どうしてアルバイトをやめますか。"
+  choices: ["店が遠くなるから", "時給が安いから", "勉強が忙しいから", "店の人と合わないから"]
+  answer: 1
+  explanationVi: "Lương ổn, mọi người tốt, học vẫn xoay được; chuyển nhà nên xa quán (一時間半)."
+  source: ai-draft
+  reviewed: false
+
+# --- 概要理解 (nghe lấy ý chính) ----------------------------------------
+
+- id: q:n3-gaiyou-lunch-box
+  type: 聴解
+  section: 概要理解
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  speakers:
+    - { id: n, name: "ナレーター" }
+    - { id: f, name: "女の人" }
+  lines:
+    - { speaker: n, ja: "テレビで、女の人が話しています。" }
+    - { speaker: f, ja: "最近、会社に自分で作ったお弁当を持ってくる人が増えています。お金がかからないからという人が多いのですが、理由はそれだけではありません。自分で作れば、野菜を多くしたり、塩を少なくしたりできるので、体のために始めたという人もいます。また、昼休みに店に並ばなくてもいいので、ゆっくり休めるという声もありました。" }
+  questionJa: "女の人は、何について話していますか。"
+  choices: ["おいしいお弁当の作り方", "会社の近くにある店の選び方", "会社にお弁当を持ってくる人が増えた理由", "昼休みが短くなった理由"]
+  answer: 3
+  explanationVi: "Ba ý đều là lý do nhiều người mang cơm hộp: đỡ tốn, tốt cho sức khỏe, được nghỉ trưa thong thả."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-gaiyou-voice-message
+  type: 聴解
+  section: 概要理解
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  speakers:
+    - { id: n, name: "ナレーター" }
+    - { id: m, name: "山口" }
+  lines:
+    - { speaker: n, ja: "留守番電話のメッセージを聞いています。" }
+    - { speaker: m, ja: "もしもし、山口です。土曜日のハイキングのことですが、天気予報を見たら、土曜日は一日中雨だそうです。山は危ないので、行くのは来週にしませんか。来週の土曜日なら、私は空いています。都合がいいかどうか、今晩メールで教えてください。よろしくお願いします。" }
+  questionJa: "山口さんがいちばん言いたいことは何ですか。"
+  choices: ["ハイキングに行けなくなった", "ハイキングの日を変えたい", "ハイキングの場所を変えたい", "天気予報を教えてほしい"]
+  answer: 2
+  explanationVi: "Vì mưa nên đề nghị dời sang tuần sau (来週にしませんか) – không phải bỏ hẳn, cũng không đổi địa điểm."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-gaiyou-teacher-reading
+  type: 聴解
+  section: 概要理解
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  speakers:
+    - { id: n, name: "ナレーター" }
+    - { id: m, name: "先生" }
+  lines:
+    - { speaker: n, ja: "大学の授業で、先生が話しています。" }
+    - { speaker: m, ja: "皆さん、外国語の本を読むとき、知らない言葉があると、すぐに辞書で調べていませんか。もちろん、それも大切です。でも、一つ一つ調べていると、時間がかかって、話の内容がわからなくなってしまいます。まず、わからない言葉があっても最後まで読んでみてください。前後の文から意味がわかることも多いです。辞書を使うのは、そのあとで十分です。" }
+  questionJa: "先生は、外国語の本の読み方について、どう言っていますか。"
+  choices: ["知らない言葉はすぐに辞書で調べる", "辞書を使わないで読める本を選ぶ", "同じ本を何回も読む", "まず最後まで読んで、あとで辞書を使う"]
+  answer: 4
+  explanationVi: "Ý chính: đọc hết trước dù có từ lạ, tra từ điển để sau (辞書を使うのは、そのあとで十分)."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-gaiyou-small-talk
+  type: 聴解
+  section: 概要理解
+  jlptLevel: N3
+  register: business-spoken
+  tracks: [jlpt, brse]
+  speakers:
+    - { id: n, name: "ナレーター" }
+    - { id: f, name: "女の人" }
+  lines:
+    - { speaker: n, ja: "会社の集まりで、女の人が話しています。" }
+    - { speaker: f, ja: "私は去年、開発の仕事から、お客様と話す仕事に変わりました。最初は、うまく説明できなくて、毎日が大変でした。でも、続けるうちに、開発の経験が役に立つことに気がつきました。お客様が何に困っているのか、技術の面から考えられるからです。仕事が変わっても、前にしたことはむだになりません。皆さんにも、新しい仕事を怖がらないでほしいと思います。" }
+  questionJa: "女の人がいちばん言いたいことは何ですか。"
+  choices: ["前の経験は新しい仕事でも役に立つ", "お客様と話す仕事はとても大変だ", "開発の仕事に戻りたい", "技術の勉強をもっとするべきだ"]
+  answer: 1
+  explanationVi: "Kết luận: 仕事が変わっても、前にしたことはむだにならない → kinh nghiệm cũ vẫn có ích."
+  source: ai-draft
+  reviewed: false
+
+# --- 発話表現 (chọn câu nói hợp tình huống) ----------------------------------------
+
+- id: q:n3-hatsuwa-late-call
+  type: 聴解
+  section: 発話表現
+  jlptLevel: N3
+  register: casual
+  tracks: [jlpt]
+  speakers:
+    - { id: n, name: "ナレーター" }
+  lines:
+    - { speaker: n, ja: "友達と会う約束をしていますが、電車が遅れて、間に合いません。電話で何と言いますか。" }
+  questionJa: "何と言いますか。"
+  choices: ["ごめん、十分ぐらい待ってあげるよ。", "十分も遅れて、どうしたの。", "ごめん、十分ぐらい遅れそうなんだ。"]
+  answer: 3
+  explanationVi: "Báo mình sẽ đến muộn: 遅れそう. 待ってあげる và どうしたの là lời của người đang chờ."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-hatsuwa-check-document
+  type: 聴解
+  section: 発話表現
+  jlptLevel: N3
+  register: business-spoken
+  tracks: [jlpt, brse]
+  speakers:
+    - { id: n, name: "ナレーター" }
+  lines:
+    - { speaker: n, ja: "作った資料を上司に見てもらいたいです。何と言いますか。" }
+  questionJa: "何と言いますか。"
+  choices: ["お忙しいところすみませんが、資料をご覧になりますか。", "お忙しいところすみませんが、資料を見ていただけませんか。", "お忙しいところすみませんが、資料を拝見してもいいですか。"]
+  answer: 2
+  explanationVi: "Nhờ cấp trên xem giúp: 見ていただけませんか. 拝見する là khiêm nhường – mình xem; ご覧になりますか chỉ hỏi \"anh có xem không\"."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-hatsuwa-phone-weak
+  type: 聴解
+  section: 発話表現
+  jlptLevel: N3
+  register: business-spoken
+  tracks: [jlpt, brse]
+  speakers:
+    - { id: n, name: "ナレーター" }
+  lines:
+    - { speaker: n, ja: "電話で話していますが、相手の声がよく聞こえません。何と言いますか。" }
+  questionJa: "何と言いますか。"
+  choices: ["すみません、お電話が少し遠いようなんですが。", "すみません、声が大きすぎるんですが。", "すみません、電話に出られないんですが。"]
+  answer: 1
+  explanationVi: "Cách nói lịch sự khi nghe không rõ: お電話が遠いようです."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-hatsuwa-carry-help
+  type: 聴解
+  section: 発話表現
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  speakers:
+    - { id: n, name: "ナレーター" }
+  lines:
+    - { speaker: n, ja: "重そうな荷物を持っている人がいます。手伝いたいです。何と言いますか。" }
+  questionJa: "何と言いますか。"
+  choices: ["よかったら、持っていただけますか。", "重そうですね、持ってください。", "よかったら、お持ちしましょうか。"]
+  answer: 3
+  explanationVi: "Đề nghị giúp: お持ちしましょうか. 持っていただけますか là nhờ người ta cầm giúp mình."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-hatsuwa-return-late
+  type: 聴解
+  section: 発話表現
+  jlptLevel: N3
+  register: casual
+  tracks: [jlpt]
+  speakers:
+    - { id: n, name: "ナレーター" }
+  lines:
+    - { speaker: n, ja: "友達に本を長い間借りていました。返すときに、何と言いますか。" }
+  questionJa: "何と言いますか。"
+  choices: ["長い間借りていて、ごめんね。", "長い間貸していて、ごめんね。", "長い間返してくれて、ありがとう。"]
+  answer: 1
+  explanationVi: "Mình là người mượn → 借りていて. 貸す là cho mượn."
+  source: ai-draft
+  reviewed: false
+
+# --- 即時応答 (chọn câu đáp lại) ----------------------------------------
+
+- id: q:n3-sokuji-missing-name
+  type: 聴解
+  section: 即時応答
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  speakers:
+    - { id: f, name: "女の人" }
+  lines:
+    - { speaker: f, ja: "この書類、名前が抜けていますよ。" }
+  questionJa: "返事を選んでください。"
+  choices: ["あ、すみません。すぐに書きます。", "はい、抜きました。", "ええ、いい名前ですね。"]
+  answer: 1
+  explanationVi: "Được báo thiếu tên → xin lỗi và điền ngay."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-sokuji-half-day-off
+  type: 聴解
+  section: 即時応答
+  jlptLevel: N3
+  register: business-spoken
+  tracks: [jlpt, brse]
+  speakers:
+    - { id: m, name: "男の人" }
+  lines:
+    - { speaker: m, ja: "部長、明日、午後から休ませていただけませんか。" }
+  questionJa: "返事を選んでください。"
+  choices: ["はい、休ませていただきます。", "じゃ、お先に失礼します。", "いいですよ。何かあったんですか。"]
+  answer: 3
+  explanationVi: "Xin phép nghỉ → người trên đồng ý và hỏi thăm. 休ませていただきます là lời người xin nghỉ."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-sokuji-movie-invite
+  type: 聴解
+  section: 即時応答
+  jlptLevel: N3
+  register: casual
+  tracks: [jlpt]
+  speakers:
+    - { id: f, name: "女の人" }
+  lines:
+    - { speaker: f, ja: "週末、映画を見に行かない？" }
+  questionJa: "返事を選んでください。"
+  choices: ["うん、とてもおもしろかったよ。", "ごめん、週末はちょっと…。", "映画館で見たよ。"]
+  answer: 2
+  explanationVi: "Từ chối khéo lời rủ: ～はちょっと…. Hai câu kia nói về việc đã xem."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-sokuji-light-on
+  type: 聴解
+  section: 即時応答
+  jlptLevel: N3
+  register: casual
+  tracks: [jlpt]
+  speakers:
+    - { id: m, name: "男の人" }
+  lines:
+    - { speaker: m, ja: "あれ、会議室の電気、ついたままだよ。" }
+  questionJa: "返事を選んでください。"
+  choices: ["うん、つけてくるね。", "あ、消してくるね。", "そう、消えたままだね。"]
+  answer: 2
+  explanationVi: "ついたまま = đèn vẫn đang bật → đi tắt: 消してくるね."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-sokuji-kept-waiting
+  type: 聴解
+  section: 即時応答
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  speakers:
+    - { id: f, name: "女の人" }
+  lines:
+    - { speaker: f, ja: "すみません、お待たせしました。" }
+  questionJa: "返事を選んでください。"
+  choices: ["はい、お待ちしています。", "いえ、お待ちください。", "いえ、私も今来たところです。"]
+  answer: 3
+  explanationVi: "Người đến sau xin lỗi vì để chờ → \"tôi cũng vừa đến\"."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-sokuji-who-absent
+  type: 聴解
+  section: 即時応答
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  speakers:
+    - { id: m, name: "男の人" }
+  lines:
+    - { speaker: m, ja: "昨日の会議、だれが来なかったんだっけ。" }
+  questionJa: "返事を選んでください。"
+  choices: ["中村さんですよ。風邪だそうです。", "はい、だれも来ました。", "昨日じゃなくて、会議です。"]
+  answer: 1
+  explanationVi: "だっけ hỏi lại điều quên → trả lời tên người."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-sokuji-arrive-today
+  type: 聴解
+  section: 即時応答
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  speakers:
+    - { id: f, name: "女の人" }
+  lines:
+    - { speaker: f, ja: "荷物、今日届くはずですよね。" }
+  questionJa: "返事を選んでください。"
+  choices: ["ええ、昨日送るつもりでした。", "いいえ、もう届けてください。", "ええ、午前中に来ると思いますよ。"]
+  answer: 3
+  explanationVi: "Xác nhận điều dự kiến (～はずですよね) → đồng ý kèm thời gian."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-sokuji-treat
+  type: 聴解
+  section: 即時応答
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  speakers:
+    - { id: m, name: "男の人" }
+  lines:
+    - { speaker: m, ja: "今日は私がごちそうしますよ。" }
+  questionJa: "返事を選んでください。"
+  choices: ["いいえ、ごちそうさまでした。", "えっ、いいんですか。ありがとうございます。", "じゃ、私が払いますね。いただきます。"]
+  answer: 2
+  explanationVi: "Được mời ăn (ごちそうします) → cảm ơn. ごちそうさまでした là câu nói sau khi ăn."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-sokuji-report-slow
+  type: 聴解
+  section: 即時応答
+  jlptLevel: N3
+  register: casual
+  tracks: [jlpt]
+  speakers:
+    - { id: f, name: "女の人" }
+  lines:
+    - { speaker: f, ja: "レポート、なかなか終わらなくて…。" }
+  questionJa: "返事を選んでください。"
+  choices: ["大変だね。何か手伝おうか。", "よかったね。お疲れさま。", "そう、もう出したんだ。"]
+  answer: 1
+  explanationVi: "なかなか終わらない = mãi chưa xong → đề nghị giúp."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n3-sokuji-seat-free
+  type: 聴解
+  section: 即時応答
+  jlptLevel: N3
+  register: neutral
+  tracks: [jlpt]
+  speakers:
+    - { id: m, name: "男の人" }
+  lines:
+    - { speaker: m, ja: "すみません、この席、空いていますか。" }
+  questionJa: "返事を選んでください。"
+  choices: ["ええ、どうぞ。", "いいえ、開けないでください。", "はい、座っています。"]
+  answer: 1
+  explanationVi: "席が空いている = ghế trống → mời ngồi. 開ける (mở) là từ khác, chỉ giống âm."
+  source: ai-draft
+  reviewed: false

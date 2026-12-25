@@ -1,7 +1,6 @@
 # Ngữ pháp N4 (specs.md S18, roadmap M6b G1). Thứ tự = content/syllabus/n4.yaml (khung Minna II, bài 26–50).
-# Toàn bộ là NHÁP do agent soạn (source: ai-draft, reviewed: false): giải thích, câu ví dụ và câu hỏi đều tự soạn,
-# không chép sách. Long đối chiếu rồi sửa và đổi reviewed: true từng điểm (cả từng câu hỏi) – chưa duyệt thì
-# app hiện "chờ nội dung" và không đưa vào Lesson (S8.2).
+# Do agent soạn (source: ai-draft), không chép sách. Claude đọc soát và duyệt thay Long 2026-12-24 (Long giao trong chat).
+# Điểm mới thêm để reviewed: false – chưa duyệt thì app hiện "chờ nội dung" và không đưa vào Lesson (S8.2).
 # Đáp án (accepted): khoảng trắng và dấu câu được bỏ khi chấm; viết cả dạng kanji và dạng kana khi cần.
 
 # --- Bài 26 – Giải thích hoàn cảnh --------------------------------------------------------------
@@ -27,7 +26,7 @@
       vi: "Sao hôm qua anh không đến họp vậy?"
       accepted: ["んです", "のです"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
     - id: g:n-desu#q2
       sentence: "あしたは 会社が 休み＿＿＿＿。"
       vi: "(Là vì) ngày mai công ty được nghỉ."
@@ -35,9 +34,9 @@
       nearMiss:
         - { answer: "んです", hint: "Sau danh từ phải thêm な: 休みなんです" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:te-itadakemasenka
   jlptLevel: N4
@@ -62,9 +61,9 @@
         - { answer: "もらえません", hint: "Đúng nghĩa nhưng kém lịch sự hơn; với khách hàng dùng いただけませんか" }
         - { answer: "ください", hint: "～てください là yêu cầu; nhờ lịch sự hơn thì dùng ～ていただけませんか" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:tara-ii-desuka
   jlptLevel: N4
@@ -88,9 +87,9 @@
       nearMiss:
         - { answer: "ても", hint: "～てもいいですか là xin phép; hỏi nên làm thế nào thì dùng ～たらいいですか" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:wa-object-topic
   jlptLevel: N4
@@ -113,9 +112,9 @@
       nearMiss:
         - { answer: "を", hint: "を vẫn đúng ngữ pháp, nhưng ở đây đưa 報告書 lên làm chủ đề nên dùng は" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 27 – Khả năng --------------------------------------------------------------------------
 
@@ -141,7 +140,7 @@
       nearMiss:
         - { answer: "書かれます", hint: "書かれます là bị động; thể khả năng của 書く là 書けます" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
     - id: g:potential#q2
       sentence: "あしたまでに ＿＿＿＿＿か。（する – thể khả năng）"
       vi: "Đến mai có làm được không?"
@@ -149,9 +148,9 @@
       nearMiss:
         - { answer: "されます", hint: "Thể khả năng của する là できる" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:mieru-kikoeru
   jlptLevel: N4
@@ -175,9 +174,9 @@
       nearMiss:
         - { answer: "聞けません", hint: "聞けません = không có điều kiện để nghe; tiếng tự lọt vào tai thì dùng 聞こえません" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:dekimasu-done
   jlptLevel: N4
@@ -198,9 +197,9 @@
       vi: "Bảng báo giá đã xong. Tôi gửi ngay bây giờ."
       accepted: ["できました"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:shika-nai
   jlptLevel: N4
@@ -223,9 +222,9 @@
       nearMiss:
         - { answer: "だけ", hint: "だけ đi với câu khẳng định; với ありません dùng しか" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:wa-contrast
   jlptLevel: N4
@@ -248,9 +247,9 @@
       nearMiss:
         - { answer: "を", hint: "Đối chiếu với 肉は nên dùng は" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 28 – Vừa làm vừa… ----------------------------------------------------------------------
 
@@ -275,9 +274,9 @@
       nearMiss:
         - { answer: "取って", hint: "～て là làm lần lượt; làm cùng lúc thì dùng ます-stem ＋ ながら" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:te-iru-habit
   jlptLevel: N4
@@ -300,9 +299,9 @@
       nearMiss:
         - { answer: "通います", hint: "Nói thói quen kéo dài thì dùng ～ています" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:shi-reasons
   jlptLevel: N4
@@ -323,9 +322,9 @@
       vi: "Căn hộ này vừa gần ga, tiền thuê lại rẻ."
       accepted: ["し"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:sorede
   jlptLevel: N4
@@ -348,9 +347,9 @@
       nearMiss:
         - { answer: "それから", hint: "それから là \"sau đó\"; nói kết quả thì dùng それで" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 29 – Trạng thái đồ vật -----------------------------------------------------------------
 
@@ -376,9 +375,9 @@
       nearMiss:
         - { answer: "閉めています", hint: "閉める là tha động từ (ai đó đang đóng); tả trạng thái thì dùng 閉まっています" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:te-shimau
   jlptLevel: N4
@@ -401,9 +400,9 @@
       nearMiss:
         - { answer: "しまいます", hint: "Việc đã xảy ra nên dùng quá khứ しまいました" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:arimashita-found
   jlptLevel: N4
@@ -426,9 +425,9 @@
       nearMiss:
         - { answer: "あります", hint: "Lúc vừa tìm thấy, người Nhật dùng quá khứ ありました" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 30 – Chuẩn bị trước --------------------------------------------------------------------
 
@@ -454,9 +453,9 @@
       nearMiss:
         - { answer: "置いています", hint: "Trạng thái do người cố ý làm sẵn: tha động từ ＋ てあります" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:te-oku
   jlptLevel: N4
@@ -480,9 +479,9 @@
       nearMiss:
         - { answer: "あります", hint: "Nói hành động chuẩn bị mình sẽ làm thì dùng ～ておきます" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:mada-te-imasen
   jlptLevel: N4
@@ -506,9 +505,9 @@
         - { answer: "終わりませんでした", hint: "\"Chưa (đến giờ)\" dùng まだ～ていません" }
         - { answer: "終わりません", hint: "\"Chưa (đến giờ)\" dùng まだ～ていません" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:toka
   jlptLevel: N4
@@ -529,9 +528,9 @@
       vi: "Cuối tuần tôi đọc mấy thứ như sách, tạp chí."
       accepted: ["とか"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 31 – Dự định ---------------------------------------------------------------------------
 
@@ -556,15 +555,15 @@
       nearMiss:
         - { answer: "休みましょう", hint: "Đúng nghĩa nhưng là thể lịch sự; câu này cần thể ý chí: 休もう" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
     - id: g:volitional#q2
       sentence: "いっしょに 昼ご飯を ＿＿＿＿＿。（食べる – thể ý chí）"
       vi: "Cùng ăn trưa đi."
       accepted: ["食べよう", "たべよう"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:you-to-omotte-iru
   jlptLevel: N4
@@ -588,9 +587,9 @@
       nearMiss:
         - { answer: "受ける", hint: "Trước と思っています dùng thể ý chí: 受けよう" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:tsumori
   jlptLevel: N4
@@ -611,10 +610,12 @@
       sentence: "夏休みは 国へ 帰る ＿＿＿です。"
       vi: "Kỳ nghỉ hè tôi định về nước."
       accepted: ["つもり"]
+      nearMiss:
+        - { answer: "予定", hint: "予定 là lịch đã sắp xếp; ý định của bản thân → つもり" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:yotei
   jlptLevel: N4
@@ -638,9 +639,9 @@
       nearMiss:
         - { answer: "つもり", hint: "Lịch đã sắp xếp (không chỉ ý muốn của mình) dùng 予定; N の つもり không dùng ở đây" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 32 – Lời khuyên và phỏng đoán ----------------------------------------------------------
 
@@ -665,9 +666,9 @@
       nearMiss:
         - { answer: "行く", hint: "Khuyên nên làm gì thường dùng thể た: 行ったほうがいい" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:deshou-guess
   jlptLevel: N4
@@ -689,9 +690,9 @@
       vi: "Ngày mai chắc là trời nắng."
       accepted: ["でしょう", "だろう"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:kamoshirenai
   jlptLevel: N4
@@ -713,9 +714,9 @@
       vi: "Có thể tôi sẽ đến họp muộn một chút."
       accepted: ["かもしれません", "かもしれない"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:kitto-tabun
   jlptLevel: N4
@@ -734,14 +735,14 @@
     - id: g:kitto-tabun#q1
       sentence: "＿＿＿＿＿＿ あしたは 雨かもしれません。"
       vi: "Biết đâu ngày mai trời mưa."
-      accepted: ["もしかしたら", "もしかすると"]
+      accepted: ["もしかしたら", "もしかすると", "ひょっとしたら", "ひょっとすると"]
       nearMiss:
         - { answer: "きっと", hint: "きっと là chắc chắn; với かもしれません dùng もしかしたら" }
         - { answer: "たぶん", hint: "たぶん hay đi với でしょう; với かもしれません tự nhiên nhất là もしかしたら" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 33 – Biển báo, truyền lời --------------------------------------------------------------
 
@@ -764,15 +765,15 @@
       vi: "Cấm vào phòng này."
       accepted: ["な"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
     - id: g:imperative#q2
       sentence: "（cổ vũ）＿＿＿＿！（がんばる – mệnh lệnh）"
       vi: "Cố lên!"
       accepted: ["がんばれ", "頑張れ"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:to-kaite-aru
   jlptLevel: N4
@@ -792,9 +793,9 @@
       vi: "Trên cửa có ghi \"Cấm hút thuốc\"."
       accepted: ["と"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:to-iu-imi
   jlptLevel: N4
@@ -815,9 +816,9 @@
       vi: "\"休憩中\" nghĩa là đang nghỉ."
       accepted: ["という"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:to-tsutaete
   jlptLevel: N4
@@ -838,9 +839,9 @@
       vi: "Anh có thể nhắn trưởng phòng là ngày mai tôi nghỉ được không ạ?"
       accepted: ["と"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 34 – Làm theo hướng dẫn ----------------------------------------------------------------
 
@@ -861,11 +862,11 @@
     - id: g:toori-ni#q1
       sentence: "説明書の ＿＿＿＿ 設定して ください。"
       vi: "Hãy cài đặt đúng theo sách hướng dẫn."
-      accepted: ["とおりに", "通りに"]
+      accepted: ["とおりに", "通りに", "とおり", "通り"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:ato-de
   jlptLevel: N4
@@ -886,11 +887,12 @@
       vi: "Sau khi xong việc, đi nhậu không?"
       accepted: ["あとで", "後で"]
       nearMiss:
+        - { answer: "ら", hint: "終わったら cũng đúng nghĩa; câu này luyện V た あとで" }
         - { answer: "まえに", hint: "まえに là \"trước khi\" và đi với thể từ điển; sau thể た dùng あとで" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:te-naide
   jlptLevel: N4
@@ -913,9 +915,9 @@
       nearMiss:
         - { answer: "食べなくて", hint: "Nói cách thức (không làm A mà làm B) dùng ～ないで" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 35 – Điều kiện -------------------------------------------------------------------------
 
@@ -940,15 +942,15 @@
       nearMiss:
         - { answer: "あったら", hint: "Đúng nghĩa (～たら); câu này luyện thể ば: あれば" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
     - id: g:ba-form#q2
       sentence: "値段が 安＿＿＿、買います。（安い – điều kiện ば）"
       vi: "Nếu giá rẻ thì tôi mua."
       accepted: ["ければ"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:nara
   jlptLevel: N4
@@ -969,9 +971,9 @@
       vi: "\"Tuần sau họp được không?\" – \"Nếu là thứ Tư thì được.\""
       accepted: ["なら"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:ba-ii-desuka
   jlptLevel: N4
@@ -994,9 +996,9 @@
       nearMiss:
         - { answer: "したら", hint: "Đúng nghĩa (～たらいいですか); câu này luyện thể ば: すれば" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:ba-hodo
   jlptLevel: N4
@@ -1016,9 +1018,9 @@
       vi: "Tiếng Nhật càng học càng thấy thú vị."
       accepted: ["ほど"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 36 – Cố gắng thay đổi thói quen --------------------------------------------------------
 
@@ -1044,9 +1046,9 @@
       nearMiss:
         - { answer: "ために", hint: "ために đi với động từ ý chí; sau ～ない／thể khả năng dùng ように" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:you-ni-naru
   jlptLevel: N4
@@ -1068,9 +1070,9 @@
       vi: "Tôi đã đọc được một chút chữ Hán."
       accepted: ["ように"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:you-ni-suru
   jlptLevel: N4
@@ -1094,9 +1096,9 @@
       nearMiss:
         - { answer: "ようになります", hint: "ようになります là thay đổi tự nhiên; cố gắng tạo thói quen dùng ようにします" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:adverb-form
   jlptLevel: N4
@@ -1117,15 +1119,15 @@
       vi: "Trong thư viện hãy nói khẽ."
       accepted: ["静かに", "しずかに"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
     - id: g:adverb-form#q2
       sentence: "あしたは ＿＿＿ 来て ください。（早い）"
       vi: "Ngày mai hãy đến sớm."
       accepted: ["早く", "はやく"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 37 – Bị động ---------------------------------------------------------------------------
 
@@ -1150,9 +1152,9 @@
       nearMiss:
         - { answer: "呼べました", hint: "呼べる là thể khả năng; bị động của 呼ぶ là 呼ばれる" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:passive-ni
   jlptLevel: N4
@@ -1174,9 +1176,9 @@
       nearMiss:
         - { answer: "が", hint: "Người thực hiện hành động trong câu bị động đi với に" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:passive-object
   jlptLevel: N4
@@ -1199,9 +1201,9 @@
       nearMiss:
         - { answer: "が", hint: "Vật/bộ phận của người bị tác động vẫn giữ を" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:kara-de-tsukuru
   jlptLevel: N4
@@ -1224,9 +1226,9 @@
       nearMiss:
         - { answer: "で", hint: "Nguyên liệu đã biến đổi (không còn thấy) dùng から" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 38 – Danh từ hóa với の -----------------------------------------------------------------
 
@@ -1249,9 +1251,9 @@
       vi: "Ngày nào cũng nhớ chữ Hán thì vất vả."
       accepted: ["のは"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:no-ga-adj
   jlptLevel: N4
@@ -1275,9 +1277,9 @@
       nearMiss:
         - { answer: "のは", hint: "Với 好き／上手／下手, đối tượng dùng が: ～のが好きです" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:no-wo
   jlptLevel: N4
@@ -1298,9 +1300,9 @@
       vi: "Tôi quên đính kèm file vào email."
       accepted: ["のを"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:ta-no-wa
   jlptLevel: N4
@@ -1321,9 +1323,9 @@
       vi: "Người đầu tiên nhận ra vấn đề là anh Yamada."
       accepted: ["のは"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 39 – Nguyên nhân -----------------------------------------------------------------------
 
@@ -1348,9 +1350,9 @@
       nearMiss:
         - { answer: "ないで", hint: "Nguyên nhân dùng ～なくて; ～ないで là cách thức" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:de-cause
   jlptLevel: N4
@@ -1363,7 +1365,7 @@
     で sau danh từ chỉ nguyên nhân: thiên tai, bệnh, tai nạn, sự cố (地震で, 病気で, 事故で). Kết quả
     thường là trạng thái, không phải ý chí.
   examples:
-    - { ja: "地震で ビルが 壊れました。", vi: "Tòa nhà bị đổ vì động đất.", register: neutral }
+    - { ja: "地震で ビルが 壊れました。", vi: "Tòa nhà bị hư hại vì động đất.", register: neutral }
     - { ja: "障害で システムが 使えません。", vi: "Vì sự cố nên không dùng được hệ thống.", register: neutral }
   questions:
     - id: g:de-cause#q1
@@ -1371,9 +1373,9 @@
       vi: "Tàu dừng chạy vì bão."
       accepted: ["で"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:node
   jlptLevel: N4
@@ -1396,7 +1398,7 @@
       nearMiss:
         - { answer: "から", hint: "から đúng ngữ pháp, nhưng xin phép thì ので nhẹ nhàng, lịch sự hơn" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
     - id: g:node#q2
       sentence: "明日は 祝日＿＿＿、会社は 休みです。"
       vi: "Vì mai là ngày lễ nên công ty nghỉ."
@@ -1404,9 +1406,9 @@
       nearMiss:
         - { answer: "ので", hint: "Sau danh từ thêm な: 祝日なので" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:tochuu-de
   jlptLevel: N4
@@ -1426,9 +1428,9 @@
       vi: "Trên đường về nhà tôi ghé siêu thị."
       accepted: ["途中で", "とちゅうで"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 40 – Kiểm tra, xác nhận ----------------------------------------------------------------
 
@@ -1452,9 +1454,9 @@
       vi: "Vẫn chưa biết nguyên nhân lỗi là gì."
       accepted: ["か"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:ka-douka
   jlptLevel: N4
@@ -1477,9 +1479,9 @@
       nearMiss:
         - { answer: "か", hint: "Không có từ để hỏi (何, いつ…) thì dùng かどうか" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:te-miru
   jlptLevel: N4
@@ -1499,9 +1501,9 @@
       vi: "Tôi sẽ thử làm lại một lần nữa bằng cách này."
       accepted: ["やって"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:sa-noun
   jlptLevel: N4
@@ -1522,9 +1524,9 @@
       vi: "Dung lượng của file này là 2MB."
       accepted: ["さ"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 41 – Cho–nhận lịch sự -------------------------------------------------------------------
 
@@ -1552,7 +1554,7 @@
       nearMiss:
         - { answer: "もらいました", hint: "Nhận từ người trên → いただきました (khiêm nhường của もらいます)" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
     - id: g:itadaku#q2
       sentence: "課長が お菓子を ＿＿＿＿＿。"
       vi: "Trưởng nhóm đã cho (tôi) bánh."
@@ -1560,9 +1562,9 @@
       nearMiss:
         - { answer: "くれました", hint: "Người trên cho mình → くださいました (tôn kính của くれます)" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:te-itadaku
   jlptLevel: N4
@@ -1588,7 +1590,7 @@
       nearMiss:
         - { answer: "もらいました", hint: "Được người trên làm giúp → ～ていただきました" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
     - id: g:te-itadaku#q2
       sentence: "お客様が テスト結果を 確認して ＿＿＿＿＿。"
       vi: "Khách hàng đã (vui lòng) kiểm tra kết quả test giúp."
@@ -1596,9 +1598,9 @@
       nearMiss:
         - { answer: "くれました", hint: "Người trên làm giúp mình → ～てくださいました" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 42 – Mục đích ---------------------------------------------------------------------------
 
@@ -1624,15 +1626,15 @@
       nearMiss:
         - { answer: "のに", hint: "Mục đích của hành động có chủ ý → ために; のに đi với 便利・使う・かかる" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
     - id: g:tame-ni#q2
       sentence: "お客様の ＿＿＿＿、テストを しっかり します。"
       vi: "Vì khách hàng, chúng tôi kiểm thử kỹ."
       accepted: ["ために"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:no-ni-use
   jlptLevel: N4
@@ -1656,15 +1658,15 @@
       nearMiss:
         - { answer: "ために", hint: "Đi với 便利・使う・必要・かかる thì dùng のに" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
     - id: g:no-ni-use#q2
       sentence: "引っ越し＿ お金が かかります。"
       vi: "Chuyển nhà tốn tiền."
       accepted: ["に"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:quantity-wa-mo
   jlptLevel: N4
@@ -1687,7 +1689,7 @@
       nearMiss:
         - { answer: "は", hint: "Nhấn mạnh 'nhiều đến' → も; 'ít nhất' → は" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
     - id: g:quantity-wa-mo#q2
       sentence: "テストには 少なくとも 2日＿ 必要です。"
       vi: "Kiểm thử cần ít nhất 2 ngày."
@@ -1695,9 +1697,9 @@
       nearMiss:
         - { answer: "も", hint: "'Ít nhất' → は; も là 'nhiều đến'" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 43 – Dáng vẻ ----------------------------------------------------------------------------
 
@@ -1723,7 +1725,7 @@
       nearMiss:
         - { answer: "降る", hint: "そうです (có vẻ) đi sau V ます-stem: 降りそう" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
     - id: g:sou-looks#q2
       sentence: "この 方法は ＿＿＿そうです。（いい）"
       vi: "Cách này có vẻ ổn."
@@ -1731,9 +1733,9 @@
       nearMiss:
         - { answer: "いい", hint: "いい + そう → よさそう" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:te-kuru
   jlptLevel: N4
@@ -1753,9 +1755,9 @@
       vi: "Tôi đi mua đồ uống rồi quay lại."
       accepted: ["買って", "かって"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 44 – Quá mức, dễ và khó -----------------------------------------------------------------
 
@@ -1779,7 +1781,7 @@
       nearMiss:
         - { answer: "飲む", hint: "すぎる đi sau V ます-stem: 飲みすぎる" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
     - id: g:sugiru#q2
       sentence: "この 画面は 文字が ＿＿＿すぎます。（小さい）"
       vi: "Màn hình này chữ nhỏ quá."
@@ -1787,9 +1789,9 @@
       nearMiss:
         - { answer: "小さい", hint: "いA bỏ い rồi thêm すぎる: 小さすぎる" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:yasui-nikui
   jlptLevel: N4
@@ -1811,7 +1813,7 @@
       nearMiss:
         - { answer: "書く", hint: "やすい đi sau V ます-stem: 書きやすい" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
     - id: g:yasui-nikui#q2
       sentence: "変数の 名前が 短すぎて、＿＿＿＿にくいです。（分かる）"
       vi: "Tên biến ngắn quá nên khó hiểu."
@@ -1819,9 +1821,9 @@
       nearMiss:
         - { answer: "分かる", hint: "にくい đi sau V ます-stem: 分かりにくい" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:ku-suru
   jlptLevel: N4
@@ -1845,7 +1847,7 @@
       nearMiss:
         - { answer: "大きい", hint: "いA + する → bỏ い thêm く: 大きくする" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
     - id: g:ku-suru#q2
       sentence: "部屋を ＿＿＿＿ しました。（きれい）"
       vi: "Tôi đã dọn phòng cho sạch sẽ."
@@ -1853,9 +1855,9 @@
       nearMiss:
         - { answer: "きれく", hint: "きれい là tính từ な → きれいに します" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:ni-suru-decide
   jlptLevel: N4
@@ -1878,9 +1880,9 @@
       nearMiss:
         - { answer: "を", hint: "Chọn/quyết định → N に します" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 45 – Trường hợp -------------------------------------------------------------------------
 
@@ -1903,7 +1905,7 @@
       vi: "Trường hợp đến họp trễ thì hãy báo qua chat."
       accepted: ["場合", "ばあい"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
     - id: g:baai#q2
       sentence: "雨＿ 場合は、イベントは 中止です。"
       vi: "Trường hợp mưa thì sự kiện sẽ hủy."
@@ -1911,9 +1913,9 @@
       nearMiss:
         - { answer: "な", hint: "Danh từ + の 場合: 雨の場合" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:noni-contrast
   jlptLevel: N4
@@ -1937,7 +1939,7 @@
       nearMiss:
         - { answer: "ので", hint: "Kết quả trái mong đợi → のに; ので là lý do" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
     - id: g:noni-contrast#q2
       sentence: "今日は 日曜日＿＿＿、会社に 行きます。"
       vi: "Hôm nay là chủ nhật vậy mà tôi vẫn đến công ty."
@@ -1945,9 +1947,9 @@
       nearMiss:
         - { answer: "のに", hint: "Danh từ + な + のに: 日曜日なのに" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 46 – Thời điểm của hành động ------------------------------------------------------------
 
@@ -1974,7 +1976,7 @@
       nearMiss:
         - { answer: "書く", hint: "Đang làm dở → V ている ところ" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
     - id: g:tokoro#q2
       sentence: "たった今 会議が ＿＿＿＿ ところです。（終わる – vừa xong）"
       vi: "Cuộc họp vừa mới kết thúc."
@@ -1982,9 +1984,9 @@
       nearMiss:
         - { answer: "終わる", hint: "Vừa xong → V た ところ" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:ta-bakari
   jlptLevel: N4
@@ -2008,9 +2010,9 @@
       nearMiss:
         - { answer: "来る", hint: "ばかり (mới …) đi sau V た" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:hazu
   jlptLevel: N4
@@ -2031,7 +2033,7 @@
       vi: "Sửa xong từ hôm qua rồi nên chắc chắn nó sẽ chạy."
       accepted: ["はず"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
     - id: g:hazu#q2
       sentence: "田中さんは 今日 出張＿ はずです。"
       vi: "Hôm nay chắc chắn anh Tanaka đi công tác."
@@ -2039,9 +2041,9 @@
       nearMiss:
         - { answer: "な", hint: "Danh từ + の + はず: 出張のはず" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 47 – Nghe nói và hình như ---------------------------------------------------------------
 
@@ -2068,7 +2070,7 @@
         - { answer: "降り", hint: "Nghe nói → thể thông thường + そうです; 降りそう là 'có vẻ'" }
       contrastWith: g:sou-looks
       source: ai-draft
-      reviewed: false
+      reviewed: true
     - id: g:sou-hearsay#q2
       sentence: "お客様の 担当者は 新しい 人＿ そうです。"
       vi: "Nghe nói người phụ trách bên khách hàng là người mới."
@@ -2076,9 +2078,9 @@
       nearMiss:
         - { answer: "な", hint: "Danh từ + だ + そうです (nghe nói)" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:you-desu
   jlptLevel: N4
@@ -2100,7 +2102,7 @@
       vi: "Xem log thì hình như có vấn đề ở cấu hình."
       accepted: ["よう"]
       source: ai-draft
-      reviewed: false
+      reviewed: true
     - id: g:you-desu#q2
       sentence: "電気が 消えて います。留守＿ ようです。"
       vi: "Đèn tắt rồi. Hình như không có ai ở nhà."
@@ -2108,9 +2110,9 @@
       nearMiss:
         - { answer: "な", hint: "Danh từ + の + ようです: 留守のようです" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:ga-suru-sense
   jlptLevel: N4
@@ -2133,9 +2135,9 @@
       nearMiss:
         - { answer: "を", hint: "Cảm nhận bằng giác quan → N が します" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 48 – Sai khiến --------------------------------------------------------------------------
 
@@ -2160,7 +2162,7 @@
       nearMiss:
         - { answer: "覚えられました", hint: "Sai khiến nhóm II → ～させます; られる là bị động" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
     - id: g:causative#q2
       sentence: "リーダーは 新人に テストを ＿＿＿＿＿。（する）"
       vi: "Leader cho người mới làm test."
@@ -2168,9 +2170,9 @@
       nearMiss:
         - { answer: "されました", hint: "する → させる (sai khiến); される là bị động" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:causative-itadaku
   jlptLevel: N4
@@ -2193,7 +2195,7 @@
       nearMiss:
         - { answer: "休んで", hint: "Xin phép cho mình làm → thể sai khiến: 休ませていただけませんか" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
     - id: g:causative-itadaku#q2
       sentence: "その 資料を ＿＿＿＿ いただけませんか。（コピーする）"
       vi: "Cho phép tôi photo tài liệu đó được không ạ?"
@@ -2201,9 +2203,9 @@
       nearMiss:
         - { answer: "コピーして", hint: "Mình xin được làm → させて; して いただけませんか là nhờ người khác làm" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 49 – Tôn kính ngữ -----------------------------------------------------------------------
 
@@ -2230,9 +2232,9 @@
       nearMiss:
         - { answer: "来ます", hint: "Hành động của người trên → tôn kính: 来られます" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:o-ni-naru
   jlptLevel: N4
@@ -2257,9 +2259,9 @@
       nearMiss:
         - { answer: "帰る", hint: "お + V ます-stem + に なります: お帰りになります" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:special-sonkeigo
   jlptLevel: N4
@@ -2284,17 +2286,18 @@
         - { answer: "おります", hint: "おります là khiêm nhường (cho mình); người trên → いらっしゃいます" }
         - { answer: "いらっしゃります", hint: "Chia ます đặc biệt: いらっしゃいます" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
     - id: g:special-sonkeigo#q2
       sentence: "お客様は 何と ＿＿＿＿＿か。（言う – tôn kính）"
       vi: "Khách hàng đã nói gì ạ?"
       accepted: ["おっしゃいました", "おっしゃいます"]
       nearMiss:
+        - { answer: "言われました", hint: "Cũng là tôn kính (dạng られる); câu này luyện động từ đặc biệt: おっしゃいました" }
         - { answer: "申しました", hint: "申す là khiêm nhường (cho mình); người trên → おっしゃいました" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 50 – Khiêm nhường ngữ -------------------------------------------------------------------
 
@@ -2315,15 +2318,16 @@
     - { ja: "田中は ただいま 席を 外して おります。", vi: "Tanaka hiện không có ở chỗ ạ.", register: business-spoken }
   questions:
     - id: g:kenjougo#q1
-      sentence: "（Nói với khách）田中は 今 会議中で ＿＿＿＿。（いる – khiêm nhường）"
-      vi: "Tanaka hiện đang họp ạ."
-      accepted: ["ございます", "おります"]
+      sentence: "（Nói với khách）田中は 今 会議室に ＿＿＿＿。（いる – khiêm nhường）"
+      vi: "Tanaka hiện đang ở phòng họp ạ."
+      accepted: ["おります"]
       nearMiss:
+        - { answer: "います", hint: "Đúng nghĩa nhưng chưa khiêm nhường: います → おります" }
         - { answer: "いらっしゃいます", hint: "Người phía mình nói với khách → khiêm nhường おります" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:o-shimasu
   jlptLevel: N4
@@ -2347,7 +2351,7 @@
       nearMiss:
         - { answer: "お説明", hint: "Danh từ Hán → ご: ご説明します" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
     - id: g:o-shimasu#q2
       sentence: "駅まで お＿＿＿します。（送る）"
       vi: "Để tôi tiễn anh/chị ra ga ạ."
@@ -2355,9 +2359,9 @@
       nearMiss:
         - { answer: "送る", hint: "お + V ます-stem + します: お送りします" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: g:special-kenjougo
   jlptLevel: N4
@@ -2381,7 +2385,7 @@
       nearMiss:
         - { answer: "おっしゃいます", hint: "おっしゃる là tôn kính (người trên); nói về mình → 申します" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
     - id: g:special-kenjougo#q2
       sentence: "明日 10時に そちらへ ＿＿＿＿。（行く – khiêm nhường）"
       vi: "Mai 10 giờ tôi sẽ đến chỗ anh/chị ạ."
@@ -2389,6 +2393,6 @@
       nearMiss:
         - { answer: "いらっしゃいます", hint: "いらっしゃる là tôn kính; mình đi → 参ります" }
       source: ai-draft
-      reviewed: false
+      reviewed: true
   source: ai-draft
-  reviewed: false
+  reviewed: true

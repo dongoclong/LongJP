@@ -3,7 +3,7 @@
  * tested and run twice to compare (ID stability).
  *
  * Scope (specs.md S8.1): items for BUILD_ITEM_LEVELS from content/lists, plus "group 2" items
- * (track brse or tag spec) at any level. M2 builds N5 only; N4/N3 come with M7.
+ * (track brse or tag spec) at any level. N2 joined on 2026-12-24 (Long's request).
  */
 import type { JlptLevel } from '@nihongo/shared';
 import type { HanVietOverride, KanjiOverride } from '@nihongo/shared/content';
@@ -26,7 +26,7 @@ import {
 } from './vocab';
 import type { WordIndex } from './word-index';
 
-export const BUILD_ITEM_LEVELS: readonly JlptLevel[] = ['N5', 'N4', 'N3'];
+export const BUILD_ITEM_LEVELS: readonly JlptLevel[] = ['N5', 'N4', 'N3', 'N2'];
 
 export interface LoadedSources {
   index: WordIndex;
@@ -42,6 +42,7 @@ const isGroupTwo = (x: { tracks?: string[] | undefined; tags?: string[] | undefi
 
 export function assembleContent(authored: AuthoredContent, src: LoadedSources): BuildState {
   const state = new BuildState();
+  state.report.errors.push(...src.lists.aliasErrors);
   const rank = ruleOrder(authored);
 
   // --- kanji --------------------------------------------------------------------------------
@@ -94,6 +95,12 @@ export function assembleContent(authored: AuthoredContent, src: LoadedSources): 
         if (!listed.has(key)) listed.set(key, seq);
     }
   }
+  // an override of a BrSE term (リスク) belongs to the entry the term resolved to
+  const brseTerms = resolveBrseTerms(authored.brseTerms, src.index);
+  for (const t of brseTerms.terms) {
+    const key = listedKey(t.form, src.words.get(t.entSeq)?.kana[0]?.text ?? t.form);
+    if (!listed.has(key)) listed.set(key, t.entSeq);
+  }
   const vocabOverrides = resolveVocabOverrides(state, authored.vocabOverrides, src.index, listed);
   const candidates: VocabCandidate[] = [];
   for (const level of BUILD_ITEM_LEVELS) {
@@ -127,11 +134,7 @@ export function assembleContent(authored: AuthoredContent, src: LoadedSources): 
   }
   addVocabItems(state, { candidates, words: src.words, overrides: vocabOverrides, ruleRank: rank });
   // BrSE IT terms (S19): tag the JLPT words, add the others (reading/meanings from JMdict)
-  const brse = applyBrseTerms(
-    state,
-    resolveBrseTerms(authored.brseTerms, src.index),
-    src.lists.levelBySeq,
-  );
+  const brse = applyBrseTerms(state, brseTerms, src.lists.levelBySeq);
   addVocabItems(state, {
     candidates: brse,
     words: src.words,

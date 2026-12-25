@@ -1,8 +1,8 @@
-# Câu hỏi JLPT N4 – 聴解 cần duyệt (specs.md S10, S19 "Chi tiết (g)"): 課題理解, ポイント理解, 発話表現, 即時応答.
-# Toàn bộ là NHÁP do agent soạn (source: ai-draft, reviewed: false) – không chép đề thi, sách hay website luyện thi.
+# Câu hỏi JLPT N4 – 聴解 (specs.md S10, S19 "Chi tiết (g)"): 課題理解, ポイント理解, 発話表現, 即時応答.
+# Do agent soạn (source: ai-draft), Claude đọc soát và duyệt thay Long 2026-12-24 (Long giao) – không chép đề thi, sách hay website luyện thi.
 # Tên người, công ty là hư cấu. Mỗi người nói một giọng TTS; `n` là người dẫn (đọc tình huống + câu hỏi).
 # 課題理解 / ポイント理解: 4 lựa chọn in ra. 発話表現 / 即時応答: 3 lựa chọn chỉ đọc lên (như đề thật).
-# Long kiểm: nghe một lần có đủ thông tin, đúng một đáp án, từ/ngữ pháp không vượt N4.
+# Tiêu chí khi soát: nghe một lần có đủ thông tin, đúng một đáp án, từ/ngữ pháp không vượt N4.
 
 # --- 課題理解 (nghe xong, người đó phải làm gì) ------------------------------------------------------
 
@@ -29,7 +29,7 @@
   answer: 2
   explanationVi: "Tài liệu chị đã photo rồi; máy chiếu để sáng mai; việc cần làm trước là đặt phòng họp (予約を先にお願いします)."
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: q:n4-kadai-party-shopping
   type: 聴解
@@ -53,7 +53,7 @@
   answer: 3
   explanationVi: "Đồ uống anh mua, bánh Tanaka làm → chị đổi sang hoa quả (くだものにする)."
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: q:n4-kadai-hospital
   type: 聴解
@@ -77,7 +77,7 @@
   answer: 4
   explanationVi: "Thẻ bảo hiểm đã đưa rồi; đo nhiệt độ là sau khi viết (書いたら). Việc đầu tiên: viết tên và địa chỉ vào giấy."
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: q:n4-kadai-train-line
   type: 聴解
@@ -100,7 +100,7 @@
   answer: 1
   explanationVi: "Nhân viên sửa lại: giờ này không có tàu nhanh → đi tàu thường ở đường số 2; đường số 5 là chỗ đổi tàu sau đó."
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: q:n4-kadai-login-error
   type: 聴解
@@ -124,7 +124,7 @@
   answer: 2
   explanationVi: "Chị sẽ trả lời khách; báo trưởng phòng để sau khi biết nguyên nhân. Việc đầu tiên của anh: kiểm tra màn hình nào báo lỗi."
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: q:n4-kadai-presentation
   type: 聴解
@@ -143,7 +143,7 @@
   answer: 3
   explanationVi: "Bài văn viết sau buổi thuyết trình; ảnh thì 'được phép' chứ không bắt buộc. Trước thứ Hai: nghĩ nội dung sẽ nói."
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: q:n4-kadai-moving-help
   type: 聴解
@@ -167,7 +167,7 @@
   answer: 3
   explanationVi: "Thứ Bảy anh đi làm thêm; Chủ nhật được → giúp dọn dẹp ngày Chủ nhật."
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: q:n4-kadai-library-card
   type: 聴解
@@ -192,7 +192,7 @@
   answer: 3
   explanationVi: "Chưa có thẻ → trước hết làm thẻ ở quầy kia; thẻ sinh viên mang theo là được, không cần về lấy."
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: q:n4-kadai-dinner-booking
   type: 聴解
@@ -217,7 +217,7 @@
   answer: 1
   explanationVi: "5 + 4 = 9, Sato đi công tác không đến → 8; trưởng phòng đã tính trong 5 người của phòng kinh doanh."
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- ポイント理解 (nghe để tìm một điểm: lý do, thời gian…) -----------------------------------------
 
@@ -242,7 +242,7 @@
   answer: 2
   explanationVi: "Tàu đúng giờ (時間どおり); trễ 30 phút vì đánh rơi ví ở ga."
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: q:n4-point-lessons
   type: 聴解
@@ -265,7 +265,7 @@
   answer: 2
   explanationVi: "Piano đã bỏ năm ngoái; tennis là dự định từ tháng sau. Hiện tại: lớp nấu ăn."
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: q:n4-point-meeting-day
   type: 聴解
@@ -287,7 +287,7 @@
   answer: 4
   explanationVi: "Thứ Năm là lịch cũ, sáng thứ Sáu là tin ban đầu; cuối cùng (結局) là chiều thứ Hai tuần sau."
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: q:n4-point-apartment
   type: 聴解
@@ -310,7 +310,7 @@
   answer: 4
   explanationVi: "Gần ga, phòng rộng, giá thuê như cũ – điểm không tốt duy nhất (ただ…): hàng xóm ồn đến khuya."
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: q:n4-point-commute
   type: 聴解
@@ -333,7 +333,7 @@
   answer: 4
   explanationVi: "Xe đạp hỏng tháng trước, lúc đầu đi xe buýt, bây giờ (今は) đi bộ."
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: q:n4-point-release-delay
   type: 聴解
@@ -357,7 +357,7 @@
   answer: 2
   explanationVi: "Test đã xong, người đủ; lý do là khách muốn đổi đặc tả màn hình (仕様を変えてほしい)."
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: q:n4-point-meet-time
   type: 聴解
@@ -381,7 +381,7 @@
   answer: 3
   explanationVi: "Phim lúc 2 giờ, hẹn trước phim 30 phút → 1 giờ rưỡi. 12 giờ rưỡi là đề nghị đầu bị từ chối."
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: q:n4-point-hiking-items
   type: 聴解
@@ -400,7 +400,7 @@
   answer: 2
   explanationVi: "Cơm hộp trường lo; không có mưa nên không cần ô. Phải mang: đồ uống (trên núi không mua được) và áo khoác (trên núi lạnh)."
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- 発話表現 (tình huống → nói gì; 3 lựa chọn chỉ đọc lên) --------------------------------------------
 
@@ -419,7 +419,7 @@
   answer: 1
   explanationVi: "Rời nhà người khác: おじゃましました. いってきます là khi rời nhà mình; おかえりなさい là đón người về."
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: q:n4-hatsuwa-ask-teacher
   type: 聴解
@@ -436,7 +436,7 @@
   answer: 3
   explanationVi: "Xin phép làm phiền người trên: ちょっとよろしいですか. 質問してください là nhờ thầy hỏi mình; 聞いてあげます là ban ơn – thất lễ."
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: q:n4-hatsuwa-leave-office
   type: 聴解
@@ -449,11 +449,11 @@
   lines:
     - { speaker: n, ja: "会社で、みんなより　先に　帰ります。何と　言いますか。" }
   questionJa: "何と　言いますか。"
-  choices: ["お疲れさまでした。", "お先に　失礼します。", "いってらっしゃい。"]
+  choices: ["お大事に。", "お先に　失礼します。", "いってらっしゃい。"]
   answer: 2
-  explanationVi: "Mình về trước: お先に失礼します. お疲れさまでした là câu người ở lại nói với người về."
+  explanationVi: "Mình về trước: お先に失礼します. お大事に nói với người ốm; いってらっしゃい là câu tiễn người ra ngoài."
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: q:n4-hatsuwa-bigger-size
   type: 聴解
@@ -470,7 +470,7 @@
   answer: 2
   explanationVi: "Hỏi cỡ lớn hơn: もう少し大きいのはありますか. Hai câu còn lại là hỏi 'đã to lên chưa' và 'tôi cho anh cái to hơn nhé'."
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: q:n4-hatsuwa-offer-help
   type: 聴解
@@ -487,7 +487,7 @@
   answer: 3
   explanationVi: "Đề nghị giúp: V ましょうか → 持ちましょうか. 持ってもらいましょうか là nhờ người khác cầm."
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: q:n4-hatsuwa-phone-voice
   type: 聴解
@@ -504,7 +504,7 @@
   answer: 1
   explanationVi: "Nhờ đối phương nói to hơn: もう少し大きい声でお願いします."
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- 即時応答 (nghe một câu → chọn câu đáp; 3 lựa chọn chỉ đọc lên) ------------------------------------
 
@@ -523,7 +523,7 @@
   answer: 1
   explanationVi: "Được hỏi mượn bút (～てもいい？) → đồng ý: うん、いいよ。"
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: q:n4-sokuji-lunch-yet
   type: 聴解
@@ -540,7 +540,7 @@
   answer: 2
   explanationVi: "もう～ましたか → chưa thì đáp いいえ、まだです. 食べましょう / 食べに行きます không trả lời câu 'đã ăn chưa'."
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: q:n4-sokuji-cold-today
   type: 聴解
@@ -557,7 +557,7 @@
   answer: 1
   explanationVi: "Câu chuyện xã giao về thời tiết → đồng tình: ええ、本当に。"
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: q:n4-sokuji-sent-material
   type: 聴解
@@ -574,7 +574,7 @@
   answer: 3
   explanationVi: "Được hỏi 'đã gửi cho tôi chưa' (送ってくれましたか) → mình là người gửi: はい、さっき送りました。"
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: q:n4-sokuji-cake
   type: 聴解
@@ -591,7 +591,7 @@
   answer: 2
   explanationVi: "Được khen bánh trông ngon → cảm ơn và nói thêm: ありがとう。わたしが作ったんです。"
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: q:n4-sokuji-party-come
   type: 聴解
@@ -608,7 +608,7 @@
   answer: 3
   explanationVi: "Được hỏi 'đến được không' → mình đi đến chỗ người hỏi: 行けるよ (dùng 行く, thể khả năng)."
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: q:n4-sokuji-kachou-phone
   type: 聴解
@@ -625,7 +625,7 @@
   answer: 1
   explanationVi: "Khách hỏi sếp phía mình → nói về người trong công ty mình bằng khiêm nhường, bỏ chức danh: 山田は…おります. Không dùng いらっしゃる cho người phía mình."
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: q:n4-sokuji-open-window
   type: 聴解
@@ -642,7 +642,7 @@
   answer: 2
   explanationVi: "Được đề nghị giúp (～ましょうか) → nhận lời: ええ、お願いします。"
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: q:n4-sokuji-how-long-station
   type: 聴解
@@ -659,4 +659,4 @@
   answer: 3
   explanationVi: "どのぐらいかかりますか hỏi mất bao lâu → 歩いて10分ぐらいです. Hai câu còn lại trả lời 'ở đâu' và 'lúc mấy giờ'."
   source: ai-draft
-  reviewed: false
+  reviewed: true

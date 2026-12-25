@@ -3,6 +3,7 @@
  * lesson 2 = 晴 + 晴れ + the grammar point ～ている (no content in this fixture → pending).
  */
 import {
+  brseGroupsSchema,
   curriculumLessonSchema,
   curriculumResponseSchema,
   lessonsNextResponseSchema,
@@ -131,5 +132,39 @@ describe('POST /api/items/:id/unlock ("học vượt", S1.3)', () => {
     // already learnable → unchanged; unknown → 404
     expect(((await (await unlock('k:晴')).json()) as { status: string }).status).toBe('available');
     expect((await unlock('k:無')).status).toBe(404);
+  });
+});
+
+describe('IT words by project stage (S17)', () => {
+  const HARE = 'v:9000001';
+  const SCHOOL = 'v:9000002';
+  const tagged: ContentFixture = {
+    ...FIXTURE,
+    items: (FIXTURE.items ?? []).map((i) =>
+      i.id === HARE || i.id === SCHOOL ? { ...i, tags: ['it', 'stage-test'] } : i,
+    ),
+  };
+
+  it('groups the words, unlocks a whole stage and teaches only that stage', async () => {
+    const { ctx, get } = setup(tagged);
+    const groups = async () => brseGroupsSchema.parse((await get('/curriculum/brse')).body).groups;
+    const [group, ...others] = await groups();
+    expect(others).toEqual([]);
+    expect(group).toMatchObject({ stage: 'stage-test', counts: { total: 2, locked: 2 } });
+    expect(group?.entries.map((e) => e.itemId).sort()).toEqual([HARE, SCHOOL]);
+    const next = async (query: string) =>
+      lessonsNextResponseSchema.parse((await get(`/lessons/next?${query}`)).body);
+    expect((await next('stage=stage-test')).batch).toBeNull();
+
+    const app = createApp(loadConfig({}), { services: ctx });
+    const res = await app.request('/api/curriculum/brse/stage-test/unlock', { method: 'POST' });
+    expect(brseGroupsSchema.parse(await res.json()).groups[0]?.counts.available).toBe(2);
+    expect((await next('stage=stage-test')).batch?.itemIds.sort()).toEqual([HARE, SCHOOL]);
+    // the words belong to two lessons, but a stage is taught together
+    expect((await get('/lessons/next?stage=stage-nope')).status).toBe(400);
+    const missing = await app.request('/api/curriculum/brse/stage-design/unlock', {
+      method: 'POST',
+    });
+    expect(missing.status).toBe(404);
   });
 });

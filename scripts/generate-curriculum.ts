@@ -1,8 +1,8 @@
 /**
- * pnpm --filter @nihongo/scripts run generate-curriculum <N5|N4|N3>
+ * pnpm --filter @nihongo/scripts run generate-curriculum <N5|N4|N3|N2>
  * Fills kanji and vocab of content/curriculum/<level>.yaml from the imported lists (specs.md S17).
  * Titles, grammar and rules written by hand are kept; only kanji/vocab are recomputed.
- * A missing file is created with numbered lessons (N5 1–25, N4 26–50, N3 1–30).
+ * A missing file is created with numbered lessons (N5 1–25, N4 26–50, N3 1–30, N2 1–28).
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -31,12 +31,17 @@ const LESSONS: Partial<Record<JlptLevel, { first: number; count: number; frame: 
     count: 30,
     frame: 'Điểm ngữ pháp N3 (tham chiếu Shinkanzen Master N3) – chỉ thứ tự và tên',
   },
+  N2: {
+    first: 1,
+    count: 28,
+    frame: 'Điểm ngữ pháp N2 (tham chiếu Shinkanzen Master N2) – chỉ thứ tự và tên',
+  },
 };
 
 const level = process.argv[2] as JlptLevel | undefined;
 const plan = level ? LESSONS[level] : undefined;
 if (!level || !plan) {
-  console.error('Usage: generate-curriculum <N5|N4|N3>');
+  console.error('Usage: generate-curriculum <N5|N4|N3|N2>');
   process.exit(1);
 }
 const file = path.join(contentDir, 'curriculum', `${level.toLowerCase()}.yaml`);

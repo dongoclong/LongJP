@@ -3,7 +3,7 @@
  * No incremental migrations: `pnpm db:generate` writes content-sql/schema.sql from this file.
  * JSON columns hold arrays/objects; IDs are stable strings (§4.3), never SQLite rowids.
  */
-import type { ExerciseKind, JlptLevel, Register, RuleType, Track } from '@nihongo/shared';
+import type { ContentExerciseKind, JlptLevel, Register, RuleType, Track } from '@nihongo/shared';
 import { index, integer, primaryKey, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 
 const json = <T>(name: string) => text(name, { mode: 'json' }).$type<T>();
@@ -200,7 +200,7 @@ export const exercises = sqliteTable(
   'exercises',
   {
     id: text('id').primaryKey(),
-    kind: text('kind').$type<ExerciseKind>().notNull(),
+    kind: text('kind').$type<ContentExerciseKind>().notNull(),
     jlptLevel: text('jlpt_level').$type<JlptLevel | null>(),
     register: text('register').$type<Register>().notNull(),
     tracks: json<Track[]>('tracks').notNull(),
@@ -212,7 +212,7 @@ export const exercises = sqliteTable(
     sourceJa: text('source_ja'),
     /** Model answers for self-grading when AI is off (S7.1); empty → the exercise needs AI. */
     modelAnswers: json<string[]>('model_answers').notNull(),
-    /** Kind-specific: email checklist, role-play scenario (roles, opening line, model turns). */
+    /** Kind-specific: email checklist, role-play scenario (roles, opening line, model turns), facts + checklist of a presentation. */
     data: json<Record<string, unknown>>('data'),
     sortKey: text('sort_key').notNull(),
     reviewed: bool('reviewed').notNull(),
@@ -229,9 +229,9 @@ export const jlptQuestions = sqliteTable(
   'jlpt_questions',
   {
     id: text('id').primaryKey(),
-    /** 文脈規定 | 言い換え類義 | 用法 | 文法形式の判断 | 文の組み立て | 文章の文法 | 聴解 */
+    /** 語形成 | 文脈規定 | 言い換え類義 | 用法 | 文法形式の判断 | 文の組み立て | 文章の文法 | 聴解 */
     type: text('type').notNull(),
-    /** 聴解 only: 課題理解 | ポイント理解 | 概要理解 | 発話表現 | 即時応答. */
+    /** 聴解 only: 課題理解 | ポイント理解 | 概要理解 | 発話表現 | 即時応答 | 統合理解. */
     section: text('section'),
     jlptLevel: text('jlpt_level').$type<JlptLevel>().notNull(),
     register: text('register').$type<Register>().notNull(),
@@ -361,6 +361,20 @@ export const dictForms = sqliteTable(
     common: bool('common').notNull(),
   },
   (t) => [primaryKey({ columns: [t.text, t.entSeq] }), index('dict_forms_ent').on(t.entSeq)],
+);
+
+/**
+ * ID changes of content/migrations (specs.md S6). The server applies each migration once at start
+ * and records its id in `settings.applied_content_migrations` of user.db.
+ */
+export const contentMigrations = sqliteTable(
+  'content_migrations',
+  {
+    migrationId: text('migration_id').notNull(),
+    fromId: text('from_id').notNull(),
+    toId: text('to_id').notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.migrationId, t.fromId] })],
 );
 
 /** Key/value facts about the build (source versions, counts). */

@@ -1,5 +1,5 @@
 # Mẫu câu BrSE – phần 2 (specs.md S19 "Chi tiết (e)"): thêm cho 報連相, họp, email, kính ngữ.
-# Cùng quy ước với content/phrases/brse.yaml. Toàn bộ là NHÁP do agent soạn (source: ai-draft, reviewed: false),
+# Cùng quy ước với content/phrases/brse.yaml. Do agent soạn (source: ai-draft), Claude đọc soát và duyệt thay Long 2026-12-24,
 # không chép sách hay tài liệu khách hàng; tên người/công ty là giả định. Duyệt ở Cài đặt → Duyệt nội dung → tab
 # Mẫu câu. Câu dùng một mẫu ngữ pháp rõ ràng được gắn vào bài của mẫu đó (`phrases:` trong content/curriculum).
 
@@ -17,7 +17,7 @@
     - { register: casual, ja: "タスク、終わったよ。" }
   tags: [horenso]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:review-onegai-dekimasu-ka
   tracks: [brse]
@@ -29,7 +29,7 @@
   accepted: ["レビューをお願いできますか。"]
   tags: [horenso]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:maniawanai-kanousei
   tracks: [brse]
@@ -40,7 +40,7 @@
   vi: "Có khả năng không kịp hạn chót."
   tags: [horenso]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:kyou-juu-ni-okurimasu
   tracks: [brse]
@@ -52,7 +52,7 @@
   accepted: ["今日中に資料をお送りします。"]
   tags: [horenso]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:dochira-wo-yuusen
   tracks: [brse]
@@ -64,7 +64,7 @@
   accepted: ["バグ修正と新機能、どちらを優先すればいいでしょうか。"]
   tags: [horenso]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:gen-in-ga-wakarimashita
   tracks: [brse]
@@ -76,7 +76,7 @@
   accepted: ["原因が分かりました。設定ファイルのミスでした。"]
   tags: [horenso]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:eikyou-hani
   tracks: [brse]
@@ -88,7 +88,7 @@
   accepted: ["影響範囲はログイン画面のみです。"]
   tags: [horenso]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:a-an-de-susumete-mo
   tracks: [brse]
@@ -100,7 +100,7 @@
   accepted: ["A案で進めてもいいでしょうか。"]
   tags: [horenso]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:nen-no-tame-kyouyuu
   tracks: [brse]
@@ -112,7 +112,7 @@
   accepted: ["念のため、共有します。"]
   tags: [horenso]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:kongo-no-taiou
   tracks: [brse]
@@ -124,7 +124,7 @@
   accepted: ["今後は、リリースの前に必ずダブルチェックするようにします。"]
   tags: [horenso]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Họp ------------------------------------------------------------------------------------------
 
@@ -138,7 +138,7 @@
   accepted: ["本日のアジェンダは三つです。"]
   tags: [meeting]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:nanika-go-iken
   tracks: [brse]
@@ -150,7 +150,7 @@
   accepted: ["何かご意見はございますか。"]
   tags: [meeting, keigo]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:a-an-no-hou-ga
   tracks: [brse]
@@ -162,7 +162,7 @@
   accepted: ["A案のほうがいいと思います。"]
   tags: [meeting]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:nokori-wa-jikai
   tracks: [brse]
@@ -174,7 +174,7 @@
   accepted: ["時間になったので、残りは次回にしましょう。"]
   tags: [meeting]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:gijiroku-wa-nochihodo
   tracks: [brse]
@@ -186,7 +186,7 @@
   accepted: ["議事録は後でメールでお送りします。"]
   tags: [meeting, email]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:koe-wa-kikoete-imasu-ka
   tracks: [brse]
@@ -198,7 +198,7 @@
   accepted: ["私の声は聞こえていますか。"]
   tags: [meeting]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:gamen-wo-kyouyuu
   tracks: [brse]
@@ -210,7 +210,7 @@
   accepted: ["画面を共有してもいいでしょうか。"]
   tags: [meeting]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:to-iu-imi-deshou-ka
   tracks: [brse]
@@ -222,7 +222,7 @@
   accepted: ["仕様を変更するという意味でしょうか。"]
   tags: [meeting]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:jikai-wa-ikaga
   tracks: [brse]
@@ -234,7 +234,7 @@
   accepted: ["次の会議は、来週の月曜日でいかがでしょうか。"]
   tags: [meeting]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:kangaesasete-itadakemasu-ka
   tracks: [brse]
@@ -248,7 +248,7 @@
     - { register: casual, ja: "ちょっと考えさせて。" }
   tags: [meeting, keigo]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Email ----------------------------------------------------------------------------------------
 
@@ -262,7 +262,7 @@
   accepted: ["お問い合わせの件について、回答いたします。"]
   tags: [email]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:nichiji-ikaga
   tracks: [brse]
@@ -274,7 +274,7 @@
   accepted: ["来週の水曜日14時はいかがでしょうか。"]
   tags: [email]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:go-kakunin-itadaki-arigatou
   tracks: [brse]
@@ -286,7 +286,7 @@
   accepted: ["ご確認いただきありがとうございます。"]
   tags: [email, keigo]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:go-fumei-na-ten
   tracks: [brse]
@@ -298,7 +298,7 @@
   accepted: ["ご不明な点がありましたら、お気軽にお問い合わせください。"]
   tags: [email, keigo]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:naiyou-wo-kakunin-sasete
   tracks: [brse]
@@ -309,7 +309,7 @@
   vi: "Để cho chắc, cho phép tôi xác nhận lại nội dung."
   tags: [email]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:mou-sukoshi-ojikan
   tracks: [brse]
@@ -321,7 +321,7 @@
   accepted: ["回答までもう少しお時間をいただけますか。"]
   tags: [email, keigo]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:shiyou-henkou-ni-tomonai
   tracks: [brse]
@@ -333,7 +333,7 @@
   accepted: ["仕様変更に伴って、スケジュールを変更いたします。"]
   tags: [email]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:yoroshiku-otsutae
   tracks: [brse]
@@ -344,7 +344,7 @@
   vi: "Xin gửi lời hỏi thăm đến anh Tanaka."
   tags: [email, keigo]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:kenmei-henkou
   tracks: [brse]
@@ -356,7 +356,7 @@
   accepted: ["4月から、担当が田中から私に変わりました。"]
   tags: [email]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:shuusei-kanryou-no-go-houkoku
   tracks: [brse]
@@ -368,7 +368,7 @@
   accepted: ["修正が完了しましたので、ご確認お願いいたします。"]
   tags: [email, horenso]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Kính ngữ -------------------------------------------------------------------------------------
 
@@ -384,7 +384,7 @@
     - { register: neutral, ja: "明日の午後、そちらの会社に行きます。" }
   tags: [keigo]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:go-zonji-deshou-ka
   tracks: [brse]
@@ -397,7 +397,7 @@
     - { register: neutral, ja: "この件を知っていますか。" }
   tags: [keigo]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:meshiagatte-kudasai
   tracks: [brse]
@@ -410,7 +410,7 @@
     - { register: neutral, ja: "どうぞ食べてください。" }
   tags: [keigo]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:ossharu-toori
   tracks: [brse]
@@ -424,7 +424,7 @@
     - { register: neutral, ja: "言うとおりです。" }
   tags: [keigo, meeting]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:choudai-itashimasu
   tracks: [brse]
@@ -437,7 +437,7 @@
     - { register: neutral, ja: "もらいます。" }
   tags: [keigo]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:watashi-ga-mairimasu
   tracks: [brse]
@@ -450,7 +450,7 @@
     - { register: neutral, ja: "私が行きます。" }
   tags: [keigo]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:gaishutsu-shite-orimasu
   tracks: [brse]
@@ -464,7 +464,7 @@
     - { register: neutral, ja: "田中部長は今、出かけています。" }
   tags: [keigo, chat-phone]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:kashikomarimashita
   tracks: [brse]
@@ -477,7 +477,7 @@
     - { register: neutral, ja: "分かりました。" }
   tags: [keigo]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:moushitsutaemasu
   tracks: [brse]
@@ -489,7 +489,7 @@
   accepted: ["田中に伝えておきます。"]
   tags: [keigo, chat-phone]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:goran-kudasai
   tracks: [brse]
@@ -502,4 +502,4 @@
     - { register: neutral, ja: "この画面を見てください。" }
   tags: [keigo, meeting]
   source: ai-draft
-  reviewed: false
+  reviewed: true

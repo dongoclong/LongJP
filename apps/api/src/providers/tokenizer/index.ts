@@ -13,6 +13,11 @@ export interface Token {
   basic: string;
   /** Reading of the surface, hiragana ('' when unknown). */
   reading: string;
+  /**
+   * How the surface sounds, hiragana with long vowels as ー (は the particle → わ, 東京 → とーきょー);
+   * '' when unknown. For comparing what was said, not for showing.
+   */
+  sound: string;
   /** Reading of the dictionary form when it differs only in the inflected ending ('' if unknown). */
   basicReading: string;
   pos: string;
@@ -56,6 +61,7 @@ function wrap(t: kuromoji.Tokenizer<kuromoji.IpadicFeatures>): Tokenizer {
           surface: k.surface_form,
           basic,
           reading,
+          sound: hira(k.pronunciation) || reading,
           basicReading: basicReadingOf(k.surface_form, basic, reading),
           pos: k.pos,
           posDetail: k.pos_detail_1,

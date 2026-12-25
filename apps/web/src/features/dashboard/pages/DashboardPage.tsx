@@ -21,7 +21,7 @@ import { StreakCorner } from '@/components/streak/StreakCorner';
 import { StreakNotice } from '@/components/streak/StreakNotice';
 import { WeekStrip } from '@/components/streak/WeekStrip';
 import { useTestsDueQuery } from '@/components/tests/api';
-import { KanjiTestDue } from '@/components/tests/KanjiTestDue';
+import { TestsDue } from '@/components/tests/TestsDue';
 import { Button } from '@/components/ui/button';
 import { useDraftsQuery } from '@/features/content-review/api';
 import { vi } from '@/i18n/vi';
@@ -167,7 +167,7 @@ export function DashboardPage() {
   const levels = (coverage.data?.levels ?? []).filter(
     (l) => l.kanji.total + l.vocab.total + l.grammar.total > 0,
   );
-  // the first level (N5 → N3) with something still to learn
+  // the first level (N5 → N2) with something still to learn
   const studying = (
     levels.find((l) =>
       (['kanji', 'grammar', 'vocab'] as const).some((p) => l[p].learned < l[p].total),
@@ -232,7 +232,7 @@ export function DashboardPage() {
 
       {ready ? (
         <>
-          <KanjiTestDue />
+          <TestsDue />
 
           <div className="grid gap-6 md:grid-cols-2">
             {d?.tipOfDay ? (
@@ -278,6 +278,17 @@ export function DashboardPage() {
                   </Link>
                 ))}
               </div>
+              {d?.culture && (
+                <Link
+                  to={ROUTES.cultureStory(d.culture.id)}
+                  className="group flex flex-col gap-0.5 rounded-md px-1 pt-1"
+                >
+                  <span className="text-xs text-muted-foreground">{t.story(d.culture.unread)}</span>
+                  <span className="font-semibold underline-offset-4 group-hover:underline">
+                    {d.culture.title}
+                  </span>
+                </Link>
+              )}
             </Panel>
           </div>
 
@@ -312,7 +323,7 @@ export function DashboardPage() {
             <h2 className="text-lg font-bold">{t.progressTitle}</h2>
             <span className="text-sm text-muted-foreground">{t.progressLegend}</span>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2">
             {levels.map((level) => (
               <Panel
                 key={level.level}

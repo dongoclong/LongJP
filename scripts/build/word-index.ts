@@ -3,6 +3,7 @@
  * hand-written ent_seq (CLAUDE.md); this is the only place that maps words to entries.
  */
 import { toHiragana } from 'wanakana';
+import type { ListAlias } from '../lib/jlpt-lists';
 import type { JmdictWord } from './sources';
 
 export interface WordResolution {
@@ -17,6 +18,8 @@ const kanaKey = (s: string) => toHiragana(s, { passRomaji: true });
 export class WordIndex {
   private readonly byText = new Map<string, JmdictWord[]>();
   readonly bySeq = new Map<number, JmdictWord>();
+  /** Corrected list rows (content/lists/aliases.tsv), `form|reading` of the row → entry. */
+  private readonly aliases = new Map<string, { entSeq: number; alias: ListAlias }>();
 
   constructor(words: JmdictWord[]) {
     for (const w of words) {
@@ -28,6 +31,38 @@ export class WordIndex {
         else this.byText.set(t, [w]);
       }
     }
+  }
+
+  /** Registers list corrections; returns a message for every line that is not exactly one entry. */
+  addAliases(aliases: ListAlias[]): string[] {
+    const errors: string[] = [];
+    for (const alias of aliases) {
+      if (!alias.target) continue;
+      const { form, reading, gloss } = alias.target;
+      const found = this.entriesWithText(form).filter(
+        (w) =>
+          matchesReading(w, form, reading, (s) => s) &&
+          (gloss === null || w.senses.some((s) => s.glosses.includes(gloss))),
+      );
+      const [only] = found;
+      if (only && found.length === 1)
+        this.aliases.set(`${alias.form}|${alias.reading}`, { entSeq: only.entSeq, alias });
+      else
+        errors.push(
+          `aliases.tsv ${alias.form}【${alias.reading}】 → ${form}【${reading}】 matches ${found.length} entries (${found.map((w) => w.entSeq).join(', ')})`,
+        );
+    }
+    // the corrected spelling, as the syllabus and curriculum write it, names the same entry
+    for (const found of [...this.aliases.values()]) {
+      const t = found.alias.target;
+      const key = `${t?.form}|${t?.reading}`;
+      if (!this.aliases.has(key)) this.aliases.set(key, found);
+    }
+    return errors;
+  }
+
+  alias(form: string, reading: string) {
+    return this.aliases.get(`${form}|${reading}`);
   }
 
   /** Entries that have `text` as a written form or reading – for lookups by form only. */

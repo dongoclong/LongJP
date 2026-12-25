@@ -24,24 +24,23 @@ import {
   type WritingNextResponse,
   type WritingSummary,
 } from '@nihongo/shared';
-import { and, eq, gte } from 'drizzle-orm';
+import { and, eq, gte, inArray } from 'drizzle-orm';
 import type { ServiceContext } from '../context';
 import { AppError } from '../errors';
-import type { AiProvider, RoleplayScenario, RoleplayTurn } from '../providers/ai/provider';
+import type { RoleplayScenario, RoleplayTurn } from '../providers/ai/provider';
 import { fromContent, fromLearnerAnswer } from '../providers/ai/safe-text';
-import { recordUsage, usedToday } from '../providers/ai/usage';
+import { aiState, callAi, type PracticeAi } from './ai-call';
 import { registerPersonalPhrase } from './personal';
 import { getSetting } from './settings';
 import { newSrsState, type SrsState, schedule } from './srs';
 
 export const WRITING_NEW_PER_DAY_KEY = 'writingNewPerDay';
 
-export interface WritingAi {
-  provider: AiProvider | null;
-  dailyLimit: number;
-}
+export type WritingAi = PracticeAi;
 
-type ExerciseRow = typeof contentSchema.exercises.$inferSelect;
+type ExerciseRow = Omit<typeof contentSchema.exercises.$inferSelect, 'kind'> & {
+  kind: ExerciseKind;
+};
 type AttemptRow = typeof userSchema.exerciseAttempts.$inferSelect;
 type StoredTurn = NonNullable<AttemptRow['turns']>[number];
 
@@ -78,38 +77,6 @@ const maxTurns = (x: ExerciseRow, mode: 'ai' | 'self') =>
     : Math.min(ROLEPLAY_MAX_TURNS, roleplayData(x)?.turns.length ?? 0);
 const userTurns = (turns: StoredTurn[]) => turns.filter((t) => t.role === 'user').length;
 
-// ---------- AI availability ----------
-
-function aiState(
-  ctx: ServiceContext,
-  ai: WritingAi,
-): { mode: 'ai' | 'self'; notice: AiNotice | null } {
-  if (!ai.provider) return { mode: 'self', notice: 'disabled' };
-  if (usedToday(ctx) >= ai.dailyLimit) return { mode: 'self', notice: 'limit' };
-  return { mode: 'ai', notice: null };
-}
-
-/** Runs one AI call; null (and the reason) when AI is unavailable or failed – never throws. */
-async function callAi<T>(
-  ctx: ServiceContext,
-  ai: WritingAi,
-  call: (
-    p: AiProvider,
-  ) => Promise<{ result: T; usage: { inputTokens: number; outputTokens: number } }>,
-): Promise<{ result: T } | { notice: AiNotice }> {
-  const state = aiState(ctx, ai);
-  if (state.mode === 'self' || !ai.provider) return { notice: state.notice ?? 'disabled' };
-  try {
-    const { result, usage } = await call(ai.provider);
-    recordUsage(ctx, usage);
-    return { result };
-  } catch (err) {
-    // the kind of failure only, never the prompt or the answer (S11)
-    console.error('ai writing failed:', (err as Error).name);
-    return { notice: 'error' };
-  }
-}
-
 // ---------- exercises, cards, quota ----------
 
 function reviewedExercises(ctx: ServiceContext, kind?: ExerciseKind): ExerciseRow[] {
@@ -117,9 +84,13 @@ function reviewedExercises(ctx: ServiceContext, kind?: ExerciseKind): ExerciseRo
   return ctx.content
     .select()
     .from(x)
-    .where(kind ? and(eq(x.reviewed, true), eq(x.kind, kind)) : eq(x.reviewed, true))
+    .where(
+      kind
+        ? and(eq(x.reviewed, true), eq(x.kind, kind))
+        : and(eq(x.reviewed, true), inArray(x.kind, [...EXERCISE_KINDS])),
+    )
     .orderBy(x.sortKey)
-    .all();
+    .all() as ExerciseRow[];
 }
 
 function getExercise(ctx: ServiceContext, id: string): ExerciseRow {
@@ -127,10 +98,10 @@ function getExercise(ctx: ServiceContext, id: string): ExerciseRow {
   const row = ctx.content
     .select()
     .from(x)
-    .where(and(eq(x.id, id), eq(x.reviewed, true)))
+    .where(and(eq(x.id, id), eq(x.reviewed, true), inArray(x.kind, [...EXERCISE_KINDS])))
     .get();
   if (!row) throw new AppError(404, 'EXERCISE_NOT_FOUND', `No exercise ${id}`);
-  return row;
+  return row as ExerciseRow;
 }
 
 const allCards = (ctx: ServiceContext) =>

@@ -17,17 +17,19 @@ import {
   type RoleplayTurn,
   roleplayReplySchema,
   roleplayReviewSchema,
+  type SpokenTask,
   sentenceExplanationSchema,
+  spokenReviewSchema,
   type WritingTask,
 } from './provider';
 
 export const DEFAULT_AI_MODEL = 'claude-haiku-5-5';
 
 const LEARNER =
-  'The learner is Vietnamese, a software engineer studying Japanese (JLPT N5–N3) to work as a bridge SE in Japan.';
+  'The learner is Vietnamese, a software engineer studying Japanese (JLPT N5–N2) to work as a bridge SE in Japan.';
 
 const EXPLAIN_SYSTEM = [
-  'You explain one Japanese sentence to a Vietnamese learner (JLPT N5–N3, a software engineer).',
+  'You explain one Japanese sentence to a Vietnamese learner (JLPT N5–N2, a software engineer).',
   'Answer in Vietnamese. Give: a natural Vietnamese translation; the important words with',
   'reading (hiragana) and Vietnamese meaning; the grammar patterns used, each explained briefly;',
   'one line on the register (written/spoken, polite/casual) and where the sentence would be used.',
@@ -96,6 +98,27 @@ const REVIEW_SYSTEM = (s: RoleplayScenario) =>
     'Vietnamese. issues: grammar, keigo/register, vocabulary problems (text_vi in Vietnamese).',
     'better: for each learner turn worth improving, `turn` = its number (1 = first learner turn),',
     '`original` = the learner text, `suggestion_ja` = a more natural sentence.',
+  ].join(' ');
+
+const SPOKEN_SYSTEM = (t: SpokenTask) =>
+  [
+    `You review a short talk the learner gave aloud. ${LEARNER}`,
+    t.kind === 'retell'
+      ? 'The learner read a Japanese document once and then explained it from memory'
+      : 'The learner had one minute to prepare a talk from a situation and a few facts',
+    t.language === 'vi'
+      ? 'in Vietnamese, for the development team in Vietnam.'
+      : `in Japanese. Expected register: ${REGISTER_EN[t.register]}.`,
+    'The text comes from speech recognition: ignore missing punctuation, kanji choice and small',
+    'recognition slips; judge what was said, not how it is written.',
+    'points: exactly one entry per checklist point, in the same order – ok = the talk covers it',
+    'correctly, note_vi = one short Vietnamese sentence saying what was there or missing. Numbers,',
+    'dates and names that differ from the source are mistakes: name them.',
+    'issues: grammar, vocabulary, register or structure problems (text_vi in Vietnamese).',
+    t.language === 'vi'
+      ? 'better: always an empty list.'
+      : 'better: at most 4 sentences worth improving – `original` as said, `suggestion_ja` = natural spoken Japanese close to it.',
+    'summary_vi: 2–3 encouraging, concrete sentences in Vietnamese.',
   ].join(' ');
 
 const ASK_SYSTEM = [
@@ -172,6 +195,19 @@ export function createAnthropicProvider(options: {
       .filter(Boolean)
       .join('\n');
 
+  const spokenText = (t: SpokenTask) =>
+    [
+      t.promptVi ? `Situation (Vietnamese): ${t.promptVi}` : '',
+      t.sourceJa ? `The document:\n${t.sourceJa}` : '',
+      t.facts.length > 0 ? `Facts:\n- ${t.facts.join('\n- ')}` : '',
+      `Checklist:\n${t.checklist.map((c, i) => `${i + 1}. ${c}`).join('\n')}`,
+      t.modelAnswers.length > 0
+        ? `A model talk (example only):\n${t.modelAnswers.join('\n---\n')}`
+        : '',
+    ]
+      .filter(Boolean)
+      .join('\n');
+
   return {
     model,
     explainSentence: (sentence) => ask(EXPLAIN_SYSTEM, sentence, sentenceExplanationSchema, 4000),
@@ -193,6 +229,13 @@ export function createAnthropicProvider(options: {
         REVIEW_SYSTEM(scenario),
         `Conversation:\n${transcript(turns)}`,
         roleplayReviewSchema,
+        3000,
+      ),
+    reviewSpoken: (task, talk) =>
+      ask(
+        SPOKEN_SYSTEM(task),
+        `${spokenText(task)}\n\nWhat the learner said:\n${talk}`,
+        spokenReviewSchema,
         3000,
       ),
     answerQuestion: (question) => ask(ASK_SYSTEM, question, askAnswerSchema, 1500),

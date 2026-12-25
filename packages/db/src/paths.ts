@@ -23,3 +23,6 @@ export const contentDbPath = (env?: Record<string, string | undefined>) =>
   path.join(dataDir(env), 'content.db');
 export const userDbPath = (env?: Record<string, string | undefined>) =>
   path.join(dataDir(env), 'user.db');
+/** Long's voice (specs.md S21, S11): one folder per read-aloud attempt, never committed or sent. */
+export const recordingsDir = (env?: Record<string, string | undefined>) =>
+  path.join(dataDir(env), 'recordings');

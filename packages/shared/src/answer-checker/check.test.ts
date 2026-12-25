@@ -186,3 +186,31 @@ describe('dictation of a word written only in kana (S4.4, S5)', () => {
     expect(gradedOnServer({ cardType: 'phrase-recall', inputMode: 'ime' })).toBe(true);
   });
 });
+
+describe('typed Vietnamese meanings (S4.5)', () => {
+  const vi = (given: string, ...accepted: string[]) =>
+    checkAnswer({ cardType: 'vocab-meaning', inputMode: 'vi', given, accepted }).result;
+
+  it('a note in brackets does not have to be typed', () => {
+    expect(vi('nóng', 'nóng (thời tiết)')).toBe('correct');
+    expect(vi('nóng thời tiết', 'nóng (thời tiết)')).toBe('correct');
+    expect(vi('trầm', '(giọng) trầm')).toBe('correct');
+    expect(vi('thời tiết', 'nóng (thời tiết)')).toBe('wrong');
+    expect(vi('', '(giọng) trầm')).toBe('wrong');
+  });
+
+  it('a/b is one or the other, … is not part of the answer', () => {
+    expect(vi('chị', 'anh/chị (ngôi thứ hai)')).toBe('correct');
+    expect(vi('anh họ', 'anh/em họ')).toBe('correct');
+    expect(vi('nào đó', '… nào đó')).toBe('correct');
+  });
+
+  it('con, cái, sự, màu… may be left out or added', () => {
+    expect(vi('mèo', 'con mèo')).toBe('correct');
+    expect(vi('con cá', 'cá')).toBe('correct');
+    expect(vi('đỏ', 'màu đỏ')).toBe('correct');
+    // これ is not この; 残る is not "lại"
+    expect(vi('này', 'cái này')).toBe('wrong');
+    expect(vi('lại', 'còn lại')).toBe('wrong');
+  });
+});

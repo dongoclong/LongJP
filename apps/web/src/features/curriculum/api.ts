@@ -1,4 +1,6 @@
 import type {
+  BrseGroups,
+  BrseStage,
   CurriculumLesson,
   CurriculumResponse,
   JlptLevel,
@@ -11,6 +13,11 @@ export const getCurriculum = (level?: JlptLevel) =>
 
 export const getCurriculumLesson = (id: string) =>
   apiFetch<CurriculumLesson>(`/api/curriculum/lessons/${encodeURIComponent(id)}`);
+
+/** IT words by project stage (specs.md S17). */
+export const getBrseGroups = () => apiFetch<BrseGroups>('/api/curriculum/brse');
+export const unlockGroup = (stage: BrseStage) =>
+  apiFetch<BrseGroups>(`/api/curriculum/brse/${stage}/unlock`, { method: 'POST' });
 
 /** "Học vượt" (specs.md S1.3). */
 export const unlockItem = (itemId: string) =>

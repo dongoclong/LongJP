@@ -19,6 +19,9 @@ import { useMocksQuery } from '../hooks/useMocks';
 const t = vi.mock;
 type Offer = MocksResponse['levels'][number]['mini'] | MocksResponse['levels'][number]['full'];
 
+/** "2027-07-04" → "04/07/2027". */
+const viDay = (day: string) => day.split('-').reverse().join('/');
+
 const shortageLabel = (s: MockShortage) => s.listening ?? s.questionType;
 
 function OfferRow({
@@ -98,12 +101,21 @@ function OfferRow({
 export function MockPage() {
   const query = useMocksQuery();
   const levels = query.data?.levels ?? [];
+  const exam = query.data?.exam ?? null;
   const anyShortage = levels.some((l) => !l.mini.canStart || !l.full.canStart);
 
   return (
     <div className="flex flex-col gap-6">
       <PageHead title={t.title} intro={t.intro} />
       {query.isError && <p className="text-destructive">⚠ {t.loadError}</p>}
+      {query.data && (
+        <Link
+          to={ROUTES.settings}
+          className="tap w-fit rounded-full bg-kihada-bg px-4 py-2 text-sm font-semibold text-kihada-ink"
+        >
+          {exam ? t.exam(exam.level, viDay(exam.date), exam.daysLeft) : t.setExam} →
+        </Link>
+      )}
       <div className="grid items-start gap-4 md:grid-cols-2">
         {levels.map((l) => (
           <Section key={l.level} title={l.level}>
@@ -117,7 +129,7 @@ export function MockPage() {
               level={l.level}
               kind="full_mock"
               offer={l.full}
-              badge={l.full.ready ? t.ready : t.notReady}
+              badge={l.full.due ? t.due : l.full.ready ? t.ready : t.notReady}
             />
           </Section>
         ))}

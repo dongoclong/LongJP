@@ -254,6 +254,7 @@ export const vi = {
       speaking: { label: 'Nói', sub: 'shadowing' },
       curriculum: { label: 'Giáo trình', sub: 'theo bài' },
     },
+    story: (unread: boolean) => (unread ? 'Chuyện công sở chưa đọc' : 'Chuyện công sở đọc lại'),
     part: { kanji: 'Kanji', vocab: 'Từ vựng', grammar: 'Ngữ pháp' } as Record<string, string>,
     incomplete: 'giáo trình chưa nhập đủ',
     error: 'Không tải được dữ liệu hôm nay.',
@@ -343,6 +344,7 @@ export const vi = {
     questionType: {
       漢字読み: 'Chọn cách đọc',
       表記: 'Chọn cách viết',
+      語形成: 'Chọn phần ghép thành từ đúng',
       文脈規定: 'Chọn từ điền vào （　）',
       言い換え類義: 'Chọn cách nói gần nghĩa nhất với phần gạch chân',
       用法: 'Chọn câu dùng từ này đúng nhất',
@@ -379,6 +381,10 @@ export const vi = {
     due: {
       kanji: (questions: number, minutes: number) =>
         `Test kanji đến hạn · ${questions} câu · ${minutes} phút`,
+      mock: (kind: string, level: string, questions: number, minutes: number) =>
+        `${kind} ${level} đến hạn · ${questions} câu · ${minutes} phút`,
+      mockOpen: (kind: string, level: string) => `${kind} ${level} đang làm dở`,
+      exam: (days: number) => (days === 0 ? 'Hôm nay thi!' : `Còn ${days} ngày tới kỳ thi`),
       start: 'Làm test',
       resume: 'Làm tiếp',
       postpone: 'Để mai',
@@ -404,6 +410,21 @@ export const vi = {
       ok: 'Nộp',
       cancel: 'Làm tiếp',
     },
+    /** Full mock: one clock per part (specs.md S19 "Chi tiết (h2)"). */
+    section: {
+      finish: 'nộp phần này',
+      confirmTitle: (section: string) => `Nộp phần ${section}?`,
+      confirmNote: 'Nộp rồi thì không quay lại phần này được nữa.',
+      breakTitle: 'Nghỉ một chút',
+      breakNote: 'Đồng hồ đang dừng. Sẵn sàng thì bấm bắt đầu – phần sau có giờ riêng.',
+      next: (questions: number, minutes: number) => `${questions} câu · ${minutes} phút`,
+      start: 'Bắt đầu phần này',
+      later: 'Để sau',
+      handIn: 'Dừng ở đây, nộp bài',
+      handInSure: 'Bấm lần nữa để nộp luôn',
+      handInNote: 'các phần chưa làm tính là sai',
+      done: 'xong',
+    },
     source: (id: string) => `Câu: Tatoeba #${id.replace('s:tatoeba:', '')} (CC BY 2.0 FR)`,
     result: {
       title: 'Kết quả',
@@ -417,6 +438,12 @@ export const vi = {
       back: 'Về Hôm nay',
       allRight: 'Đúng hết – không có câu nào phải ôn lại.',
       alreadyDue: 'Thẻ của các câu sai đã đến hạn ôn sẵn.',
+    },
+    /** Last results of the same kind of test (specs.md S10.2 "Xu hướng"). */
+    trend: {
+      title: 'Các lần gần đây',
+      label: (kind: string) => `${kind}: kết quả các lần gần đây`,
+      pass: 'điểm đỗ',
     },
     loadError: 'Không tải được bài test.',
     startError: 'Chưa tạo được đề: chưa đủ mục đã học.',
@@ -432,6 +459,9 @@ export const vi = {
     start: 'Bắt đầu',
     resume: 'Làm tiếp',
     due: 'đến hạn',
+    exam: (level: string, date: string, days: number) =>
+      days === 0 ? `Hôm nay thi ${level}!` : `Kỳ thi ${level} ngày ${date} · còn ${days} ngày`,
+    setExam: 'Khai báo ngày thi để được nhắc thi thử hằng tuần',
     ready: 'đủ điều kiện (độ phủ ≥ 80%)',
     notReady: 'độ phủ < 80% – vẫn làm được',
     last: (score: number, max: number, passed: boolean) =>
@@ -576,6 +606,25 @@ export const vi = {
       prevNext: 'bài trước / sau',
       back: 'về danh sách',
     },
+    /** IT words by project stage (specs.md S17). */
+    brse: {
+      title: 'Từ IT theo giai đoạn dự án',
+      link: 'Đề xuất → yêu cầu → thiết kế → … → vận hành: học từ BrSE theo nhóm',
+      intro:
+        'Từ hay gặp ở mỗi giai đoạn dự án. Học theo nhóm, không cần đợi tới lượt trong giáo trình.',
+      learn: 'Học nhóm này',
+      unlock: (n: number) => `Mở khóa cả nhóm (${n})`,
+      unlockHint: 'Học vượt: học luôn các từ này dù kanji của chúng chưa vững',
+      stages: {
+        'stage-proposal': 'Đề xuất, hợp đồng',
+        'stage-requirements': 'Yêu cầu',
+        'stage-design': 'Thiết kế',
+        'stage-development': 'Phát triển',
+        'stage-test': 'Test',
+        'stage-release': 'Phát hành, vận hành',
+        'stage-management': 'Quản lý',
+      } as Record<string, string>,
+    },
   },
   register: {
     'formal-written': 'Văn viết',
@@ -585,6 +634,20 @@ export const vi = {
     neutral: 'Trung tính',
   },
   settings: {
+    recordings: {
+      title: 'Bản ghi âm (Đọc to)',
+      hint: 'Giọng của bạn chỉ lưu trên máy chủ của bạn, không gửi AI hay Telegram, không nằm trong bản sao lưu.',
+      kept: 'Giữ lại mỗi bài (lần gần nhất)',
+      none: 'Không lưu',
+      size: (attempts: number, bytes: number) =>
+        attempts === 0
+          ? 'Chưa có bản ghi nào.'
+          : `${attempts} lần đọc · ${(bytes / 1024 / 1024).toFixed(1)} MB`,
+      deleteAll: 'Xóa hết bản ghi',
+      confirm: 'Xóa hết, điểm vẫn giữ',
+      cancel: 'Thôi',
+      error: 'Có lỗi – thử lại.',
+    },
     title: 'Cài đặt',
     theme: {
       title: 'Giao diện',
@@ -603,6 +666,25 @@ export const vi = {
         `Item nền phải nhớ được bấy nhiêu ngày thì mục phụ thuộc mới mở (${min}–${max}).`,
       save: 'Lưu',
       saving: 'Đang lưu…',
+      saved: 'Đã lưu.',
+      error: 'Không lưu được – kiểm tra giá trị.',
+    },
+    tests: {
+      title: 'Kiểm tra và kỳ thi',
+      examHint:
+        'Khai báo ngày thi JLPT: 6 tuần cuối app nhắc làm một đề đầy đủ mỗi tuần của cấp đó.',
+      examLevel: 'Cấp thi',
+      examDate: 'Ngày thi',
+      examSave: 'Lưu ngày thi',
+      examClear: 'Bỏ ngày thi',
+      numbers: {
+        kanjiIntervalDays: 'Test kanji: mỗi mấy ngày',
+        kanjiMaxQuestions: 'Test kanji: số câu tối đa',
+        kanjiMinutes: 'Test kanji: số phút',
+        quizMaxQuestions: 'Quiz cuối buổi: số câu tối đa',
+        miniMockIntervalDays: 'Thi thử rút gọn: mỗi mấy ngày',
+      } as Record<string, string>,
+      save: 'Lưu',
       saved: 'Đã lưu.',
       error: 'Không lưu được – kiểm tra giá trị.',
     },
@@ -771,6 +853,7 @@ export const vi = {
     error: 'Không tải được danh sách câu chuyện.',
     notFound: 'Không tìm thấy câu chuyện này (có thể chưa được duyệt).',
     open: 'Văn hóa công sở →',
+    unread: 'chưa đọc',
     topics: {
       horenso: '報連相 – báo cáo, liên lạc, trao đổi',
       incident: 'Báo cáo sự cố',
@@ -795,7 +878,152 @@ export const vi = {
   speaking: {
     title: 'Nói',
     intro: 'Luyện nói thành tiếng. Không tính vào chuỗi ngày học.',
-    tabs: { shadowing: 'Shadowing', realTalk: 'Buổi nói thật', ai: 'Nói với AI' },
+    tabs: {
+      shadowing: 'Shadowing',
+      readAloud: 'Đọc to',
+      ai: 'Nói với AI',
+      realTalk: 'Buổi nói thật',
+    },
+    /** A sentence proposed for the review queue (S13). */
+    proposal: {
+      label: 'Câu sẽ thêm (sửa được)',
+      add: 'Thêm vào hàng ôn',
+      added: 'Đã thêm',
+      error: 'Không thêm được – thử lại.',
+    },
+    readAloud: {
+      levelLabel: 'Cấp luyện',
+      levels: {
+        '1': {
+          name: '1 · Đọc to',
+          intro:
+            'Nhìn bài đọc to thành tiếng. App so chữ máy nghe được với bản gốc, đo tốc độ, rồi cho nghe lại xen kẽ giọng mẫu.',
+        },
+        '2': {
+          name: '2 · Kể lại',
+          intro:
+            'Đọc thầm tài liệu có giờ, tài liệu ẩn đi, rồi giải thích lại: cho khách bằng tiếng Nhật hoặc cho team bằng tiếng Việt.',
+        },
+        '3': {
+          name: '3 · Trình bày',
+          intro:
+            'Nhận tình huống và dữ kiện, 1 phút chuẩn bị, nói 1–2 phút như trong buổi họp thật.',
+        },
+      },
+      selfNotice: {
+        disabled: 'AI đang tắt – xem đáp án mẫu rồi tự tích những ý đã nói được.',
+        limit: 'Hôm nay đã hết lượt gọi AI – xem đáp án mẫu rồi tự tích những ý đã nói được.',
+        error: 'AI không chấm được lần này – xem đáp án mẫu rồi tự tích những ý đã nói được.',
+      },
+      selfPlain: 'Nghe lại bản ghi, so với đáp án mẫu rồi tự tích những ý đã nói được.',
+      start: 'Bắt đầu',
+      chars: (n: number) => `${n} chữ`,
+      noLevel: 'Khác',
+      noTexts: 'Chưa có bài đã duyệt để đọc.',
+      noSituations: 'Chưa có đề trình bày đã duyệt (content/exercises/present.yaml).',
+      toReview: 'Sang Duyệt nội dung, tab Đề viết',
+      trendTitle: 'Tiến bộ',
+      trendEmpty: 'Làm một bài là có đường tiến bộ ở đây.',
+      historyTitle: 'Các lần trước của bài này',
+      back: 'Danh sách',
+      other: 'Bài khác',
+      again: 'Làm lại',
+      stop: 'Dừng',
+      error: 'Có lỗi – thử lại.',
+      // level 1
+      listenAll: 'Nghe mẫu cả bài',
+      listenOne: 'Nghe câu này',
+      furiganaNote:
+        'Furigana do máy tách – tên riêng có thể sai, số và chữ đếm không ghi cách đọc.',
+      record: 'Bắt đầu ghi',
+      nextSentence: 'Sang câu sau',
+      finish: 'Xong',
+      recordHint: 'Bấm micro (hoặc Space) rồi đọc to từng câu',
+      nextHint: 'đọc xong câu thì bấm Space',
+      finishHint: 'câu cuối – đọc xong bấm Space',
+      grading: 'Đang chấm…',
+      noMic:
+        'Không dùng được micro ở đây (cần localhost hoặc HTTPS) – vẫn nghe mẫu và tự đọc theo được.',
+      noRecognition:
+        'Trình duyệt này không nhận dạng được tiếng nói (cần Chrome) – chỉ ghi âm để tự nghe lại, không chấm % khớp.',
+      problem: {
+        denied:
+          'Chưa được dùng micro. Bấm biểu tượng ổ khóa cạnh địa chỉ web để cho phép; trên Mac xem thêm System Settings → Privacy & Security → Microphone.',
+        silence: 'Chưa nghe thấy gì – kiểm tra micro rồi đọc lại.',
+      },
+      shareLabel: 'máy nghe đúng',
+      speedLabel: 'tốc độ so với giọng mẫu',
+      pausesLabel: 'lần ngắt lâu (từ 2 giây)',
+      shareNote:
+        'Máy hay tự sửa thành câu hợp lý nên có thể bỏ sót lỗi trường âm, âm ngắt. Nghe lại xen kẽ giọng mẫu để tự so.',
+      noTranscript:
+        'Không có chữ nhận dạng nên không chấm % khớp. Nghe lại xen kẽ giọng mẫu để tự so.',
+      playBoth: 'Nghe xen kẽ mẫu – mình',
+      playMine: 'Nghe mình',
+      playModel: 'Nghe mẫu',
+      playOld: 'Nghe lại',
+      recordingGone: 'Bản ghi không còn.',
+      unsaved: 'Không lưu được bản ghi lên máy chủ – điểm vẫn đã lưu.',
+      compareTitle: 'Từng câu',
+      heard: 'Máy nghe:',
+      notHeard: 'Máy không nghe thấy câu này.',
+      proposalsTitle: 'Đề xuất thêm vào hàng ôn',
+      proposalsHint: 'Không có gì tự vào hàng ôn. Sửa nếu cần rồi thêm từng câu.',
+      // levels 2–3
+      retellIntro: (time: string) =>
+        `Đọc thầm tài liệu trong ${time}, sau đó tài liệu ẩn đi và giải thích lại bằng lời của mình. Chọn người nghe trước khi đọc.`,
+      presentIntro:
+        'Bấm bắt đầu để xem dữ kiện và có 1 phút chuẩn bị, rồi nói 1–2 phút bằng tiếng Nhật.',
+      audienceLabel: 'Người nghe',
+      audience: { client: 'Khách hàng (tiếng Nhật)', team: 'Team (tiếng Việt)' },
+      startReading: 'Bắt đầu đọc',
+      startPreparing: 'Bắt đầu chuẩn bị',
+      reading: 'Đọc thầm – nhớ ý chính, số liệu, ngày, tên',
+      preparing: 'Chuẩn bị – nghĩ câu kết luận trước',
+      doneReading: 'Đọc xong',
+      donePreparing: 'Sẵn sàng nói',
+      facts: 'Dữ kiện',
+      checklist: 'Cần có',
+      tell: {
+        client: 'Giải thích lại cho khách hàng bằng tiếng Nhật',
+        team: 'Giải thích lại cho team bằng tiếng Việt',
+      },
+      hidden: 'Tài liệu đã ẩn.',
+      talkHint: 'Bấm micro (hoặc Space) rồi nói',
+      talkEndHint: 'nói xong bấm Space',
+      noMicTalk: 'Không dùng được micro ở đây (cần localhost hoặc HTTPS) – gõ phần trình bày.',
+      noRecognitionTalk:
+        'Trình duyệt này không nhận dạng được tiếng nói – vẫn ghi âm để nghe lại, chữ thì tự gõ.',
+      typeInstead: 'Gõ thay vì nói',
+      correctIt: 'Sửa chỗ máy nhận sai rồi chấm',
+      nothingRecognized: 'Máy không nhận ra chữ nào – gõ lại ý đã nói, hoặc để trống để tự chấm',
+      check: 'Chấm',
+      speakAgain: 'Nói lại',
+      covered: (n: number, total: number) => `${n}/${total} ý`,
+      length: (time: string) => `Nói ${time}`,
+      tooShort: 'hơi ngắn, nên khoảng 1–2 phút',
+      tooLong: 'hơi dài, nên khoảng 1–2 phút',
+      tickTitle: 'Tích những ý đã nói được',
+      saveTicks: 'Lưu điểm',
+      pointOk: 'Đạt',
+      pointMissing: 'Thiếu',
+      yours: 'Bạn đã nói',
+      noText: 'Không có chữ – nghe lại bản ghi.',
+      source: 'Bài gốc',
+      model: 'Bài mẫu',
+      retellChecks: {
+        points: 'Đủ các ý chính của tài liệu',
+        facts: 'Không sai số liệu, ngày, tên',
+        register: 'Nói đúng văn phong với người nghe',
+      },
+      keys: {
+        record: 'ghi / câu sau',
+        talk: 'ghi / xong',
+        speed: 'tốc độ mẫu',
+        furigana: 'furigana',
+        leave: 'thoát',
+      },
+    },
     ai: {
       intro:
         'Chọn kịch bản, AI đóng vai người Nhật. Bấm micro (Space) nói, sửa chữ nếu nhận sai rồi Enter gửi. Hết buổi AI nhận xét.',
@@ -823,9 +1051,6 @@ export const vi = {
       selfMode: 'AI không trả lời được – buổi này tự chấm.',
       review: 'Nhận xét của AI',
       better: 'Câu tự nhiên hơn',
-      add: 'Thêm vào hàng ôn',
-      added: 'Đã thêm',
-      addError: 'Không thêm được – thử lại.',
       again: 'Kịch bản khác',
       error: 'Lỗi kết nối – thử lại.',
       keys: { mic: 'micro', send: 'gửi', replay: 'nghe lại', finish: 'kết thúc' },
@@ -920,6 +1145,7 @@ export const vi = {
       models: 'Đáp án mẫu',
       terms: 'Thuật ngữ',
       checklist: 'Cần có',
+      facts: 'Dữ kiện',
       prompt: 'Đề',
       situation: 'Tình huống',
       sentence: 'Câu',

@@ -50,6 +50,7 @@ lessons:
       - { form: "頭", reading: "あたま" }
       - { form: "新しい", reading: "あたらしい" }
       - { form: "あちら", reading: "あちら" }
+      - { form: "暑い", reading: "あつい" }
     phrases: ["p:otsukaresama-desu"]
   - number: 2
     title: "Đồ vật trên bàn làm việc"
@@ -75,7 +76,6 @@ lessons:
       - { form: "大切", reading: "たいせつ" }
       - { form: "十日", reading: "とおか" }
       - { form: "年", reading: "とし" }
-      - { form: "暑い", reading: "あつい" }
       - { form: "熱い", reading: "あつい" }
       - { form: "厚い", reading: "あつい" }
       - { form: "あなた", reading: "あなた" }
@@ -94,6 +94,7 @@ lessons:
       - { form: "あれ", reading: "あれ" }
       - { form: "いい", reading: "いい" }
       - { form: "よい", reading: "よい" }
+      - { form: "いいえ", reading: "いいえ" }
   - number: 3
     title: "Phòng ban ở đâu"
     grammar:
@@ -114,7 +115,6 @@ lessons:
       - { form: "二日", reading: "ふつか" }
       - { form: "本", reading: "ほん" }
       - { form: "本棚", reading: "ほんだな" }
-      - { form: "いいえ", reading: "いいえ" }
       - { form: "言う", reading: "いう" }
       - { form: "家", reading: "いえ" }
       - { form: "いかが", reading: "いかが" }
@@ -133,6 +133,7 @@ lessons:
       - { form: "妹", reading: "いもうと" }
       - { form: "嫌", reading: "いや" }
       - { form: "居る", reading: "いる" }
+      - { form: "要る", reading: "いる" }
   - number: 4
     title: "Giờ làm việc"
     grammar:
@@ -153,7 +154,6 @@ lessons:
       - { form: "長い", reading: "ながい" }
       - { form: "三日", reading: "みっか" }
       - { form: "三つ", reading: "みっつ" }
-      - { form: "要る", reading: "いる" }
       - { form: "色", reading: "いろ" }
       - { form: "いろいろ", reading: "いろいろ" }
       - { form: "薄い", reading: "うすい" }
@@ -172,6 +172,7 @@ lessons:
       - { form: "おいしい", reading: "おいしい" }
       - { form: "多い", reading: "おおい" }
       - { form: "起きる", reading: "おきる" }
+      - { form: "置く", reading: "おく" }
     phrases: ["p:kaigi-wo-hajimemasu", "p:kaigi-otsukaresama", "p:ryoukai-shimashita", "p:osaki-ni-shitsurei"]
   - number: 5
     title: "Đi công tác"
@@ -193,11 +194,12 @@ lessons:
       - { form: "見せる", reading: "みせる" }
       - { form: "見る", reading: "みる" }
       - { form: "旅行", reading: "りょこう" }
-      - { form: "置く", reading: "おく" }
       - { form: "奥さん", reading: "おくさん" }
       - { form: "お酒", reading: "おさけ" }
       - { form: "お皿", reading: "おさら" }
+      - { form: "おじいさん", reading: "おじいさん" }
       - { form: "教える", reading: "おしえる" }
+      - { form: "おじさん", reading: "おじさん" }
       - { form: "押す", reading: "おす" }
       - { form: "遅い", reading: "おそい" }
       - { form: "お茶", reading: "おちゃ" }
@@ -211,7 +213,6 @@ lessons:
       - { form: "お風呂", reading: "おふろ" }
       - { form: "お弁当", reading: "おべんとう" }
       - { form: "覚える", reading: "おぼえる" }
-      - { form: "おまわりさん", reading: "おまわりさん" }
   - number: 6
     title: "Rủ đồng nghiệp"
     grammar:
@@ -229,6 +230,7 @@ lessons:
       - { form: "月曜日", reading: "げつようび" }
       - { form: "一月", reading: "ひとつき" }
       - { form: "前", reading: "まえ" }
+      - { form: "おまわりさん", reading: "おまわりさん" }
       - { form: "重い", reading: "おもい" }
       - { form: "おもしろい", reading: "おもしろい" }
       - { form: "泳ぐ", reading: "およぐ" }
@@ -247,7 +249,6 @@ lessons:
       - { form: "傘", reading: "かさ" }
       - { form: "貸す", reading: "かす" }
       - { form: "風", reading: "かぜ" }
-      - { form: "風邪", reading: "かぜ" }
   - number: 7
     title: "Tặng quà, cho mượn"
     grammar:
@@ -270,6 +271,7 @@ lessons:
       - { form: "上手", reading: "じょうず" }
       - { form: "生徒", reading: "せいと" }
       - { form: "誕生日", reading: "たんじょうび" }
+      - { form: "風邪", reading: "かぜ" }
       - { form: "家族", reading: "かぞく" }
       - { form: "方", reading: "かた" }
       - { form: "カップ", reading: "カップ" }
@@ -288,7 +290,6 @@ lessons:
       - { form: "かわいい", reading: "かわいい" }
       - { form: "漢字", reading: "かんじ" }
       - { form: "黄色", reading: "きいろ" }
-      - { form: "黄色い", reading: "きいろい" }
   - number: 8
     title: "Miêu tả công ty, đồng nghiệp"
     grammar:
@@ -314,6 +315,7 @@ lessons:
       - { form: "東", reading: "ひがし" }
       - { form: "四日", reading: "よっか" }
       - { form: "四つ", reading: "よっつ" }
+      - { form: "黄色い", reading: "きいろい" }
       - { form: "消える", reading: "きえる" }
       - { form: "ギター", reading: "ギター" }
       - { form: "汚い", reading: "きたない" }
@@ -332,7 +334,6 @@ lessons:
       - { form: "キログラム", reading: "キログラム" }
       - { form: "キロメートル", reading: "キロメートル" }
       - { form: "薬", reading: "くすり" }
-      - { form: "ください", reading: "ください" }
   - number: 9
     title: "Sở thích và khả năng"
     grammar:
@@ -353,6 +354,7 @@ lessons:
       - { form: "九日", reading: "ここのか" }
       - { form: "九つ", reading: "ここのつ" }
       - { form: "入る", reading: "はいる" }
+      - { form: "ください", reading: "ください" }
       - { form: "果物", reading: "くだもの" }
       - { form: "口", reading: "くち" }
       - { form: "靴", reading: "くつ" }
@@ -671,6 +673,7 @@ lessons:
       - { form: "無くす", reading: "なくす" }
       - { form: "なぜ", reading: "なぜ" }
       - { form: "夏", reading: "なつ" }
+      - { form: "など", reading: "など" }
   - number: 18
     title: "Kỹ năng của tôi"
     grammar:
@@ -688,7 +691,6 @@ lessons:
       - { form: "電気", reading: "でんき" }
       - { form: "電話", reading: "でんわ" }
       - { form: "西", reading: "にし" }
-      - { form: "など", reading: "など" }
       - { form: "習う", reading: "ならう" }
       - { form: "並ぶ", reading: "ならぶ" }
       - { form: "並べる", reading: "ならべる" }
@@ -707,6 +709,7 @@ lessons:
       - { form: "登る", reading: "のぼる" }
       - { form: "飲み物", reading: "のみもの" }
       - { form: "飲む", reading: "のむ" }
+      - { form: "乗る", reading: "のる" }
   - number: 19
     title: "Kinh nghiệm làm việc"
     grammar:
@@ -722,7 +725,6 @@ lessons:
       - { form: "木", reading: "き" }
       - { form: "土曜日", reading: "どようび" }
       - { form: "木曜日", reading: "もくようび" }
-      - { form: "乗る", reading: "のる" }
       - { form: "歯", reading: "は" }
       - { form: "パーティー", reading: "パーティー" }
       - { form: "はい", reading: "はい" }
@@ -730,6 +732,7 @@ lessons:
       - { form: "はく", reading: "はく" }
       - { form: "箱", reading: "はこ" }
       - { form: "橋", reading: "はし" }
+      - { form: "はし", reading: "はし" }
       - { form: "始まる", reading: "はじまる" }
       - { form: "初め", reading: "はじめ" }
       - { form: "初めて", reading: "はじめて" }
@@ -903,6 +906,7 @@ lessons:
       - { form: "郵便局", reading: "ゆうびんきょく" }
       - { form: "昨夜", reading: "ゆうべ" }
       - { form: "雪", reading: "ゆき" }
+      - { form: "ゆっくり", reading: "ゆっくり" }
       - { form: "洋服", reading: "ようふく" }
       - { form: "よく", reading: "よく" }
       - { form: "横", reading: "よこ" }
@@ -912,7 +916,6 @@ lessons:
       - { form: "ラジオ", reading: "ラジオ" }
       - { form: "ラジカセ", reading: "ラジカセ" }
       - { form: "ラジオカセット", reading: "ラジオカセット" }
-      - { form: "りっぱ", reading: "りっぱ" }
   - number: 25
     title: "Giả định"
     grammar:
@@ -928,6 +931,7 @@ lessons:
       - { form: "夏休み", reading: "なつやすみ" }
       - { form: "休み", reading: "やすみ" }
       - { form: "休む", reading: "やすむ" }
+      - { form: "りっぱ", reading: "りっぱ" }
       - { form: "両親", reading: "りょうしん" }
       - { form: "料理", reading: "りょうり" }
       - { form: "零", reading: "れい" }

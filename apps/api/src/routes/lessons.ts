@@ -16,11 +16,12 @@ export function lessonRoutes(ctx: ServiceContext) {
   return new Hono()
     .get('/next', (c) => {
       // ?lesson=l:n5-03 → "Học bài này" (specs.md S17)
-      const { lesson } = parseQuery(c, lessonsNextQuerySchema);
+      // ?stage=stage-test → "Học nhóm này" (IT words by project stage)
+      const { lesson, stage } = parseQuery(c, lessonsNextQuerySchema);
       if (lesson && !ctx.index.lessons.some((l) => l.id === lesson)) {
         throw new AppError(404, 'LESSON_NOT_FOUND', `No lesson ${lesson}`);
       }
-      const next = nextLesson(ctx, lesson);
+      const next = nextLesson(ctx, lesson, stage);
       const items = (next.batch?.itemIds ?? []).flatMap((id) => getItemDetail(ctx, id) ?? []);
       return c.json({ ...next, items } satisfies LessonsNextResponse);
     })

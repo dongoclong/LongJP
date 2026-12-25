@@ -19,6 +19,7 @@ export const T = {
     due: number;
     lessons: number;
     kanjiTest: boolean;
+    mock: string | null;
     quiz: boolean;
     streak: number;
     done: boolean;
@@ -26,11 +27,14 @@ export const T = {
     [
       `Hôm nay: ${p.due} thẻ cần ôn · ${p.lessons} mục mới.`,
       p.kanjiTest ? 'Test kanji đã đến hạn (làm trên web).' : '',
+      p.mock ? `${p.mock} đã đến hạn (làm trên web).` : '',
       p.quiz ? 'Có quiz cuối buổi: /quiz' : '',
       `Chuỗi: ${p.streak}日 · ${p.done ? 'hôm nay đã học ✓' : 'hôm nay chưa học'}`,
     ]
       .filter(Boolean)
       .join('\n'),
+  mockName: (kind: 'mini_mock' | 'full_mock', level: string) =>
+    `Thi thử ${kind === 'full_mock' ? 'đầy đủ' : 'rút gọn'} ${level}`,
   noTip: 'Chưa có mẹo nào đã duyệt để làm mẹo hôm nay.',
   tipWrong: (wrong: number, answers: number) => `Bạn sai ${wrong}/${answers} tuần này.`,
   streak: (p: {
@@ -129,12 +133,14 @@ export const T = {
       due: number;
       lessons: number;
       kanjiTest: boolean;
+      mock: string | null;
       streak: number;
       settled: string;
     }) =>
       [
         `おはよう！ Hôm nay ${p.due} thẻ cần ôn · ${p.lessons} mục mới.`,
         p.kanjiTest ? 'Test kanji đã đến hạn (làm trên web).' : '',
+        p.mock ? `${p.mock} đã đến hạn (làm trên web).` : '',
         p.settled,
         `Chuỗi: ${p.streak}日 · /review để ôn ngay`,
       ]
@@ -153,6 +159,7 @@ export const T = {
     testResult: (kind: string, correct: number, total: number, due: number) =>
       `${kind === 'kanji' ? 'Test kanji' : 'Quiz cuối buổi'}: ${correct}/${total} câu đúng.${due > 0 ? ` ${due} thẻ vào hàng ôn – /review` : ''}`,
     tip: (title: string, text: string) => `Mẹo hôm nay: ${title}\n${text}`,
+    story: (title: string) => `Chuyện công sở nên đọc: ${title} (mục Văn hóa trên web).`,
   },
   chat: {
     aiOff: 'AI đang tắt (AI_ENABLED=false) – /ask cần AI.',

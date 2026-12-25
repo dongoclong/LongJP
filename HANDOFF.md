@@ -6,49 +6,48 @@
 
 ## Đang làm
 
-- **Milestone:** M8 – Đánh bóng UI/UX (Long yêu cầu 2026-12-24). M7 đã merge (PR #26), còn chờ Long duyệt nội dung. M9 (từ ghép nhầm, Read-aloud, thi thử, N5/N3…) Long **hoãn** 2026-12-24.
-- **Branch:** `m8-ui-polish` – một PR, mỗi mục một commit. Long: "bạn hãy lên ý tưởng và cải thiện nó" → agent tự chọn chi tiết, ghi vào design.md.
-- **Bước đang làm:** không có – P1–P7 xong, đã push. Chờ Long mở và merge PR `m8-ui-polish` → `main`.
-- **Bước tiếp theo:** Long merge PR rồi chọn việc tiếp (M9 đang hoãn; hoặc duyệt nháp để M7 đạt "Xong khi"). Không tự sang M9.
+- **Milestone:** **M9 – Hoàn thiện** code xong trên `m9-finish` (E1–E6), kèm duyệt nội dung nháp cũ (D1–D7) và dữ liệu N2 (E7). M8 đã merge (PR #27, 2026-12-24).
+- **Long giao 2026-12-24:** "bạn đứng làm giáo viên tiếng nhật rồi xem sửa xong tự duyệt => sau đó làm M9 đi" → Claude **được phép** soát, sửa và đặt `reviewed: true` thay Long cho nội dung `ai-draft` hiện có (giữ `source: ai-draft`; đầu file ghi "Claude duyệt thay Long 2026-12-24"). Phải **đọc từng mục**, mục nào không chắc thì để `false` và liệt kê cho Long.
+- **Branch:** `m9-finish` – một PR, mỗi file/mục một commit.
+- **Bước đang làm:** không có – chờ Long mở PR `m9-finish` → `main`.
+- **Bước tiếp theo:** sau khi merge: Long duyệt (hoặc giao Claude duyệt) nội dung nháp mới ở "Đang chờ Long". Long nhắc lại 2026-12-24: "ko cần tôi acpt, cứ auto chủ động làm" → không dừng xin xác nhận từng bước.
 
 ## Kế hoạch của bước/task hiện tại
 
-- [x] P1 Nền: 和柄, nav/thanh chọn trượt, chuyển trang, tải sẵn, `Kbd`
-- [x] P2 Hôm nay: vòng tiến độ + dải tuần (`reviews.doneToday` trong `/api/dashboard`)
-- [x] P3 Phiên ôn/học + màn kết thúc
-- [x] P4 Các tab còn lại (một bề ngang, khối trắng, 2 cột)
-- [x] P5 Soát + test
-- [x] P6 Dùng thử như người học, sửa chỗ hỏng / khó chịu
-- [x] P7 Ba đề xuất (specs S4.4, S5, S12) → Long mở PR
+Duyệt nội dung (D1–D7) **xong 2026-12-24**: mọi file `content/` ngoài `curriculum/` đã `reviewed: true`. Sửa ~150 chỗ. Đề N4 đầy đủ ghép được, 0 thiếu.
+
+M9 (branch `m9-finish`, một PR, mỗi mục một commit):
+- [x] E1 Từ kana ghép nhầm mục JMdict (~23) + dòng list bị lỗi chữ (お金持ち, 素晴らしい, やっぱり…)
+- [x] E2 Thi thử: ngày thi, nhắc đề rút gọn trên Dashboard, đồng hồ từng phần
+- [x] E3 Mục nhỏ: xu hướng điểm test, tham số test kanji, truyện văn hóa chưa đọc (migration mới), "Học nhóm này" cho từ BrSE
+- [x] E4 Read-aloud 3 cấp (specs S21); 8 đề cấp 3 `content/exercises/present.yaml` chờ duyệt
+- [x] E5 Ngân hàng câu hỏi: N5 62 câu, N3 82, N2 84 + 23 bài đọc mới (có 情報検索 ở cả 3 cấp) – `ai-draft`, `reviewed: false`. Thử trên bản sao đã đặt `reviewed`: đề đầy đủ và rút gọn N5–N2 đều ghép được. Validator chặn lời giải ghi "câu 2" (đề xáo lựa chọn); đã sửa 4 lời giải N4
+- [x] E6 lint/typecheck/test/e2e, roadmap. Kèm: màn Duyệt xếp N5 trước, duyệt xong hiện ngay mục kế
+- [x] E7a **Dữ liệu N2** (kanji 367, từ 1740, ngữ pháp 127, giáo trình 28 bài, nghĩa Việt nháp 1738 – mọi thứ Claude soạn đều `reviewed: false`; câu hỏi N2 làm cùng E5) ** (Long yêu cầu trong chat 2026-12-24: "làm luôn dữ liệu N2 được ko? theo hệ thống này?") – theo đúng hệ thống N5–N3: kanji/từ từ `content/lists/n2-*` + JMdict, syllabus, giáo trình, nghĩa Việt, ngữ pháp, câu hỏi. Làm sau E1 (dùng chung `aliases.tsv`).
 
 ## Trạng thái code
 
-- **Commit cuối:** xem `git log -1`. `main` = merge PR #26 (`m7-content`).
+- **Commit cuối:** xem `git log -1`. `main` = merge PR #27 (`m8-ui-polish`).
 - **Remote:** `origin` = `https://github.com/dongoclong/LongJP.git`. Mỗi bước xong → commit + `git push`.
 - **Thay đổi chưa commit:** không có.
 - `scripts/` giờ là package `@nihongo/scripts` trong workspace (có typecheck + vitest riêng); `@nihongo/shared/content` = zod schema YAML.
 - `packages/db`: migration user.db ở `packages/db/migrations/0000_user_db.sql` (**đã commit → không sửa**, đổi schema thì `pnpm db:generate` sinh file mới); `content-sql/schema.sql` sinh lại được. `better-sqlite3` được phép build trong `pnpm-workspace.yaml`.
 - `pnpm content:build` hiện ~1 phút (vacuum chiếm phần lớn), `content.db` ~145 MB. Tra tiếng Anh (FTS trên gloss) xếp hạng còn kém – để M6 (Mining).
-- **Kiểm tra lần cuối:** 2026-12-24 trên Windows, nhánh `m8-ui-polish`: lint/typecheck xanh, 459 test (shared 72, db 12, web 76, api 217, scripts 82), e2e 9 luồng xanh. M8 không có migration mới; `/api/dashboard` thêm `reviews.doneToday`, câu hỏi thêm `level`, `speech`. Lần khởi động đầu sau P7: thẻ `vocab-reading` của từ chỉ có kana bị `suspended`, thẻ nghe được tạo thêm (tính vào quota thẻ mới). `golden.test.ts` chạy ca nghe chép với `inputMode: 'ime'` như app (file YAML không đổi). Chưa thử: macOS, điện thoại thật, IME thật.
+- **Kiểm tra lần cuối:** 2026-12-24 trên Windows, nhánh `m9-finish`: lint/typecheck xanh, 505 test (shared 76, db 12, web 88, api 243, scripts 86), e2e 11 luồng xanh. Migration user.db mới: `0005` (chạy tự động lúc khởi động) + migration nội dung `content/migrations/20261224-kana-words.yaml` (thẻ của từ kana ghép nhầm chuyển sang từ đúng). Chưa thử: macOS, điện thoại thật, IME thật, micro thật (Đọc to chỉ thử với micro/nhận dạng giả).
 
 ## Đang chờ Long
 
-- **Duyệt nháp M7 `m7-content` (agent soạn 2026-12-23):** mẹo `content/rules/n4.yaml` (11) + `n3.yaml` (12); **ngữ pháp N3** `content/grammar/n3.yaml` (120 điểm); mẫu câu tình huống N3 `content/phrases/usage-n3.yaml` (120); BrSE phần 2 `content/phrases/brse-2.yaml` (40) + 6 đề email mới trong `content/exercises/email.yaml`; 19 truyện văn hóa `content/culture/stories.yaml` (tab Văn hóa); 82 câu hỏi JLPT N4 `content/questions/n4-*.yaml` (tab Câu hỏi JLPT – không cần --accept-ids). Duyệt ở Cài đặt → Duyệt nội dung. Đặt `complete: true` trong `content/syllabus/n4|n3.yaml` khi thấy khung ngữ pháp đủ (S19 d). ID mới chưa `--accept-ids` (473 tính cả usage N5/N4).
-- **Duyệt 210 mẫu câu "dùng ngữ pháp trong tình huống"** (`content/phrases/usage-n5.yaml` 124, `usage-n4.yaml` 86 – agent soạn 2026-12-23): Cài đặt → Duyệt nội dung → tab **Mẫu câu** (ID `p:use-…`). Xem câu có tự nhiên, đúng mẫu, đúng văn phong không. Bấm duyệt = đồng ý ghi ID → commit + `pnpm content:build --accept-ids`. Mẫu câu chỉ học được khi điểm ngữ pháp của nó cũng đã duyệt.
-- **Duyệt nghĩa Việt nháp N5 (653) + N4 (620) + N3 (1638)** (`content/overrides/meanings-vi/n5|n4|n3.yaml`, Claude soạn trong phiên chat 2026-12-23, đã sửa theo góp ý Long cùng ngày: 以下/以上, 部長/課長, 障害, bỏ nghĩa hiếm…): Cài đặt → Duyệt nghĩa tiếng Việt → commit file + `pnpm content:build`. 23 từ kana ghép nhầm mục JMdict để trống (roadmap Đề xuất). Bảng xem nhanh để đánh dấu từ sai rồi dán lại cho Claude: https://claude.ai/artifact/HDHKS2PKtPxDtgcb9RrkhS (chỉ chủ tài khoản mở được).
+- **Mở PR `m9-finish` → `main`** (mô tả PR Claude đưa trong chat; commit theo từng mục).
+- **Duyệt nội dung nháp mới 2026-12-24** (Claude soạn sau lần Long giao duyệt, nên đang `reviewed: false`): 228 câu hỏi JLPT (N5 62, N3 82, N2 84), 23 bài đọc (N5 2, N3 9, N2 12), 8 đề trình bày `exercises/present.yaml`, 127 điểm ngữ pháp N2, 1804 nghĩa Việt (1738 N2 + 66 từ kana sửa lại). Cài đặt → Duyệt nội dung / Duyệt nghĩa, hoặc nói "duyệt luôn đi" để Claude đọc soát và duyệt thay. Chưa duyệt thì: thi thử N5, N3, N2 chưa mở được; Đọc to cấp 3 trống; N2 chưa học được ngữ pháp.
+- **`docs/business.md` dòng 30 và 66** còn ghi "N2 để chặng 2" – trái với yêu cầu làm dữ liệu N2 của Long 2026-12-24. Chờ Long cho sửa.
+- **Đối chiếu đề mẫu N2:** jlpt.jp không ghi số câu từng dạng N2 – số trong app là ước lượng (specs S19 h2).
+- **Thử Đọc to với micro thật** trên Chrome Mac (`/speaking` → Đọc to).
 - **Long chốt 2026-12-23 (ADR 012):** dịch nháp nghĩa Việt dùng **Gemini**, AI trong app vẫn Anthropic → đã code (`scripts/lib/gemini.ts`, `--provider`). Long: lấy key ở Google AI Studio → `.env` `GEMINI_API_KEY=...` → `pnpm content:draft-vi -- --level N5 --limit 100` (xem ước tính) → thêm `--yes` → duyệt ở Cài đặt → Duyệt nghĩa tiếng Việt → commit `content/overrides/meanings-vi/n5.yaml` + `pnpm content:build`. **Chưa thử với Gemini thật** (máy này không có key); model mặc định `gemini-flash-latest` – lỗi 404 model thì đặt `GEMINI_MODEL`.
-- Duyệt nháp bằng **Cài đặt → Duyệt nội dung** (thay cho sửa YAML tay): xong thì commit `content/**` + `pnpm content:build` (bài đọc `rd:` mới → `--accept-ids`).
 - Kích hoạt **Azure for Students** (Partner offers trong GitHub Education) rồi tạo máy ảo theo `docs/deploy.md` (khi D2 xong).
-- Duyệt đề dịch Nhật → Việt nháp `content/exercises/translate-ja.yaml` (8 đoạn: tiếng Nhật, bản dịch mẫu, thuật ngữ) → `reviewed: true` mới hiện ở Luyện viết. 978 câu Tatoeba Nhật → Việt dùng được ngay.
-- Duyệt bài đọc nháp `content/passages/{n5,n4}.yaml` (12 bài) → `reviewed: true` thì mới hiện ở màn Đọc hiểu.
-- Duyệt 37 mẫu câu BrSE nháp (`content/phrases/brse.yaml`, tab **Mẫu câu** ở màn Duyệt nội dung) – duyệt xong mới thành thẻ học. 83 ID mới (37 `p:`, 12 `rd:`, 34 từ IT) đã `--accept-ids` 2026-12-23 (Long cho làm).
-- Duyệt nháp: `content/grammar/n5.yaml` (124 điểm), `content/grammar/n4.yaml` (86 điểm), `content/rules/n5.yaml` (18 mẹo; bài của mẹo ở `rules:` trong `content/curriculum/n5.yaml`) → đổi `reviewed: true` (từng điểm + từng câu hỏi). Chưa duyệt thì không vào Lesson. ID đã ghi vào snapshot (Long đồng ý `--accept-ids` 228 ID ngày 2026-12-07) – sau này đổi/xóa ID phải qua migration (S6).
-- Duyệt nháp đề luyện viết: `content/exercises/register.yaml` (12), `email.yaml` (6), `roleplay.yaml` (5) → `reviewed: true` → `pnpm content:build`. Chưa duyệt thì màn Luyện viết chỉ có 978 đề dịch Tatoeba.
 - (Tuỳ chọn) đặt `ANTHROPIC_API_KEY` + `AI_ENABLED=true` để thử "Giải thích câu" thật.
 - Tạo bot Telegram + điền `TELEGRAM_*` trong `.env` để thử thật (README).
 - Xác nhận `HankoStamp` dùng ảnh sticker hay vẽ code (roadmap "Đề xuất" M5b). Không chặn.
-- Mục "Đề xuất" mới của M5 trong `docs/roadmap.md` (UI cho tham số test kanji, nút "Thêm vào hàng ôn" của Mẹo hôm nay, biểu đồ xu hướng). Không chặn.
-- Mục "Đề xuất" trong `docs/roadmap.md` (quota 30 vs lô 20 thẻ, Hán Việt Nôm 年/二, các mục M2/M4). Không chặn.
+- Mục "Đề xuất" trong `docs/roadmap.md`. Không chặn.
 
 ## Ghi chú bàn giao (chưa có trong docs)
 - e2e chạy song song: mỗi nhóm cần `E2E_PORT` **và** `TEMP`/`TMP` riêng (server e2e dùng chung thư mục tạm `nihongo-app-e2e`); `tests.spec.ts` phải cùng nhóm và sau `review.spec.ts` (cần kanji đã học ở đó).
@@ -112,6 +111,7 @@
 
 ## Nhật ký phiên (mới nhất trên cùng, tối đa 10 dòng)
 
+- 2026-12-24 · M9 xong trên `m9-finish` (Windows): duyệt thay Long mọi nháp cũ (sửa ~150 chỗ), sửa từ kana ghép nhầm, dữ liệu N2, ngày thi + đồng hồ từng phần, xu hướng điểm, Đọc to 3 cấp, 228 câu hỏi N5/N3/N2 + 23 bài đọc. Dừng ở: chờ Long mở PR, duyệt nháp mới.
 - 2026-12-24 · M8 đánh bóng UI/UX code xong trên `m8-ui-polish` (P1–P6, Windows; P6 = dùng thử như người học rồi sửa); M9 hoãn. Dừng ở: chờ Long xem và mở PR.
 - 2026-12-23 · M7 phần còn lại xong trên `m7-content` (B1–B8, Windows): mẫu câu trong bài, Nói với AI, mẹo N4/N3, ngữ pháp N3, BrSE, Culture, 82 câu hỏi JLPT N4, thi thử `/mock`. Dừng ở: chờ Long mở PR, duyệt nháp (câu hỏi JLPT trước).
 - 2026-12-23 · UI refresh 桜×抹茶 merge (PR #23, #24; Windows). M7 (a) "dùng ngữ pháp trong tình huống" xong trên `m7-grammar-usage`: build xếp mẫu câu vào bài, 210 mẫu câu nháp. Dừng ở: chờ Long mở PR, duyệt mẫu câu.

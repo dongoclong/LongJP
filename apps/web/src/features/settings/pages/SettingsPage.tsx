@@ -6,7 +6,9 @@ import { vi } from '@/i18n/vi';
 import { ROUTES } from '@/lib/routes';
 import { AiSettings } from '../components/AiSettings';
 import { LearningSettings } from '../components/LearningSettings';
+import { RecordingSettings } from '../components/RecordingSettings';
 import { TelegramSettingsForm } from '../components/TelegramSettingsForm';
+import { TestSettings } from '../components/TestSettings';
 import { ThemeSwitch } from '../components/ThemeSwitch';
 import { VacationSettings } from '../components/VacationSettings';
 import { VoiceCheck } from '../components/VoiceCheck';
@@ -26,13 +28,15 @@ export function SettingsPage() {
       <div className="grid items-start gap-4 md:grid-cols-2">
         <div className="flex flex-col gap-4">
           <LearningSettings />
-          <TelegramSettingsForm />
+          <TestSettings />
           <VacationSettings />
         </div>
         <div className="flex flex-col gap-4">
           <ThemeSwitch />
           <VoiceCheck />
+          <RecordingSettings />
           <AiSettings />
+          <TelegramSettingsForm />
           <Section title={vi.settings.content}>
             <ul className="flex flex-col divide-y">
               {CONTENT_LINKS.map(([to, label]) => (

@@ -5,6 +5,7 @@
 import { Link } from 'react-router';
 import { PageHead } from '@/components/common/PageHead';
 import { EmptyPanel } from '@/components/common/Panel';
+import { Pill } from '@/components/common/Pill';
 import { Skeleton, SkeletonGroup } from '@/components/common/Skeleton';
 import { vi } from '@/i18n/vi';
 import { ROUTES } from '@/lib/routes';
@@ -40,7 +41,14 @@ export function CulturePage() {
                     to={ROUTES.cultureStory(s.id)}
                     className="card-link flex h-full flex-col gap-1 rounded-lg bg-card p-5 shadow-small"
                   >
-                    <span className="font-semibold">{s.title}</span>
+                    <span className="flex items-start justify-between gap-3">
+                      <span className="font-semibold">{s.title}</span>
+                      {!s.readAt && (
+                        <Pill tone="sora" className="shrink-0">
+                          {t.unread}
+                        </Pill>
+                      )}
+                    </span>
                     {s.titleJa && (
                       <span lang="ja" className="font-ja text-sm text-muted-foreground">
                         {s.titleJa}

@@ -16,6 +16,7 @@ import {
 } from './common';
 
 export const BANK_QUESTION_TYPES = [
+  '語形成',
   '文脈規定',
   '言い換え類義',
   '用法',
@@ -32,6 +33,7 @@ export const LISTENING_SECTIONS = [
   '概要理解',
   '発話表現',
   '即時応答',
+  '統合理解',
 ] as const;
 export type ListeningSection = (typeof LISTENING_SECTIONS)[number];
 /** 発話表現 / 即時応答: three choices, only read aloud (as in the real test). */
@@ -63,10 +65,21 @@ const base = {
   ...authored,
 };
 
+/** "câu 2", "lựa chọn 3"… */
+const CHOICE_NUMBER = /(?:câu|lựa chọn|đáp án)\s*[1-4](?!\d)/i;
+
 const count = (text: string, part: string) => text.split(part).length - 1;
 
 export const bankQuestionSchema = z
   .discriminatedUnion('type', [
+    z.strictObject({
+      /** N2 only: the prefix, suffix or word part that completes the word. */
+      type: z.literal('語形成'),
+      sentenceJa: nonEmpty,
+      choices: choices4,
+      answer,
+      ...base,
+    }),
     z.strictObject({
       type: z.literal('文脈規定'),
       sentenceJa: nonEmpty,
@@ -130,6 +143,7 @@ export const bankQuestionSchema = z
       if (a > n) issue(path, 'answer is past the last choice');
     };
     switch (q.type) {
+      case '語形成':
       case '文脈規定':
       case '文法形式の判断':
         if (count(q.sentenceJa, BLANK) !== 1) issue(['sentenceJa'], `needs exactly one ${BLANK}`);
@@ -170,6 +184,9 @@ export const bankQuestionSchema = z
       }
     }
     if (q.word && q.grammar) issue(['grammar'], 'give word or grammar, not both');
+    // tests shuffle the choices, so "câu 2" in the explanation would point at the wrong one
+    if (CHOICE_NUMBER.test(q.explanationVi))
+      issue(['explanationVi'], 'name the choice by its text, not by its number');
   });
 export type BankQuestionContent = z.infer<typeof bankQuestionSchema>;
 

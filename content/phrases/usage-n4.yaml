@@ -2,9 +2,9 @@
 # Mỗi điểm ngữ pháp trong content/grammar/n4.yaml có một mẫu câu: đọc tình huống tiếng Việt → gõ cả câu
 # tiếng Nhật dùng mẫu đó (thẻ phrase-recall, chấm như S4.4). requires = điểm ngữ pháp → học xong ngữ pháp mới mở,
 # và mẫu câu tự vào cùng bài giáo trình, sau ngữ pháp.
-# Toàn bộ là NHÁP do agent soạn (source: ai-draft, reviewed: false): câu, tình huống, nghĩa đều tự soạn, không chép
-# sách. Long duyệt ở Cài đặt → Duyệt nội dung → tab Mẫu câu: câu có tự nhiên không, có dùng đúng mẫu không,
-# văn phong, nghĩa tiếng Việt. `accepted` = cách nói khác cũng đúng (dấu câu, khoảng trắng, kanji/kana đã được
+# Do agent soạn (source: ai-draft). Claude đọc soát và duyệt thay Long 2026-12-24 (Long giao trong chat): câu, tình huống, nghĩa đều tự soạn, không chép
+# sách. Câu mới thêm: reviewed: false → duyệt ở Cài đặt → Duyệt nội dung → tab Mẫu câu.
+# `accepted` = cách nói khác cũng đúng (dấu câu, khoảng trắng, kanji/kana đã được
 # bỏ qua khi chấm); `altRegisters` = bản khác văn phong (gõ bản này → gần đúng, sai văn phong).
 
 # --- Bài 26 – Giải thích hoàn cảnh ----------------------------------------------------------------------
@@ -19,7 +19,7 @@
   requires: [g:n-desu]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-te-itadakemasenka
   tracks: [jlpt, brse]
@@ -31,7 +31,7 @@
   requires: [g:te-itadakemasenka]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-tara-ii-desuka
   tracks: [jlpt, life, brse]
@@ -43,7 +43,7 @@
   requires: [g:tara-ii-desuka]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-wa-object-topic
   tracks: [jlpt, life]
@@ -55,7 +55,7 @@
   requires: [g:wa-object-topic]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 27 – Khả năng ----------------------------------------------------------------------------------
 
@@ -69,7 +69,7 @@
   requires: [g:potential]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-mieru-kikoeru
   tracks: [jlpt, life, brse]
@@ -81,7 +81,7 @@
   requires: [g:mieru-kikoeru]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-dekimasu-done
   tracks: [jlpt, life, brse]
@@ -93,7 +93,7 @@
   requires: [g:dekimasu-done]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-shika-nai
   tracks: [jlpt, life, brse]
@@ -105,7 +105,7 @@
   requires: [g:shika-nai]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-wa-contrast
   tracks: [jlpt, life]
@@ -117,7 +117,7 @@
   requires: [g:wa-contrast]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 28 – Vừa làm vừa… ------------------------------------------------------------------------------
 
@@ -131,7 +131,7 @@
   requires: [g:nagara]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-te-iru-habit
   tracks: [jlpt, life]
@@ -143,7 +143,7 @@
   requires: [g:te-iru-habit]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-shi-reasons
   tracks: [jlpt, life]
@@ -155,7 +155,7 @@
   requires: [g:shi-reasons]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-sorede
   tracks: [jlpt, life, brse]
@@ -167,7 +167,7 @@
   requires: [g:sorede]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 29 – Trạng thái đồ vật -------------------------------------------------------------------------
 
@@ -175,13 +175,13 @@
   tracks: [jlpt, life, brse]
   jlptLevel: N4
   register: neutral
-  situation: "Phát hiện máy chủ đang tắt – báo cho đồng nghiệp (dùng V て います（trạng thái kết quả, tự động từ）)"
+  situation: "Phát hiện máy chủ bị dừng – báo cho đồng nghiệp (dùng V て います（trạng thái kết quả, tự động từ）)"
   ja: "サーバーが止まっています。"
-  vi: "Máy chủ đang bị tắt."
+  vi: "Máy chủ đang bị dừng."
   requires: [g:te-iru-result]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-te-shimau
   tracks: [jlpt, life, brse]
@@ -193,7 +193,7 @@
   requires: [g:te-shimau]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-arimashita-found
   tracks: [jlpt, life]
@@ -205,7 +205,7 @@
   requires: [g:arimashita-found]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 30 – Chuẩn bị trước ----------------------------------------------------------------------------
 
@@ -219,19 +219,19 @@
   requires: [g:te-aru]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-te-oku
   tracks: [jlpt, life, brse]
   jlptLevel: N4
   register: neutral
-  situation: "Trước buổi họp – nói sẽ in tài liệu sẵn (dùng V て おきます)"
+  situation: "Trước buổi họp – nói sẽ photo tài liệu sẵn (dùng V て おきます)"
   ja: "資料をコピーしておきます。"
-  vi: "Tôi sẽ in sẵn tài liệu."
+  vi: "Tôi sẽ photo sẵn tài liệu."
   requires: [g:te-oku]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-mada-te-imasen
   tracks: [jlpt, life, brse]
@@ -244,7 +244,7 @@
   requires: [g:mada-te-imasen]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-toka
   tracks: [jlpt, life]
@@ -253,13 +253,13 @@
   situation: "Bạn thân hỏi cuối tuần làm gì – nói kiểu như xem phim, đi mua sắm (thân mật) (dùng N とか N)"
   ja: "映画とか買い物とか。"
   vi: "Kiểu như xem phim, đi mua sắm."
-  accepted: ["映画を見たり、買い物をしたり。"]
+  accepted: ["映画見るとか、買い物するとか。"]
   altRegisters:
     - { register: neutral, ja: "映画や買い物などです。" }
   requires: [g:toka]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 31 – Dự định -----------------------------------------------------------------------------------
 
@@ -275,7 +275,7 @@
   requires: [g:volitional]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-you-to-omotte-iru
   tracks: [jlpt, life, brse]
@@ -287,7 +287,7 @@
   requires: [g:you-to-omotte-iru]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-tsumori
   tracks: [jlpt, life, brse]
@@ -296,11 +296,11 @@
   situation: "Khách hỏi kế hoạch Tết – nói định về quê (dùng V る／V ない つもりです)"
   ja: "テトは国へ帰るつもりです。"
   vi: "Tết tôi định về quê."
-  accepted: ["テトは国に帰るつもりです。"]
+  accepted: ["テトは国に帰るつもりです。", "テトには国へ帰るつもりです。", "テトには国に帰るつもりです。"]
   requires: [g:tsumori]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-yotei
   tracks: [jlpt, life, brse]
@@ -313,7 +313,7 @@
   requires: [g:yotei]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 32 – Lời khuyên và phỏng đoán ------------------------------------------------------------------
 
@@ -327,7 +327,7 @@
   requires: [g:hou-ga-ii]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-deshou-guess
   tracks: [jlpt, life, brse]
@@ -340,7 +340,7 @@
   requires: [g:deshou-guess]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-kamoshirenai
   tracks: [jlpt, life, brse]
@@ -352,7 +352,7 @@
   requires: [g:kamoshirenai]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-kitto-tabun
   tracks: [jlpt, life]
@@ -364,7 +364,7 @@
   requires: [g:kitto-tabun]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 33 – Biển báo, truyền lời ----------------------------------------------------------------------
 
@@ -380,7 +380,7 @@
   requires: [g:imperative]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-to-kaite-aru
   tracks: [jlpt, life, brse]
@@ -392,7 +392,7 @@
   requires: [g:to-kaite-aru]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-to-iu-imi
   tracks: [jlpt, life, brse]
@@ -405,7 +405,7 @@
   requires: [g:to-iu-imi]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-to-tsutaete
   tracks: [jlpt, brse]
@@ -414,10 +414,11 @@
   situation: "Gọi điện cho khách vắng mặt – nhờ nhắn anh Suzuki là sẽ gọi lại (dùng 「S」／普通形 と 伝えて いただけませんか)"
   ja: "鈴木さんに後でまた電話すると伝えていただけませんか。"
   vi: "Anh nhắn giúp anh Suzuki là tôi sẽ gọi lại được không ạ?"
+  accepted: ["鈴木さんに後でまたお電話すると伝えていただけませんか。", "鈴木様に後でまたお電話するとお伝えいただけませんか。"]
   requires: [g:to-tsutaete]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 34 – Làm theo hướng dẫn ------------------------------------------------------------------------
 
@@ -431,7 +432,7 @@
   requires: [g:toori-ni]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-ato-de
   tracks: [jlpt, life, brse]
@@ -443,7 +444,7 @@
   requires: [g:ato-de]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-te-naide
   tracks: [jlpt, life, brse]
@@ -456,7 +457,7 @@
   requires: [g:te-naide]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 35 – Điều kiện ---------------------------------------------------------------------------------
 
@@ -470,7 +471,7 @@
   requires: [g:ba-form]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-nara
   tracks: [jlpt, life, brse]
@@ -482,7 +483,7 @@
   requires: [g:nara]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-ba-ii-desuka
   tracks: [jlpt, life, brse]
@@ -494,7 +495,7 @@
   requires: [g:ba-ii-desuka]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-ba-hodo
   tracks: [jlpt, life]
@@ -506,7 +507,7 @@
   requires: [g:ba-hodo]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 36 – Cố gắng thay đổi thói quen ----------------------------------------------------------------
 
@@ -520,7 +521,7 @@
   requires: [g:you-ni-purpose]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-you-ni-naru
   tracks: [jlpt, life]
@@ -532,7 +533,7 @@
   requires: [g:you-ni-naru]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-you-ni-suru
   tracks: [jlpt, life, brse]
@@ -541,10 +542,11 @@
   situation: "Hứa với leader: từ nay sẽ cố báo cáo sớm (dùng V る／V ない ように します)"
   ja: "これから早く報告するようにします。"
   vi: "Từ nay tôi sẽ cố gắng báo cáo sớm."
+  accepted: ["これからは早く報告するようにします。"]
   requires: [g:you-ni-suru]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-adverb-form
   tracks: [jlpt, life]
@@ -553,10 +555,11 @@
   situation: "Nhờ đồng nghiệp viết chữ to hơn trên bảng (dùng いA → く／なA → に（trạng từ）)"
   ja: "大きく書いてください。"
   vi: "Anh viết to giúp tôi nhé."
+  accepted: ["もっと大きく書いてください。", "もう少し大きく書いてください。"]
   requires: [g:adverb-form]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 37 – Bị động -----------------------------------------------------------------------------------
 
@@ -570,7 +573,7 @@
   requires: [g:passive]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-passive-ni
   tracks: [jlpt, life]
@@ -582,7 +585,7 @@
   requires: [g:passive-ni]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-passive-object
   tracks: [jlpt, life]
@@ -594,7 +597,7 @@
   requires: [g:passive-object]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-kara-de-tsukuru
   tracks: [jlpt, life]
@@ -603,11 +606,11 @@
   situation: "Giới thiệu đặc sản: bánh này làm từ gạo (dùng N から／で つくります)"
   ja: "このお菓子は米から作ります。"
   vi: "Bánh này làm từ gạo."
-  accepted: ["このお菓子は米で作ります。", "このお菓子は米から作られています。"]
+  accepted: ["このお菓子は米から作られます。", "このお菓子は米から作られています。"]
   requires: [g:kara-de-tsukuru]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 38 – Danh từ hóa với の -------------------------------------------------------------------------
 
@@ -621,7 +624,7 @@
   requires: [g:no-wa-adj]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-no-ga-adj
   tracks: [jlpt, life]
@@ -630,10 +633,11 @@
   situation: "Tự giới thiệu: thích viết code (dùng V る の が Adj です)"
   ja: "わたしはコードを書くのが好きです。"
   vi: "Tôi thích viết code."
+  accepted: ["コードを書くのが好きです。"]
   requires: [g:no-ga-adj]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-no-wo
   tracks: [jlpt, life, brse]
@@ -645,7 +649,7 @@
   requires: [g:no-wo]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-ta-no-wa
   tracks: [jlpt, life, brse]
@@ -657,7 +661,7 @@
   requires: [g:ta-no-wa]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 39 – Nguyên nhân -------------------------------------------------------------------------------
 
@@ -671,20 +675,20 @@
   requires: [g:te-cause]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-de-cause
   tracks: [jlpt, life, brse]
   jlptLevel: N4
   register: neutral
   situation: "Báo khách: vì bão nên chuyến bay bị hủy (dùng N で（nguyên nhân）)"
-  ja: "台風で飛行機が止まりました。"
+  ja: "台風で飛行機がキャンセルになりました。"
   vi: "Vì bão nên chuyến bay bị hủy."
-  accepted: ["台風で飛行機がキャンセルになりました。"]
+  accepted: ["台風で飛行機が止まりました。"]
   requires: [g:de-cause]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-node
   tracks: [jlpt, life, brse]
@@ -696,7 +700,7 @@
   requires: [g:node]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-tochuu-de
   tracks: [jlpt, life, brse]
@@ -709,7 +713,7 @@
   requires: [g:tochuu-de]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 40 – Kiểm tra, xác nhận ------------------------------------------------------------------------
 
@@ -717,13 +721,13 @@
   tracks: [jlpt, life, brse]
   jlptLevel: N4
   register: neutral
-  situation: "Hỏi khách: cho biết buổi họp bắt đầu mấy giờ (dùng 疑問詞 普通形 か、～)"
+  situation: "Hỏi đồng nghiệp: cho biết buổi họp bắt đầu mấy giờ (dùng 疑問詞 普通形 か、～)"
   ja: "会議が何時に始まるか教えてください。"
   vi: "Anh cho tôi biết buổi họp bắt đầu lúc mấy giờ nhé."
   requires: [g:ka-embedded]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-ka-douka
   tracks: [jlpt, life, brse]
@@ -735,7 +739,7 @@
   requires: [g:ka-douka]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-te-miru
   tracks: [jlpt, life, brse]
@@ -747,7 +751,7 @@
   requires: [g:te-miru]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-sa-noun
   tracks: [jlpt, life]
@@ -759,7 +763,7 @@
   requires: [g:sa-noun]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 41 – Cho–nhận lịch sự --------------------------------------------------------------------------
 
@@ -773,7 +777,7 @@
   requires: [g:itadaku]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-te-itadaku
   tracks: [jlpt, life, brse]
@@ -785,7 +789,7 @@
   requires: [g:te-itadaku]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 42 – Mục đích ----------------------------------------------------------------------------------
 
@@ -799,7 +803,7 @@
   requires: [g:tame-ni]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-no-ni-use
   tracks: [jlpt, life, brse]
@@ -811,7 +815,7 @@
   requires: [g:no-ni-use]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-quantity-wa-mo
   tracks: [jlpt, life, brse]
@@ -823,7 +827,7 @@
   requires: [g:quantity-wa-mo]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 43 – Dáng vẻ -----------------------------------------------------------------------------------
 
@@ -837,7 +841,7 @@
   requires: [g:sou-looks]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-te-kuru
   tracks: [jlpt, life, brse]
@@ -849,7 +853,7 @@
   requires: [g:te-kuru]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 44 – Quá mức, dễ và khó ------------------------------------------------------------------------
 
@@ -863,7 +867,7 @@
   requires: [g:sugiru]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-yasui-nikui
   tracks: [jlpt, life, brse]
@@ -875,7 +879,7 @@
   requires: [g:yasui-nikui]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-ku-suru
   tracks: [jlpt, life, brse]
@@ -887,7 +891,7 @@
   requires: [g:ku-suru]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-ni-suru-decide
   tracks: [jlpt, life, brse]
@@ -899,7 +903,7 @@
   requires: [g:ni-suru-decide]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 45 – Trường hợp --------------------------------------------------------------------------------
 
@@ -913,7 +917,7 @@
   requires: [g:baai]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-noni-contrast
   tracks: [jlpt, life, brse]
@@ -925,7 +929,7 @@
   requires: [g:noni-contrast]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 46 – Thời điểm của hành động -------------------------------------------------------------------
 
@@ -939,7 +943,7 @@
   requires: [g:tokoro]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-ta-bakari
   tracks: [jlpt, life, brse]
@@ -951,7 +955,7 @@
   requires: [g:ta-bakari]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-hazu
   tracks: [jlpt, life, brse]
@@ -960,10 +964,11 @@
   situation: "Khách nói chưa nhận được file – nói lẽ ra đã đến rồi (dùng ～はずです)"
   ja: "もう届いているはずです。"
   vi: "Lẽ ra file đã đến rồi."
+  accepted: ["もう届いたはずです。", "ファイルはもう届いているはずです。"]
   requires: [g:hazu]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 47 – Nghe nói và hình như ----------------------------------------------------------------------
 
@@ -977,7 +982,7 @@
   requires: [g:sou-hearsay]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-you-desu
   tracks: [jlpt, life, brse]
@@ -989,7 +994,7 @@
   requires: [g:you-desu]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-ga-suru-sense
   tracks: [jlpt, life]
@@ -1001,7 +1006,7 @@
   requires: [g:ga-suru-sense]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 48 – Sai khiến ---------------------------------------------------------------------------------
 
@@ -1015,7 +1020,7 @@
   requires: [g:causative]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-causative-itadaku
   tracks: [jlpt, life, brse]
@@ -1027,7 +1032,7 @@
   requires: [g:causative-itadaku]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 49 – Tôn kính ngữ ------------------------------------------------------------------------------
 
@@ -1035,14 +1040,14 @@
   tracks: [jlpt, brse]
   jlptLevel: N4
   register: business-spoken
-  situation: "Khách gọi tìm trưởng phòng – nói ông ấy đã về rồi (tôn kính, dùng ～られる) (dùng Tôn kính ngữ（尊敬語）)"
+  situation: "Đồng nghiệp trong công ty tìm trưởng phòng – nói ông ấy đã về rồi (tôn kính, dùng ～られる) (dùng Tôn kính ngữ（尊敬語）)"
   ja: "部長はもう帰られました。"
   vi: "Trưởng phòng đã về rồi ạ."
   accepted: ["部長はもうお帰りになりました。"]
   requires: [g:sonkeigo]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-o-ni-naru
   tracks: [jlpt, brse]
@@ -1056,7 +1061,7 @@
   requires: [g:o-ni-naru]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-special-sonkeigo
   tracks: [jlpt, brse]
@@ -1070,7 +1075,7 @@
   requires: [g:special-sonkeigo]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Bài 50 – Khiêm nhường ngữ --------------------------------------------------------------------------
 
@@ -1081,12 +1086,13 @@
   situation: "Nói với khách: tôi sẽ gửi tài liệu sau (khiêm nhường) (dùng Khiêm nhường ngữ（謙譲語）)"
   ja: "資料は後でお送りします。"
   vi: "Tôi xin gửi tài liệu sau ạ."
+  accepted: ["資料は後ほどお送りします。", "資料は後でお送りいたします。", "資料は後ほどお送りいたします。"]
   altRegisters:
     - { register: neutral, ja: "資料は後で送ります。" }
   requires: [g:kenjougo]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-o-shimasu
   tracks: [jlpt, brse]
@@ -1101,7 +1107,7 @@
   requires: [g:o-shimasu]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: p:use-special-kenjougo
   tracks: [jlpt, brse]
@@ -1115,4 +1121,4 @@
   requires: [g:special-kenjougo]
   tags: [usage]
   source: ai-draft
-  reviewed: false
+  reviewed: true

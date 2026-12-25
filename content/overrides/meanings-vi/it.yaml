@@ -1,0 +1,206 @@
+# Nghĩa tiếng Việt NHÁP của từ IT/BrSE (content/brse/terms.yaml), Claude dịch từ nghĩa tiếng Anh JMdict.
+# Duyệt ở màn "Duyệt nghĩa" của app – chỉ mục reviewed: true mới vào build.
+
+- form: リスク
+  reading: リスク
+  meaningsVi: [ rủi ro, nguy cơ ]
+  source: ai-draft
+  reviewed: false
+
+- form: リリース
+  reading: リリース
+  meaningsVi: [ phát hành, release, đưa lên chạy thật ]
+  source: ai-draft
+  reviewed: false
+
+- form: 議事録
+  reading: ぎじろく
+  meaningsVi: [ biên bản họp ]
+  source: ai-draft
+  reviewed: false
+
+- form: 共有
+  reading: きょうゆう
+  meaningsVi: [ chia sẻ, dùng chung, sở hữu chung ]
+  source: ai-draft
+  reviewed: false
+
+- form: 見積書
+  reading: みつもりしょ
+  meaningsVi: [ bảng báo giá, bản dự toán ]
+  source: ai-draft
+  reviewed: false
+
+- form: 工数
+  reading: こうすう
+  meaningsVi: [ công số, khối lượng công, số công làm ]
+  source: ai-draft
+  reviewed: false
+
+- form: 工程
+  reading: こうてい
+  meaningsVi: [ công đoạn, quy trình, tiến độ công việc ]
+  source: ai-draft
+  reviewed: false
+
+- form: 実装
+  reading: じっそう
+  meaningsVi: [ cài đặt (code), triển khai, hiện thực hóa ]
+  source: ai-draft
+  reviewed: false
+
+- form: 進捗
+  reading: しんちょく
+  meaningsVi: [ tiến độ, tiến triển ]
+  source: ai-draft
+  reviewed: false
+
+- form: 納期
+  reading: のうき
+  meaningsVi: [ hạn giao hàng, kỳ hạn bàn giao, deadline ]
+  source: ai-draft
+  reviewed: false
+
+- form: 不具合
+  reading: ふぐあい
+  meaningsVi: [ lỗi, trục trặc, bug ]
+  source: ai-draft
+  reviewed: false
+
+- form: 報告書
+  reading: ほうこくしょ
+  meaningsVi: [ bản báo cáo, báo cáo ]
+  source: ai-draft
+  reviewed: false
+
+- form: 要件
+  reading: ようけん
+  meaningsVi: [ yêu cầu, điều kiện cần, việc quan trọng ]
+  source: ai-draft
+  reviewed: false
+
+- form: 検収
+  reading: けんしゅう
+  meaningsVi: [ nghiệm thu, kiểm tra nhận hàng ]
+  source: ai-draft
+  reviewed: false
+
+- form: 提案書
+  reading: ていあんしょ
+  meaningsVi: [ bản đề xuất, đề án ]
+  source: ai-draft
+  reviewed: false
+
+- form: 詳細設計
+  reading: しょうさいせっけい
+  meaningsVi: [ thiết kế chi tiết ]
+  source: ai-draft
+  reviewed: false
+
+- form: 基本設計
+  reading: きほんせっけい
+  meaningsVi: [ thiết kế cơ bản ]
+  source: ai-draft
+  reviewed: false
+
+- form: 人月
+  reading: にんげつ
+  meaningsVi: [ man-month, tháng công, người-tháng ]
+  source: ai-draft
+  reviewed: false
+
+- form: 単体テスト
+  reading: たんたいテスト
+  meaningsVi: [ kiểm thử đơn vị, unit test ]
+  source: ai-draft
+  reviewed: false
+
+- form: 影響範囲
+  reading: えいきょうはんい
+  meaningsVi: [ phạm vi ảnh hưởng ]
+  source: ai-draft
+  reviewed: false
+
+- form: 要件定義
+  reading: ようけんていぎ
+  meaningsVi: [ định nghĩa yêu cầu, xác định yêu cầu ]
+  source: ai-draft
+  reviewed: false
+
+- form: 本番環境
+  reading: ほんばんかんきょう
+  meaningsVi: [ môi trường production, môi trường thật ]
+  source: ai-draft
+  reviewed: false
+
+- form: 準委任契約
+  reading: じゅんいにんけいやく
+  meaningsVi: [ hợp đồng ủy thác (trả theo công), hợp đồng chuẩn ủy nhiệm ]
+  source: ai-draft
+  reviewed: false
+
+- form: 受入テスト
+  reading: うけいれテスト
+  meaningsVi: [ kiểm thử chấp nhận, kiểm thử nghiệm thu ]
+  source: ai-draft
+  reviewed: false
+
+- form: 機能要件
+  reading: きのうようけん
+  meaningsVi: [ yêu cầu chức năng ]
+  source: ai-draft
+  reviewed: false
+
+- form: 業務フロー
+  reading: ぎょうむフロー
+  meaningsVi: [ luồng nghiệp vụ, quy trình nghiệp vụ ]
+  source: ai-draft
+  reviewed: false
+
+- form: 結合テスト
+  reading: けつごうテスト
+  meaningsVi: [ kiểm thử tích hợp, kiểm thử kết hợp ]
+  source: ai-draft
+  reviewed: false
+
+- form: 請負契約
+  reading: うけおいけいやく
+  meaningsVi: [ hợp đồng khoán, hợp đồng thầu ]
+  source: ai-draft
+  reviewed: false
+
+- form: 運用
+  reading: うんよう
+  meaningsVi: [ vận hành, sử dụng, khai thác ]
+  source: ai-draft
+  reviewed: false
+
+- form: 改修
+  reading: かいしゅう
+  meaningsVi: [ cải tạo, sửa chữa nâng cấp, chỉnh sửa hệ thống ]
+  source: ai-draft
+  reviewed: false
+
+- form: 仕様
+  reading: しよう
+  meaningsVi: [ đặc tả, thông số kỹ thuật, cách làm ]
+  source: ai-draft
+  reviewed: false
+
+- form: 対応
+  reading: たいおう
+  meaningsVi: [ xử lý, đáp ứng, tương ứng ]
+  source: ai-draft
+  reviewed: false
+
+- form: 保守
+  reading: ほしゅ
+  meaningsVi: [ bảo trì, bảo thủ ]
+  source: ai-draft
+  reviewed: false
+
+- form: 見積もり
+  reading: みつもり
+  meaningsVi: [ ước tính, báo giá, dự toán ]
+  source: ai-draft
+  reviewed: false

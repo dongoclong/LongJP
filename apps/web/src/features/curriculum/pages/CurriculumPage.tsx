@@ -1,6 +1,6 @@
 /**
  * Curriculum (specs.md S17): pick a level, see its numbered lessons with progress, open one.
- * Keys: 1–3 level · ↑ ↓ move between lessons · Enter open (nothing focused → the lesson in progress).
+ * Keys: 1–4 level · ↑ ↓ move between lessons · Enter open (nothing focused → the lesson in progress).
  */
 import { JLPT_LEVELS, type JlptLevel } from '@nihongo/shared';
 import { Link, useNavigate, useSearchParams } from 'react-router';
@@ -116,6 +116,19 @@ export function CurriculumPage() {
         <SkeletonGroup className="flex min-h-96 flex-col gap-3">
           <Skeleton className="h-96 rounded-lg" />
         </SkeletonGroup>
+      )}
+
+      {data && (
+        <Link
+          to={ROUTES.curriculumBrse}
+          className="card-link order-last flex items-center justify-between gap-4 rounded-lg bg-sora-bg px-5 py-4 text-sora-ink"
+        >
+          <span className="flex flex-col">
+            <span className="font-semibold">{t.brse.title}</span>
+            <span className="text-sm">{t.brse.link}</span>
+          </span>
+          <span aria-hidden="true">→</span>
+        </Link>
       )}
 
       {data && (

@@ -38,3 +38,17 @@
       - { modelJa: "コーヒーを一つください。", hintVi: "gọi món" }
   source: ai-draft
   reviewed: false
+
+# Trình bày theo tình huống – Đọc to cấp 3 (specs S21): facts + checklist hiện lúc chuẩn bị, modelAnswers sau khi nói xong
+- id: x:example-present
+  kind: present
+  jlptLevel: N3
+  tracks: [brse]
+  register: business-spoken
+  title: "Báo ngày phát hành"
+  promptVi: "Báo khách ngày phát hành."
+  facts: ["Ngày phát hành không đổi"]
+  checklist: ["Nói kết luận trước", "Kính ngữ đúng"]
+  modelAnswers: ["リリースの日は変わりません。"]
+  source: ai-draft
+  reviewed: false

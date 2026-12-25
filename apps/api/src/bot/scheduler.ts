@@ -13,6 +13,7 @@ import { userSchema } from '@nihongo/db';
 import { type ProactiveKind, TELEGRAM_DEFAULTS } from '@nihongo/shared';
 import { and, desc, eq, isNotNull, isNull } from 'drizzle-orm';
 import type { ServiceContext } from '../context';
+import { storyToRead } from '../services/culture';
 import { getDashboard } from '../services/dashboard';
 import { getStreak } from '../services/streak';
 import { getTelegramSettings } from '../services/telegram-settings';
@@ -133,6 +134,7 @@ export async function tick(
         due: d.reviews.dueNow,
         lessons: d.lessons.available,
         kanjiTest: due.kanji.due,
+        mock: due.mock && T.mockName(due.mock.kind, due.mock.level),
         streak: streak.current,
         settled: notice
           ? notice.broken
@@ -181,7 +183,10 @@ export async function tick(
   // 5. tip of the day, after the morning message
   if (sentKinds.has('morning') && !sentKinds.has('tip') && room('tip')) {
     const tip = getTips(ctx).tipOfDay;
+    // no tip today → a story not read yet (business.md 9: "mẹo hoặc câu chuyện văn hóa")
+    const story = tip ? null : storyToRead(ctx);
     if (tip) await send('tip', T.notify.tip(tip.title, tip.explanationVi));
+    else if (story) await send('tip', T.notify.story(story.title));
   }
   return result;
 }

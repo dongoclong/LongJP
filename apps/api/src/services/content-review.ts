@@ -11,6 +11,7 @@ import {
   type ApproveDraftResponse,
   type ContentDraft,
   type ContentDraftsResponse,
+  JLPT_LEVELS,
   REVIEW_KINDS,
   type ReviewKind,
 } from '@nihongo/shared';
@@ -72,8 +73,12 @@ function label(kind: ReviewKind, d: Json): string {
   return s(d.title) ?? s(d.titleVi) ?? String(d.id);
 }
 
-/** Grammar in syllabus order; the rest in file order. */
+/** Grammar in syllabus order; the rest from the easiest level up (no level last), then file order. */
 const orderOf = (d: Json) => (typeof d.syllabusOrder === 'number' ? d.syllabusOrder : 0);
+const levelOf = (d: ContentDraft) => {
+  const at = (JLPT_LEVELS as readonly (string | null)[]).indexOf(d.jlptLevel);
+  return at < 0 ? JLPT_LEVELS.length : at;
+};
 
 export function listDrafts(contentDir: string | null, kind: ReviewKind): ContentDraftsResponse {
   const counts = Object.fromEntries(REVIEW_KINDS.map((k) => [k, 0])) as Record<ReviewKind, number>;
@@ -95,7 +100,9 @@ export function listDrafts(contentDir: string | null, kind: ReviewKind): Content
       });
     }
   }
-  if (kind === 'grammar') drafts.sort((a, b) => orderOf(a.data) - orderOf(b.data));
+  drafts.sort((a, b) =>
+    kind === 'grammar' ? orderOf(a.data) - orderOf(b.data) : levelOf(a) - levelOf(b),
+  );
   return { counts, drafts, available: true };
 }
 

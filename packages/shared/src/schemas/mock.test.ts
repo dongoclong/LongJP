@@ -17,6 +17,26 @@ describe('mockPlan', () => {
   });
 });
 
+describe('N2 paper (S19 h2)', () => {
+  it('is one 105-minute part and listening, with 語形成 and without 発話表現', () => {
+    const plan = mockPlan('N2', 'full_mock');
+    expect(plan.map((s) => [s.section, s.minutes])).toEqual([
+      ['言語知識・読解', 105],
+      ['聴解', 50],
+    ]);
+    const parts = plan.flatMap((s) => s.parts);
+    expect(parts.map((p) => p.type)).toContain('語形成');
+    expect(parts.map((p) => p.listening)).not.toContain('発話表現');
+    expect(mockPlan('N2', 'mini_mock').map((s) => s.section)).toEqual(['言語知識・読解', '聴解']);
+    const e = estimateMockScore('N2', 'full_mock', [
+      ...answers('語形成', 1, 1),
+      ...answers('読解', 1, 1),
+      ...answers('聴解', 1, 1),
+    ]);
+    expect(e).toMatchObject({ score: 90, pass: 90, passed: true });
+  });
+});
+
 describe('estimateMockScore', () => {
   it('scales each scored section and checks the sectional minimum (N4)', () => {
     const e = estimateMockScore('N4', 'full_mock', [

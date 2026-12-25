@@ -47,6 +47,7 @@ export function DraftPreview({ draft }: { draft: ContentDraft }) {
   const models = strings(d.modelAnswers);
   const terms = list(d.terms);
   const checklist = strings(d.checklist);
+  const facts = strings(d.facts);
   const situation = str(d.situation);
   const sentence = typeof d.ja === 'string' && situation ? d.ja : null;
   const accepted = strings(d.accepted);
@@ -272,6 +273,15 @@ export function DraftPreview({ draft }: { draft: ContentDraft }) {
               <li key={String(x.ja)}>
                 <Ja>{String(x.ja)}</Ja> → {String(x.vi)}
               </li>
+            ))}
+          </ul>
+        </Section>
+      )}
+      {facts.length > 0 && (
+        <Section title={t.facts}>
+          <ul className="list-disc pl-5">
+            {facts.map((f) => (
+              <li key={f}>{f}</li>
             ))}
           </ul>
         </Section>

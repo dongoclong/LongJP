@@ -7,8 +7,17 @@
  * open and can be resumed). In the hand-in dialog: Enter hand in, Esc keep going.
  * JLPT mocks (specs.md S19 "Chi tiết (h)"): passage above the question, R plays a listening script
  * once; the result adds the score estimate against the sectional minimums and the pass mark.
+ * Full mocks run part by part (S19 "Chi tiết (h2)"): the clock and the questions are those of the
+ * running part; N hands the part in for good, then a break screen starts the next one.
  */
-import type { TestPaper, TestQuestion, TestResponse, TestResult } from '@nihongo/shared';
+import {
+  nextSection,
+  runningSection,
+  type TestPaper,
+  type TestQuestion,
+  type TestResponse,
+  type TestResult,
+} from '@nihongo/shared';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
@@ -19,7 +28,8 @@ import { Kbd, Shortcut } from '@/components/common/Kbd';
 import { Panel, Section } from '@/components/common/Panel';
 import { Ring } from '@/components/common/Ring';
 import { SessionHeader } from '@/components/session/SessionHeader';
-import { testsApi } from '@/components/tests/api';
+import { testsApi, useTestHistoryQuery } from '@/components/tests/api';
+import { TestTrendChart } from '@/components/tests/TestTrendChart';
 import { Button } from '@/components/ui/button';
 import { vi } from '@/i18n/vi';
 import { useHotkeys } from '@/lib/hotkeys';
@@ -56,6 +66,8 @@ export function TestPage() {
   const done = (res: TestResponse) => {
     queryClient.setQueryData(['tests', id], res);
     void queryClient.invalidateQueries({ queryKey: ['tests', 'due'] });
+    void queryClient.invalidateQueries({ queryKey: ['tests', 'mocks'] });
+    void queryClient.invalidateQueries({ queryKey: ['tests', 'history'] });
     void queryClient.invalidateQueries({ queryKey: ['dashboard'] });
     void queryClient.invalidateQueries({ queryKey: ['stats'] });
   };
@@ -71,10 +83,94 @@ export function TestPage() {
       </main>
     );
   }
-  return query.data.status === 'open' ? (
-    <TestRunner paper={query.data.paper} onDone={done} />
-  ) : (
-    <TestResultView result={query.data.result} />
+  if (query.data.status === 'finished') return <TestResultView result={query.data.result} />;
+  const { paper } = query.data;
+  const running = paper.sections && runningSection(paper.sections);
+  if (paper.sections && !running) return <SectionBreak paper={paper} onDone={done} />;
+  // a new part is a new sheet: questions, position and clock start over
+  return <TestRunner key={running?.section} paper={paper} onDone={done} />;
+}
+
+// --- between two parts of a full mock -------------------------------------------------------------
+
+function SectionBreak({ paper, onDone }: { paper: TestPaper; onDone: (r: TestResponse) => void }) {
+  const navigate = useNavigate();
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [sure, setSure] = useState(false);
+  const sections = paper.sections ?? [];
+  const next = nextSection(sections);
+  const s = t.section;
+
+  async function run(action: () => Promise<TestResponse>) {
+    if (busy) return;
+    setBusy(true);
+    try {
+      onDone(await action());
+    } catch {
+      setFailed(true);
+      setBusy(false);
+    }
+  }
+  const start = () => void run(() => testsApi.section(paper.id, 'start'));
+  useHotkeys({ [ENTER]: start, [ESC]: () => navigate(ROUTES.mock) }, { enabled: !busy });
+
+  return (
+    <main className="mx-auto flex min-h-dvh w-full max-w-xl flex-col justify-center gap-6 px-4 py-8">
+      <Panel tone="kihada" head className="flex flex-col gap-4">
+        <h1 className="text-xl font-bold">
+          {t.kind[paper.kind]} {paper.jlptLevel} · {s.breakTitle}
+        </h1>
+        <p>{s.breakNote}</p>
+        {next && (
+          <div className="flex flex-col gap-1">
+            <p lang="ja" className="text-3xl font-semibold">
+              {next.section}
+            </p>
+            <p className="tabular-nums">{s.next(next.questionCount, next.minutes)}</p>
+          </div>
+        )}
+      </Panel>
+      <ol className="flex flex-wrap gap-2 text-sm">
+        {sections.map((x) => (
+          <li
+            key={x.section}
+            className={cn(
+              'rounded-full px-3 py-1',
+              x.finishedAt ? 'bg-matcha-bg text-matcha-ink' : 'bg-card shadow-small',
+              x === next && 'font-semibold',
+            )}
+          >
+            <span lang="ja">{x.section}</span>
+            {x.finishedAt && ` · ${s.done}`}
+          </li>
+        ))}
+      </ol>
+      <div className="flex flex-wrap items-center gap-3">
+        <Button size="lg" onClick={start} disabled={busy}>
+          {s.start}{' '}
+          <Kbd className="border-primary-foreground/30 bg-transparent text-primary-foreground">
+            ↵
+          </Kbd>
+        </Button>
+        <Button size="lg" variant="ghost" onClick={() => navigate(ROUTES.mock)}>
+          {s.later} <Kbd>Esc</Kbd>
+        </Button>
+      </div>
+      <p className="text-sm text-muted-foreground">
+        <button
+          type="button"
+          className="tap cursor-pointer underline underline-offset-4"
+          disabled={busy}
+          // two clicks: the paper cannot be reopened
+          onClick={() => (sure ? void run(() => testsApi.finish(paper.id)) : setSure(true))}
+        >
+          {sure ? s.handInSure : s.handIn}
+        </button>{' '}
+        – {s.handInNote}
+      </p>
+      {failed && <p className="text-sm text-destructive">⚠ {t.loadError}</p>}
+    </main>
   );
 }
 
@@ -128,7 +224,11 @@ function TestRunner({ paper, onDone }: { paper: TestPaper; onDone: (r: TestRespo
   const q = questions[index] as TestQuestion;
   const total = questions.length;
   const unanswered = questions.filter((x) => x.choice === null).length;
-  const limitMs = paper.deadline ? Date.parse(paper.deadline) - Date.parse(paper.startedAt) : 0;
+  const running = paper.sections && runningSection(paper.sections);
+  /** Handing this part in leads to the next one instead of the result. */
+  const partOnly = !!paper.sections && !!nextSection(paper.sections);
+  const clockFrom = running?.startedAt ?? paper.startedAt;
+  const limitMs = paper.deadline ? Date.parse(paper.deadline) - Date.parse(clockFrom) : 0;
 
   function send(position: number, body: { choice?: number; flagged?: boolean }) {
     const durationMs = Date.now() - shownAt.current;
@@ -170,12 +270,14 @@ function TestRunner({ paper, onDone }: { paper: TestPaper; onDone: (r: TestRespo
     setHandingIn(true);
     await Promise.allSettled(pending.current);
     try {
-      onDone(await testsApi.finish(paper.id));
+      onDone(await (partOnly ? testsApi.section(paper.id, 'finish') : testsApi.finish(paper.id)));
     } catch {
       setHandingIn(false);
     }
   }
 
+  const confirmTitle =
+    partOnly && running ? t.section.confirmTitle(running.section) : t.confirm.title;
   const left = useCountdown(paper.deadline, () => void handIn());
   const caution = left !== null && limitMs > 0 && left < limitMs * CAUTION_SHARE;
 
@@ -247,7 +349,7 @@ function TestRunner({ paper, onDone }: { paper: TestPaper; onDone: (r: TestRespo
             ⚑ {t.flag} <Kbd>M</Kbd>
           </Button>
           <Button variant="outline" size="sm" onClick={() => setConfirming(true)}>
-            {t.finish} <Kbd>N</Kbd>
+            {partOnly ? t.section.finish : t.finish} <Kbd>N</Kbd>
           </Button>
         </div>
       </main>
@@ -257,7 +359,7 @@ function TestRunner({ paper, onDone }: { paper: TestPaper; onDone: (r: TestRespo
         <Shortcut keys="←" label={t.prev} />
         <Shortcut keys="→ ↵" label={t.next} />
         <Shortcut keys="M" label={t.flag} />
-        <Shortcut keys="N" label={t.finish} />
+        <Shortcut keys="N" label={partOnly ? t.section.finish : t.finish} />
         {paper.questions.some((x) => x.script) && <Shortcut keys="R" label={t.jlpt.listen} />}
         <Shortcut keys="Esc" label={t.exit} />
       </footer>
@@ -265,12 +367,13 @@ function TestRunner({ paper, onDone }: { paper: TestPaper; onDone: (r: TestRespo
       {confirming && (
         <section
           role="dialog"
-          aria-label={t.confirm.title}
+          aria-label={confirmTitle}
           className="fixed inset-x-0 bottom-0 z-20 border-t bg-card px-4 py-6 sm:px-6"
         >
           <div className="mx-auto flex max-w-2xl flex-wrap items-center gap-4">
             <div className="flex-1">
-              <h2 className="font-semibold">{t.confirm.title}</h2>
+              <h2 className="font-semibold">{confirmTitle}</h2>
+              {partOnly && <p className="text-sm text-muted-foreground">{t.section.confirmNote}</p>}
               {unanswered > 0 && (
                 <p className="text-sm text-muted-foreground">{t.confirm.unanswered(unanswered)}</p>
               )}
@@ -363,6 +466,9 @@ function TestResultView({ result }: { result: TestResult }) {
   // mocks ask words not learned yet: only cards actually made due are worth a review session
   const toReview = isMock ? result.madeDue > 0 : result.score.correct < result.score.total;
   const shown = result.questions.filter((q) => !q.correct || q.flagged);
+  const trend = useTestHistoryQuery().data?.trends.find(
+    (x) => x.kind === result.kind && x.jlptLevel === result.jlptLevel,
+  );
 
   const backTo = isMock ? ROUTES.mock : ROUTES.dashboard;
   useHotkeys({
@@ -401,6 +507,12 @@ function TestResultView({ result }: { result: TestResult }) {
       </Panel>
 
       {result.score.jlpt && <EstimateCard estimate={result.score.jlpt} />}
+
+      {trend && trend.points.length > 1 && (
+        <Section title={t.trend.title}>
+          <TestTrendChart trend={trend} />
+        </Section>
+      )}
 
       <Panel>
         {result.score.parts.map((p) => (

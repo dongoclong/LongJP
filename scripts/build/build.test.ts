@@ -9,7 +9,7 @@ import { assembleContent, type LoadedSources } from './assemble';
 import { loadAuthoredContent } from './authored';
 import { checkIdSnapshot, findRequireCycles, formatSnapshot, parseSnapshot } from './checks';
 import { resolveHanViet } from './kanji';
-import { loadJlptLists } from './lists';
+import { loadJlptLists, resolveListRow } from './lists';
 import { BuildState } from './model';
 import { type JmdictWord, loadJmdict, loadKanjidic, loadKradfile, loadUnihan } from './sources';
 import { formatSyllabusYaml, syllabusFromLists } from './syllabus';
@@ -111,6 +111,7 @@ describe('syllabus generated from the lists (specs.md S9)', () => {
     ]),
     levelBySeq: new Map(),
     levelByKanji: new Map(),
+    aliasErrors: [],
   };
   const generated = syllabusFromLists('N5', lists, 'test');
 
@@ -256,5 +257,50 @@ describe.skipIf(!haveSources)('assembleContent with real sources', { timeout: 60
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
+  });
+});
+
+describe('list corrections (content/lists/aliases.tsv)', () => {
+  // synthetic entries: two homographs in kana, one of them without kanji
+  const entry = (entSeq: number, kanji: string[], kana: string, gloss: string) => ({
+    entSeq,
+    common: true,
+    kanji: kanji.map((text) => ({ text, common: true })),
+    kana: [{ text: kana, common: true, appliesToKanji: ['*'] }],
+    senses: [{ pos: ['n'], glosses: [gloss] }],
+  });
+  const index = () =>
+    new WordIndex([
+      entry(1, ['学'], 'てすと', 'en:first'),
+      entry(2, ['生'], 'てすと', 'en:second'),
+      entry(3, [], 'てすと', 'en:kana'),
+    ] as never);
+  const alias = (form: string, gloss: string | null = null) => ({
+    form: 'てすと',
+    reading: 'てすと',
+    target: { form, reading: 'てすと', gloss },
+  });
+  const row = { form: 'てすと', reading: 'てすと', note: '' };
+
+  it('sends a kana row to the entry named by its kanji spelling', () => {
+    const i = index();
+    expect(resolveListRow(i, row).entSeq).toBe(1);
+    expect(i.addAliases([alias('生')])).toEqual([]);
+    expect(resolveListRow(i, row)).toMatchObject({ entSeq: 2, status: 'unique' });
+  });
+
+  it('needs a gloss when the spelling is not unique, and reports lines that match nothing', () => {
+    const i = index();
+    expect(i.addAliases([alias('てすと')])[0]).toMatch(/matches 3 entries/);
+    expect(i.addAliases([alias('てすと', 'en:none')])[0]).toMatch(/matches 0 entries/);
+    expect(i.addAliases([alias('てすと', 'en:kana')])).toEqual([]);
+    expect(resolveListRow(i, row).entSeq).toBe(3);
+  });
+
+  it('resolves the corrected spelling of a cut-off row to the same entry', () => {
+    const i = index();
+    i.addAliases([{ ...alias('てすと', 'en:kana'), form: 'てす', reading: 'てす' }]);
+    expect(resolveListRow(i, { form: 'てす', reading: 'てす', note: '' }).entSeq).toBe(3);
+    expect(resolveListRow(i, row).entSeq).toBe(3);
   });
 });

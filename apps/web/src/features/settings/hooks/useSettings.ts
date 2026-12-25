@@ -3,8 +3,10 @@ import {
   getHealth,
   getSettings,
   getTelegramSettings,
+  getTestSettings,
   putSettings,
   putTelegramSettings,
+  putTestSettings,
 } from '../api';
 
 export function useHealthQuery() {
@@ -26,6 +28,22 @@ export function useSaveSettingsMutation() {
       queryClient.setQueryData(['settings', 'learning'], data);
       // quota and unlocking depend on these values
       void queryClient.invalidateQueries({ queryKey: ['dashboard'] });
+    },
+  });
+}
+
+export function useTestSettingsQuery() {
+  return useQuery({ queryKey: ['settings', 'tests'], queryFn: getTestSettings, retry: false });
+}
+
+export function useSaveTestSettingsMutation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: putTestSettings,
+    onSuccess: (data) => {
+      queryClient.setQueryData(['settings', 'tests'], data);
+      // what is due depends on these values
+      void queryClient.invalidateQueries({ queryKey: ['tests'] });
     },
   });
 }

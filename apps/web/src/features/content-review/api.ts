@@ -28,6 +28,18 @@ export function useApproveDraft() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: contentReviewApi.approve,
-    onSuccess: () => void queryClient.invalidateQueries({ queryKey: ['content-review'] }),
+    onSuccess: ({ id }) => {
+      // the next draft shows at once; the server's list (all YAML files read again) follows
+      queryClient.setQueriesData<ContentDraftsResponse>({ queryKey: ['content-review'] }, (old) => {
+        const done = old?.drafts.find((d) => d.id === id);
+        if (!old || !done) return old;
+        return {
+          ...old,
+          drafts: old.drafts.filter((d) => d !== done),
+          counts: { ...old.counts, [done.kind]: old.counts[done.kind] - 1 },
+        };
+      });
+      void queryClient.invalidateQueries({ queryKey: ['content-review'] });
+    },
   });
 }

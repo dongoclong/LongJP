@@ -1,7 +1,7 @@
 # Câu chuyện văn hóa công sở (business.md 7.1, specs.md S19 "Chi tiết (f)").
-# Toàn bộ là NHÁP do agent soạn (source: ai-draft, reviewed: false): tình huống chung, nhân vật hư cấu (Minh, Lan,
-# Hùng, Tuấn, Vy; 田中, 佐藤, 鈴木, 山田), không lấy từ tài liệu thật hay chuyện của ai. Long duyệt ở
-# Cài đặt → Duyệt nội dung → tab Văn hóa; chuyện thật của Long phải ẩn danh hoàn toàn trước khi thêm vào đây.
+# Do agent soạn (source: ai-draft), Claude đọc soát và duyệt thay Long 2026-12-24 (Long giao): tình huống chung, nhân vật hư cấu (Minh, Lan,
+# Hùng, Tuấn, Vy; 田中, 佐藤, 鈴木, 山田), không lấy từ tài liệu thật hay chuyện của ai. Chuyện mới thêm
+# để reviewed: false, duyệt ở Cài đặt → Duyệt nội dung → tab Văn hóa; chuyện thật của Long phải ẩn danh hoàn toàn trước khi thêm vào đây.
 # quiz.answer = số thứ tự (từ 1) của lựa chọn đúng.
 
 # --- 報連相 -------------------------------------------------------------------------------------------------
@@ -31,14 +31,14 @@
     situationVi: "Bạn thấy màu chữ cảnh báo trong spec khó đọc, đổi sang màu đậm hơn thì rõ hơn hẳn. Bạn làm gì?"
     choices:
       - "Đổi luôn, việc nhỏ không cần báo"
-      - "Giữ đúng spec, đồng thời đề xuất đổi màu kèm ảnh so sánh và chờ khách trả lời"
       - "Đổi rồi ghi chú trong commit message"
+      - "Giữ đúng spec, đồng thời đề xuất đổi màu kèm ảnh so sánh và chờ khách trả lời"
       - "Không làm gì, nói với team Việt Nam là spec chưa tốt"
-    answer: 2
+    answer: 3
     explanationVi: "Đề xuất được hoan nghênh, nhưng quyết định là của khách. Ghi trong commit hay tự đổi đều tạo bất ngờ cho khách."
   anonymized: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: c:horenso-soudan-early
   topic: horenso
@@ -63,15 +63,15 @@
   quiz:
     situationVi: "Bạn kẹt một lỗi môi trường từ sáng, đã thử ba cách. Giờ là 2 giờ chiều. Bạn làm gì?"
     choices:
-      - "Thử tiếp đến tối, mai mới hỏi"
       - "Hỏi leader ngay: mô tả lỗi, ba cách đã thử, kết quả"
+      - "Thử tiếp đến tối, mai mới hỏi"
       - "Chuyển sang task khác, không nói gì"
       - "Hỏi leader 'không chạy được, làm sao ạ?'"
-    answer: 2
+    answer: 1
     explanationVi: "Đã kẹt nửa ngày là lúc nên 相談. Kèm những gì đã thử để người kia không phải hỏi lại từ đầu."
   anonymized: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: c:chat-reply-close-loop
   topic: horenso
@@ -95,14 +95,14 @@
     situationVi: "Khách nhờ qua chat: 'Nhờ cập nhật tài liệu test trước thứ Năm.' Bạn đọc lúc thứ Ba. Bạn làm gì?"
     choices:
       - "Không trả lời, thứ Năm gửi tài liệu luôn"
-      - "Trả lời ngay: đã rõ, sẽ gửi trước thứ Năm; gửi xong thì báo"
       - "Trả lời 'OK'"
       - "Đợi họp tuần rồi nói"
-    answer: 2
+      - "Trả lời ngay: đã rõ, sẽ gửi trước thứ Năm; gửi xong thì báo"
+    answer: 4
     explanationVi: "Hai lần trả lời (nhận việc và xong việc) giúp người nhờ yên tâm. 'OK' cụt lủn nghe thiếu lịch sự với khách."
   anonymized: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- 障害報告 ---------------------------------------------------------------------------------------------
 
@@ -136,7 +136,7 @@
     explanationVi: "Biện pháp phải là thay đổi quy trình/công cụ kiểm tra được. 'Cẩn thận hơn' hay 'nhắc nhở' không ngăn được lần sau."
   anonymized: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: c:incident-apology-first
   topic: incident
@@ -161,15 +161,15 @@
   quiz:
     situationVi: "Khách gọi báo: màn hình không mở được từ sáng. Câu đầu tiên bạn nói là gì?"
     choices:
-      - "それはサーバーの問題です。"
       - "ご迷惑をおかけして申し訳ございません。すぐに確認いたします。"
+      - "それはサーバーの問題です。"
       - "こちらでは問題ありませんでした。"
       - "いつからですか。"
-    answer: 2
+    answer: 1
     explanationVi: "Xin lỗi vì phiền hà và cho khách thấy mình đang xử lý ngay. Các câu khác nghe như né trách nhiệm hoặc hỏi dồn."
   anonymized: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- ウチ・ソト --------------------------------------------------------------------------------------------
 
@@ -203,7 +203,7 @@
     explanationVi: "Với khách, giám đốc mình cũng là 'phía mình': gọi 山田 trơn và dùng おります (khiêm nhường)."
   anonymized: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- 本音と建前・空気 -------------------------------------------------------------------------------------
 
@@ -230,14 +230,14 @@
     situationVi: "Bạn đề xuất đổi framework. Khách nói 「前向きに検討します。」 Bạn nên làm gì tiếp?"
     choices:
       - "Bắt đầu chuyển framework ngay"
-      - "Cảm ơn và hỏi khoảng khi nào có thể biết kết quả; chưa làm gì thêm"
       - "Hỏi 'Vậy là đồng ý phải không ạ?'"
       - "Gửi mail nhắc mỗi ngày"
-    answer: 2
+      - "Cảm ơn và hỏi khoảng khi nào có thể biết kết quả; chưa làm gì thêm"
+    answer: 4
     explanationVi: "Chưa có quyết định thì chưa làm. Hỏi thời điểm vừa lịch sự vừa giúp biết khách có quan tâm thật không."
   anonymized: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: c:silence-not-agreement
   topic: honne-tatemae
@@ -269,7 +269,7 @@
     explanationVi: "Mail xác nhận cho mọi người cơ hội nói ý thật mà không phải phản bác trước đám đông."
   anonymized: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- 根回し --------------------------------------------------------------------------------------------------
 
@@ -296,14 +296,14 @@
     situationVi: "Bạn muốn đề xuất đổi quy trình review code trong họp tháng. Việc nên làm trước là gì?"
     choices:
       - "Không cần gì, chuẩn bị slide thật đẹp"
-      - "Gặp riêng leader phía khách và người phụ trách quy trình cũ để nghe ý kiến trước"
       - "Gửi đề xuất cho giám đốc phía khách"
+      - "Gặp riêng leader phía khách và người phụ trách quy trình cũ để nghe ý kiến trước"
       - "Áp dụng thử luôn rồi báo kết quả"
-    answer: 2
+    answer: 3
     explanationVi: "根回し giúp đề xuất không làm ai bất ngờ và được chỉnh trước khi đưa ra họp."
   anonymized: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Spec, ước lượng, deadline -----------------------------------------------------------------------------
 
@@ -328,15 +328,15 @@
   quiz:
     situationVi: "Khách muốn rút hạn từ 10 ngày xuống 5 ngày. Bạn biết là không thể làm đủ. Bạn trả lời thế nào?"
     choices:
+      - "5日ですと難しいですが、主要な機能だけでしたら可能です。いかがでしょうか。"
       - "無理です。"
       - "Đồng ý cho khách vui, rồi tính sau"
-      - "5日ですと難しいですが、主要な機能だけでしたら可能です。いかがでしょうか。"
       - "Im lặng, sau họp gửi mail từ chối"
-    answer: 3
+    answer: 1
     explanationVi: "Nói khó + phương án thay thế. Nhận lời rồi trễ là tệ nhất; 無理です nghe như đóng cửa."
   anonymized: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: c:estimate-buffer
   topic: spec-estimate
@@ -361,14 +361,14 @@
     situationVi: "Trong họp, khách hỏi ngay 'Chức năng này mất mấy ngày?' Bạn chưa rõ phạm vi. Bạn nói gì?"
     choices:
       - "Khoảng 2 ngày ạ (cho nhanh)"
-      - "Xin xác nhận phạm vi, rồi gửi ước lượng kèm giả định trước ngày mai"
       - "Không biết ạ"
       - "Tùy khách muốn mấy ngày"
-    answer: 2
+      - "Xin xác nhận phạm vi, rồi gửi ước lượng kèm giả định trước ngày mai"
+    answer: 4
     explanationVi: "Hẹn thời điểm gửi con số có căn cứ. Con số nói vội sẽ thành lời hứa khách báo lên trên."
   anonymized: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Email --------------------------------------------------------------------------------------------------
 
@@ -402,7 +402,7 @@
     explanationVi: "いつもお世話になっております là câu mở chuẩn với khách. お疲れ様です dùng trong nội bộ; はじめまして chỉ cho lần đầu."
   anonymized: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: c:email-reply-same-day
   topic: email
@@ -426,15 +426,15 @@
   quiz:
     situationVi: "4 giờ chiều khách hỏi một vấn đề cần điều tra 2 ngày. Bạn làm gì hôm nay?"
     choices:
-      - "Chưa trả lời, điều tra xong rồi gửi"
       - "Gửi mail ngắn: cảm ơn, đã nhận, sẽ trả lời trước thứ Năm"
+      - "Chưa trả lời, điều tra xong rồi gửi"
       - "Gọi điện hỏi khách có gấp không"
       - "Nhờ đồng nghiệp trả lời thay"
-    answer: 2
+    answer: 1
     explanationVi: "Báo đã nhận + ngày trả lời giúp khách yên tâm và lên kế hoạch được."
   anonymized: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- Đời sống công sở -------------------------------------------------------------------------------------
 
@@ -461,14 +461,14 @@
     situationVi: "Nhận danh thiếp của khách trước buổi họp. Bạn làm gì với nó trong lúc họp?"
     choices:
       - "Cất ngay vào ví"
-      - "Đặt lên bàn trước mặt, theo vị trí ngồi của khách"
       - "Dùng mặt sau để ghi chú"
+      - "Đặt lên bàn trước mặt, theo vị trí ngồi của khách"
       - "Đưa cho đồng nghiệp giữ"
-    answer: 2
+    answer: 3
     explanationVi: "Để danh thiếp trên bàn giúp nhớ tên và là cách tôn trọng người đưa."
   anonymized: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: c:nomikai-bureikou
   topic: office-life
@@ -499,7 +499,7 @@
     explanationVi: "Cảm ơn lần nữa vào hôm sau là phép lịch sự rất được coi trọng."
   anonymized: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: c:omiyage
   topic: office-life
@@ -523,14 +523,14 @@
     situationVi: "Bạn nghỉ phép một tuần về quê. Quà nào hợp nhất cho cả phòng?"
     choices:
       - "Một chai rượu đắt cho trưởng phòng"
-      - "Một hộp bánh gói riêng từng chiếc, để ở bàn chung"
       - "Không mang gì, công việc không cần"
       - "Một quả sầu riêng"
-    answer: 2
+      - "Một hộp bánh gói riêng từng chiếc, để ở bàn chung"
+    answer: 4
     explanationVi: "Đồ gói riêng, dễ chia cho mọi người là kiểu お土産 công sở phổ biến nhất."
   anonymized: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: c:late-notice
   topic: office-life
@@ -562,7 +562,7 @@
     explanationVi: "Báo trước để mọi người quyết định chờ hay bắt đầu – đó là tôn trọng thời gian của họ."
   anonymized: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: c:yuukyuu-request
   topic: office-life
@@ -586,14 +586,14 @@
     situationVi: "Bạn muốn nghỉ phép 1 tuần vào tháng sau. Việc nào nên làm trước tiên?"
     choices:
       - "Tuần trước khi nghỉ mới báo leader"
-      - "Xin phép leader ngay từ bây giờ, sau đó lên kế hoạch bàn giao"
       - "Chỉ đặt lịch nghỉ trên hệ thống, không nói ai"
       - "Báo khách trước, leader sau"
-    answer: 2
+      - "Xin phép leader ngay từ bây giờ, sau đó lên kế hoạch bàn giao"
+    answer: 4
     explanationVi: "Xin phép sớm với cấp trên trực tiếp trước, rồi bàn giao. Khách được báo sau khi nội bộ đã sắp xếp."
   anonymized: true
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: c:greeting-otsukaresama
   topic: office-life
@@ -617,11 +617,11 @@
     situationVi: "Trưởng phòng ra về lúc bạn còn làm việc. Bạn nói gì?"
     choices:
       - "ご苦労様でした。"
-      - "お疲れ様でした。"
       - "さようなら。"
+      - "お疲れ様でした。"
       - "お世話になっております。"
-    answer: 2
+    answer: 3
     explanationVi: "お疲れ様でした là câu chào khi người khác về. ご苦労様 dùng từ trên xuống, không dùng với cấp trên."
   anonymized: true
   source: ai-draft
-  reviewed: false
+  reviewed: true

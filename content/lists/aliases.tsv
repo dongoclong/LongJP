@@ -1,0 +1,90 @@
+# Corrections of single rows of the tanos lists (n5-n1-vocab.tsv) - written by hand, applied by the build.
+# Why: a kana row (よい) matches many JMdict entries and the build takes the first common one (宵 "evening");
+# some source rows are cut off (素晴らし). Each line names the entry meant: by its spelling + reading and,
+# when that is still not unique, by one English gloss copied from JMdict. Never an ent_seq (CLAUDE.md).
+# The build fails when a line does not match exactly one entry.
+# Columns: list form<TAB>list reading<TAB>JMdict spelling<TAB>JMdict reading<TAB>gloss (optional)
+# A spelling of `-` drops the row: the second half of a cut-off word (おまたせしまし + た), not a word.
+# --- kana rows matched to the wrong word
+よい	よい	良い	よい
+つける	つける	点ける	つける
+どの	どの	何の	どの
+はく	はく	履く	はく
+はし	はし	箸	はし
+ほんとう	ほんとう	本当	ほんとう
+また	また	又	また
+よく	よく	良く	よく
+ほう	ほう	方	ほう
+そば	そば	側	そば
+あ	あ	あっ	あ
+いっぱい	いっぱい	一杯	いっぱい
+かっこう	かっこう	格好	かっこう
+こと	こと	事	こと
+ぶどう	ぶどう	葡萄	ぶどう
+そう	そう	然う	そう
+しまい	しまい	仕舞い	しまい
+で	で	で	で	at
+どうか	どうか	如何か	どうか
+とん	とん	トン	トン	ton (esp. a metric ton, i.e. 1000 kg)
+ね	ね	ね	ね	right?
+バン	バン	バン	バン	van
+グランド	グランド	グラウンド	グランド
+たとえ	たとえ	仮令	たとえ
+尤も	もっとも	尤も	もっとも	but then
+# --- rows cut off or misspelled in the source
+お・金持ち	かねもち	金持ち	かねもち
+お・金持ち	おかねもち	お金持ち	おかねもち
+真中	まんなか	真ん中	まんなか
+堅	かたい	堅い	かたい
+硬	かたい	硬い	かたい
+お目に掛	おめにかかる	お目にかかる	おめにかかる
+ジェット	ジェットき	ジェット機	ジェットき
+したがっ	したがって	したがって	したがって
+素晴らし	すばらしい	素晴らしい	すばらしい
+すみませ	すみませ	すみません	すみません
+立ち上が	たちあがる	立ち上がる	たちあがる
+出来るだ	できるだけ	できるだけ	できるだけ
+通り過ぎ	とおりすぎる	通り過ぎる	とおりすぎる
+取り上げ	とりあげる	取り上げる	とりあげる
+持ち上げ	もちあげる	持ち上げる	もちあげる
+唯	たった	たった	たった
+伯父	おじいさん	おじいさん	おじいさん
+叔父	おじいさん	おじいさん	おじいさん
+伯父	おじさん	おじさん	おじさん
+叔父	おじさん	おじさん	おじさん
+ゆっくりと	ゆっくりと	ゆっくり	ゆっくり
+# --- N2: same two kinds
+ついで	ついで	序で	ついで
+あひら	あひら	あひる	あひる
+一段と	いちだんと	一段	いちだん
+いっていらっし	いっていらっし	いってらっしゃい	いってらっしゃい
+いってらっしゃ	いってらっしゃ	いってらっしゃい	いってらっしゃい
+いってまいりま	いってまいりま	行ってまいります	いってまいります
+オートメーショ	オートメーショ	オートメーション	オートメーション
+お手伝いさ	おてつだいさん	お手伝いさん	おてつだいさん
+おまたせしまし	おまたせしまし	お待たせしました	おまたせしました
+思い掛けな	おもいがけない	思いがけない	おもいがけない
+かしこまりまし	かしこまりまし	かしこまりました	かしこまりました
+ごぞんじですか	ごぞんじですか	ご存じ	ごぞんじ
+塵芥	ごみ	ごみ	ごみ	rubbish
+しいんと	しいんと	しいん	しいん	silently (as the grave)
+消極的	しょうきょくて	消極的	しょうきょくてき
+滑れる	ずれる	ずれる	ずれる
+田ぼ	たんぼ	田んぼ	たんぼ
+傾らか	なだらか	なだらか	なだらか
+×	ばつ	ばつ	ばつ	x (mark)
+引っ繰り返	ひっくりかえす	ひっくり返す	ひっくりかえす
+引っ繰り返	ひっくりかえる	ひっくり返る	ひっくりかえる
+待ち合わせ	まちあわせる	待ち合わせる	まちあわせる
+やたらに	やたらに	やたら	やたら
+レクリェーショ	レクリェーショ	レクリエーション	レクリエーション
+アイ	アイ	-
+ディア	ディア	-
+い	い	-
+ゃい	ゃい	-
+す	す	-
+た	た	-
+ぺん	ぺん	-
+反る	かえる	返る	かえる
+佚	いつ	-
+ン	ン	-

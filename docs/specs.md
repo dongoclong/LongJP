@@ -198,6 +198,7 @@ Khác đúng 1 ký tự mà `given` là một từ có thật khác và không t
 
 So sánh sau chuẩn hóa S4.1 bước 5:
 - Bằng một nghĩa/đồng nghĩa → correct.
+- **Không bắt gõ phần phụ** (Claude thêm khi duyệt nghĩa thay Long 2026-12-24 – trước đó 暑い "nóng (thời tiết)" gõ "nóng" bị chấm sai): chữ trong ngoặc là ghi chú, gõ hay không đều đúng; `anh/chị` = "anh" hoặc "chị"; bỏ `…`; "con, cái, chiếc, sự, màu, cuộc" đứng đầu có hay không đều được (trừ "cái này/đó/kia/nào" – これ khác この).
 - Khoảng cách Levenshtein ≤ 1 (chuỗi 5–9 ký tự) hoặc ≤ 2 (≥ 10 ký tự) → correct (lỗi gõ nhẹ, không ghi lỗi).
 - Còn lại → wrong. Nút "Tôi đúng" (Z) ghi đè; câu trả lời được lưu vào `review_logs` để thêm đồng nghĩa sau.
 
@@ -343,6 +344,10 @@ Thẻ `rule-question` và `culture-quiz` (web và Telegram): tên mẹo / tên b
 
 `pnpm content:build` so với `content/ids.snapshot.txt`: ID biến mất mà không có migration hoặc `deprecated` → **build lỗi**.
 
+Cách server áp dụng migration (2026-12-24): build chép các cặp `from → to` vào bảng `content_migrations` của `content.db`; lúc khởi động, trước mọi bước khác, server chuyển `item_progress`, `cards`, `review_logs`, `test_answers`, `shadowing_logs`, `user_items` từ ID cũ sang ID mới trong một transaction. Nếu ID mới đã có tiến độ thì gộp: trạng thái đi xa hơn thắng, thẻ trùng type giữ thẻ có `last_review` mới hơn, lịch sử trả lời giữ đủ.
+
+**Dòng danh sách JLPT bị sai** (từ chỉ viết kana khớp nhiều mục JMdict, dòng bị cắt chữ): sửa ở `content/lists/aliases.tsv` – chỉ đúng mục bằng cách viết + cách đọc (thêm một nghĩa tiếng Anh nếu vẫn chưa duy nhất), không viết `ent_seq`. Dòng không khớp đúng **một** mục → build lỗi. Các file `n5…n1-vocab.tsv` giữ nguyên như nguồn.
+
 ---
 
 ## S7. Khi AI tắt, chạm giới hạn, hoặc lỗi; khi micro/nhận dạng giọng nói lỗi
@@ -351,7 +356,7 @@ Thẻ `rule-question` và `culture-quiz` (web và Telegram): tên mẹo / tên b
 
 | Tình huống | Hành vi |
 |---|---|
-| `AI_ENABLED=false` | Bài cần AI (dịch, chuyển văn phong, email, nhập vai, Speaking, Read-aloud cấp 2–3, bot cấp 3) **vẫn hiện** nhưng ở chế độ **tự chấm**: Long làm bài → app hiện đáp án mẫu (có trong YAML) → Long tự đánh giá Tốt/Tạm/Chưa → map sang `Good`/`Hard`/`Again`. Bài không có đáp án mẫu → ẩn khỏi hàng đợi, ghi chú "cần AI" |
+| `AI_ENABLED=false` | Bài cần AI (dịch, chuyển văn phong, email, nhập vai, Speaking, Read-aloud cấp 2–3, bot cấp 3) **vẫn hiện** nhưng ở chế độ **tự chấm**: Long làm bài → app hiện đáp án mẫu (có trong YAML) → Long tự đánh giá Tốt/Tạm/Chưa → map sang `Good`/`Hard`/`Again`. Bài không có đáp án mẫu → ẩn khỏi hàng đợi, ghi chú "cần AI". Riêng Read-aloud tự chấm bằng checklist (S21) |
 | Chạm `AI_DAILY_LIMIT` | Như trên (tự chấm) + thông báo "Hết lượt AI hôm nay, mở lại lúc 04:00". Không chặn phần còn lại của app |
 | Lỗi mạng / timeout (`AI_TIMEOUT_MS`, mặc định 20000) | Thử lại 1 lần; vẫn lỗi → tự chấm. **Bài làm của Long luôn được lưu trước khi gọi AI**, không bao giờ mất |
 | AI trả kết quả sai định dạng | Kiểm tra bằng zod; sai → coi như lỗi, tự chấm |
@@ -378,9 +383,9 @@ AI trả về JSON cố định: `{ "verdict": "correct" | "near" | "wrong", "is
 
 - **Mô hình dữ liệu** hỗ trợ đủ N5–N1 (không hardcode).
 - **Nội dung build** giai đoạn 1 gồm:
-  1. Toàn bộ item trong danh sách N5, N4, N3 (`content/lists/`);
+  1. Toàn bộ item trong danh sách N5, N4, N3 và **N2** (`content/lists/`) – N2 thêm 2026-12-24 theo yêu cầu của Long, xếp sau N3 trong hàng đợi Lesson;
   2. **Cộng thêm** item mang tag `spec` hoặc thuộc track `brse`, **bất kể cấp** (có thể là N2/N1/null).
-- Item nhóm 2 hiển thị đúng cấp thật (huy hiệu `N2`), **không** tính vào độ phủ giáo trình N5–N3, **không** xuất hiện trong bài test của cấp thấp hơn cấp của nó; chỉ xuất hiện trong Lesson/Review/Practice và bài test track BrSE.
+- Item nhóm 2 hiển thị đúng cấp thật (huy hiệu `N2`), **không** tính vào độ phủ giáo trình N5–N2, **không** xuất hiện trong bài test của cấp thấp hơn cấp của nó; chỉ xuất hiện trong Lesson/Review/Practice và bài test track BrSE.
 - Bài test cấp X chỉ lấy item có `jlptLevel ≤ X` (N5 là cấp thấp nhất).
 
 ### S8.2 Cổng duyệt nội dung (`reviewed`)
@@ -409,7 +414,7 @@ Hán Việt lấy từ Unihan là dữ liệu import: hiển thị được, ove
 - Checklist có cờ `complete: true|false`. `false` → Dashboard ghi "Giáo trình N4 chưa nhập đủ (đã có 180/300 kanji)" và **không tự mở** thi thử đầy đủ; Long vẫn có thể bấm làm thủ công.
 - **Đã học** = `status ∈ {learning, learned}` (S1.4). **Vững** = S1.2, tính tại thời điểm xem.
 - Mở thi thử đầy đủ cấp X khi **cả ba**: kanji, từ vựng, ngữ pháp đạt **≥ 80% đã học** và checklist `complete: true`.
-- 6 tuần trước ngày thi đã khai báo (Settings) → mở hằng tuần bất kể độ phủ.
+- 6 tuần trước ngày thi đã khai báo (Settings) → mở hằng tuần bất kể độ phủ (chi tiết: S19 "Chi tiết (h2)").
 
 ---
 
@@ -469,6 +474,7 @@ Long chốt 2026-12-03: câu ví dụ lấy từ **Tatoeba**; câu test kanji h�
 - Thời gian: 12 phút (S12). Hết giờ → tự nộp, câu chưa trả lời tính **sai** (giờ nộp ghi là đúng hạn chót). Đang có bài dở → mở lại bài đó, không tạo bài mới. Long bấm làm test trước hạn được, miễn đủ 5 kanji.
 - Câu sai → S10.1 (kanji lẻ → `kanji-reading`; từ: 漢字読み → `vocab-reading`, 表記 → `vocab-writing` hoặc `vocab-reading`).
 - Kết quả: số đúng theo từng dạng (漢字読み, 表記) + tổng; không có điểm JLPT ước tính (chỉ thi thử ở M7).
+- **Xu hướng** (business 8.1b; M9): màn kết quả và màn Thống kê vẽ tối đa **10 lần gần nhất** của cùng loại bài (thi thử: cùng loại + cùng cấp), trục 0–100%. Test kanji, quiz: % câu đúng. Thi thử: điểm ước tính / 180, có vạch điểm đỗ. Mới có một lần → chỉ ghi số, không vẽ đường. Bấm một điểm mở lại kết quả lần đó.
 
 **Quiz cuối buổi.**
 - Sau khi kết thúc phiên Review hoặc Lesson (đã trả lời ≥ 1 thẻ), app đề nghị quiz; bỏ qua được (Esc).
@@ -509,14 +515,17 @@ Kỹ thuật: `AiProvider` nhận dữ liệu qua kiểu `SafeText` (chỉ tạo
 | Nhập lại sau "gần đúng" | 1 lần | – |
 | Vé 有給 tối đa | 3 | – |
 | Kỳ nghỉ dài tối đa | 14 ngày | – |
-| Test kanji | 3 ngày học, 25 câu, 12 phút, ≥ 5 kanji (S10.2) | có |
+| Test kanji | 3 ngày học, 25 câu, 12 phút, ≥ 5 kanji (S10.2) | 1–14 ngày, 5–50 câu, 5–60 phút (Cài đặt → Kiểm tra và kỳ thi) |
 | Tốc độ đọc (TTS) | 1.0 | 0.75 / 1.0 / 1.25 |
 | Tự đọc to sau khi trả lời (Long chốt 2026-12-24) | Bật | Bật / tắt – Cài đặt hoặc nút loa trong phiên (phím `A`), lưu theo trình duyệt; câu điền chỗ trống đọc cả câu đã điền; từ trùng cách viết đọc theo **cách đọc** (`speech` trong câu hỏi), không để máy tự đoán từ mặt chữ |
-| Quiz cuối buổi | 8–10 câu | có |
+| Quiz cuối buổi | tối đa 10 câu | 3–20 |
+| Thi thử rút gọn | 14 ngày một lần (vừa làm đề đầy đủ cùng cấp cũng tính) | 7–60 ngày |
+| Ngày thi JLPT | chưa khai báo | cấp + ngày (S19 h2) |
 | Ngưỡng mở thi thử | 80% đã học (cả 3 phần) | có |
 | `AI_DAILY_LIMIT` | 50 | có |
 | `AI_TIMEOUT_MS` | 20000 | có |
 | Im lặng khi ghi âm | 8 giây | – |
+| Bản ghi âm giữ lại (S21) | 3 lần gần nhất mỗi bài | 0–10 (Cài đặt) |
 | CER nghe chép | ≤ 5% đúng, ≤ 15% gần đúng | – |
 | CER `phrase-recall` (gần đúng) | ≤ 10% | – |
 | Số lần trả lời tối thiểu để tính "mẹo yếu" | 5 lần / 7 ngày | – |
@@ -629,7 +638,8 @@ Long chốt 2026-12-05: **business không đổi** – Lesson vẫn chia lô the
 
 **Học theo bài**
 - Thứ tự hàng đợi Lesson trong một cấp (thay bước 2 của S5.2): **số bài trước**, trong bài: mẹo → kanji → từ → ngữ pháp, rồi các tiêu chí cũ của S5.2. Item không thuộc bài nào xếp sau bài cuối của cấp.
-- Màn **Giáo trình**: chọn cấp N5/N4/N3 → danh sách bài (số bài, tên, tiến độ: đã học / tổng mục, đang học) → vào bài: mẹo, kanji, từ, ngữ pháp với trạng thái từng mục → **"Học bài này"** mở Lesson với lô lấy từ chính bài đó (vẫn chia lô theo mẹo, vẫn tính quota thẻ mới). Mục còn khóa vì item nền chưa vững hiện 🔒; học được khi mở khóa hoặc "học vượt" (S1.3).
+- Màn **Giáo trình**: chọn cấp N5/N4/N3/N2 → danh sách bài (số bài, tên, tiến độ: đã học / tổng mục, đang học) → vào bài: mẹo, kanji, từ, ngữ pháp với trạng thái từng mục → **"Học bài này"** mở Lesson với lô lấy từ chính bài đó (vẫn chia lô theo mẹo, vẫn tính quota thẻ mới). Mục còn khóa vì item nền chưa vững hiện 🔒; học được khi mở khóa hoặc "học vượt" (S1.3).
+- **Từ IT theo giai đoạn** (M9, mặc định agent chọn 2026-12-24): trang `/curriculum/brse`, mở từ cuối màn Giáo trình – 7 nhóm theo giai đoạn dự án (tag `stage-*`, S19), mỗi nhóm có tiến độ, danh sách từ với trạng thái và nút **"Học nhóm này"** (lô tối đa 10 từ đang `available` của nhóm, theo thứ tự bài; vẫn tính quota thẻ mới). Từ còn khóa vì kanji chưa vững: nút **"Mở khóa cả nhóm"** = "học vượt" (S1.3) cho mọi từ còn khóa của nhóm.
 - Chọn bài bất kỳ, không bắt học tuần tự; "Học mới" trên Dashboard vẫn lấy đầu hàng đợi (= bài đang dở sớm nhất).
 - Từ Mining (S8.3) không thuộc bài nào, vẫn ở đầu hàng đợi.
 
@@ -662,7 +672,7 @@ Long chốt 2026-12-07 (brse-competency mục 6):
 - **AI tắt / hết lượt / lỗi:** hiện bản dịch mẫu (+ thuật ngữ) → tự chấm Tốt/Tạm/Chưa.
 
 **Chi tiết G8a – Shadowing** (mặc định agent chọn 2026-12-20, Long đổi được):
-- Màn **Nói** (`/speaking`, phím `g n`, một mục trên thanh điều hướng – design.md §5.1 "Nói") có tab **Shadowing** và **Buổi nói thật**; Nói với AI, Read-aloud thêm tab sau.
+- Màn **Nói** (`/speaking`, phím `g n`, một mục trên thanh điều hướng – design.md §5.1 "Nói") có tab **Shadowing** và **Buổi nói thật**; Nói với AI (S19 c) và Đọc to (S21) thêm tab sau.
 - **Câu luyện:** (1) câu ví dụ Tatoeba của từ đã học (`status ∈ {learning, learned}`); (2) item cá nhân `u:` đã có câu đúng (S13). Không cần micro, không chấm tự động, không AI.
 - **Phiên:** 10 câu (`settings.shadowingPerSession`, 5–30), mỗi câu một lần. Thứ tự: câu có lần tự chấm gần nhất là **Chưa** → câu chưa luyện bao giờ (theo thứ tự học của từ) → **Tạm** → **Tốt** (luyện lâu nhất trước).
 - **Một câu:** câu tiếng Nhật giữa màn (furigana khi có, `H`), nghĩa tiếng Việt nếu có. Tự phát giọng đọc khi hiện câu; `R` nghe lại; `S` đổi tốc độ 0.75 → 1.0 → 1.25 (cùng phím, cùng lựa chọn tốc độ với Review/Settings); `1`/`2`/`3` = Tốt/Tạm/Chưa → ghi `shadowing_logs` (`item_id` = ID câu `s:…` hoặc `u:…`) → câu tiếp; `Esc` thoát. Không có giọng ja-JP → hiện hướng dẫn, vẫn tự chấm được.
@@ -684,7 +694,7 @@ Long chốt 2026-12-20:
 - **Học để giao tiếp (business.md nguyên tắc 8, Long đồng ý 2026-12-20):** trước ngân hàng câu hỏi/thi thử làm ba việc: (a) mỗi điểm ngữ pháp có thêm bài **dùng trong tình huống** (đọc tình huống tiếng Việt → gõ cả câu dùng mẫu đó, chấm như `phrase-recall` S4.4), (b) **gắn mẫu câu vào bài giáo trình** để học xong ngữ pháp của bài có ngay câu giao tiếp dùng nó, (c) **Nói với AI** (G8b) đưa lên trước thi thử – thay quyết định hoãn tới N3 (S18) cho riêng phần này; Read-aloud và G4–G6 vẫn hoãn. Chi tiết từng việc chốt khi làm tới.
 
 **Chi tiết màn Duyệt nội dung** (mặc định agent chọn 2026-12-20, Long đổi được):
-- Mở từ **Cài đặt → Duyệt nội dung** (như Duyệt nghĩa), route `/content-review`. Liệt kê mục **nháp** (`reviewed: false`, không `deprecated`) trong `content/` theo loại: Mẹo (`rules/`), Ngữ pháp (`grammar/`, theo thứ tự `syllabusOrder`), Bài đọc (`passages/`), Đề viết (`exercises/`); loại mới (câu hỏi JLPT, culture, phrase) thêm vào khi có.
+- Mở từ **Cài đặt → Duyệt nội dung** (như Duyệt nghĩa), route `/content-review`. Liệt kê mục **nháp** (`reviewed: false`, không `deprecated`) trong `content/` theo loại: Mẹo (`rules/`), Ngữ pháp (`grammar/`, theo thứ tự `syllabusOrder`), Bài đọc (`passages/`), Đề viết (`exercises/`); loại mới (câu hỏi JLPT, culture, phrase) thêm vào khi có. Trừ Ngữ pháp, mỗi loại xếp **cấp dễ trước** (N5 → N1, mục không có cấp ở cuối), trong một cấp theo thứ tự file. Duyệt xong hiện ngay mục kế, không chờ tải lại danh sách (Duyệt nghĩa cũng vậy).
 - Từng mục một: xem trước nội dung (giải thích, ví dụ, câu hỏi + đáp án). Phím: `Enter` **duyệt** · `E` sửa YAML của mục · `→` bỏ qua (để sau) · `Esc` thoát. Trong ô sửa: `Ctrl+Enter` lưu và duyệt, `Esc` huỷ.
 - **Duyệt** = ghi `reviewed: true` cho mục **và mọi câu hỏi con có cờ `reviewed`** vào đúng file YAML (giữ comment, giữ thứ tự). Bản sửa được kiểm tra bằng schema của loại đó; ID không được đổi; sai → báo lỗi, không ghi gì. Mục đã `reviewed: true` không bao giờ bị màn này sửa (CLAUDE.md).
 - Duyệt xong app nhắc: **commit file** + `pnpm content:build` (mục có ID mới, vd. bài đọc `rd:` → `--accept-ids`; lần bấm duyệt chính là Long đồng ý ghi ID đó). Màn này chỉ ghi file trong `content/` của máy đang chạy (Mac dev); trên máy ảo (ADR 011) không dùng để duyệt.
@@ -717,25 +727,25 @@ Long chốt 2026-12-20:
 - **Nội dung:** `content/culture/*.yaml` (schema `culture`, business 7.1): agent soạn **19 câu chuyện nháp** theo chủ đề ưu tiên của business 7.1 – nhân vật hư cấu, không lấy từ tài liệu thật, `anonymized: true`, `source: ai-draft`, `reviewed: false`. Long thêm chuyện thật (đã ẩn danh) sau. Duyệt ở màn Duyệt nội dung, tab **Văn hóa** (xem truyện, bài học, câu mẫu, nên/không nên, quiz).
 - **Màn Culture** `/culture` (mở từ màn Đọc – cùng tông Sora, design.md): danh sách câu chuyện **đã duyệt** theo chủ đề; bấm mở trang truyện: truyện → chuyện gì xảy ra → **bài học** (khối Sora nhạt) → câu nói mẫu (nút nghe TTS, văn phong) → nên / không nên → **quiz** (chọn một cách xử lý, hiện đúng/sai và giải thích; làm lại được). Quiz ở màn này là đọc tự do – không ghi điểm, không tính streak. Chưa có truyện đã duyệt → một dòng hướng dẫn duyệt.
 - **Thẻ `culture-quiz`** (S5.3): truyện đã duyệt là item như mọi item tự soạn (vào Lesson theo S8.2, cuối cấp – không thuộc bài nào); câu hỏi = tình huống của quiz, chọn 1 trong các lựa chọn (thứ tự xáo theo thẻ), chấm như trắc nghiệm. Màn bài học hiện tiêu đề + bài học + câu nói mẫu.
-- **Chưa làm** (Đề xuất): dòng "câu chuyện văn hóa chưa đọc" trên Dashboard và thông báo (business mục 8, 10) – cần lưu "đã đọc" trong user.db.
+- **Chưa đọc / đọc đã lâu** (business mục 8, 10; M9, mặc định agent chọn 2026-12-24): mở một chuyện = đã đọc (`culture_reads`, lưu lần đọc gần nhất). Dashboard có một dòng trong khối "Luyện thêm": chuyện **chưa đọc** đầu tiên theo thứ tự nội dung; đọc hết rồi → chuyện đọc **lâu nhất**, nếu đã ≥ 30 ngày; không có thì ẩn dòng. Danh sách Văn hóa gắn nhãn "chưa đọc". Telegram: ngày không có Mẹo hôm nay → gửi tiêu đề chuyện chưa đọc thay cho mẹo (cùng công tắc "tip").
 
 **Chi tiết (g) – ngân hàng câu hỏi JLPT cần duyệt (S10)** (mặc định agent chọn 2026-12-23; Long cho làm liên tục, đổi được):
 - **Nơi lưu:** `content/questions/<cấp>-<phần>.yaml` (schema `questions`), ID `q:<slug>`. Câu hỏi **không phải item** (không có thẻ, không vào `ids.snapshot.txt`) – như câu Tatoeba (S10.2); bài thi lưu bản chụp câu hỏi trong `test_answers.question`, nên đổi/xóa câu hỏi không làm hỏng bài đã làm. Build ghi bảng `jlpt_questions` của content.db; **chỉ câu `reviewed: true` vào bài thi** (S10). Duyệt ở màn Duyệt nội dung, tab **Câu hỏi JLPT** (xem câu, lựa chọn, đáp án, giải thích; câu nghe xem kịch bản).
-- **Mọi câu** có `type`, `jlptLevel`, `register`, `tracks`, `explanationVi` (vì sao đáp án đúng, nhiễu sai ở đâu), `answer` (số thứ tự lựa chọn, từ 1), `source: ai-draft`, `reviewed: false`. Tùy chọn `word: { form, reading }` (từ vựng đích – build tra JMdict như từ trong giáo trình; không tìm thấy → cảnh báo, câu vẫn dùng được) hoặc `grammar: g:<slug>` (ID phải có trong build) → dùng cho S10.1 (câu sai thì thẻ của từ/ngữ pháp đó đến hạn).
+- **Mọi câu** có `type`, `jlptLevel`, `register`, `tracks`, `explanationVi` (vì sao đáp án đúng, nhiễu sai ở đâu – nhắc lựa chọn bằng **chữ của nó**, không ghi "câu 2", vì bài thi xáo thứ tự; build báo lỗi), `answer` (số thứ tự lựa chọn, từ 1), `source: ai-draft`, `reviewed: false`. Tùy chọn `word: { form, reading }` (từ vựng đích – build tra JMdict như từ trong giáo trình; không tìm thấy → cảnh báo, câu vẫn dùng được) hoặc `grammar: g:<slug>` (ID phải có trong build) → dùng cho S10.1 (câu sai thì thẻ của từ/ngữ pháp đó đến hạn).
 - **Dạng và cách soạn** – khác bảng S10 ở chỗ: ở M7 mọi dạng "cần duyệt" đều **soạn sẵn đủ 4 lựa chọn** trong YAML (agent nháp, Long duyệt từng câu) thay cho sinh nhiễu tự động/AI kiểm tra; sinh tự động (nhiễu cùng loại từ, ★ tách cụm bằng kuromoji) để sau (Đề xuất). Cùng điều kiện "chỉ câu đã duyệt mới vào bài":
-  - **文脈規定**, **文法形式の判断:** `sentenceJa` có đúng một chỗ trống `（　）`; 4 lựa chọn.
+  - **文脈規定**, **語形成** (N2), **文法形式の判断:** `sentenceJa` có đúng một chỗ trống `（　）`; 4 lựa chọn.
   - **言い換え類義:** `sentenceJa` có đúng một đoạn gạch chân viết `[[…]]`; 4 lựa chọn là cách nói gần nghĩa nhất.
   - **用法:** `targetJa` (từ đích); 4 lựa chọn là 4 câu dùng từ đó, đúng một câu dùng đúng.
   - **文の組み立て (★):** `sentenceJa` có 4 ô `[_]`, đúng một ô là `[★]` (ô thứ 3 như đề thật, không bắt buộc); 4 lựa chọn là 4 cụm; `order` = thứ tự đúng của các lựa chọn trong 4 ô → đáp án là cụm ở ô ★ (không ghi `answer`).
   - **文章の文法:** `passageJa` có các chỗ trống `（1）`…`（n）`; `blanks` = n câu (mỗi câu 4 lựa chọn + `answer`).
-  - **聴解:** `section` ∈ 課題理解 · ポイント理解 · 概要理解 · 発話表現 · 即時応答; `speakers` + `lines` (như passage hội thoại, có người dẫn `narrator`), `questionJa` (câu hỏi đọc lên). 課題理解/ポイント理解/概要理解: 4 lựa chọn **in ra**; 発話表現/即時応答: **3 lựa chọn chỉ đọc lên** (như đề thật). Mỗi người một giọng TTS (S10).
+  - **聴解:** `section` ∈ 課題理解 · ポイント理解 · 概要理解 · 発話表現 · 即時応答 · 統合理解 (N2); `speakers` + `lines` (như passage hội thoại, có người dẫn `narrator`), `questionJa` (câu hỏi đọc lên). 課題理解/ポイント理解/概要理解/統合理解: 4 lựa chọn **in ra**; 発話表現/即時応答: **3 lựa chọn chỉ đọc lên** (như đề thật). Mỗi người một giọng TTS (S10).
   - **読解:** dùng **bài đọc `content/passages/` đã duyệt** (`reading`, có câu hỏi) – không soạn lại trong `questions/`.
 - **漢字読み, 表記** sinh tự động như S10.2, không cần duyệt.
 - **Lượng nháp M7:** đủ cho **một đề N4 đầy đủ** + dư vài câu mỗi dạng (để thi thử rút gọn không lặp ngay). N5, N3 thêm sau (Đề xuất).
 
 **Chi tiết (h) – thi thử rút gọn + đầy đủ (S9, business 8.1b)** (mặc định agent chọn 2026-12-23; Long cho làm liên tục, đổi được):
-- **Màn Thi thử** `/mock` (mở từ Thống kê, tông Kihada như màn test): mỗi cấp N5/N4/N3 một khối – nút **Thi thử rút gọn** và **Thi thử đầy đủ**, kết quả gần nhất (điểm ước tính, đỗ/trượt). Đề làm ở màn test sẵn có (`/tests/:id`), cùng phím 1–4 / ← → / M / N / Esc; câu nghe có nút **nghe** (phím `R`) – mỗi câu nghe được **một lần** như thi thật (đọc bằng TTS, mỗi người một giọng); 発話表現/即時応答 không in lựa chọn, chỉ đọc lên rồi chọn 1–3. Câu của cùng một đoạn (読解, 文章の文法) hiện kèm đoạn văn.
-- **Cấu trúc đề đầy đủ** (số câu, thời gian theo jlpt.jp từ 2020 – Long kiểm lại với đề mẫu; một đồng hồ chung = tổng thời gian các phần):
+- **Màn Thi thử** `/mock` (mở từ Thống kê, tông Kihada như màn test): mỗi cấp N5/N4/N3/N2 một khối – nút **Thi thử rút gọn** và **Thi thử đầy đủ**, kết quả gần nhất (điểm ước tính, đỗ/trượt). Đề làm ở màn test sẵn có (`/tests/:id`), cùng phím 1–4 / ← → / M / N / Esc; câu nghe có nút **nghe** (phím `R`) – mỗi câu nghe được **một lần** như thi thật (đọc bằng TTS, mỗi người một giọng); 発話表現/即時応答 không in lựa chọn, chỉ đọc lên rồi chọn 1–3. Câu của cùng một đoạn (読解, 文章の文法) hiện kèm đoạn văn.
+- **Cấu trúc đề đầy đủ** (số câu, thời gian theo jlpt.jp từ 2020 – Long kiểm lại với đề mẫu; mỗi phần một đồng hồ riêng – "Chi tiết (h2)"):
   | Cấp | 文字・語彙 | 文法・読解 | 聴解 |
   |---|---|---|---|
   | N5 | 20 phút: 漢字読み 7, 表記 5, 文脈規定 6, 言い換え類義 3 | 40 phút: 文法形式 9, ★ 4, 文章の文法 4, 読解 5 | 30 phút: 課題理解 7, ポイント理解 6, 発話表現 5, 即時応答 6 |
@@ -743,8 +753,20 @@ Long chốt 2026-12-20:
   | N3 | 30 phút: 漢字読み 8, 表記 6, 文脈規定 11, 言い換え類義 5, 用法 5 | 70 phút: 文法形式 13, ★ 5, 文章の文法 5, 読解 16 | 40 phút: 課題理解 6, ポイント理解 6, 概要理解 3, 発話表現 4, 即時応答 9 |
 - **Đề rút gọn** (~35 phút, mặc định): 漢字読み 3, 表記 2, 文脈規定 3, 言い換え類義 2, 用法 1 (N5 không có 用法) · 文法形式 5, ★ 2, 読解 ≥ 2 (một bài đọc) · 課題理解 2, ポイント理解 2, 発話表現 1, 即時応答 2. Không có 文章の文法 / 概要理解.
 - **Lấy câu:** 漢字読み/表記 sinh như S10.2 từ **từ vựng của cấp đó** (không cần đã học; ưu tiên từ có câu Tatoeba, chọn ngẫu nhiên). Các dạng khác lấy **câu `reviewed: true`** của cấp đó trong ngân hàng (S19 "Chi tiết (g)"), câu **ít được dùng ở các lần thi thử trước** đi trước, rồi ngẫu nhiên. 文章の文法 lấy cả bài (mọi chỗ trống); 読解 lấy cả bài đọc đã duyệt (mọi câu hỏi) tới khi đủ số câu (có thể dư ≤ 3 câu của bài cuối). Thiếu câu ở dạng nào → **không tạo đề**, báo "cần duyệt thêm: 文脈規定 cần 8, có 3…" (cả rút gọn lẫn đầy đủ) – không lấy câu nháp cho đủ.
-- **Mở đề (S9):** đầy đủ được bấm làm **bất cứ lúc nào** khi ngân hàng đủ câu; màn Thi thử ghi "đủ điều kiện" khi độ phủ ≥ 80% cả 3 phần và checklist `complete: true` (`fullMockReady`), không thì ghi độ phủ còn thiếu. Rút gọn: **đến hạn** khi 14 ngày chưa nộp bài rút gọn của cấp đó (hoặc chưa làm lần nào) – màn Thi thử ghi "đến hạn". Mỗi lúc chỉ một bài thi thử mở cho mỗi loại + cấp (mở lại bài dở). "6 tuần trước ngày thi" cần ô ngày thi trong Cài đặt – để sau (Đề xuất).
+- **Mở đề (S9):** đầy đủ được bấm làm **bất cứ lúc nào** khi ngân hàng đủ câu; màn Thi thử ghi "đủ điều kiện" khi độ phủ ≥ 80% cả 3 phần và checklist `complete: true` (`fullMockReady`), không thì ghi độ phủ còn thiếu. Rút gọn: **đến hạn** khi 14 ngày chưa nộp bài rút gọn của cấp đó (hoặc chưa làm lần nào) – màn Thi thử ghi "đến hạn". Mỗi lúc chỉ một bài thi thử mở cho mỗi loại + cấp (mở lại bài dở). "6 tuần trước ngày thi": xem "Chi tiết (h2)".
 - **Chấm:** câu đúng/sai như S10.1 (câu sai → thẻ của từ/ngữ pháp đến hạn; 読解, 聴解 không có thẻ). **Điểm ước tính** theo phần chấm điểm của JLPT, quy tỉ lệ thẳng số câu đúng (JLPT thật dùng thang điểm cân bằng – ghi rõ "ước tính"): N4/N5: 言語知識（文字・語彙・文法）・読解 0–120, 聴解 0–60; N3: 言語知識 0–60, 読解 0–60, 聴解 0–60. **Điểm đỗ** N5 80, N4 90, N3 95 / 180; **điểm sàn** mỗi phần N4/N5 38 (phần 120) và 19 (聴解), N3 19 mỗi phần. Màn kết quả: điểm từng phần so với sàn, tổng so với điểm đỗ, đỗ/trượt (ước tính); số đúng theo từng dạng câu; danh sách câu sai/đánh dấu kèm giải thích (câu nghe hiện kịch bản). Đề rút gọn cũng tính điểm ước tính, ghi "rút gọn – chỉ để tham khảo".
+
+**Chi tiết (h2) – ngày thi, nhắc thi thử, đồng hồ từng phần, đề N2** (M9, mặc định agent chọn 2026-12-24; Long đổi được):
+- **Ngày thi** (Cài đặt → "Kỳ thi JLPT"): chọn cấp + ngày, xóa được. Chỉ nhận ngày từ hôm nay trở đi. Ngày thi đã qua → coi như chưa khai báo.
+- **6 tuần trước ngày thi** (còn ≤ 42 ngày, tính cả ngày thi): đề đầy đủ của **cấp đăng ký** đến hạn khi 7 ngày chưa nộp bài đầy đủ nào của cấp đó, bất kể độ phủ.
+- **Nhắc trên Dashboard:** một dòng Kihada dưới dòng test kanji, **tối đa một** dòng thi thử: đề đầy đủ (6 tuần cuối) đi trước, không thì đề rút gọn đến hạn (14 ngày). Đề rút gọn chỉ nhắc **một cấp**: cấp đăng ký thi; chưa khai báo → cấp cao nhất đã học ≥ 30% checklist (kanji + từ + ngữ pháp gộp lại); chưa cấp nào tới 30% → không nhắc. Có bài thi thử đang làm dở → dòng này thành "Làm tiếp". Ngân hàng chưa đủ câu cho đề đó → không nhắc. "Để mai" dời sang ngày học kế tiếp như test kanji (dời chung cho mọi đề thi thử).
+- **Đồng hồ từng phần (đề đầy đủ):** mỗi phần có giờ riêng như phòng thi. Hết giờ một phần (hoặc bấm nộp phần) → phần đó **khóa**, không quay lại được; giờ thừa không cộng sang phần sau. Giữa hai phần là màn nghỉ, đồng hồ dừng, bấm "Bắt đầu phần này" mới chạy tiếp – thoát ra rồi quay lại được. Chỉ thấy câu của phần đang làm. Nộp phần cuối = nộp bài. Đề rút gọn vẫn một đồng hồ chung 35 phút, đi lại tự do.
+- **Đề N2:** dạng câu, thời gian, phần chấm điểm theo trang "試験科目と問題の構成" và "N2 大問のねらい" của jlpt.jp: 言語知識・読解 **105 phút một phần**, 聴解 **50 phút**; điểm 言語知識 / 読解 / 聴解 mỗi phần 0–60, sàn 19, đỗ 90/180. So với N3: thêm **語形成** (điền tiền tố/hậu tố/từ ghép vào chỗ trống, soạn như 文脈規定) và **聴解 統合理解** (nghe đoạn dài nhiều ý kiến, 4 lựa chọn in ra), bỏ 発話表現. Trang chính thức **không ghi số câu**; số câu dưới đây là ước lượng của agent theo các đề đã công bố, Long đối chiếu lại với đề mẫu:
+  | Phần | Số câu |
+  |---|---|
+  | 言語知識・読解 105 phút | 漢字読み 5, 表記 5, 語形成 3, 文脈規定 7, 言い換え類義 5, 用法 5, 文法形式 12, ★ 5, 文章の文法 4, 読解 20 |
+  | 聴解 50 phút | 課題理解 5, ポイント理解 5, 概要理解 5, 即時応答 11, 統合理解 4 |
+  Đề rút gọn N2 như N3 nhưng thêm 語形成 1 và thay 発話表現 bằng 概要理解 1.
 
 **Chi tiết track BrSE – phần 1** (mặc định agent chọn 2026-12-20; Long bảo "cứ làm", đổi được):
 - **Mẫu câu (`phrase`) học được:** thẻ `phrase-recall` cho mẫu câu trong `content/phrases/*.yaml` – đề = tình huống (tiếng Việt) + nghĩa; gõ câu tiếng Nhật qua IME; chấm theo S4.4 (đúng `ja`/`accepted`; cùng cách đọc → đúng; trùng một bản `altRegisters` → gần đúng `wrong-register`; CER ≤ 10% → gần đúng). Chỉ server chấm (S4.7). Sau khi chấm luôn hiện câu mẫu.
@@ -764,3 +786,41 @@ Long đồng ý 5 ý 2026-12-23 ("5 ý oke, triển khai đi"). Chỉ hiển th�
 - **(4) Số "mục mới" trên Dashboard:** số to là **cỡ lô tiếp theo** (S5.2), nhãn "mục mới · lô tiếp theo"; số mục đang mở chờ học (`available`) hiện chữ nhỏ ("còn 1589 mục chờ học"). Hết quota / hết mục → số to là 0 kèm lý do như cũ.
 - **(5) Nhắc duyệt nội dung trên Dashboard:** máy có `content/` (Mac dev, S19) và còn nháp → một dòng "Chờ duyệt: 124 ngữ pháp · 18 mẹo · …" (chỉ loại có nháp, đếm như màn Duyệt nội dung), bấm mở `/content-review`. Không có `content/` (máy ảo) hoặc hết nháp → ẩn dòng.
 - **(6) Vòng ngày + dải tuần trên Dashboard (M8, 2026-12-24, mặc định agent chọn):** vòng quanh Ryū-chan = `doneToday / (doneToday + dueNow)`; `doneToday` = số **thẻ khác nhau** đã trả lời trong ngày học (Review + quiz của Lesson) mà không đến hạn lại – thẻ sai đang chờ hỏi lại chưa tính là xong. Dải tuần thứ Hai → Chủ nhật dùng dữ liệu thẻ tem (S3): 龍 đã học, 休 dùng vé, 暇 kỳ nghỉ, vòng nét đứt = hôm nay chưa học.
+
+---
+
+## S21. Đọc to & trình bày (Read-aloud, M9)
+
+Business 9.2. Tab **Đọc to** ở màn Nói (`/speaking`), 3 cấp. Chi tiết là mặc định agent chọn 2026-12-24 (Long: "cứ auto chủ động làm"), Long đổi được. Không có thẻ FSRS, không tính vào chuỗi ngày học (như Shadowing).
+
+**Cấp 1 – Đọc to theo bản (音読)**
+- **Bài:** bài đọc `content/passages/` (`reading`) và đoạn Nhật của đề dịch Nhật → Việt tự soạn (`content/exercises/translate-ja.yaml`: spec, email, ticket, biên bản) – chỉ mục `reviewed: true`. Câu Tatoeba không dùng ở đây (đã có Shadowing).
+- **Furigana** (tùy chọn, `H`): cách đọc do kuromoji tách trên máy chủ, ghi rõ "máy tách – tên riêng có thể sai". Số và chữ đếm đứng sau số **không** hiện cách đọc (máy hay đọc sai: 3日, 四時).
+- **Đọc:** bài chia theo câu (xuống dòng, 。！？). `Space` bắt đầu ghi → đọc câu đang sáng → `Space` sang câu sau → câu cuối `Space` là xong. Nhờ vậy bản ghi tách theo câu, nghe lại xen kẽ được. `R` nghe giọng mẫu cả bài, bấm một câu để nghe câu đó.
+- **% khớp** (máy chủ chấm): so **âm đọc** của chữ nhận dạng với âm đọc của bản gốc (kuromoji, theo cách phát âm: は trợ từ = わ, おう = おお), nên 下さい/ください, 二時/2時 không bị tính sai. Một từ đúng khi mọi âm của nó khớp liền nhau; % = số âm của các từ đúng / tổng số âm. Dấu câu, ký hiệu, chữ Latin **không chấm**. Từ không khớp tô nền Kihada + gạch chân, kèm "máy nghe thành …" theo câu.
+- **Tốc độ** = thời gian giọng mẫu 1.0x / thời gian Long đọc (không tính im lặng đầu và cuối). Giọng mẫu đã nghe → lấy thời gian đo thật; chưa nghe → ước lượng 300 chữ/phút.
+- **Ngắt lâu:** số lần im lặng ≥ 2 giây giữa bài.
+- **Nghe lại:** từng câu – bản của mình, giọng mẫu, hoặc xen kẽ cả bài (mẫu → mình).
+- Câu khớp < 80% → đề xuất thêm vào hàng ôn.
+
+**Cấp 2 – Đọc rồi trình bày lại**
+- Cùng các bài của cấp 1. Đọc thầm có giờ (200 chữ/phút, từ 1 đến 5 phút; xong sớm bấm `Enter`) → ẩn bài → nói lại cho **khách hàng** (tiếng Nhật) hoặc cho **team** (tiếng Việt); chọn trước khi đọc.
+- 3 ý kiểm tra cố định: đủ ý chính · không sai số liệu/ngày/tên · đúng văn phong với người nghe.
+- Đáp án mẫu: cho khách → chính bài gốc; cho team → bản dịch/tóm tắt tiếng Việt đã duyệt.
+
+**Cấp 3 – Trình bày theo tình huống**
+- Đề ở `content/exercises/present.yaml` (`kind: present`): tình huống, dữ kiện (`facts`), checklist, bài nói mẫu. Đề do agent soạn → chưa duyệt thì không hiện (S8.2).
+- 1 phút chuẩn bị (xong sớm bấm `Enter`) → nói 1–2 phút. Độ dài hợp lý = 45–150 giây, chỉ nhắc, không trừ điểm.
+
+**Chung cấp 2–3**
+- Nói xong hiện chữ đã nhận dạng để **sửa trước khi gửi** (R13). Tự dừng sau 3 phút.
+- AI bật và còn lượt: AI đánh dấu từng ý trong checklist, nhận xét, câu tự nhiên hơn (cho team bằng tiếng Việt thì không có câu Nhật để thêm). AI tắt/hết lượt/lỗi, hoặc không có chữ: hiện đáp án mẫu + checklist, Long tự tích ý đã nói được. Điểm = số ý đạt / tổng số ý. Tự chấm bằng checklist thay cho nút Tốt/Tạm/Chưa của S7.1 (đủ ý = Tốt, từ một nửa = Tạm, ít hơn = Chưa).
+- Bài làm lưu trước khi gọi AI (S7.1). AI chỉ nhận chữ + nội dung đã duyệt trong `content/` (S11).
+
+**Bản ghi âm:** lưu ở `data/recordings/<id lần làm>/` trên máy chủ của Long, không gửi đi đâu (S11), không nằm trong backup. Giữ **3 lần gần nhất mỗi bài** (Cài đặt: 0–10, 0 = không lưu); Cài đặt có nút xóa hết. Lần cũ hơn bị xóa file, điểm vẫn giữ.
+
+**Thiếu micro/nhận dạng (S7.2):** không có nhận dạng → vẫn ghi âm, nghe lại, tốc độ, ngắt; không có % khớp. Không có micro (http qua IP LAN, từ chối quyền) → cấp 1 chỉ còn nghe mẫu và tự đọc, cấp 2–3 gõ. Không nghe thấy gì trong 8 giây đầu → dừng ghi, nhắc nói lại (im lặng giữa chừng để suy nghĩ thì không dừng). Chrome Android không cho ghi âm và nhận dạng cùng lúc: nhận dạng rỗng → coi như không có nhận dạng.
+
+**Lịch sử:** mỗi cấp một đường xu hướng 10 lần gần nhất; trong bài có các lần trước (ngày, điểm, tốc độ, nghe lại nếu còn bản ghi).
+
+**Đề xuất vào hàng ôn (S13):** origin `read-aloud`, Long bấm từng câu, sửa được; tình huống trên thẻ = "Đọc to: <tên bài>" (cấp 1) hoặc tên đề; câu do AI sửa mang nhãn "AI gợi ý".

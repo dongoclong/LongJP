@@ -1,0 +1,163 @@
+# Câu hỏi JLPT N5 – 文字・語彙 (specs.md S10, S19 "Chi tiết (g)"): 文脈規定, 言い換え類義.
+# Do agent soạn (source: ai-draft, reviewed: false) – không chép đề thi, sách hay website luyện thi. Chưa duyệt thì không vào bài test (S10).
+# `word` lấy đúng form + reading trong content/syllabus (checklist), dùng cho S10.1 (câu sai → thẻ nghĩa đến hạn).
+# Lời giải nói theo nội dung lựa chọn, không theo số thứ tự (đề xáo lựa chọn). answer: số thứ tự lựa chọn đúng, từ 1.
+
+# --- 文脈規定 (chọn từ điền vào chỗ trống) ----------------------------------------
+
+- id: q:n5-bunmyaku-mado
+  type: 文脈規定
+  jlptLevel: N5
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "窓", reading: "まど" }
+  sentenceJa: "あついですから、（　）を　あけて　ください。"
+  choices: ["いす", "まど", "ペン", "さら"]
+  answer: 2
+  explanationVi: "Nóng nên nhờ mở cửa sổ: まどを あけます. いす (ghế), ペン (bút), さら (đĩa) không đi với あけます."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n5-bunmyaku-kariru
+  type: 文脈規定
+  jlptLevel: N5
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "借りる", reading: "かりる" }
+  sentenceJa: "としょかんで　本を　三さつ　（　）。"
+  choices: ["はいりました", "のりました", "かりました", "あびました"]
+  answer: 3
+  explanationVi: "Mượn sách ở thư viện: 本を かります. はいります (vào), のります (lên xe) đi với に; あびます (tắm) đi với シャワー."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n5-bunmyaku-sanpo
+  type: 文脈規定
+  jlptLevel: N5
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "散歩", reading: "さんぽ" }
+  sentenceJa: "てんきが　いいですから、こうえんを　（　）しませんか。"
+  choices: ["せんたく", "りょうり", "けっこん", "さんぽ"]
+  answer: 4
+  explanationVi: "Trời đẹp → rủ đi dạo công viên: こうえんを さんぽします. せんたく (giặt), りょうり (nấu ăn), けっこん (kết hôn) không đi với こうえんを."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n5-bunmyaku-hiku
+  type: 文脈規定
+  jlptLevel: N5
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "弾く", reading: "ひく" }
+  sentenceJa: "あねは　まいばん　ピアノを　（　）。"
+  choices: ["ひきます", "うたいます", "ふきます", "かぶります"]
+  answer: 1
+  explanationVi: "Chơi đàn dùng phím/dây: ひきます. うたいます (hát) đi với うた; ふきます (thổi) dùng cho kèn, sáo; かぶります (đội) đi với ぼうし."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n5-bunmyaku-tsumetai
+  type: 文脈規定
+  jlptLevel: N5
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "冷たい", reading: "つめたい" }
+  sentenceJa: "あついから、（　）　のみものが　ほしいです。"
+  choices: ["さむい", "つめたい", "すずしい", "ほそい"]
+  answer: 2
+  explanationVi: "Đồ vật, đồ uống lạnh → つめたい. さむい là trời lạnh, すずしい là trời mát, ほそい là thon/mảnh."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n5-bunmyaku-mai
+  type: 文脈規定
+  jlptLevel: N5
+  register: neutral
+  tracks: [jlpt]
+  grammar: g:counters
+  sentenceJa: "ゆうびんきょくで　きってを　五（　）　かいました。"
+  choices: ["まい", "ほん", "さつ", "だい"]
+  answer: 1
+  explanationVi: "Vật mỏng, dẹt (tem, giấy, áo) đếm bằng まい. ほん: vật dài; さつ: sách vở; だい: máy móc, xe."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n5-bunmyaku-deguchi
+  type: 文脈規定
+  jlptLevel: N5
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "出口", reading: "でぐち" }
+  sentenceJa: "えきの　北の　（　）を　出て、まっすぐ　行って　ください。"
+  choices: ["きっぷ", "ちず", "でぐち", "でんわ"]
+  answer: 3
+  explanationVi: "Ra khỏi ga theo cửa ra phía bắc: でぐち. きっぷ (vé), ちず (bản đồ), でんわ (điện thoại) không đi với ～を 出て."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n5-bunmyaku-komaru
+  type: 文脈規定
+  jlptLevel: N5
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "困る", reading: "こまる" }
+  sentenceJa: "さいふを　なくして、とても　（　）。"
+  choices: ["とまりました", "しまりました", "はじまりました", "こまりました"]
+  answer: 4
+  explanationVi: "Mất ví nên rất khổ sở/lúng túng: こまりました. Ba từ kia nghe giống nhưng nghĩa khác: とまる (dừng), しまる (đóng), はじまる (bắt đầu)."
+  source: ai-draft
+  reviewed: false
+
+# --- 言い換え類義 (chọn cách nói gần nghĩa) ----------------------------------------
+
+- id: q:n5-iikae-kitanai
+  type: 言い換え類義
+  jlptLevel: N5
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "汚い", reading: "きたない" }
+  sentenceJa: "この　へやは　[[きたないです]]。"
+  choices: ["きれいじゃ　ありません", "大きく　ありません", "あかるく　ありません", "しずかじゃ　ありません"]
+  answer: 1
+  explanationVi: "きたない (bẩn) = きれいじゃない (không sạch)."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n5-iikae-tsutomeru
+  type: 言い換え類義
+  jlptLevel: N5
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "勤める", reading: "つとめる" }
+  sentenceJa: "父は　ぎんこうに　[[つとめて　います]]。"
+  choices: ["お金を　かりて　います", "はたらきに　行って　います", "あるいて　行きます", "お金を　入れて　います"]
+  answer: 2
+  explanationVi: "ぎんこうに つとめて います = làm việc ở ngân hàng → hằng ngày đi làm ở ngân hàng. Ba câu kia là vay tiền, đi bộ đến, gửi tiền."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n5-iikae-yasashii
+  type: 言い換え類義
+  jlptLevel: N5
+  register: neutral
+  tracks: [jlpt]
+  sentenceJa: "この　しゅくだいは　[[やさしい]]です。"
+  choices: ["おもしろく　ない", "おおく　ない", "むずかしく　ない", "長く　ない"]
+  answer: 3
+  explanationVi: "やさしい ở đây là dễ = むずかしくない."
+  source: ai-draft
+  reviewed: false
+
+- id: q:n5-iikae-heta
+  type: 言い換え類義
+  jlptLevel: N5
+  register: neutral
+  tracks: [jlpt]
+  word: { form: "下手", reading: "へた" }
+  sentenceJa: "わたしは　うたが　[[へたです]]。"
+  choices: ["すきじゃ　ありません", "きらいじゃ　ありません", "げんきじゃ　ありません", "じょうずじゃ　ありません"]
+  answer: 4
+  explanationVi: "へた (kém) = じょうずじゃない (không giỏi). Không thích là すきじゃない – khác nghĩa."
+  source: ai-draft
+  reviewed: false

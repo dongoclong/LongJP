@@ -69,8 +69,8 @@ function fixture(): ContentFixture {
   };
 }
 
-function setup() {
-  const ctx = createTestContext(fixture());
+function setup(content = fixture()) {
+  const ctx = createTestContext(content);
   ctx.random = seededRandom(7);
   const app = createApp(loadConfig({}), { services: ctx });
   const call = async (method: string, path: string, body?: unknown) => {
@@ -79,7 +79,8 @@ function setup() {
       headers: { 'Content-Type': 'application/json' },
       body: body === undefined ? undefined : JSON.stringify(body),
     });
-    return { status: res.status, body: res.status === 204 ? null : await res.json() };
+    // biome-ignore lint/suspicious/noExplicitAny: response bodies are checked field by field
+    return { status: res.status, body: (res.status === 204 ? null : await res.json()) as any };
   };
   const mocks = async () => mocksResponseSchema.parse((await call('GET', '/tests/mocks')).body);
   const start = async (kind: string, level: string) => {
@@ -249,5 +250,169 @@ describe('mini mock paper (S19 h)', () => {
     const overview = mocksResponseSchema.parse((await call('GET', '/tests/mocks')).body);
     expect(level(overview, 'N4')?.mini.due).toBe(false);
     expect(level(overview, 'N4')?.mini.openTestId).toBe(second.id);
+  });
+});
+
+describe('exam date and reminders (S19 h2)', () => {
+  const HOUR = 3_600_000;
+  /** Enough reviewed questions for a full N4 paper. */
+  const FULL = {
+    文脈規定: 8,
+    言い換え類義: 4,
+    用法: 4,
+    文法形式の判断: 13,
+    文の組み立て: 4,
+    '聴解:課題理解': 8,
+    '聴解:ポイント理解': 7,
+    '聴解:発話表現': 5,
+    '聴解:即時応答': 8,
+  };
+  function fullFixture(): ContentFixture {
+    const base = fixture();
+    const example = mockBank({ 文章の文法: 1 })[0] as Record<string, unknown>;
+    const blanks = (example.data as { blanks: unknown[] }).blanks;
+    const words = [...Array(14).keys()].map((n) => `v:92000${String(n).padStart(2, '0')}`);
+    const passage = READING_CONTENT.passages?.[0] as Record<string, unknown>;
+    const copies = [1, 2, 3, 4].map((n) => ({
+      ...passage,
+      itemId: `p:copy-${n}`,
+      questions: (passage.questions as { id: string }[]).map((q) => ({ ...q, id: `${q.id}-${n}` })),
+    }));
+    const passageItem = (READING_CONTENT.items ?? []).find((x) => x.id === passage.itemId);
+    return {
+      ...base,
+      items: [
+        ...(base.items ?? []),
+        ...words.map((id, n) => item(id, 'vocab', `2-3-${n}`, { jlptLevel: 'N4' })),
+        ...copies.map((c) => ({ ...passageItem, id: c.itemId, sortKey: c.itemId })),
+      ] as ContentFixture['items'],
+      vocab: [
+        ...(base.vocab ?? []),
+        ...words.map((id, n) => vocabRow(id, `乙${n}`, 'かぶ')),
+      ] as ContentFixture['vocab'],
+      passages: [...(READING_CONTENT.passages ?? []), ...copies] as ContentFixture['passages'],
+      jlptQuestions: [
+        ...mockBank(FULL),
+        {
+          ...example,
+          id: 'q:cloze',
+          sortKey: '9',
+          data: { ...(example.data as object), blanks: [0, 1, 2, 3].map(() => blanks[0]) },
+        },
+      ] as ContentFixture['jlptQuestions'],
+    };
+  }
+  function fullSetup() {
+    const s = setup(fullFixture());
+    const start = Date.parse('2026-12-24T03:00:00.000Z');
+    let now = start;
+    s.ctx.now = () => new Date(now);
+    const pass = (ms: number) => {
+      now += ms;
+    };
+    const due = async () => (await s.call('GET', '/tests/due')).body.mock;
+    const setExam = (exam: unknown) => s.call('PUT', '/settings/tests', { exam });
+    return { ...s, pass, due, setExam };
+  }
+
+  it('saves, validates and forgets the exam date', async () => {
+    const { setExam, call, pass } = fullSetup();
+    expect((await setExam({ level: 'N4', date: '2026-12-23' })).status).toBe(400);
+    expect((await setExam({ level: 'N4', date: '2027-02-30' })).status).toBe(400);
+    const saved = await setExam({ level: 'N4', date: '2026-12-25' });
+    expect(saved.body.exam).toEqual({ level: 'N4', date: '2026-12-25' });
+    pass(48 * HOUR);
+    expect((await call('GET', '/settings/tests')).body.exam).toBeNull();
+    expect((await setExam(null)).body.exam).toBeNull();
+    expect((await call('PUT', '/settings/tests', { kanjiMinutes: 4 })).status).toBe(400);
+    const numbers = await call('PUT', '/settings/tests', {
+      kanjiIntervalDays: 2,
+      kanjiMinutes: 20,
+      quizMaxQuestions: 5,
+    });
+    expect(numbers.body).toMatchObject({
+      kanjiIntervalDays: 2,
+      kanjiMaxQuestions: 25,
+      kanjiMinutes: 20,
+      quizMaxQuestions: 5,
+      miniMockIntervalDays: 14,
+    });
+    expect((await call('GET', '/tests/due')).body.kanji.minutes).toBe(20);
+  });
+
+  it('asks for one mock: weekly full ones in the last 6 weeks, mini ones before', async () => {
+    const { setExam, due, call, pass } = fullSetup();
+    expect(await due()).toBeNull(); // nothing learned, no exam
+    await setExam({ level: 'N4', date: '2027-04-01' });
+    expect(await due()).toMatchObject({ kind: 'mini_mock', level: 'N4', daysToExam: null });
+
+    await setExam({ level: 'N4', date: '2027-02-04' }); // 42 days
+    expect(await due()).toMatchObject({ kind: 'full_mock', level: 'N4', daysToExam: 42 });
+    expect((await call('POST', '/tests/postpone', { kind: 'mock' })).body.mock).toBeNull();
+    pass(24 * HOUR);
+    expect(await due()).toMatchObject({ kind: 'full_mock', daysToExam: 41 });
+
+    const id = (await call('POST', '/tests', { kind: 'full_mock', level: 'N4' })).body.paper.id;
+    expect(await due()).toMatchObject({ kind: 'full_mock', openTestId: id });
+    await call('POST', `/tests/${id}/finish`);
+    // a full mock also covers the mini one
+    expect(await due()).toBeNull();
+    pass(7 * 24 * HOUR + 1);
+    expect(await due()).toMatchObject({ kind: 'full_mock', daysToExam: 34, openTestId: null });
+  });
+
+  it('runs a full mock part by part, each with its own clock', async () => {
+    const { call, pass } = fullSetup();
+    const minutes = (n: number) => n * 60_000;
+    const paperOf = (body: unknown) => {
+      const r = testResponseSchema.parse(body);
+      if (r.status !== 'open') throw new Error('not open');
+      return r.paper;
+    };
+    const left = (p: TestPaper, startedAt?: string | null) =>
+      Date.parse(p.deadline ?? '') - Date.parse(startedAt ?? '');
+
+    const first = paperOf((await call('POST', '/tests', { kind: 'full_mock', level: 'N4' })).body);
+    const id = first.id;
+    expect(first.sections?.map((s) => s.minutes)).toEqual([25, 55, 35]);
+    expect(first.sections?.[0]?.questionCount).toBe(28);
+    expect(left(first, first.sections?.[0]?.startedAt)).toBe(minutes(25));
+    expect(new Set(first.questions.map((q) => q.section))).toEqual(new Set(['文字・語彙']));
+
+    // a question of a later part cannot be answered yet
+    const later = await call('POST', `/tests/${id}/answers`, { position: 40, choice: 0 });
+    expect(later.status).toBe(409);
+    expect((later.body as { error: { code: string } }).error.code).toBe('TEST_SECTION_CLOSED');
+
+    // handing the part in locks it and stops the clock, however long the break is
+    const pause = paperOf((await call('POST', `/tests/${id}/section`, { action: 'finish' })).body);
+    expect(pause.deadline).toBeNull();
+    expect(pause.questions).toEqual([]);
+    expect((await call('POST', `/tests/${id}/answers`, { position: 0, choice: 0 })).status).toBe(
+      409,
+    );
+    pass(5 * HOUR);
+    const second = paperOf((await call('POST', `/tests/${id}/section`, { action: 'start' })).body);
+    expect(left(second, second.sections?.[1]?.startedAt)).toBe(minutes(55));
+    expect(new Set(second.questions.map((q) => q.section))).toEqual(new Set(['文法・読解']));
+
+    // time up: only this part is locked, the paper stays open
+    pass(minutes(56));
+    const late = await call('POST', `/tests/${id}/answers`, {
+      position: second.questions[0]?.position,
+      choice: 0,
+    });
+    expect((late.body as { error: { code: string } }).error.code).toBe('TEST_TIME_UP');
+    const waiting = paperOf((await call('GET', `/tests/${id}`)).body);
+    expect(waiting.sections?.[1]?.finishedAt).toBe(second.deadline);
+    expect(waiting.sections?.[2]?.startedAt).toBeNull();
+
+    // the last part hands the paper in
+    await call('POST', `/tests/${id}/section`, { action: 'start' });
+    pass(minutes(36));
+    const done = testResponseSchema.parse((await call('GET', `/tests/${id}`)).body);
+    if (done.status !== 'finished') throw new Error('not finished');
+    expect(done.result.questions).toHaveLength(done.result.score.total);
+    expect(done.result.score.jlpt).toMatchObject({ level: 'N4', mini: false });
   });
 });

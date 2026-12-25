@@ -246,6 +246,7 @@ REST + JSON, prefix `/api`. Server là nguồn chấm điểm cuối cùng (FE c
 |---|---|---|
 | GET | `/api/dashboard` | Số lesson, số review đến hạn, tiến độ theo cấp, rule yếu, mẹo hôm nay |
 | GET | `/api/culture`, `/api/culture/:id` | Danh sách / chi tiết câu chuyện văn hóa |
+| POST | `/api/culture/:id/read` | Ghi đã đọc |
 | GET | `/api/lessons/next?limit=` | Lô lesson tiếp theo (nhóm theo rule) |
 | POST | `/api/lessons/complete` | Đánh dấu item đã học, tạo card |
 | GET | `/api/reviews/due?limit=` | Card đến hạn |
@@ -257,16 +258,23 @@ REST + JSON, prefix `/api`. Server là nguồn chấm điểm cuối cùng (FE c
 | GET | `/api/items/:id`, `/api/rules/:id` | Chi tiết |
 | POST | `/api/items/:id/unlock` | "Học vượt" (specs S1.3): `locked → available`, `unlocked_reason = manual` |
 | GET | `/api/curriculum?level=`, `/api/curriculum/lessons/:id` | Giáo trình theo bài (specs S17) |
+| GET/POST | `/api/curriculum/brse` · `/api/curriculum/brse/:tag/unlock` | Từ IT theo giai đoạn, "Mở khóa cả nhóm" |
 | GET | `/api/search?q=` | Tra từ điển (FTS5) |
 | POST | `/api/mining/parse` | Tách từ văn bản dán vào, đánh dấu từ đã biết |
 | POST | `/api/mining/add` | Thêm từ vào hàng đợi lesson |
 | GET | `/api/stats/*` | Thống kê theo rule/kỹ năng/cấp, độ phủ giáo trình |
 | GET | `/api/tests/due` | Bài kiểm tra đến hạn (quiz cuối buổi, test kanji, thi thử) |
 | POST | `/api/tests` · `/api/tests/:id/answers` · `/api/tests/:id/finish` | Tạo đề, nộp từng câu, chấm + tính điểm ước tính |
-| POST | `/api/tests/:id/postpone` | "Để mai" (hoãn 1 ngày) |
+| POST | `/api/tests/postpone` | "Để mai" (test kanji hoặc thi thử, hoãn 1 ngày) |
+| POST | `/api/tests/:id/section` | Thi thử đầy đủ: khóa phần đang làm / bắt đầu phần sau |
+| GET | `/api/tests/history` | 10 lần gần nhất mỗi loại bài (xu hướng) |
+| GET/PUT | `/api/settings/tests` | Ngày thi, tham số test (specs S12) |
 | GET | `/api/streak` | Streak, vé 有給, cấp bậc, giai đoạn Ryū-chan |
 | POST | `/api/speaking/sessions` · `/api/speaking/sessions/:id/turn` · `/api/speaking/sessions/:id/finish` | Nói với AI |
-| POST | `/api/read-aloud/attempts` | Nộp bản ghi + transcript, nhận điểm/nhận xét |
+| GET | `/api/read-aloud` · `/api/read-aloud/text?id=&level=` | Đọc to (specs S21): danh sách bài + xu hướng; một bài chia câu, có cách đọc |
+| POST | `/api/read-aloud/attempts` · `/api/read-aloud/attempts/:id/self-grade` · `/api/read-aloud/attempts/:id/phrases` | Nộp transcript + thời gian, nhận điểm/nhận xét; tự chấm checklist; thêm một câu vào hàng ôn |
+| PUT/GET | `/api/read-aloud/attempts/:id/recording/:part` | Lưu / nghe lại bản ghi (mỗi câu một file ở `data/recordings/<id>/`) |
+| GET/PUT/DELETE | `/api/read-aloud/recordings` | Dung lượng, số lần giữ mỗi bài, xóa hết |
 | POST | `/api/shadowing/logs`, `/api/real-talk` | Ghi tự đánh giá shadowing, ghi buổi nói thật |
 | POST | `/api/ai/grade`, `/api/ai/roleplay` | Chấm câu tự do, nhập vai (stream) |
 | GET/PUT | `/api/settings` | Cài đặt |
@@ -307,7 +315,7 @@ Bổ sung ở M6 phần 2: `/api/writing` – `GET /summary`, `GET /next?kind=`,
 | `TtsProvider` (FE) | Web Speech API, giọng ja-JP của hệ điều hành (macOS: Kyoko/Otoya) | Sinh trước file audio bằng engine TTS chạy local, cache theo `audio_key` |
 | `NotificationChannel` (BE) | Telegram (grammY) – gửi tin, nhận lệnh, nút bấm inline | Kênh khác nếu cần (email, Discord) |
 | `PronunciationProvider` (BE, tùy chọn) | Không có – Read-aloud cấp 1 chỉ dùng so khớp chữ + tốc độ | Azure Speech Pronunciation Assessment (có hỗ trợ tiếng Nhật; tính phí như speech-to-text). Bật bằng `PRONUNCIATION_PROVIDER=azure` + key |
-| `Recorder` (FE) | `MediaRecorder` ghi âm bài đọc, gửi lên server lưu ở `data/recordings/` (giữ N bản gần nhất mỗi bài, cấu hình được) | – |
+| `Recorder` (FE) | `MediaRecorder` ghi âm bài đọc, gửi lên server lưu ở `data/recordings/<id lần làm>/` (mỗi câu một file; giữ N lần gần nhất mỗi bài, cấu hình được – specs S21) | – |
 | `SttProvider` (FE) | Nhận dạng giọng nói của trình duyệt (Web Speech `SpeechRecognition`, `lang=ja-JP`) – chạy tốt trên Chrome/Edge; âm thanh được gửi lên dịch vụ của trình duyệt | Engine nhận dạng chạy local, hoặc API nhận dạng có trả phí nếu cần chính xác hơn |
 | `AiProvider` (BE) | Anthropic API, model cấu hình qua env | Đổi model/nhà cung cấp; tắt hẳn khi `AI_ENABLED=false` |
 | `Tokenizer` (BE) | kuromoji | Engine tách từ khác nếu kuromoji không đủ chính xác |

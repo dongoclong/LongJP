@@ -96,6 +96,8 @@ export const EXERCISE_KINDS = [
   'roleplay',
 ] as const;
 export type ExerciseKind = (typeof EXERCISE_KINDS)[number];
+/** Kinds in content/exercises: `present` is spoken, not written – Read-aloud level 3 (specs.md S21). */
+export type ContentExerciseKind = ExerciseKind | 'present';
 
 /** specs.md S5 – `core` cards decide when an item is solid (S1.2). */
 export const CARD_TYPES = {
@@ -199,6 +201,18 @@ export const WEAK_RULE_WINDOW_DAYS = 7;
 export const CONTENT_SOURCES = ['own', 'ai-draft', 'import'] as const;
 
 /** Learning defaults – specs.md S12. Long can change them in Settings (`settings` table, same keys). */
+/** Project stages of the IT words (content/brse/terms.yaml, specs.md S17, S19), in order. */
+export const BRSE_STAGES = [
+  'stage-proposal',
+  'stage-requirements',
+  'stage-design',
+  'stage-development',
+  'stage-test',
+  'stage-release',
+  'stage-management',
+] as const;
+export type BrseStage = (typeof BRSE_STAGES)[number];
+
 export const LEARNING_DEFAULTS = {
   /** S1.1 – a card is solid at state Review with stability ≥ this many days (3–21). */
   unlockStabilityDays: 7,

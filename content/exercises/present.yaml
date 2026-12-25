@@ -1,0 +1,244 @@
+# Trình bày theo tình huống – Đọc to cấp 3 (business 9.2, specs S21). Do agent soạn (source: ai-draft) 2026-12-24, CHỜ LONG DUYỆT.
+# Long thấy promptVi, 1 phút chuẩn bị với facts + checklist, rồi nói 1–2 phút. modelAnswers = một bài nói mẫu (chỉ là ví dụ).
+# Tên, ngày, số liệu đều hư cấu, không lấy từ dự án hay tài liệu khách hàng.
+# Khi duyệt: tiếng Nhật có tự nhiên khi NÓI không, kính ngữ đúng với khách không, facts và bài mẫu có khớp số liệu không.
+
+- id: x:present-weekly-progress
+  kind: present
+  jlptLevel: N3
+  tracks: [brse]
+  register: business-spoken
+  title: "Báo cáo tiến độ trong họp định kỳ"
+  promptVi: "Họp định kỳ hằng tuần với khách hàng. Đến lượt bạn báo cáo tiến độ của team."
+  facts:
+    - "Tiến độ chung 80%, chậm 5% so với kế hoạch"
+    - "Còn 2 bug (màn tìm kiếm, màn in hóa đơn), đã rõ nguyên nhân, thứ Tư sửa xong"
+    - "Rủi ro: chưa nhận được dữ liệu test từ khách"
+    - "Nhờ khách gửi dữ liệu trước thứ Năm; có dữ liệu thì ngày release không đổi"
+  checklist:
+    - "Nói kết luận trước (結論から): 80%, chậm 5%"
+    - "Lý do chậm và ngày sửa xong 2 bug"
+    - "Nêu rủi ro thiếu dữ liệu test và ảnh hưởng"
+    - "Nhờ khách một việc cụ thể, có hạn"
+    - "Kính ngữ đúng với khách hàng"
+  modelAnswers:
+    - |
+      お疲れ様です。今週の進捗をご報告いたします。
+      結論から申し上げますと、全体の進捗は80パーセントで、予定より5パーセント遅れております。
+      遅れの理由は、検索画面と請求書の印刷画面で、不具合が1件ずつ見つかったためです。どちらも原因は分かっており、水曜日までに修正いたします。
+      次に、リスクが一つございます。テストで使うデータをまだいただいておりません。このままですと、来週のテスト開始に影響が出る可能性がございます。
+      お手数ですが、木曜日までにデータをお送りいただけますでしょうか。データをいただければ、リリース日は予定どおりで問題ございません。
+      報告は以上です。ご質問があればお願いいたします。
+  source: ai-draft
+  reviewed: false
+
+- id: x:present-bug-cause
+  kind: present
+  jlptLevel: N3
+  tracks: [brse]
+  register: business-spoken
+  title: "Giải thích nguyên nhân sự cố đăng nhập"
+  promptVi: "Hôm qua người dùng không đăng nhập được một lúc. Giải thích cho khách hàng nguyên nhân và cách phòng tránh."
+  facts:
+    - "Sự cố từ 14:00 đến 14:40 hôm qua (40 phút)"
+    - "Hiện đã bình thường, không mất dữ liệu"
+    - "Nguyên nhân: file cấu hình sai khi cập nhật server, sau đó không kiểm tra kỹ việc đăng nhập"
+    - "Phòng tránh: thêm bước kiểm tra cấu hình vào checklist release, luôn hai người cùng kiểm tra"
+  checklist:
+    - "Xin lỗi và nói tình trạng hiện tại trước"
+    - "Đúng thời gian xảy ra sự cố"
+    - "Nguyên nhân nói thẳng, dễ hiểu, không đổ lỗi"
+    - "Cách đã xử lý và cách phòng tránh cụ thể"
+    - "Kính ngữ đúng với khách hàng"
+  modelAnswers:
+    - |
+      昨日のログインの障害について、ご説明いたします。
+      はじめに、ご迷惑をおかけして、誠に申し訳ございませんでした。現在は復旧しており、データが失われたことはございません。
+      障害が発生していたのは、昨日の14時から14時40分までの40分間です。
+      原因は、サーバーを更新したときに、設定ファイルの内容が間違っていたことです。また、更新のあと、ログインできるかどうかの確認が足りませんでした。
+      対応としては、設定を元に戻し、14時40分に問題なくログインできることを確認いたしました。
+      再発防止策として、リリースのチェックリストに設定の確認を追加し、必ず二人で確認するようにいたします。
+      ご不明な点がございましたら、お知らせください。
+  source: ai-draft
+  reviewed: false
+
+- id: x:present-kickoff-intro
+  kind: present
+  jlptLevel: N3
+  tracks: [brse]
+  register: business-spoken
+  title: "Tự giới thiệu ở buổi kickoff"
+  promptVi: "Buổi kickoff dự án mới với khách hàng. Tự giới thiệu với vai trò BrSE và nói cách làm việc với team."
+  facts:
+    - "Vai trò: kỹ sư cầu nối giữa khách và team phát triển 6 người ở Việt Nam"
+    - "Kinh nghiệm: 5 năm backend, 1 năm làm dự án với khách Nhật"
+    - "Họp định kỳ 10:00 thứ Hai hằng tuần; câu hỏi gấp qua chat, trả lời trong ngày"
+    - "Mục tiêu: release tháng 3"
+  checklist:
+    - "Chào, tên và vai trò ngay từ đầu"
+    - "Kinh nghiệm ngắn gọn, có số năm"
+    - "Cách làm việc: lịch họp và cách liên lạc"
+    - "Kết bằng mục tiêu chung và lời nhờ giúp đỡ"
+    - "Khiêm nhường ngữ khi nói về mình (いたします・申します)"
+  modelAnswers:
+    - |
+      本日はお忙しい中、お時間をいただきありがとうございます。ブリッジエンジニアを担当いたします、ロンと申します。
+      私の役割は、皆様とベトナムの開発チーム6名の間に立って、仕様の確認や進捗のご報告をすることです。
+      これまで、バックエンドの開発を5年、日本のお客様のプロジェクトを1年経験してまいりました。
+      進め方ですが、毎週月曜日の10時に定例会議を行い、進捗と課題をご報告いたします。急ぎのご質問は、チャットでお送りください。その日のうちにお返事いたします。
+      日本語はまだ勉強中ですので、分かりにくいところがございましたら、遠慮なくおっしゃってください。
+      3月のリリースに向けて、チーム全員で頑張ります。どうぞよろしくお願いいたします。
+  source: ai-draft
+  reviewed: false
+
+- id: x:present-spec-change
+  kind: present
+  jlptLevel: N3
+  tracks: [brse]
+  register: business-spoken
+  title: "Giải thích ảnh hưởng của thay đổi spec"
+  promptVi: "Khách muốn thêm chức năng xuất PDF ở màn báo cáo. Giải thích ảnh hưởng tới lịch và đề xuất cách làm."
+  facts:
+    - "Làm được, cần thêm 5 ngày"
+    - "Nếu làm trong đợt này: release lùi từ 10/3 sang 17/3"
+    - "Đề xuất: 10/3 release như kế hoạch, 17/3 cập nhật thêm PDF"
+    - "Nếu khách bắt buộc có PDF ngày 10/3: phải xem lại thứ tự ưu tiên các chức năng khác"
+  checklist:
+    - "Kết luận trước: làm được nhưng thêm 5 ngày"
+    - "Đúng hai mốc ngày 10/3 và 17/3"
+    - "Đề xuất kèm lợi ích cho khách"
+    - "Kết bằng câu hỏi để khách chọn"
+    - "Kính ngữ đúng, không nói thẳng 'không được'"
+  modelAnswers:
+    - |
+      レポート画面にPDF出力を追加するというご要望について、ご説明いたします。
+      結論から申し上げますと、対応は可能ですが、追加で5日かかります。
+      今回のリリースに含める場合、リリース日を3月10日から3月17日に変更する必要がございます。
+      そこで、一つご提案がございます。まず予定どおり3月10日にリリースし、PDF出力は3月17日の更新で追加するという方法です。
+      この方法でしたら、3月10日からご利用いただけますし、PDF出力のテストにも十分な時間を取ることができます。
+      もし3月10日にPDF出力が必ず必要でしたら、ほかの機能の優先順位を一緒に見直したいと考えております。
+      どちらの方法がよろしいでしょうか。
+  source: ai-draft
+  reviewed: false
+
+- id: x:present-release-plan
+  kind: present
+  jlptLevel: N3
+  tracks: [brse]
+  register: business-spoken
+  title: "Trình bày kế hoạch ngày release"
+  promptVi: "Trình bày cho khách hàng trình tự làm việc trong đêm release và nhờ khách một việc."
+  facts:
+    - "Thứ Bảy 20/6, 22:00–24:00, hệ thống dừng, không đăng nhập được"
+    - "Xong việc: kiểm tra 3 chức năng đăng nhập, đặt hàng, thanh toán, rồi gửi email báo hoàn tất"
+    - "Nếu có vấn đề: quay về bản cũ trước 1:00 sáng"
+    - "Nhờ khách báo cho người dùng trước thứ Tư; bên mình soạn sẵn mẫu thông báo"
+  checklist:
+    - "Đúng ngày giờ và ảnh hưởng trong lúc dừng"
+    - "Trình tự rõ: trước – trong – sau"
+    - "Phương án khi có vấn đề, có mốc giờ"
+    - "Nhờ khách thông báo, có hạn"
+    - "Kính ngữ đúng với khách hàng"
+  modelAnswers:
+    - |
+      リリース当日の流れについて、ご説明いたします。
+      リリースは6月20日、土曜日の22時から24時に行います。この2時間はシステムを停止しますので、ログインができなくなります。
+      作業が終わりましたら、ログイン、注文、支払いの3つの機能を確認し、問題がなければ、完了のメールをお送りいたします。
+      万が一、問題が見つかった場合は、午前1時までに前のバージョンに戻します。日曜日の朝には、必ずお使いいただける状態にいたします。
+      最後に、一つお願いがございます。システムの停止について、水曜日までに利用者の皆様へお知らせいただけますでしょうか。お知らせの文章は、こちらで案を作ってお送りいたします。
+      説明は以上です。ご不明な点はございますか。
+  source: ai-draft
+  reviewed: false
+
+- id: x:present-delay-recovery
+  kind: present
+  jlptLevel: N2
+  tracks: [brse]
+  register: business-spoken
+  title: "Báo trễ tiến độ và đưa hai phương án"
+  promptVi: "Dự án trễ. Báo cáo cho khách hàng nguyên nhân, đưa hai phương án và nói bên mình khuyên chọn phương án nào."
+  facts:
+    - "Trễ 7 ngày; bên cung cấp API đổi spec giữa chừng nên phải làm lại phần kết nối (đã xong một nửa)"
+    - "Phương án A: thêm 1 kỹ sư từ tuần sau, kịp hạn 30/9, không tăng chi phí"
+    - "Phương án B: giữ nguyên team, lùi hạn sang 7/10"
+    - "Khuyên chọn A; người mới cần khoảng 2 ngày nhận bàn giao nên đầu tuần sau tiến độ tăng ít"
+    - "Cần khách quyết trong hôm nay"
+  checklist:
+    - "Kết luận trước: trễ 7 ngày, kèm lời xin lỗi"
+    - "Nguyên nhân và tình trạng hiện tại"
+    - "Hai phương án với đúng ngày và chi phí"
+    - "Nói rõ khuyên phương án nào, vì sao, và rủi ro của nó"
+    - "Nhờ khách quyết định, có hạn, kính ngữ đúng"
+  modelAnswers:
+    - |
+      スケジュールの遅れと今後の対応について、ご報告いたします。
+      結論から申し上げますと、現在、計画に対して7日遅れております。ご心配をおかけし、申し訳ございません。
+      主な原因は、連携先のAPIの仕様が開発の途中で変更され、連携部分を作り直す必要が生じたことです。作り直しは、すでに半分まで完了しております。
+      今後の進め方として、二つの案をご用意いたしました。
+      A案は、来週からエンジニアを1名増やし、当初の予定どおり9月30日に納品する案です。増員に伴う追加費用は発生いたしません。
+      B案は、現在の体制のまま進め、納期を10月7日に延ばす案です。
+      弊社といたしましては、納期を守ることを最優先に考え、A案をお勧めいたします。ただし、新しいメンバーへの引き継ぎに2日ほどかかりますので、来週の前半は進捗の伸びが小さくなる見込みです。
+      A案で進めてよろしいか、本日中にご判断いただけますと幸いです。
+  source: ai-draft
+  reviewed: false
+
+- id: x:present-performance-proposal
+  kind: present
+  jlptLevel: N2
+  tracks: [brse]
+  register: business-spoken
+  title: "Đề xuất cải thiện tốc độ màn danh sách"
+  promptVi: "Màn danh sách đơn hàng mở rất chậm. Đề xuất cách cải thiện cho khách hàng, nói cả điểm bất lợi."
+  facts:
+    - "Hiện tại: trên 100.000 đơn thì mất khoảng 8 giây mới hiện"
+    - "Đề xuất: thêm chỉ mục (索引) cho database và chia trang 50 dòng"
+    - "Đã thử ở môi trường kiểm chứng: còn khoảng 1 giây"
+    - "Cần 3 ngày làm; khi đưa lên thật phải dừng hệ thống khoảng 30 phút lúc nửa đêm"
+    - "Bất lợi: không xem được tất cả đơn trên một màn hình, cần thì xuất CSV"
+  checklist:
+    - "Nói đề xuất trước, rồi mới tới lý do"
+    - "Số liệu trước và sau: 8 giây → 1 giây"
+    - "Công việc cần làm và thời gian dừng hệ thống"
+    - "Nêu điểm bất lợi và cách thay thế"
+    - "Hỏi ý khách, kính ngữ đúng"
+  modelAnswers:
+    - |
+      注文一覧画面の表示速度について、改善案をご提案いたします。
+      ご提案の内容は、データベースに索引を追加し、一覧を1ページ50件ずつ表示する形に変更することです。
+      現在、注文が10万件を超えると、画面が表示されるまでに約8秒かかっております。検証環境でこの案を試したところ、約1秒まで短縮できることを確認いたしました。
+      必要な作業は3日間です。本番環境への反映には、深夜に30分ほど、システムを停止させていただく必要がございます。
+      一方で、注意点もございます。すべての注文を一つの画面でご覧いただくことはできなくなります。全件が必要な場合は、CSV出力をご利用いただく形になりますが、業務に支障はございませんでしょうか。
+      特に問題がなければ、来週中に対応を進めたいと考えております。ご検討のほど、よろしくお願いいたします。
+  source: ai-draft
+  reviewed: false
+
+- id: x:present-scope-talk
+  kind: present
+  jlptLevel: N2
+  tracks: [brse]
+  register: business-spoken
+  title: "Nói rõ phạm vi hợp đồng một cách khéo léo"
+  promptVi: "Khách nghĩ chức năng gửi SMS có trong đợt này, thực ra không có. Làm rõ mà không làm mất lòng, rồi đưa phương án."
+  facts:
+    - "Tài liệu yêu cầu hai bên thống nhất ngày 12/4 chỉ ghi thông báo qua email"
+    - "Cách 1: phát triển thêm SMS, 8 ngày công, khách trả phí dịch vụ hằng tháng"
+    - "Cách 2: thông báo đẩy trong app, 2 ngày công, kịp đưa vào đợt này"
+    - "Khuyên: bắt đầu bằng cách 2, xem hiệu quả rồi tính SMS"
+    - "Cần khách trả lời trước thứ Sáu"
+  checklist:
+    - "Nói rõ SMS không nằm trong phạm vi, có căn cứ (tài liệu ngày 12/4)"
+    - "Thể hiện hiểu mong muốn của khách"
+    - "Hai cách với đúng số ngày công và chi phí"
+    - "Khuyên một cách, có lý do"
+    - "Lịch sự nhưng rõ ràng, có hạn trả lời"
+  modelAnswers:
+    - |
+      SMS通知の機能について、認識を合わせるためにお時間をいただきました。
+      結論から申し上げますと、SMS通知は今回の開発範囲には含まれておりません。4月12日に合意した要件定義書では、通知の方法はメールのみとなっております。
+      とはいえ、利用者の方にすぐ気づいていただきたいというご要望は、十分に理解しております。そこで、二つの方法をご提案いたします。
+      一つ目は、SMS通知を追加で開発する方法です。作業に8日かかるほか、SMSサービスの月額費用をご負担いただくことになります。
+      二つ目は、アプリのプッシュ通知で代用する方法です。こちらは2日で対応でき、今回のリリースに含めることが可能です。
+      費用とスケジュールを考えますと、まず二つ目の方法で始め、効果を見てからSMSを検討するのが現実的ではないかと考えております。
+      恐れ入りますが、金曜日までに、どちらで進めるかをお知らせいただけますでしょうか。
+  source: ai-draft
+  reviewed: false

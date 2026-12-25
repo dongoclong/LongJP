@@ -71,3 +71,15 @@ export const roleplayReviewSchema = z.object({
   register_ok: z.boolean(),
 });
 export type RoleplayReview = z.infer<typeof roleplayReviewSchema>;
+
+/** Review of a spoken explanation or presentation (specs.md S21 levels 2–3). */
+export const spokenReviewSchema = z.object({
+  summary_vi: z.string(),
+  /** One entry per checklist point, in order: covered or not, and why. */
+  points: z.array(z.object({ ok: z.boolean(), note_vi: z.string() })),
+  issues: z.array(issue),
+  /** Sentences that could be said more naturally (Japanese talks only). */
+  better: z.array(z.object({ original: z.string(), suggestion_ja: z.string() })),
+  register_ok: z.boolean(),
+});
+export type SpokenReview = z.infer<typeof spokenReviewSchema>;

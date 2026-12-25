@@ -1,8 +1,8 @@
 # Đọc hiểu N5 (specs.md S18 G2, roadmap M6b B8).
-# Toàn bộ là NHÁP do agent soạn (source: ai-draft, reviewed: false): đoạn văn, câu hỏi, tóm tắt đều tự soạn,
+# Do agent soạn (source: ai-draft), Claude đọc soát và duyệt thay Long 2026-12-24 (Long giao): đoạn văn, câu hỏi, tóm tắt đều tự soạn,
 # không chép đề thi hay sách. Tên người, công ty, địa điểm là hư cấu.
-# Long đọc lại (từ vựng/ngữ pháp có vượt N5 không, đáp án có đúng một cách hiểu không) rồi đổi
-# reviewed: true – chưa duyệt thì màn Đọc hiểu không hiện bài (S8.2).
+# Tiêu chí khi soát (từ vựng/ngữ pháp có vượt N5 không, đáp án có đúng một cách hiểu không) –
+# bài mới thêm để reviewed: false, chưa duyệt thì màn Đọc hiểu không hiện bài (S8.2).
 # answer: số thứ tự lựa chọn đúng, bắt đầu từ 1.
 
 - id: rd:n5-office-memo
@@ -30,7 +30,7 @@
       choices: ["ひるごはん", "のみもの", "かさ", "なにも　もって　いきません"]
       answer: 2
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: rd:n5-new-colleague
   kind: reading
@@ -51,10 +51,10 @@
       answer: 3
     - id: rd:n5-new-colleague#q2
       promptJa: "グエンさんに　ついて　ただしい　ものは　どれですか。"
-      choices: ["にほんごが　とても　じょうずです", "まいにち　にほんごを　べんきょうして　います", "きのうから　この　かいしゃで　はたらいて　います", "しゅみは　テニスです"]
-      answer: 2
+      choices: ["にほんごが　とても　じょうずです", "きのうから　この　かいしゃで　はたらいて　います", "しゅみは　テニスです", "まいにち　にほんごを　べんきょうして　います"]
+      answer: 4
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: rd:n5-closed-day
   kind: reading
@@ -80,7 +80,7 @@
       choices: ["月よう日だけ", "日よう日だけ", "月よう日と　日よう日", "土よう日と　日よう日"]
       answer: 3
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: rd:n5-chat-late
   kind: reading
@@ -96,14 +96,14 @@
   questions:
     - id: rd:n5-chat-late#q1
       promptJa: "たなかさんは　どうして　おそく　なりますか。"
-      choices: ["あさ　おきるのが　おそかったから", "でんしゃが　おくれて　いるから", "びょうきだから", "しりょうを　コピーするから"]
-      answer: 2
+      choices: ["あさ　おきるのが　おそかったから", "びょうきだから", "しりょうを　コピーするから", "でんしゃが　おくれて　いるから"]
+      answer: 4
     - id: rd:n5-chat-late#q2
       promptJa: "しりょうを　コピーするのは　だれですか。"
-      choices: ["たなかさん", "すずきさん", "たなかさんと　すずきさん", "かいぎの　ひと"]
-      answer: 2
+      choices: ["すずきさん", "たなかさん", "たなかさんと　すずきさん", "かいぎの　ひと"]
+      answer: 1
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: rd:n5-weekend
   kind: reading
@@ -124,7 +124,67 @@
       answer: 2
     - id: rd:n5-weekend#q2
       promptJa: "かえりは　どうでしたか。"
-      choices: ["みちが　すいて　いました", "でんしゃで　かえりました", "みちが　こんで　いました", "あめが　ふりました"]
+      choices: ["みちが　こんで　いました", "みちが　すいて　いました", "でんしゃで　かえりました", "あめが　ふりました"]
+      answer: 1
+  source: ai-draft
+  reviewed: true
+
+# --- Bài soạn thêm cho đề thi thử (M9, reviewed: false – chờ duyệt) ---
+
+- id: rd:n5-info-library
+  kind: reading
+  jlptLevel: N5
+  tracks: [jlpt, life]
+  register: neutral
+  ja: |
+    みどりまち　としょかんの　あんない
+
+    ・月よう日：休み
+    ・火よう日～金よう日：午前　九時～午後　七時
+    ・土よう日と　日よう日：午前　九時～午後　五時
+
+    ・本は　一人　五さつまで　かりる　ことが　できます。
+    ・本は　二週間　かりる　ことが　できます。
+    ・CDは　一人　二まいまでです。一週間　かりる　ことが　できます。
+    ・はじめて　かりる　人は、カードを　つくります。パスポートか　学生しょうを　もって　きて　ください。
+  vi: "Bảng hướng dẫn thư viện (tìm thông tin): nghỉ thứ Hai; thứ Ba–Sáu 9:00–19:00; thứ Bảy, Chủ nhật 9:00–17:00. Sách mượn tối đa 5 quyển trong 2 tuần, CD 2 đĩa trong 1 tuần; lần đầu làm thẻ, mang hộ chiếu hoặc thẻ sinh viên."
+  questions:
+    - id: rd:n5-info-library#q1
+      promptJa: "アンさんは　しごとの　あとで、午後　六時に　としょかんへ　行きたいです。いつ　行く　ことが　できますか。"
+      choices: ["月よう日", "水よう日", "土よう日", "日よう日"]
+      answer: 2
+    - id: rd:n5-info-library#q2
+      promptJa: "CDは　何日　かりる　ことが　できますか。"
+      choices: ["二日", "五日", "十四日", "七日"]
+      answer: 4
+  source: ai-draft
+  reviewed: false
+
+- id: rd:n5-info-class
+  kind: reading
+  jlptLevel: N5
+  tracks: [jlpt, life]
+  register: neutral
+  ja: |
+    スポーツセンター　はるの　クラス
+
+    ・テニス：火よう日　午前　十時～十一時（一かい　八百円）
+    ・すいえい：水よう日　午後　七時～八時（一かい　六百円）
+    ・ダンス：金よう日　午後　六時半～八時（一かい　千円）
+    ・子どもすいえい：土よう日　午前　九時～十時（一かい　五百円）
+
+    ・子どもすいえいは　六さいから　十二さいまでの　子どもの　クラスです。
+    ・はじめての　日は　お金が　いりません。
+    ・クラスに　入りたい　人は、でんわを　して　ください。
+  vi: "Bảng lớp học mùa xuân của trung tâm thể thao (tìm thông tin): tennis, bơi, nhảy, bơi trẻ em – thứ, giờ, giá mỗi buổi. Buổi đầu miễn phí, đăng ký bằng điện thoại."
+  questions:
+    - id: rd:n5-info-class#q1
+      promptJa: "リンさんは　かいしゃいんです。しごとは　午後　六時に　おわります。一かい　八百円より　やすい　クラスに　行きたいです。どの　クラスが　いいですか。"
+      choices: ["すいえい", "テニス", "ダンス", "子どもすいえい"]
+      answer: 1
+    - id: rd:n5-info-class#q2
+      promptJa: "はじめて　ダンスの　クラスに　行く　日は、お金が　いくら　いりますか。"
+      choices: ["五百円", "八百円", "いりません", "千円"]
       answer: 3
   source: ai-draft
   reviewed: false

@@ -163,6 +163,7 @@ function wordQuestions(
   type: '漢字読み' | '表記',
   count: number,
   used: Set<string>,
+  section: MockSection,
 ): PaperQuestion[] {
   const i = contentSchema.items;
   const v = contentSchema.vocab;
@@ -187,7 +188,7 @@ function wordQuestions(
     const q = vocabQuestion(ctx, w.id, type, lookalikes);
     if (!q) continue;
     used.add(w.id);
-    out.push({ itemId: w.id, question: { ...q, section: '文字・語彙' } });
+    out.push({ itemId: w.id, question: { ...q, section } });
   }
   return out;
 }
@@ -198,6 +199,7 @@ function readingQuestions(
   level: MockLevel,
   count: number,
   uses: Map<string, number>,
+  section: MockSection,
 ): PaperQuestion[] {
   const passages = byUsage(
     reviewedPassages(ctx).filter((p) => p.jlptLevel === level && p.questions.length > 0),
@@ -214,7 +216,7 @@ function readingQuestions(
         question: {
           questionType: '読解',
           prompt: null,
-          section: '文法・読解',
+          section,
           textJa: q.promptJa,
           passage: { key: p.id, title: null, text: p.ja },
           choices: q.choices,
@@ -245,9 +247,9 @@ export function buildMockPaper(ctx: ServiceContext, level: MockLevel, kind: Mock
     for (const part of plan.parts) {
       let got: PaperQuestion[];
       if (part.type === '漢字読み' || part.type === '表記') {
-        got = wordQuestions(ctx, level, part.type, part.count, usedWords);
+        got = wordQuestions(ctx, level, part.type, part.count, usedWords, plan.section);
       } else if (part.type === '読解') {
-        got = readingQuestions(ctx, level, part.count, uses);
+        got = readingQuestions(ctx, level, part.count, uses, plan.section);
       } else {
         const rows = byUsage(
           bank.filter((r) => partMatches(r, part)),

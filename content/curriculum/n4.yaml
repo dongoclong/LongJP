@@ -197,7 +197,7 @@ lessons:
       - { form: "ガス", reading: "ガス" }
       - { form: "ガソリン", reading: "ガソリン" }
       - { form: "ガソリンスタンド", reading: "ガソリンスタンド" }
-      - { form: "固い", reading: "かたい" }
+      - { form: "堅い", reading: "かたい" }
       - { form: "形", reading: "かたち" }
       - { form: "片付ける", reading: "かたづける" }
       - { form: "課長", reading: "かちょう" }
@@ -218,6 +218,8 @@ lessons:
       - { form: "以上", reading: "いじょう" }
       - { form: "一度", reading: "いちど" }
       - { form: "以内", reading: "いない" }
+      - { form: "金持ち", reading: "かねもち" }
+      - { form: "お金持ち", reading: "おかねもち" }
       - { form: "気持ち", reading: "きもち" }
       - { form: "公務員", reading: "こうむいん" }
       - { form: "今度", reading: "こんど" }
@@ -441,6 +443,7 @@ lessons:
     vocab:
       - { form: "住所", reading: "じゅうしょ" }
       - { form: "人口", reading: "じんこう" }
+      - { form: "真ん中", reading: "まんなか" }
       - { form: "小説", reading: "しょうせつ" }
       - { form: "将来", reading: "しょうらい" }
       - { form: "女性", reading: "じょせい" }

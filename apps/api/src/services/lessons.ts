@@ -53,7 +53,7 @@ function progressMap(ctx: ServiceContext) {
  * Available items in lesson order, deferred ones (S2) last-resort only. An item Long unlocked
  * himself ("học vượt" S1.3, or picked in Mining S8.3) is never deferred – he asked for it.
  */
-export function lessonQueue(ctx: ServiceContext, lessonId?: string): string[] {
+export function lessonQueue(ctx: ServiceContext, lessonId?: string, stage?: string): string[] {
   const status = progressMap(ctx);
   const manual = new Set(
     ctx.user
@@ -70,6 +70,8 @@ export function lessonQueue(ctx: ServiceContext, lessonId?: string): string[] {
     .filter((i) => status.get(i.id) === 'available')
     // "Học bài này" (S17): only the items of that lesson
     .filter((i) => !lessonId || ctx.index.lessonOf.get(i.id) === lessonId)
+    // "Học nhóm này" (S17): only the IT words of that project stage
+    .filter((i) => !stage || ctx.index.stageOf.get(i.id) === stage)
     .sort((a, b) => (a.sortKey < b.sortKey ? -1 : a.sortKey > b.sortKey ? 1 : 0));
   const ready = available.filter(
     (i) =>
@@ -128,11 +130,17 @@ export function headBatch(ctx: ServiceContext, queue = lessonQueue(ctx)): Lesson
   return { ruleId: teachRule, itemIds, newCards: cardCount(ctx, itemIds) };
 }
 
-export function nextLesson(ctx: ServiceContext, lessonId?: string): NextLesson {
+/** A stage is one subject: its words come together, whatever lesson or rule they belong to. */
+function stageBatch(ctx: ServiceContext, queue: string[]): LessonBatch | null {
+  const itemIds = queue.slice(0, getLearningSettings(ctx).lessonBatchSize);
+  return itemIds.length > 0 ? { ruleId: null, itemIds, newCards: cardCount(ctx, itemIds) } : null;
+}
+
+export function nextLesson(ctx: ServiceContext, lessonId?: string, stage?: string): NextLesson {
   syncItemProgress(ctx);
-  const queue = lessonQueue(ctx, lessonId);
+  const queue = lessonQueue(ctx, lessonId, stage);
   const quota = newCardQuota(ctx);
-  const batch = headBatch(ctx, queue);
+  const batch = stage ? stageBatch(ctx, queue) : headBatch(ctx, queue);
   const base = { quota, available: queue.length };
   if (!batch) return { ...base, batch: null, reason: 'empty' };
   if (batch.newCards <= quota.remaining) return { ...base, batch, reason: null };

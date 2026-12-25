@@ -5,6 +5,13 @@ CREATE TABLE `build_info` (
 	`value` text NOT NULL
 );
 
+CREATE TABLE `content_migrations` (
+	`migration_id` text NOT NULL,
+	`from_id` text NOT NULL,
+	`to_id` text NOT NULL,
+	PRIMARY KEY(`migration_id`, `from_id`)
+);
+
 CREATE TABLE `culture_stories` (
 	`item_id` text PRIMARY KEY NOT NULL,
 	`topic` text NOT NULL,
