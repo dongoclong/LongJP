@@ -1,5 +1,6 @@
 # Đọc hiểu N3 (specs.md S18 G2, S19 "Chi tiết (h)").
-# Do agent soạn (source: ai-draft, reviewed: false): đoạn văn, câu hỏi, tóm tắt đều tự soạn, không chép đề thi hay sách.
+# Claude đọc soát và duyệt thay Long 2026-12-28 (Long giao trong chat).
+# Do agent soạn (source: ai-draft): đoạn văn, câu hỏi, tóm tắt đều tự soạn, không chép đề thi hay sách.
 # Tên người, công ty, địa điểm là hư cấu. Chưa duyệt thì màn Đọc hiểu và đề thi thử không lấy bài (S8.2).
 # answer: số thứ tự lựa chọn đúng, bắt đầu từ 1.
 
@@ -22,7 +23,7 @@
       choices: ["今日中にミンさんに返事をする", "何も連絡しないで、十一時半に会社の一階へ行く", "十二時に駅の反対側の店へ行く", "店に電話して予約をする"]
       answer: 2
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: rd:n3-short-memo-habit
   kind: reading
@@ -40,7 +41,7 @@
       choices: ["あとで読み返して、全部使うから", "スマートフォンの使い方がよくわからないから", "書けば安心して忘れることができ、仕事に集中できるから", "大切なことを長く覚えておきたいから"]
       answer: 3
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: rd:n3-short-notice-elevator
   kind: reading
@@ -65,7 +66,7 @@
       choices: ["手伝いが必要な人は、十四日までに管理室に知らせる", "点検の日は、一日中エレベーターが使えない", "点検が終わっても、三時まではエレベーターが使えない", "お年寄りだけは、点検の間もエレベーターを使ってもいい"]
       answer: 1
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: rd:n3-short-mail-estimate
   kind: reading
@@ -87,7 +88,7 @@
       choices: ["メールを送る機能が必要かどうか", "別のシステムを直してもいいかどうか", "ボタンをどこに追加するか", "変更を二回に分けるか、一度に行うか"]
       answer: 4
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: rd:n3-mid-walking-meeting
   kind: reading
@@ -114,7 +115,7 @@
       choices: ["会議の目的によって、合う場所は違う", "すべての会議を歩きながらするべきだ", "歩く会議は、人数が多いほうがいい", "数字を確認する会議も、公園でしたほうがいい"]
       answer: 1
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: rd:n3-mid-secondhand
   kind: reading
@@ -141,7 +142,7 @@
       choices: ["安い物をたくさん買うようになった", "長く使える物を選んで買うようになった", "物をほとんど買わなくなった", "必要がない物をすぐに捨てるようになった"]
       answer: 2
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: rd:n3-long-language-mistakes
   kind: reading
@@ -174,7 +175,7 @@
       choices: ["言葉は、完全でなくても使っているうちに上手になる", "正しい日本語が話せるまで、会議では話さないほうがいい", "言葉の勉強より、仕事の知識のほうが大切だ", "試験に合格すれば、会議で話せるようになる"]
       answer: 1
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: rd:n3-info-volunteer
   kind: reading
@@ -211,7 +212,7 @@
       choices: ["二千円", "五百円", "二千五百円", "三千円"]
       answer: 3
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: rd:n3-info-recycle
   kind: reading
@@ -238,4 +239,4 @@
       choices: ["管理室に知らせて、一階のコーナーに置く", "シールを買って、裏の入り口の横に置く", "市の電話センターに相談する", "水曜日の朝八時までに、部屋の前に出す"]
       answer: 1
   source: ai-draft
-  reviewed: false
+  reviewed: true
