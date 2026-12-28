@@ -6,15 +6,25 @@
 
 ## Đang làm
 
-- **Milestone:** **M9 – Hoàn thiện** code xong trên `m9-finish` (E1–E6), kèm duyệt nội dung nháp cũ (D1–D7) và dữ liệu N2 (E7). M8 đã merge (PR #27, 2026-12-24).
-- **Long giao 2026-12-24:** "bạn đứng làm giáo viên tiếng nhật rồi xem sửa xong tự duyệt => sau đó làm M9 đi" → Claude **được phép** soát, sửa và đặt `reviewed: true` thay Long cho nội dung `ai-draft` hiện có (giữ `source: ai-draft`; đầu file ghi "Claude duyệt thay Long 2026-12-24"). Phải **đọc từng mục**, mục nào không chắc thì để `false` và liệt kê cho Long.
-- **Branch:** `m9-finish` – một PR, mỗi file/mục một commit.
-- **Bước đang làm:** không có – chờ Long mở PR `m9-finish` → `main`.
-- **Bước tiếp theo:** sau khi merge: Long duyệt (hoặc giao Claude duyệt) nội dung nháp mới ở "Đang chờ Long". Long nhắc lại 2026-12-24: "ko cần tôi acpt, cứ auto chủ động làm" → không dừng xin xác nhận từng bước.
+- **Milestone:** **M9 – Hoàn thiện** đã merge (PR #28, 2026-12-25). Đang làm nốt: duyệt nội dung soạn trong M9 trên `m9-content-n2`.
+- **Long giao 2026-12-28:** "oke duyệt hết nội dung mới đi, sửa luôn business.md" → Claude **được phép** soát, sửa và đặt `reviewed: true` thay Long cho nội dung nháp soạn trong M9 (228 câu hỏi, 23 bài đọc, 8 đề trình bày, 127 điểm ngữ pháp N2, 1804 nghĩa Việt; giữ `source: ai-draft`; đầu file ghi "Claude duyệt thay Long 2026-12-28"). Phải **đọc từng mục**, mục nào không chắc thì để `false` và liệt kê cho Long.
+- **Branch:** `m9-content-n2` – một PR, mỗi phần một commit.
+- **Bước đang làm:** F1 câu hỏi N5 + 2 bài đọc N5 (`content/questions/n5-*.yaml`, `content/passages/n5.yaml`).
+- **Bước tiếp theo:** làm lần lượt F1–F8 bên dưới. Long nhắc lại 2026-12-24: "ko cần tôi acpt, cứ auto chủ động làm" → không dừng xin xác nhận từng bước.
 
 ## Kế hoạch của bước/task hiện tại
 
-Duyệt nội dung (D1–D7) **xong 2026-12-24**: mọi file `content/` ngoài `curriculum/` đã `reviewed: true`. Sửa ~150 chỗ. Đề N4 đầy đủ ghép được, 0 thiếu.
+Duyệt nội dung soạn trong M9 (đọc từng mục, sửa, rồi mới đặt `reviewed: true`):
+- [ ] F1 câu hỏi N5 (62) + 2 bài đọc N5
+- [ ] F2 câu hỏi N3 (82) + 9 bài đọc
+- [ ] F3 câu hỏi N2 (84) + 12 bài đọc
+- [ ] F4 8 đề trình bày
+- [ ] F5 127 điểm ngữ pháp N2
+- [ ] F6 1804 nghĩa Việt (1738 N2 + 66 từ kana/IT)
+- [x] F7 `docs/business.md` dòng 30, 66 (N2 đã có, N1 để sau)
+- [ ] F8 build, test, e2e, thử đề N5/N3/N2, roadmap
+
+Duyệt nội dung cũ (D1–D7) **xong 2026-12-24**: mọi file `content/` ngoài `curriculum/` đã `reviewed: true`. Sửa ~150 chỗ. Đề N4 đầy đủ ghép được, 0 thiếu.
 
 M9 (branch `m9-finish`, một PR, mỗi mục một commit):
 - [x] E1 Từ kana ghép nhầm mục JMdict (~23) + dòng list bị lỗi chữ (お金持ち, 素晴らしい, やっぱり…)
