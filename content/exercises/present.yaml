@@ -1,7 +1,8 @@
-# Trình bày theo tình huống – Đọc to cấp 3 (business 9.2, specs S21). Do agent soạn (source: ai-draft) 2026-12-24, CHỜ LONG DUYỆT.
+# Trình bày theo tình huống – Đọc to cấp 3 (business 9.2, specs S21). Do agent soạn (source: ai-draft) 2026-12-24.
+# Claude đọc soát và duyệt thay Long 2026-12-28 (Long giao trong chat).
 # Long thấy promptVi, 1 phút chuẩn bị với facts + checklist, rồi nói 1–2 phút. modelAnswers = một bài nói mẫu (chỉ là ví dụ).
 # Tên, ngày, số liệu đều hư cấu, không lấy từ dự án hay tài liệu khách hàng.
-# Khi duyệt: tiếng Nhật có tự nhiên khi NÓI không, kính ngữ đúng với khách không, facts và bài mẫu có khớp số liệu không.
+# Tiêu chí khi soát: tiếng Nhật có tự nhiên khi NÓI không, kính ngữ đúng với khách không, facts và bài mẫu có khớp số liệu không.
 
 - id: x:present-weekly-progress
   kind: present
@@ -23,14 +24,14 @@
     - "Kính ngữ đúng với khách hàng"
   modelAnswers:
     - |
-      お疲れ様です。今週の進捗をご報告いたします。
+      お世話になっております。今週の進捗をご報告いたします。
       結論から申し上げますと、全体の進捗は80パーセントで、予定より5パーセント遅れております。
       遅れの理由は、検索画面と請求書の印刷画面で、不具合が1件ずつ見つかったためです。どちらも原因は分かっており、水曜日までに修正いたします。
       次に、リスクが一つございます。テストで使うデータをまだいただいておりません。このままですと、来週のテスト開始に影響が出る可能性がございます。
       お手数ですが、木曜日までにデータをお送りいただけますでしょうか。データをいただければ、リリース日は予定どおりで問題ございません。
       報告は以上です。ご質問があればお願いいたします。
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: x:present-bug-cause
   kind: present
@@ -60,7 +61,7 @@
       再発防止策として、リリースのチェックリストに設定の確認を追加し、必ず二人で確認するようにいたします。
       ご不明な点がございましたら、お知らせください。
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: x:present-kickoff-intro
   kind: present
@@ -89,7 +90,7 @@
       日本語はまだ勉強中ですので、分かりにくいところがございましたら、遠慮なくおっしゃってください。
       3月のリリースに向けて、チーム全員で頑張ります。どうぞよろしくお願いいたします。
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: x:present-spec-change
   kind: present
@@ -119,7 +120,7 @@
       もし3月10日にPDF出力が必ず必要でしたら、ほかの機能の優先順位を一緒に見直したいと考えております。
       どちらの方法がよろしいでしょうか。
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: x:present-release-plan
   kind: present
@@ -148,7 +149,7 @@
       最後に、一つお願いがございます。システムの停止について、水曜日までに利用者の皆様へお知らせいただけますでしょうか。お知らせの文章は、こちらで案を作ってお送りいたします。
       説明は以上です。ご不明な点はございますか。
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: x:present-delay-recovery
   kind: present
@@ -180,7 +181,7 @@
       弊社といたしましては、納期を守ることを最優先に考え、A案をお勧めいたします。ただし、新しいメンバーへの引き継ぎに2日ほどかかりますので、来週の前半は進捗の伸びが小さくなる見込みです。
       A案で進めてよろしいか、本日中にご判断いただけますと幸いです。
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: x:present-performance-proposal
   kind: present
@@ -210,7 +211,7 @@
       一方で、注意点もございます。すべての注文を一つの画面でご覧いただくことはできなくなります。全件が必要な場合は、CSV出力をご利用いただく形になりますが、業務に支障はございませんでしょうか。
       特に問題がなければ、来週中に対応を進めたいと考えております。ご検討のほど、よろしくお願いいたします。
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: x:present-scope-talk
   kind: present
@@ -241,4 +242,4 @@
       費用とスケジュールを考えますと、まず二つ目の方法で始め、効果を見てからSMSを検討するのが現実的ではないかと考えております。
       恐れ入りますが、金曜日までに、どちらで進めるかをお知らせいただけますでしょうか。
   source: ai-draft
-  reviewed: false
+  reviewed: true
