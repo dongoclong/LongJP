@@ -6,50 +6,25 @@
 
 ## Đang làm
 
-- **Milestone:** **M9 – Hoàn thiện** đã merge (PR #28, 2026-12-25). Đang làm nốt: duyệt nội dung soạn trong M9 trên `m9-content-n2`.
-- **Long giao 2026-12-28:** "oke duyệt hết nội dung mới đi, sửa luôn business.md" → Claude **được phép** soát, sửa và đặt `reviewed: true` thay Long cho nội dung nháp soạn trong M9 (228 câu hỏi, 23 bài đọc, 8 đề trình bày, 127 điểm ngữ pháp N2, 1804 nghĩa Việt; giữ `source: ai-draft`; đầu file ghi "Claude duyệt thay Long 2026-12-28"). Phải **đọc từng mục**, mục nào không chắc thì để `false` và liệt kê cho Long.
-- **Branch:** `m9-content-n2` – một PR, mỗi phần một commit.
-- **Bước đang làm:** F6 nghĩa Việt (`content/overrides/meanings-vi/*.yaml`, 1804 từ, đọc theo thứ tự n5, n4, n3, it, n2).
-- **Bước tiếp theo:** làm lần lượt F1–F8 bên dưới. Long nhắc lại 2026-12-24: "ko cần tôi acpt, cứ auto chủ động làm" → không dừng xin xác nhận từng bước.
-
-## Kế hoạch của bước/task hiện tại
-
-Duyệt nội dung soạn trong M9 (đọc từng mục, sửa, rồi mới đặt `reviewed: true`):
-- [x] F1 câu hỏi N5 (62) + 2 bài đọc N5
-- [x] F2 câu hỏi N3 (82) + 9 bài đọc
-- [x] F3 câu hỏi N2 (84) + 12 bài đọc
-- [x] F4 8 đề trình bày
-- [x] F5 127 điểm ngữ pháp N2
-- [ ] F6 1804 nghĩa Việt (1738 N2 + 66 từ kana/IT)
-- [x] F7 `docs/business.md` dòng 30, 66 (N2 đã có, N1 để sau)
-- [ ] F8 build, test, e2e, thử đề N5/N3/N2, roadmap
-
-Duyệt nội dung cũ (D1–D7) **xong 2026-12-24**: mọi file `content/` ngoài `curriculum/` đã `reviewed: true`. Sửa ~150 chỗ. Đề N4 đầy đủ ghép được, 0 thiếu.
-
-M9 (branch `m9-finish`, một PR, mỗi mục một commit):
-- [x] E1 Từ kana ghép nhầm mục JMdict (~23) + dòng list bị lỗi chữ (お金持ち, 素晴らしい, やっぱり…)
-- [x] E2 Thi thử: ngày thi, nhắc đề rút gọn trên Dashboard, đồng hồ từng phần
-- [x] E3 Mục nhỏ: xu hướng điểm test, tham số test kanji, truyện văn hóa chưa đọc (migration mới), "Học nhóm này" cho từ BrSE
-- [x] E4 Read-aloud 3 cấp (specs S21); 8 đề cấp 3 `content/exercises/present.yaml` chờ duyệt
-- [x] E5 Ngân hàng câu hỏi: N5 62 câu, N3 82, N2 84 + 23 bài đọc mới (có 情報検索 ở cả 3 cấp) – `ai-draft`, `reviewed: false`. Thử trên bản sao đã đặt `reviewed`: đề đầy đủ và rút gọn N5–N2 đều ghép được. Validator chặn lời giải ghi "câu 2" (đề xáo lựa chọn); đã sửa 4 lời giải N4
-- [x] E6 lint/typecheck/test/e2e, roadmap. Kèm: màn Duyệt xếp N5 trước, duyệt xong hiện ngay mục kế
-- [x] E7a **Dữ liệu N2** (kanji 367, từ 1740, ngữ pháp 127, giáo trình 28 bài, nghĩa Việt nháp 1738 – mọi thứ Claude soạn đều `reviewed: false`; câu hỏi N2 làm cùng E5) ** (Long yêu cầu trong chat 2026-12-24: "làm luôn dữ liệu N2 được ko? theo hệ thống này?") – theo đúng hệ thống N5–N3: kanji/từ từ `content/lists/n2-*` + JMdict, syllabus, giáo trình, nghĩa Việt, ngữ pháp, câu hỏi. Làm sau E1 (dùng chung `aliases.tsv`).
+- **Milestone:** M1–M9 đã merge (M9: PR #28, 2026-12-25), trừ **M6c** (chạy trên máy ảo Azure) còn chờ Long tạo máy ảo. Nội dung soạn trong M9 duyệt xong 2026-12-28 trên `m9-content-n2`.
+- **Branch:** `m9-content-n2` – chỉ có nội dung + docs, không đổi code.
+- **Bước đang làm:** không có – chờ Long mở PR `m9-content-n2` → `main`.
+- **Bước tiếp theo:** chưa có milestone mới. Long chọn trong mục "Đề xuất" của `docs/roadmap.md` rồi mới làm. Long nhắc 2026-12-24: "ko cần tôi acpt, cứ auto chủ động làm" → trong phạm vi đã giao thì không dừng xin xác nhận từng bước.
+- **Quyền duyệt:** Long giao Claude soát và đặt `reviewed: true` thay hai lần, mỗi lần cho đúng phần nháp đã có lúc đó (2026-12-24: nháp trước M9; 2026-12-28: nháp soạn trong M9). Nội dung soạn **sau** 2026-12-28 vẫn để `reviewed: false` cho tới khi Long nói.
 
 ## Trạng thái code
 
-- **Commit cuối:** xem `git log -1`. `main` = merge PR #27 (`m8-ui-polish`).
+- **Commit cuối:** xem `git log -1`. `main` = merge PR #28 (`m9-finish`).
 - **Remote:** `origin` = `https://github.com/dongoclong/LongJP.git`. Mỗi bước xong → commit + `git push`.
 - **Thay đổi chưa commit:** không có.
 - `scripts/` giờ là package `@nihongo/scripts` trong workspace (có typecheck + vitest riêng); `@nihongo/shared/content` = zod schema YAML.
 - `packages/db`: migration user.db ở `packages/db/migrations/0000_user_db.sql` (**đã commit → không sửa**, đổi schema thì `pnpm db:generate` sinh file mới); `content-sql/schema.sql` sinh lại được. `better-sqlite3` được phép build trong `pnpm-workspace.yaml`.
 - `pnpm content:build` hiện ~1 phút (vacuum chiếm phần lớn), `content.db` ~145 MB. Tra tiếng Anh (FTS trên gloss) xếp hạng còn kém – để M6 (Mining).
-- **Kiểm tra lần cuối:** 2026-12-24 trên Windows, nhánh `m9-finish`: lint/typecheck xanh, 505 test (shared 76, db 12, web 88, api 243, scripts 86), e2e 11 luồng xanh. Migration user.db mới: `0005` (chạy tự động lúc khởi động) + migration nội dung `content/migrations/20261224-kana-words.yaml` (thẻ của từ kana ghép nhầm chuyển sang từ đúng). Chưa thử: macOS, điện thoại thật, IME thật, micro thật (Đọc to chỉ thử với micro/nhận dạng giả).
+- **Kiểm tra lần cuối:** 2026-12-28 trên Windows, nhánh `m9-content-n2`: lint/typecheck xanh, 505 test (shared 76, db 12, web 88, api 243, scripts 86), e2e 11 luồng xanh; tạo được cả 8 đề thi thử N5–N2 trên bản sao dữ liệu. Migration user.db mới: `0005` (chạy tự động lúc khởi động) + migration nội dung `content/migrations/20261224-kana-words.yaml` (thẻ của từ kana ghép nhầm chuyển sang từ đúng). Chưa thử: macOS, điện thoại thật, IME thật, micro thật (Đọc to chỉ thử với micro/nhận dạng giả).
 
 ## Đang chờ Long
 
-- **Mở PR `m9-finish` → `main`** (mô tả PR Claude đưa trong chat; commit theo từng mục).
-- **Duyệt nội dung nháp mới 2026-12-24** (Claude soạn sau lần Long giao duyệt, nên đang `reviewed: false`): 228 câu hỏi JLPT (N5 62, N3 82, N2 84), 23 bài đọc (N5 2, N3 9, N2 12), 8 đề trình bày `exercises/present.yaml`, 127 điểm ngữ pháp N2, 1804 nghĩa Việt (1738 N2 + 66 từ kana sửa lại). Cài đặt → Duyệt nội dung / Duyệt nghĩa, hoặc nói "duyệt luôn đi" để Claude đọc soát và duyệt thay. Chưa duyệt thì: thi thử N5, N3, N2 chưa mở được; Đọc to cấp 3 trống; N2 chưa học được ngữ pháp.
-- **`docs/business.md` dòng 30 và 66** còn ghi "N2 để chặng 2" – trái với yêu cầu làm dữ liệu N2 của Long 2026-12-24. Chờ Long cho sửa.
+- **Mở PR `m9-content-n2` → `main`**, merge rồi chạy `pnpm content:build` trên từng máy.
 - **Đối chiếu đề mẫu N2:** jlpt.jp không ghi số câu từng dạng N2 – số trong app là ước lượng (specs S19 h2).
 - **Thử Đọc to với micro thật** trên Chrome Mac (`/speaking` → Đọc to).
 - **Long chốt 2026-12-23 (ADR 012):** dịch nháp nghĩa Việt dùng **Gemini**, AI trong app vẫn Anthropic → đã code (`scripts/lib/gemini.ts`, `--provider`). Long: lấy key ở Google AI Studio → `.env` `GEMINI_API_KEY=...` → `pnpm content:draft-vi -- --level N5 --limit 100` (xem ước tính) → thêm `--yes` → duyệt ở Cài đặt → Duyệt nghĩa tiếng Việt → commit `content/overrides/meanings-vi/n5.yaml` + `pnpm content:build`. **Chưa thử với Gemini thật** (máy này không có key); model mặc định `gemini-flash-latest` – lỗi 404 model thì đặt `GEMINI_MODEL`.
@@ -121,6 +96,7 @@ M9 (branch `m9-finish`, một PR, mỗi mục một commit):
 
 ## Nhật ký phiên (mới nhất trên cùng, tối đa 10 dòng)
 
+- 2026-12-28 · M9 merge (PR #28). Duyệt thay Long mọi nội dung soạn trong M9, sửa 42 chỗ; `business.md` ghi N2 đã có, N1 để sau (Windows). Dừng ở: chờ Long mở PR `m9-content-n2`.
 - 2026-12-24 · M9 xong trên `m9-finish` (Windows): duyệt thay Long mọi nháp cũ (sửa ~150 chỗ), sửa từ kana ghép nhầm, dữ liệu N2, ngày thi + đồng hồ từng phần, xu hướng điểm, Đọc to 3 cấp, 228 câu hỏi N5/N3/N2 + 23 bài đọc. Dừng ở: chờ Long mở PR, duyệt nháp mới.
 - 2026-12-24 · M8 đánh bóng UI/UX code xong trên `m8-ui-polish` (P1–P6, Windows; P6 = dùng thử như người học rồi sửa); M9 hoãn. Dừng ở: chờ Long xem và mở PR.
 - 2026-12-23 · M7 phần còn lại xong trên `m7-content` (B1–B8, Windows): mẫu câu trong bài, Nói với AI, mẹo N4/N3, ngữ pháp N3, BrSE, Culture, 82 câu hỏi JLPT N4, thi thử `/mock`. Dừng ở: chờ Long mở PR, duyệt nháp (câu hỏi JLPT trước).
@@ -130,5 +106,3 @@ M9 (branch `m9-finish`, một PR, mỗi mục một commit):
 - 2026-12-07 · M6 phần 2 code xong trên `m6-2-writing-ai` (W0–W8, Windows). Dừng ở: chờ Long mở PR; duyệt `content/exercises/*.yaml`; thử AI thật khi có key.
 - 2026-12-07 · M6.5 code xong trên `m65-curriculum` (K0–K7, Windows). Dừng ở: chờ Long mở PR, duyệt ngữ pháp/mẹo N5 nháp, `--accept-ids`.
 - 2026-12-05 · M6 phần 1 merge (PR #9). Long xem UI, chốt giáo trình theo bài + dữ liệu N5–N3 (specs S17) → M6.5 trên `m65-curriculum`.
-- 2026-12-05 · M6 phần 1 code xong trên `m6-1-mining-ai-core` (H0–H6). Dừng ở: chờ Long mở PR + merge.
-- 2026-12-05 · M5c merge (PR #8). Long chốt 3 câu M6 (nguồn đề, model, chia 2 PR). Bắt đầu M6 phần 1 trên `m6-1-mining-ai-core`.
