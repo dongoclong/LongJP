@@ -1,8 +1,7 @@
-# Nghĩa tiếng Việt NHÁP do AI dịch từ nghĩa tiếng Anh JMdict – N5 do Claude soạn trong phiên chat 2026-12-23
-# (cùng quy tắc với scripts/draft-vi-meanings.ts). Bỏ trống 8 từ có mục JMdict ghép sai nghĩa: よい つける どの はく
-# ほんとう また よく ほう – cần sửa ghép trong danh sách JLPT, không dịch.
-# Duyệt ở màn "Duyệt nghĩa" của app (Enter = chấp nhận) – chỉ mục reviewed: true mới vào build.
-# Claude đọc soát và duyệt thay Long 2026-12-24 (Long giao trong chat). Sửa tiếp được bất cứ lúc nào.
+# Nghĩa tiếng Việt do AI dịch từ nghĩa tiếng Anh JMdict – N5 do Claude soạn trong phiên chat 2026-12-23
+# (cùng quy tắc với scripts/draft-vi-meanings.ts); từ kana từng ghép nhầm mục JMdict soạn lại 2026-12-24.
+# Từ mới thêm để reviewed: false, duyệt ở màn "Duyệt nghĩa" của app – chỉ mục reviewed: true mới vào build.
+# Claude đọc soát và duyệt thay Long 2026-12-24 và 2026-12-28 (Long giao trong chat). Sửa tiếp được bất cứ lúc nào.
 
 - form: 会う
   reading: あう
@@ -3935,34 +3934,34 @@
   reading: はし
   meaningsVi: [ đũa ]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - form: よい
   reading: よい
   meaningsVi: [ tốt, hay, đủ rồi ]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - form: よく
   reading: よく
   meaningsVi: [ giỏi, hay (thường xuyên), kỹ ]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - form: つける
   reading: つける
   meaningsVi: [ "bật (đèn, máy)", "mở (đèn, máy)" ]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - form: どの
   reading: どの
   meaningsVi: [ nào, cái nào ]
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - form: おじさん
   reading: おじさん
   meaningsVi: [ chú, bác, ông (người đàn ông trung niên) ]
   source: ai-draft
-  reviewed: false
+  reviewed: true

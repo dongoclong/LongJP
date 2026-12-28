@@ -20,9 +20,9 @@
 | M6.5 – Giáo trình theo bài + dữ liệu N5–N3 | ✅ Merge (PR #10, 2026-12-07) | M6 phần 1 | specs S17 – Long ưu tiên trước M6 phần 2 |
 | M6b – Lấp khoảng trống BrSE | ✅ Phần 1 merge (PR #14, #15, 2026-12-20): G1, G2, G3, G8a, G8c; nhãn Việt + Nhật trên thanh điều hướng (`m6b-nav-labels`) | M6 | specs S18. Phần 2 (G8b, G8d, G4–G6) hoãn tới N3 – Long chốt 2026-12-20 |
 | M6c – Chạy 24/7 trên máy ảo (Azure for Students) | 🔨 Đang làm (`m6c-deploy-azure`) | M6b | Long chốt 2026-12-20 – ADR 011, R18, `docs/deploy.md` |
-| M7 – Nội dung N4, N3, BrSE + thi thử | 🟡 Code xong, đã merge (PR #26, 2026-12-24) – chờ Long duyệt nội dung | M5, M6 | specs S19; "Xong khi" đạt khi Long duyệt đủ câu hỏi N4 |
+| M7 – Nội dung N4, N3, BrSE + thi thử | ✅ Merge (PR #26, 2026-12-24); nội dung Claude duyệt thay Long | M5, M6 | specs S19; "Xong khi" đạt 2026-12-24 |
 | M8 – Đánh bóng UI/UX | ✅ Merge (PR #27, 2026-12-24) | M7 | design.md; Long yêu cầu 2026-12-24 |
-| M9 – Hoàn thiện | 👀 Code xong 2026-12-24, chờ Long mở PR (`m9-finish`) | M8 | specs S19 h2, S21; nội dung mới soạn chờ duyệt |
+| M9 – Hoàn thiện | ✅ Merge (PR #28, 2026-12-25); nội dung duyệt xong 2026-12-28 (`m9-content-n2`) | M8 | specs S19 h2, S21 |
 
 Test case chuẩn phải pass theo milestone:
 
@@ -233,15 +233,16 @@ Long yêu cầu 2026-12-24: giao diện đẹp hơn, "xịn" hơn, trải nghi�
 
 Long bảo làm 2026-12-24 (sau khi giao Claude duyệt nội dung nháp thay). Một PR `m9-finish`:
 
-- [x] Từ kana ghép nhầm mục JMdict (2026-12-24): bảng tay `content/lists/aliases.tsv` (chỉ đúng mục bằng cách viết + nghĩa JMdict, không viết `ent_seq`), sửa luôn các dòng list bị cắt chữ; thẻ đã học chuyển sang từ đúng (`content/migrations/20261224-kana-words.yaml`); 66 nghĩa Việt nháp cho từ sửa lại
+- [x] Từ kana ghép nhầm mục JMdict (2026-12-24): bảng tay `content/lists/aliases.tsv` (chỉ đúng mục bằng cách viết + nghĩa JMdict, không viết `ent_seq`), sửa luôn các dòng list bị cắt chữ; thẻ đã học chuyển sang từ đúng (`content/migrations/20261224-kana-words.yaml`); 66 nghĩa Việt cho từ kana sửa lại và từ IT
 - [x] Đọc to 3 cấp (specs S21, 2026-12-24): tab "Đọc to" ở màn Nói – đọc từng câu (so theo âm, tốc độ, chỗ ngắt), kể lại (đồng hồ, tài liệu ẩn), trình bày (chuẩn bị 1 phút, nói 45–150 giây); AI nhận xét chữ đã nhận dạng hoặc tự chấm theo checklist; bản ghi giữ trên máy chủ của Long (mặc định 3 lần gần nhất mỗi bài), không gửi đi đâu; câu sai → đề xuất thẻ từng câu. 8 đề cấp 3 chờ duyệt
 - [x] Thi thử (specs S19 h2, 2026-12-24): ngày thi trong Cài đặt, nhắc đề đến hạn trên Dashboard + bot, đồng hồ riêng từng phần, thêm đề N2 (số câu ước lượng)
-- [x] Ngân hàng câu hỏi JLPT (2026-12-24, nháp chờ duyệt): N5 62 câu, N3 82, N2 84 + 23 bài đọc (có 情報検索 ở cả 3 cấp) – đủ ghép đề đầy đủ và rút gọn N5–N2 khi duyệt xong (đã thử trên bản sao)
+- [x] Ngân hàng câu hỏi JLPT (2026-12-24): N5 62 câu, N3 82, N2 84 + 23 bài đọc (có 情報検索 ở cả 3 cấp) – đủ ghép đề đầy đủ và rút gọn N5–N2
 - [x] Mục nhỏ (2026-12-24): xu hướng điểm test, ô chỉnh tham số test kanji, chuyện văn hóa chưa đọc, trang từ IT theo giai đoạn với "Học nhóm này", màn Duyệt xếp N5 trước
-- [x] Dữ liệu N2 (Long yêu cầu 2026-12-24: "làm luôn dữ liệu N2 được ko? theo hệ thống này?"): checklist (367 kanji, 1810 từ), giáo trình 28 bài, 127 điểm ngữ pháp + 1738 nghĩa Việt nháp chờ duyệt
+- [x] Dữ liệu N2 (Long yêu cầu 2026-12-24: "làm luôn dữ liệu N2 được ko? theo hệ thống này?"): checklist (367 kanji, 1810 từ), giáo trình 28 bài, 127 điểm ngữ pháp + 1738 nghĩa Việt
 - [x] Duyệt nội dung nháp cũ thay Long (Long giao 2026-12-24): đọc soát hết, sửa ~150 chỗ; checklist N5, N4 `complete: true`
+- [x] Duyệt nội dung soạn trong M9 thay Long (Long giao 2026-12-28): 228 câu hỏi, 23 bài đọc, 8 đề trình bày, 127 điểm ngữ pháp N2, 1804 nghĩa Việt; sửa 42 chỗ (2 câu ★ có hai thứ tự đúng, 1 bài đọc sai ý ở câu kết, bổ sung đáp án hoặc gợi ý cho 17 câu điền ngữ pháp, 14 nghĩa Việt…). Tạo được cả 8 đề N5–N2 (rút gọn + đầy đủ), không thiếu câu
 
-**Xong khi:** mọi mục trên có trong app, test xanh; Long merge PR. Phần nội dung mới soạn chỉ hiện sau khi duyệt.
+**Xong khi:** mọi mục trên có trong app, test xanh; Long merge PR. ✅ 2026-12-28.
 **Không làm:** nội dung N1, chấm phát âm trả phí, G4–G6 (hoãn tới khi Long vào N3)
 
 ---

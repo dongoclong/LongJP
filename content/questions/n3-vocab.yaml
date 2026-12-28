@@ -1,5 +1,6 @@
 # Câu hỏi JLPT N3 – 文字・語彙 (specs.md S10, S19 "Chi tiết (g)"): 文脈規定, 言い換え類義, 用法.
-# Do agent soạn (source: ai-draft, reviewed: false) – không chép đề thi, sách hay website luyện thi. Chưa duyệt thì không vào bài test (S10).
+# Claude đọc soát và duyệt thay Long 2026-12-28 (Long giao trong chat).
+# Do agent soạn (source: ai-draft) – không chép đề thi, sách hay website luyện thi.
 # `word` lấy đúng form + reading trong content/syllabus (checklist), dùng cho S10.1 (câu sai → thẻ nghĩa đến hạn).
 # Lời giải nói theo nội dung lựa chọn, không theo số thứ tự (đề xáo lựa chọn). answer: số thứ tự lựa chọn đúng, từ 1.
 
@@ -16,7 +17,7 @@
   answer: 4
   explanationVi: "問題を解決する = giải quyết vấn đề. 予約 (đặt trước), 募集 (tuyển), 延長 (kéo dài) không đi với 問題を."
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: q:n3-bunmyaku-enki
   type: 文脈規定
@@ -29,7 +30,7 @@
   answer: 3
   explanationVi: "Dời sang ngày khác (来週の土曜日に): 延期. 中止 là hủy hẳn nên không đi với ngày mới; 遅刻 (đi muộn), 欠席 (vắng mặt) dùng cho người."
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: q:n3-bunmyaku-eikyou
   type: 文脈規定
@@ -42,7 +43,7 @@
   answer: 2
   explanationVi: "影響を与える = gây ảnh hưởng. 印象を与える là gây ấn tượng – thiếu ngủ không \"gây ấn tượng\" cho công việc."
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: q:n3-bunmyaku-azukeru
   type: 文脈規定
@@ -55,7 +56,7 @@
   answer: 1
   explanationVi: "Gửi nhờ người khác giữ: 預ける. 加える (thêm vào), 配る (phân phát), 貯める (dành dụm)."
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: q:n3-bunmyaku-kotowaru
   type: 文脈規定
@@ -68,7 +69,7 @@
   answer: 1
   explanationVi: "Được rủ nhưng bận → từ chối: 断る. 認める (công nhận), 守る (giữ, bảo vệ), 結ぶ (buộc) không hợp."
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: q:n3-bunmyaku-kinchou
   type: 文脈規定
@@ -81,7 +82,7 @@
   answer: 2
   explanationVi: "Run tay vì căng thẳng: 緊張する. 感謝 (biết ơn), 遠慮 (khách sáo), 安心 (yên tâm) không làm run tay."
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: q:n3-bunmyaku-kakunin
   type: 文脈規定
@@ -94,7 +95,7 @@
   answer: 4
   explanationVi: "～かどうか確認する = kiểm tra xem có đúng không. 想像 (tưởng tượng), 期待 (kỳ vọng) không phải việc làm trước khi gửi mail."
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: q:n3-bunmyaku-gakkari
   type: 文脈規定
@@ -107,7 +108,7 @@
   answer: 3
   explanationVi: "Mong chờ mà bị hủy → thất vọng: がっかりする. すっきり (nhẹ nhõm), のんびり (thong thả) trái cảm xúc; そっくり là giống hệt."
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: q:n3-bunmyaku-gaman
   type: 文脈規定
@@ -120,7 +121,7 @@
   answer: 3
   explanationVi: "Đau mà cố chịu: 我慢する. 満足 (hài lòng), 成功 (thành công), 失望 (thất vọng) không hợp với \"đau răng nhưng…\"."
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: q:n3-bunmyaku-pittari
   type: 文脈規定
@@ -133,7 +134,7 @@
   answer: 2
   explanationVi: "足にぴったり = vừa khít chân. ぐっすり (ngủ say), がっかり (thất vọng), ばったり (tình cờ gặp)."
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: q:n3-bunmyaku-kiku
   type: 文脈規定
@@ -146,7 +147,7 @@
   answer: 4
   explanationVi: "薬が効く = thuốc có tác dụng. 届く (tới nơi), 似合う (hợp với), 増える (tăng) không dùng cho thuốc."
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: q:n3-bunmyaku-kinyuu
   type: 文脈規定
@@ -159,7 +160,7 @@
   answer: 1
   explanationVi: "Điền vào giấy: 記入する. 発見 (phát hiện), 配達 (giao hàng), 交換 (trao đổi)."
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: q:n3-bunmyaku-juutai
   type: 文脈規定
@@ -172,7 +173,7 @@
   answer: 2
   explanationVi: "道路が渋滞する = tắc đường. 流行 (thịnh hành), 上達 (tiến bộ), 徹夜 (thức trắng đêm)."
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- 言い換え類義 (chọn cách nói gần nghĩa) ----------------------------------------
 
@@ -187,7 +188,7 @@
   answer: 3
   explanationVi: "混雑する = 込む (đông, tắc). すいている là vắng – ngược nghĩa."
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: q:n3-iikae-oyoso
   type: 言い換え類義
@@ -200,7 +201,7 @@
   answer: 2
   explanationVi: "およそ = だいたい (khoảng). ちょうど (đúng), 少なくとも (ít nhất), 全部で (tổng cộng) khác nghĩa."
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: q:n3-iikae-totsuzen
   type: 言い換え類義
@@ -213,7 +214,7 @@
   answer: 1
   explanationVi: "突然 = 急に (đột ngột). 結局 (rốt cuộc), 自分から (tự mình) không có ý bất ngờ."
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: q:n3-iikae-taikutsu
   type: 言い換え類義
@@ -226,7 +227,7 @@
   answer: 4
   explanationVi: "退屈 = chán, buồn tẻ = つまらない."
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: q:n3-iikae-nigate
   type: 言い換え類義
@@ -239,7 +240,7 @@
   answer: 2
   explanationVi: "苦手 = không giỏi, ngại = 得意ではない. Các lựa chọn kia đều là thích."
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: q:n3-iikae-teian
   type: 言い換え類義
@@ -252,7 +253,7 @@
   answer: 3
   explanationVi: "提案する = đề xuất = đưa ra ý kiến (考えを出す)."
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 # --- 用法 (chọn câu dùng đúng từ) ----------------------------------------
 
@@ -271,7 +272,7 @@
   answer: 4
   explanationVi: "～に夢中 = mải mê với. Giấc mơ là 夢; đang giờ làm là 仕事中; lo cho ai là 心配だ."
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: q:n3-youhou-niau
   type: 用法
@@ -288,7 +289,7 @@
   answer: 3
   explanationVi: "似合う = (quần áo, màu…) hợp với người. Giống nhau là 似ている; tiện, khớp cỡ là 合う."
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: q:n3-youhou-joutatsu
   type: 用法
@@ -305,7 +306,7 @@
   answer: 2
   explanationVi: "上達 = tay nghề, kỹ năng tiến bộ. Giá tăng là 上がる; tòa nhà mọc lên là 建つ; khỏi bệnh là 治る."
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: q:n3-youhou-setsuyaku
   type: 用法
@@ -322,7 +323,7 @@
   answer: 1
   explanationVi: "節約 = tiết kiệm (tiền, điện, thời gian). Giảm tốc độ là 落とす; giữ sức khỏe là 守る; thôi đặt báo là やめる."
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: q:n3-youhou-houmon
   type: 用法
@@ -339,7 +340,7 @@
   answer: 2
   explanationVi: "訪問 = đến thăm nhà/cơ quan người khác. Đi học hằng ngày là 通う; tàu tới ga là 着く; hàng tới là 届く."
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: q:n3-youhou-sokkuri
   type: 用法
@@ -356,4 +357,4 @@
   answer: 3
   explanationVi: "そっくり = giống hệt. Đúng giờ là ちょうど/ぴったり; ngủ say là ぐっすり; đi thẳng là まっすぐ."
   source: ai-draft
-  reviewed: false
+  reviewed: true

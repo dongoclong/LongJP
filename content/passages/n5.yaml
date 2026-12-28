@@ -1,4 +1,5 @@
 # Đọc hiểu N5 (specs.md S18 G2, roadmap M6b B8).
+# Claude đọc soát và duyệt thay Long 2026-12-28 (Long giao trong chat).
 # Do agent soạn (source: ai-draft), Claude đọc soát và duyệt thay Long 2026-12-24 (Long giao): đoạn văn, câu hỏi, tóm tắt đều tự soạn,
 # không chép đề thi hay sách. Tên người, công ty, địa điểm là hư cấu.
 # Tiêu chí khi soát (từ vựng/ngữ pháp có vượt N5 không, đáp án có đúng một cách hiểu không) –
@@ -158,7 +159,7 @@
       choices: ["二日", "五日", "十四日", "七日"]
       answer: 4
   source: ai-draft
-  reviewed: false
+  reviewed: true
 
 - id: rd:n5-info-class
   kind: reading
@@ -187,4 +188,4 @@
       choices: ["五百円", "八百円", "いりません", "千円"]
       answer: 3
   source: ai-draft
-  reviewed: false
+  reviewed: true

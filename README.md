@@ -6,7 +6,7 @@ Chạy local trên macOS (Windows cũng chạy được), CI trên GitHub Action
 
 ## Trạng thái
 
-Xong **M6b phần 1 – Lấp khoảng trống BrSE** (chờ review): ngữ pháp N4 đủ 86 điểm (nháp chờ duyệt), **Đọc hiểu** có đồng hồ và tốc độ đọc, **dịch Nhật → Việt** trong Luyện viết, màn **Nói** với Shadowing và Buổi nói thật (real-talk). Trước đó **M6.5 – Giáo trình theo bài + dữ liệu N5–N3**: N5 Bài 1–25, N4 Bài 26–50, N3 30 bài, mỗi bài có mẹo, kanji, từ, ngữ pháp; ngữ pháp N5 (124 điểm) và 18 mẹo N5 là **nháp chờ duyệt**. Trước đó **M6 phần 1 – Mining + nền AI**: đào từ từ tài liệu thật, AI tuỳ chọn có che dữ liệu. Trước đó **M5c – Telegram bot**: ôn `/review`, quiz `/quiz`, nhắc buổi sáng / giữ streak 21:00 / lên chức / kết quả test qua Telegram. Trước đó: **M5b – Streak dễ thương**: ngoài học/ôn bằng bàn phím (M4), nghe, thống kê, test kanji và quiz cuối buổi (M5), giờ có chuỗi ngày học với Ryū-chan lớn dần, vé 有給休暇, cấp bậc 新入社員 → 会長, thẻ tem hanko tháng, kỳ nghỉ dài và màn chúc mừng cuối phiên. Chưa có Mining + AI (M6). Chi tiết: [`docs/roadmap.md`](docs/roadmap.md).
+Xong **M1–M9**: học và ôn N5–N2 theo giáo trình (kanji, từ, ngữ pháp, mẹo), nghe, đọc hiểu, Luyện viết, Nói (Shadowing, Đọc to, Nói với AI, buổi nói thật), Mining, thi thử JLPT N5–N2, mẫu câu và từ IT cho BrSE, văn hóa, streak, bot Telegram. Nội dung do AI soạn đã được Claude đọc soát và duyệt thay Long. Còn lại **M6c**: chạy 24/7 trên máy ảo Azure. Chi tiết: [`docs/roadmap.md`](docs/roadmap.md).
 
 ## Tài liệu
 

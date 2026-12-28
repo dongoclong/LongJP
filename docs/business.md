@@ -27,7 +27,7 @@ Lưu ý visa: từ 15/4/2026, hồ sơ visa 技人国 ở công ty nhóm 3–4 m
 
 **Khung năng lực BrSE và phân tích khoảng trống:** xem `docs/brse-competency.md`. Mọi tính năng mới nên trả lời được "lấp khoảng trống G nào".
 
-**Phạm vi phát triển:** xây N5 → N4 → N3 trước. Thiết kế dữ liệu để thêm N2 sau mà không phải làm lại (cấp JLPT là dữ liệu, không hardcode).
+**Phạm vi phát triển:** xây N5 → N4 → N3 trước; dữ liệu N2 thêm từ 2026-12-24 theo cùng hệ thống, xếp sau N3 (Long yêu cầu). Cấp JLPT là dữ liệu, không hardcode, để thêm cấp mới mà không phải làm lại.
 
 ---
 
@@ -63,7 +63,7 @@ Lưu ý visa: từ 15/4/2026, hồ sơ visa 技人国 ở công ty nhóm 3–4 m
 - Viết tay, nhận diện nét chữ.
 - Nhiều người dùng, đăng nhập, thanh toán.
 - App mobile native (dùng web trên điện thoại qua mạng LAN, hoặc Telegram bot khi ra ngoài – xem 8.1c).
-- Nội dung N2/N1 (để chặng 2). Ranh giới chính xác: `docs/specs.md` S8. Ngoại lệ: ngữ pháp văn bản spec (tag `spec`, ở dạng nhận biết) và cụm câu/template BrSE được học sớm (brse-competency.md mục 4.3, 5.2).
+- Nội dung N1 (N2 đã có từ 2026-12-24, học sau N3). Ranh giới chính xác: `docs/specs.md` S8. Ngoại lệ: ngữ pháp văn bản spec (tag `spec`, ở dạng nhận biết) và cụm câu/template BrSE được học sớm (brse-competency.md mục 4.3, 5.2).
 - Chấm phát âm/trọng âm chi tiết (chỉ dùng nhận dạng giọng nói để chuyển lời nói thành chữ cho phần Nói với AI).
 
 ---
