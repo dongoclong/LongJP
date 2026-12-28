@@ -9,7 +9,7 @@
 - **Milestone:** **M9 – Hoàn thiện** đã merge (PR #28, 2026-12-25). Đang làm nốt: duyệt nội dung soạn trong M9 trên `m9-content-n2`.
 - **Long giao 2026-12-28:** "oke duyệt hết nội dung mới đi, sửa luôn business.md" → Claude **được phép** soát, sửa và đặt `reviewed: true` thay Long cho nội dung nháp soạn trong M9 (228 câu hỏi, 23 bài đọc, 8 đề trình bày, 127 điểm ngữ pháp N2, 1804 nghĩa Việt; giữ `source: ai-draft`; đầu file ghi "Claude duyệt thay Long 2026-12-28"). Phải **đọc từng mục**, mục nào không chắc thì để `false` và liệt kê cho Long.
 - **Branch:** `m9-content-n2` – một PR, mỗi phần một commit.
-- **Bước đang làm:** F5 ngữ pháp N2 (`content/grammar/n2.yaml`, 127 điểm).
+- **Bước đang làm:** F6 nghĩa Việt (`content/overrides/meanings-vi/*.yaml`, 1804 từ, đọc theo thứ tự n5, n4, n3, it, n2).
 - **Bước tiếp theo:** làm lần lượt F1–F8 bên dưới. Long nhắc lại 2026-12-24: "ko cần tôi acpt, cứ auto chủ động làm" → không dừng xin xác nhận từng bước.
 
 ## Kế hoạch của bước/task hiện tại
@@ -19,7 +19,7 @@ Duyệt nội dung soạn trong M9 (đọc từng mục, sửa, rồi mới đ�
 - [x] F2 câu hỏi N3 (82) + 9 bài đọc
 - [x] F3 câu hỏi N2 (84) + 12 bài đọc
 - [x] F4 8 đề trình bày
-- [ ] F5 127 điểm ngữ pháp N2
+- [x] F5 127 điểm ngữ pháp N2
 - [ ] F6 1804 nghĩa Việt (1738 N2 + 66 từ kana/IT)
 - [x] F7 `docs/business.md` dòng 30, 66 (N2 đã có, N1 để sau)
 - [ ] F8 build, test, e2e, thử đề N5/N3/N2, roadmap
