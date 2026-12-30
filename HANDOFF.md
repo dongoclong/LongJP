@@ -6,25 +6,26 @@
 
 ## Đang làm
 
-- **Milestone:** M1–M9 đã merge (M9: PR #28, 2026-12-25), trừ **M6c** (chạy trên máy ảo Azure) còn chờ Long tạo máy ảo. Nội dung soạn trong M9 duyệt xong 2026-12-28 trên `m9-content-n2`.
-- **Branch:** `m9-content-n2` – chỉ có nội dung + docs, không đổi code.
-- **Bước đang làm:** không có – chờ Long mở PR `m9-content-n2` → `main`.
+- **Milestone:** M1–M9 đã merge (M9: PR #28, 2026-12-25), trừ **M6c** (chạy trên máy ảo Azure) còn chờ Long tạo máy ảo. Nội dung soạn trong M9 duyệt xong 2026-12-28, đã merge (PR #29).
+- **Branch:** `docs/handoff-review-pack` – chỉ sửa HANDOFF, không đổi code hay nội dung.
+- **Bước đang làm:** đóng gói nội dung học thành file Excel để Long nhờ người ngoài review (Long yêu cầu 2026-12-30). File sinh ra ở `data/review-pack/` (gitignore), không đụng `content/`.
 - **Bước tiếp theo:** chưa có milestone mới. Long chọn trong mục "Đề xuất" của `docs/roadmap.md` rồi mới làm. Long nhắc 2026-12-24: "ko cần tôi acpt, cứ auto chủ động làm" → trong phạm vi đã giao thì không dừng xin xác nhận từng bước.
 - **Quyền duyệt:** Long giao Claude soát và đặt `reviewed: true` thay hai lần, mỗi lần cho đúng phần nháp đã có lúc đó (2026-12-24: nháp trước M9; 2026-12-28: nháp soạn trong M9). Nội dung soạn **sau** 2026-12-28 vẫn để `reviewed: false` cho tới khi Long nói.
 
 ## Trạng thái code
 
-- **Commit cuối:** xem `git log -1`. `main` = merge PR #28 (`m9-finish`).
+- **Commit cuối:** xem `git log -1`. `main` = `4ba4e6d`, merge PR #29 (`m9-content-n2`).
 - **Remote:** `origin` = `https://github.com/dongoclong/LongJP.git`. Mỗi bước xong → commit + `git push`.
 - **Thay đổi chưa commit:** không có.
 - `scripts/` giờ là package `@nihongo/scripts` trong workspace (có typecheck + vitest riêng); `@nihongo/shared/content` = zod schema YAML.
 - `packages/db`: migration user.db ở `packages/db/migrations/0000_user_db.sql` (**đã commit → không sửa**, đổi schema thì `pnpm db:generate` sinh file mới); `content-sql/schema.sql` sinh lại được. `better-sqlite3` được phép build trong `pnpm-workspace.yaml`.
 - `pnpm content:build` hiện ~1 phút (vacuum chiếm phần lớn), `content.db` ~145 MB. Tra tiếng Anh (FTS trên gloss) xếp hạng còn kém – để M6 (Mining).
-- **Kiểm tra lần cuối:** 2026-12-28 trên Windows, nhánh `m9-content-n2`: lint/typecheck xanh, 505 test (shared 76, db 12, web 88, api 243, scripts 86), e2e 11 luồng xanh; tạo được cả 8 đề thi thử N5–N2 trên bản sao dữ liệu. Migration user.db mới: `0005` (chạy tự động lúc khởi động) + migration nội dung `content/migrations/20261224-kana-words.yaml` (thẻ của từ kana ghép nhầm chuyển sang từ đúng). Chưa thử: macOS, điện thoại thật, IME thật, micro thật (Đọc to chỉ thử với micro/nhận dạng giả).
+- **Kiểm tra lần cuối:** 2026-12-30 trên Windows, `main` (`4ba4e6d`): lint/typecheck xanh, 505 test (shared 76, db 12, web 88, api 243, scripts 86), e2e 11 luồng xanh; app khởi động trên bản sao `user.db` cũ (tự nâng 3 → 6 migration) và tạo được cả 8 đề thi thử N5–N2. Migration user.db mới: `0005` (chạy tự động lúc khởi động) + migration nội dung `content/migrations/20261224-kana-words.yaml` (thẻ của từ kana ghép nhầm chuyển sang từ đúng). Chưa thử: macOS, điện thoại thật, IME thật, micro thật (Đọc to chỉ thử với micro/nhận dạng giả).
 
 ## Đang chờ Long
 
-- **Mở PR `m9-content-n2` → `main`**, merge rồi chạy `pnpm content:build` trên từng máy.
+- **Mở PR `docs/handoff-review-pack` → `main`** (chỉ HANDOFF).
+- Máy Mac: `git pull` rồi chạy `pnpm content:build` (máy Windows đã build 2026-12-28, sau commit nội dung cuối).
 - **Đối chiếu đề mẫu N2:** jlpt.jp không ghi số câu từng dạng N2 – số trong app là ước lượng (specs S19 h2).
 - **Thử Đọc to với micro thật** trên Chrome Mac (`/speaking` → Đọc to).
 - **Long chốt 2026-12-23 (ADR 012):** dịch nháp nghĩa Việt dùng **Gemini**, AI trong app vẫn Anthropic → đã code (`scripts/lib/gemini.ts`, `--provider`). Long: lấy key ở Google AI Studio → `.env` `GEMINI_API_KEY=...` → `pnpm content:draft-vi -- --level N5 --limit 100` (xem ước tính) → thêm `--yes` → duyệt ở Cài đặt → Duyệt nghĩa tiếng Việt → commit `content/overrides/meanings-vi/n5.yaml` + `pnpm content:build`. **Chưa thử với Gemini thật** (máy này không có key); model mặc định `gemini-flash-latest` – lỗi 404 model thì đặt `GEMINI_MODEL`.
@@ -35,6 +36,7 @@
 - Mục "Đề xuất" trong `docs/roadmap.md`. Không chặn.
 
 ## Ghi chú bàn giao (chưa có trong docs)
+- Windows: chạy `pnpm test` cùng lúc với việc nặng khác thì test web có thể lỗi `Timeout waiting for worker to respond` (vitest không khởi động được worker, không phải lỗi code) → chạy lại riêng trong `apps/web`: `pnpm exec vitest run --maxWorkers=2`.
 - e2e chạy song song: mỗi nhóm cần `E2E_PORT` **và** `TEMP`/`TMP` riêng (server e2e dùng chung thư mục tạm `nihongo-app-e2e`); `tests.spec.ts` phải cùng nhóm và sau `review.spec.ts` (cần kanji đã học ở đó).
 - Long 2026-12-23: "tự động làm tiếp, không cần confirm, làm liên tục" → agent làm hết U5 không dừng hỏi từng bước; đã chạy `pnpm content:build --accept-ids` (83 ID mới: 37 `p:`, 12 `rd:` nháp AI, 34 từ IT import; không ID nào mất). Vẫn giữ: chỉ Long đổi `reviewed: true` (duyệt nghĩa, màu tối), xong U5 dừng báo Long mở PR.
 
