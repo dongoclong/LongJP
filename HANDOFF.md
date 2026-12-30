@@ -8,7 +8,7 @@
 
 - **Milestone:** M1–M9 đã merge (M9: PR #28, 2026-12-25), trừ **M6c** (chạy trên máy ảo Azure) còn chờ Long tạo máy ảo. Nội dung soạn trong M9 duyệt xong 2026-12-28, đã merge (PR #29).
 - **Branch:** `docs/handoff-review-pack` – chỉ sửa HANDOFF, không đổi code hay nội dung.
-- **Bước đang làm:** đóng gói nội dung học thành file Excel để Long nhờ người ngoài review (Long yêu cầu 2026-12-30). File sinh ra ở `data/review-pack/` (gitignore), không đụng `content/`.
+- **Bước đang làm:** không có. Đã đóng gói nội dung học thành 5 file Excel cho người ngoài review (Long yêu cầu 2026-12-30, xem "Đang chờ Long").
 - **Bước tiếp theo:** chưa có milestone mới. Long chọn trong mục "Đề xuất" của `docs/roadmap.md` rồi mới làm. Long nhắc 2026-12-24: "ko cần tôi acpt, cứ auto chủ động làm" → trong phạm vi đã giao thì không dừng xin xác nhận từng bước.
 - **Quyền duyệt:** Long giao Claude soát và đặt `reviewed: true` thay hai lần, mỗi lần cho đúng phần nháp đã có lúc đó (2026-12-24: nháp trước M9; 2026-12-28: nháp soạn trong M9). Nội dung soạn **sau** 2026-12-28 vẫn để `reviewed: false` cho tới khi Long nói.
 
@@ -24,6 +24,7 @@
 
 ## Đang chờ Long
 
+- **Kết quả review nội dung từ người ngoài:** Long gửi `data/review-pack/tai-lieu-review-2026-12-30.zip` (chỉ có trên máy Windows, gitignore; nội dung = commit `4ba4e6d`). Mỗi dòng có cột "Mã" = ID trong `content/` (`g:…`, `p:…`, `q:…`, `rd:…`, `r:…`, `x:…`, `c:…`, `k:…`; đuôi `#vd1`/`#cau1` = ví dụ/câu thứ 1, `#quiz` = câu hỏi của truyện; từ vựng = `form【reading】` trong `overrides/meanings-vi/`), người review điền "Kết quả" (OK / Sai / Chưa tự nhiên / Không chắc), "Sửa thành", "Ghi chú". Dòng trống = chưa xem. Khi nhận lại: lọc dòng khác OK → **đưa danh sách cho Long chốt trước khi sửa** (nội dung `reviewed: true`), sửa YAML, `pnpm content:validate` + `content:build`.
 - **Mở PR `docs/handoff-review-pack` → `main`** (chỉ HANDOFF).
 - Máy Mac: `git pull` rồi chạy `pnpm content:build` (máy Windows đã build 2026-12-28, sau commit nội dung cuối).
 - **Đối chiếu đề mẫu N2:** jlpt.jp không ghi số câu từng dạng N2 – số trong app là ước lượng (specs S19 h2).
@@ -98,6 +99,7 @@
 
 ## Nhật ký phiên (mới nhất trên cùng, tối đa 10 dòng)
 
+- 2026-12-30 · Kiểm tra lại toàn bộ app (test, e2e, 8 đề thi thử đều xanh), đóng gói 5 file Excel (7738 dòng) để nhờ người ngoài review nội dung (Windows). Dừng ở: chờ Long mở PR `docs/handoff-review-pack` và chờ kết quả review.
 - 2026-12-28 · M9 merge (PR #28). Duyệt thay Long mọi nội dung soạn trong M9, sửa 42 chỗ; `business.md` ghi N2 đã có, N1 để sau (Windows). Dừng ở: chờ Long mở PR `m9-content-n2`.
 - 2026-12-24 · M9 xong trên `m9-finish` (Windows): duyệt thay Long mọi nháp cũ (sửa ~150 chỗ), sửa từ kana ghép nhầm, dữ liệu N2, ngày thi + đồng hồ từng phần, xu hướng điểm, Đọc to 3 cấp, 228 câu hỏi N5/N3/N2 + 23 bài đọc. Dừng ở: chờ Long mở PR, duyệt nháp mới.
 - 2026-12-24 · M8 đánh bóng UI/UX code xong trên `m8-ui-polish` (P1–P6, Windows; P6 = dùng thử như người học rồi sửa); M9 hoãn. Dừng ở: chờ Long xem và mở PR.
@@ -107,4 +109,3 @@
 - 2026-12-07 · M6 phần 2 merge (PR #11). Long chốt G1–G3 (specs S18). Bắt đầu M6b trên `m6b-brse-gaps`.
 - 2026-12-07 · M6 phần 2 code xong trên `m6-2-writing-ai` (W0–W8, Windows). Dừng ở: chờ Long mở PR; duyệt `content/exercises/*.yaml`; thử AI thật khi có key.
 - 2026-12-07 · M6.5 code xong trên `m65-curriculum` (K0–K7, Windows). Dừng ở: chờ Long mở PR, duyệt ngữ pháp/mẹo N5 nháp, `--accept-ids`.
-- 2026-12-05 · M6 phần 1 merge (PR #9). Long xem UI, chốt giáo trình theo bài + dữ liệu N5–N3 (specs S17) → M6.5 trên `m65-curriculum`.
