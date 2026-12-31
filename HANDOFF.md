@@ -24,6 +24,7 @@
 
 ## Đang chờ Long
 
+- **Chọn hướng giao diện mới** (Long yêu cầu 2026-12-31, thử skill `nextlevelbuilder/ui-ux-pro-max-skill`): canvas https://claude.ai/artifact/7vGmoTSVpJPBCQUd1gwdiZ (chỉ tài khoản Long mở được). **A** đất sét chàm `#4F46E5`, Baloo 2 + Be Vietnam Pro, khối tròn nổi; **B** lưới Thụy Sĩ, trắng + một màu `#0F766E`, Be Vietnam Pro, bo 4px, màn ôn chia đôi. Mới có mockup Hôm nay (máy tính + điện thoại) và Ôn; **chưa sửa code hay `design.md`**. Long chọn xong → sửa `design.md` trước, thêm milestone vào roadmap, rồi mới code. Skill chạy từ thư mục tạm, chưa cài vào repo; script chỉ dùng thư viện chuẩn, không gọi mạng. Lưu ý: font Comic Neue skill gợi ý không có dấu tiếng Việt.
 - **Kết quả review nội dung từ người ngoài:** Long gửi `data/review-pack/tai-lieu-review-2026-12-30.zip` (chỉ có trên máy Windows, gitignore; nội dung = commit `4ba4e6d`). Mỗi dòng có cột "Mã" = ID trong `content/` (`g:…`, `p:…`, `q:…`, `rd:…`, `r:…`, `x:…`, `c:…`, `k:…`; đuôi `#vd1`/`#cau1` = ví dụ/câu thứ 1, `#quiz` = câu hỏi của truyện; từ vựng = `form【reading】` trong `overrides/meanings-vi/`), người review điền "Kết quả" (OK / Sai / Chưa tự nhiên / Không chắc), "Sửa thành", "Ghi chú". Dòng trống = chưa xem. Khi nhận lại: lọc dòng khác OK → **đưa danh sách cho Long chốt trước khi sửa** (nội dung `reviewed: true`), sửa YAML, `pnpm content:validate` + `content:build`.
 - **Mở PR `docs/handoff-review-pack` → `main`** (chỉ HANDOFF).
 - Máy Mac: `git pull` rồi chạy `pnpm content:build` (máy Windows đã build 2026-12-28, sau commit nội dung cuối).
