@@ -18,6 +18,7 @@ import { useHotkeys } from '@/lib/hotkeys';
 import { useJustShown } from '@/lib/just-shown';
 import { ROUTES } from '@/lib/routes';
 import { tts } from '@/lib/tts';
+import { cn } from '@/lib/utils';
 import { getItemDetail } from './api';
 import { Overlay } from './Overlay';
 import { isJapanese, missedLine } from './question-text';
@@ -68,6 +69,8 @@ export function SessionSummary({
   const justShown = useJustShown();
   const { answered, right } = state;
   const missed = missedOf(state);
+  /** Two columns on a wide screen – a perfect session has nothing to put in the second one. */
+  const beside = missed.length > 0;
 
   useHotkeys({
     [ESC]: () => (open ? setOpen(null) : onLeave()),
@@ -92,58 +95,83 @@ export function SessionSummary({
     );
   }
   return (
-    <div className="flex w-full flex-col items-center gap-6 pt-6 pb-10 sm:pt-10" aria-live="polite">
-      <div className="flex w-full flex-col items-center gap-6 rounded-xl bg-card p-6 shadow-soft sm:flex-row sm:gap-10 sm:p-8">
+    <div
+      className={cn(
+        'flex w-full flex-col items-center gap-6 pt-6 pb-10 sm:pt-10',
+        // wide: the score on the left stays in view, what to look at again on the right (§5.3)
+        beside ? 'split:grid split:grid-cols-2 split:items-start split:gap-x-10' : 'max-w-3xl',
+      )}
+      aria-live="polite"
+    >
+      <div
+        className={cn(
+          'flex w-full flex-col items-center gap-6 rounded-xl bg-card p-6 shadow-soft sm:flex-row sm:gap-10 sm:p-8',
+          beside &&
+            'split:sticky split:top-6 split:min-h-[min(calc(100dvh-170px),480px)] split:flex-col split:justify-center split:gap-8',
+        )}
+      >
         <Ring value={right / answered} size={148} className="[--ring-track:var(--muted)]">
           <span className="text-[34px] font-bold tabular-nums text-matcha-ink">
             {Math.round((right / answered) * 100)}%
           </span>
         </Ring>
-        <div className="flex flex-col items-center gap-4 sm:items-start">
-          <div className="flex flex-col items-center gap-1 sm:items-start">
+        <div
+          className={cn(
+            'flex flex-col items-center gap-4 sm:items-start',
+            beside && 'split:items-center split:gap-6',
+          )}
+        >
+          <div
+            className={cn(
+              'flex flex-col items-center gap-1 sm:items-start',
+              beside && 'split:items-center',
+            )}
+          >
             <h1 className="text-2xl font-bold">{t.title}</h1>
             <p className="text-lg tabular-nums">{t.summary(right, answered)}</p>
           </div>
-          <dl className="flex gap-8 text-center sm:text-left">
+          <dl className={cn('flex gap-8 text-center sm:text-left', beside && 'split:text-center')}>
             <Fact value={t.minutes(minutes)} label={t.time} />
             <Fact value={String(longestRun(state.results))} label={t.run} />
           </dl>
         </div>
       </div>
 
-      {missed.length > 0 && (
-        <Section title={t.missed(missed.length)} className="w-full">
-          <ul className="flex flex-col divide-y">
-            {missed.map((q, i) => {
-              const line = missedLine(q);
-              return (
-                <li key={q.cardId}>
-                  <button
-                    type="button"
-                    onClick={() => setOpen(q)}
-                    // Enter on a focused row opens it instead of leaving
-                    onKeyDown={(e) => e.key === 'Enter' && e.stopPropagation()}
-                    className="-mx-2 flex min-h-12 w-[calc(100%+1rem)] items-center gap-3 rounded-md px-2 py-2 text-left hover:bg-muted"
-                  >
-                    {i < KEYED_ROWS && <Kbd>{i + 1}</Kbd>}
-                    <span className="flex flex-1 flex-wrap items-baseline justify-between gap-x-6">
-                      <span className="text-lg">{text(line.main)}</span>
-                      <span className="text-muted-foreground">{text(line.note)}</span>
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        </Section>
-      )}
+      <div className="flex w-full flex-col items-center gap-6">
+        {missed.length > 0 && (
+          <Section title={t.missed(missed.length)} className="w-full">
+            <ul className="flex flex-col divide-y">
+              {missed.map((q, i) => {
+                const line = missedLine(q);
+                return (
+                  <li key={q.cardId}>
+                    <button
+                      type="button"
+                      onClick={() => setOpen(q)}
+                      // Enter on a focused row opens it instead of leaving
+                      onKeyDown={(e) => e.key === 'Enter' && e.stopPropagation()}
+                      className="-mx-2 flex min-h-12 w-[calc(100%+1rem)] items-center gap-3 rounded-md px-2 py-2 text-left hover:bg-muted"
+                    >
+                      {i < KEYED_ROWS && <Kbd>{i + 1}</Kbd>}
+                      <span className="flex flex-1 flex-wrap items-baseline justify-between gap-x-6">
+                        <span className="text-lg">{text(line.main)}</span>
+                        <span className="text-muted-foreground">{text(line.note)}</span>
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </Section>
+        )}
 
-      {state.skipped.length > 0 && (
-        <p className="text-muted-foreground">{t.skipped(state.skipped.length)}</p>
-      )}
-      {state.unsaved > 0 && <p className="text-primary">⚠ {t.unsaved(state.unsaved)}</p>}
-      <LeaveButton onLeave={onLeave} />
-      {children}
+        {state.skipped.length > 0 && (
+          <p className="text-muted-foreground">{t.skipped(state.skipped.length)}</p>
+        )}
+        {state.unsaved > 0 && <p className="text-primary">⚠ {t.unsaved(state.unsaved)}</p>}
+        <LeaveButton onLeave={onLeave} />
+        {children}
+      </div>
       {open && <ItemPeek id={open.itemId} onClose={() => setOpen(null)} />}
     </div>
   );

@@ -3,6 +3,7 @@
  * on a 田字格 square: warm paper, a thin frame and dashed center lines. The card has one height
  * (--card-h, from the height of the screen) so changing question never moves the input below it; only a
  * text too long for it makes it grow. The square leaves room for the labels and for what is asked.
+ * On a wide screen the card fills the left half (`split`), so the character is much bigger there.
  */
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
@@ -11,10 +12,10 @@ import { JapaneseText } from './JapaneseText';
 export type PromptSize = 'char' | 'word' | 'sentence' | 'text';
 
 const SIZE: Record<PromptSize, string> = {
-  char: 'text-[length:min(var(--text-study),calc((100cqh-92px)*0.74))] leading-none',
-  word: 'text-study-word leading-tight',
-  sentence: 'ja-phrases text-xl leading-[1.8] sm:text-2xl',
-  text: 'text-lg leading-snug sm:text-xl',
+  char: 'text-[length:min(var(--text-study),calc((100cqh-92px)*0.74))] leading-none split:text-[length:calc(var(--grid-size)*0.74)]',
+  word: 'text-study-word leading-tight split:text-[clamp(56px,6vw,84px)]',
+  sentence: 'ja-phrases text-xl leading-[1.8] sm:text-2xl split:text-[30px]',
+  text: 'text-lg leading-snug sm:text-xl split:text-2xl',
 };
 
 /** Picks the size from the text: one kanji/kana → char, short Japanese → word, else sentence. */
@@ -32,7 +33,7 @@ export function GridBackdrop({ className }: { className?: string }) {
       viewBox="0 0 100 100"
       aria-hidden="true"
       className={cn(
-        'pointer-events-none absolute top-1/2 left-1/2 size-[min(clamp(120px,22vw,190px),calc(100cqh-92px))] -translate-x-1/2 -translate-y-1/2 text-[var(--grid-line)]',
+        'pointer-events-none absolute top-1/2 left-1/2 size-[var(--grid-size,min(clamp(120px,22vw,190px),calc(100cqh-92px)))] -translate-x-1/2 -translate-y-1/2 text-[var(--grid-line)]',
         className,
       )}
     >
@@ -82,9 +83,9 @@ export function StudyCard({
   return (
     <div
       className={cn(
-        'relative flex w-full items-center justify-center overflow-hidden rounded-xl bg-card px-6 text-center shadow-soft [--card-h:clamp(200px,30dvh,340px)] sm:[--card-h:clamp(200px,calc(100dvh-490px),340px)]',
+        'relative flex w-full items-center justify-center overflow-hidden rounded-xl bg-card px-6 text-center shadow-soft [--card-h:clamp(200px,30dvh,340px)] sm:[--card-h:clamp(200px,calc(100dvh-490px),340px)] split:[--card-h:clamp(400px,calc(100dvh-170px),600px)]',
         size === 'char'
-          ? 'h-[var(--card-h)] [container-type:size]'
+          ? 'h-[var(--card-h)] [container-type:size] split:[--grid-size:min(100cqh-140px,76cqw,360px)]'
           : 'min-h-[var(--card-h)] py-13 sm:py-14',
         className,
       )}

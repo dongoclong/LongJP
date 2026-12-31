@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { Kbd } from '@/components/common/Kbd';
 import { Progress } from '@/components/common/Progress';
 import { vi } from '@/i18n/vi';
+import { cn } from '@/lib/utils';
 
 const t = vi.session;
 
@@ -13,6 +14,7 @@ export function SessionHeader({
   label,
   title,
   aside,
+  className,
   children,
 }: {
   onExit: () => void;
@@ -24,11 +26,17 @@ export function SessionHeader({
   title?: ReactNode;
   /** After the position (the clock of a test). */
   aside?: ReactNode;
+  className?: string;
   /** Hangs under the bar on the right without taking room (a streak of right answers). */
   children?: ReactNode;
 }) {
   return (
-    <header className="relative mx-auto flex w-full max-w-3xl items-center gap-4 px-4 py-3 sm:py-5">
+    <header
+      className={cn(
+        'relative mx-auto flex w-full max-w-3xl items-center gap-4 px-4 py-3 sm:py-5',
+        className,
+      )}
+    >
       <button
         type="button"
         onClick={onExit}

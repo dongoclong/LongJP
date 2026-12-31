@@ -162,38 +162,44 @@ export function StatsPage() {
             )}
           </div>
           <div className="flex flex-col gap-4">
-            <Section title={t.skillsTitle}>
-              {skills(s).map((k) => (
-                <AccuracyRow
-                  key={k.skill}
-                  label={t.skills[k.skill]}
-                  correct={k.correct}
-                  answers={k.answers}
-                />
-              ))}
-            </Section>
+            {skills(s).length > 0 && (
+              <Section title={t.skillsTitle}>
+                {skills(s).map((k) => (
+                  <AccuracyRow
+                    key={k.skill}
+                    label={t.skills[k.skill]}
+                    correct={k.correct}
+                    answers={k.answers}
+                  />
+                ))}
+              </Section>
+            )}
 
-            <Section title={t.levels.title}>
-              {s.levels.map((l) => (
-                <AccuracyRow
-                  key={l.level ?? 'none'}
-                  label={l.level ?? t.levels.none}
-                  correct={l.correct}
-                  answers={l.answers}
-                />
-              ))}
-            </Section>
+            {s.levels.length > 0 && (
+              <Section title={t.levels.title}>
+                {s.levels.map((l) => (
+                  <AccuracyRow
+                    key={l.level ?? 'none'}
+                    label={l.level ?? t.levels.none}
+                    correct={l.correct}
+                    answers={l.answers}
+                  />
+                ))}
+              </Section>
+            )}
 
-            <Section title={t.cardTypes.title}>
-              {s.cardTypes.map((c) => (
-                <AccuracyRow
-                  key={c.cardType}
-                  label={vi.session.cardType[c.cardType] ?? c.cardType}
-                  correct={c.correct}
-                  answers={c.answers}
-                />
-              ))}
-            </Section>
+            {s.cardTypes.length > 0 && (
+              <Section title={t.cardTypes.title}>
+                {s.cardTypes.map((c) => (
+                  <AccuracyRow
+                    key={c.cardType}
+                    label={vi.session.cardType[c.cardType] ?? c.cardType}
+                    correct={c.correct}
+                    answers={c.answers}
+                  />
+                ))}
+              </Section>
+            )}
           </div>
         </div>
       )}

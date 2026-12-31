@@ -234,9 +234,10 @@ Mọi phần tử chứa tiếng Nhật có `lang="ja"`.
 - Thanh tiến độ 10px bo tròn, nền `#F1E6DD`, phần đã làm Matcha đậm; nút thoát là ô trắng 44px bo `radius-md`.
 - Vùng kết quả **luôn chiếm sẵn chỗ** (≥ 56px) → không bao giờ nhảy layout.
 - Ô nhập: chữ 26px/600 căn giữa, `radius-md` 16px, viền 2px (chờ: viền đậm; đúng: Matcha; gần đúng: Kihada + nền Kihada nhạt; sai: viền đậm, hiện đáp án bên dưới).
-- **Một cột giữa** (tối đa 48rem): nút thoát, thanh tiến độ, thẻ và ô nhập cùng thẳng hàng, không kéo sát hai mép màn hình.
+- **Màn rộng (từ 900px) chia đôi** (Long chọn 2026-12-31, tối đa 72rem): bên trái thẻ câu hỏi cao gần hết màn, ô 田字格 và chữ to theo (tới 360px); bên phải ô nhập / lựa chọn, kết quả, hàng phím tắt, nút "Câu tiếp" hết chiều ngang, đáy thẳng với đáy thẻ. Ô nhập đứng yên khi hiện kết quả. Màu, bo góc, bóng như cũ.
+- **Dưới 900px một cột giữa** (tối đa 48rem): nút thoát, thanh tiến độ, thẻ và ô nhập cùng thẳng hàng, không kéo sát hai mép màn hình.
 - Góc trên trái thẻ: nhãn loại (màu theo vị) + cấp JLPT. Đáy thẻ: đang hỏi gì ("Đọc âm On").
-- **Một màn, không cuộn:** cao thẻ theo cao màn hình (`--card-h`), nên thẻ + ô nhập / 4 lựa chọn + kết quả + nút nằm gọn từ cao 640px trở lên. Màn máy tính thấp (< 760px): thẻ trắc nghiệm để lựa chọn **cạnh** thẻ. Điện thoại thấp: có kết quả thì trang tự cuộn vừa đủ để thấy.
+- **Một màn, không cuộn:** cao thẻ theo cao màn hình (`--card-h`), nên thẻ + ô nhập / 4 lựa chọn + kết quả + nút nằm gọn từ cao 640px trở lên. Cửa sổ hẹp dưới 900px mà thấp (< 760px): thẻ trắc nghiệm để lựa chọn **cạnh** thẻ. Điện thoại thấp: có kết quả thì trang tự cuộn vừa đủ để thấy.
 - **Không để lỡ đáp án vì bấm vội:** Enter đúp (< 400ms) hoặc giữ Enter không bỏ qua câu sai, không ăn mất lượt gõ lại của câu gần đúng, không đóng màn kết thúc hay màn chúc mừng. Câu đang chờ server chấm: Enter đợi có kết quả. Trả lời đúng thì Enter đi tiếp ngay.
 - **Không lộ đáp án:** thẻ mẹo và thẻ văn hóa chỉ hiện tên mẹo / tên bài học **sau** khi trả lời. Nghĩa dài chỉ hiện 3 nghĩa đầu.
 - **Câu nghe:** dưới ô nhập có link "Chưa nghe được – để câu nghe lại sau" (mọi câu nghe rời phiên, màn kết thúc ghi còn lại mấy câu). Máy không có giọng Nhật thì nói rõ ngay dưới thẻ. Trả lời xong luôn hiện **mặt chữ** của từ (to, như đáp án khi sai) + nghĩa, kể cả khi đúng.
@@ -246,7 +247,7 @@ Mọi phần tử chứa tiếng Nhật có `lang="ja"`.
 - Trả lời sai: đáp án đúng hiện to (`text-2xl`, từ ngắn dùng Klee One) trong vùng kết quả, các cách viết/đọc khác cũng được nhận thì nhỏ và nhạt bên cạnh (có chữ hiếm); trả lời đúng: nền ô nhập Matcha nhạt.
 - Đang gõ thì cuối ô có nút tròn "Nộp" (đúng chỗ sẽ hiện dấu chấm) – điện thoại không cần phím Enter của bàn phím ảo.
 - Từ **3 câu đúng liền**: chip Kihada "N câu đúng liền" dưới số đếm, không chiếm chỗ; chỉ nảy ở mốc 3, 5, 10, 20… (nảy ở mọi câu thì rối mắt).
-- **Màn kết thúc:** khối giấy có vòng % đúng, "x / y câu đúng", thời gian, chuỗi đúng dài nhất; bên dưới là "Cần xem lại" – mỗi câu sai một dòng (tiếng Nhật bên trái, cách đọc / nghĩa / dạng bài bên phải), bấm hoặc phím `1`–`9` mở mục đó **ngay trên màn này**, `Esc` đóng lại, danh sách vẫn còn. Không khen chê khi điểm thấp.
+- **Màn kết thúc** (màn rộng: khối điểm bên trái đứng yên, "Cần xem lại" bên phải; đúng hết thì một cột giữa)**:** khối giấy có vòng % đúng, "x / y câu đúng", thời gian, chuỗi đúng dài nhất; bên dưới là "Cần xem lại" – mỗi câu sai một dòng (tiếng Nhật bên trái, cách đọc / nghĩa / dạng bài bên phải), bấm hoặc phím `1`–`9` mở mục đó **ngay trên màn này**, `Esc` đóng lại, danh sách vẫn còn. Không khen chê khi điểm thấp.
 - Desktop: hàng hành động dưới vùng kết quả, mỗi nút kèm phím tắt (bấm chuột cũng được) và nút "Câu tiếp ↵"; hàng này giữ chiều cao ở cả hai pha; mobile: hàng nút 3 cột + nút chính 56px dính đáy, ô nhập dính trên bàn phím ảo.
 
 ### 5.4 Lesson / thẻ học

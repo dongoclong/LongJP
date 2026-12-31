@@ -307,102 +307,123 @@ export function StudySession({
         key={cur.token}
         className={cn(
           'flex w-full flex-col items-center gap-3',
-          // a low laptop screen: the answers stand next to the card, nothing to scroll
-          choice && 'low:grid low:grid-cols-2 low:items-center low:gap-x-6',
+          // a low window: the answers stand next to the card, nothing to scroll
+          choice && 'low:grid low:grid-cols-2 low:items-start low:gap-x-6',
+          // wide: the question on the left, everything to answer it on the right
+          'split:grid split:grid-cols-2 split:grid-rows-[1fr_auto] split:items-stretch split:gap-x-10 split:gap-y-4',
         )}
         style={{ animation: 'question-in var(--dur-base) var(--ease-standard) both' }}
       >
-        <StudyCard
-          text={prompt.text || <PlayButton onPlay={speak} />}
-          japanese={japanesePrompt}
-          study={japanesePrompt && [...prompt.text].length <= 6}
-          className={choice ? CHOICE_CARD : undefined}
-          labels={<ItemLabels itemId={q.itemId} level={q.level ?? null} />}
-          asking={cardTypeLabel(q)}
-        />
-        {(prompt.sub || prompt.after || !choice) && (
+        <div className="flex w-full flex-col gap-3 split:row-span-2">
+          <StudyCard
+            text={prompt.text || <PlayButton onPlay={speak} />}
+            japanese={japanesePrompt}
+            study={japanesePrompt && [...prompt.text].length <= 6}
+            className={choice ? CHOICE_CARD : undefined}
+            labels={<ItemLabels itemId={q.itemId} level={q.level ?? null} />}
+            asking={cardTypeLabel(q)}
+          />
           <p
             className={cn(
               'min-h-7.5 text-center text-base leading-7',
-              choice && 'low:order-last low:col-span-2',
+              // never a line for this question: only the wide layout keeps the room
+              choice && !prompt.sub && !prompt.after && 'hidden split:block',
             )}
           >
             {line && (isJapanese(line) ? <JapaneseText>{line}</JapaneseText> : line)}
           </p>
-        )}
+        </div>
 
-        {q.inputMode === 'choice' ? (
-          <ChoiceList
-            choices={(q.choices ?? []).map((c) => shownChoice(q, c))}
-            chosen={cur.chosen}
-            correct={inResult ? correctChoice(q) : null}
-            onChoose={(i) => store.getState().choose(i)}
-            disabled={inResult}
-            label={t.choicesLabel}
-          />
-        ) : (
-          <AnswerInput
-            inputRef={inputRef}
-            mode={q.inputMode}
-            value={cur.input}
-            onChange={(v) => store.getState().setInput(v)}
-            onSubmit={(v) => {
-              // the second Enter of a double press must not use up the retry
-              if (v === cur.firstAttempt && justShown()) return;
-              store.getState().submit(v);
-            }}
-            onInvalid={(r) => store.getState().invalid(r)}
-            onEmptySubmit={q.prompt.audioText ? speak : undefined}
-            state={inputState}
-            readOnly={inResult}
-            nudgeKey={cur.nudge}
-            label={t.inputLabel[q.inputMode]}
-            submitLabel={t.buttons.submit}
-          />
-        )}
+        {/* starts at a fixed height: the box must not move when the result appears under it */}
+        <div
+          className={cn(
+            'flex w-full flex-col items-center gap-3',
+            choice ? 'split:pt-[min(9dvh,80px)]' : 'split:pt-[min(18dvh,150px)]',
+          )}
+        >
+          {q.inputMode === 'choice' ? (
+            <ChoiceList
+              className="split:max-w-none"
+              choices={(q.choices ?? []).map((c) => shownChoice(q, c))}
+              chosen={cur.chosen}
+              correct={inResult ? correctChoice(q) : null}
+              onChoose={(i) => store.getState().choose(i)}
+              disabled={inResult}
+              label={t.choicesLabel}
+            />
+          ) : (
+            <AnswerInput
+              className="split:max-w-none"
+              inputRef={inputRef}
+              mode={q.inputMode}
+              value={cur.input}
+              onChange={(v) => store.getState().setInput(v)}
+              onSubmit={(v) => {
+                // the second Enter of a double press must not use up the retry
+                if (v === cur.firstAttempt && justShown()) return;
+                store.getState().submit(v);
+              }}
+              onInvalid={(r) => store.getState().invalid(r)}
+              onEmptySubmit={q.prompt.audioText ? speak : undefined}
+              state={inputState}
+              readOnly={inResult}
+              nudgeKey={cur.nudge}
+              label={t.inputLabel[q.inputMode]}
+              submitLabel={t.buttons.submit}
+            />
+          )}
 
-        <ResultArea question={q} store={store} />
-      </div>
+          <ResultArea question={q} store={store} />
+        </div>
 
-      {/* same height in both phases: nothing moves when the answer is graded */}
-      <div className="hidden min-h-20 w-full low:min-h-16 items-center justify-center gap-1 text-sm sm:flex">
-        {inResult ? (
-          <>
-            <KeyButton keys="R" label={t.keys.replay} onClick={speak} />
-            {q.prompt.audioText && <KeyButton keys="S" label={t.keys.speed} onClick={cycleSpeed} />}
-            {q.rules.length > 0 && <KeyButton keys="F" label={t.keys.rule} onClick={toggleRule} />}
-            {cur.sync === 'deferred' && (
-              <KeyButton
-                keys="E"
-                label={t.keys.easy}
-                pressed={cur.easy}
-                onClick={() => store.getState().toggleEasy()}
-              />
-            )}
-            {canOverride && (
-              <KeyButton
-                keys="Z"
-                label={t.keys.override}
-                onClick={() => void store.getState().override()}
-              />
-            )}
-            <KeyButton keys="?" label={t.keys.help} onClick={toggleHelp} />
-            <Button size="lg" className="ml-3" onClick={next}>
-              {t.buttons.next} <Kbd>↵</Kbd>
-            </Button>
-          </>
-        ) : (
-          <span className="text-xs text-muted-foreground">
-            {q.inputMode === 'choice' ? (
-              <Shortcut keys="1–4" label={t.keys.choose} />
-            ) : (
-              <Shortcut keys="↵" label={t.keys.submit} />
-            )}
-            {listening && cur.phase === 'answering' && (
-              <SkipListening onSkip={skipListening} className="ml-5" />
-            )}
-          </span>
-        )}
+        {/* same height in both phases: nothing moves when the answer is graded */}
+        <div className="hidden min-h-20 w-full flex-wrap items-center justify-center gap-1 text-sm sm:flex low:col-span-2 low:min-h-16 split:col-start-2 split:min-h-28 split:content-end split:gap-y-3 split:pb-10.5">
+          {inResult ? (
+            <>
+              <KeyButton keys="R" label={t.keys.replay} onClick={speak} />
+              {q.prompt.audioText && (
+                <KeyButton keys="S" label={t.keys.speed} onClick={cycleSpeed} />
+              )}
+              {q.rules.length > 0 && (
+                <KeyButton keys="F" label={t.keys.rule} onClick={toggleRule} />
+              )}
+              {cur.sync === 'deferred' && (
+                <KeyButton
+                  keys="E"
+                  label={t.keys.easy}
+                  pressed={cur.easy}
+                  onClick={() => store.getState().toggleEasy()}
+                />
+              )}
+              {canOverride && (
+                <KeyButton
+                  keys="Z"
+                  label={t.keys.override}
+                  onClick={() => void store.getState().override()}
+                />
+              )}
+              <KeyButton keys="?" label={t.keys.help} onClick={toggleHelp} />
+              <Button
+                size="lg"
+                className="ml-3 split:ml-0 split:h-14 split:basis-full"
+                onClick={next}
+              >
+                {t.buttons.next} <Kbd>↵</Kbd>
+              </Button>
+            </>
+          ) : (
+            <span className="text-xs text-muted-foreground">
+              {q.inputMode === 'choice' ? (
+                <Shortcut keys="1–4" label={t.keys.choose} />
+              ) : (
+                <Shortcut keys="↵" label={t.keys.submit} />
+              )}
+              {listening && cur.phase === 'answering' && (
+                <SkipListening onSkip={skipListening} className="ml-5" />
+              )}
+            </span>
+          )}
+        </div>
       </div>
       {listening && cur.phase === 'answering' && (
         <SkipListening onSkip={skipListening} className="sm:hidden" />
@@ -536,7 +557,7 @@ const ITEM_TYPE: Record<string, string> = {
 
 /** Choice cards are shorter: card, four answers and the result fit one screen. */
 const CHOICE_CARD =
-  '[--card-h:clamp(200px,27dvh,300px)] sm:[--card-h:clamp(220px,calc(100dvh-560px),300px)] low:[--card-h:clamp(240px,calc(100dvh-300px),340px)]';
+  '[--card-h:clamp(200px,27dvh,300px)] sm:[--card-h:clamp(220px,calc(100dvh-560px),300px)] low:[--card-h:clamp(240px,calc(100dvh-300px),340px)] split:[--card-h:clamp(400px,calc(100dvh-170px),600px)]';
 
 const toggleAuto = () => {
   const { auto, setAuto } = useTtsAuto.getState();
@@ -586,14 +607,20 @@ function SessionFrame({
 }) {
   return (
     <div className="flex min-h-dvh flex-col">
-      <SessionHeader onExit={onExit} progress={progress} label={label} aside={<ReadAloudToggle />}>
+      <SessionHeader
+        onExit={onExit}
+        progress={progress}
+        label={label}
+        aside={<ReadAloudToggle />}
+        className="split:max-w-6xl"
+      >
         {run >= RUN_FROM && (
           <Pill key={runStep(run)} tone="kihada" className="pop-in">
             {t.run(run)}
           </Pill>
         )}
       </SessionHeader>
-      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center px-4 pt-3 sm:justify-center sm:pt-2 sm:pb-6 low:pt-0 low:pb-1">
+      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center px-4 pt-3 sm:justify-center sm:pt-2 sm:pb-6 low:pt-0 low:pb-1 split:max-w-6xl">
         {children}
       </main>
       {footer}
@@ -766,7 +793,7 @@ function ResultArea({ question, store }: { question: QuestionDto; store: Session
       data-testid="result"
       className={cn(
         'flex w-full max-w-xl scroll-mb-36 flex-col items-center gap-1 text-center sm:scroll-mb-0',
-        question.inputMode === 'choice' ? 'min-h-14 low:col-span-2 low:mx-auto' : 'min-h-28',
+        question.inputMode === 'choice' ? 'min-h-14' : 'min-h-28',
       )}
     >
       {lines.map((line, i) => (

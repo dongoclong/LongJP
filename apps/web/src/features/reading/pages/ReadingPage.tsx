@@ -43,7 +43,7 @@ export function ReadingPage() {
       </PageHead>
 
       {next.isPending && (
-        <SkeletonGroup className="grid min-h-96 gap-4 lg:grid-cols-[3fr_2fr]">
+        <SkeletonGroup className="grid min-h-96 gap-4 lg:grid-cols-2">
           <Skeleton className="h-72 rounded-lg" />
           <Skeleton className="h-96 rounded-lg" />
         </SkeletonGroup>

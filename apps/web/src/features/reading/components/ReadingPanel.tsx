@@ -103,7 +103,7 @@ export function ReadingPanel({
         </p>
       </div>
 
-      <div className="grid items-start gap-4 lg:grid-cols-[3fr_2fr]">
+      <div className="grid items-start gap-4 lg:grid-cols-2">
         {/* the text stays in view while the questions scroll; a long text scrolls by itself */}
         <Panel
           aria-label={t.passage}

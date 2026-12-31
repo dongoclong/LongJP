@@ -23,7 +23,7 @@
 | M7 – Nội dung N4, N3, BrSE + thi thử | ✅ Merge (PR #26, 2026-12-24); nội dung Claude duyệt thay Long | M5, M6 | specs S19; "Xong khi" đạt 2026-12-24 |
 | M8 – Đánh bóng UI/UX | ✅ Merge (PR #27, 2026-12-24) | M7 | design.md; Long yêu cầu 2026-12-24 |
 | M9 – Hoàn thiện | ✅ Merge (PR #28, 2026-12-25); nội dung duyệt xong 2026-12-28 (`m9-content-n2`) | M8 | specs S19 h2, S21 |
-| M10 – Phiên ôn chia đôi + sửa trình bày | 🔨 Đang làm (`m10-session-split`) | M9 | Long chốt 2026-12-31 |
+| M10 – Phiên ôn chia đôi + sửa trình bày | 👀 Code xong, chờ Long xem (`m10-session-split`) | M9 | Long chốt 2026-12-31 |
 
 Test case chuẩn phải pass theo milestone:
 
@@ -250,12 +250,14 @@ Long bảo làm 2026-12-24 (sau khi giao Claude duyệt nội dung nháp thay). 
 
 Long 2026-12-31: thử thiết kế lại theo "Lưới Thụy Sĩ" (nhánh `m10-swiss-ui`, không merge), xem bản chạy thật thấy "vuông vắn, không đẹp bằng cái ban đầu" → giữ giao diện 桜×抹茶, chỉ lấy vài điểm mới.
 
-- [ ] T1 Màn rộng: thẻ câu hỏi bên trái, trả lời + kết quả + nút bên phải; màn kết thúc cùng bố cục
-- [ ] T2 Sửa lỗi trình bày thấy khi soát (hàng "Học vượt" trên điện thoại, mục trống ở Thống kê, chỗ nhảy khi tải…)
-- [ ] T3 Soát 375 / 768 / 1280 / 1440px, sáng/tối; lint/typecheck/test/e2e
+- [x] T1 Màn rộng: thẻ câu hỏi bên trái, trả lời + kết quả + nút bên phải; màn kết thúc cùng bố cục
+- [x] T2 Sửa lỗi trình bày thấy khi soát (hàng "Học vượt" trên điện thoại, mục trống ở Thống kê, chỗ nhảy khi tải…)
+- [x] T3 Soát 375 / 768 / 1280 / 1440px, sáng/tối; lint/typecheck/test/e2e
 
 **Xong khi:** phiên ôn trên màn rộng chia đôi, không cuộn từ cao 640px; không đổi màu, bo góc, bóng của giao diện cũ; không tràn ngang ở 375px; mọi test xanh; Long xem và đồng ý.
 **Không làm:** đổi màu / font / phong cách; đổi nghiệp vụ, API, phím; nội dung mới.
+
+Ghi chú 2026-12-31: đi hết phiên ôn 28 thẻ trên bản sao dữ liệu ở 1280×800, 1024×640, 768×700, 375×740 – không cỡ nào phải cuộn; ô nhập đứng yên khi hiện kết quả (đo ở 1280, 1024, 1900px). Sửa: hàng "Học vượt" trên điện thoại trước đó mất cách đọc + nghĩa; cột câu hỏi của Đọc hiểu rộng hơn; Thống kê ẩn mục chưa có dữ liệu. Lint, typecheck, 505 test, e2e 12 luồng xanh. Chưa thử: điện thoại thật, macOS.
 
 ---
 
