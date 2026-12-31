@@ -17,7 +17,7 @@ export function ItemPage() {
   const d = item.data;
 
   return (
-    <article className="flex flex-col gap-6 rounded-xl bg-card p-5 shadow-soft sm:p-8">
+    <article className="flex max-w-4xl flex-col gap-8">
       <ItemSheet item={d} />
       {d.rules.length > 0 && (
         <Section title={t.rules}>

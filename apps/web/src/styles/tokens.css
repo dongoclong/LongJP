@@ -1,163 +1,91 @@
 /*
- * Design tokens – docs/design.md §2 (color), §3 (type), §4 (radius, shadow), §7 (motion), §10 (mapping).
+ * Design tokens – docs/design.md §2 (color), §4 (shape), §7 (motion), §10 (mapping).
  * Change a value in design.md first, then here. Components never hardcode colors.
  * Theme: follows the OS; <html data-theme="light|dark"> forces one (Settings, design.md §8).
  */
 :root {
-  /* palette, light (§2.1) */
-  --washi: #fbf6f1;
-  --shiro: #ffffff;
-  --sumi: #2b2624;
-  --hai: #6e6560;
-  --hint: #8e847e;
-  --sen: #efe6de;
-  --sen-strong: #e5d8ce;
-  --mizo: #f1ece7;
+  /* palette, light (§2.1): black on white and one color */
+  --paper: #ffffff;
+  --ink: #111614;
+  --sub: #4b5552;
+  --hint: #66706d;
+  --line: #d5dad8;
+  --line-strong: #8a9592;
+  --fill: #eaeeec;
+  /* the field and the primary button: white text on it, the same in dark */
+  --teal: #0f766e;
+  /* the same color as text, bars and rules on the page */
+  --teal-ink: #0f766e;
+  --teal-soft: #e4f2f0;
+  --caution: #b7791f;
+  --caution-ink: #6a4700;
+  --caution-soft: #fdf0d0;
   --shu: #d2412a;
-
-  /* flavors (§2.1): bg = blocks, labels, active nav · ink = text on bg · strong = bars, accents */
-  --matcha-bg: #dcefe0;
-  --matcha-ink: #1f4d38;
-  --matcha-strong: #4e9a6c;
-  --matcha-soft: #f3faf4;
-  --sakura-bg: #f9dde4;
-  --sakura-ink: #7e2643;
-  --sakura-strong: #e0708f;
-  --fuji-bg: #ece5fa;
-  --fuji-ink: #3e2a86;
-  --fuji-strong: #9b7be0;
-  --fuji-soft: #f6f1fd;
-  --kihada-bg: #fbebc8;
-  --kihada-ink: #6a4700;
-  --kihada-strong: #d99a26;
-  --sora-bg: #ddebfa;
-  --sora-ink: #1f4f86;
-  --sora-strong: #5b8fd0;
-  --plain-bg: #f4eee9;
-  --plain-ink: #2b2624;
-
-  /* the one primary button (§2.1): Matcha with a solid edge under it */
-  --primary-fill: #2f6b4f;
-  --primary-text: #ffffff;
-  --primary-edge: #1f4d38;
-
-  /* study paper grid (§5.3) */
-  --grid-paper: #fffbf8;
-  --grid-line: #ead9cd;
-
-  --shadow-soft: 0 6px 20px rgb(120 80 60 / 0.08);
-  --shadow-small: 0 4px 12px rgb(120 80 60 / 0.08);
 
   color-scheme: light;
 }
 
-/* dark (§8) – agent proposal 2026-12-23, Long may change it */
+/* dark (§8) – agent proposal 2026-12-31, Long may change it */
 :root[data-theme="dark"] {
-  --washi: #1b1715;
-  --shiro: #25201d;
-  --sumi: #f1eae4;
-  --hai: #b5aaa3;
-  --hint: #91867f;
-  --sen: #3a322e;
-  --sen-strong: #4a403b;
-  --mizo: #332b27;
+  --paper: #101413;
+  --ink: #edf1ef;
+  --sub: #a7b2ae;
+  --hint: #8a9591;
+  --line: #2d3734;
+  --line-strong: #66726d;
+  --fill: #1d2422;
+  --teal-ink: #5cc4b9;
+  --teal-soft: #14302d;
+  --caution: #e0ac4a;
+  --caution-ink: #f2cf7e;
+  --caution-soft: #332810;
   --shu: #f07a63;
-  --matcha-bg: #22382b;
-  --matcha-ink: #a9d8b9;
-  --matcha-strong: #6dba8c;
-  --matcha-soft: #1f2a22;
-  --sakura-bg: #3d2129;
-  --sakura-ink: #f3a9be;
-  --sakura-strong: #e0708f;
-  --fuji-bg: #2c2541;
-  --fuji-ink: #c8b8f5;
-  --fuji-strong: #a68be6;
-  --fuji-soft: #262033;
-  --kihada-bg: #3b2f15;
-  --kihada-ink: #f2cf7e;
-  --kihada-strong: #e9b75a;
-  --sora-bg: #1e2c3f;
-  --sora-ink: #a9c9f0;
-  --sora-strong: #7fa9de;
-  --plain-bg: #302824;
-  --plain-ink: #f1eae4;
-  --primary-fill: #6dba8c;
-  --primary-text: #10261a;
-  --primary-edge: #2f6b4f;
-  --grid-paper: #25201d;
-  --grid-line: #4a403b;
-  --shadow-soft: 0 0 #0000; /* not `none`: that would void the focus ring next to it */
-  --shadow-small: 0 0 #0000;
 
   color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --washi: #1b1715;
-    --shiro: #25201d;
-    --sumi: #f1eae4;
-    --hai: #b5aaa3;
-    --hint: #91867f;
-    --sen: #3a322e;
-    --sen-strong: #4a403b;
-    --mizo: #332b27;
+    --paper: #101413;
+    --ink: #edf1ef;
+    --sub: #a7b2ae;
+    --hint: #8a9591;
+    --line: #2d3734;
+    --line-strong: #66726d;
+    --fill: #1d2422;
+    --teal-ink: #5cc4b9;
+    --teal-soft: #14302d;
+    --caution: #e0ac4a;
+    --caution-ink: #f2cf7e;
+    --caution-soft: #332810;
     --shu: #f07a63;
-    --matcha-bg: #22382b;
-    --matcha-ink: #a9d8b9;
-    --matcha-strong: #6dba8c;
-    --matcha-soft: #1f2a22;
-    --sakura-bg: #3d2129;
-    --sakura-ink: #f3a9be;
-    --sakura-strong: #e0708f;
-    --fuji-bg: #2c2541;
-    --fuji-ink: #c8b8f5;
-    --fuji-strong: #a68be6;
-    --fuji-soft: #262033;
-    --kihada-bg: #3b2f15;
-    --kihada-ink: #f2cf7e;
-    --kihada-strong: #e9b75a;
-    --sora-bg: #1e2c3f;
-    --sora-ink: #a9c9f0;
-    --sora-strong: #7fa9de;
-    --plain-bg: #302824;
-    --plain-ink: #f1eae4;
-    --primary-fill: #6dba8c;
-    --primary-text: #10261a;
-    --primary-edge: #2f6b4f;
-    --grid-paper: #25201d;
-    --grid-line: #4a403b;
-    --shadow-soft: 0 0 #0000; /* not `none`: that would void the focus ring next to it */
-    --shadow-small: 0 0 #0000;
 
     color-scheme: dark;
   }
 }
 
 :root {
-  /* shadcn/ui mapping (§10) */
-  --background: var(--washi);
-  --card: var(--shiro);
-  --popover: var(--shiro);
-  --foreground: var(--sumi);
-  --primary: var(--primary-fill);
-  --primary-foreground: var(--primary-text);
-  --muted: var(--mizo);
-  --muted-foreground: var(--hai);
-  --border: var(--sen);
-  --input: var(--sen-strong);
-  --ring: var(--primary-fill);
-  /* system errors use Kihada + an icon, never Shu (§2.2) */
-  --destructive: var(--kihada-ink);
-  --radius: 14px;
-
-  /* app tokens (§10) */
+  /* roles (§10) */
+  --background: var(--paper);
+  --card: var(--paper);
+  --popover: var(--paper);
+  --foreground: var(--ink);
+  --primary: var(--teal);
+  --primary-foreground: #ffffff;
+  --accent: var(--teal-ink);
+  --accent-soft: var(--teal-soft);
+  --muted: var(--fill);
+  --muted-foreground: var(--sub);
+  --border: var(--line);
+  --input: var(--line-strong);
+  --ring: var(--teal-ink);
+  /* system errors use caution + an icon, never Shu (§2.2) */
+  --destructive: var(--caution-ink);
   --mark: var(--shu);
-  --segment-track: light-dark(rgb(255 255 255 / 0.5), rgb(0 0 0 / 0.24));
-  /* the open tab's flavor (§2.3) – AppLayout sets data-tone, Matcha by default */
-  --tab-bg: var(--matcha-bg);
-  --tab-ink: var(--matcha-ink);
-  --tab-strong: var(--matcha-strong);
+
+  /* page frame (§5.1) */
+  --gutter: 20px;
+  --page-top: 28px;
 
   /* streak badges drawn in the style of Long's sticker sheet (design/stickers/README.md);
      illustrations keep their own colors in dark mode, like the stickers themselves */
@@ -181,35 +109,43 @@
   --dur-base: 180ms;
   --dur-mark: 260ms;
   --dur-bar: 600ms;
-  /* ends softly past the target: the sliding highlight and small pops */
-  --ease-spring: cubic-bezier(0.3, 1.25, 0.4, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-[data-tone="sakura"] {
-  --tab-bg: var(--sakura-bg);
-  --tab-ink: var(--sakura-ink);
-  --tab-strong: var(--sakura-strong);
+@media (min-width: 768px) {
+  :root {
+    --gutter: 32px;
+    --page-top: 40px;
+  }
 }
-[data-tone="fuji"] {
-  --tab-bg: var(--fuji-bg);
-  --tab-ink: var(--fuji-ink);
-  --tab-strong: var(--fuji-strong);
+@media (min-width: 1100px) {
+  :root {
+    --gutter: 48px;
+  }
 }
-[data-tone="kihada"] {
-  --tab-bg: var(--kihada-bg);
-  --tab-ink: var(--kihada-ink);
-  --tab-strong: var(--kihada-strong);
-}
-[data-tone="sora"] {
-  --tab-bg: var(--sora-bg);
-  --tab-ink: var(--sora-ink);
-  --tab-strong: var(--sora-strong);
-}
-[data-tone="plain"] {
-  --tab-bg: var(--plain-bg);
-  --tab-ink: var(--plain-ink);
-  --tab-strong: var(--hai);
+
+/*
+ * The teal field (§2.1): every role gets its value on teal, so buttons, links, bars and rules
+ * inside need no variant of their own.
+ */
+.field {
+  --background: var(--teal);
+  --card: var(--teal);
+  --foreground: #ffffff;
+  --primary: #ffffff;
+  --primary-foreground: var(--teal);
+  --accent: #ffffff;
+  --accent-soft: rgb(255 255 255 / 0.16);
+  --muted: rgb(255 255 255 / 0.22);
+  --muted-foreground: #e3f3f0;
+  --hint: #e3f3f0;
+  --border: rgb(255 255 255 / 0.35);
+  --input: rgb(255 255 255 / 0.7);
+  --ring: #ffffff;
+  --destructive: #ffffff;
+
+  background-color: var(--teal);
+  color: #ffffff;
 }
 
 @media (prefers-reduced-motion: reduce) {

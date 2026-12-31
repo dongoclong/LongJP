@@ -1,6 +1,6 @@
 /**
- * App shell (design.md §5.1): a 96px rail on the left from 1024px, full height, bottom bar below.
- * The open tab's flavor (§2.3) colors its nav item and is passed down as data-tone (--tab-*).
+ * App shell (design.md §5.1): words in a row on top from 768px, a bottom bar with 5 places below.
+ * The open tab has a 3px rule that slides to it. Pages sit on the 1200px column (`column`).
  * Every destination has a visible shortcut ("g d", "g r"…), shown in the tooltip.
  */
 import { useQueryClient } from '@tanstack/react-query';
@@ -8,8 +8,6 @@ import { type ReactNode, useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import { Kbd } from '@/components/common/Kbd';
 import { Slider } from '@/components/common/Slider';
-import type { Tone } from '@/components/common/tone';
-import { TabToneContext } from '@/components/common/tone-context';
 import { CelebrationHost } from '@/components/streak/CelebrationHost';
 import { vi } from '@/i18n/vi';
 import { useHotkeys } from '@/lib/hotkeys';
@@ -64,7 +62,7 @@ const ICONS: Record<string, ReactNode> = {
 /** `phone`: one of the 4 destinations of the phone bar (design.md §5.1); the rest go under "Thêm". */
 const ESC = 'Escape';
 const ITEM =
-  'relative flex min-h-11 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-md py-1 leading-tight transition-colors duration-[var(--dur-fast)] lg:flex-none lg:py-2.5';
+  'relative flex min-h-11 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 py-1 leading-tight transition-colors duration-[var(--dur-fast)] md:h-full md:flex-none md:items-start';
 
 const NAV = [
   {
@@ -73,7 +71,6 @@ const NAV = [
     label: vi.nav.today,
     hotkey: 'g d',
     phone: true,
-    tone: 'matcha',
   },
   {
     key: 'review',
@@ -81,7 +78,6 @@ const NAV = [
     label: vi.nav.review,
     hotkey: 'g r',
     phone: true,
-    tone: 'matcha',
   },
   // "Học" opens the curriculum (specs.md S17); "Học mới" on Today still takes the head of the queue
   {
@@ -90,7 +86,6 @@ const NAV = [
     label: vi.nav.lesson,
     hotkey: 'g l',
     phone: true,
-    tone: 'matcha',
   },
   {
     key: 'speaking',
@@ -98,23 +93,6 @@ const NAV = [
     label: vi.nav.speaking,
     hotkey: 'g n',
     phone: true,
-    tone: 'sakura',
-  },
-  {
-    key: 'stats',
-    to: ROUTES.stats,
-    label: vi.nav.stats,
-    hotkey: 'g t',
-    phone: false,
-    tone: 'kihada',
-  },
-  {
-    key: 'writing',
-    to: ROUTES.writing,
-    label: vi.nav.writing,
-    hotkey: 'g w',
-    phone: false,
-    tone: 'matcha',
   },
   {
     key: 'reading',
@@ -122,7 +100,13 @@ const NAV = [
     label: vi.nav.reading,
     hotkey: 'g o',
     phone: false,
-    tone: 'fuji',
+  },
+  {
+    key: 'writing',
+    to: ROUTES.writing,
+    label: vi.nav.writing,
+    hotkey: 'g w',
+    phone: false,
   },
   {
     key: 'mining',
@@ -130,7 +114,13 @@ const NAV = [
     label: vi.nav.mining,
     hotkey: 'g m',
     phone: false,
-    tone: 'sora',
+  },
+  {
+    key: 'stats',
+    to: ROUTES.stats,
+    label: vi.nav.stats,
+    hotkey: 'g t',
+    phone: false,
   },
   {
     key: 'settings',
@@ -138,21 +128,9 @@ const NAV = [
     label: vi.nav.settings,
     hotkey: 'g s',
     phone: false,
-    tone: 'plain',
   },
 ] as const;
 const MORE = NAV.filter((n) => !n.phone);
-
-/** Screens outside the nav that still belong to a flavor (design.md §2.3). */
-const EXTRA_TONES: readonly [string, Tone][] = [
-  ['/tests', 'kihada'],
-  [ROUTES.mock, 'kihada'],
-  [ROUTES.streak, 'kihada'],
-  // opened from Đọc, same flavor (§2.3)
-  [ROUTES.culture, 'fuji'],
-  [ROUTES.meanings, 'plain'],
-  [ROUTES.contentReview, 'plain'],
-];
 
 /** Pages opened from a tab keep that tab lit. */
 const PARENT: Record<string, string> = {
@@ -166,21 +144,19 @@ const PARENT: Record<string, string> = {
 const isUnder = (pathname: string, to: string) =>
   to === '/' ? pathname === '/' : pathname === to || pathname.startsWith(`${to}/`);
 
-export function toneOf(pathname: string): Tone {
-  return (
-    NAV.find((n) => isUnder(pathname, n.to))?.tone ??
-    EXTRA_TONES.find(([to]) => isUnder(pathname, to))?.[1] ??
-    'matcha'
-  );
+/** The nav item to light for a path: the tab itself, or the tab its page was opened from. */
+export function tabOf(pathname: string): string | undefined {
+  const parent = Object.keys(PARENT).find((p) => isUnder(pathname, p));
+  return NAV.find((n) => isUnder(parent ? (PARENT[parent] ?? '') : pathname, n.to))?.key;
 }
 
 /** Vietnamese name with the Japanese one under it (Long 2026-12-20: icons alone are not enough). */
 function NavLabel({ vi: label, ja }: { vi: string; ja: string | undefined }) {
   return (
-    <span className="flex flex-col items-center whitespace-nowrap">
-      <span className="text-[11px] font-semibold sm:text-xs">{label}</span>
+    <span className="flex flex-col items-center whitespace-nowrap md:items-start">
+      <span className="text-[11px] font-semibold sm:text-xs md:text-[15px]">{label}</span>
       {ja && (
-        <span lang="ja" className="font-ja text-[10px]">
+        <span lang="ja" className="font-ja text-[10px] md:text-[11px] md:leading-snug">
           {ja}
         </span>
       )}
@@ -198,20 +174,21 @@ export function AppLayout() {
   // the menu closes once a destination is chosen
   // biome-ignore lint/correctness/useExhaustiveDependencies: on navigation only
   useEffect(() => setMoreOpen(false), [pathname]);
-  const parent = Object.keys(PARENT).find((p) => isUnder(pathname, p));
-  const active = NAV.find((n) => isUnder(parent ? (PARENT[parent] ?? '') : pathname, n.to))?.key;
+  const active = tabOf(pathname);
   const inMore = MORE.some((n) => n.key === active);
-  const tone = toneOf(pathname);
 
   return (
-    <TabToneContext value={tone}>
-      <div data-tone={tone} className="min-h-dvh lg:pl-24">
-        <nav
-          aria-label={vi.nav.label}
-          className="fixed inset-x-0 bottom-0 z-10 flex h-[calc(4rem+env(safe-area-inset-bottom))] gap-1 border-t bg-card px-1.5 pt-1 pb-[calc(0.25rem+env(safe-area-inset-bottom))] lg:inset-y-0 lg:right-auto lg:h-auto lg:w-24 lg:flex-col lg:overflow-y-auto lg:border-t-0 lg:border-r lg:px-2 lg:py-4"
-        >
-          {/* one highlight that slides to the open tab and takes its flavor (§7.1) */}
-          <Slider active={`${active}-${moreOpen}`} className="rounded-md bg-tab-bg" />
+    <div className="min-h-dvh overflow-x-clip">
+      <nav
+        aria-label={vi.nav.label}
+        className="fixed inset-x-0 bottom-0 z-20 h-[calc(4rem+env(safe-area-inset-bottom))] border-t bg-background pb-[env(safe-area-inset-bottom)] md:sticky md:top-0 md:bottom-auto md:h-16 md:border-t-0 md:border-b md:pb-0"
+      >
+        <div className="relative flex h-full items-stretch px-1.5 md:column md:gap-6 lg:gap-8">
+          {/* one rule that slides to the open tab (§7.1): on its top edge on phones */}
+          <Slider
+            active={`${active}-${moreOpen}`}
+            className="border-t-[3px] border-accent md:border-t-0 md:border-b-[3px]"
+          />
           {NAV.map((n) => (
             <NavLink
               key={n.key}
@@ -223,13 +200,13 @@ export function AppLayout() {
               data-active={n.key === active && !moreOpen}
               className={cn(
                 ITEM,
-                !n.phone && 'max-sm:hidden',
+                !n.phone && 'max-md:hidden',
                 n.key === active && !moreOpen
-                  ? 'text-tab-ink'
+                  ? 'text-accent'
                   : 'text-muted-foreground hover:text-foreground',
               )}
             >
-              <svg viewBox="0 0 24 24" className="size-6 shrink-0" aria-hidden="true">
+              <svg viewBox="0 0 24 24" className="size-6 shrink-0 md:hidden" aria-hidden="true">
                 {ICONS[n.key]}
               </svg>
               <NavLabel vi={n.label} ja={vi.nav.ja[n.key]} />
@@ -244,8 +221,8 @@ export function AppLayout() {
             data-active={moreOpen || inMore}
             className={cn(
               ITEM,
-              'sm:hidden',
-              moreOpen || inMore ? 'text-tab-ink' : 'text-muted-foreground hover:text-foreground',
+              'md:hidden',
+              moreOpen || inMore ? 'text-accent' : 'text-muted-foreground hover:text-foreground',
             )}
           >
             <svg viewBox="0 0 24 24" className="size-6 shrink-0" aria-hidden="true">
@@ -253,50 +230,50 @@ export function AppLayout() {
             </svg>
             <NavLabel vi={vi.nav.more} ja={vi.nav.ja.more} />
           </button>
-        </nav>
-        {moreOpen && (
-          <div
-            id="nav-more"
-            className="sheet-in fixed inset-x-2 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-10 rounded-lg bg-card p-2 shadow-[0_8px_32px_rgb(60_40_30/0.18)] sm:hidden"
-          >
-            <ul className="flex flex-col">
-              {MORE.map((n) => (
-                <li key={n.key}>
-                  <NavLink
-                    to={n.to}
-                    onFocus={() => prefetchRoute(queryClient, n.to)}
-                    className={({ isActive }) =>
-                      cn(
-                        'flex min-h-11 items-center gap-3 rounded-md px-3 text-sm',
-                        isActive ? 'bg-tab-bg text-tab-ink' : 'text-foreground hover:bg-muted',
-                      )
-                    }
-                  >
-                    <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true">
-                      {ICONS[n.key]}
-                    </svg>
-                    <span className="flex-1">
-                      {n.label}{' '}
-                      <span lang="ja" className="font-ja text-xs text-muted-foreground">
-                        {vi.nav.ja[n.key]}
-                      </span>
+        </div>
+      </nav>
+      {moreOpen && (
+        <div
+          id="nav-more"
+          className="sheet-in fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 border-t-2 border-foreground bg-background px-(--gutter) py-2 md:hidden"
+        >
+          <ul className="flex flex-col divide-y">
+            {MORE.map((n) => (
+              <li key={n.key}>
+                <NavLink
+                  to={n.to}
+                  onFocus={() => prefetchRoute(queryClient, n.to)}
+                  className={({ isActive }) =>
+                    cn(
+                      'flex min-h-12 items-center gap-3 font-semibold',
+                      isActive ? 'text-accent' : 'text-foreground',
+                    )
+                  }
+                >
+                  <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true">
+                    {ICONS[n.key]}
+                  </svg>
+                  <span className="flex-1">
+                    {n.label}{' '}
+                    <span lang="ja" className="font-ja text-xs font-normal text-muted-foreground">
+                      {vi.nav.ja[n.key]}
                     </span>
-                    <Kbd>{n.hotkey}</Kbd>
-                  </NavLink>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-        <main className="mx-auto max-w-[1040px] px-4 pt-6 pb-24 sm:px-6 lg:px-10 lg:pt-8 lg:pb-12">
-          {/* each page fades in (design.md §7.1); only opacity, nothing moves */}
-          <div key={pathname} className="page-in">
-            <Outlet />
-          </div>
-        </main>
-        {/* a session left with Esc celebrates here (specs.md S3.7) */}
-        <CelebrationHost />
-      </div>
-    </TabToneContext>
+                  </span>
+                  <Kbd>{n.hotkey}</Kbd>
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      <main className="column pt-(--page-top) pb-28 md:pb-20">
+        {/* each page fades in (design.md §7.1); only opacity, nothing moves */}
+        <div key={pathname} className="page-in">
+          <Outlet />
+        </div>
+      </main>
+      {/* a session left with Esc celebrates here (specs.md S3.7) */}
+      <CelebrationHost />
+    </div>
   );
 }

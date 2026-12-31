@@ -1,5 +1,5 @@
 /**
- * The highlight behind the chosen item of a nav or a segmented control: one element that slides
+ * The rule under the chosen item of a nav or a segmented control: one element that slides
  * from the old choice to the new one (design.md §7.1). Put it first inside the positioned
  * container; it is measured from the item there marked `data-active="true"`, so wrapped rows and
  * unequal labels work.

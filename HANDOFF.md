@@ -9,7 +9,7 @@
 - **Milestone:** **M10 – giao diện "Lưới Thụy Sĩ"** (Long chọn mockup B 2026-12-31; roadmap M10, `docs/design.md` đã viết lại). M1–M9 đã merge, trừ **M6c** (máy ảo Azure) chờ Long.
 - **Branch:** `m10-swiss-ui` (tách từ `docs/handoff-review-pack`, nên PR này gồm luôn các commit HANDOFF của nhánh đó).
 - **Kế hoạch:** S0 docs → S1 nền (`styles/`, `components/common`, `components/ui`, `AppLayout`) → S2 Hôm nay → S3 phiên ôn (`components/session`, Lesson, ItemView) → S4 tab còn lại + test → S5 soát.
-- **Bước đang làm:** S1.
+- **Bước đang làm:** S5 (code S1–S4 đã xong, typecheck + test web + build xanh; đang soát từng màn bằng ảnh chụp trên bản sao dữ liệu: `apps/web/src/**`).
 - **Bước tiếp theo:** theo kế hoạch. Long nhắc 2026-12-24: "ko cần tôi acpt, cứ auto chủ động làm" → trong phạm vi đã giao thì không dừng xin xác nhận từng bước.
 - **Quyền duyệt:** Long giao Claude soát và đặt `reviewed: true` thay hai lần, mỗi lần cho đúng phần nháp đã có lúc đó (2026-12-24: nháp trước M9; 2026-12-28: nháp soạn trong M9). Nội dung soạn **sau** 2026-12-28 vẫn để `reviewed: false` cho tới khi Long nói.
 

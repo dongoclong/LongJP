@@ -18,7 +18,6 @@ export function ThemeSwitch() {
       <Segmented
         label={vi.settings.theme.title}
         name="theme"
-        onCard
         options={THEMES.map((t) => ({ key: t, label: vi.settings.theme[t] }))}
         value={theme}
         onChange={choose}

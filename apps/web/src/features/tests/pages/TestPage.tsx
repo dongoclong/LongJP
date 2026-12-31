@@ -25,8 +25,8 @@ import { AccuracyRow } from '@/components/common/AccuracyRow';
 import { ChoiceList } from '@/components/common/ChoiceList';
 import { JapaneseText } from '@/components/common/JapaneseText';
 import { Kbd, Shortcut } from '@/components/common/Kbd';
+import { PageHead } from '@/components/common/PageHead';
 import { Panel, Section } from '@/components/common/Panel';
-import { Ring } from '@/components/common/Ring';
 import { SessionHeader } from '@/components/session/SessionHeader';
 import { testsApi, useTestHistoryQuery } from '@/components/tests/api';
 import { TestTrendChart } from '@/components/tests/TestTrendChart';
@@ -117,14 +117,14 @@ function SectionBreak({ paper, onDone }: { paper: TestPaper; onDone: (r: TestRes
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-xl flex-col justify-center gap-6 px-4 py-8">
-      <Panel tone="kihada" head className="flex flex-col gap-4">
+      <Panel tone="field" className="flex flex-col gap-4">
         <h1 className="text-xl font-bold">
           {t.kind[paper.kind]} {paper.jlptLevel} · {s.breakTitle}
         </h1>
         <p>{s.breakNote}</p>
         {next && (
           <div className="flex flex-col gap-1">
-            <p lang="ja" className="text-3xl font-semibold">
+            <p lang="ja" className="text-title leading-tight font-bold">
               {next.section}
             </p>
             <p className="tabular-nums">{s.next(next.questionCount, next.minutes)}</p>
@@ -136,8 +136,8 @@ function SectionBreak({ paper, onDone }: { paper: TestPaper; onDone: (r: TestRes
           <li
             key={x.section}
             className={cn(
-              'rounded-full px-3 py-1',
-              x.finishedAt ? 'bg-matcha-bg text-matcha-ink' : 'bg-card shadow-small',
+              'rounded-md border px-3 py-1',
+              x.finishedAt && 'border-transparent bg-accent-soft text-accent',
               x === next && 'font-semibold',
             )}
           >
@@ -303,12 +303,13 @@ function TestRunner({ paper, onDone }: { paper: TestPaper; onDone: (r: TestRespo
         exitLabel={t.exit}
         progress={(total - unanswered) / total}
         label={t.progress(index + 1, total)}
+        className="mx-auto max-w-4xl px-(--gutter)"
         aside={
           left !== null && (
             <span
               className={cn(
-                'min-w-16 rounded-full px-3 py-1.5 text-center text-sm font-semibold tabular-nums',
-                caution ? 'bg-kihada-bg text-kihada-ink' : 'bg-card shadow-small',
+                'min-w-16 rounded-md px-2 py-1.5 text-center font-semibold tabular-nums',
+                caution && 'bg-caution-soft text-caution-ink',
               )}
               role="timer"
               aria-label={t.timeLeft}
@@ -319,8 +320,8 @@ function TestRunner({ paper, onDone }: { paper: TestPaper; onDone: (r: TestRespo
         }
       />
 
-      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center gap-6 px-4 pt-6 sm:pt-10">
-        <p className="min-h-5 text-center text-sm text-muted-foreground">
+      <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-6 px-(--gutter) pt-4 sm:pt-8">
+        <p className="min-h-5 text-sm text-muted-foreground">
           {q.section && <span lang="ja">{q.section} · </span>}
           {q.listening && <span lang="ja">{q.listening} · </span>}
           {t.questionType[q.questionType]}
@@ -354,7 +355,7 @@ function TestRunner({ paper, onDone }: { paper: TestPaper; onDone: (r: TestRespo
         </div>
       </main>
 
-      <footer className="hidden flex-wrap justify-center gap-x-5 gap-y-2 px-4 pt-8 pb-6 text-xs text-muted-foreground sm:flex">
+      <footer className="mx-auto hidden w-full max-w-4xl flex-wrap gap-x-5 gap-y-2 px-(--gutter) pt-8 pb-6 text-xs text-muted-foreground sm:flex">
         <Shortcut keys="1–4" label={t.choose} />
         <Shortcut keys="←" label={t.prev} />
         <Shortcut keys="→ ↵" label={t.next} />
@@ -368,9 +369,9 @@ function TestRunner({ paper, onDone }: { paper: TestPaper; onDone: (r: TestRespo
         <section
           role="dialog"
           aria-label={confirmTitle}
-          className="fixed inset-x-0 bottom-0 z-20 border-t bg-card px-4 py-6 sm:px-6"
+          className="fixed inset-x-0 bottom-0 z-20 border-t-2 border-foreground bg-background px-(--gutter) py-6"
         >
-          <div className="mx-auto flex max-w-2xl flex-wrap items-center gap-4">
+          <div className="mx-auto flex max-w-4xl flex-wrap items-center gap-4">
             <div className="flex-1">
               <h2 className="font-semibold">{confirmTitle}</h2>
               {partOnly && <p className="text-sm text-muted-foreground">{t.section.confirmNote}</p>}
@@ -413,7 +414,7 @@ function Prompt({ question, small = false }: { question: TestQuestion; small?: b
     );
   }
   return (
-    <div className={cn('flex flex-col gap-1', !small && 'min-h-28 items-center text-center')}>
+    <div className={cn('flex flex-col gap-1', !small && 'min-h-28 justify-center')}>
       <p lang="ja" className={cn('leading-[2.1]', small ? 'text-lg' : 'text-2xl')}>
         {before}
         {underline}
@@ -430,18 +431,18 @@ function Prompt({ question, small = false }: { question: TestQuestion; small?: b
 function EstimateCard({ estimate }: { estimate: NonNullable<TestResult['score']['jlpt']> }) {
   const e = t.jlpt.estimate;
   return (
-    <section className="flex flex-col gap-3 rounded-lg bg-card px-5 py-4 shadow-soft">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="font-semibold">{e.title(estimate.level)}</h2>
-        <span className="text-lg font-bold">{estimate.passed ? e.passed : e.failed}</span>
-      </div>
+    <Section
+      title={e.title(estimate.level)}
+      aside={<span className="text-lg font-bold">{estimate.passed ? e.passed : e.failed}</span>}
+      className="gap-3"
+    >
       <dl className="grid grid-cols-1 gap-x-4 gap-y-1 text-sm sm:grid-cols-[1fr_auto]">
         {estimate.sections.map((s) => (
           <div key={s.key} className="contents">
             <dt lang="ja">{s.label}</dt>
             <dd className="tabular-nums sm:text-right">
               {e.section(s.score, s.max, s.minimum)}
-              {!s.passed && <span className="text-kihada-ink"> · {e.belowMinimum}</span>}
+              {!s.passed && <span className="text-caution-ink"> · {e.belowMinimum}</span>}
             </dd>
           </div>
         ))}
@@ -454,7 +455,7 @@ function EstimateCard({ estimate }: { estimate: NonNullable<TestResult['score'][
         {e.note}
         {estimate.mini && ` ${e.mini}`}
       </p>
-    </section>
+    </Section>
   );
 }
 
@@ -477,153 +478,148 @@ function TestResultView({ result }: { result: TestResult }) {
   });
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-3xl flex-col gap-6 px-4 py-8 sm:px-6">
-      <Panel tone="kihada" head>
-        <div className="flex items-center justify-between gap-6">
-          <div className="flex flex-col gap-2">
-            <h1 className="text-xl font-bold">
+    <main className="overflow-x-clip">
+      <div className="column flex min-h-dvh flex-col gap-10 pt-(--page-top) pb-16">
+        <PageHead
+          title={
+            <>
               {t.kind[result.kind]}
               {result.jlptLevel && ` ${result.jlptLevel}`} · {r.title}
-            </h1>
-            <p
-              className="text-4xl font-semibold tabular-nums leading-tight sm:text-5xl"
-              aria-live="polite"
-            >
-              {r.total(result.score.correct, result.score.total)}
-            </p>
-          </div>
-          <Ring
-            value={result.score.total === 0 ? 0 : result.score.correct / result.score.total}
-            size={112}
-            className="max-sm:hidden"
-          >
-            <span className="text-2xl font-bold tabular-nums text-kihada-ink">
-              {result.score.total === 0
-                ? '–'
-                : `${Math.round((result.score.correct / result.score.total) * 100)}%`}
-            </span>
-          </Ring>
-        </div>
-      </Panel>
+            </>
+          }
+          figure={
+            result.score.total === 0
+              ? '–'
+              : `${Math.round((result.score.correct / result.score.total) * 100)}%`
+          }
+        >
+          <p className="text-2xl leading-tight font-semibold tabular-nums" aria-live="polite">
+            {r.total(result.score.correct, result.score.total)}
+          </p>
+        </PageHead>
 
-      {result.score.jlpt && <EstimateCard estimate={result.score.jlpt} />}
+        {result.score.jlpt && <EstimateCard estimate={result.score.jlpt} />}
 
-      {trend && trend.points.length > 1 && (
-        <Section title={t.trend.title}>
-          <TestTrendChart trend={trend} />
-        </Section>
-      )}
+        {trend && trend.points.length > 1 && (
+          <Section title={t.trend.title}>
+            <TestTrendChart trend={trend} />
+          </Section>
+        )}
 
-      <Panel>
-        {result.score.parts.map((p) => (
-          <AccuracyRow
-            key={p.questionType}
-            label={
-              isMock ? p.questionType : `${p.questionType} · ${t.questionType[p.questionType]}`
-            }
-            correct={p.correct}
-            answers={p.total}
-          />
-        ))}
-      </Panel>
-
-      <div className="flex flex-col gap-3">
-        <p className="text-sm text-muted-foreground">
-          {isMock
-            ? result.madeDue > 0
-              ? r.madeDue(result.madeDue)
-              : t.jlpt.estimate.noCards
-            : !toReview
-              ? r.allRight
-              : result.madeDue > 0
-                ? r.madeDue(result.madeDue)
-                : r.alreadyDue}
-        </p>
-        <div className="flex flex-wrap gap-3">
-          {toReview && (
-            <Button size="lg" onClick={() => navigate(ROUTES.review)}>
-              {r.review}{' '}
-              <Kbd className="border-primary-foreground/30 bg-transparent text-primary-foreground">
-                ↵
-              </Kbd>
-            </Button>
-          )}
-          <Button
-            size="lg"
-            variant={toReview ? 'ghost' : 'default'}
-            onClick={() => navigate(backTo)}
-          >
-            {isMock ? t.jlpt.estimate.back : r.back} <Kbd>{toReview ? 'Esc' : '↵'}</Kbd>
-          </Button>
-        </div>
-      </div>
-
-      {shown.length > 0 && (
-        <Section title={r.wrongList}>
-          {shown.map((q) => (
-            <article key={q.position} className="flex flex-col gap-2 border-b py-4 last:border-b-0">
-              <div className="flex items-baseline justify-between gap-4">
-                <span className="text-xs text-muted-foreground">
-                  {q.position + 1}. {t.questionType[q.questionType]}
-                  {q.flagged && ` · ⚑ ${t.flagged}`}
-                </span>
-                <span className="text-sm">{q.correct ? vi.grade.correct : vi.grade.wrong}</span>
-              </div>
-              {q.passage && (
-                <details className="text-sm">
-                  <summary className="cursor-pointer text-muted-foreground">
-                    {q.passage.title ?? vi.contentReview.fields.text}
-                  </summary>
-                  <PassageBlock passage={q.passage} className="mt-2 shadow-none" />
-                </details>
-              )}
-              {q.prompt ? <Prompt question={q} small /> : <QuestionLine question={q} small />}
-              {q.script && (
-                <details className="text-sm">
-                  <summary className="cursor-pointer text-muted-foreground">
-                    {t.jlpt.script}
-                  </summary>
-                  <div className="mt-2">
-                    <ScriptText question={q} />
-                  </div>
-                </details>
-              )}
-              <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
-                <dt className="text-muted-foreground">{r.yours}</dt>
-                <dd lang="ja">{q.choice === null ? r.none : q.choices[q.choice]}</dd>
-                <dt className="text-muted-foreground">{r.right}</dt>
-                <dd lang="ja" className="font-semibold">
-                  {q.choices[q.answer]}
-                </dd>
-              </dl>
-              {q.explanationVi && (
-                <p className="text-sm">
-                  <span className="text-muted-foreground">{t.jlpt.explanation}: </span>
-                  {q.explanationVi}
-                </p>
-              )}
-              {q.item && (
-                <p className="text-sm">
-                  <Link to={ROUTES.item(q.item.id)} className="hover:underline">
-                    <JapaneseText className="text-lg">{q.item.label}</JapaneseText>
-                  </Link>
-                  {q.item.reading && (
-                    <>
-                      {' '}
-                      <JapaneseText className="text-muted-foreground">
-                        {q.item.reading}
-                      </JapaneseText>
-                    </>
-                  )}
-                  {q.item.meaning && (
-                    <span className="text-muted-foreground"> · {q.item.meaning}</span>
-                  )}
-                </p>
-              )}
-            </article>
+        <Panel>
+          {result.score.parts.map((p) => (
+            <AccuracyRow
+              key={p.questionType}
+              label={
+                isMock ? p.questionType : `${p.questionType} · ${t.questionType[p.questionType]}`
+              }
+              correct={p.correct}
+              answers={p.total}
+            />
           ))}
-        </Section>
-      )}
+        </Panel>
+
+        <div className="flex flex-col gap-3">
+          <p className="text-sm text-muted-foreground">
+            {isMock
+              ? result.madeDue > 0
+                ? r.madeDue(result.madeDue)
+                : t.jlpt.estimate.noCards
+              : !toReview
+                ? r.allRight
+                : result.madeDue > 0
+                  ? r.madeDue(result.madeDue)
+                  : r.alreadyDue}
+          </p>
+          <div className="flex flex-wrap gap-3">
+            {toReview && (
+              <Button size="lg" onClick={() => navigate(ROUTES.review)}>
+                {r.review}{' '}
+                <Kbd className="border-primary-foreground/30 bg-transparent text-primary-foreground">
+                  ↵
+                </Kbd>
+              </Button>
+            )}
+            <Button
+              size="lg"
+              variant={toReview ? 'ghost' : 'default'}
+              onClick={() => navigate(backTo)}
+            >
+              {isMock ? t.jlpt.estimate.back : r.back} <Kbd>{toReview ? 'Esc' : '↵'}</Kbd>
+            </Button>
+          </div>
+        </div>
+
+        {shown.length > 0 && (
+          <Section title={r.wrongList}>
+            {shown.map((q) => (
+              <article
+                key={q.position}
+                className="flex flex-col gap-2 border-b py-4 last:border-b-0"
+              >
+                <div className="flex items-baseline justify-between gap-4">
+                  <span className="text-xs text-muted-foreground">
+                    {q.position + 1}. {t.questionType[q.questionType]}
+                    {q.flagged && ` · ⚑ ${t.flagged}`}
+                  </span>
+                  <span className="text-sm">{q.correct ? vi.grade.correct : vi.grade.wrong}</span>
+                </div>
+                {q.passage && (
+                  <details className="text-sm">
+                    <summary className="cursor-pointer text-muted-foreground">
+                      {q.passage.title ?? vi.contentReview.fields.text}
+                    </summary>
+                    <PassageBlock passage={q.passage} className="mt-2" />
+                  </details>
+                )}
+                {q.prompt ? <Prompt question={q} small /> : <QuestionLine question={q} small />}
+                {q.script && (
+                  <details className="text-sm">
+                    <summary className="cursor-pointer text-muted-foreground">
+                      {t.jlpt.script}
+                    </summary>
+                    <div className="mt-2">
+                      <ScriptText question={q} />
+                    </div>
+                  </details>
+                )}
+                <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
+                  <dt className="text-muted-foreground">{r.yours}</dt>
+                  <dd lang="ja">{q.choice === null ? r.none : q.choices[q.choice]}</dd>
+                  <dt className="text-muted-foreground">{r.right}</dt>
+                  <dd lang="ja" className="font-semibold">
+                    {q.choices[q.answer]}
+                  </dd>
+                </dl>
+                {q.explanationVi && (
+                  <p className="text-sm">
+                    <span className="text-muted-foreground">{t.jlpt.explanation}: </span>
+                    {q.explanationVi}
+                  </p>
+                )}
+                {q.item && (
+                  <p className="text-sm">
+                    <Link to={ROUTES.item(q.item.id)} className="hover:underline">
+                      <JapaneseText className="text-lg">{q.item.label}</JapaneseText>
+                    </Link>
+                    {q.item.reading && (
+                      <>
+                        {' '}
+                        <JapaneseText className="text-muted-foreground">
+                          {q.item.reading}
+                        </JapaneseText>
+                      </>
+                    )}
+                    {q.item.meaning && (
+                      <span className="text-muted-foreground"> · {q.item.meaning}</span>
+                    )}
+                  </p>
+                )}
+              </article>
+            ))}
+          </Section>
+        )}
+      </div>
     </main>
   );
 }

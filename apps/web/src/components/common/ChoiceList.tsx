@@ -37,10 +37,7 @@ export function ChoiceList({
   });
 
   return (
-    <ol
-      aria-label={label}
-      className={cn('mx-auto flex w-full max-w-[480px] flex-col gap-2', className)}
-    >
+    <ol aria-label={label} className={cn('flex w-full flex-col divide-y border-y', className)}>
       {choices.map((choice, i) => {
         const mark =
           correct === null ? null : i === correct ? 'correct' : i === chosen ? 'wrong' : null;
@@ -52,8 +49,8 @@ export function ChoiceList({
               aria-pressed={chosen === i}
               onClick={() => onChoose(i)}
               className={cn(
-                'flex min-h-12 w-full items-center gap-3 rounded-md border-2 border-transparent bg-card px-3 text-left shadow-small transition-colors duration-[var(--dur-fast)] hover:border-matcha-bg disabled:cursor-default disabled:hover:border-transparent',
-                chosen === i && 'border-matcha disabled:hover:border-matcha',
+                'flex min-h-14 w-full items-center gap-4 px-3 py-2 text-left transition-colors duration-[var(--dur-fast)] enabled:hover:bg-muted disabled:cursor-default',
+                chosen === i && 'bg-accent-soft font-semibold enabled:hover:bg-accent-soft',
               )}
             >
               <Kbd>{i + 1}</Kbd>

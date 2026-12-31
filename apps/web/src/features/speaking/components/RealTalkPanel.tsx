@@ -177,7 +177,7 @@ function NewSession({ onSaved }: { onSaved: (log: RealTalkLog) => void }) {
 
       <ol className="flex flex-col gap-4">
         {phrases.map((p, n) => (
-          <li key={p.key} className="flex flex-col gap-2 rounded-lg border p-4">
+          <li key={p.key} className="flex flex-col gap-2 rounded-md border p-4">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-sm text-muted-foreground">{t.phrase(n + 1)}</span>
               <fieldset className="flex gap-1" aria-label={t.phrase(n + 1)}>
@@ -190,7 +190,7 @@ function NewSession({ onSaved }: { onSaved: (log: RealTalkLog) => void }) {
                     className={cn(
                       'min-h-9 rounded-full border px-3.5 text-sm transition-colors duration-[var(--dur-fast)]',
                       p.kind === k
-                        ? 'border-transparent bg-tab-bg font-semibold text-tab-ink'
+                        ? 'border-transparent bg-accent-soft font-semibold text-accent'
                         : 'text-muted-foreground hover:bg-muted',
                     )}
                   >

@@ -1,5 +1,5 @@
 /**
- * Stats (business.md §10, design.md §5.5): white blocks in two columns, horizontal bars, weakest
+ * Stats (business.md §10, design.md §5.5): two columns, horizontal bars, weakest
  * rule on top. Window 7 / 30 days. Coverage per level (specs.md S9) at the end.
  */
 import { CARD_SKILL, STAT_SKILLS, type StatsResponse } from '@nihongo/shared';
@@ -10,10 +10,8 @@ import { JapaneseText } from '@/components/common/JapaneseText';
 import { PageHead } from '@/components/common/PageHead';
 import { EmptyPanel, Section } from '@/components/common/Panel';
 import { ProgressRule } from '@/components/common/ProgressRule';
-import { Ring } from '@/components/common/Ring';
 import { Segmented } from '@/components/common/Segmented';
 import { Skeleton, SkeletonGroup } from '@/components/common/Skeleton';
-import { TYPE_FLAVOR } from '@/components/common/tone';
 import { useTestHistoryQuery } from '@/components/tests/api';
 import { TestTrendChart, trendTitle } from '@/components/tests/TestTrendChart';
 import { Button, buttonVariants } from '@/components/ui/button';
@@ -48,7 +46,7 @@ export function StatsPage() {
   );
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-10">
       <PageHead
         title={t.title}
         intro={s ? t.range(s.from, s.to) : ' '}
@@ -61,13 +59,7 @@ export function StatsPage() {
             onChange={setDays}
           />
         }
-        art={
-          <Ring value={answers === 0 ? 0 : correct / answers} size={120}>
-            <span className="text-2xl font-bold tabular-nums text-tab-ink">
-              {answers === 0 ? '–' : `${Math.round((correct / answers) * 100)}%`}
-            </span>
-          </Ring>
-        }
+        figure={answers === 0 ? '–' : `${Math.round((correct / answers) * 100)}%`}
       >
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
           <p className="min-h-6 font-semibold tabular-nums">
@@ -89,8 +81,8 @@ export function StatsPage() {
       )}
       {stats.isPending && (
         <SkeletonGroup className="flex min-h-64 flex-col gap-4">
-          <Skeleton className="h-28 rounded-lg" />
-          <Skeleton className="h-32 rounded-lg" />
+          <Skeleton className="h-28" />
+          <Skeleton className="h-32" />
         </SkeletonGroup>
       )}
 
@@ -98,8 +90,8 @@ export function StatsPage() {
 
       {s && (s.rules.length > 0 || s.cardTypes.length > 0) && (
         // two independent columns: a long list on one side leaves no hole on the other
-        <div className="grid items-start gap-4 md:grid-cols-2">
-          <div className="flex flex-col gap-4">
+        <div className="grid items-start gap-x-12 gap-y-10 md:grid-cols-2">
+          <div className="flex flex-col gap-10">
             <Section title={t.rules.title}>
               {s.rules.length === 0 && (
                 <p className="py-2 text-sm text-muted-foreground">{t.rules.none}</p>
@@ -161,7 +153,7 @@ export function StatsPage() {
               </Section>
             )}
           </div>
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-10">
             <Section title={t.skillsTitle}>
               {skills(s).map((k) => (
                 <AccuracyRow
@@ -199,7 +191,7 @@ export function StatsPage() {
       )}
 
       {trends.length > 0 && (
-        <div className="grid items-start gap-4 md:grid-cols-2">
+        <div className="grid items-start gap-x-12 gap-y-10 md:grid-cols-2">
           {trends.map((trend) => (
             <Section key={`${trend.kind}-${trend.jlptLevel ?? ''}`} title={trendTitle(trend)}>
               <TestTrendChart trend={trend} />
@@ -209,7 +201,7 @@ export function StatsPage() {
       )}
 
       {levels.length > 0 && (
-        <div className="grid items-start gap-4 md:grid-cols-2">
+        <div className="grid items-start gap-x-12 gap-y-10 md:grid-cols-2">
           {levels.map((level) => (
             <Section key={level.level} title={t.coverage.title(level.level)}>
               {(['kanji', 'grammar', 'vocab'] as const).map((part) =>
@@ -220,7 +212,6 @@ export function StatsPage() {
                     solid={level[part].solid}
                     learned={level[part].learned}
                     total={level[part].total}
-                    tone={TYPE_FLAVOR[part]}
                   />
                 ) : null,
               )}

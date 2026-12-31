@@ -1,8 +1,8 @@
 /**
- * The study paper (design.md §5.3, §6): Shiro surface, radius-xl, soft shadow. A single kanji sits
- * on a 田字格 square: warm paper, a thin frame and dashed center lines. The card has one height
- * (--card-h, from the height of the screen) so changing question never moves the input below it; only a
- * text too long for it makes it grow. The square leaves room for the labels and for what is asked.
+ * The question on the teal field (design.md §5.3, §6): labels on top, the text in the middle, what
+ * is asked at the bottom. Beside the answer (`split`) it is as high as the screen; above it, it
+ * has one height (--card-h) so changing question never moves the input below – only a text too
+ * long for it makes it grow. A single character is as big as the room between the lines allows.
  */
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
@@ -11,10 +11,10 @@ import { JapaneseText } from './JapaneseText';
 export type PromptSize = 'char' | 'word' | 'sentence' | 'text';
 
 const SIZE: Record<PromptSize, string> = {
-  char: 'text-[length:min(var(--text-study),calc((100cqh-92px)*0.74))] leading-none',
-  word: 'text-study-word leading-tight',
-  sentence: 'ja-phrases text-xl leading-[1.8] sm:text-2xl',
-  text: 'text-lg leading-snug sm:text-xl',
+  char: 'text-[length:min(400px,88cqh,88cqw)] leading-none',
+  word: 'text-study-word leading-tight split:text-[clamp(48px,6.4vw,96px)]',
+  sentence: 'ja-phrases text-xl leading-[1.8] sm:text-2xl split:text-[clamp(26px,2.6vw,36px)]',
+  text: 'text-xl leading-snug sm:text-2xl split:text-[clamp(26px,2.6vw,36px)]',
 };
 
 /** Picks the size from the text: one kanji/kana → char, short Japanese → word, else sentence. */
@@ -25,89 +25,56 @@ export function promptSize(text: string, japanese: boolean): PromptSize {
   return length <= 6 ? 'word' : 'sentence';
 }
 
-/** 田字格 square of the study paper; also behind the big kanji of an item. */
-export function GridBackdrop({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 100 100"
-      aria-hidden="true"
-      className={cn(
-        'pointer-events-none absolute top-1/2 left-1/2 size-[min(clamp(120px,22vw,190px),calc(100cqh-92px))] -translate-x-1/2 -translate-y-1/2 text-[var(--grid-line)]',
-        className,
-      )}
-    >
-      <rect
-        x="1"
-        y="1"
-        width="98"
-        height="98"
-        rx="6"
-        fill="var(--grid-paper)"
-        stroke="currentColor"
-        strokeWidth="1"
-      />
-      <path
-        d="M50 1v98M1 50h98"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1"
-        strokeDasharray="4 4"
-      />
-    </svg>
-  );
-}
-
 export function StudyCard({
   text,
   japanese,
   study = true,
   labels,
   asking,
+  note,
   className,
-  children,
 }: {
   text: ReactNode;
   /** Shown text is Japanese (lang="ja", study font). */
   japanese: boolean;
   /** Use the study font (Klee One) for Japanese – false for sentences with a blank. */
   study?: boolean;
-  /** Top-left: what kind of item, its level. */
+  /** Top: what kind of item (left), its level (right). */
   labels?: ReactNode;
   /** Bottom: what is being asked (Đọc âm On). */
   asking?: ReactNode;
+  /** Under it: a hint, or what the question was about once answered. Its line is always kept. */
+  note?: ReactNode;
   className?: string;
-  children?: ReactNode;
 }) {
   const size = typeof text === 'string' ? promptSize(text, japanese) : 'sentence';
   return (
     <div
       className={cn(
-        'relative flex w-full items-center justify-center overflow-hidden rounded-xl bg-card px-6 text-center shadow-soft [--card-h:clamp(200px,30dvh,340px)] sm:[--card-h:clamp(200px,calc(100dvh-490px),340px)]',
-        size === 'char'
-          ? 'h-[var(--card-h)] [container-type:size]'
-          : 'min-h-[var(--card-h)] py-13 sm:py-14',
+        'field flex w-full flex-col gap-3 px-(--gutter) py-5 [--card-h:clamp(220px,36dvh,380px)] split:sticky split:top-0 split:h-dvh split:py-7',
+        size === 'char' ? 'h-[var(--card-h)]' : 'min-h-[var(--card-h)]',
         className,
       )}
     >
-      {labels && (
-        <div className="absolute top-4 left-4 flex items-center gap-2 sm:top-5 sm:left-5">
-          {labels}
-        </div>
-      )}
-      {asking && (
-        <p className="absolute inset-x-4 bottom-4 font-semibold text-matcha-ink sm:bottom-5">
-          {asking}
-        </p>
-      )}
-      {size === 'char' && <GridBackdrop />}
-      {japanese ? (
-        <JapaneseText study={study} className={cn('relative', SIZE[size])}>
-          {text}
-        </JapaneseText>
-      ) : (
-        <span className={cn('relative', SIZE[size])}>{text}</span>
-      )}
-      {children}
+      <div className="flex min-h-7 justify-between gap-4 text-lg font-semibold">{labels}</div>
+      <div
+        className={cn(
+          'flex min-h-0 flex-1 items-center justify-center text-center',
+          size === 'char' && '[container-type:size]',
+        )}
+      >
+        {japanese ? (
+          <JapaneseText study={study} className={SIZE[size]}>
+            {text}
+          </JapaneseText>
+        ) : (
+          <span className={SIZE[size]}>{text}</span>
+        )}
+      </div>
+      <div>
+        {asking && <p className="text-xl leading-tight font-bold split:text-2xl">{asking}</p>}
+        <p className="min-h-7 pt-0.5 text-muted-foreground">{note}</p>
+      </div>
     </div>
   );
 }

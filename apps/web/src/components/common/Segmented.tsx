@@ -1,19 +1,17 @@
 /**
- * Segmented controls (design.md §6): rounded segments on a translucent track with one white thumb
- * that slides to the choice. `TabList` switches panels of a page, `Segmented` picks a value.
+ * Segmented controls (design.md §6): a row of words, the chosen one over a 3px rule that slides to
+ * the choice. `TabList` switches panels of a page, `Segmented` picks a value.
  */
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 import { Slider } from './Slider';
 
-const TRACK =
-  'relative flex w-fit max-w-full flex-wrap gap-1 rounded-[22px] bg-[var(--segment-track)] p-1';
-const ON_CARD = '[--segment-track:var(--muted)]';
-const THUMB = 'segment-thumb rounded-[18px] shadow-small';
+const TRACK = 'relative flex w-fit max-w-full flex-wrap gap-x-6';
+const RULE = 'border-b-[3px] border-accent';
 const segment = (active: boolean) =>
   cn(
-    'relative flex min-h-10 cursor-pointer flex-col items-center justify-center rounded-[18px] px-4 py-1 text-sm font-semibold leading-tight transition-opacity duration-[var(--dur-fast)]',
-    active ? 'text-tab-ink' : 'opacity-85 hover:opacity-100',
+    'relative flex min-h-11 cursor-pointer flex-col items-start justify-center py-1.5 font-semibold leading-tight transition-colors duration-[var(--dur-fast)]',
+    active ? 'text-accent' : 'text-muted-foreground hover:text-foreground',
   );
 
 export interface SegmentOption<K extends string> {
@@ -25,8 +23,6 @@ export interface SegmentOption<K extends string> {
 
 interface Props<K extends string> {
   label: string;
-  /** On a white block: a grey track instead of the translucent one. */
-  onCard?: boolean;
   value: K;
   onChange: (key: K) => void;
 }
@@ -36,11 +32,10 @@ export function TabList<K extends string>({
   tabs,
   value,
   onChange,
-  onCard,
 }: Props<K> & { tabs: readonly SegmentOption<K>[] }) {
   return (
-    <div role="tablist" aria-label={label} className={cn(TRACK, onCard && ON_CARD)}>
-      <Slider active={value} className={THUMB} />
+    <div role="tablist" aria-label={label} className={TRACK}>
+      <Slider active={value} className={RULE} />
       {tabs.map((tab) => (
         <button
           key={tab.key}
@@ -68,19 +63,18 @@ export function Segmented<K extends string>({
   options,
   value,
   onChange,
-  onCard,
 }: Props<K> & { name: string; options: readonly SegmentOption<K>[] }) {
   return (
-    <fieldset className={cn(TRACK, onCard && ON_CARD)}>
+    <fieldset className={TRACK}>
       <legend className="sr-only">{label}</legend>
-      <Slider active={value} className={THUMB} />
+      <Slider active={value} className={RULE} />
       {options.map((o) => (
         <label
           key={o.key}
           data-active={value === o.key}
           className={cn(
             segment(value === o.key),
-            'has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-ring',
+            'has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring',
           )}
         >
           <input

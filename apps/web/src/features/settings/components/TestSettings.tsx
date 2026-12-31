@@ -46,7 +46,6 @@ function ExamForm({ data }: { data: TestSettingsData }) {
       <Segmented
         label={t.examLevel}
         name="exam-level"
-        onCard
         options={MOCK_LEVELS.map((l) => ({ key: l, label: l }))}
         value={level}
         onChange={setLevel}

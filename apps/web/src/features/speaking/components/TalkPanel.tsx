@@ -40,8 +40,8 @@ export function TalkPanel() {
   if (scenarios.isPending) {
     return (
       <SkeletonGroup className="flex flex-col gap-3">
-        <Skeleton className="h-24 rounded-lg" />
-        <Skeleton className="h-24 rounded-lg" />
+        <Skeleton className="h-24" />
+        <Skeleton className="h-24" />
       </SkeletonGroup>
     );
   }
@@ -53,7 +53,7 @@ export function TalkPanel() {
         <p>{aiNotice === 'limit' ? t.limit : t.needsAi}</p>
         <Link
           to={ROUTES.writing}
-          className="font-semibold text-tab-ink underline-offset-4 hover:underline"
+          className="font-semibold text-accent underline-offset-4 hover:underline"
         >
           {t.toWriting} →
         </Link>
@@ -73,7 +73,7 @@ export function TalkPanel() {
             <button
               type="button"
               onClick={() => setChosen(s)}
-              className="card-link flex h-full w-full flex-col gap-1 rounded-lg bg-card p-5 text-left shadow-small"
+              className="card-link flex h-full w-full flex-col gap-1 rounded-md bg-card p-5 text-left"
             >
               <span className="font-semibold">{s.promptVi}</span>
               <span className="text-sm text-muted-foreground">
@@ -197,10 +197,8 @@ function Talk({ scenario, onBack }: { scenario: SpeakingScenario; onBack: () => 
               // biome-ignore lint/suspicious/noArrayIndexKey: turns only grow
               key={i}
               className={cn(
-                'max-w-[85%] rounded-lg px-4 py-3',
-                turn.role === 'ai'
-                  ? 'self-start bg-card shadow-small'
-                  : 'self-end bg-tab-bg text-tab-ink',
+                'max-w-[85%] rounded-md px-4 py-3',
+                turn.role === 'ai' ? 'self-start bg-card' : 'self-end bg-accent-soft text-accent',
               )}
             >
               <JapaneseText className="text-lg">{turn.text}</JapaneseText>
@@ -219,7 +217,7 @@ function Talk({ scenario, onBack }: { scenario: SpeakingScenario; onBack: () => 
               aria-pressed={listening}
               disabled={!micOk || busy}
               onClick={toggleMic}
-              className={cn('shrink-0', listening && 'bg-sakura-bg text-sakura-ink')}
+              className={cn('shrink-0', listening && 'bg-accent-soft text-accent')}
             >
               {listening ? t.listening : t.mic}
             </Button>
@@ -267,7 +265,7 @@ function Talk({ scenario, onBack }: { scenario: SpeakingScenario; onBack: () => 
         </Button>
       )}
 
-      {attempt?.mode === 'self' && <p className="text-sm text-kihada-ink">{t.selfMode}</p>}
+      {attempt?.mode === 'self' && <p className="text-sm text-caution-ink">{t.selfMode}</p>}
       {attempt?.mode === 'self' && open && userTurns > 0 && (
         <div className="flex gap-2">
           {SELF_RATINGS.map((rating) => (

@@ -63,7 +63,7 @@ export function ReadAloudPanel() {
     .filter((g) => g.texts.length > 0);
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-8">
       <Segmented
         label={t.levelLabel}
         name="read-aloud-level"
@@ -74,14 +74,14 @@ export function ReadAloudPanel() {
       {overview.isError && <p className="text-sm text-destructive">⚠ {t.error}</p>}
       {overview.isPending && (
         <SkeletonGroup className="flex flex-col gap-3">
-          <Skeleton className="h-32 rounded-lg" />
-          <Skeleton className="h-64 rounded-lg" />
+          <Skeleton className="h-32" />
+          <Skeleton className="h-64" />
         </SkeletonGroup>
       )}
       {current && (
-        <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_20rem]">
-          <div className="flex min-w-0 flex-col gap-5">
-            <Panel tone="tab" className="flex flex-col items-start gap-4">
+        <div className="grid items-start gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
+          <div className="flex min-w-0 flex-col gap-10">
+            <Panel className="flex flex-col items-start gap-4">
               <p>{t.levels[String(level) as (typeof LEVELS)[number]].intro}</p>
               {level > 1 && overview.data?.aiNotice && (
                 <p className="text-sm">{t.selfNotice[overview.data.aiNotice]}</p>
@@ -100,7 +100,7 @@ export function ReadAloudPanel() {
                 <p>{level === 3 ? t.noSituations : t.noTexts}</p>
                 <Link
                   to={ROUTES.contentReview}
-                  className="font-semibold text-tab-ink underline-offset-4 hover:underline"
+                  className="font-semibold text-accent underline-offset-4 hover:underline"
                 >
                   {t.toReview} →
                 </Link>
@@ -114,7 +114,7 @@ export function ReadAloudPanel() {
                       <button
                         type="button"
                         onClick={() => setTextId(x.id)}
-                        className="-mx-2 flex min-h-12 w-[calc(100%+1rem)] cursor-pointer items-center gap-3 rounded-md px-2 py-2 text-left hover:bg-muted"
+                        className="flex min-h-13 w-full cursor-pointer items-center gap-3 py-2 text-left hover:bg-muted"
                       >
                         <RegisterTag register={x.register} />
                         <span className="min-w-0 flex-1 font-medium" lang={titleLang(x.title)}>

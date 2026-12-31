@@ -30,7 +30,7 @@ function Wave({ level }: { level: RefObject<number> }) {
   return (
     <span ref={ref} aria-hidden="true" className="flex h-10 items-center gap-1">
       {BARS.map((h) => (
-        <span key={h} className="h-full w-1.5 scale-y-[0.12] rounded-full bg-sakura" />
+        <span key={h} className="h-full w-1.5 scale-y-[0.12] bg-accent" />
       ))}
     </span>
   );
@@ -60,7 +60,7 @@ export function MicButton({
         title={label}
         disabled={disabled}
         onClick={onClick}
-        className="grid size-20 shrink-0 cursor-pointer place-items-center rounded-full bg-sakura text-white shadow-soft outline-none transition-transform duration-[var(--dur-fast)] hover:brightness-105 focus-visible:ring-[3px] focus-visible:ring-ring active:scale-95 disabled:cursor-default disabled:opacity-50"
+        className="grid size-20 shrink-0 cursor-pointer place-items-center rounded-full bg-primary text-primary-foreground transition-transform duration-[var(--dur-fast)] hover:bg-primary/88 active:scale-95 disabled:cursor-default disabled:opacity-50"
       >
         <svg viewBox="0 0 24 24" className="size-9" aria-hidden="true" fill="none">
           {on ? (

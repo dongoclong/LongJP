@@ -2,8 +2,15 @@
 @import "./tokens.css";
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
-/* a laptop screen too low for the card and four answers below each other (§5.3) */
-@custom-variant low (@media (min-width: 640px) and (max-height: 759px));
+/* room for the question beside the answer: wide screens, and low ones from 640px (§5.3) */
+@custom-variant split {
+  @media (min-width: 900px) {
+    @slot;
+  }
+  @media (min-width: 640px) and (max-width: 899.98px) and (max-height: 759px) {
+    @slot;
+  }
+}
 
 /* Tailwind reads the tokens (docs/design.md §10); type scale §3.2, radius §4. */
 @theme inline {
@@ -13,7 +20,8 @@
   --color-popover: var(--popover);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
-  --color-primary-edge: var(--primary-edge);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-hint: var(--hint);
@@ -21,28 +29,10 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-destructive: var(--destructive);
+  --color-caution: var(--caution);
+  --color-caution-ink: var(--caution-ink);
+  --color-caution-soft: var(--caution-soft);
   --color-mark: var(--mark);
-  --color-matcha: var(--matcha-strong);
-  --color-matcha-bg: var(--matcha-bg);
-  --color-matcha-ink: var(--matcha-ink);
-  --color-sakura: var(--sakura-strong);
-  --color-sakura-bg: var(--sakura-bg);
-  --color-sakura-ink: var(--sakura-ink);
-  --color-fuji: var(--fuji-strong);
-  --color-fuji-bg: var(--fuji-bg);
-  --color-fuji-ink: var(--fuji-ink);
-  --color-kihada: var(--kihada-strong);
-  --color-kihada-bg: var(--kihada-bg);
-  --color-kihada-ink: var(--kihada-ink);
-  --color-sora: var(--sora-strong);
-  --color-sora-bg: var(--sora-bg);
-  --color-sora-ink: var(--sora-ink);
-  --color-matcha-soft: var(--matcha-soft);
-  --color-fuji-soft: var(--fuji-soft);
-  --color-plain-bg: var(--plain-bg);
-  --color-tab-bg: var(--tab-bg);
-  --color-tab-ink: var(--tab-ink);
-  --color-tab: var(--tab-strong);
 
   --font-sans: var(--font-ui);
   --font-ja: var(--font-ja);
@@ -52,19 +42,32 @@
   --text-sm: 14px;
   --text-base: 16px;
   --text-lg: 18px;
-  --text-xl: 22px;
-  --text-2xl: 28px;
-  --text-hero: clamp(48px, 9vw, 64px);
+  --text-xl: 21px;
+  --text-2xl: 30px;
+  --text-title: clamp(36px, 5vw, 56px);
+  --text-hero: clamp(150px, 19vw, 248px);
   --text-study: clamp(72px, 14vw, 140px);
-  --text-study-word: clamp(40px, 8vw, 64px);
+  --text-study-word: clamp(40px, 6vw, 72px);
 
-  --radius-sm: 6px;
-  --radius-md: var(--radius);
-  --radius-lg: 20px;
-  --radius-xl: 24px;
+  /* two radii only: key caps, and what can be pressed or typed in (§4) */
+  --radius-*: initial;
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --shadow-*: initial;
+}
 
-  --shadow-soft: var(--shadow-soft);
-  --shadow-small: var(--shadow-small);
+/* the 1200px content column with its margins (§5.1) */
+@utility column {
+  width: 100%;
+  max-width: calc(1200px + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* a block over the whole width of the screen, its content still on the column */
+@utility bleed {
+  margin-inline: calc(50% - 50vw);
+  padding-inline: calc(50vw - 50%);
 }
 
 @layer base {
@@ -82,14 +85,14 @@
     font-family: var(--font-ja);
     line-height: 1.8;
   }
-  /* visible keyboard focus: Matcha 2px, 2px away (design.md §9) */
+  /* visible keyboard focus: 3px, 2px away (design.md §9) */
   :focus-visible {
-    outline: 2px solid var(--ring);
+    outline: 3px solid var(--ring);
     outline-offset: 2px;
   }
   rt {
     font-size: 50%;
-    color: var(--hai);
+    color: var(--muted-foreground);
   }
 }
 
@@ -145,25 +148,16 @@
   inset: 0 0 auto;
   z-index: 50;
   height: 3px;
-  background: var(--tab-strong);
+  background: var(--teal-ink);
   animation: nav-progress 6s var(--ease-out) 250ms both;
 }
 
-/* the highlight behind the open tab / chosen segment slides (§7.1) */
+/* the rule under the open tab / chosen segment slides (§7.1) */
 .slider {
   transition:
-    transform 260ms var(--ease-spring),
+    transform 200ms var(--ease-standard),
     width 200ms var(--ease-standard),
-    height 200ms var(--ease-standard),
-    background-color var(--dur-base) var(--ease-standard);
-}
-
-/* the chosen segment: white paper in light, a lighter shade of the block in dark */
-.segment-thumb {
-  background-color: light-dark(
-    var(--shiro),
-    color-mix(in oklab, var(--tab-ink) 24%, var(--tab-bg))
-  );
+    height 200ms var(--ease-standard);
 }
 
 /* bars fill once when they appear, then follow their value */
@@ -175,40 +169,6 @@
 .bar {
   animation: bar-in var(--dur-bar) var(--ease-out) backwards;
   transition: transform var(--dur-bar) var(--ease-out);
-}
-
-@keyframes ring-in {
-  from {
-    stroke-dashoffset: var(--ring-length);
-  }
-}
-.ring-in {
-  animation: ring-in 900ms var(--ease-out) backwards;
-  transition: stroke-dashoffset var(--dur-bar) var(--ease-out);
-}
-
-/* 和柄 on head blocks (§2.4): in the block's ink, gone under the text on the left */
-.wagara {
-  opacity: 0.09;
-  mask-image: linear-gradient(100deg, transparent 30%, #000 95%);
-}
-@media (min-width: 640px) {
-  .wagara {
-    opacity: 0.13;
-  }
-}
-
-/* a card that is a link: only its ground and shadow answer the pointer (design.md §7.1) */
-.card-link {
-  transition:
-    background-color var(--dur-fast) var(--ease-standard),
-    box-shadow var(--dur-fast) var(--ease-standard);
-}
-@media (hover: hover) {
-  .card-link:hover {
-    background-color: color-mix(in oklab, var(--card), var(--tab-bg) 45%);
-    box-shadow: var(--shadow-soft);
-  }
 }
 
 /* a short text link gets a finger-sized area on touch screens, without moving anything */
@@ -236,7 +196,7 @@
   }
 }
 .pop-in {
-  animation: pop-in 200ms var(--ease-spring) both;
+  animation: pop-in 200ms var(--ease-out) both;
 }
 
 /* small sheets and menus rise into place */

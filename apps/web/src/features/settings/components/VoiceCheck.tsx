@@ -49,7 +49,6 @@ export function VoiceCheck() {
         <Segmented
           label={t.speed}
           name="tts-rate"
-          onCard
           options={TTS_RATES.map((r) => ({ key: String(r), label: formatRate(r) }))}
           value={String(rate)}
           onChange={(key) => choose(Number(key) as TtsRate)}

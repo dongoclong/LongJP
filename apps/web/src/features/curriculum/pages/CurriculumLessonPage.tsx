@@ -10,9 +10,7 @@ import { Kbd, Shortcut } from '@/components/common/Kbd';
 import { PageHead } from '@/components/common/PageHead';
 import { Section } from '@/components/common/Panel';
 import { JlptBadge } from '@/components/common/RegisterTag';
-import { Ring } from '@/components/common/Ring';
 import { DetailSkeleton } from '@/components/common/Skeleton';
-import { GridBackdrop } from '@/components/common/StudyCard';
 import { Button } from '@/components/ui/button';
 import { vi } from '@/i18n/vi';
 import { useHotkeys } from '@/lib/hotkeys';
@@ -31,24 +29,25 @@ const [ENTER, ESC, LEFT, RIGHT, UP, DOWN] = [
   'ArrowUp',
   'ArrowDown',
 ];
-/** A kanji on its 田字格 square; the square is the link. */
+/** A kanji in its square; the square is the link. */
 function KanjiTile({ entry }: { entry: Entry }) {
   const square = (
-    <>
-      <GridBackdrop className="size-full" />
-      <JapaneseText study className="relative text-4xl leading-none">
-        {entry.label}
-      </JapaneseText>
-    </>
+    <JapaneseText study className="text-[44px] leading-none">
+      {entry.label}
+    </JapaneseText>
   );
-  const box = 'relative grid size-20 place-items-center rounded-xl';
+  const box = 'grid size-20 place-items-center border border-input';
   return (
-    <li className="flex flex-col items-center gap-2 rounded-lg p-3 text-center">
+    <li className="flex flex-col items-start gap-2 py-3">
       {entry.itemId ? (
         <Link
           {...{ [ROW]: '' }}
           to={ROUTES.item(entry.itemId)}
-          className={cn(box, 'card-link', entry.status === 'locked' && 'opacity-60')}
+          className={cn(
+            box,
+            'hover:border-accent hover:text-accent',
+            entry.status === 'locked' && 'opacity-60',
+          )}
         >
           {square}
         </Link>
@@ -83,7 +82,7 @@ function StepButton({
       title={label}
       disabled={!to}
       onClick={() => go(to)}
-      className="size-11 rounded-full px-0"
+      className="size-11 px-0"
     >
       <svg viewBox="0 0 16 16" aria-hidden="true" className="size-4">
         <path
@@ -125,7 +124,7 @@ export function CurriculumLessonPage() {
     return (
       <div className="flex flex-col items-start gap-3">
         <p className="text-destructive">⚠ {t.error}</p>
-        <Link to={ROUTES.curriculum} className="text-primary hover:underline">
+        <Link to={ROUTES.curriculum} className="text-accent hover:underline">
           ← {t.title}
         </Link>
       </div>
@@ -134,24 +133,25 @@ export function CurriculumLessonPage() {
 
   const c = d.counts;
   return (
-    <article className="flex flex-col gap-6">
-      <nav className="flex items-center justify-between gap-4 text-sm">
-        <Link
-          to={ROUTES.curriculumLevel(d.level)}
-          className="tap text-muted-foreground hover:text-foreground"
-        >
-          ← {t.back(d.level)} <Kbd className="ml-1 hidden sm:inline-flex">Esc</Kbd>
-        </Link>
-        <span className="flex gap-1">
-          <StepButton label={t.prevLesson} to={d.prevId} path="M10 3.5 5.5 8l4.5 4.5" go={go} />
-          <StepButton label={t.nextLesson} to={d.nextId} path="M6 3.5 10.5 8 6 12.5" go={go} />
-        </span>
-      </nav>
-
+    <article className="flex flex-col gap-10">
       <PageHead
+        back={
+          <nav className="flex items-center justify-between gap-4 text-sm">
+            <Link
+              to={ROUTES.curriculumLevel(d.level)}
+              className="tap underline-offset-4 hover:underline"
+            >
+              ← {t.back(d.level)} <Kbd className="ml-1 hidden sm:inline-flex">Esc</Kbd>
+            </Link>
+            <span className="flex gap-1">
+              <StepButton label={t.prevLesson} to={d.prevId} path="M10 3.5 5.5 8l4.5 4.5" go={go} />
+              <StepButton label={t.nextLesson} to={d.nextId} path="M6 3.5 10.5 8 6 12.5" go={go} />
+            </span>
+          </nav>
+        }
         title={
           <>
-            <span className="mb-1.5 flex flex-wrap items-center gap-2 text-sm">
+            <span className="mb-2 flex flex-wrap items-center gap-2 text-base tracking-normal">
               {t.lesson(d.number)}
               <JlptBadge level={d.level} />
               {!d.reviewed && <span className="font-normal">· {t.draft}</span>}
@@ -167,14 +167,8 @@ export function CurriculumLessonPage() {
         ]
           .filter(Boolean)
           .join(' · ')}
-        art={
-          <Ring value={c.total === 0 ? 0 : c.learned / c.total} size={104}>
-            <span className="text-center leading-tight text-tab-ink tabular-nums">
-              <span className="block text-2xl font-bold">{c.learned}</span>
-              <span className="text-xs">/ {c.total}</span>
-            </span>
-          </Ring>
-        }
+        figure={c.learned}
+        figureLabel={t.ofAll(c.total)}
       >
         {canLearn ? (
           <Button className="self-start" onClick={() => navigate(ROUTES.lessonOf(d.id))}>
@@ -204,7 +198,7 @@ export function CurriculumLessonPage() {
             }
           >
             {kind === 'kanji' ? (
-              <ul className="grid grid-cols-2 gap-1 sm:grid-cols-4 lg:grid-cols-6">
+              <ul className="grid grid-cols-2 gap-x-5 gap-y-3 sm:grid-cols-4 lg:grid-cols-6">
                 {list.map((e) => (
                   <KanjiTile key={e.itemId ?? e.label} entry={e} />
                 ))}

@@ -7,7 +7,8 @@
  * - vi: plain Vietnamese.
  *
  * Enter submits while answering. Once graded the box is read-only and Enter belongs to the page
- * (next question). The mark sits inside the box in a reserved slot – no layout shift (§5.3).
+ * (next question). Not a box but one strong line to write on, big and left-aligned (§5.3); the mark
+ * sits at its end in a reserved slot – no layout shift.
  */
 import { type RefObject, useEffect, useLayoutEffect, useRef } from 'react';
 import { toKana } from 'wanakana';
@@ -24,6 +25,13 @@ export const kanaWhileTyping = (text: string) => toKana(text, { IMEMode: true })
 /** Final value of a kana box: a trailing "n" becomes ん (specs.md S4.1). */
 export const kanaFinal = (text: string) => toKana(text);
 
+/** Kana answers are one word, sentences come through the IME (design.md §5.3). */
+const SIZE: Record<TypedInputMode, string> = {
+  kana: 'text-[36px] sm:text-[48px]',
+  ime: 'text-[26px] sm:text-[34px]',
+  vi: 'text-[24px] sm:text-[30px]',
+};
+
 export interface AnswerInputProps {
   mode: TypedInputMode;
   value: string;
@@ -37,7 +45,7 @@ export interface AnswerInputProps {
   /** Changes → the box shakes (near). */
   nudgeKey?: number;
   label: string;
-  /** Shows a round send button in the mark's slot while there is something to send. */
+  /** Shows a send button in the mark's slot while there is something to send. */
   submitLabel?: string;
   className?: string;
   /** The page focuses the box with this (new question, after a near/other). */
@@ -118,7 +126,7 @@ export function AnswerInput({
   const mark = state === 'correct' || state === 'near' || state === 'wrong' ? state : null;
 
   return (
-    <div ref={boxRef} className={cn('relative mx-auto w-full max-w-[480px]', className)}>
+    <div ref={boxRef} className={cn('relative w-full', className)}>
       <input
         ref={inputRef}
         type="text"
@@ -132,10 +140,11 @@ export function AnswerInput({
         spellCheck={false}
         data-state={state}
         className={cn(
-          'h-16 w-full rounded-[16px] border-2 border-input bg-card px-14 text-center text-[26px] font-semibold outline-none transition-colors duration-[var(--dur-fast)] focus-visible:border-ring',
+          'h-16 w-full border-b-4 border-foreground bg-transparent pr-16 font-semibold outline-none transition-colors duration-[var(--dur-fast)] focus-visible:border-accent sm:h-20 sm:pr-20',
           japanese ? 'font-ja' : 'font-sans',
-          state === 'correct' && 'border-matcha bg-matcha-soft',
-          state === 'near' && 'border-kihada bg-kihada-bg',
+          SIZE[mode],
+          state === 'correct' && 'border-accent',
+          state === 'near' && 'border-caution focus-visible:border-caution',
           readOnly && 'cursor-default',
         )}
         onChange={(e) => onChange(convert(e.target.value, e.target))}
@@ -156,8 +165,8 @@ export function AnswerInput({
           if (!e.repeat) submit();
         }}
       />
-      <span className="pointer-events-none absolute top-1/2 right-2 size-11 -translate-y-1/2">
-        {mark && <GradeMark key={mark} grade={mark} className="size-11" />}
+      <span className="pointer-events-none absolute top-1/2 right-0 size-13 -translate-y-1/2 sm:size-17">
+        {mark && <GradeMark key={mark} grade={mark} className="size-full" />}
       </span>
       {submitLabel && !mark && !readOnly && value.trim() !== '' && (
         <button
@@ -167,7 +176,7 @@ export function AnswerInput({
           // the box keeps the focus, so a phone keeps its keyboard open
           onPointerDown={(e) => e.preventDefault()}
           onClick={submit}
-          className="pop-in absolute top-1/2 right-2.5 -mt-[22px] grid size-11 place-items-center rounded-full bg-primary text-primary-foreground active:brightness-95"
+          className="pop-in absolute top-1/2 right-0 -mt-[22px] grid size-11 place-items-center rounded-md bg-primary text-primary-foreground active:bg-primary/80"
         >
           <svg viewBox="0 0 16 16" aria-hidden="true" className="size-5">
             <path

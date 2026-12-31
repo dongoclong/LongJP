@@ -6,8 +6,8 @@ import { JLPT_LEVELS, type JlptLevel } from '@nihongo/shared';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import { Kbd, Shortcut } from '@/components/common/Kbd';
 import { PageHead } from '@/components/common/PageHead';
+import { Pill } from '@/components/common/Pill';
 import { Progress } from '@/components/common/Progress';
-import { Ring } from '@/components/common/Ring';
 import { Segmented } from '@/components/common/Segmented';
 import { Skeleton, SkeletonGroup } from '@/components/common/Skeleton';
 import { Button, buttonVariants } from '@/components/ui/button';
@@ -49,7 +49,7 @@ export function CurriculumPage() {
   });
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-10">
       <PageHead
         title={t.title}
         aside={
@@ -72,20 +72,11 @@ export function CurriculumPage() {
             />
           )
         }
-        art={
-          data && (
-            <Ring value={all === 0 ? 0 : learned / all} size={112}>
-              <span className="text-center leading-tight text-tab-ink tabular-nums">
-                <span className="block text-2xl font-bold">{learned}</span>
-                <span className="text-xs">/ {all}</span>
-              </span>
-            </Ring>
-          )
-        }
+        figure={data && learned}
+        figureLabel={data && t.ofAll(all)}
       >
         {/* same height while loading: the list below does not move */}
         <div className="flex min-h-11 flex-col items-start justify-center gap-3">
-          {data && <p className="font-semibold sm:hidden">{t.progress(learned, all)}</p>}
           {current && (
             <Link
               to={ROUTES.curriculumLesson(current.id)}
@@ -114,57 +105,60 @@ export function CurriculumPage() {
       )}
       {curriculum.isPending && (
         <SkeletonGroup className="flex min-h-96 flex-col gap-3">
-          <Skeleton className="h-96 rounded-lg" />
+          <Skeleton className="h-96" />
         </SkeletonGroup>
       )}
 
       {data && (
         <Link
           to={ROUTES.curriculumBrse}
-          className="card-link order-last flex items-center justify-between gap-4 rounded-lg bg-sora-bg px-5 py-4 text-sora-ink"
+          className="group order-last flex items-center justify-between gap-4 border-t-2 border-foreground py-4"
         >
           <span className="flex flex-col">
-            <span className="font-semibold">{t.brse.title}</span>
-            <span className="text-sm">{t.brse.link}</span>
+            <span className="text-xl font-semibold underline-offset-4 group-hover:underline">
+              {t.brse.title}
+            </span>
+            <span className="text-muted-foreground">{t.brse.link}</span>
           </span>
-          <span aria-hidden="true">→</span>
+          <span aria-hidden="true" className="text-xl text-accent">
+            →
+          </span>
         </Link>
       )}
 
       {data && (
         // columns, not a grid: ↓ goes down the column, like the lesson numbers
-        <ol className="gap-4 md:columns-2">
+        <ol className="gap-x-12 md:columns-2">
           {data.lessons.map((l) => {
             const learnable = l.counts.total - l.counts.pending;
             const done = learnable > 0 && l.counts.learned === learnable;
             const isCurrent = l.id === current?.id;
             return (
-              <li key={l.id} className="break-inside-avoid pb-3">
+              <li key={l.id} className="break-inside-avoid border-t">
                 <Link
                   {...{ [ROW]: '' }}
                   to={ROUTES.curriculumLesson(l.id)}
-                  className={cn(
-                    'card-link flex items-center gap-4 rounded-lg border-2 border-transparent bg-card p-3.5 shadow-small',
-                    isCurrent && 'border-tab',
-                  )}
+                  className="group flex items-start gap-5 py-4"
                 >
                   <span
                     className={cn(
-                      'grid size-11 shrink-0 place-items-center rounded-full text-lg font-bold tabular-nums',
-                      done
-                        ? 'bg-matcha-bg text-matcha-ink'
-                        : isCurrent
-                          ? 'bg-tab-bg text-tab-ink'
-                          : 'bg-muted text-muted-foreground',
+                      'w-11 shrink-0 text-2xl leading-none font-bold tabular-nums',
+                      isCurrent || done ? 'text-accent' : 'text-muted-foreground',
                     )}
                   >
                     <span className="sr-only">{t.lesson(l.number)}</span>
                     <span aria-hidden="true">{l.number}</span>
                   </span>
                   <span className="flex min-w-0 flex-1 flex-col gap-1.5">
-                    <span className="font-semibold">{l.title}</span>
+                    <span className="flex items-baseline justify-between gap-3">
+                      <span className="font-semibold underline-offset-4 group-hover:underline">
+                        {l.title}
+                      </span>
+                      {done && <span className="text-sm text-accent">✓ {t.done}</span>}
+                      {isCurrent && <Pill tone="soft">{t.current}</Pill>}
+                    </span>
                     {/* the numbers carry the information; the bar is decoration */}
-                    <Progress value={l.counts.learned} total={learnable} className="h-1.5" />
+                    <Progress value={l.counts.learned} total={learnable} />
                     <span className="flex flex-wrap justify-between gap-x-3 text-xs tabular-nums text-muted-foreground">
                       <span>{t.progress(l.counts.learned, l.counts.total)}</span>
                       {l.counts.pending > 0 && <span>{t.pendingCount(l.counts.pending)}</span>}

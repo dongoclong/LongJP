@@ -93,7 +93,7 @@ export function ExercisePanel({
   const state: AnswerState = busy ? 'checking' : retry ? 'near' : (verdict ?? 'idle');
 
   return (
-    <Panel className="flex flex-col gap-5 sm:p-8">
+    <Panel className="flex flex-col gap-5">
       <ExerciseHeader label={t.instruction[exercise.kind]} title={exercise.title}>
         <RegisterTag register={exercise.register} />
         <JlptBadge level={exercise.jlptLevel} />

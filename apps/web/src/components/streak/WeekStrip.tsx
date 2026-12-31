@@ -1,6 +1,6 @@
 /**
  * This week, Monday to Sunday, as stamps (design.md §5.2): hanko = studied, 休 = leave ticket,
- * 暇 = vacation, a dashed ring = today still open. Same meaning as the stamp card of /streak.
+ * 暇 = vacation, an outlined square = today still open. Same meaning as the stamp card of /streak.
  */
 import { addStudyDays, type StreakResponse, type StudyDay } from '@nihongo/shared';
 import { useQuery } from '@tanstack/react-query';
@@ -42,24 +42,23 @@ export function WeekStrip() {
       to={ROUTES.streak}
       title={vi.nav.streak}
       aria-label={vi.dashboard.week}
-      className="flex items-center justify-between gap-1 rounded-md sm:justify-start sm:gap-4"
+      className="flex justify-between gap-2 sm:justify-start sm:gap-2.5"
     >
       {vi.dashboard.weekdays.map((name, i) => {
         const id = week[i];
         const day = id ? known.get(id as StudyDay) : undefined;
         const isToday = !!id && id === today;
-        const past = !!id && !!today && id < today;
         const text = label(day);
         return (
-          <span key={name} className="flex w-10 flex-col items-center gap-1 text-xs">
-            <span className={cn(isToday ? 'font-bold' : 'opacity-85')}>{name}</span>
+          <span key={name} className="flex w-10 flex-col items-center gap-1.5 text-xs">
+            <span className={cn(isToday ? 'font-bold text-accent' : 'text-muted-foreground')}>
+              {name}
+            </span>
             <span
               className={cn(
-                'grid size-9 place-items-center rounded-full',
-                day?.completed ? '' : past ? 'bg-card/45' : 'bg-card/70',
-                isToday &&
-                  !day?.completed &&
-                  'outline-2 outline-offset-1 outline-matcha outline-dashed',
+                'grid size-9 place-items-center',
+                !day?.completed && !isToday && 'bg-muted',
+                isToday && !day?.completed && 'border-2 border-accent',
               )}
             >
               {day?.completed ? (

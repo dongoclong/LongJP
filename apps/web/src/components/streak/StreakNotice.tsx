@@ -8,7 +8,7 @@ export function StreakNotice({ notice }: { notice: StreakResponse['notice'] }) {
   if (!notice) return null;
   const days = notice.ticketDays.map((d) => `${Number(d.slice(8))}/${Number(d.slice(5, 7))}`);
   return (
-    <p className="rounded-md border px-4 py-3 text-sm">
+    <p className="border-l-4 border-accent py-1 pl-4 text-sm">
       {notice.broken ? t.broken(notice.best) : t.tickets(days.join(', '))}
     </p>
   );

@@ -3,7 +3,6 @@ import type { CurriculumLesson } from '@nihongo/shared';
 import { Link } from 'react-router';
 import { JapaneseText } from '@/components/common/JapaneseText';
 import { Pill } from '@/components/common/Pill';
-import type { Tone } from '@/components/common/tone';
 import { Button } from '@/components/ui/button';
 import { vi } from '@/i18n/vi';
 import { ROUTES } from '@/lib/routes';
@@ -16,18 +15,12 @@ export const ROW = 'data-entry-row';
 
 export type Entry = CurriculumLesson['entries'][number];
 
-const STATUS_TONE: Record<string, Tone | undefined> = {
-  learned: 'matcha',
-  learning: 'sora',
-  available: 'kihada',
-};
-
 export function StatusTag({ status, itemId }: Pick<Entry, 'status' | 'itemId'>) {
   // not learnable: built but unreviewed → draft (S17 / S8.2); not built → no content yet
   if (status === null)
     return <span className="text-xs text-muted-foreground">{itemId ? t.draft : t.pending}</span>;
   return (
-    <Pill tone={STATUS_TONE[status]}>
+    <Pill tone={status === 'learned' ? 'soft' : undefined}>
       {status === 'locked' && <span aria-hidden="true">🔒&nbsp;</span>}
       {vi.item.status[status] ?? status}
     </Pill>

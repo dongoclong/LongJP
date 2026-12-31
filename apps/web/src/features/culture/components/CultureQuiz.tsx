@@ -35,8 +35,8 @@ export function CultureQuiz({ quiz }: { quiz: CultureStory['quiz'] }) {
                 onClick={() => setPicked(n)}
                 className={cn(
                   'flex w-full items-start gap-3 rounded-md border px-4 py-3 text-left transition-colors duration-[var(--dur-fast)]',
-                  picked === null && 'hover:bg-sora-bg/40',
-                  state === 'right' && 'border-matcha bg-matcha-bg',
+                  picked === null && 'hover:bg-accent-soft',
+                  state === 'right' && 'border-accent bg-accent-soft',
                   state === 'wrong' && 'border-destructive/60',
                 )}
               >

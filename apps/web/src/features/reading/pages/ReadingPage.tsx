@@ -29,7 +29,7 @@ export function ReadingPage() {
   const onNext = () => void queryClient.invalidateQueries({ queryKey: ['reading', 'next'] });
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-10">
       <PageHead title={t.title} intro={t.intro}>
         <p className="min-h-5 text-sm font-semibold">
           {s && `${t.summary(s.due, s.fresh)} · ${t.newQuota(s.newToday, s.newPerDay)}`}
@@ -44,8 +44,8 @@ export function ReadingPage() {
 
       {next.isPending && (
         <SkeletonGroup className="grid min-h-96 gap-4 lg:grid-cols-[3fr_2fr]">
-          <Skeleton className="h-72 rounded-lg" />
-          <Skeleton className="h-96 rounded-lg" />
+          <Skeleton className="h-72" />
+          <Skeleton className="h-96" />
         </SkeletonGroup>
       )}
       {next.isError && <p className="text-sm text-destructive">⚠ {t.error}</p>}

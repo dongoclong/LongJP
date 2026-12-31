@@ -106,7 +106,7 @@ export function ModelAnswers({
             <AnswerText
               key={a}
               vi={isVi}
-              className="rounded-md border-l-2 border-primary bg-muted px-3 py-2 text-base whitespace-pre-wrap"
+              className="rounded-md border-l-2 border-accent bg-muted px-3 py-2 text-base whitespace-pre-wrap"
             >
               {a}
             </AnswerText>
@@ -189,7 +189,7 @@ export function ExerciseHeader({
   return (
     <div className="flex flex-col gap-1">
       <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-        <span className="mr-1 text-base font-semibold text-tab-ink">{label}</span>
+        <span className="mr-1 text-base font-semibold text-accent">{label}</span>
         {children}
       </div>
       {title && <h2 className="text-lg font-semibold">{title}</h2>}

@@ -28,7 +28,7 @@ export function ReadingTrend({ summary }: { summary: ReadingSummary }) {
       <div className="flex flex-wrap items-end gap-4">
         <svg
           viewBox={`0 0 ${W} ${H}`}
-          className="h-12 w-60 max-w-full text-tab"
+          className="h-12 w-60 max-w-full text-accent"
           role="img"
           aria-label={t.trend}
         >

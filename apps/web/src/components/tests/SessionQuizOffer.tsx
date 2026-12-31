@@ -45,7 +45,7 @@ export function SessionQuizOffer() {
 
   // fixed height whether or not the offer shows: the summary above never moves
   return (
-    <div className="flex min-h-24 flex-col items-center gap-3">
+    <div className="flex min-h-24 flex-col items-start gap-3">
       {show && (
         <>
           <p className="text-sm text-muted-foreground">{t.title(quiz.questionCount)}</p>

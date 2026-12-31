@@ -54,7 +54,7 @@ export function TalkSession({
   const text = useReadAloudTextQuery(level, textId);
   const [round, setRound] = useState(0);
   if (text.isError) return <p className="text-sm text-destructive">⚠ {t.error}</p>;
-  if (!text.data) return <Skeleton className="h-96 rounded-lg" />;
+  if (!text.data) return <Skeleton className="h-96" />;
   return (
     <Talk key={round} text={text.data} onAgain={() => setRound(round + 1)} onClose={onClose} />
   );
@@ -76,7 +76,7 @@ function useSeconds(running: boolean): number {
 /** Level 2 keeps the document on screen only while preparing. */
 function Document({ text }: { text: ReadAloudText }) {
   return (
-    <Panel className="flex flex-col gap-2 sm:p-8">
+    <Panel className="flex flex-col gap-2">
       {text.lines.map((line, n) => (
         // biome-ignore lint/suspicious/noArrayIndexKey: the lines of a text never reorder
         <p key={n} className="text-lg">
@@ -233,7 +233,7 @@ function Talk({
       {phase === 'intro' && (
         <>
           {!retell && <Situation text={text} facts={false} />}
-          <Panel tone="tab" className="flex flex-col items-start gap-4">
+          <Panel className="flex flex-col items-start gap-4">
             <p>{retell ? t.retellIntro(mmss(text.prepSeconds ?? 0)) : t.presentIntro}</p>
             {retell && (
               <Segmented
@@ -259,8 +259,8 @@ function Talk({
             <span
               role="timer"
               className={cn(
-                'rounded-full px-3 py-1 text-lg font-bold tabular-nums',
-                left <= 10 ? 'bg-kihada-bg text-kihada-ink' : 'bg-card shadow-small',
+                'rounded-md px-3 py-1 text-xl font-bold tabular-nums',
+                left <= 10 && 'bg-caution-soft text-caution-ink',
               )}
             >
               {mmss(left)}
@@ -403,7 +403,7 @@ function TalkResult({
   return (
     <section className="flex flex-col gap-5">
       <SessionHead {...text} onClose={onClose} />
-      <Panel tone="tab" className="flex flex-col gap-4" aria-live="polite">
+      <Panel className="flex flex-col gap-4" aria-live="polite">
         {self ? (
           <p>{attempt.aiNotice ? t.selfNotice[attempt.aiNotice] : t.selfPlain}</p>
         ) : (
@@ -467,7 +467,7 @@ function TalkResult({
                 <div className="flex gap-3 py-2">
                   <span
                     aria-hidden="true"
-                    className={cn('font-bold', c.ok ? 'text-matcha-ink' : 'text-muted-foreground')}
+                    className={cn('font-bold', c.ok ? 'text-accent' : 'text-muted-foreground')}
                   >
                     {c.ok ? '✓' : '–'}
                   </span>

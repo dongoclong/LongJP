@@ -36,7 +36,7 @@ const ON_PRIMARY = 'border-primary-foreground/30 bg-transparent text-primary-for
 export function ReadSession({ textId, onClose }: { textId: string; onClose: () => void }) {
   const text = useReadAloudTextQuery(1, textId);
   if (text.isError) return <p className="text-sm text-destructive">⚠ {t.error}</p>;
-  if (!text.data) return <Skeleton className="h-96 rounded-lg" />;
+  if (!text.data) return <Skeleton className="h-96" />;
   return <Reading text={text.data} onClose={onClose} />;
 }
 
@@ -149,12 +149,12 @@ function Reading({ text, onClose }: { text: ReadAloudText; onClose: () => void }
   const last = at === sentences.length - 1;
   let index = -1;
   return (
-    <section className="flex flex-col gap-5">
+    <section className="flex flex-col gap-8">
       <SessionHead {...text} onClose={leave} />
-      <Panel className="flex flex-col gap-3 sm:p-8">
+      <Panel className="flex flex-col gap-3">
         {text.lines.map((line, n) => (
           // biome-ignore lint/suspicious/noArrayIndexKey: the lines of a text never reorder
-          <p key={n} className="text-lg sm:text-xl">
+          <p key={n} className="text-lg sm:text-2xl">
             {line.map((s) => {
               index++;
               const i = index;
@@ -168,7 +168,7 @@ function Reading({ text, onClose }: { text: ReadAloudText; onClose: () => void }
                   onClick={() => listen(i)}
                   className={cn(
                     'cursor-pointer rounded-md px-1 text-left transition-[opacity,background-color] duration-[var(--dur-fast)]',
-                    at === i ? 'bg-tab-bg' : on && 'opacity-45',
+                    at === i ? 'bg-accent-soft' : on && 'text-hint',
                   )}
                 >
                   <TokenText tokens={s.tokens} />
@@ -248,7 +248,7 @@ function Reading({ text, onClose }: { text: ReadAloudText; onClose: () => void }
 function Figure({ value, label }: { value: string; label: string }) {
   return (
     <div className="flex flex-col">
-      <span className="text-3xl font-bold tabular-nums">{value}</span>
+      <span className="text-title leading-none font-bold tabular-nums">{value}</span>
       <span className="text-sm">{label}</span>
     </div>
   );
@@ -284,9 +284,9 @@ function Result({
   useHotkeys({ Enter: onAgain, p: playBoth, h: toggleFurigana, Escape: onClose });
 
   return (
-    <section className="flex flex-col gap-5">
+    <section className="flex flex-col gap-10">
       <SessionHead {...text} onClose={onClose} />
-      <Panel tone="tab" className="flex flex-col gap-4" aria-live="polite">
+      <Panel tone="field" className="flex flex-col gap-4" aria-live="polite">
         <div className="flex flex-wrap gap-x-10 gap-y-4">
           {attempt.share !== null && <Figure value={percent(attempt.share)} label={t.shareLabel} />}
           {attempt.speed !== null && <Figure value={times(attempt.speed)} label={t.speedLabel} />}

@@ -37,7 +37,7 @@ export function ContentReviewPage() {
   const current = left[0] ?? null;
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-10">
       <PageHead title={t.title} intro={t.intro}>
         <TabList
           label={t.title}
@@ -127,7 +127,7 @@ function DraftCard({
     approve.error instanceof ApiError ? approve.error.message : approve.isError ? t.error : null;
 
   return (
-    <Panel className="flex flex-col gap-4 sm:p-8">
+    <Panel className="flex flex-col gap-4">
       <header className="flex flex-col gap-1">
         <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
           <span className="font-mono">{draft.id}</span>

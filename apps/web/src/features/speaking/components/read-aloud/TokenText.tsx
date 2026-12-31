@@ -24,7 +24,7 @@ export function TokenText({
           key={i}
           className={cn(
             token.ok === false &&
-              'rounded-sm bg-kihada-bg text-kihada-ink underline decoration-kihada decoration-2 underline-offset-4',
+              'rounded-sm bg-caution-soft text-caution-ink underline decoration-caution decoration-2 underline-offset-4',
           )}
         >
           {rubySegments(token.text, token.reading ?? '').map((seg, n) =>

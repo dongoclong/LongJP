@@ -119,12 +119,13 @@ export function LessonPage() {
         title={item.type === 'rule' ? t.ruleLabel : t.title}
         progress={(step + 1) / items.length}
         label={t.position(step + 1, items.length)}
+        className="mx-auto max-w-5xl px-(--gutter)"
       />
 
-      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-4 pt-2">
+      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 px-(--gutter) pt-4">
         <article
           key={item.id}
-          className="flex flex-col gap-6 rounded-xl bg-card p-6 shadow-soft sm:p-8"
+          className="flex flex-col gap-6"
           style={{ animation: 'question-in var(--dur-base) var(--ease-standard) both' }}
         >
           <ItemSheet item={item} highlight={highlight} shortcut={<Kbd>R</Kbd>} />
@@ -153,7 +154,7 @@ export function LessonPage() {
         </nav>
       </main>
 
-      <footer className="hidden flex-wrap justify-center gap-x-5 gap-y-2 pt-8 pb-6 text-xs text-muted-foreground sm:flex">
+      <footer className="mx-auto hidden w-full max-w-5xl flex-wrap gap-x-5 gap-y-2 px-(--gutter) pt-8 pb-6 text-xs text-muted-foreground sm:flex">
         <Shortcut keys="← →" label={`${t.prev} / ${t.next}`} />
         <Shortcut keys="R" label={t.listen} />
         <Shortcut keys="H" label={vi.session.keys.furigana} />

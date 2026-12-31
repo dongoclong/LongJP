@@ -42,7 +42,7 @@ export function MeaningsReviewPage() {
     .sort();
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-10">
       <PageHead title={t.title} intro={t.intro}>
         {drafts.data && (
           <p className="text-sm font-semibold">{t.left(total, drafts.data.reviewed)}</p>
@@ -110,7 +110,7 @@ function DraftCard({
   }
 
   return (
-    <Panel className="flex flex-col gap-4 sm:p-8">
+    <Panel className="flex flex-col gap-4">
       <div className="flex items-baseline gap-3">
         <JapaneseText study className="text-4xl">
           {draft.form}

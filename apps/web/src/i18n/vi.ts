@@ -76,6 +76,7 @@ export const vi = {
       secondTry: 'Đúng ở lần gõ lại',
       wrong: 'Sai',
       answer: 'Đáp án',
+      accepted: 'Cũng nhận',
       near: 'Gần đúng',
       retry: 'Gõ lại một lần.',
       checking: 'Đang chấm…',
@@ -119,6 +120,7 @@ export const vi = {
       rule: 'Xem mẹo',
       easy: 'Dễ',
       override: 'Tôi đúng',
+      speed: 'Tốc độ',
     },
     keys: {
       submit: 'nộp',
@@ -232,13 +234,19 @@ export const vi = {
   },
   dashboard: {
     title: 'Hôm nay',
-    due: 'cần ôn',
-    newItems: 'mục mới · lô tiếp theo',
-    waiting: (n: number) => `còn ${n} mục chờ học`,
+    /** The one job of the day, under its big number (design.md §5.2). */
+    main: {
+      review: (done: number) => `thẻ cần ôn, đã xong ${done}`,
+      lesson: 'mục mới để học',
+      none: 'Hôm nay xong hết rồi',
+    },
+    doneToday: (done: number) => `Đã ôn xong ${done} thẻ hôm nay.`,
+    dueLater: (n: number) => `Còn ${n} thẻ đến hạn sau trong hôm nay.`,
+    next: 'Sau đó',
+    newBatch: (batch: number, waiting: number) =>
+      `${batch} mục ở lô tiếp theo, còn ${waiting} mục chờ học`,
     pendingReview: 'Chờ duyệt',
-    dueLater: (n: number) => `+${n} thẻ đến hạn sau trong hôm nay`,
-    ring: (done: number, total: number) => `Hôm nay xong ${done}/${total} thẻ`,
-    ringEmpty: 'Hôm nay chưa có thẻ nào',
+    curriculum: (level: string) => `Giáo trình ${level}`,
     week: 'Tuần này',
     weekdays: ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'],
     startReview: 'Bắt đầu ôn',
@@ -252,7 +260,6 @@ export const vi = {
       reading: { label: 'Đọc hiểu', sub: 'email, spec' },
       writing: { label: 'Viết', sub: 'dịch, email' },
       speaking: { label: 'Nói', sub: 'shadowing' },
-      curriculum: { label: 'Giáo trình', sub: 'theo bài' },
     },
     story: (unread: boolean) => (unread ? 'Chuyện công sở chưa đọc' : 'Chuyện công sở đọc lại'),
     part: { kanji: 'Kanji', vocab: 'Từ vựng', grammar: 'Ngữ pháp' } as Record<string, string>,
@@ -379,10 +386,9 @@ export const vi = {
       },
     },
     due: {
-      kanji: (questions: number, minutes: number) =>
-        `Test kanji đến hạn · ${questions} câu · ${minutes} phút`,
-      mock: (kind: string, level: string, questions: number, minutes: number) =>
-        `${kind} ${level} đến hạn · ${questions} câu · ${minutes} phút`,
+      kanji: 'Test kanji đến hạn',
+      mock: (kind: string, level: string) => `${kind} ${level} đến hạn`,
+      size: (questions: number, minutes: number) => `${questions} câu · ${minutes} phút`,
       mockOpen: (kind: string, level: string) => `${kind} ${level} đang làm dở`,
       exam: (days: number) => (days === 0 ? 'Hôm nay thi!' : `Còn ${days} ngày tới kỳ thi`),
       start: 'Làm test',
@@ -568,6 +574,10 @@ export const vi = {
   },
   curriculum: {
     title: 'Giáo trình',
+    /** After the big number of items learned. */
+    ofAll: (total: number) => `/ ${total} mục đã học`,
+    done: 'xong',
+    current: 'đang học',
     levels: 'Cấp',
     lesson: (n: number) => `Bài ${n}`,
     continueAt: (n: number, title: string) => `Tiếp tục: Bài ${n} · ${title}`,

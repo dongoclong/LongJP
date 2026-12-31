@@ -94,7 +94,7 @@ export function ReadingPanel({
           aria-label={t.timer}
           className={cn(
             'shrink-0 text-sm tabular-nums',
-            over ? 'text-kihada-ink' : 'text-muted-foreground',
+            over ? 'text-caution-ink' : 'text-muted-foreground',
           )}
         >
           <span className="text-base text-foreground">{clock(seconds)}</span>
@@ -122,7 +122,7 @@ export function ReadingPanel({
                 key={q.id}
                 className={cn(
                   'flex flex-col gap-2 border-l-2 pl-3',
-                  answering && n === active ? 'border-tab' : 'border-transparent',
+                  answering && n === active ? 'border-accent' : 'border-transparent',
                 )}
               >
                 <p className="flex items-start gap-2">

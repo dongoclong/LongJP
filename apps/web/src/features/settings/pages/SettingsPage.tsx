@@ -23,7 +23,7 @@ export function SettingsPage() {
   const health = useHealthQuery();
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-10">
       <PageHead title={vi.settings.title} />
       <div className="grid items-start gap-4 md:grid-cols-2">
         <div className="flex flex-col gap-4">

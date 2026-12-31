@@ -9,8 +9,6 @@ import { Furigana } from '@/components/common/Furigana';
 import { JapaneseText } from '@/components/common/JapaneseText';
 import { Pill } from '@/components/common/Pill';
 import { JlptBadge, RegisterTag } from '@/components/common/RegisterTag';
-import { GridBackdrop } from '@/components/common/StudyCard';
-import { TYPE_FLAVOR } from '@/components/common/tone';
 import { vi } from '@/i18n/vi';
 import { ROUTES } from '@/lib/routes';
 import { tts } from '@/lib/tts';
@@ -22,7 +20,7 @@ const t = vi.item;
 export function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="border-t pt-4">
-      <h2 className="mb-2 text-sm text-muted-foreground">{title}</h2>
+      <h2 className="mb-2 text-sm font-semibold text-muted-foreground">{title}</h2>
       {children}
     </section>
   );
@@ -41,7 +39,7 @@ export function ItemLink({
   const label = labels[id] ?? id;
   const to = id.startsWith('r:') ? ROUTES.rule(id) : ROUTES.item(id);
   return (
-    <Link to={to} className={cn('tap text-primary underline-offset-4 hover:underline', className)}>
+    <Link to={to} className={cn('tap text-accent underline-offset-4 hover:underline', className)}>
       {id.startsWith('r:') ? label : <JapaneseText>{label}</JapaneseText>}
     </Link>
   );
@@ -69,7 +67,7 @@ function Meaning({ vi: viMeanings, en }: { vi: string[] | null; en: string[] }) 
     <p className="leading-relaxed">
       <span
         title={t.meaningEn}
-        className="mr-2 rounded-full border border-input px-2 py-px align-[2px] text-xs font-semibold text-muted-foreground"
+        className="mr-2 rounded-md border border-input px-2 py-px align-[2px] text-xs font-semibold text-muted-foreground"
       >
         <span aria-hidden="true">EN</span>
         <span className="sr-only">{t.meaningEn}</span>
@@ -79,7 +77,7 @@ function Meaning({ vi: viMeanings, en }: { vi: string[] | null; en: string[] }) 
         <button
           type="button"
           onClick={() => setAll(!all)}
-          className="ml-2 text-sm text-primary underline-offset-4 hover:underline"
+          className="ml-2 text-sm text-accent underline-offset-4 hover:underline"
         >
           {all ? t.showLess : t.showMore(en.length - EN_SHOWN)}
         </button>
@@ -94,10 +92,7 @@ function KanjiHanViet({ list }: { list: { char: string; hanViet: string[] }[] })
   return (
     <ul aria-label={t.hanViet} className="flex flex-wrap gap-2">
       {list.map((k) => (
-        <li
-          key={k.char}
-          className="inline-flex items-baseline gap-1.5 rounded-full bg-sakura-bg px-3 py-1 text-sakura-ink"
-        >
+        <li key={k.char} className="inline-flex items-baseline gap-1.5 rounded-md border px-3 py-1">
           <JapaneseText className="text-lg">{k.char}</JapaneseText>
           <span className="text-sm font-semibold tracking-wide">{hanVietText(k.hanViet, '/')}</span>
         </li>
@@ -121,7 +116,7 @@ function WordExamples({
             <p className="flex items-baseline gap-2">
               <JapaneseText className="text-lg">
                 {ex.ja.slice(0, ex.start)}
-                <span className="underline decoration-matcha decoration-2 underline-offset-4">
+                <span className="underline decoration-accent decoration-2 underline-offset-4">
                   {ex.ja.slice(ex.start, ex.start + ex.length)}
                 </span>
                 {ex.ja.slice(ex.start + ex.length)}
@@ -130,7 +125,7 @@ function WordExamples({
                 type="button"
                 onClick={() => tts.speak(ex.ja)}
                 aria-label={`${t.listen}: ${ex.ja}`}
-                className="grid size-9 shrink-0 self-center place-items-center rounded-full text-matcha-ink hover:bg-matcha-bg"
+                className="grid size-9 shrink-0 self-center place-items-center rounded-md text-accent hover:bg-accent-soft"
               >
                 <SpeakerIcon />
               </button>
@@ -147,7 +142,7 @@ function WordExamples({
 function ItemTags({ item, children }: { item: ItemDetailDto; children?: ReactNode }) {
   return (
     <div className="flex min-h-10 flex-wrap items-center gap-2 text-xs text-muted-foreground">
-      <Pill tone={TYPE_FLAVOR[item.type]}>{t.type[item.type] ?? item.type}</Pill>
+      <Pill>{t.type[item.type] ?? item.type}</Pill>
       <JlptBadge level={item.jlptLevel} />
       <RegisterTag register={item.register} />
       {item.status && <span>· {t.status[item.status]}</span>}
@@ -170,7 +165,7 @@ export function itemSpeech(item: ItemDetailDto): string | null {
 }
 
 /**
- * The whole item on one sheet (design.md §5.4): a kanji stands on its 田字格 square with the
+ * The whole item on one sheet (design.md §5.4): a kanji stands on a teal square with the
  * readings next to it (below on phones); everything else is one column.
  */
 export function ItemSheet({
@@ -188,7 +183,7 @@ export function ItemSheet({
     <button
       type="button"
       onClick={() => tts.speak(speech)}
-      className="inline-flex h-10 items-center gap-2 rounded-md bg-muted px-3.5 text-sm font-semibold text-matcha-ink transition-colors duration-[var(--dur-fast)] hover:bg-matcha-bg"
+      className="inline-flex h-10 items-center gap-2 rounded-md border border-foreground px-3.5 text-sm font-semibold text-foreground transition-colors duration-[var(--dur-fast)] hover:bg-muted"
     >
       <SpeakerIcon />
       {t.listen}
@@ -206,10 +201,9 @@ export function ItemSheet({
   return (
     <>
       <ItemTags item={item}>{listen}</ItemTags>
-      <div className="grid items-center gap-6 sm:grid-cols-[auto_1fr] sm:gap-10">
-        <div className="relative mx-auto grid size-[clamp(120px,22vw,190px)] place-items-center">
-          <GridBackdrop />
-          <JapaneseText study className="relative text-study leading-none">
+      <div className="grid items-start gap-6 sm:grid-cols-[auto_1fr] sm:gap-12">
+        <div className="field grid size-[clamp(160px,26vw,300px)] place-items-center">
+          <JapaneseText study className="text-[length:clamp(120px,20vw,230px)] leading-none">
             {item.kanji.char}
           </JapaneseText>
         </div>
@@ -284,7 +278,7 @@ export function ItemBody({
   highlight = [],
 }: {
   item: ItemDetailDto;
-  /** Rule members being learned right now (lesson) – drawn in Ai. */
+  /** Rule members being learned right now (lesson) – underlined. */
   highlight?: string[];
 }) {
   const { kanji, vocab, grammar, rule, phrase, culture } = item;
@@ -292,7 +286,7 @@ export function ItemBody({
     <div className="flex flex-col gap-4">
       {culture && (
         <div className="flex flex-col gap-3">
-          <p className="rounded-md bg-sora-bg/60 p-4 whitespace-pre-wrap">{culture.lessonVi}</p>
+          <p className="border-l-4 border-accent pl-5 whitespace-pre-wrap">{culture.lessonVi}</p>
           <ul className="flex flex-col gap-1.5">
             {culture.phrases.map((p) => (
               <li key={p.ja} className="flex flex-col">
@@ -429,7 +423,7 @@ export function ItemBody({
                   className={cn(
                     'underline-offset-4 hover:underline',
                     highlight.includes(m.id)
-                      ? 'text-primary underline decoration-2'
+                      ? 'text-accent underline decoration-2'
                       : 'text-foreground',
                   )}
                 >

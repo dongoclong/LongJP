@@ -51,14 +51,17 @@ export function StreakPage() {
 
   const shown = s.month;
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-10">
       <PageHead title={t.title}>
         <div className="flex items-center gap-4 sm:gap-6">
           <RyuChan stage={s.stage} size={140} className="max-sm:size-24" />
           <div className="flex min-w-0 flex-col gap-1">
             <p className="text-sm font-semibold">{t.stage[s.stage]}</p>
             <p className="flex flex-wrap items-baseline gap-x-3">
-              <span lang="ja" className="text-hero font-semibold tabular-nums leading-none">
+              <span
+                lang="ja"
+                className="text-[clamp(72px,11vw,140px)] leading-none font-bold tracking-tight tabular-nums"
+              >
                 {t.days(s.current)}
               </span>
               <span>{t.current}</span>
@@ -72,7 +75,7 @@ export function StreakPage() {
 
       <Notice notice={s.notice} />
 
-      <div className="grid items-start gap-4 md:grid-cols-[3fr_2fr]">
+      <div className="grid items-start gap-x-12 gap-y-10 md:grid-cols-[3fr_2fr]">
         <Section
           title={t.card.title(monthLabel(shown))}
           aside={
@@ -101,7 +104,7 @@ export function StreakPage() {
           </p>
         </Section>
 
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-10">
           <Section title={t.rank.title}>
             <div className="flex flex-wrap items-center gap-3">
               {s.rank ? (
@@ -155,9 +158,9 @@ function StampCard({ days, today }: { days: StreakResponse['days']; today: strin
             key={d.day}
             aria-label={`${Number(d.day.slice(8))}${label ? ` – ${label}` : ''}`}
             className={cn(
-              'relative flex aspect-square flex-col items-center justify-center rounded-md text-xs',
-              d.day > today ? 'bg-muted/30' : 'bg-muted/70',
-              d.day === today && 'ring-2 ring-ring',
+              'relative flex aspect-square flex-col items-center justify-center text-xs',
+              d.day > today ? 'border' : 'bg-muted',
+              d.day === today && 'border-2 border-accent',
             )}
           >
             <span className="absolute top-0.5 left-1 leading-none tabular-nums text-muted-foreground sm:top-1.5 sm:left-1.5">

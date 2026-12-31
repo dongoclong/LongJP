@@ -4,9 +4,9 @@
  * with: never the "next exercise" queries, which pick what to show.
  */
 import type { QueryClient } from '@tanstack/react-query';
+import { curriculumQuery } from '@/components/curriculum/api';
 import { streakQuery } from '@/components/streak/api';
 import { testsDueQuery } from '@/components/tests/api';
-import { curriculumQuery } from '@/features/curriculum/hooks/useCurriculum';
 import { dashboardQuery } from '@/features/dashboard/hooks/useDashboard';
 import { readingSummaryQuery } from '@/features/reading/hooks/useReading';
 import { settingsQuery } from '@/features/settings/hooks/useSettings';

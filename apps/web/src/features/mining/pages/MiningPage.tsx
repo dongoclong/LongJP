@@ -79,7 +79,7 @@ export function MiningPage() {
     });
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-10">
       <PageHead title={t.title} intro={t.privacy} />
 
       <Panel>

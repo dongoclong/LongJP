@@ -1,6 +1,7 @@
 /**
- * One question per screen (design.md §5.3): study card, answer box, a result area that always
- * keeps its space, and a row of actions with their keys. Used by Review and by the quiz after a lesson.
+ * One question per screen (design.md §5.3): the question on the teal field, beside it (above it on
+ * narrow screens) the answer line, a result area that always keeps its space, and the actions with
+ * their keys. Used by Review and by the quiz after a lesson.
  *
  * Keys (frontend-dev skill, two phases):
  * - answering: only Enter (submit, handled by the box) and Esc (leave) – letters are for typing;
@@ -23,7 +24,6 @@ import { JapaneseText } from '@/components/common/JapaneseText';
 import { Kbd, Shortcut } from '@/components/common/Kbd';
 import { Pill } from '@/components/common/Pill';
 import { StudyCard } from '@/components/common/StudyCard';
-import { TYPE_FLAVOR } from '@/components/common/tone';
 import { SpeakerIcon } from '@/components/item/ItemView';
 import { CelebrationHost } from '@/components/streak/CelebrationHost';
 import { recordSessionEnd } from '@/components/streak/celebration';
@@ -47,7 +47,7 @@ import {
   speechText,
 } from './question-text';
 import { SessionHeader } from './SessionHeader';
-import { SessionSummary } from './SessionSummary';
+import { SessionSummary, SummaryField } from './SessionSummary';
 import { createSessionStore, currentRun, type Mode, type SessionStore } from './session-store';
 
 const t = vi.session;
@@ -241,7 +241,12 @@ export function StudySession({
 
   if (finished) {
     return (
-      <SessionFrame onExit={leave} progress={1} label={t.progress(state.answered, state.answered)}>
+      <SessionFrame
+        onExit={leave}
+        progress={1}
+        label={t.progress(state.answered, state.answered)}
+        field={<SummaryField state={state} />}
+      >
         <SessionSummary state={state} onLeave={leave}>
           {state.answered > 0 && afterSession}
         </SessionSummary>
@@ -264,7 +269,6 @@ export function StudySession({
 
   const prompt = shownPrompt(q);
   const japanesePrompt = isJapanese(prompt.text);
-  const choice = q.inputMode === 'choice';
   const listening = !!q.prompt.audioText;
   const silent = listening && !tts.isAvailable() ? t.noVoice : undefined;
   const line = prompt.sub ?? (inResult ? prompt.after : silent);
@@ -290,6 +294,17 @@ export function StudySession({
       progress={shownTotal === 0 ? 0 : state.answered / shownTotal}
       label={t.progress(state.answered, shownTotal)}
       run={currentRun(state.results)}
+      field={
+        <StudyCard
+          key={cur.token}
+          text={prompt.text || <PlayButton onPlay={speak} />}
+          japanese={japanesePrompt}
+          study={japanesePrompt && [...prompt.text].length <= 6}
+          labels={<ItemLabels itemId={q.itemId} level={q.level ?? null} />}
+          asking={cardTypeLabel(q)}
+          note={line && (isJapanese(line) ? <JapaneseText>{line}</JapaneseText> : line)}
+        />
+      }
       footer={
         inResult && (
           <PhoneActions
@@ -305,32 +320,9 @@ export function StudySession({
     >
       <div
         key={cur.token}
-        className={cn(
-          'flex w-full flex-col items-center gap-3',
-          // a low laptop screen: the answers stand next to the card, nothing to scroll
-          choice && 'low:grid low:grid-cols-2 low:items-center low:gap-x-6',
-        )}
+        className="flex w-full flex-col gap-4"
         style={{ animation: 'question-in var(--dur-base) var(--ease-standard) both' }}
       >
-        <StudyCard
-          text={prompt.text || <PlayButton onPlay={speak} />}
-          japanese={japanesePrompt}
-          study={japanesePrompt && [...prompt.text].length <= 6}
-          className={choice ? CHOICE_CARD : undefined}
-          labels={<ItemLabels itemId={q.itemId} level={q.level ?? null} />}
-          asking={cardTypeLabel(q)}
-        />
-        {(prompt.sub || prompt.after || !choice) && (
-          <p
-            className={cn(
-              'min-h-7.5 text-center text-base leading-7',
-              choice && 'low:order-last low:col-span-2',
-            )}
-          >
-            {line && (isJapanese(line) ? <JapaneseText>{line}</JapaneseText> : line)}
-          </p>
-        )}
-
         {q.inputMode === 'choice' ? (
           <ChoiceList
             choices={(q.choices ?? []).map((c) => shownChoice(q, c))}
@@ -341,66 +333,84 @@ export function StudySession({
             label={t.choicesLabel}
           />
         ) : (
-          <AnswerInput
-            inputRef={inputRef}
-            mode={q.inputMode}
-            value={cur.input}
-            onChange={(v) => store.getState().setInput(v)}
-            onSubmit={(v) => {
-              // the second Enter of a double press must not use up the retry
-              if (v === cur.firstAttempt && justShown()) return;
-              store.getState().submit(v);
-            }}
-            onInvalid={(r) => store.getState().invalid(r)}
-            onEmptySubmit={q.prompt.audioText ? speak : undefined}
-            state={inputState}
-            readOnly={inResult}
-            nudgeKey={cur.nudge}
-            label={t.inputLabel[q.inputMode]}
-            submitLabel={t.buttons.submit}
-          />
+          <div>
+            {/* the input carries the same words as its name */}
+            <p aria-hidden="true" className="text-sm text-muted-foreground">
+              {t.inputLabel[q.inputMode]}
+            </p>
+            <AnswerInput
+              inputRef={inputRef}
+              mode={q.inputMode}
+              value={cur.input}
+              onChange={(v) => store.getState().setInput(v)}
+              onSubmit={(v) => {
+                // the second Enter of a double press must not use up the retry
+                if (v === cur.firstAttempt && justShown()) return;
+                store.getState().submit(v);
+              }}
+              onInvalid={(r) => store.getState().invalid(r)}
+              onEmptySubmit={q.prompt.audioText ? speak : undefined}
+              state={inputState}
+              readOnly={inResult}
+              nudgeKey={cur.nudge}
+              label={t.inputLabel[q.inputMode]}
+              submitLabel={t.buttons.submit}
+            />
+          </div>
         )}
 
         <ResultArea question={q} store={store} />
       </div>
 
       {/* same height in both phases: nothing moves when the answer is graded */}
-      <div className="hidden min-h-20 w-full low:min-h-16 items-center justify-center gap-1 text-sm sm:flex">
+      <div className="mt-auto hidden min-h-30 w-full flex-col justify-end gap-3.5 pt-4 sm:flex">
         {inResult ? (
           <>
-            <KeyButton keys="R" label={t.keys.replay} onClick={speak} />
-            {q.prompt.audioText && <KeyButton keys="S" label={t.keys.speed} onClick={cycleSpeed} />}
-            {q.rules.length > 0 && <KeyButton keys="F" label={t.keys.rule} onClick={toggleRule} />}
-            {cur.sync === 'deferred' && (
-              <KeyButton
-                keys="E"
-                label={t.keys.easy}
-                pressed={cur.easy}
-                onClick={() => store.getState().toggleEasy()}
-              />
-            )}
-            {canOverride && (
-              <KeyButton
-                keys="Z"
-                label={t.keys.override}
-                onClick={() => void store.getState().override()}
-              />
-            )}
-            <KeyButton keys="?" label={t.keys.help} onClick={toggleHelp} />
-            <Button size="lg" className="ml-3" onClick={next}>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <KeyButton keys="R" label={t.buttons.replay} onClick={speak} />
+              {q.prompt.audioText && (
+                <KeyButton keys="S" label={t.buttons.speed} onClick={cycleSpeed} />
+              )}
+              {q.rules.length > 0 && (
+                <KeyButton keys="F" label={t.buttons.rule} onClick={toggleRule} />
+              )}
+              {cur.sync === 'deferred' && (
+                <KeyButton
+                  keys="E"
+                  label={t.buttons.easy}
+                  pressed={cur.easy}
+                  onClick={() => store.getState().toggleEasy()}
+                />
+              )}
+              {canOverride && (
+                <KeyButton
+                  keys="Z"
+                  label={t.buttons.override}
+                  onClick={() => void store.getState().override()}
+                />
+              )}
+              <Button
+                variant="ghost"
+                aria-label={t.help.title}
+                title={t.help.title}
+                className="px-3"
+                onClick={toggleHelp}
+              >
+                <Kbd>?</Kbd>
+              </Button>
+            </div>
+            <Button size="wide" onClick={next}>
               {t.buttons.next} <Kbd>↵</Kbd>
             </Button>
           </>
         ) : (
-          <span className="text-xs text-muted-foreground">
+          <span className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
             {q.inputMode === 'choice' ? (
               <Shortcut keys="1–4" label={t.keys.choose} />
             ) : (
               <Shortcut keys="↵" label={t.keys.submit} />
             )}
-            {listening && cur.phase === 'answering' && (
-              <SkipListening onSkip={skipListening} className="ml-5" />
-            )}
+            {listening && cur.phase === 'answering' && <SkipListening onSkip={skipListening} />}
           </span>
         )}
       </div>
@@ -433,15 +443,15 @@ function PhoneActions({
   easy: boolean;
   onOverride?: () => void;
 }) {
-  const small = 'h-11 rounded-md bg-card px-2 text-sm font-semibold shadow-small';
+  const small = 'h-11 rounded-md border border-foreground px-2 text-sm font-semibold';
   return (
-    <div className="sticky bottom-0 z-10 flex flex-col gap-2 bg-background px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:hidden">
+    <div className="sticky bottom-0 z-10 flex flex-col gap-2 bg-background px-(--gutter) pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:hidden">
       <div className="grid grid-cols-3 gap-2">
         <button type="button" className={small} onClick={onReplay}>
           {t.buttons.replay}
         </button>
         {onRule ? (
-          <button type="button" className={cn(small, 'bg-fuji-bg text-fuji-ink')} onClick={onRule}>
+          <button type="button" className={small} onClick={onRule}>
             {t.buttons.rule}
           </button>
         ) : (
@@ -455,7 +465,7 @@ function PhoneActions({
           <button
             type="button"
             aria-pressed={easy}
-            className={cn(small, easy && 'bg-matcha-bg text-matcha-ink')}
+            className={cn(small, easy && 'border-accent bg-accent-soft text-accent')}
             onClick={onEasy}
           >
             {t.buttons.easy}
@@ -464,7 +474,7 @@ function PhoneActions({
           <span />
         )}
       </div>
-      <Button className="h-14 w-full text-lg font-bold" onClick={onNext}>
+      <Button size="wide" className="min-h-14" onClick={onNext}>
         {t.buttons.next}
       </Button>
     </div>
@@ -500,17 +510,14 @@ function KeyButton({
   onClick: () => void;
 }) {
   return (
-    <button
-      type="button"
+    <Button
+      variant="outline"
       aria-pressed={pressed}
       onClick={onClick}
-      className={cn(
-        'inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-md px-3 text-muted-foreground transition-colors duration-[var(--dur-fast)] hover:bg-muted hover:text-foreground',
-        pressed && 'bg-matcha-bg text-matcha-ink',
-      )}
+      className={cn('px-4', pressed && 'border-accent bg-accent-soft text-accent')}
     >
-      <Kbd>{keys}</Kbd> {label}
-    </button>
+      {label} <Kbd>{keys}</Kbd>
+    </Button>
   );
 }
 
@@ -519,8 +526,8 @@ function ItemLabels({ itemId, level }: { itemId: string; level: string | null })
   const type = ITEM_TYPE[itemId.slice(0, itemId.indexOf(':'))];
   return (
     <>
-      {type && <Pill tone={TYPE_FLAVOR[type]}>{vi.item.type[type]}</Pill>}
-      {level && <Pill>{level}</Pill>}
+      <span className="first-letter:uppercase">{type && vi.item.type[type]}</span>
+      {level && <span>{level}</span>}
     </>
   );
 }
@@ -533,10 +540,6 @@ const ITEM_TYPE: Record<string, string> = {
   u: 'phrase',
   c: 'culture',
 };
-
-/** Choice cards are shorter: card, four answers and the result fit one screen. */
-const CHOICE_CARD =
-  '[--card-h:clamp(200px,27dvh,300px)] sm:[--card-h:clamp(220px,calc(100dvh-560px),300px)] low:[--card-h:clamp(240px,calc(100dvh-300px),340px)]';
 
 const toggleAuto = () => {
   const { auto, setAuto } = useTtsAuto.getState();
@@ -555,8 +558,8 @@ function ReadAloudToggle() {
       title={`${t.keys.auto} (A)`}
       onClick={toggleAuto}
       className={cn(
-        '-ml-2 grid size-11 shrink-0 place-items-center rounded-md transition-colors duration-[var(--dur-fast)] hover:bg-muted',
-        auto ? 'text-matcha-ink' : 'text-muted-foreground',
+        '-mx-2 grid size-11 shrink-0 place-items-center rounded-md transition-colors duration-[var(--dur-fast)] hover:bg-muted',
+        auto ? 'text-accent' : 'text-muted-foreground',
       )}
     >
       <SpeakerIcon off={!auto} />
@@ -574,6 +577,7 @@ function SessionFrame({
   progress,
   label,
   run = 0,
+  field,
   footer,
   children,
 }: {
@@ -581,19 +585,29 @@ function SessionFrame({
   progress: number;
   label: string;
   run?: number;
+  /** The teal half: the question, or the score at the end. */
+  field?: React.ReactNode;
   footer?: React.ReactNode;
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex min-h-dvh flex-col">
-      <SessionHeader onExit={onExit} progress={progress} label={label} aside={<ReadAloudToggle />}>
+    // narrow: progress, question, answer below each other · split: the question on the left half
+    <div className="grid min-h-dvh grid-rows-[auto_auto_1fr_auto] split:grid-cols-2 split:grid-rows-[auto_1fr]">
+      <SessionHeader
+        onExit={onExit}
+        progress={progress}
+        label={label}
+        aside={<ReadAloudToggle />}
+        className="px-(--gutter) split:col-start-2"
+      >
         {run >= RUN_FROM && (
-          <Pill key={runStep(run)} tone="kihada" className="pop-in">
+          <Pill key={runStep(run)} tone="soft" className="pop-in ml-(--gutter)">
             {t.run(run)}
           </Pill>
         )}
       </SessionHeader>
-      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center px-4 pt-3 sm:justify-center sm:pt-2 sm:pb-6 low:pt-0 low:pb-1">
+      <div className="split:col-start-1 split:row-span-2 split:row-start-1">{field}</div>
+      <main className="flex min-w-0 flex-col px-(--gutter) pt-5 pb-4 split:col-start-2 split:pt-[min(9dvh,96px)] split:pb-7">
         {children}
       </main>
       {footer}
@@ -609,7 +623,7 @@ function PlayButton({ onPlay }: { onPlay: () => void }) {
       <button
         type="button"
         onClick={onPlay}
-        className="flex min-h-11 items-center gap-2 rounded-md bg-card px-5 text-base font-semibold text-matcha-ink shadow-small"
+        className="flex min-h-13 items-center gap-2.5 rounded-md border border-foreground px-6 text-lg font-semibold hover:bg-muted"
       >
         ▶ {t.play} <Kbd>R</Kbd>
       </button>
@@ -625,7 +639,7 @@ function PlayButton({ onPlay }: { onPlay: () => void }) {
             }}
             className={cn(
               'min-h-11 w-14 rounded-md tabular-nums',
-              r === rate ? 'bg-matcha-bg font-semibold text-matcha-ink' : 'text-muted-foreground',
+              r === rate ? 'bg-accent-soft font-semibold' : 'text-muted-foreground',
             )}
           >
             {formatRate(r)}
@@ -645,29 +659,30 @@ function ResultArea({ question, store }: { question: QuestionDto; store: Session
   const lateCorrection = useStore(store, (s) => s.lateCorrection);
   const saveError = useStore(store, (s) => s.saveError);
   const shown = cur.shown;
-  const lines: React.ReactNode[] = [];
+  /** The verdict or what to do now, big. */
+  let head: React.ReactNode = null;
+  /** What goes with it, one ruled row each; `label` on the left. */
+  const rows: { label?: string; text: React.ReactNode }[] = [];
 
-  if (cur.notice === 'kanji-in-kana') lines.push(t.result.kanjiInKana);
-  if (shown?.kind === 'checking') lines.push(t.result.checking);
-  if (shown?.kind === 'other') {
-    lines.push(t.result.other[shown.hint ?? ''] ?? t.result.other.default);
-  }
+  if (shown?.kind === 'checking') head = t.result.checking;
   if (shown?.kind === 'near' && cur.phase === 'retry') {
     const type = shown.errorType ? t.errorType[shown.errorType] : undefined;
-    lines.push(
-      <>
-        <strong className="font-semibold">{t.result.near}</strong>
-        {type && ` – ${type}`}. {t.result.retry}
-      </>,
-    );
-    if (shown.hint && shown.errorType === 'grammar-near') lines.push(shown.hint);
+    head = t.result.near;
+    rows.push({
+      text: `${type ? `${type[0]?.toLocaleUpperCase('vi')}${type.slice(1)}. ` : ''}${t.result.retry}`,
+    });
+    if (shown.hint && shown.errorType === 'grammar-near') rows.push({ text: shown.hint });
   }
+  if (shown?.kind === 'other') {
+    rows.push({ text: t.result.other[shown.hint ?? ''] ?? t.result.other.default });
+  }
+  if (cur.notice === 'kanji-in-kana') rows.push({ text: t.result.kanjiInKana });
   if (cur.phase === 'result' && (shown?.kind === 'correct' || shown?.kind === 'wrong')) {
     const accepted = cur.outcome?.accepted ?? question.check.accepted;
     const [answer = '', ...others] = accepted;
     // the word itself big, other accepted spellings small: some of them are rare
     const word = (
-      <span key="answer" className="text-2xl leading-snug font-semibold">
+      <span className="text-2xl leading-snug font-semibold">
         {isJapanese(answer) ? (
           <JapaneseText study={[...answer].length <= 6}>{answer}</JapaneseText>
         ) : (
@@ -685,74 +700,61 @@ function ResultArea({ question, store }: { question: QuestionDto; store: Session
     const unseen =
       !!question.prompt.audioText ||
       (question.cardType === 'vocab-recall' && question.inputMode === 'kana');
+    const answerRow = { label: t.result.answer, text: word };
     if (cur.overridden) {
-      lines.push(<strong className="font-semibold">{t.result.overridden}</strong>);
+      head = t.result.overridden;
     } else if (shown.kind === 'correct') {
-      lines.push(
-        <>
-          <strong className="font-semibold">
-            {shown.secondTry ? t.result.secondTry : t.result.correct}
-          </strong>
-          {cur.easy && ` · ${t.result.easy}`}
-          {question.inputMode !== 'choice' && accepted.length > 1 && !unseen && (
-            <span className="text-muted-foreground">
-              {' · '}
-              <JapaneseText>{accepted.join(' / ')}</JapaneseText>
-            </span>
-          )}
-        </>,
-      );
-      if (unseen) lines.push(word);
+      head = shown.secondTry ? t.result.secondTry : t.result.correct;
+      if (unseen) rows.push(answerRow);
+      else if (question.inputMode !== 'choice' && accepted.length > 1) {
+        rows.push({
+          label: t.result.accepted,
+          text: <JapaneseText>{accepted.join(' / ')}</JapaneseText>,
+        });
+      }
     } else if (question.inputMode === 'choice') {
       // the right row already has its ○
-      lines.push(
+      head = (
         <>
-          <strong className="font-semibold">{t.result.wrong}</strong>
+          {t.result.wrong}
           <span className="sr-only">
             {' · '}
             {t.result.answer}: {accepted.join(' / ')}
           </span>
-        </>,
+        </>
       );
     } else {
-      lines.push(
-        <>
-          <strong className="font-semibold">{t.result.wrong}</strong>
-          {' · '}
-          {t.result.answer}:
-        </>,
-        word,
-      );
+      head = t.result.wrong;
+      rows.push(answerRow);
     }
     const kanjiFoundations = (cur.outcome?.foundations ?? [])
       .filter((id) => id.startsWith('k:'))
       .map((id) => id.slice(2));
     if (kanjiFoundations.length > 0) {
-      lines.push(
-        <>
-          {t.result.foundations}: <JapaneseText>{kanjiFoundations.join('、')}</JapaneseText>
-        </>,
-      );
+      rows.push({
+        label: t.result.foundations,
+        text: <JapaneseText>{kanjiFoundations.join('、')}</JapaneseText>,
+      });
     }
   }
   if (shown?.otherWord && cur.given) {
-    lines.push(<JapaneseText>{t.result.otherWord(cur.given, shown.otherWord)}</JapaneseText>);
+    rows.push({
+      text: <JapaneseText>{t.result.otherWord(cur.given, shown.otherWord)}</JapaneseText>,
+    });
   }
   // a tip card already says its tip above
   if (cur.phase === 'result' && question.rules[0] && question.cardType !== 'rule-question') {
-    lines.push(
-      <span className="text-muted-foreground">
-        {t.result.rule}: {question.rules[0].title}
-      </span>,
-    );
+    rows.push({ label: t.result.rule, text: question.rules[0].title });
   }
-  if (cur.corrected) lines.push(<span className="text-primary">{t.result.corrected}</span>);
-  if (lateCorrection) lines.push(<span className="text-primary">{t.result.lateCorrection}</span>);
-  if (saveError) lines.push(<span className="text-primary">⚠ {t.result.saveError}</span>);
+  if (cur.corrected) rows.push({ text: t.result.corrected });
+  if (lateCorrection) rows.push({ text: t.result.lateCorrection });
+  if (saveError) {
+    rows.push({ text: <span className="text-destructive">⚠ {t.result.saveError}</span> });
+  }
 
   // small phones: the buttons held at the bottom would cover it. Does nothing where it already shows.
   // Again when lines are added: the answer of a sentence only comes back from the server.
-  const count = graded ? lines.length : 0;
+  const count = graded ? rows.length + 1 : 0;
   useEffect(() => {
     if (count === 0) return;
     const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -765,14 +767,24 @@ function ResultArea({ question, store }: { question: QuestionDto; store: Session
       aria-live="polite"
       data-testid="result"
       className={cn(
-        'flex w-full max-w-xl scroll-mb-36 flex-col items-center gap-1 text-center sm:scroll-mb-0',
-        question.inputMode === 'choice' ? 'min-h-14 low:col-span-2 low:mx-auto' : 'min-h-28',
+        'w-full scroll-mb-36 sm:scroll-mb-0',
+        question.inputMode === 'choice' ? 'min-h-14' : 'min-h-32',
       )}
     >
-      {lines.map((line, i) => (
-        // biome-ignore lint/suspicious/noArrayIndexKey: lines are rebuilt on every render
-        <p key={i}>{line}</p>
-      ))}
+      {head && <p className="pb-2 text-2xl leading-tight font-bold">{head}</p>}
+      {rows.length > 0 && (
+        <dl className="divide-y border-t">
+          {rows.map((row, i) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: rows are rebuilt on every render
+            <div key={i} className="flex items-baseline gap-5 py-2">
+              {row.label && (
+                <dt className="w-24 shrink-0 text-muted-foreground sm:w-28">{row.label}</dt>
+              )}
+              <dd className="min-w-0">{row.text}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
     </div>
   );
 }
@@ -793,7 +805,7 @@ function RulePanel({ rules, onClose }: { rules: QuestionDto['rules']; onClose: (
       </p>
       <Link
         to={ROUTES.rule(id)}
-        className="mt-3 inline-block text-primary underline-offset-4 hover:underline"
+        className="mt-3 inline-block text-accent underline-offset-4 hover:underline"
       >
         {t.rulePanel.open}
       </Link>

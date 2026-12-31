@@ -1,6 +1,5 @@
 /**
- * Results over time (design.md §5.5 "Kết quả test", specs.md S10.2 "Xu hướng"): one 2px line in
- * the strong Kihada, a dot per test that opens its result, the pass mark as a labelled dashed
+ * Results over time (design.md §5.5 "Kết quả test", specs.md S10.2 "Xu hướng"): one 2px line, a dot per test that opens its result, the pass mark as a labelled dashed
  * line, 0–100% axis. Only the last value is printed; date and value of the others show on
  * hover/focus (and are read out by screen readers – each dot is a link).
  */
@@ -78,7 +77,7 @@ export function TrendLine({
             viewBox="0 0 100 100"
             preserveAspectRatio="none"
             aria-hidden="true"
-            className="absolute inset-0 size-full overflow-visible text-kihada"
+            className="absolute inset-0 size-full overflow-visible text-accent"
           >
             <polyline
               points={points.map((p, i) => `${x(i)},${y(p.share)}`).join(' ')}
@@ -99,14 +98,14 @@ export function TrendLine({
                 label={`${p.date}: ${p.value}`}
                 style={{ left: `${x(i)}%`, top: `${y(p.share)}%` }}
               >
-                <span className="size-2 rounded-full bg-kihada ring-2 ring-card transition-transform duration-[var(--dur-fast)] group-hover:scale-150 group-focus-visible:scale-150" />
+                <span className="size-2 rounded-full bg-accent ring-2 ring-card transition-transform duration-[var(--dur-fast)] group-hover:scale-150 group-focus-visible:scale-150" />
                 <span
                   aria-hidden="true"
                   className={cn(
                     'pointer-events-none absolute z-10 whitespace-nowrap text-xs font-semibold tabular-nums',
                     i === last
                       ? 'left-full'
-                      : 'bottom-full rounded-md bg-foreground px-1.5 py-0.5 text-background opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100',
+                      : 'bottom-full rounded-sm bg-foreground px-1.5 py-0.5 text-background opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100',
                   )}
                 >
                   {i !== last && `${p.date} · `}

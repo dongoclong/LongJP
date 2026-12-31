@@ -1,22 +1,22 @@
 /**
- * "Hôm nay" (design.md §5.2): a day sheet in colored blocks, read top to bottom.
- * Order: today's work (Matcha block) → kanji test (Kihada) → tip of the day + practice →
- * weak rules → JLPT progress cards → pending drafts (specs.md S14, S20).
- * One primary action: start reviewing, or learn new when nothing is due.
+ * "Hôm nay" (design.md §5.2). The teal field holds the one job of the day with its big number and
+ * the one primary button: the cards due, or the next batch once nothing is due. Beside it the
+ * other jobs ("Sau đó") and the week. Below: lessons, tip, practice, weak rules, JLPT progress,
+ * pending drafts (specs.md S14, S20).
  */
-import { REVIEW_KINDS, type RyuStage } from '@nihongo/shared';
+import { type ItemDetailDto, REVIEW_KINDS } from '@nihongo/shared';
+import type { ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { AccuracyRow } from '@/components/common/AccuracyRow';
+import { JapaneseText } from '@/components/common/JapaneseText';
+import { JobRow } from '@/components/common/JobRow';
 import { Kbd } from '@/components/common/Kbd';
-import { Panel } from '@/components/common/Panel';
-import { Pill } from '@/components/common/Pill';
+import { Section } from '@/components/common/Panel';
+import { Progress } from '@/components/common/Progress';
 import { ProgressRule } from '@/components/common/ProgressRule';
-import { Ring } from '@/components/common/Ring';
 import { Skeleton, SkeletonGroup } from '@/components/common/Skeleton';
-import { TONE_SURFACE, type Tone, TYPE_FLAVOR } from '@/components/common/tone';
 import { formatStudyDay } from '@/components/item/format';
 import { useStreakQuery } from '@/components/streak/api';
-import { RyuChan } from '@/components/streak/Stickers';
 import { StreakCorner } from '@/components/streak/StreakCorner';
 import { StreakNotice } from '@/components/streak/StreakNotice';
 import { WeekStrip } from '@/components/streak/WeekStrip';
@@ -29,23 +29,24 @@ import { ApiError } from '@/lib/api-client';
 import { useHotkeys } from '@/lib/hotkeys';
 import { ROUTES } from '@/lib/routes';
 import { cn } from '@/lib/utils';
-import { useCoverageQuery, useDashboardQuery } from '../hooks/useDashboard';
+import {
+  useCoverageQuery,
+  useDashboardQuery,
+  useLevelLessonsQuery,
+  useTipQuery,
+} from '../hooks/useDashboard';
 
 const t = vi.dashboard;
 const ENTER = 'Enter';
+/** Lessons and tip examples shown. */
+const ROWS = 3;
 
-/** "Luyện thêm": the other skills, each in its tab's flavor (design.md §2.3, §5.2). */
-const PRACTICE: {
-  key: Exclude<keyof typeof t.practice, 'title'>;
-  ja: string;
-  to: string;
-  tone: Tone;
-}[] = [
-  { key: 'reading', ja: '読', to: ROUTES.reading, tone: 'fuji' },
-  { key: 'writing', ja: '書', to: ROUTES.writing, tone: 'matcha' },
-  { key: 'speaking', ja: '話', to: ROUTES.speaking, tone: 'sakura' },
-  { key: 'curriculum', ja: '課', to: ROUTES.curriculum, tone: 'sora' },
-];
+/** "Luyện thêm": the other skills (design.md §5.2). */
+const PRACTICE = [
+  { key: 'reading', to: ROUTES.reading },
+  { key: 'writing', to: ROUTES.writing },
+  { key: 'speaking', to: ROUTES.speaking },
+] as const;
 
 /** "Chờ duyệt: 124 ngữ pháp · 18 mẹo" – only on a machine with content/ and drafts left (S20). */
 function PendingReview() {
@@ -67,49 +68,48 @@ function PendingReview() {
   );
 }
 
-function BigNumber({ value, label }: { value: number | undefined; label: string }) {
+/** A row that opens a page: text, then an arrow. */
+function LinkRow({ to, children }: { to: string; children: ReactNode }) {
   return (
-    <div>
-      <div className="min-w-[2ch] text-hero font-bold tabular-nums leading-none">
-        {value ?? <Skeleton className="h-[1em] w-[1.5em] bg-card/60" />}
-      </div>
-      <div className="mt-1.5 text-sm sm:text-[15px]">{label}</div>
-    </div>
+    <li>
+      <Link
+        to={to}
+        className="group flex min-h-14 items-center justify-between gap-4 py-2 underline-offset-4 hover:underline"
+      >
+        <span>{children}</span>
+        <svg viewBox="0 0 16 16" aria-hidden="true" className="size-4 shrink-0 text-accent">
+          <path
+            d="M3 8h9.5M8.5 4l4 4-4 4"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </Link>
+    </li>
   );
 }
 
-/** Ryū-chan inside the day's progress: cards finished today out of those and the ones still due. */
-function DayRing({
-  done = 0,
-  due = 0,
-  stage,
-}: {
-  done: number | undefined;
-  due: number | undefined;
-  stage: RyuStage | undefined;
-}) {
-  const total = done + due;
-  const text = total > 0 ? t.ring(done, total) : t.ringEmpty;
-  const value = total > 0 ? done / total : 0;
+/** "三  tam  サン": the examples of the tip; the notes are written "tam → サン" in content/. */
+function TipExamples({ rule }: { rule: ItemDetailDto }) {
+  const examples = rule.rule?.examples.slice(0, ROWS) ?? [];
   return (
-    <div className="flex shrink-0 flex-col items-center gap-2 max-sm:absolute max-sm:top-4 max-sm:right-4">
-      <span className="sm:hidden">
-        <Ring value={value} size={88}>
-          {stage && <RyuChan stage={stage} size={74} />}
-        </Ring>
-      </span>
-      <span className="max-sm:hidden">
-        <Ring value={value} size={176}>
-          {stage && <RyuChan stage={stage} size={150} />}
-        </Ring>
-      </span>
-      <p className="text-sm font-semibold tabular-nums max-sm:sr-only">{text}</p>
-    </div>
+    <ul className="flex flex-col divide-y border-t">
+      {examples.map((e) => (
+        <li key={e.item} className="flex min-h-14 items-center gap-4 py-1">
+          <Link to={ROUTES.item(e.item)} className="tap min-w-11 hover:text-accent">
+            <JapaneseText study className="text-[32px] leading-tight">
+              {rule.labels[e.item] ?? e.item}
+            </JapaneseText>
+          </Link>
+          <span lang="ja">{e.note}</span>
+        </li>
+      ))}
+    </ul>
   );
 }
-
-/** Kbd inside the primary button: white on Matcha. */
-const ON_PRIMARY = 'text-primary-foreground';
 
 export function DashboardPage() {
   const navigate = useNavigate();
@@ -117,52 +117,7 @@ export function DashboardPage() {
   const coverage = useCoverageQuery();
   const d = dashboard.data;
   const streak = useStreakQuery();
-
-  // the test line sits above the tip: wait for both, or it would push the page down (§7.2)
   const testsDue = useTestsDueQuery();
-  const ready = !!d && !testsDue.isPending;
-
-  const dueNow = d?.reviews.dueNow ?? 0;
-  const canLearn = (d?.lessons.nextBatchSize ?? 0) > 0;
-  const primary = dueNow > 0 ? 'review' : canLearn ? 'lesson' : null;
-
-  useHotkeys({
-    [ENTER]: () => {
-      if (primary) navigate(primary === 'review' ? ROUTES.review : ROUTES.lesson);
-    },
-    l: () => navigate(ROUTES.lesson),
-  });
-
-  if (dashboard.isError) {
-    const missing =
-      dashboard.error instanceof ApiError && dashboard.error.code === 'CONTENT_DB_MISSING';
-    return (
-      <div className="flex flex-col items-start gap-3">
-        <h1 className="text-2xl font-bold">{t.title}</h1>
-        <p className="text-destructive">⚠ {missing ? t.contentMissing : t.error}</p>
-        {!missing && (
-          <Button variant="outline" onClick={() => dashboard.refetch()}>
-            {vi.health.retry}
-          </Button>
-        )}
-      </div>
-    );
-  }
-
-  const lessonNote =
-    d?.lessons.reason === 'quota'
-      ? t.quotaReached
-      : d?.lessons.reason === 'empty'
-        ? t.nothingNew
-        : d && canLearn
-          ? t.waiting(d.lessons.available)
-          : '';
-  const notes = [
-    d && d.reviews.dueLaterToday > 0 ? t.dueLater(d.reviews.dueLaterToday) : '',
-    lessonNote,
-  ]
-    .filter(Boolean)
-    .join(' · ');
 
   const levels = (coverage.data?.levels ?? []).filter(
     (l) => l.kanji.total + l.vocab.total + l.grammar.total > 0,
@@ -173,169 +128,232 @@ export function DashboardPage() {
       (['kanji', 'grammar', 'vocab'] as const).some((p) => l[p].learned < l[p].total),
     ) ?? levels.at(-1)
   )?.level;
+  const lessons = useLevelLessonsQuery(studying);
+  const tip = useTipQuery(d?.tipOfDay?.ruleId);
+
+  const dueNow = d?.reviews.dueNow ?? 0;
+  const batch = d?.lessons.nextBatchSize ?? 0;
+  const job = dueNow > 0 ? 'review' : batch > 0 ? 'lesson' : null;
+
+  useHotkeys({
+    [ENTER]: () => {
+      if (job) navigate(job === 'review' ? ROUTES.review : ROUTES.lesson);
+    },
+    l: () => navigate(ROUTES.lesson),
+  });
+
+  if (dashboard.isError) {
+    const missing =
+      dashboard.error instanceof ApiError && dashboard.error.code === 'CONTENT_DB_MISSING';
+    return (
+      <div className="flex flex-col items-start gap-3">
+        <h1 className="text-title leading-[1.1] font-bold">{t.title}</h1>
+        <p className="text-destructive">⚠ {missing ? t.contentMissing : t.error}</p>
+        {!missing && (
+          <Button variant="outline" onClick={() => dashboard.refetch()}>
+            {vi.health.retry}
+          </Button>
+        )}
+      </div>
+    );
+  }
+
+  const value = job === 'lesson' ? batch : dueNow;
+  const done = d?.reviews.doneToday ?? 0;
+  const notes = [
+    job !== 'review' && done > 0 && t.doneToday(done),
+    d && d.reviews.dueLaterToday > 0 && t.dueLater(d.reviews.dueLaterToday),
+  ]
+    .filter(Boolean)
+    .join(' ');
+  const lessonNote =
+    d?.lessons.reason === 'quota'
+      ? t.quotaReached
+      : d?.lessons.reason === 'empty'
+        ? t.nothingNew
+        : d && t.newBatch(batch, d.lessons.available);
+
+  // from the lesson in progress on; the last ones when that is the end of the level
+  const all = lessons.data?.lessons ?? [];
+  const current = all.findIndex((l) => l.counts.available > 0);
+  const from = Math.max(0, Math.min(current < 0 ? all.length : current, all.length - ROWS));
 
   return (
-    <div className="flex flex-col gap-6">
-      <header className="flex items-center justify-between gap-4">
-        <h1 className="flex flex-col text-2xl font-bold sm:flex-row sm:items-baseline sm:gap-2">
-          <span className="whitespace-nowrap">{t.title}</span>
-          <span className="whitespace-nowrap text-sm font-normal text-muted-foreground sm:text-2xl">
-            <span className="max-sm:hidden">· </span>
-            {d ? formatStudyDay(d.studyDay) : '\u00a0'}
-          </span>
-        </h1>
-        <StreakCorner />
-      </header>
-      <StreakNotice notice={streak.data?.notice ?? null} />
-
-      {/* today's work: the one Matcha block with the one primary button (§5.2) */}
-      <Panel tone="matcha" head className="flex flex-col gap-5 sm:gap-6">
-        <div className="flex items-center gap-6">
-          <div className="flex min-w-0 flex-1 flex-col gap-5 sm:gap-6">
-            <div className="flex gap-7 max-sm:pr-24 sm:gap-12">
-              <BigNumber value={d?.reviews.dueNow} label={t.due} />
-              <BigNumber value={d?.lessons.nextBatchSize} label={t.newItems} />
-            </div>
-            {/* fixed-height note: no shift when the data arrives (design.md §7.2) */}
-            <p className="-mt-2 min-h-5 text-sm opacity-85">{notes}</p>
-            <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
-              <Button
-                size="lg"
-                variant={primary === 'review' ? 'default' : 'outline'}
-                className={cn(primary !== 'review' && 'text-matcha-ink shadow-none')}
-                disabled={!d || dueNow === 0}
-                onClick={() => navigate(ROUTES.review)}
-              >
-                {t.startReview}
-                {primary === 'review' && <Kbd className={ON_PRIMARY}>↵</Kbd>}
-              </Button>
-              <Button
-                size="lg"
-                variant={primary === 'lesson' ? 'default' : 'outline'}
-                className={cn(primary !== 'lesson' && 'text-matcha-ink shadow-none')}
-                disabled={!d || !canLearn}
-                onClick={() => navigate(ROUTES.lesson)}
-              >
-                {t.learnNew}
-                <Kbd className={primary === 'lesson' ? ON_PRIMARY : undefined}>
-                  {primary === 'lesson' ? '↵' : 'L'}
-                </Kbd>
-              </Button>
-            </div>
-          </div>
-          <DayRing done={d?.reviews.doneToday} due={d?.reviews.dueNow} stage={streak.data?.stage} />
-        </div>
-        <div className="border-t border-current/10 pt-4">
-          <WeekStrip />
-        </div>
-      </Panel>
-
-      {ready ? (
-        <>
-          <TestsDue />
-
-          <div className="grid gap-6 md:grid-cols-2">
-            {d?.tipOfDay ? (
-              <Panel className="flex flex-col gap-3">
-                <div className="flex flex-wrap items-center gap-2">
-                  <Pill tone="fuji">{t.tip.title}</Pill>
-                  {d.tipOfDay.stats && (
-                    <span className="text-sm text-muted-foreground">
-                      {t.tip.wrong(d.tipOfDay.stats.wrong, d.tipOfDay.stats.answers)}
-                    </span>
-                  )}
-                </div>
-                <Link
-                  to={ROUTES.rule(d.tipOfDay.ruleId)}
-                  className="w-fit text-lg font-semibold hover:underline"
-                >
-                  {d.tipOfDay.title}
-                </Link>
-                <p className="max-w-[70ch] leading-relaxed text-muted-foreground">
-                  {d.tipOfDay.explanationVi}
-                </p>
-              </Panel>
-            ) : null}
-            <Panel className={cn('flex flex-col gap-3', !d?.tipOfDay && 'md:col-span-2')}>
-              <h2 className="font-semibold">{t.practice.title}</h2>
-              <div className="grid grid-cols-2 gap-2.5">
-                {PRACTICE.map((p) => (
-                  <Link
-                    key={p.key}
-                    to={p.to}
-                    className={cn(
-                      'flex min-h-14 items-center gap-2.5 rounded-md p-3 transition-[filter] duration-[var(--dur-fast)] hover:brightness-[0.97]',
-                      TONE_SURFACE[p.tone],
-                    )}
-                  >
-                    <span lang="ja" className="w-8 text-center font-study text-2xl font-semibold">
-                      {p.ja}
-                    </span>
-                    <span className="flex min-w-0 flex-col leading-tight">
-                      <span className="font-semibold">{t.practice[p.key].label}</span>
-                      <span className="text-xs">{t.practice[p.key].sub}</span>
-                    </span>
-                  </Link>
-                ))}
-              </div>
-              {d?.culture && (
-                <Link
-                  to={ROUTES.cultureStory(d.culture.id)}
-                  className="group flex flex-col gap-0.5 rounded-md px-1 pt-1"
-                >
-                  <span className="text-xs text-muted-foreground">{t.story(d.culture.unread)}</span>
-                  <span className="font-semibold underline-offset-4 group-hover:underline">
-                    {d.culture.title}
-                  </span>
-                </Link>
+    <div className="flex flex-col gap-10 md:gap-14">
+      <div className="-mt-(--page-top) grid md:grid-cols-2">
+        {/* the field reaches the left edge of the screen; its text stays on the column */}
+        <section className="field relative flex flex-col gap-7 py-7 max-md:bleed md:min-h-[480px] md:justify-between md:py-9 md:pr-12 md:before:absolute md:before:inset-y-0 md:before:right-full md:before:w-[50vw] md:before:bg-background">
+          <header className="flex flex-wrap items-baseline justify-between gap-x-5 text-lg">
+            <h1 className="font-bold">{t.title}</h1>
+            <span>{d ? formatStudyDay(d.studyDay) : '\u00a0'}</span>
+          </header>
+          <div>
+            <p
+              className={cn(
+                '-ml-[0.04em] font-bold tracking-[-0.05em] tabular-nums leading-[0.82]',
+                value > 999 ? 'text-[clamp(110px,13vw,170px)]' : 'text-hero',
               )}
-            </Panel>
+            >
+              {d ? value : <Skeleton className="h-[0.82em] w-[1.1em]" />}
+            </p>
+            {/* fixed height: no shift when the data arrives (design.md §7.2) */}
+            <p className="mt-7 min-h-8 text-2xl leading-tight font-semibold max-sm:text-xl">
+              {d && (job === 'review' ? t.main.review(done) : t.main[job ?? 'none'])}
+            </p>
+            <p className="min-h-6 text-muted-foreground">{notes}</p>
           </div>
+          <Button
+            size="wide"
+            disabled={!job}
+            className={cn(d && !job && 'invisible')}
+            onClick={() => navigate(job === 'lesson' ? ROUTES.lesson : ROUTES.review)}
+          >
+            {job === 'lesson' ? t.learnNew : t.startReview} <Kbd>↵</Kbd>
+          </Button>
+        </section>
 
-          {d && d.weakRules.length > 0 && (
-            <Panel className="flex flex-col">
-              <h2 className="mb-1 font-semibold">{t.weak.title}</h2>
-              {d.weakRules.map((r) => (
-                <AccuracyRow
-                  key={r.ruleId}
-                  label={
-                    <Link to={ROUTES.rule(r.ruleId)} className="tap hover:underline">
-                      {r.title}
+        <section className="flex flex-col justify-between gap-6 pt-7 md:pt-9 md:pl-12">
+          <div>
+            <h2 className="mb-3 text-lg font-bold">{t.next}</h2>
+            {d && !testsDue.isPending ? (
+              <ul className="flex flex-col divide-y border-y">
+                {job !== 'lesson' && (
+                  <JobRow title={t.learnNew} note={lessonNote}>
+                    {batch > 0 && (
+                      <Button variant="outline" onClick={() => navigate(ROUTES.lesson)}>
+                        {t.learnNew} <Kbd>L</Kbd>
+                      </Button>
+                    )}
+                  </JobRow>
+                )}
+                <TestsDue />
+              </ul>
+            ) : (
+              <Skeleton className="h-44" />
+            )}
+          </div>
+          <div className="flex flex-col gap-5">
+            <StreakNotice notice={streak.data?.notice ?? null} />
+            <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4 md:pb-2">
+              <WeekStrip />
+              <StreakCorner />
+            </div>
+          </div>
+        </section>
+      </div>
+
+      {d ? (
+        <div className="grid items-start gap-x-12 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+          {all.length > 0 && studying && (
+            <Section title={t.curriculum(studying)}>
+              <ol className="flex flex-col divide-y border-t">
+                {all.slice(from, from + ROWS).map((l) => (
+                  <li key={l.id}>
+                    <Link
+                      to={ROUTES.curriculumLesson(l.id)}
+                      className="flex min-h-14 flex-col justify-center gap-2 py-2.5 underline-offset-4 hover:underline"
+                    >
+                      <span className="flex justify-between gap-4">
+                        <span className="font-semibold">
+                          {l.number}. {l.title}
+                        </span>
+                        <span className="tabular-nums text-muted-foreground">
+                          {l.counts.learned}/{l.counts.total}
+                        </span>
+                      </span>
+                      <Progress value={l.counts.learned} total={l.counts.total} />
                     </Link>
-                  }
-                  correct={r.answers - r.wrong}
-                  answers={r.answers}
-                />
-              ))}
-            </Panel>
+                  </li>
+                ))}
+              </ol>
+            </Section>
           )}
-        </>
+          {d.tipOfDay && (
+            <Section title={t.tip.title}>
+              <Link
+                to={ROUTES.rule(d.tipOfDay.ruleId)}
+                className="mb-2 w-fit font-semibold underline-offset-4 hover:underline"
+              >
+                {d.tipOfDay.title}
+              </Link>
+              {d.tipOfDay.stats && (
+                <p className="mb-2 text-sm text-muted-foreground">
+                  {t.tip.wrong(d.tipOfDay.stats.wrong, d.tipOfDay.stats.answers)}
+                </p>
+              )}
+              {tip.data?.rule?.examples.length ? (
+                <TipExamples rule={tip.data} />
+              ) : (
+                <p className="min-h-42 text-muted-foreground">
+                  {!tip.isPending && d.tipOfDay.explanationVi}
+                </p>
+              )}
+            </Section>
+          )}
+          <Section title={t.practice.title}>
+            <ul className="flex flex-col divide-y border-t">
+              {PRACTICE.map((p) => (
+                <LinkRow key={p.key} to={p.to}>
+                  <span className="font-semibold">{t.practice[p.key].label}</span>{' '}
+                  <span className="text-muted-foreground">{t.practice[p.key].sub}</span>
+                </LinkRow>
+              ))}
+              {d.culture && (
+                <LinkRow to={ROUTES.cultureStory(d.culture.id)}>
+                  <span className="block font-semibold">{d.culture.title}</span>
+                  <span className="text-sm text-muted-foreground">{t.story(d.culture.unread)}</span>
+                </LinkRow>
+              )}
+            </ul>
+          </Section>
+        </div>
       ) : (
-        <SkeletonGroup className="grid min-h-72 gap-6 md:grid-cols-2">
-          <Skeleton className="h-52 rounded-lg" />
-          <Skeleton className="h-52 rounded-lg" />
+        <SkeletonGroup className="grid gap-12 md:grid-cols-3">
+          <Skeleton className="h-52" />
+          <Skeleton className="h-52" />
+          <Skeleton className="h-52" />
         </SkeletonGroup>
       )}
 
-      {ready && levels.length > 0 && (
-        <section className="flex flex-col gap-3">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="text-lg font-bold">{t.progressTitle}</h2>
-            <span className="text-sm text-muted-foreground">{t.progressLegend}</span>
+      {d && d.weakRules.length > 0 && (
+        <Section title={t.weak.title}>
+          <div className="grid gap-x-12 md:grid-cols-3">
+            {d.weakRules.map((r) => (
+              <AccuracyRow
+                key={r.ruleId}
+                label={
+                  <Link to={ROUTES.rule(r.ruleId)} className="tap hover:underline">
+                    {r.title}
+                  </Link>
+                }
+                correct={r.answers - r.wrong}
+                answers={r.answers}
+              />
+            ))}
           </div>
-          <div className="grid gap-4 sm:grid-cols-2">
+        </Section>
+      )}
+
+      {d && levels.length > 0 && (
+        <Section
+          title={t.progressTitle}
+          aside={<span className="text-sm text-muted-foreground">{t.progressLegend}</span>}
+        >
+          <div className="grid gap-x-12 gap-y-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-8">
             {levels.map((level) => (
-              <Panel
+              <div
                 key={level.level}
                 // phones show only the level being studied (design.md §5.2)
-                className={cn('flex flex-col gap-1', level.level !== studying && 'max-sm:hidden')}
+                className={cn('flex flex-col', level.level !== studying && 'max-sm:hidden')}
               >
-                <div className="flex items-baseline justify-between gap-2">
-                  <h3 className="text-xl font-bold text-matcha-ink">{level.level}</h3>
+                <h3 className="flex items-baseline justify-between gap-2 text-xl font-bold">
+                  {level.level}
                   {!level.complete && (
-                    <span className="text-xs text-muted-foreground">{t.incomplete}</span>
+                    <span className="text-xs font-normal text-muted-foreground">
+                      {t.incomplete}
+                    </span>
                   )}
-                </div>
+                </h3>
                 {(['kanji', 'grammar', 'vocab'] as const).map((part) =>
                   level[part].total > 0 ? (
                     <ProgressRule
@@ -344,17 +362,16 @@ export function DashboardPage() {
                       solid={level[part].solid}
                       learned={level[part].learned}
                       total={level[part].total}
-                      tone={TYPE_FLAVOR[part]}
                     />
                   ) : null,
                 )}
-              </Panel>
+              </div>
             ))}
           </div>
-        </section>
+        </Section>
       )}
 
-      {ready && !coverage.isPending && <PendingReview />}
+      {d && !coverage.isPending && <PendingReview />}
     </div>
   );
 }

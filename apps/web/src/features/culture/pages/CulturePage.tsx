@@ -4,7 +4,7 @@
  */
 import { Link } from 'react-router';
 import { PageHead } from '@/components/common/PageHead';
-import { EmptyPanel } from '@/components/common/Panel';
+import { EmptyPanel, Section } from '@/components/common/Panel';
 import { Pill } from '@/components/common/Pill';
 import { Skeleton, SkeletonGroup } from '@/components/common/Skeleton';
 import { vi } from '@/i18n/vi';
@@ -19,32 +19,33 @@ export function CulturePage() {
   const topics = [...new Set(stories.map((s) => s.topic))];
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-10">
       <PageHead title={t.title} intro={t.intro} />
       {list.isPending && (
         <SkeletonGroup className="flex flex-col gap-3">
-          <Skeleton className="h-20 rounded-lg" />
-          <Skeleton className="h-20 rounded-lg" />
+          <Skeleton className="h-20" />
+          <Skeleton className="h-20" />
         </SkeletonGroup>
       )}
       {list.isError && <p className="text-sm text-destructive">⚠ {t.error}</p>}
       {list.data && stories.length === 0 && <EmptyPanel>{t.empty}</EmptyPanel>}
       {topics.map((topic) => (
-        <section key={topic} className="flex flex-col gap-2">
-          <h2 className="text-lg font-semibold">{t.topics[topic] ?? topic}</h2>
-          <ul className="grid gap-3 sm:grid-cols-2">
+        <Section key={topic} title={t.topics[topic] ?? topic}>
+          <ul className="grid gap-x-12 md:grid-cols-2">
             {stories
               .filter((s) => s.topic === topic)
               .map((s) => (
                 <li key={s.id}>
                   <Link
                     to={ROUTES.cultureStory(s.id)}
-                    className="card-link flex h-full flex-col gap-1 rounded-lg bg-card p-5 shadow-small"
+                    className="group flex h-full flex-col gap-0.5 border-t py-4"
                   >
                     <span className="flex items-start justify-between gap-3">
-                      <span className="font-semibold">{s.title}</span>
+                      <span className="font-semibold underline-offset-4 group-hover:underline">
+                        {s.title}
+                      </span>
                       {!s.readAt && (
-                        <Pill tone="sora" className="shrink-0">
+                        <Pill tone="soft" className="shrink-0">
                           {t.unread}
                         </Pill>
                       )}
@@ -58,7 +59,7 @@ export function CulturePage() {
                 </li>
               ))}
           </ul>
-        </section>
+        </Section>
       ))}
     </div>
   );

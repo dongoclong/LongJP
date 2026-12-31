@@ -1,5 +1,5 @@
 /**
- * End of a session (design.md §5.3): score ring, time, longest run of right answers, then the
+ * End of a session (design.md §5.3): the score on the teal field (`SummaryField`), beside it the
  * questions answered wrong with their answer. A row opens its item over this screen (keys 1–9), so
  * the list is still there afterwards. Enter / Esc: back to Today.
  */
@@ -10,7 +10,6 @@ import { Link } from 'react-router';
 import { JapaneseText } from '@/components/common/JapaneseText';
 import { Kbd } from '@/components/common/Kbd';
 import { Section } from '@/components/common/Panel';
-import { Ring } from '@/components/common/Ring';
 import { ItemSheet, itemSpeech } from '@/components/item/ItemView';
 import { Button } from '@/components/ui/button';
 import { vi } from '@/i18n/vi';
@@ -53,6 +52,41 @@ function Fact({ value, label }: { value: string; label: string }) {
   );
 }
 
+/** The score, as big as the study text was. */
+export function SummaryField({ state }: { state: SessionState }) {
+  // measured once, when the summary appears
+  const [minutes] = useState(() => (performance.now() - state.startedAt) / 60_000);
+  const { answered, right } = state;
+  return (
+    <div className="field flex min-h-[38dvh] flex-col justify-between gap-6 px-(--gutter) py-7 split:sticky split:top-0 split:h-dvh">
+      <h1 className="text-lg font-bold">
+        {answered > 0
+          ? t.title
+          : state.skipped.length > 0
+            ? t.skipped(state.skipped.length)
+            : vi.session.empty}
+      </h1>
+      {answered > 0 && (
+        <>
+          <div aria-live="polite">
+            <p className="-ml-[0.04em] text-[clamp(110px,17vw,230px)] leading-[0.82] font-bold tracking-[-0.05em] tabular-nums">
+              {Math.round((right / answered) * 100)}
+              <span className="text-[0.4em] tracking-normal">%</span>
+            </p>
+            <p className="mt-6 text-2xl leading-tight font-semibold tabular-nums">
+              {t.summary(right, answered)}
+            </p>
+          </div>
+          <dl className="flex gap-10">
+            <Fact value={t.minutes(minutes)} label={t.time} />
+            <Fact value={String(longestRun(state.results))} label={t.run} />
+          </dl>
+        </>
+      )}
+    </div>
+  );
+}
+
 export function SessionSummary({
   state,
   onLeave,
@@ -62,11 +96,8 @@ export function SessionSummary({
   onLeave: () => void;
   children?: ReactNode;
 }) {
-  // measured once, when the summary appears
-  const [minutes] = useState(() => (performance.now() - state.startedAt) / 60_000);
   const [open, setOpen] = useState<QuestionDto | null>(null);
   const justShown = useJustShown();
-  const { answered, right } = state;
   const missed = missedOf(state);
 
   useHotkeys({
@@ -81,36 +112,8 @@ export function SessionSummary({
     ),
   });
 
-  if (answered === 0) {
-    return (
-      <div className="flex flex-col items-center gap-5 pt-16 text-center" aria-live="polite">
-        <h1 className="text-xl font-semibold">
-          {state.skipped.length > 0 ? t.skipped(state.skipped.length) : vi.session.empty}
-        </h1>
-        <LeaveButton onLeave={onLeave} />
-      </div>
-    );
-  }
   return (
-    <div className="flex w-full flex-col items-center gap-6 pt-6 pb-10 sm:pt-10" aria-live="polite">
-      <div className="flex w-full flex-col items-center gap-6 rounded-xl bg-card p-6 shadow-soft sm:flex-row sm:gap-10 sm:p-8">
-        <Ring value={right / answered} size={148} className="[--ring-track:var(--muted)]">
-          <span className="text-[34px] font-bold tabular-nums text-matcha-ink">
-            {Math.round((right / answered) * 100)}%
-          </span>
-        </Ring>
-        <div className="flex flex-col items-center gap-4 sm:items-start">
-          <div className="flex flex-col items-center gap-1 sm:items-start">
-            <h1 className="text-2xl font-bold">{t.title}</h1>
-            <p className="text-lg tabular-nums">{t.summary(right, answered)}</p>
-          </div>
-          <dl className="flex gap-8 text-center sm:text-left">
-            <Fact value={t.minutes(minutes)} label={t.time} />
-            <Fact value={String(longestRun(state.results))} label={t.run} />
-          </dl>
-        </div>
-      </div>
-
+    <div className="flex w-full flex-1 flex-col items-start gap-8">
       {missed.length > 0 && (
         <Section title={t.missed(missed.length)} className="w-full">
           <ul className="flex flex-col divide-y">
@@ -123,7 +126,7 @@ export function SessionSummary({
                     onClick={() => setOpen(q)}
                     // Enter on a focused row opens it instead of leaving
                     onKeyDown={(e) => e.key === 'Enter' && e.stopPropagation()}
-                    className="-mx-2 flex min-h-12 w-[calc(100%+1rem)] items-center gap-3 rounded-md px-2 py-2 text-left hover:bg-muted"
+                    className="flex min-h-14 w-full items-center gap-4 py-2 text-left hover:bg-muted"
                   >
                     {i < KEYED_ROWS && <Kbd>{i + 1}</Kbd>}
                     <span className="flex flex-1 flex-wrap items-baseline justify-between gap-x-6">
@@ -138,12 +141,14 @@ export function SessionSummary({
         </Section>
       )}
 
-      {state.skipped.length > 0 && (
+      {state.answered > 0 && state.skipped.length > 0 && (
         <p className="text-muted-foreground">{t.skipped(state.skipped.length)}</p>
       )}
-      {state.unsaved > 0 && <p className="text-primary">⚠ {t.unsaved(state.unsaved)}</p>}
-      <LeaveButton onLeave={onLeave} />
+      {state.unsaved > 0 && <p className="text-destructive">⚠ {t.unsaved(state.unsaved)}</p>}
       {children}
+      <Button size="wide" className="mt-auto" onClick={onLeave}>
+        {t.back} <Kbd>↵</Kbd>
+      </Button>
       {open && <ItemPeek id={open.itemId} onClose={() => setOpen(null)} />}
     </div>
   );
@@ -165,19 +170,11 @@ function ItemPeek({ id, onClose }: { id: string; onClose: () => void }) {
         {item.data && <ItemSheet item={item.data} shortcut={<Kbd>R</Kbd>} />}
         <Link
           to={itemRoute(id)}
-          className="tap w-fit text-sm text-primary underline-offset-4 hover:underline"
+          className="tap w-fit text-sm text-accent underline-offset-4 hover:underline"
         >
           {vi.session.peek.open}
         </Link>
       </div>
     </Overlay>
-  );
-}
-
-function LeaveButton({ onLeave }: { onLeave: () => void }) {
-  return (
-    <Button onClick={onLeave} size="lg">
-      {t.back} <Kbd>↵</Kbd>
-    </Button>
   );
 }

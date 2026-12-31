@@ -1,4 +1,4 @@
-/** Register as a short Japanese symbol + Vietnamese tooltip, no color (design.md §2.3). */
+/** Register as a short Japanese symbol + Vietnamese tooltip, no color (design.md §2.2). */
 import type { Register } from '@nihongo/shared';
 import { vi } from '@/i18n/vi';
 
@@ -26,11 +26,11 @@ export function RegisterTag({ register }: { register: string }) {
   );
 }
 
-/** "N5" in a 1px border, no background (design.md §6). */
+/** "N5" in a 1px border (design.md §6). */
 export function JlptBadge({ level }: { level: string | null }) {
   if (!level) return null;
   return (
-    <span className="inline-flex items-center rounded-full border border-input px-2.5 py-1 text-xs leading-none font-semibold text-muted-foreground tabular-nums">
+    <span className="inline-flex items-center rounded-md border border-input px-2 py-1 text-xs leading-none font-semibold text-muted-foreground tabular-nums">
       {level}
     </span>
   );

@@ -85,7 +85,7 @@ export function RoleplayPanel({
   let userIndex = 0;
 
   return (
-    <Panel className="flex flex-col gap-5 sm:p-8">
+    <Panel className="flex flex-col gap-5">
       <ExerciseHeader label={t.instruction.roleplay} title={exercise.title}>
         <RegisterTag register={exercise.register} />
         <JlptBadge level={exercise.jlptLevel} />
@@ -125,9 +125,9 @@ export function RoleplayPanel({
               <Fragment key={i}>
                 <li
                   className={cn(
-                    'flex max-w-[85%] flex-col gap-0.5 rounded-lg px-4 py-3',
+                    'flex max-w-[85%] flex-col gap-0.5 rounded-md px-4 py-3',
                     turn.role === 'user'
-                      ? 'self-end bg-tab-bg text-tab-ink'
+                      ? 'self-end bg-accent-soft text-accent'
                       : 'self-start bg-muted',
                   )}
                 >
@@ -135,7 +135,7 @@ export function RoleplayPanel({
                   <JapaneseText className="text-base">{turn.text}</JapaneseText>
                 </li>
                 {model && (
-                  <li className="flex max-w-[85%] flex-col gap-0.5 self-end border-l-2 border-primary pl-3 text-sm">
+                  <li className="flex max-w-[85%] flex-col gap-0.5 self-end border-l-2 border-accent pl-3 text-sm">
                     <span className="text-xs text-muted-foreground">{r.model}</span>
                     <JapaneseText>{model.modelJa}</JapaneseText>
                   </li>

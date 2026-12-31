@@ -30,7 +30,7 @@ export function AccuracyRow({
           {value ?? `${pct}% · ${correct}/${answers}`}
         </span>
       </div>
-      <Progress value={pct} total={100} className={cn('h-1.5', muted && 'opacity-40')} />
+      <Progress value={pct} total={100} className={cn(muted && 'opacity-40')} />
     </div>
   );
 }

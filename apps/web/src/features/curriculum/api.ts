@@ -1,15 +1,5 @@
-import type {
-  BrseGroups,
-  BrseStage,
-  CurriculumLesson,
-  CurriculumResponse,
-  JlptLevel,
-  UnlockItemResponse,
-} from '@nihongo/shared';
+import type { BrseGroups, BrseStage, CurriculumLesson, UnlockItemResponse } from '@nihongo/shared';
 import { apiFetch } from '@/lib/api-client';
-
-export const getCurriculum = (level?: JlptLevel) =>
-  apiFetch<CurriculumResponse>(`/api/curriculum${level ? `?level=${level}` : ''}`);
 
 export const getCurriculumLesson = (id: string) =>
   apiFetch<CurriculumLesson>(`/api/curriculum/lessons/${encodeURIComponent(id)}`);

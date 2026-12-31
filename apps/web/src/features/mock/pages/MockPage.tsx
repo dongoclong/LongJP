@@ -62,7 +62,7 @@ function OfferRow({
         <span className="text-sm text-muted-foreground">
           {t.meta(offer.questionCount, offer.minutes)}
         </span>
-        {badge && <Pill tone="kihada">{badge}</Pill>}
+        {badge && <Pill tone="caution">{badge}</Pill>}
         <Button
           className="ml-auto"
           size="sm"
@@ -105,18 +105,18 @@ export function MockPage() {
   const anyShortage = levels.some((l) => !l.mini.canStart || !l.full.canStart);
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-10">
       <PageHead title={t.title} intro={t.intro} />
       {query.isError && <p className="text-destructive">⚠ {t.loadError}</p>}
       {query.data && (
         <Link
           to={ROUTES.settings}
-          className="tap w-fit rounded-full bg-kihada-bg px-4 py-2 text-sm font-semibold text-kihada-ink"
+          className="tap w-fit font-semibold text-accent underline-offset-4 hover:underline"
         >
           {exam ? t.exam(exam.level, viDay(exam.date), exam.daysLeft) : t.setExam} →
         </Link>
       )}
-      <div className="grid items-start gap-4 md:grid-cols-2">
+      <div className="grid items-start gap-x-12 gap-y-10 md:grid-cols-2">
         {levels.map((l) => (
           <Section key={l.level} title={l.level}>
             <OfferRow

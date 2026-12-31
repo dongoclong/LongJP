@@ -23,12 +23,7 @@ export function PassageBlock({
   className?: string;
 }) {
   return (
-    <article
-      className={cn(
-        'w-full max-w-2xl overflow-auto rounded-lg bg-card px-5 py-4 shadow-small',
-        className,
-      )}
-    >
+    <article className={cn('w-full overflow-auto border-l-4 border-accent px-5 py-1', className)}>
       {passage.title && (
         <h2 lang="ja" className="mb-2 font-semibold">
           {passage.title}

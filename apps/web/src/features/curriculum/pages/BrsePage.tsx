@@ -9,7 +9,6 @@ import { Kbd } from '@/components/common/Kbd';
 import { PageHead } from '@/components/common/PageHead';
 import { Section } from '@/components/common/Panel';
 import { Progress } from '@/components/common/Progress';
-import { Ring } from '@/components/common/Ring';
 import { DetailSkeleton } from '@/components/common/Skeleton';
 import { Button } from '@/components/ui/button';
 import { vi } from '@/i18n/vi';
@@ -31,7 +30,7 @@ function StageSection({ group }: { group: Group }) {
     <Section title={t.brse.stages[stage] ?? stage}>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3 pb-3">
         <div className="min-w-40 flex-1">
-          <Progress value={c.learned} total={c.total} className="h-1.5" />
+          <Progress value={c.learned} total={c.total} />
           <p className="mt-1.5 text-xs tabular-nums text-muted-foreground">
             {[
               t.progress(c.learned, c.total),
@@ -83,29 +82,22 @@ export function BrsePage() {
 
   if (query.isPending) return <DetailSkeleton />;
   return (
-    <div className="flex flex-col gap-6">
-      <Link
-        to={ROUTES.curriculum}
-        className="tap w-fit text-sm text-muted-foreground hover:text-foreground"
-      >
-        ← {t.title} <Kbd className="ml-1 hidden sm:inline-flex">Esc</Kbd>
-      </Link>
+    <div className="flex flex-col gap-10">
       <PageHead
+        back={
+          <Link to={ROUTES.curriculum} className="tap underline-offset-4 hover:underline">
+            ← {t.title} <Kbd className="ml-1 hidden sm:inline-flex">Esc</Kbd>
+          </Link>
+        }
         title={t.brse.title}
         intro={t.brse.intro}
-        art={
-          <Ring value={sum('total') === 0 ? 0 : sum('learned') / sum('total')} size={104}>
-            <span className="text-center leading-tight text-tab-ink tabular-nums">
-              <span className="block text-2xl font-bold">{sum('learned')}</span>
-              <span className="text-xs">/ {sum('total')}</span>
-            </span>
-          </Ring>
-        }
+        figure={sum('learned')}
+        figureLabel={t.ofAll(sum('total'))}
       />
       {query.isError && <p className="text-destructive">⚠ {t.error}</p>}
-      <div className="gap-4 md:columns-2">
+      <div className="gap-x-12 md:columns-2">
         {groups.map((g) => (
-          <div key={g.stage} className="break-inside-avoid pb-4">
+          <div key={g.stage} className="break-inside-avoid pb-10">
             <StageSection group={g} />
           </div>
         ))}

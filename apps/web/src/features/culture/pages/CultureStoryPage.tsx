@@ -25,22 +25,21 @@ export function CultureStoryPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <Link
-        to={ROUTES.culture}
-        className="tap w-fit text-sm text-muted-foreground hover:text-foreground"
-      >
-        ← {t.title}
-      </Link>
       {query.isPending && (
         <SkeletonGroup className="flex flex-col gap-3">
-          <Skeleton className="h-10 w-2/3 rounded-md" />
-          <Skeleton className="h-40 rounded-lg" />
+          <Skeleton className="h-10 w-2/3" />
+          <Skeleton className="h-40" />
         </SkeletonGroup>
       )}
       {query.isError && <p className="text-sm text-destructive">⚠ {t.notFound}</p>}
       {s && (
-        <article className="flex flex-col gap-5">
+        <article className="flex flex-col gap-10">
           <PageHead
+            back={
+              <Link to={ROUTES.culture} className="tap underline-offset-4 hover:underline">
+                ← {t.title}
+              </Link>
+            }
             title={s.title}
             intro={t.topics[s.topic] ?? s.topic}
             aside={s.titleJa && <JapaneseText className="text-lg">{s.titleJa}</JapaneseText>}
@@ -56,7 +55,7 @@ export function CultureStoryPage() {
             )}
           </Panel>
 
-          <section className="flex flex-col gap-1 rounded-lg bg-sora-bg/60 p-5 text-sora-ink">
+          <section className="flex flex-col gap-1 border-l-4 border-accent py-1 pl-5">
             <h2 className="font-bold">{t.lesson}</h2>
             <p className="max-w-[70ch] whitespace-pre-wrap leading-relaxed">{s.lessonVi}</p>
           </section>
