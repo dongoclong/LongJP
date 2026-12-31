@@ -22,7 +22,8 @@
 | M6c – Chạy 24/7 trên máy ảo (Azure for Students) | 🔨 Đang làm (`m6c-deploy-azure`) | M6b | Long chốt 2026-12-20 – ADR 011, R18, `docs/deploy.md` |
 | M7 – Nội dung N4, N3, BrSE + thi thử | ✅ Merge (PR #26, 2026-12-24); nội dung Claude duyệt thay Long | M5, M6 | specs S19; "Xong khi" đạt 2026-12-24 |
 | M8 – Đánh bóng UI/UX | ✅ Merge (PR #27, 2026-12-24) | M7 | design.md; Long yêu cầu 2026-12-24 |
-| M9 – Hoàn thiện | ✅ Merge (PR #28, 2026-12-25); nội dung duyệt xong 2026-12-28 (`m9-content-n2`) | M8 | specs S19 h2, S21 |
+| M9 – Hoàn thiện | ✅ Merge (PR #28, 2026-12-25; PR #29 nội dung, 2026-12-28) | M8 | specs S19 h2, S21 |
+| M10 – Giao diện "Lưới Thụy Sĩ" | 🔨 Đang làm (`m10-swiss-ui`) | M9 | Long chốt mockup B 2026-12-31; design.md |
 
 Test case chuẩn phải pass theo milestone:
 
@@ -244,6 +245,22 @@ Long bảo làm 2026-12-24 (sau khi giao Claude duyệt nội dung nháp thay). 
 
 **Xong khi:** mọi mục trên có trong app, test xanh; Long merge PR. ✅ 2026-12-28.
 **Không làm:** nội dung N1, chấm phát âm trả phí, G4–G6 (hoãn tới khi Long vào N3)
+
+---
+
+## M10 – Giao diện "Lưới Thụy Sĩ"
+
+Long 2026-12-31: thử skill `ui-ux-pro-max` rồi thiết kế lại; chọn mockup **B** ("làm theo hướng Lưới Thụy Sĩ đi"). Thay hướng 桜×抹茶. Một branch, một PR, mỗi bước một commit.
+
+- [x] S0 `design.md` viết lại, specs S20 ý 4 + 6 theo mockup
+- [ ] S1 Nền: token một màu, mảng xanh, nút, phần, nhãn, thanh chọn, nav chữ trên cùng
+- [ ] S2 Hôm nay
+- [ ] S3 Phiên ôn chia đôi + màn kết thúc, Học mới
+- [ ] S4 Các tab còn lại + màn test
+- [ ] S5 Soát 375 / 768 / 1024 / 1440px, sáng/tối, bàn phím, tương phản; lint/typecheck/test/e2e
+
+**Xong khi:** mọi màn theo `design.md` mới, không còn màu theo tab / bóng / hoa văn trong code; không tràn ngang ở 375px; checklist design.md mục 12 đạt; mọi test xanh; Long xem và đồng ý.
+**Không làm:** đổi nghiệp vụ, API, luồng phím; thêm thư viện hay font; nội dung mới; sửa sticker.
 
 ---
 

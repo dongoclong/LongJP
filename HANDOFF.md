@@ -6,10 +6,11 @@
 
 ## Đang làm
 
-- **Milestone:** M1–M9 đã merge (M9: PR #28, 2026-12-25), trừ **M6c** (chạy trên máy ảo Azure) còn chờ Long tạo máy ảo. Nội dung soạn trong M9 duyệt xong 2026-12-28, đã merge (PR #29).
-- **Branch:** `docs/handoff-review-pack` – chỉ sửa HANDOFF, không đổi code hay nội dung.
-- **Bước đang làm:** không có. Đã đóng gói nội dung học thành 5 file Excel cho người ngoài review (Long yêu cầu 2026-12-30, xem "Đang chờ Long").
-- **Bước tiếp theo:** chưa có milestone mới. Long chọn trong mục "Đề xuất" của `docs/roadmap.md` rồi mới làm. Long nhắc 2026-12-24: "ko cần tôi acpt, cứ auto chủ động làm" → trong phạm vi đã giao thì không dừng xin xác nhận từng bước.
+- **Milestone:** **M10 – giao diện "Lưới Thụy Sĩ"** (Long chọn mockup B 2026-12-31; roadmap M10, `docs/design.md` đã viết lại). M1–M9 đã merge, trừ **M6c** (máy ảo Azure) chờ Long.
+- **Branch:** `m10-swiss-ui` (tách từ `docs/handoff-review-pack`, nên PR này gồm luôn các commit HANDOFF của nhánh đó).
+- **Kế hoạch:** S0 docs → S1 nền (`styles/`, `components/common`, `components/ui`, `AppLayout`) → S2 Hôm nay → S3 phiên ôn (`components/session`, Lesson, ItemView) → S4 tab còn lại + test → S5 soát.
+- **Bước đang làm:** S1.
+- **Bước tiếp theo:** theo kế hoạch. Long nhắc 2026-12-24: "ko cần tôi acpt, cứ auto chủ động làm" → trong phạm vi đã giao thì không dừng xin xác nhận từng bước.
 - **Quyền duyệt:** Long giao Claude soát và đặt `reviewed: true` thay hai lần, mỗi lần cho đúng phần nháp đã có lúc đó (2026-12-24: nháp trước M9; 2026-12-28: nháp soạn trong M9). Nội dung soạn **sau** 2026-12-28 vẫn để `reviewed: false` cho tới khi Long nói.
 
 ## Trạng thái code
@@ -24,9 +25,8 @@
 
 ## Đang chờ Long
 
-- **Chọn hướng giao diện mới** (Long yêu cầu 2026-12-31, thử skill `nextlevelbuilder/ui-ux-pro-max-skill`): canvas https://claude.ai/artifact/7vGmoTSVpJPBCQUd1gwdiZ (chỉ tài khoản Long mở được). **A** đất sét chàm `#4F46E5`, Baloo 2 + Be Vietnam Pro, khối tròn nổi; **B** lưới Thụy Sĩ, trắng + một màu `#0F766E`, Be Vietnam Pro, bo 4px, màn ôn chia đôi. Mới có mockup Hôm nay (máy tính + điện thoại) và Ôn; **chưa sửa code hay `design.md`**. Long chọn xong → sửa `design.md` trước, thêm milestone vào roadmap, rồi mới code. Skill chạy từ thư mục tạm, chưa cài vào repo; script chỉ dùng thư viện chuẩn, không gọi mạng. Lưu ý: font Comic Neue skill gợi ý không có dấu tiếng Việt.
 - **Kết quả review nội dung từ người ngoài:** Long gửi `data/review-pack/tai-lieu-review-2026-12-30.zip` (chỉ có trên máy Windows, gitignore; nội dung = commit `4ba4e6d`). Mỗi dòng có cột "Mã" = ID trong `content/` (`g:…`, `p:…`, `q:…`, `rd:…`, `r:…`, `x:…`, `c:…`, `k:…`; đuôi `#vd1`/`#cau1` = ví dụ/câu thứ 1, `#quiz` = câu hỏi của truyện; từ vựng = `form【reading】` trong `overrides/meanings-vi/`), người review điền "Kết quả" (OK / Sai / Chưa tự nhiên / Không chắc), "Sửa thành", "Ghi chú". Dòng trống = chưa xem. Khi nhận lại: lọc dòng khác OK → **đưa danh sách cho Long chốt trước khi sửa** (nội dung `reviewed: true`), sửa YAML, `pnpm content:validate` + `content:build`.
-- **Mở PR `docs/handoff-review-pack` → `main`** (chỉ HANDOFF).
+- Nhánh `docs/handoff-review-pack` không cần PR riêng nữa – đã nằm trong `m10-swiss-ui`.
 - Máy Mac: `git pull` rồi chạy `pnpm content:build` (máy Windows đã build 2026-12-28, sau commit nội dung cuối).
 - **Đối chiếu đề mẫu N2:** jlpt.jp không ghi số câu từng dạng N2 – số trong app là ước lượng (specs S19 h2).
 - **Thử Đọc to với micro thật** trên Chrome Mac (`/speaking` → Đọc to).
