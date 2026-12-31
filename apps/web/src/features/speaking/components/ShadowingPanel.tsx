@@ -104,7 +104,7 @@ export function ShadowingPanel({
   }
 
   return (
-    <Panel className="flex flex-col gap-6">
+    <Panel className="flex flex-col gap-6 border-t-0 pt-0">
       <Progress value={index} total={sentences.length} />
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
         <span className="tabular-nums">{t.progress(index + 1, sentences.length)}</span>

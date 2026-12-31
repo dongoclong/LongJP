@@ -335,7 +335,7 @@ function Talk({
               void submit();
             }}
             className={cn(
-              'rounded-md border bg-card px-3 py-2 text-lg outline-none focus-visible:ring-2 focus-visible:ring-ring',
+              'rounded-md border border-input bg-card px-3 py-2 text-lg',
               !team && 'font-ja',
             )}
           />

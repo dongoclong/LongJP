@@ -8,9 +8,9 @@
 
 - **Milestone:** **M10 – giao diện "Lưới Thụy Sĩ"** (Long chọn mockup B 2026-12-31; roadmap M10, `docs/design.md` đã viết lại). M1–M9 đã merge, trừ **M6c** (máy ảo Azure) chờ Long.
 - **Branch:** `m10-swiss-ui` (tách từ `docs/handoff-review-pack`, nên PR này gồm luôn các commit HANDOFF của nhánh đó).
-- **Kế hoạch:** S0 docs → S1 nền (`styles/`, `components/common`, `components/ui`, `AppLayout`) → S2 Hôm nay → S3 phiên ôn (`components/session`, Lesson, ItemView) → S4 tab còn lại + test → S5 soát.
-- **Bước đang làm:** S5 (code S1–S4 đã xong, typecheck + test web + build xanh; đang soát từng màn bằng ảnh chụp trên bản sao dữ liệu: `apps/web/src/**`).
-- **Bước tiếp theo:** theo kế hoạch. Long nhắc 2026-12-24: "ko cần tôi acpt, cứ auto chủ động làm" → trong phạm vi đã giao thì không dừng xin xác nhận từng bước.
+- **Kế hoạch:** S0–S5 đã xong (chi tiết + phần chưa thử: roadmap M10, ghi chú 2026-12-31).
+- **Bước đang làm:** không có – M10 code xong, chờ Long xem.
+- **Bước tiếp theo:** Long xem `m10-swiss-ui`, góp ý → sửa; đồng ý → Long mở PR, rồi đánh ✅ M10 trong roadmap. Long nhắc 2026-12-24: "ko cần tôi acpt, cứ auto chủ động làm" → trong phạm vi đã giao thì không dừng xin xác nhận từng bước.
 - **Quyền duyệt:** Long giao Claude soát và đặt `reviewed: true` thay hai lần, mỗi lần cho đúng phần nháp đã có lúc đó (2026-12-24: nháp trước M9; 2026-12-28: nháp soạn trong M9). Nội dung soạn **sau** 2026-12-28 vẫn để `reviewed: false` cho tới khi Long nói.
 
 ## Trạng thái code
@@ -21,11 +21,11 @@
 - `scripts/` giờ là package `@nihongo/scripts` trong workspace (có typecheck + vitest riêng); `@nihongo/shared/content` = zod schema YAML.
 - `packages/db`: migration user.db ở `packages/db/migrations/0000_user_db.sql` (**đã commit → không sửa**, đổi schema thì `pnpm db:generate` sinh file mới); `content-sql/schema.sql` sinh lại được. `better-sqlite3` được phép build trong `pnpm-workspace.yaml`.
 - `pnpm content:build` hiện ~1 phút (vacuum chiếm phần lớn), `content.db` ~145 MB. Tra tiếng Anh (FTS trên gloss) xếp hạng còn kém – để M6 (Mining).
-- **Kiểm tra lần cuối:** 2026-12-30 trên Windows, `main` (`4ba4e6d`): lint/typecheck xanh, 505 test (shared 76, db 12, web 88, api 243, scripts 86), e2e 11 luồng xanh; app khởi động trên bản sao `user.db` cũ (tự nâng 3 → 6 migration) và tạo được cả 8 đề thi thử N5–N2. Migration user.db mới: `0005` (chạy tự động lúc khởi động) + migration nội dung `content/migrations/20261224-kana-words.yaml` (thẻ của từ kana ghép nhầm chuyển sang từ đúng). Chưa thử: macOS, điện thoại thật, IME thật, micro thật (Đọc to chỉ thử với micro/nhận dạng giả).
+- **Kiểm tra lần cuối:** 2026-12-31 trên Windows, `m10-swiss-ui`: lint/typecheck/build xanh, 506 test (shared 76, db 12, web 89, api 243, scripts 86), e2e 12 luồng xanh. 2026-12-30, `main` (`4ba4e6d`): app khởi động trên bản sao `user.db` cũ (tự nâng 3 → 6 migration) và tạo được cả 8 đề thi thử N5–N2. Migration user.db mới: `0005` (chạy tự động lúc khởi động) + migration nội dung `content/migrations/20261224-kana-words.yaml` (thẻ của từ kana ghép nhầm chuyển sang từ đúng). Chưa thử: macOS, điện thoại thật, IME thật, micro thật (Đọc to chỉ thử với micro/nhận dạng giả).
 
 ## Đang chờ Long
 
-- **Kết quả review nội dung từ người ngoài:** Long gửi `data/review-pack/tai-lieu-review-2026-12-30.zip` (chỉ có trên máy Windows, gitignore; nội dung = commit `4ba4e6d`). Mỗi dòng có cột "Mã" = ID trong `content/` (`g:…`, `p:…`, `q:…`, `rd:…`, `r:…`, `x:…`, `c:…`, `k:…`; đuôi `#vd1`/`#cau1` = ví dụ/câu thứ 1, `#quiz` = câu hỏi của truyện; từ vựng = `form【reading】` trong `overrides/meanings-vi/`), người review điền "Kết quả" (OK / Sai / Chưa tự nhiên / Không chắc), "Sửa thành", "Ghi chú". Dòng trống = chưa xem. Khi nhận lại: lọc dòng khác OK → **đưa danh sách cho Long chốt trước khi sửa** (nội dung `reviewed: true`), sửa YAML, `pnpm content:validate` + `content:build`.
+- **Xem giao diện mới (M10)** trên `m10-swiss-ui`: `pnpm install && pnpm build && pnpm start` – nhất là Hôm nay, một phiên ôn, và **màu nền tối** (chưa duyệt). Đồng ý thì mở PR.- **Kết quả review nội dung từ người ngoài:** Long gửi `data/review-pack/tai-lieu-review-2026-12-30.zip` (chỉ có trên máy Windows, gitignore; nội dung = commit `4ba4e6d`). Mỗi dòng có cột "Mã" = ID trong `content/` (`g:…`, `p:…`, `q:…`, `rd:…`, `r:…`, `x:…`, `c:…`, `k:…`; đuôi `#vd1`/`#cau1` = ví dụ/câu thứ 1, `#quiz` = câu hỏi của truyện; từ vựng = `form【reading】` trong `overrides/meanings-vi/`), người review điền "Kết quả" (OK / Sai / Chưa tự nhiên / Không chắc), "Sửa thành", "Ghi chú". Dòng trống = chưa xem. Khi nhận lại: lọc dòng khác OK → **đưa danh sách cho Long chốt trước khi sửa** (nội dung `reviewed: true`), sửa YAML, `pnpm content:validate` + `content:build`.
 - Nhánh `docs/handoff-review-pack` không cần PR riêng nữa – đã nằm trong `m10-swiss-ui`.
 - Máy Mac: `git pull` rồi chạy `pnpm content:build` (máy Windows đã build 2026-12-28, sau commit nội dung cuối).
 - **Đối chiếu đề mẫu N2:** jlpt.jp không ghi số câu từng dạng N2 – số trong app là ước lượng (specs S19 h2).
@@ -38,6 +38,7 @@
 - Mục "Đề xuất" trong `docs/roadmap.md`. Không chặn.
 
 ## Ghi chú bàn giao (chưa có trong docs)
+- Web, `cn()` (tailwind-merge): class cỡ chữ (`text-hero`, `text-2xl`…) đứng **sau** `leading-*` sẽ xóa `leading-*` → luôn viết `leading-*` sau cỡ chữ.
 - Windows: chạy `pnpm test` cùng lúc với việc nặng khác thì test web có thể lỗi `Timeout waiting for worker to respond` (vitest không khởi động được worker, không phải lỗi code) → chạy lại riêng trong `apps/web`: `pnpm exec vitest run --maxWorkers=2`.
 - e2e chạy song song: mỗi nhóm cần `E2E_PORT` **và** `TEMP`/`TMP` riêng (server e2e dùng chung thư mục tạm `nihongo-app-e2e`); `tests.spec.ts` phải cùng nhóm và sau `review.spec.ts` (cần kanji đã học ở đó).
 - Long 2026-12-23: "tự động làm tiếp, không cần confirm, làm liên tục" → agent làm hết U5 không dừng hỏi từng bước; đã chạy `pnpm content:build --accept-ids` (83 ID mới: 37 `p:`, 12 `rd:` nháp AI, 34 từ IT import; không ID nào mất). Vẫn giữ: chỉ Long đổi `reviewed: true` (duyệt nghĩa, màu tối), xong U5 dừng báo Long mở PR.
@@ -100,6 +101,7 @@
 
 ## Nhật ký phiên (mới nhất trên cùng, tối đa 10 dòng)
 
+- 2026-12-31 · M10 giao diện "Lưới Thụy Sĩ" code xong trên `m10-swiss-ui` (S0–S5, Windows). Dừng ở: chờ Long xem và mở PR.
 - 2026-12-30 · Kiểm tra lại toàn bộ app (test, e2e, 8 đề thi thử đều xanh), đóng gói 5 file Excel (7738 dòng) để nhờ người ngoài review nội dung (Windows). Dừng ở: chờ Long mở PR `docs/handoff-review-pack` và chờ kết quả review.
 - 2026-12-28 · M9 merge (PR #28). Duyệt thay Long mọi nội dung soạn trong M9, sửa 42 chỗ; `business.md` ghi N2 đã có, N1 để sau (Windows). Dừng ở: chờ Long mở PR `m9-content-n2`.
 - 2026-12-24 · M9 xong trên `m9-finish` (Windows): duyệt thay Long mọi nháp cũ (sửa ~150 chỗ), sửa từ kana ghép nhầm, dữ liệu N2, ngày thi + đồng hồ từng phần, xu hướng điểm, Đọc to 3 cấp, 228 câu hỏi N5/N3/N2 + 23 bài đọc. Dừng ở: chờ Long mở PR, duyệt nháp mới.
@@ -109,4 +111,3 @@
 - 2026-12-20 · M6b phần 1 code xong trên `m6b-brse-gaps` (G1 ngữ pháp N4, G2 Đọc hiểu, G3 dịch Nhật → Việt, G8a Shadowing, G8c Real-talk; macOS). Long chốt G8 + G4–G6 (specs S18). Dừng ở: chờ Long mở PR, duyệt nháp.
 - 2026-12-07 · M6 phần 2 merge (PR #11). Long chốt G1–G3 (specs S18). Bắt đầu M6b trên `m6b-brse-gaps`.
 - 2026-12-07 · M6 phần 2 code xong trên `m6-2-writing-ai` (W0–W8, Windows). Dừng ở: chờ Long mở PR; duyệt `content/exercises/*.yaml`; thử AI thật khi có key.
-- 2026-12-07 · M6.5 code xong trên `m65-curriculum` (K0–K7, Windows). Dừng ở: chờ Long mở PR, duyệt ngữ pháp/mẹo N5 nháp, `--accept-ids`.

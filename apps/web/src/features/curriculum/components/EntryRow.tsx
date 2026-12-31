@@ -83,9 +83,10 @@ export function EntryRow({ entry }: { entry: Entry }) {
   return (
     <li
       className={cn(
-        'grid items-center gap-x-4 border-b py-2.5 last:border-b-0',
+        'grid min-h-15 items-center gap-x-4 border-b py-2 last:border-b-0',
         japanese
-          ? 'grid-cols-[minmax(5rem,auto)_minmax(0,1fr)_auto] sm:grid-cols-[12rem_minmax(0,1fr)_auto]'
+          ? // phones: reading and meaning go under the word, the room beside it is for the status
+            'grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[12rem_minmax(0,1fr)_auto]'
           : 'grid-cols-[minmax(0,1fr)_0_auto]',
       )}
     >
@@ -100,13 +101,27 @@ export function EntryRow({ entry }: { entry: Entry }) {
       ) : (
         <span>{label}</span>
       )}
-      <span className="min-w-0 truncate text-sm" title={entry.meaning ?? undefined}>
+      <span
+        className={cn(
+          'min-w-0 truncate text-sm',
+          japanese && 'max-sm:col-start-1 max-sm:row-start-2',
+        )}
+        title={entry.meaning ?? undefined}
+      >
         {entry.reading && <JapaneseText className="mr-3">{entry.reading}</JapaneseText>}
         {entry.meaning && <span className="text-muted-foreground">{entry.meaning}</span>}
       </span>
-      <span className="flex flex-wrap items-center justify-end gap-2 text-sm">
+      <span
+        className={cn(
+          'flex flex-wrap items-center justify-end gap-2 text-sm',
+          japanese && 'max-sm:col-start-2 max-sm:row-span-2 max-sm:row-start-1',
+        )}
+      >
         <Unlock entry={entry} />
-        <StatusTag status={entry.status} itemId={entry.itemId} />
+        {/* phones: "Học vượt" already says it is locked, the room goes to the meaning */}
+        <span className={cn(entry.status === 'locked' && entry.itemId && 'max-sm:hidden')}>
+          <StatusTag status={entry.status} itemId={entry.itemId} />
+        </span>
       </span>
     </li>
   );

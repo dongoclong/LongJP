@@ -69,7 +69,7 @@ test('review session: × then Z, ○, other, △ then ○ – keyboard only, no 
   await page.keyboard.type('se');
   await page.keyboard.press('Enter');
   await expect(page.getByRole('img', { name: 'Gần đúng' })).toBeVisible();
-  await expect(result).toContainText('sai trường âm');
+  await expect(result).toContainText('Sai trường âm');
   await expect(kanaBox).toHaveValue('せ'); // kept to fix
   await page.keyboard.type('i');
   await page.keyboard.press('Enter');

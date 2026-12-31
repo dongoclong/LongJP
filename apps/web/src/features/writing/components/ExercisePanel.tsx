@@ -137,7 +137,7 @@ export function ExercisePanel({
               }
             }}
             className={cn(
-              'w-full rounded-md border bg-card px-3 py-2 text-base leading-relaxed outline-none focus-visible:ring-2 focus-visible:ring-ring read-only:cursor-default',
+              'w-full rounded-md border border-input bg-card px-3 py-2 text-base leading-relaxed read-only:cursor-default',
               !toVi && 'font-ja',
             )}
           />

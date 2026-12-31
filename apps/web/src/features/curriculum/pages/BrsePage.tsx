@@ -43,7 +43,7 @@ function StageSection({ group }: { group: Group }) {
         </div>
         {c.locked > 0 && (
           <Button
-            variant="ghost"
+            variant="outline"
             size="sm"
             title={t.brse.unlockHint}
             disabled={unlock.isPending}

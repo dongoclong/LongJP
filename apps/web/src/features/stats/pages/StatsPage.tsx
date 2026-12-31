@@ -59,12 +59,10 @@ export function StatsPage() {
             onChange={setDays}
           />
         }
-        figure={answers === 0 ? '–' : `${Math.round((correct / answers) * 100)}%`}
+        figure={answers === 0 ? undefined : `${Math.round((correct / answers) * 100)}%`}
       >
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-          <p className="min-h-6 font-semibold tabular-nums">
-            {answers > 0 && t.total(correct, answers)}
-          </p>
+          {answers > 0 && <p className="font-semibold tabular-nums">{t.total(correct, answers)}</p>}
           <Link to={ROUTES.mock} className={buttonVariants({ variant: 'outline', size: 'sm' })}>
             {vi.mock.statsLink}
           </Link>
@@ -154,38 +152,44 @@ export function StatsPage() {
             )}
           </div>
           <div className="flex flex-col gap-10">
-            <Section title={t.skillsTitle}>
-              {skills(s).map((k) => (
-                <AccuracyRow
-                  key={k.skill}
-                  label={t.skills[k.skill]}
-                  correct={k.correct}
-                  answers={k.answers}
-                />
-              ))}
-            </Section>
+            {skills(s).length > 0 && (
+              <Section title={t.skillsTitle}>
+                {skills(s).map((k) => (
+                  <AccuracyRow
+                    key={k.skill}
+                    label={t.skills[k.skill]}
+                    correct={k.correct}
+                    answers={k.answers}
+                  />
+                ))}
+              </Section>
+            )}
 
-            <Section title={t.levels.title}>
-              {s.levels.map((l) => (
-                <AccuracyRow
-                  key={l.level ?? 'none'}
-                  label={l.level ?? t.levels.none}
-                  correct={l.correct}
-                  answers={l.answers}
-                />
-              ))}
-            </Section>
+            {s.levels.length > 0 && (
+              <Section title={t.levels.title}>
+                {s.levels.map((l) => (
+                  <AccuracyRow
+                    key={l.level ?? 'none'}
+                    label={l.level ?? t.levels.none}
+                    correct={l.correct}
+                    answers={l.answers}
+                  />
+                ))}
+              </Section>
+            )}
 
-            <Section title={t.cardTypes.title}>
-              {s.cardTypes.map((c) => (
-                <AccuracyRow
-                  key={c.cardType}
-                  label={vi.session.cardType[c.cardType] ?? c.cardType}
-                  correct={c.correct}
-                  answers={c.answers}
-                />
-              ))}
-            </Section>
+            {s.cardTypes.length > 0 && (
+              <Section title={t.cardTypes.title}>
+                {s.cardTypes.map((c) => (
+                  <AccuracyRow
+                    key={c.cardType}
+                    label={vi.session.cardType[c.cardType] ?? c.cardType}
+                    correct={c.correct}
+                    answers={c.answers}
+                  />
+                ))}
+              </Section>
+            )}
           </div>
         </div>
       )}

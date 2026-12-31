@@ -117,7 +117,7 @@ export function MiningPage() {
                   parse.mutate(text);
                 }
               }}
-              className="rounded-md border bg-card px-3 py-2 font-ja text-base leading-relaxed outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="rounded-md border border-input bg-card px-3 py-2 font-ja text-base leading-relaxed"
             />
           </label>
           <div className="flex items-center gap-3">
@@ -199,7 +199,7 @@ export function MiningPage() {
             ))}
           </ul>
           {/* a long list: the button stays in reach */}
-          <div className="sticky bottom-0 -mx-5 -mb-5 flex flex-wrap items-center gap-3 rounded-b-lg border-t bg-card px-5 py-4 max-sm:bottom-16 sm:-mx-6 sm:-mb-6 sm:px-6">
+          <div className="sticky bottom-0 flex flex-wrap items-center gap-3 border-t bg-background py-4 max-md:bottom-16">
             <Button disabled={chosen.length === 0 || add.isPending} onClick={() => add.mutate()}>
               {t.add(chosen.length)}
             </Button>

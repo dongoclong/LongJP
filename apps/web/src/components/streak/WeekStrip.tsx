@@ -42,7 +42,7 @@ export function WeekStrip() {
       to={ROUTES.streak}
       title={vi.nav.streak}
       aria-label={vi.dashboard.week}
-      className="flex justify-between gap-2 sm:justify-start sm:gap-2.5"
+      className="grid w-full max-w-88 grid-cols-7 gap-2 sm:gap-2.5"
     >
       {vi.dashboard.weekdays.map((name, i) => {
         const id = week[i];
@@ -50,13 +50,13 @@ export function WeekStrip() {
         const isToday = !!id && id === today;
         const text = label(day);
         return (
-          <span key={name} className="flex w-10 flex-col items-center gap-1.5 text-xs">
+          <span key={name} className="flex min-w-0 flex-col items-center gap-1.5 text-xs">
             <span className={cn(isToday ? 'font-bold text-accent' : 'text-muted-foreground')}>
               {name}
             </span>
             <span
               className={cn(
-                'grid size-9 place-items-center',
+                'grid aspect-square w-full max-w-9 place-items-center',
                 !day?.completed && !isToday && 'bg-muted',
                 isToday && !day?.completed && 'border-2 border-accent',
               )}

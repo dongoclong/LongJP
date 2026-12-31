@@ -103,11 +103,11 @@ export function ReadingPanel({
         </p>
       </div>
 
-      <div className="grid items-start gap-4 lg:grid-cols-[3fr_2fr]">
+      <div className="grid items-start gap-x-12 gap-y-8 lg:grid-cols-[3fr_2fr]">
         {/* the text stays in view while the questions scroll; a long text scrolls by itself */}
         <Panel
           aria-label={t.passage}
-          className="sm:p-8 lg:sticky lg:top-6 lg:max-h-[calc(100dvh-3rem)] lg:overflow-y-auto"
+          className="lg:sticky lg:top-6 lg:max-h-[calc(100dvh-3rem)] lg:overflow-y-auto"
         >
           <JapaneseText className="block whitespace-pre-wrap text-lg leading-loose">
             {passage.ja.trim()}

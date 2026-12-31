@@ -67,13 +67,13 @@ export function TalkPanel() {
     <section className="flex flex-col gap-3">
       <p className="text-sm text-muted-foreground">{t.intro}</p>
       <h2 className="text-lg font-bold">{t.pick}</h2>
-      <ul className="grid gap-3 sm:grid-cols-2">
+      <ul className="grid gap-x-12 border-t md:grid-cols-2">
         {list.map((s) => (
-          <li key={s.exerciseId}>
+          <li key={s.exerciseId} className="border-b">
             <button
               type="button"
               onClick={() => setChosen(s)}
-              className="card-link flex h-full w-full flex-col gap-1 rounded-md bg-card p-5 text-left"
+              className="flex h-full w-full flex-col gap-1 py-4 text-left hover:text-accent"
             >
               <span className="font-semibold">{s.promptVi}</span>
               <span className="text-sm text-muted-foreground">
@@ -198,7 +198,7 @@ function Talk({ scenario, onBack }: { scenario: SpeakingScenario; onBack: () => 
               key={i}
               className={cn(
                 'max-w-[85%] rounded-md px-4 py-3',
-                turn.role === 'ai' ? 'self-start bg-card' : 'self-end bg-accent-soft text-accent',
+                turn.role === 'ai' ? 'self-start bg-muted' : 'self-end bg-accent-soft text-accent',
               )}
             >
               <JapaneseText className="text-lg">{turn.text}</JapaneseText>

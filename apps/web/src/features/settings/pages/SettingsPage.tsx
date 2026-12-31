@@ -25,13 +25,13 @@ export function SettingsPage() {
   return (
     <div className="flex flex-col gap-10">
       <PageHead title={vi.settings.title} />
-      <div className="grid items-start gap-4 md:grid-cols-2">
-        <div className="flex flex-col gap-4">
+      <div className="grid items-start gap-x-12 gap-y-10 md:grid-cols-2">
+        <div className="flex min-w-0 flex-col gap-10">
           <LearningSettings />
           <TestSettings />
           <VacationSettings />
         </div>
-        <div className="flex flex-col gap-4">
+        <div className="flex min-w-0 flex-col gap-10">
           <ThemeSwitch />
           <VoiceCheck />
           <RecordingSettings />
@@ -43,7 +43,7 @@ export function SettingsPage() {
                 <li key={to}>
                   <Link
                     to={to}
-                    className="-mx-2 flex min-h-12 items-center justify-between gap-4 rounded-md px-2 hover:bg-muted"
+                    className="flex min-h-12 items-center justify-between gap-4 py-2 hover:text-accent"
                   >
                     {label} <span aria-hidden="true">→</span>
                   </Link>

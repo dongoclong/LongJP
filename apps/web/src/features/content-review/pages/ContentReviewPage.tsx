@@ -157,7 +157,7 @@ function DraftCard({
                 setText(draft.yaml);
               }
             }}
-            className="w-full rounded-md border bg-card px-3 py-2 font-mono text-sm leading-relaxed outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="w-full rounded-md border border-input bg-card px-3 py-2 font-mono text-sm leading-relaxed"
           />
         </label>
       ) : (

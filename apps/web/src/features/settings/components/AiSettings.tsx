@@ -48,7 +48,7 @@ export function AiSettings() {
             setText(e.target.value);
             setSaved(false);
           }}
-          className="rounded-md border bg-card px-3 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="rounded-md border border-input bg-card px-3 py-2 text-sm"
         />
         <div className="flex items-center gap-3">
           <Button type="submit" variant="outline" size="sm">

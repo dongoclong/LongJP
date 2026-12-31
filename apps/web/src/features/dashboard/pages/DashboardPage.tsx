@@ -190,11 +190,13 @@ export function DashboardPage() {
           <div>
             <p
               className={cn(
-                '-ml-[0.04em] font-bold tracking-[-0.05em] tabular-nums leading-[0.82]',
+                '-ml-[0.04em] min-h-[0.82em] font-bold tracking-[-0.05em] tabular-nums',
                 value > 999 ? 'text-[clamp(110px,13vw,170px)]' : 'text-hero',
+                // after the size: a font size resets the line height
+                'leading-[0.82]',
               )}
             >
-              {d ? value : <Skeleton className="h-[0.82em] w-[1.1em]" />}
+              {d ? value : <Skeleton className="block h-[0.82em] w-[1.1em]" />}
             </p>
             {/* fixed height: no shift when the data arrives (design.md §7.2) */}
             <p className="mt-7 min-h-8 text-2xl leading-tight font-semibold max-sm:text-xl">
@@ -229,7 +231,7 @@ export function DashboardPage() {
                 <TestsDue />
               </ul>
             ) : (
-              <Skeleton className="h-44" />
+              <Skeleton className="h-66 md:max-lg:h-96" />
             )}
           </div>
           <div className="flex flex-col gap-5">
@@ -244,6 +246,8 @@ export function DashboardPage() {
 
       {d ? (
         <div className="grid items-start gap-x-12 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+          {/* its column is kept while the lessons load, or the other two would jump aside */}
+          {(coverage.isPending || (studying && lessons.isPending)) && <Skeleton className="h-58" />}
           {all.length > 0 && studying && (
             <Section title={t.curriculum(studying)}>
               <ol className="flex flex-col divide-y border-t">

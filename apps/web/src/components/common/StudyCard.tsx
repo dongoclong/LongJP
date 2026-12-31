@@ -51,7 +51,7 @@ export function StudyCard({
   return (
     <div
       className={cn(
-        'field flex w-full flex-col gap-3 px-(--gutter) py-5 [--card-h:clamp(220px,36dvh,380px)] split:sticky split:top-0 split:h-dvh split:py-7',
+        'field flex w-full flex-col gap-3 px-(--gutter) py-5 [--card-h:clamp(200px,32dvh,380px)] split:sticky split:top-0 split:h-dvh split:py-7',
         size === 'char' ? 'h-[var(--card-h)]' : 'min-h-[var(--card-h)]',
         className,
       )}

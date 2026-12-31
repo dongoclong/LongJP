@@ -188,7 +188,7 @@ function NewSession({ onSaved }: { onSaved: (log: RealTalkLog) => void }) {
                     aria-pressed={p.kind === k}
                     onClick={() => update(p.key, { kind: k })}
                     className={cn(
-                      'min-h-9 rounded-full border px-3.5 text-sm transition-colors duration-[var(--dur-fast)]',
+                      'min-h-9 rounded-md border px-3.5 text-sm transition-colors duration-[var(--dur-fast)]',
                       p.kind === k
                         ? 'border-transparent bg-accent-soft font-semibold text-accent'
                         : 'text-muted-foreground hover:bg-muted',
@@ -255,7 +255,7 @@ function NewSession({ onSaved }: { onSaved: (log: RealTalkLog) => void }) {
           rows={3}
           maxLength={2000}
           onChange={(e) => setNotes(e.target.value)}
-          className="w-full rounded-md border bg-card px-3 py-2 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="w-full rounded-md border border-input bg-card px-3 py-2 text-base"
         />
       </label>
       {save.isError && <p className="text-sm text-destructive">⚠ {t.error}</p>}

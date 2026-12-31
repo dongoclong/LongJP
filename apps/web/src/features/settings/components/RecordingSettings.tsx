@@ -43,7 +43,7 @@ export function RecordingSettings() {
                 value={info.data.kept}
                 disabled={keep.isPending}
                 onChange={(e) => keep.mutate(Number(e.target.value))}
-                className="h-10 rounded-md border bg-card px-3 tabular-nums outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="h-10 rounded-md border border-input bg-card px-3 tabular-nums"
               >
                 {CHOICES.map((n) => (
                   <option key={n} value={n}>

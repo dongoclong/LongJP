@@ -23,7 +23,7 @@
 | M7 – Nội dung N4, N3, BrSE + thi thử | ✅ Merge (PR #26, 2026-12-24); nội dung Claude duyệt thay Long | M5, M6 | specs S19; "Xong khi" đạt 2026-12-24 |
 | M8 – Đánh bóng UI/UX | ✅ Merge (PR #27, 2026-12-24) | M7 | design.md; Long yêu cầu 2026-12-24 |
 | M9 – Hoàn thiện | ✅ Merge (PR #28, 2026-12-25; PR #29 nội dung, 2026-12-28) | M8 | specs S19 h2, S21 |
-| M10 – Giao diện "Lưới Thụy Sĩ" | 🔨 Đang làm (`m10-swiss-ui`) | M9 | Long chốt mockup B 2026-12-31; design.md |
+| M10 – Giao diện "Lưới Thụy Sĩ" | 👀 Code xong, chờ Long xem (`m10-swiss-ui`) | M9 | Long chốt mockup B 2026-12-31; design.md |
 
 Test case chuẩn phải pass theo milestone:
 
@@ -253,14 +253,16 @@ Long bảo làm 2026-12-24 (sau khi giao Claude duyệt nội dung nháp thay). 
 Long 2026-12-31: thử skill `ui-ux-pro-max` rồi thiết kế lại; chọn mockup **B** ("làm theo hướng Lưới Thụy Sĩ đi"). Thay hướng 桜×抹茶. Một branch, một PR, mỗi bước một commit.
 
 - [x] S0 `design.md` viết lại, specs S20 ý 4 + 6 theo mockup
-- [ ] S1 Nền: token một màu, mảng xanh, nút, phần, nhãn, thanh chọn, nav chữ trên cùng
-- [ ] S2 Hôm nay
-- [ ] S3 Phiên ôn chia đôi + màn kết thúc, Học mới
-- [ ] S4 Các tab còn lại + màn test
-- [ ] S5 Soát 375 / 768 / 1024 / 1440px, sáng/tối, bàn phím, tương phản; lint/typecheck/test/e2e
+- [x] S1 Nền: token một màu, mảng xanh, nút, phần, nhãn, thanh chọn, nav chữ trên cùng
+- [x] S2 Hôm nay
+- [x] S3 Phiên ôn chia đôi + màn kết thúc, Học mới
+- [x] S4 Các tab còn lại + màn test
+- [x] S5 Soát 375 / 768 / 1024 / 1440px, sáng/tối, bàn phím, tương phản; lint/typecheck/test/e2e
 
 **Xong khi:** mọi màn theo `design.md` mới, không còn màu theo tab / bóng / hoa văn trong code; không tràn ngang ở 375px; checklist design.md mục 12 đạt; mọi test xanh; Long xem và đồng ý.
 **Không làm:** đổi nghiệp vụ, API, luồng phím; thêm thư viện hay font; nội dung mới; sửa sticker.
+
+Ghi chú 2026-12-31: soát bằng ảnh chụp trên bản sao dữ liệu – các màn chính ở 375 và 1280px, thêm 768/1024/1440px và nền tối cho một phần; làm hết một phiên ôn 28 thẻ ở 1280 và 375px. Không màn nào tràn ngang. Kiểm tra: lint, typecheck, 506 test, e2e 12 luồng xanh (e2e chỉ sửa một chữ hoa: "Sai trường âm" giờ đứng đầu câu). Chưa thử: điện thoại thật, macOS. Còn mở: **Long xem và đồng ý** (cả màu nền tối); ở điện thoại thấp (740px) câu sai có mẹo tự cuộn tối đa ~90px để thấy đáp án; đi thẳng vào Hôm nay ở 768px còn nhích nhẹ lúc tải (CLS 0,05).
 
 ---
 

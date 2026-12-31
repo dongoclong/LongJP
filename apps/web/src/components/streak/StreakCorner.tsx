@@ -10,7 +10,7 @@ import { RyuChan } from './Stickers';
 
 export function StreakCorner() {
   const { data } = useStreakQuery();
-  if (!data) return <span className="h-16" />;
+  if (!data) return <span className="h-16 w-50" />;
   return (
     <Link
       to={ROUTES.streak}

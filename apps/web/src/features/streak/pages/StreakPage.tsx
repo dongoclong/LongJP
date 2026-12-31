@@ -79,7 +79,7 @@ export function StreakPage() {
         <Section
           title={t.card.title(monthLabel(shown))}
           aside={
-            <div className="flex gap-1">
+            <div className="flex gap-1 max-sm:-ml-3 sm:-mr-3">
               <Button variant="ghost" size="sm" onClick={() => setMonth(shiftMonth(shown, -1))}>
                 ← {t.card.prev}
               </Button>
