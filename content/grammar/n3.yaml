@@ -341,7 +341,7 @@
     - id: g:te-bakari-iru#q1
       sentence: "弟は寝て＿＿＿＿＿、全然勉強しない。"
       vi: "Em trai tôi chỉ toàn ngủ, chẳng học gì cả."
-      accepted: ["ばかりいて"]
+      accepted: ["ばかりいて", "ばかりで"]
       source: ai-draft
       reviewed: true
   source: ai-draft
@@ -1705,7 +1705,7 @@
     - id: g:nai-koto-wa-nai#q1
       sentence: "この漢字は読め＿＿＿＿＿＿＿けど、自信がない。"
       vi: "Chữ kanji này không phải không đọc được, nhưng tôi không tự tin."
-      accepted: ["ないことはない"]
+      accepted: ["ないことはない", "ないこともない"]
       source: ai-draft
       reviewed: true
   source: ai-draft
@@ -2466,7 +2466,7 @@
       vi: "Tài liệu lát nữa tôi xin gửi qua mail."
       accepted: ["いたします"]
       nearMiss:
-        - { answer: "します", hint: "Gửi cho khách → khiêm nhường mạnh: お送りいたします" }
+        - { answer: "します", hint: "お送りします cũng đúng và hay dùng trong mail gửi khách; câu này luyện dạng khiêm nhường hơn お送りいたします" }
       source: ai-draft
       reviewed: true
   source: ai-draft
@@ -2480,8 +2480,9 @@
   pattern: "～でございます"
   structure: "N／な形 ＋ でございます"
   explanationVi: >
-    Dạng lịch sự cao của です (thể lịch sự trang trọng – 丁重語): dùng khi tiếp khách, nghe điện thoại:
-    ABC社でございます. Không dùng cho hành động của khách.
+    Dạng lịch sự cao của です (丁寧語 mức cao): dùng khi tiếp khách, nghe điện thoại:
+    ABC社でございます. Không dùng để nói về chính khách hay người trên: nói 田中様でいらっしゃいますか,
+    không nói 田中様でございますか.
   examples:
     - { ja: "はい、ABC株式会社でございます。", vi: "Vâng, công ty ABC xin nghe.", register: business-spoken }
     - { ja: "お手洗いはあちらでございます。", vi: "Nhà vệ sinh ở phía kia ạ.", register: business-spoken }

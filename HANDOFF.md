@@ -96,6 +96,7 @@
 
 ## Nhật ký phiên (mới nhất trên cùng, tối đa 10 dòng)
 
+- 2027-01-01 · Rà nội dung N5–N2 theo yêu cầu của Long, sửa 17 lỗi chắc chắn trên `fix-content-review-n5-n2` (chỉ content, giữ `reviewed: true`; Long duyệt qua PR). Chưa chạy `pnpm content:validate` (máy rà không cài dependency). Dừng ở: chờ Long xem PR.
 - 2026-12-28 · M9 merge (PR #28). Duyệt thay Long mọi nội dung soạn trong M9, sửa 42 chỗ; `business.md` ghi N2 đã có, N1 để sau (Windows). Dừng ở: chờ Long mở PR `m9-content-n2`.
 - 2026-12-24 · M9 xong trên `m9-finish` (Windows): duyệt thay Long mọi nháp cũ (sửa ~150 chỗ), sửa từ kana ghép nhầm, dữ liệu N2, ngày thi + đồng hồ từng phần, xu hướng điểm, Đọc to 3 cấp, 228 câu hỏi N5/N3/N2 + 23 bài đọc. Dừng ở: chờ Long mở PR, duyệt nháp mới.
 - 2026-12-24 · M8 đánh bóng UI/UX code xong trên `m8-ui-polish` (P1–P6, Windows; P6 = dùng thử như người học rồi sửa); M9 hoãn. Dừng ở: chờ Long xem và mở PR.

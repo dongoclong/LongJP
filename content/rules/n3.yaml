@@ -185,7 +185,7 @@
   title: "Thành phần 責 → âm On セキ"
   explanationVi: >
     責 (trách – trách nhiệm) và 積 (tích – tích lũy) cùng đọc セキ. Ở chỗ làm: 責任 (trách nhiệm),
-    見積 (báo giá, ước tính) gặp hằng ngày.
+    積極的 (tích cực) hay gặp. Lưu ý 見積もり (báo giá) đọc みつもり: 積 ở đây đọc Kun, không phải セキ.
   examples:
     - { item: "k:責", note: "セキ" }
     - { item: "k:積", note: "セキ" }
@@ -231,16 +231,16 @@
   explanationVi: >
     はずだ: dựa vào căn cứ, đoán điều chưa xác nhận ("chắc chắn là… mới đúng"). わけだ: điều đã biết
     giờ có lý do giải thích ("thảo nào", "hóa ra là vậy"). はずがない: không thể nào. わけではない: không
-    hẳn là.
+    hẳn là. はずだ cũng dùng được nghĩa "thảo nào" khi vừa biết lý do (道理で上手なはずだ), lúc đó gần với わけだ.
   examples:
     - { item: "g:hazu", note: "chắc là (chưa xác nhận)" }
     - { item: "g:wake-da", note: "thảo nào (đã hiểu lý do)" }
     - { item: "g:hazu-ga-nai", note: "không thể nào" }
   exceptions: []
   question:
-    promptVi: "Biết đồng nghiệp sống 5 năm ở Nhật: \"Thảo nào tiếng Nhật giỏi vậy\" – 日本語が 上手な ＿＿＿＿ね。(わけだ / はずだ)"
+    promptVi: "Lịch họp ghi 3 giờ: \"Anh Tanaka chắc chắn sẽ đến lúc 3 giờ\" – 田中さんは 3時に 来る ＿＿＿＿。(わけだ / はずだ)"
     input: kana
-    accepted: ["わけです", "わけだ"]
+    accepted: ["はずです", "はずだ"]
   source: ai-draft
   reviewed: true
 
