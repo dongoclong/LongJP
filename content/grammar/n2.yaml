@@ -1476,7 +1476,7 @@
   pattern: "～がたい"
   structure: "V ます-stem ＋ がたい"
   explanationVi: >
-    Khó mà … (về mặt tâm lý, không thể làm nổi): 信じがたい, 許しがたい, 理解しがたい. Khác にくい (khó về mặt vật lý, thao tác).
+    Khó mà … (về mặt tâm lý, không thể làm nổi): 信じがたい, 許しがたい, 理解しがたい. Khác にくい: にくい là khó nhưng vẫn làm được, dùng rộng cả văn nói (分かりにくい, 言いにくい); がたい là gần như không thể vì tâm lý hay đạo lý, văn viết.
   confusableWith: ["g:yasui-nikui"]
   examples:
     - { ja: "彼がうそをついたとは信じがたい。", vi: "Khó mà tin được là anh ấy nói dối.", register: neutral }
@@ -1487,7 +1487,7 @@
       vi: "Hành động của anh ấy khó mà hiểu nổi."
       accepted: ["がたい", "がたいです", "難い", "かねる", "かねます"]
       nearMiss:
-        - { answer: "にくい", hint: "Khó về mặt tâm lý, không hiểu nổi → がたい" }
+        - { answer: "にくい", hint: "理解しにくい cũng đúng (khó hiểu); câu này luyện mẫu trang trọng ～がたい (gần như không thể hiểu)" }
       source: ai-draft
       reviewed: true
   source: ai-draft
@@ -1639,7 +1639,7 @@
   tracks: [jlpt, brse]
   register: neutral
   pattern: "～てたまらない"
-  structure: "Vたくて／い形くて／な形で ＋ たまらない"
+  structure: "Vて／Vたくて／い形くて／な形で ＋ たまらない"
   explanationVi: >
     … không chịu nổi (cảm giác, ham muốn của bản thân). Nói về người khác thì thêm ようだ, らしい. Nói đời thường:
     ～てしょうがない.

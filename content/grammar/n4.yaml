@@ -346,6 +346,7 @@
       accepted: ["それで"]
       nearMiss:
         - { answer: "それから", hint: "それから là \"sau đó\"; nói kết quả thì dùng それで" }
+        - { answer: "だから", hint: "だから cũng đúng nhưng mang ý chủ quan hơn; câu này luyện それで" }
       source: ai-draft
       reviewed: true
   source: ai-draft
@@ -885,7 +886,7 @@
     - id: g:ato-de#q1
       sentence: "仕事が 終わった ＿＿＿、飲みに 行きませんか。"
       vi: "Sau khi xong việc, đi nhậu không?"
-      accepted: ["あとで", "後で"]
+      accepted: ["あとで", "後で", "あと", "後"]
       nearMiss:
         - { answer: "ら", hint: "終わったら cũng đúng nghĩa; câu này luyện V た あとで" }
         - { answer: "まえに", hint: "まえに là \"trước khi\" và đi với thể từ điển; sau thể た dùng あとで" }
@@ -1172,7 +1173,7 @@
     - id: g:passive-ni#q1
       sentence: "わたしは お客さん＿ 質問されました。"
       vi: "Tôi bị khách hàng hỏi."
-      accepted: ["に"]
+      accepted: ["に", "から"]
       nearMiss:
         - { answer: "が", hint: "Người thực hiện hành động trong câu bị động đi với に" }
       source: ai-draft
@@ -1250,6 +1251,8 @@
       sentence: "毎日 漢字を 覚える＿＿ 大変です。"
       vi: "Ngày nào cũng nhớ chữ Hán thì vất vả."
       accepted: ["のは"]
+      nearMiss:
+        - { answer: "のが", hint: "覚えるのが大変 cũng đúng; câu này luyện ～のは" }
       source: ai-draft
       reviewed: true
   source: ai-draft
@@ -2101,6 +2104,8 @@
       sentence: "ログを 見ると、設定に 問題が ある ＿＿＿です。"
       vi: "Xem log thì hình như có vấn đề ở cấu hình."
       accepted: ["よう"]
+      nearMiss:
+        - { answer: "みたい", hint: "みたい cũng đúng nhưng là văn nói; báo cáo công việc nên dùng ようです" }
       source: ai-draft
       reviewed: true
     - id: g:you-desu#q2
@@ -2369,7 +2374,7 @@
   tracks: [jlpt, brse]
   register: business-spoken
   pattern: "Động từ khiêm nhường đặc biệt（参る・申す・いたす…）"
-  structure: "行く・来る → 参ります · 言う → 申します · する → いたします · いる → おります · 食べる・飲む・もらう → いただきます · 見る → 拝見します · 知っている → 存じて おります"
+  structure: "行く・来る → 参ります（đến chỗ người nghe, thăm → 伺います） · 言う → 申します · する → いたします · いる → おります · 食べる・飲む・もらう → いただきます · 見る → 拝見します · 知っている → 存じて おります"
   explanationVi: >
     Dạng khiêm nhường riêng của các động từ hay dùng – dùng cho hành động của mình. Câu mở đầu điện
     thoại, email: ～と 申します, よろしく お願いいたします, 資料を 拝見しました.
@@ -2389,9 +2394,9 @@
     - id: g:special-kenjougo#q2
       sentence: "明日 10時に そちらへ ＿＿＿＿。（行く – khiêm nhường）"
       vi: "Mai 10 giờ tôi sẽ đến chỗ anh/chị ạ."
-      accepted: ["参ります", "まいります"]
+      accepted: ["参ります", "まいります", "伺います", "うかがいます"]
       nearMiss:
-        - { answer: "いらっしゃいます", hint: "いらっしゃる là tôn kính; mình đi → 参ります" }
+        - { answer: "いらっしゃいます", hint: "いらっしゃる là tôn kính; mình đi → 参ります／伺います" }
       source: ai-draft
       reviewed: true
   source: ai-draft

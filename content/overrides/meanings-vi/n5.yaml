@@ -47,13 +47,13 @@
 
 - form: 開く
   reading: あく
-  meaningsVi: [ mở (cửa), mở cửa (kinh doanh), trống ]
+  meaningsVi: [ mở (cửa), mở cửa (kinh doanh) ]
   source: ai-draft
   reviewed: true
 
 - form: 開ける
   reading: あける
-  meaningsVi: [ "mở (cửa, gói…)", mở cửa (kinh doanh), làm trống ]
+  meaningsVi: [ "mở (cửa, gói…)", mở cửa (kinh doanh) ]
   source: ai-draft
   reviewed: true
 
@@ -3118,7 +3118,7 @@
 
 - form: 貼る
   reading: はる
-  meaningsVi: [ dán, căng (lều) ]
+  meaningsVi: [ dán ]
   source: ai-draft
   reviewed: true
 
